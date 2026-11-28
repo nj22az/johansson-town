@@ -18,6 +18,15 @@ function alongside(berth='town'){
 }
 /** Her frame to the world: a point on her (x, z) at the height of a floor. */
 const world=(run,x,y,z)=>new THREE.Vector3(x,y,z).applyMatrix4(run.ferry.matrixWorld);
+test('player physics follows the actual stair through the lobby well instead of stepping onto its absent floor',()=>{
+ const {run,walk}=alongside(),stair=FERRY_FLOORS.find(f=>f.id==='stair-p'),z=-9.6,x=3.15;
+ const y=stair.y[0]+(stair.y[1]-stair.y[0])*(z-stair.z[0])/(stair.z[1]-stair.z[0]),p=world(run,x,y,z);
+ assert.equal(walk.floorBelow(p.x,p.z,p.y).floor.id,'lobby','the fixture distinguishes the former rectangle-only query');
+ const support=walk.floorBelow(p.x,p.z,p.y,FERRY_STEP,.32);
+ assert.equal(support.floor.id,'stair-p','the lobby is cut away here for the real stair well');
+ assert.ok(Math.abs(support.y-p.y)<1e-6,'physics must retain the real flight height');
+ assert.ok(walk.move(p.x,support.y,p.z,p.x,p.z,.32)?.ok,'the radius-valid support is actually walkable');
+});
 /**
  * A person walking from `from` through `points` (world x, z), in small steps, the way game.js moves the player: a step
  * onto her floors goes by her walk; a step anywhere else by the shore (inside the town's bounds, within a step of the

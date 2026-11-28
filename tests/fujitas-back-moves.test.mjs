@@ -265,6 +265,25 @@ test('carried like a plank (CarriedPlank): level and rigid on the three women’
  dispose();
 });
 
+test('the knee carrier keeps both forearms clear throughout the held effort, not just at the posed still',()=>{
+ const {him,carriers,dispose}=plankCarry(),knees=carriers.find(b=>b.state.pose==='CarryLegs');
+ try{
+  // The effort's 17 rad/s tremor has a 22-frame period; watch three complete cycles on the actual two bodies.
+  for(let f=0;f<72;f++){
+   for(const b of [him,...carriers])b.step();
+   if(f%4)continue;
+   const into=coreIntrusion(surface(knees.avatar),core(him.avatar)),back=coreIntrusion(surface(him.avatar),core(knees.avatar));
+   assert.ok(into.depth<.005,`knee carrier's ${into.bone} ${(into.depth*1000).toFixed(1)} mm into him at held frame ${f}`);
+   assert.ok(back.depth<.005,`his ${back.bone} ${(back.depth*1000).toFixed(1)} mm into the knee carrier at held frame ${f}`);
+   // The same anatomical wrist ranges the reach solver uses (PALM), measured on the actual held bones.
+   for(const side of ['L','R'])for(const [axis,[lo,hi]] of [[-.35,.5],[-.45,.45],[-1.1,1.25]].entries()){
+    const value=knees.avatar.bones['hand'+side].rotation.toArray()[axis]*(axis&&side==='L'?-1:1);
+    assert.ok(value>=lo&&value<=hi,`knee carrier's ${side} wrist ${'xyz'[axis]}=${value} outside ${lo}..${hi} at held frame ${f}`);
+   }
+  }
+ }finally{dispose();}
+});
+
 test('CordWrapped: the arms pinned, then the cord wound round her and them, close but in nothing, from the dryer’s handle',()=>{
  const b=cast({who:'Thao',outfit:'towel'}),m=b.m;b.step(20);b.state.pose='CordWrapped';
  b.step(18);assert.ok(!b.avatar.storyProps?.get('dryerCord')?.visible,'not before the arms are pinned');

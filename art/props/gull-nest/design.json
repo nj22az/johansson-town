@@ -1,0 +1,14 @@
+{
+  "name": "Sakura rooftop gull nest",
+  "revision": 1,
+  "units": "millimetres",
+  "outside": [500, 430, 95],
+  "cupOpening": [260, 220],
+  "cupFloor": 25,
+  "profile": [[0,25],[50,27],[90,40],[115,64],[130,95],[156,95],[180,86],[218,60],[250,20],[235,0],[0,0]],
+  "description": "An original low, irregular bed of dried grass, seaweed and a few twigs, with a shallow central hollow. No eggs or chicks.",
+  "dimensionStatus": "Authored cartoon design dimensions, not measured black-tailed gull nest statistics.",
+  "roofPlacement": "src/world/gull-home-layout.js owns the actual Sakura upper-roof frame and placement.",
+  "biologyReference": "https://www.mlit.go.jp/tagengo-db/R2-00609.html",
+  "cadFirst": true
+}

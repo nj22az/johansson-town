@@ -3,7 +3,7 @@ import DRINK_CAN_MOTION from './motions/drink-can.js';
 import {normalizeMotion,sampleTrack} from './motion.js';
 import {HAND,handPoint,measure} from './build.js';
 import {recipeFor} from './cast.js';
-import {canSocket,lowerLip,reach} from './consume.js';
+import {canSocket,lowerLip,reach,LIFT_ARC} from './consume.js';
 import {liftTab} from './open-can.js';
 import {pocketSpot} from './story-props.js';
 
@@ -92,6 +92,13 @@ const LEVEL={spine:0,chest:1,neck:1,head:1,shoulderL:1,shoulderR:1,elbowL:2,elbo
 export function levelWeights(blend){
  return [0,1,2].map(l=>smooth((blend.in-l*APART)/(l===2?IN_HANDS:IN))*smooth((blend.out-(2-l)*APART_OUT)/OUT));
 }
+/** The new source-to-hold transfer, over the existing combined blend window. Velocity eases up and down over the
+ * hierarchy's existing interval; its integral has zero velocity and acceleration at both ends. The middle carries
+ * steadily instead of adding a cubic speed peak to the separately timed hand turn. No per-frame rate cap is used. */
+function carryEnvelope(phase,duration,edge){
+ const t=Math.max(0,Math.min(duration,phase*duration)),a=Math.min(edge,duration/2),ramp=x=>{const q=x/a;return a*(q*q*q-.5*q*q*q*q);};
+ return t<a?ramp(t)/(duration-a):t>duration-a?1-ramp(duration-t)/(duration-a):(t-a/2)/(duration-a);
+}
 /** What each arm is turned by to fit this body (the reach above, before any contact is put right), taken a little at a time:
  *  the IK that fits another body's arm to the path can turn the elbow 0.04 rad in a frame for a hair's move of the hand (Sverker's
  *  left arm, hanging), which the animator's follow does not smooth, being after it. Two eased followers in turn (a critically
@@ -117,20 +124,30 @@ function held(avatar){
 /** The arm `side` moved so the point `at` of its hand (world, moving with the hand) goes to `goal`, by `w`; the hand's own
  *  turn in the world kept (what it holds is where it is to be), or (`keepWorld` false) its turn at the wrist; `twist` of the
  *  hand's twist then moved into the forearm (twistIntoForearm). How far it was off (metres). */
-export function bring(avatar,side,pt,goal,w,keepWorld=true,firm=1,tag=side,twist=1){
+export function bring(avatar,side,pt,goal,w,keepWorld=true,firm=1,tag=side,twist=1,stable=false){
+ const context=stable&&typeof stable==='object'?stable:null,authority=context?.authority??1;
  const hand=avatar.bones['hand'+side],point=()=>pt?hand.localToWorld(pt.clone()):hand.getWorldPosition(new THREE.Vector3());
  const at=point(),off=_v.copy(goal).sub(at),d=off.length();if(w<=0)return d;   // (posed even when it is on its goal: the arm keeps the way it has, not another for a frame)
  const aim=at.clone().addScaledVector(off,w);
  const handLocal=hand.quaternion.clone(),k0=keepWorld===true?1:keepWorld===false?0:keepWorld;let k=k0;
  hand.getWorldQuaternion(_m);const keep=_m.clone(),elbow=avatar.bones['elbow'+side].getWorldPosition(new THREE.Vector3()),shoulder=avatar.bones['shoulder'+side].getWorldPosition(new THREE.Vector3());
  // (the elbow kept on the side it is: its way from the line from the shoulder to the wrist)
- const wrist=hand.getWorldPosition(new THREE.Vector3()),to=wrist.clone().addScaledVector(off,w),line=to.clone().sub(shoulder).normalize(),out=elbow.clone().sub(shoulder);out.addScaledVector(line,-out.dot(line));
+ const wrist=hand.getWorldPosition(new THREE.Vector3()),to=wrist.clone().addScaledVector(off,w),line=to.clone().sub(shoulder).normalize(),out=(context?.polePoint||elbow).clone().sub(shoulder);out.addScaledVector(line,-out.dot(line));
  // (where the arm hangs nearly straight that way is all but nothing, and turns over from one frame to the next: steadied by the
  // way an elbow goes when the arm bends, back and out, as much as the arm is straight)
  const bend=new THREE.Vector3(side==='R'?-.4:.4,0,-1).normalize().transformDirection(avatar.root.matrixWorld);bend.addScaledVector(line,-bend.dot(line));
- const pole=out.addScaledVector(bend,.003*avatar.measure.k).normalize(),inv=avatar.root.matrixWorld.clone().invert();
+ let pole=out.addScaledVector(bend,.003*avatar.measure.k*authority).normalize();const inv=avatar.root.matrixWorld.clone().invert();
+ // Correcting a contact may need several numerical passes within one frame. They share one physical elbow reference
+ // and one tracker step, rather than rotating a new reference and advancing the performance clock on every iteration.
+ if(context?.pole){pole=context.pole.clone();pole.addScaledVector(line,-pole.dot(line)).normalize();}else if(context)context.pole=pole.clone();
  // (the elbow turned round by as much as the arm is moved: a contact coming on turns it from where it was, not at once)
- const pose=(a,turn=true)=>{const p=pole.clone().applyAxisAngle(line,a*Math.min(1,w)).transformDirection(inv);const local=hand.quaternion.clone();reach(avatar,to,side,[p.x,p.y,p.z]);
+ // Generic procedural drinks can enter the search from any arm pose. Evaluate each candidate from the same pose;
+ // otherwise parallel-transported free roll accumulates with the number of trial poles. Keyed performances keep their
+ // existing path unless they explicitly select this independent-candidate mode.
+ const base=stable?(context?.base||ARM.map(j=>avatar.bones[j+side].quaternion.clone())):null;if(context&&!context.base)context.base=base;
+ const pose=(a,turn=true)=>{const p=pole.clone().applyAxisAngle(line,a*Math.min(1,w)*authority).transformDirection(inv);const local=hand.quaternion.clone();
+  if(base){ARM.forEach((j,i)=>avatar.bones[j+side].quaternion.copy(base[i]));avatar.bones['shoulder'+side].updateWorldMatrix(true,true);}
+  reach(avatar,to,side,[p.x,p.y,p.z]);
   // (keepWorld: 1 the hand's turn in the world kept, 0 its turn at the wrist, or between)
   if(turn)hand.quaternion.copy(handLocal).slerp(hand.parent.getWorldQuaternion(_m).invert().multiply(keep),k);else hand.quaternion.copy(local);
   twistIntoForearm(avatar,side,twist);};
@@ -140,7 +157,24 @@ export function bring(avatar,side,pt,goal,w,keepWorld=true,firm=1,tag=side,twist
  // (the last frame's way tried first (for this arm and this contact, `tag`), and kept while it will do: the elbow is not
  // sent from one side to the other and back between frames for a turn of the wrist a hair less)
  let best=0;const last=(chosen.get(avatar)||chosen.set(avatar,{}).get(avatar))[tag];
- if(k0>0){let kept=false,want=null;
+ if(k0>0&&stable){
+  if(context?.state)best=context.state.a;
+  else{
+  // A procedural lift needs a continuous feasible roll path, rather than stepping to the first discrete pole whose
+  // wrist happens to pass. A smooth cost prefers clearance inside the same bounds and the nearest previous pole.
+  const anchor=last?.a??0,cost=a=>{pose(a);const x=wristExcess(hand.quaternion,side,.04);return 100*x*x+.002*a*a+.04*(a-anchor)**2;};
+  let want=anchor,least=cost(want);
+  for(const step of [.4,.15,.05,.015,.005])for(let pass=0;pass<5;pass++){
+   const a=Math.max(-Math.PI,want-step),b=Math.min(Math.PI,want+step),ca=cost(a),cb=cost(b);
+   if(ca<least-1e-10&&ca<=cb){want=a;least=ca;}else if(cb<least-1e-10){want=b;least=cb;}else break;
+  }
+  // Exact critically damped tracking (velocity in radians/frame). There is no constant-speed rate plateau and no snap
+  // when a candidate crosses a feasibility threshold; the desired pole itself comes from the continuous cost above.
+  const c=last?{...last}:{a:0,ease:1,va:0,ve:0};
+  if(last){const omega=.3,e=Math.exp(-omega),y=last.a-want,v=last.va||0,z=v+omega*y;c.a=want+(y+z)*e;c.va=(v-omega*z)*e;}
+  chosen.get(avatar)[tag]=c;if(context)context.state=c;best=c.a;
+  }
+ }else if(k0>0){let kept=false,want=null;
   if(last){k=Math.min(k0,firm)+(k0-Math.min(k0,firm))*last.ease;pose(last.a);kept=wristExcess(hand.quaternion,side)<.02;if(kept)want={a:last.a,ease:last.ease};}
   if(!kept)for(const ease of [1,.5,0]){k=Math.min(k0,firm)+(k0-Math.min(k0,firm))*ease;let least=Infinity;
    for(const a of [0,.2,-.2,.4,-.4,.7,-.7,1,-1]){pose(a);const x=wristExcess(hand.quaternion,side);if(x<least-1e-4){least=x;best=a;}if(x<1e-4)break;}
@@ -168,22 +202,34 @@ export function twistIntoForearm(avatar,side,much=1){
  elbow.quaternion.multiply(t);hand.quaternion.premultiply(t.invert());elbow.updateWorldMatrix(false,true);
 }
 /** A wrist (the hand's turn at it) brought within what a wrist does, where it is past it. */
-function holdWrist(q,side){
+export function holdWrist(q,side){
  _e.setFromQuaternion(q,'XYZ');const m=side==='R'?1:-1,c=(v,[lo,hi])=>Math.min(hi,Math.max(lo,v));
  _e.set(c(_e.x,WRIST[0]),m*c(m*_e.y,WRIST[1]),m*c(m*_e.z,WRIST[2]),'XYZ');q.setFromEuler(_e);
 }
 /** A wrist eased into what a wrist does (tools/blender/drink-can.py soft_wrist): within 0.15 rad of an end it comes to it more
  *  and more slowly, never past it; a little inside them, as the game samples between frames. */
-export function softWrist(q,side){
- _e.setFromQuaternion(q,'XYZ');const m=side==='R'?1:-1,soft=(v,lo,hi,s=.15)=>v>hi-s?hi-s+s*Math.tanh((v-hi+s)/s):v<lo+s?lo+s-s*Math.tanh((lo+s-v)/s):v;
+export function softWrist(q,side,softness=.15){
+ _e.setFromQuaternion(q,'XYZ');const m=side==='R'?1:-1,soft=(v,lo,hi,s=softness)=>v>hi-s?hi-s+s*Math.tanh((v-hi+s)/s):v<lo+s?lo+s-s*Math.tanh((lo+s-v)/s):v;
  _e.set(soft(_e.x,WRIST[0][0]+.03,WRIST[0][1]-.03),m*soft(m*_e.y,WRIST[1][0]+.03,WRIST[1][1]-.03),m*soft(m*_e.z,WRIST[2][0]+.03,WRIST[2][1]-.03),'XYZ');q.setFromEuler(_e);
 }
 /** How far a wrist (the hand's turn at it) is past what a wrist does (animate.js PALM.wrist, the right hand's terms; the
  *  left's turns about y and z are the right's mirror), radians, all its ways added. */
 const WRIST=[[-.35,.5],[-.45,.45],[-1.1,1.25]],_e=new THREE.Euler();
-export function wristExcess(q,side){
+export function wristExcess(q,side,margin=0){
  _e.setFromQuaternion(q,'XYZ');const v=[_e.x,side==='R'?_e.y:-_e.y,side==='R'?_e.z:-_e.z];
- return v.reduce((sum,x,i)=>sum+Math.max(0,WRIST[i][0]-x,x-WRIST[i][1]),0);
+ return v.reduce((sum,x,i)=>sum+Math.max(0,WRIST[i][0]+margin-x,x-WRIST[i][1]+margin),0);
+}
+
+/** An idle can belongs to its authored holding pose, not a cup's generic waist hold. Only the right arm is sampled;
+ * the ordinary body, head, free arm and sealed tab remain untouched. The real socket and original wrist constraint
+ * make this the same physical rest from which the keyed performance starts. */
+export function restCan(avatar,prop){
+ const t=prop?.userData?.sealed&&!prop.userData.sealed.off?CAN_PARTS.open[0]:CAN_PARTS.drink[0];
+ for(const [name,track] of tracks)if(name==='shoulderR'||name==='elbowR'||name==='handR')avatar.bones[name].quaternion.fromArray(track.evaluate(t));
+ avatar.bones.shoulderR.updateWorldMatrix(true,true);
+ const goal=avatar.bones.chest.localToWorld(pathAt(M.reach.R,t).multiplyScalar(avatar.measure.k));
+ bring(avatar,'R',null,goal,1,true,0,'idle-can');softWrist(avatar.bones.handR.quaternion,'R');avatar.bones.handR.updateWorldMatrix(false,true);
+ if(prop)placeCan(avatar,prop);
 }
 
 /**
@@ -191,12 +237,15 @@ export function wristExcess(q,side){
  * up as animated; the can in the right hand's socket; the rim brought onto this body's lower lip, and the hooked forefinger
  * onto the ring, where the motion keeps them. Returns the cues (canCues) and how far each contact was put right (`fix`).
  */
-export function playCanDrink(avatar,prop,t,w=1,blend=null){
+export function playCanDrink(avatar,prop,t,w=1,blend=null,under=null){
  const cues=canCues(t),fix={lip:0,ring:0,pocket:0,R:0,L:0};
  // (a new play of it, not the next frame: the ways the elbows took last time forgotten, so no play starts from another's)
  const lastT=played.get(avatar);if(lastT===undefined||Math.abs(t-lastT)>.1)chosen.delete(avatar);played.set(avatar,t);
  // (blended level by level where the move says how far in and out it is; the hands' level is the contacts' weight)
  const lw=blend?levelWeights(blend):null;if(lw)w=lw[2];
+ // The actual-source layer owns entry and exit only. At full keyed ownership keep the original retarget, including
+ // its off-lip wrist/world-turn relaxation; the procedural stable pole search must not replace the authored core.
+ if(lw?.every(weight=>weight===1))under=null;
  if(w<=0&&!(lw&&lw[0]>0))return {...cues,fix};
  // each wrist where the animated body's was, in this body's size, from its chest (a narrower body's arms, turned as his
  // were, crossed in front of it): the arm put there, the hand's turn kept
@@ -214,7 +263,24 @@ export function playCanDrink(avatar,prop,t,w=1,blend=null){
   // (the paths are the motion's body's in this body's size; what is not of this body's size put right: the can in the hand
   // and the hooked finger, near where they make a contact (the rim at the lip, the ring, the pocket))
   if(prop)sizeContacts(avatar,prop,t,mouth,goals);}
+ // A can already displayed in its socket supplies the physical under-pose as well as its joint rotations. Let the
+ // existing hand-level weight move that held object, rather than a leading upper-arm turn swinging a bent forearm
+ // before the hand's level has begun. At full weight this is the same authored/retargeted target as the normal path.
+ const underFrame=avatar.bones.shoulderR.parent;let heldTarget=null;
+ if(under&&M.reach){
+  const turn=avatar.bones.handR.getWorldQuaternion(new THREE.Quaternion()),S=canSocket(avatar.measure,prop),grasp=under.grasp.clone().applyQuaternion(S.quaternion).add(S.position);
+  // Like the authored reach paths, both ends belong to the chest. The torso may carry that held pose while the hand's
+  // delayed level is still at zero; a freely held can is not an external world-space contact holding the torso back.
+  heldTarget={position:underFrame.worldToLocal(avatar.bones.handR.getWorldPosition(new THREE.Vector3()).add(goals.R).add(grasp.applyQuaternion(turn))),quaternion:underFrame.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(turn),elbow:underFrame.worldToLocal(avatar.bones.elbowR.getWorldPosition(new THREE.Vector3()))};
+  under.startPosition??=heldTarget.position.clone();
+ }
  if(back){back();poseAt(avatar,t,lw||w);}
+ // The physical carry spans the existing upper-arm entry through the hands' completed entry. Averaging two offset
+ // joint envelopes made a false early speed peak on a long lip-to-waist return. One eased path across their actual
+ // combined window carries the point; the hand's turn retains its original delayed level. Both use the clip's clock,
+ // with no independent handoff timer, and vanish into the unchanged full-weight authored target.
+ const phase=x=>Math.max(0,Math.min(1,x)),carryIn=heldTarget&&blend?phase((blend.in-APART)/(APART+IN_HANDS)):w,carryOut=heldTarget&&blend?phase(blend.out/(OUT+APART_OUT)):1;
+ const heldWeight=heldTarget&&blend?carryEnvelope(carryIn,APART+IN_HANDS,APART)*carryEnvelope(carryOut,OUT+APART_OUT,APART_OUT):w;
  for(const side of M.reach?['R','L']:[]){const hand=avatar.bones['hand'+side].getWorldPosition(new THREE.Vector3());
   // (the right hand's turn in the world kept, the can tipped as it was animated; the left's at the wrist, the arm being
   // another body's and the hand turning with it as a hand does, but for while it is hooked on the ring)
@@ -223,14 +289,33 @@ export function playCanDrink(avatar,prop,t,w=1,blend=null){
   // (and let go of as slowly after the tear, the tab in the hook: not dropped to the wrist's own turn in the frame it tears)
   const near=side==='L'?Math.max(cues.ring,sampleTrack(M,RING_NEAR,t)):cues.ring;
   const before=ARM.map(j=>avatar.bones[j+side].quaternion.clone());
-  fix[side]=bring(avatar,side,null,hand.add(goals[side]),w,side==='R'?1:near,side==='R'?Math.max(cues.lip,sampleTrack(M,LIP_NEAR,t)):near*.4);
+  const underArm=side==='R'&&heldTarget?heldWeight:null;
+  let goal=hand.add(goals[side]),much=w,firm=side==='R'?Math.max(cues.lip,sampleTrack(M,LIP_NEAR,t)):near*.4;
+  if(side==='R'&&heldTarget){
+   const S=canSocket(avatar.measure,prop),turn=underFrame.getWorldQuaternion(new THREE.Quaternion()).multiply(under.quaternion.clone().slerp(heldTarget.quaternion,w)),grasp=under.grasp.clone().applyQuaternion(S.quaternion).add(S.position);
+   // The transfer owns source→authored rest; the original hand level owns the authored motion away from that rest.
+   // Applying the transfer envelope to both added an early target-velocity peak and changed the keyed preparation.
+   const graspLocal=under.position.clone().lerp(under.startPosition,heldWeight).addScaledVector(heldTarget.position.clone().sub(under.startPosition),w),chord=under.startPosition.clone().sub(under.position),length=chord.length();
+   // A large source-to-hold join goes forward on the same everyday15% bow as an ordinary lift. A straight descent past
+   // the shoulder folded the arm sharply even though the held point itself moved continuously. Time the bow by the
+   // actual authored window phase, not a sine of an already-eased distance that bunches its bend into the middle.
+   if(length>1e-4){const forward=new THREE.Vector3(0,0,1).addScaledVector(chord,-chord.z/chord.lengthSq());if(forward.lengthSq()>1e-8)graspLocal.addScaledVector(forward.normalize(),LIFT_ARC*length*Math.sin(Math.PI*carryIn*carryOut)**2);}
+   const graspAt=underFrame.localToWorld(graspLocal);
+   // The goal is already blended by the authored hand weight. Solve it completely; only discretionary roll/bias follows
+   // the existing arm ownership, so a zero-weight layer cannot nudge or decompose an already valid displayed source.
+   goal=graspAt.sub(grasp.applyQuaternion(turn));much=1;firm=1-w*(1-firm);
+   avatar.bones.handR.quaternion.copy(avatar.bones.handR.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(turn));avatar.bones.handR.updateWorldMatrix(false,true);
+  }
+  const polePoint=side==='R'&&heldTarget?underFrame.localToWorld(under.elbow.clone().lerp(heldTarget.elbow,heldWeight)):null;
+  fix[side]=bring(avatar,side,null,goal,much,side==='R'?1:near,firm,side,underArm??(side==='L'?w:1),underArm!==null?{authority:underArm,polePoint}:false);
   // (the left, hanging or easy at his side, steadied where no contact holds it; by as much as the move is in, so it ends on the
   // animator's own arm)
   if(side==='L')steady(avatar,side,before,t,w*(1-Math.max(near,prop?.userData?.sealed?sampleTrack(M,POCKET_NEAR,t):0)));
   // (off the lip, the right wrist kept within what a wrist does, softly: the can a little less tipped on a body whose arm
   // will not turn it so, rather than the wrist bent past its end)
   const off=1-Math.max(cues.lip,sampleTrack(M,LIP_NEAR,t));   // (let go of over 0.3 s each side of the lip, as the rim is)
-  if(side==='R'&&off>0){const q=avatar.bones.handR.quaternion,soft=q.clone();softWrist(soft,'R');q.slerp(soft,off);avatar.bones.handR.updateWorldMatrix(false,true);}}
+  if(side==='R'&&off>0){const q=avatar.bones.handR.quaternion,soft=q.clone();softWrist(soft,'R');q.slerp(soft,off*(under?w:1));
+   if(under&&wristExcess(q,'R')>0)holdWrist(q,'R');avatar.bones.handR.updateWorldMatrix(false,true);}}
  if(prop)placeCan(avatar,prop);
  const near=prop&&M.reach?.mouth?sampleTrack(M,M.contact.mouth,t):0;
  if(prop&&(cues.lip>0||near>0)){
@@ -240,7 +325,12 @@ export function playCanDrink(avatar,prop,t,w=1,blend=null){
   const head=avatar.bones.head,lip=head.localToWorld(lipOf(avatar).clone()),rim=prop.localToWorld(canRim(prop));
   // (and from the motion's own place to the lip itself over the last 0.3 s before the contact, and back after it: LIP_NEAR)
   const on=Math.max(cues.lip,sampleTrack(M,LIP_NEAR,t));if(on<1&&M.reach?.mouth)lip.add(madeRimOff(avatar,prop,t).multiplyScalar(1-on));
-  fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,Math.max(cues.lip,near)*w,true,1,'lip');placeCan(avatar,prop);
+  // The wrist path already owns the near-mouth body/socket adaptation. Applying that guide again here pulled the
+  // authored counter-movement toward the head early. The rim solve begins with its existing widened lip approach.
+  const contact=on*w;
+  // The approaching/leaving contact owns only this fraction of the arm. A full twist decomposition on its last tiny
+  // positional correction left a visible forearm/wrist roll when that correction disappeared on the next frame.
+  fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,contact,true,1,'lip',contact);placeCan(avatar,prop);
  }
  const S=prop?.userData?.sealed;
  if(S&&!S.off)liftTab(prop,cues.tab);

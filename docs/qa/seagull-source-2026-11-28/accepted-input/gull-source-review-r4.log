@@ -1,0 +1,19 @@
+desktop navigating
+desktop waiting ready
+desktop clicking Start
+desktop running
+desktop loading nest
+{"nestLoad":true}
+desktop waiting mounted shop
+desktop capturing roof
+{"id":"desktop","passed":true,"errors":[],"network":[]}
+phone navigating
+phone waiting ready
+phone clicking Start
+phone running
+phone loading nest
+{"nestLoad":true}
+phone waiting mounted shop
+phone capturing roof
+{"id":"phone","passed":true,"errors":[],"network":[]}
+{"out":"/workspace/johansson-checks/seagull-source-2026-11-28T07-15-28-930Z","passed":true,"sourceStable":true}

@@ -166,8 +166,14 @@ export const FUN_POSES=Object.freeze({
   play(P){const {w}=P;both(P,P.reach(),w);P.toward('chest',.08,0,0,w);P.add('head',.1*w);kneesIn(P,w,.3,0);}}),
  HideFace:Object.freeze({label:'Hide face',face:'embarrassed',d:2.8,ramp:.8,
   use:'Too embarrassed to look: both mittens over the face, the shoulders up, the knees turned in.',
-  reach:{hair:true,head:[.14,0,0],R:{cover:true,palm:'in',head:[-.3,.02,1,.035],seed:[-1.55,.72,-.72,-1.9,0],hand:[0,0,0]}},
-  play(P){const {w,t}=P;both(P,P.reach(),w);P.toward('chest',.06,0,0,w);P.add('head',.14*w);kneesIn(P,w,.2,.1);P.add('hips',0,Math.sin(t*2.2)*.05*w,0);}}),
+  reach:{hair:true,shoulderLift:.02,head:[.14,0,0],
+   R:{cover:true,palm:'in',head:[-.3,.02,1,.035],seed:[-1.55,.72,-.72,-1.9,0],hand:[0,0,0]},
+   // The other palm catches the outer cheek a little: both hands cover the face, including when seated.
+   L:{cover:true,palm:'in',head:[.35,.02,1,.035],seed:[-1.55,.72,-.72,-1.9,0],hand:[0,0,0]}},
+  play(P){const {w,t}=P;both(P,P.reach(),w);
+   // The elbows sweep out before the palms close over the face, and open the same way on release (not straight at it).
+   const open=Math.sin(Math.PI*w)*.24;P.add('shoulderL',0,0,open);P.add('shoulderR',0,0,-open);
+   P.toward('chest',.06,0,0,w);P.add('head',.14*w);kneesIn(P,w,.2,.1);P.add('hips',0,Math.sin(t*2.2)*.05*w,0);}}),
  Shush:Object.freeze({label:'Shh!',face:'wink',d:2.6,ramp:.8,
   use:'A secret, or quiet please: a mitten held up before the lips, leaning in.',
   reach:{hair:true,head:[.06,0,0],only:'R',R:{cover:true,head:[-.04,-.4,1,.05],seed:[-1.3,.5,-.3,-2.1,0],hand:[0,-1.2,0]}},

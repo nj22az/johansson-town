@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-11-28T03:05:54.316688+00:00",
+  "command": "node tools/animation-audit.mjs --write-baseline --out /workspace/pose-audit-full-final --quiet",
+  "inputHashes": {
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/animate.js": "de53c81818935106293a9f96ca77edc37cb996bd4aa4474f856fa2977d1c8a2e",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/fun-poses.js": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/surface-foot-ground.js": "8f25f3a1caed060b3659112bce6b3a4a9e86a797f83cd0e0919b7b2864ef02c5",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+    "/workspace/nj22az.github.io/johansson-town/tools/animation-audit.mjs": "4bd733fa0d4c681ac36240740b401ef54391167ef57f901f300b43172e1df3d8"
+  },
+  "changedInputsAfterAudit": [
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/surface-foot-ground.js"
+  ]
+}

@@ -76,7 +76,7 @@ function sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group}){
  curtain.name='Sakura roller shutter';curtain.userData.dynamicProp=true;curtain.receiveShadow=true;group.add(curtain);
  const rail=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,width),new THREE.MeshStandardMaterial({color:0x6d7478,roughness:.5,metalness:.4}));
  rail.userData.dynamicProp=true;group.add(rail);
- let open=1;
+ let open=1,occupied=()=>false;
  const setShutter=o=>{
   open=o;const shown=Math.max(.02,1-o);
   curtain.scale.y=shown;curtain.position.y=.05+SH-SH*shown/2;
@@ -144,9 +144,10 @@ function sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group}){
  kit.box(.3,.004,.4,front+2.2,.012,-24.6,0xf4f1ea,{ry:.7});kit.box(.3,.004,.4,front+3.1,.012,-23.9,0xe8e2d0,{ry:-1.1});
  return {
   set:setShutter,
+  setOccupancyCheck(read){occupied=typeof read==='function'?read:()=>false;},
   get open(){return open;},
   /** Follows the rota: up at nine, down at half past eight, taking a few seconds to move. */
-  update(minutes,dt=1/60,{snap=false}={}){clock=minutes;const want=sakuraOpenAt(minutes)?1:0;if(snap){setShutter(want);return;}const step=dt/2.5;if(open!==want)setShutter(Math.abs(want-open)<=step?want:open+Math.sign(want-open)*step);},
+  update(minutes,dt=1/60,{snap=false}={}){clock=minutes;const want=sakuraOpenAt(minutes)||occupied()?1:0;if(snap){setShutter(want);return;}const step=dt/2.5;if(open!==want)setShutter(Math.abs(want-open)<=step?want:open+Math.sign(want-open)*step);},
  };
 }
 

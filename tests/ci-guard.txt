@@ -56,6 +56,8 @@ drinking-liquid.test.mjs
 drinking-rig.test.mjs
 drinking-simulator.test.mjs
 drinking-game.test.mjs
+drink-grip.test.mjs
+drink-handoff.test.mjs
 beach-shore.test.mjs
 johansson-study.test.mjs
 audit-boot.test.mjs
@@ -71,6 +73,8 @@ npc-seating.test.mjs
 floor-sit.test.mjs
 skirt-follow.test.mjs
 pair-poses.test.mjs
+fun-poses.test.mjs
+fujitas-back-moves.test.mjs
 izakaya-bar.test.mjs
 izakaya-beer.test.mjs
 izakaya-food.test.mjs
@@ -139,6 +143,16 @@ ferry-bridge-wipers.test.mjs
 ferry-exterior.test.mjs
 ferry-accommodation.test.mjs
 ferry-walk.test.mjs
+ferry-gangway.test.mjs
+ferry-contact-selection.test.mjs
+ferry-drawn-surface.test.mjs
+heading-turn.test.mjs
+ferry-crew-turns.test.mjs
+life-ferry-placement.test.mjs
+ferry-carry.test.mjs
+ferry-player-gangway.test.mjs
+scheduled-ferry-gangway.test.mjs
+bus-boarding.test.mjs
 ferry-z-fighting.test.mjs
 # The World's brand (brand/brand.json) and the title that shows it say the same thing; the older toy title stays gone.
 brand.test.mjs
@@ -208,6 +222,7 @@ studio-mcp.test.mjs
 looks-data.test.mjs
 ferry-design-book.test.mjs
 ferry-crew-tasks.test.mjs
+ferry-crew-aboard.test.mjs
 ferry-driver-securing.test.mjs
 ferry-engine-room-access.test.mjs
 ferry-forecastle.test.mjs
@@ -215,6 +230,7 @@ ferry-johansson-marine.test.mjs
 ferry-machinery-design.test.mjs
 ferry-ship.test.mjs
 airport-ferry.test.mjs
+airport-passenger-pier.test.mjs
 owned-vehicles.test.mjs
 # The town's places and its residents' lives, fixed 27 November 2026 (handover of 26 November, "Places and lives"): the
 # Nakamuras' counter vacant since 31 October, Tetsuo's and Christina's days since Kissa Higa (30 October), the shutter on
@@ -250,6 +266,7 @@ avatar-wardrobe-sets.test.mjs
 wardrobe-batch2.test.mjs
 wardrobe-batch3.test.mjs
 onsen-noren-heads.test.mjs
+onsen-seats.test.mjs
 pole-hug.test.mjs
 story-gestures.test.mjs
 work-kit.test.mjs
@@ -257,3 +274,12 @@ work-kit.test.mjs
 tama.test.mjs
 # The harbour's gulls (umineko) in the Blåhaj look: their own picture layers, a flight that flaps and glides with nothing jumping a frame (about 2 s).
 gulls.test.mjs
+# A real gull's island life, Sakura door/aisle clearances and exact saved sandwich package transfer.
+gulls-life.test.mjs
+gulls-sakura-raid.test.mjs
+gull-theft.test.mjs
+sakura-gull-occupancy.test.mjs
+# CAD-first Blender nest, parented pixel cards and the observer's camera ownership/reduced motion.
+gull-nest.test.mjs
+pixel-sprite-parent.test.mjs
+seagull-camera.test.mjs

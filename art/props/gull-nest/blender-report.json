@@ -1,0 +1,34 @@
+{
+  "source": "Original Johansson nest; CAD first, then Blender",
+  "designSha256": "7651e1a5e3e1157b97f85e4c7510ae3b68dba8686f697bd2e327bc067e31dac8",
+  "cadReportSha256": "cb032d513bc4ae18bbcf8cece2960907f37b1451073a7b77e628acecbf8eb8e2",
+  "generatorSha256": "e9bcb715d03b3ed7cb6523e8540117ae5db5f9ab93a8e95a87a7063587709c5c",
+  "blender": "4.3.2",
+  "meshes": 3,
+  "triangles": 17612,
+  "bytes": 463276,
+  "glbSha256": "ecb8b336fc7e4b803717f505b2271d9c74f5965bd6d9b1d6ce19c616d7c9bbdf",
+  "boundsBlenderXYZ": [
+    [
+      -0.25,
+      0.25
+    ],
+    [
+      -0.2150000035762787,
+      0.2150000035762787
+    ],
+    [
+      0.0,
+      0.09492572396993637
+    ]
+  ],
+  "units": "metres",
+  "origin": "Actual flat underside at zero; GLB +Y up.",
+  "rendered": true,
+  "reviewImages": [
+    "blender-three-quarter.png",
+    "blender-top.png",
+    "blender-side.png"
+  ],
+  "renderLimit": "Software Blender Workbench geometry/material review; actual World shader and roof view still required."
+}

@@ -1,6 +1,6 @@
 {
  "about": "The moves that fail the animation principles audit today (tools/animation-audit.mjs, docs/ANIMATION-STANDARD.md section 5), for each the checks it fails and the bodies it fails them on. This list may only shrink: no new move and no change to a move may add a failure, and a move that passes a check it failed on a body comes off for that body (tests/animation-principles.test.mjs). Written by node tools/animation-audit.mjs --write-baseline; never edited by hand.",
- "generated": "2026-11-27",
+ "generated": "2026-11-28",
  "bodies": [
   "Vy",
   "Johansson",
@@ -168,7 +168,7 @@
   "JawDrop": {"anticipation":["Vy","Johansson","Sverker"],"overlap":["Johansson"],"twins":["Sverker"]},
   "Facepalm": {"anticipation":["Vy","Johansson","Sverker"],"arcs":["Vy","Sverker"],"overlap":["Vy","Johansson","Sverker"]},
   "OhNo": {"anticipation":["Vy","Johansson","Sverker"],"twins":["Vy","Johansson"]},
-  "HideFace": {"anticipation":["Vy","Johansson","Sverker"],"overlap":["Vy","Johansson","Sverker"],"twins":["Johansson"]},
+  "HideFace": {"anticipation":["Vy","Johansson","Sverker"],"overlap":["Vy","Johansson","Sverker"]},
   "Shush": {"anticipation":["Vy","Johansson","Sverker"],"arcs":["Vy"]},
   "Salute": {"anticipation":["Vy","Johansson","Sverker"],"overlap":["Johansson"]},
   "Swoon": {"anticipation":["Vy","Johansson","Sverker"],"overlap":["Vy","Johansson","Sverker"]},

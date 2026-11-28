@@ -1,0 +1,122 @@
+import * as THREE from '../../vendor/three.module.js';
+import {MAIN_ROAD} from './main-road.js';
+import {OUTER_PIER,groundHeight} from './layout.js';
+import {EAST_QUAY} from './okinawa/layout.js';
+import {AUCTION_FLOOR} from './fish-market.js';
+import {PORT_BUILDING} from './port-building.js';
+import {SEA_LEVEL,waveHeight} from './ocean.js';
+
+// Calm harbour life with one small comedy beat: an unsold gurukun dropped during
+// sorting is irresistible. These food props never change stock or player inventory.
+export const GULL_LIFE=Object.freeze({
+ bodyHeight:.12,walkStride:.11,walkStance:.6,walkLift:.025,flightSpeed:5.8,walkSpeed:.24,wingClearance:1.2,
+ seaFish:Object.freeze([20,-91]),market:Object.freeze({x:(EAST_QUAY.shed.minX+EAST_QUAY.shed.maxX)/2,z:EAST_QUAY.shed.minZ+1.15,floor:AUCTION_FLOOR}),
+ office:Object.freeze({x:(PORT_BUILDING.office.minX+PORT_BUILDING.office.maxX-.5)/2,z:(PORT_BUILDING.office.minZ+1+PORT_BUILDING.office.maxZ-.6)/2,
+  top:PORT_BUILDING.ground+.3+PORT_BUILDING.upper+.55}),
+ foodWhy:'A small unsold gurukun fell beside the auction lots while the catch was sorted. The gull takes that spare fish, not a customer’s purchase or a merged display fish.',
+ register:'Everyday flight and walking; the market glance and peck are a quiet comedy beat.',
+});
+
+export const gullEase=t=>{t=THREE.MathUtils.clamp(t,0,1);return t*t*t*(t*(t*6-15)+10);};
+export const gullPointAt=(curve,u,target=new THREE.Vector3())=>curve.getPoint(THREE.MathUtils.clamp(curve.getUtoTmapping(THREE.MathUtils.clamp(u,0,1)),0,1),target);
+export const gullTangentAt=(curve,u,target=new THREE.Vector3())=>curve.getTangent(THREE.MathUtils.clamp(curve.getUtoTmapping(THREE.MathUtils.clamp(u,0,1)),0,1),target);
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const turn=(a,b,w)=>a+wrap(b-a)*w;
+const V=p=>new THREE.Vector3(...p);
+const H=GULL_LIFE.bodyHeight;
+export const GULL_BILL_TIP=Object.freeze([0,.035,.32]);
+
+/** One reproducible route for one existing bird. Coordinates are real world metres.
+ * Sampling does not mutate world objects, use randomness or depend on playback order.
+ */
+export function createGullLife({home,frameOrigin,birdIndex=0}){
+ const i=birdIndex,homeYaw=Math.PI/2,homePoint=home.clone().add(new THREE.Vector3(0,H,0));
+ const seaX=GULL_LIFE.seaFish[0]+i*.7,seaZ=GULL_LIFE.seaFish[1],divePitch=.55;
+ const billOffset=V(GULL_BILL_TIP).applyAxisAngle(new THREE.Vector3(1,0,0),divePitch);
+ const catchPoint=new THREE.Vector3(seaX,SEA_LEVEL+.02-billOffset.y,seaZ-billOffset.z);
+ const seaStart=new THREE.Vector3(seaX,5,seaZ-4),seaEnd=new THREE.Vector3(seaX,5,seaZ+4);
+ const pier=new THREE.Vector3(-.6+i*.4,groundHeight(0,OUTER_PIER.z-11.9)+H,OUTER_PIER.z-11.9);
+ const streetX=MAIN_ROAD.pavementWest+1.35+i*.055,streetStart=new THREE.Vector3(streetX,0,frameOrigin.z-4),streetEnd=new THREE.Vector3(streetX+.35,0,frameOrigin.z-1.9);
+ streetStart.y=groundHeight(streetStart.x,streetStart.z)+H;streetEnd.y=groundHeight(streetEnd.x,streetEnd.z)+H;
+ const M=GULL_LIFE.market,market=new THREE.Vector3(M.x,M.floor+H,M.z),marketStand=new THREE.Vector3(M.x-.8+i*.05,M.floor+H,M.z+.05);
+ const office=new THREE.Vector3(GULL_LIFE.office.x+i*.28,GULL_LIFE.office.top+H,GULL_LIFE.office.z);
+ const phases=[];
+ const hold=(id,activity,duration,point,yaw,extra={})=>phases.push({id,activity,duration,kind:'rest',point,yaw,...extra});
+ const travel=(id,activity,duration,points,{kind='flight',startYaw=null,endYaw=null,startSupport=null,endSupport=null,...extra}={})=>{
+  const anchors=points.map(p=>p.clone?.()||V(p)),curve=new THREE.CatmullRomCurve3(anchors,false,'centripetal');curve.arcLengthDivisions=400;
+  const length=curve.getLength();duration=Math.max(duration,length*1.875/(kind==='walk'?GULL_LIFE.walkSpeed:GULL_LIFE.flightSpeed));
+  const flightHeadings=[];let facing=startYaw??0;
+  if(kind==='flight')for(let k=0;k<anchors.length;k++){
+   let a=k-1,b=k+1;while(a>=0&&Math.hypot(anchors[a].x-anchors[k].x,anchors[a].z-anchors[k].z)<.01)a--;
+   while(b<anchors.length&&Math.hypot(anchors[b].x-anchors[k].x,anchors[b].z-anchors[k].z)<.01)b++;
+   const from=anchors[a<0?k:a],to=anchors[b>=anchors.length?k:b],angle=k===0&&startYaw!==null?startYaw:k===anchors.length-1&&endYaw!==null?endYaw:Math.atan2(to.x-from.x,to.z-from.z);
+   facing+=wrap(angle-facing);flightHeadings.push(facing);
+  }
+  const headings=[];let yaw=startYaw??0;
+  for(let k=0;k<=512;k++){
+   // In a near-vertical climb the tiny horizontal tangent can reverse while
+   // the intended heading stays forward. Read the next few metres of flight,
+   // rather than spinning the bird (and its POV) around that singularity.
+   const u=k/512,look=kind==='walk'?0:1.5/length,t=look?gullPointAt(curve,Math.min(1,u+look)).sub(gullPointAt(curve,Math.max(0,u-look))):gullTangentAt(curve,u);
+   if(Math.hypot(t.x,t.z)>.001)yaw+=wrap(Math.atan2(t.x,t.z)-yaw);headings.push(yaw);
+  }
+  let takeoffClear=null,landingClear=null;
+  if(startSupport!==null)for(let k=0;k<=400;k++)if(gullPointAt(curve,k/400).y>=startSupport+H+GULL_LIFE.wingClearance){takeoffClear=k/400;break;}
+  if(endSupport!==null)for(let k=400;k>=0;k--)if(gullPointAt(curve,k/400).y>=endSupport+H+GULL_LIFE.wingClearance){landingClear=k/400;break;}
+  phases.push({id,activity,duration,kind,curve,length,headings,flightHeadings,startYaw,endYaw,endHeading:endYaw===null?null:yaw+wrap(endYaw-yaw),startSupport,endSupport,takeoffClear,landingClear,...extra});
+ };
+ hold('home','Resting beside the nest on Sakura',20,homePoint,homeYaw,{support:'sakura-roof'});
+ hold('look-out','Looking toward the harbour',1.2,homePoint,homeYaw,{support:'sakura-roof',preparation:true});
+ travel('island-flight','Flying over the island',68,[homePoint,[homePoint.x,12,homePoint.z],[-4,22,-5],[18,31,28],[0,34,65],[-32,28,43],[-43,23,-10],[-24,19,-65],seaStart],{startYaw:homeYaw,endYaw:0,startSupport:home.y});
+ // Two matching cubic halves share a horizontal catch tangent. The bill reaches
+ // the actual wave surface; the body and gliding wings remain above it.
+ const down=new THREE.CubicBezierCurve3(seaStart,seaStart.clone().add(new THREE.Vector3(0,0,.5)),catchPoint.clone().add(new THREE.Vector3(0,0,-.7)),catchPoint);
+ const up=new THREE.CubicBezierCurve3(catchPoint,catchPoint.clone().add(new THREE.Vector3(0,0,.7)),seaEnd.clone().add(new THREE.Vector3(0,0,-.5)),seaEnd);
+ phases.push({id:'sea-catch',activity:'Skimming for a fish',duration:6.8,kind:'dive',down,up,seaX,seaZ,catchPoint,divePitch});
+ travel('pier-flight','Carrying a fish to the pier',14,[seaEnd,[14,8,-85],[5,5,-83],pier],{startYaw:0,endYaw:0,endSupport:pier.y-H,seaFish:true});
+ hold('pier','Swallowing the catch on the pier',8,pier,0,{support:'pier',swallow:'sea'});
+ travel('street-flight','Flying toward Main Street',18,[pier,[pier.x,7,pier.z+3],[-2,11,-49],[streetX,8,frameOrigin.z-8],[streetX+.55,3.3,frameOrigin.z-4.1],streetStart],{startYaw:0,endYaw:0,startSupport:pier.y-H,endSupport:streetStart.y-H});
+ travel('street-walk','Walking along Main Street',20,[streetStart,[streetX+.025,streetStart.y,(streetStart.z+streetEnd.z)/2],streetEnd],{kind:'walk',startYaw:0,endYaw:0,support:'street'});
+ hold('market-look','Watching the fish market',2.4,streetEnd,0,{support:'street',preparation:true});
+ // Enter through the open south side below the eaves, midway between columns.
+ // A flight from above the shed to its floor would cut through its real roof.
+ travel('market-flight','Approaching the fish market',18,[streetEnd,[streetEnd.x,9,streetEnd.z],[6,12,-38],[19,10,-49],[M.x,3,-49],[M.x,1.3,-47.7],market],{startYaw:0,endYaw:-Math.PI/2,startSupport:streetEnd.y-H,endSupport:M.floor});
+ travel('market-walk','Looking for an unattended fish',6,[market,market.clone().add(new THREE.Vector3(-.1,0,0)),marketStand.clone().add(new THREE.Vector3(.08,0,-.06)),marketStand],{kind:'walk',startYaw:-Math.PI/2,endYaw:0,support:'market'});
+ hold('market-peck','Stealing a fallen gurukun',7.2,marketStand,0,{support:'market',marketFish:true,peck:true});
+ travel('market-leave','Taking the fish out of the shed',6,[marketStand,marketStand.clone().add(new THREE.Vector3(0,0,.04)),market.clone().add(new THREE.Vector3(-.1,0,.12)),market],{kind:'walk',startYaw:0,endYaw:Math.PI,support:'market',marketFish:true});
+ hold('market-takeoff','Looking toward the harbour office',1.2,market,Math.PI,{support:'market',preparation:true,marketFish:true});
+ travel('office-flight','Flying to the harbour office',16,[market,[M.x,1.3,-47.7],[M.x,3,-49],[22,10,-51],[office.x,12,-48],[office.x,10,office.z],office],{startYaw:Math.PI,endYaw:Math.PI/2,startSupport:M.floor,endSupport:GULL_LIFE.office.top,marketFish:true});
+ hold('office','Finishing the fish on the harbour office',7,office,Math.PI/2,{support:'office-roof',swallow:'market'});
+ travel('home-flight','Returning to Sakura',18,[office,[office.x,12,office.z],[5,15,-44],[-8,15,-42],[homePoint.x,11,homePoint.z],homePoint],{startYaw:Math.PI/2,endYaw:homeYaw,startSupport:GULL_LIFE.office.top,endSupport:home.y});
+ let duration=0;for(const p of phases){p.from=duration;duration+=p.duration;p.to=duration;}
+ const tangent=new THREE.Vector3();
+ const peckAngle=Math.asin((H+.035-.025-.012)/.18),marketFishZ=marketStand.z+.14+.18*Math.cos(peckAngle);
+ function sample(elapsed,out={},waveTime=elapsed){
+  const time=elapsed<0?0:elapsed%duration,p=phases.find(p=>time<p.to)||phases.at(-1),t=THREE.MathUtils.clamp((time-p.from)/p.duration,0,1),u=gullEase(t);
+  out.position??=new THREE.Vector3();out.id=p.id;out.activity=p.activity;out.kind=p.kind;out.phase=t;out.time=time;out.duration=p.duration;out.support=p.support||null;out.preparation=p.preparation||false;out.walkDistance=p.kind==='walk'?p.length*u:0;out.spread=0;out.pitch=0;out.bank=0;out.crouch=0;out.headPitch=0;out.headYaw=0;out.bodyLean=0;out.headReach=0;out.hover=false;out.hoverRamp=null;out.seaFish=false;out.marketFish=false;out.swallow=null;out.fishContact=false;
+  if(p.curve){gullPointAt(p.curve,u,out.position);gullTangentAt(p.curve,u,tangent);const flat=Math.hypot(tangent.x,tangent.z),at=u*512,lo=Math.floor(at),yaw=THREE.MathUtils.lerp(p.headings[lo],p.headings[Math.min(512,lo+1)],at-lo);
+   out.yaw=p.startYaw===null?yaw:THREE.MathUtils.lerp(p.startYaw,yaw,gullEase(t/.13));if(p.endHeading!==null)out.yaw=THREE.MathUtils.lerp(out.yaw,p.endHeading,gullEase((t-.87)/.13));
+   if(p.kind==='flight'){const at=THREE.MathUtils.clamp(p.curve.getUtoTmapping(u),0,1)*(p.flightHeadings.length-1),lo=Math.floor(at);out.yaw=THREE.MathUtils.lerp(p.flightHeadings[lo],p.flightHeadings[Math.min(lo+1,p.flightHeadings.length-1)],gullEase(at-lo));}
+   out.pitch=p.kind==='flight'?-Math.atan2(tangent.y,flat)*.8*gullEase(t/.1)*(1-gullEase((t-.9)/.1)):0;
+   out.spread=p.kind==='flight'?1:0;
+   if(p.startSupport!==null&&(p.takeoffClear===null||u<p.takeoffClear))out.spread*=gullEase((out.position.y-p.startSupport-H)/GULL_LIFE.wingClearance);
+   if(p.endSupport!==null&&(p.landingClear===null||u>p.landingClear))out.spread*=gullEase((out.position.y-p.endSupport-H)/GULL_LIFE.wingClearance);
+   out.seaFish=!!p.seaFish;out.marketFish=!!p.marketFish;
+  }else if(p.kind==='dive'){
+   const half=t<.5?p.down:p.up,v=t<.5?t*2:t*2-1;half.getPoint(v,out.position);out.yaw=0;
+   const influence=Math.sin(Math.PI*t)**4,water=waveHeight(p.seaX,p.seaZ,waveTime);
+   out.position.y+=(water-SEA_LEVEL)*influence;out.pitch=p.divePitch*influence;out.spread=1;out.seaFish=t>=.5;out.fishContact=Math.abs(t-.5)<1e-8;
+  }else{out.position.copy(p.point);out.yaw=p.yaw;
+   out.marketFish=!!p.marketFish;
+   if(p.preparation){out.crouch=.025*Math.sin(Math.PI*t)**2;out.headYaw=.18*Math.sin(Math.PI*t);}
+   if(p.peck){const w=gullEase((t-.16)/.18)*(1-gullEase((t-.54)/.2));out.headPitch=peckAngle*w;out.crouch=.025*w;out.marketFish=t>=.5;out.fishContact=Math.abs(t-.5)<1e-8;}
+   if(p.swallow){out.swallow=p.swallow;const w=gullEase(t/.18)*(1-gullEase((t-.38)/.22));out.headPitch=-.45*w;out.seaFish=p.swallow==='sea'&&t<.5;out.marketFish=p.swallow==='market'&&t<.5;}
+  }
+  if(p.kind==='walk')out.position.y=groundHeight(out.position.x,out.position.z)+H;
+  if(p.support==='market')out.position.y=AUCTION_FLOOR+H;
+  if(p.id==='sea-catch')out.activity=t<.5?'Diving for a fish':'A fish in the bill';
+  out.foodAt={sea:[seaX,waveHeight(seaX,seaZ,waveTime)+.02,seaZ],market:[marketStand.x,AUCTION_FLOOR+.012,marketFishZ]};
+  return out;
+ }
+ return {phases,duration,home:homePoint,homeYaw,seaCatch:catchPoint,marketStand,sample};
+}

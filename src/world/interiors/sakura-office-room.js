@@ -4,6 +4,7 @@ import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import {SAKURA_STAIR_PASSAGE,buildSakuraStairHead} from './sakura-stairs.js';
 import {buildSakuraOfficeDressing} from './sakura-office-dressing.js';
 import {buildTradePosters,buildSakuraHallStock} from './sakura-trade-posters.js';
+import {SAKURA_UPPER_STRUCTURE} from '../sakura-roof-layout.js';
 
 /**
  * Sakura's upper floor, in the office's own frame: x along the frontage (+x the harbour side, south), z from the back
@@ -68,7 +69,7 @@ export const SAKURA_UPSTAIRS=Object.freeze({
  ]),
 });
 
-export const SAKURA_OFFICE=Object.freeze({width:12.8,depth:11,floor:4.01,front:4.55,harbourX:6.4,
+export const SAKURA_OFFICE=Object.freeze({...SAKURA_UPPER_STRUCTURE,front:4.55,harbourX:6.4,
  desk:SAKURA_UPSTAIRS.items[0].at,deskStand:[4.45,0,2.2],
  townWindow:[(SAKURA_UPSTAIRS.windows.town.x0+SAKURA_UPSTAIRS.windows.town.x1)/2,0,4.55],
  harbourWindow:[6.4,0,(SAKURA_UPSTAIRS.windows.harbour.z0+SAKURA_UPSTAIRS.windows.harbour.z1)/2]});

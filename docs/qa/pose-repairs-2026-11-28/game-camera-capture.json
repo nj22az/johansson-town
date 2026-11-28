@@ -1,0 +1,32 @@
+{
+  "runId": "pose-repairs-20261128-r2",
+  "mode": "desktop",
+  "state": null,
+  "requestedState": null,
+  "appliedState": null,
+  "generator": "Recorded, unpaused shared game avatar/animator/ink pipeline frame and measured PNG pixels; isolated rig review, no active-gameplay hook claim.",
+  "viewport": {
+    "width": 800,
+    "height": 640
+  },
+  "canvas": {
+    "width": 800,
+    "height": 560
+  },
+  "captureScale": 0.5,
+  "screenshotPath": "docs/qa/pose-repairs-2026-11-28/game-camera-frame.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 2.4666626202790276,
+      "uniqueQuantizedColors": 83,
+      "dominantColorFraction": 0.5434196428571428
+    }
+  },
+  "motionCase": "carry-thuan-game-camera",
+  "simulationTime": 0.7833333333333341,
+  "scope": "Desktop isolated rig frame at the game 65-degree,2.2m over-right-shoulder boom; parent owns full-world desktop/mobile integration."
+}

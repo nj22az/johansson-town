@@ -5,6 +5,9 @@ import {createFerryRun as createBusRun,FERRY} from '../src/world/ferry.js';
 import {OUTER_PIER} from '../src/world/layout.js';
 import {HARBOUR_LINE} from '../src/people/commuter-schedule.js';
 import {BUS_STATION} from '../src/world/bus-station.js';
+import {createFerryWalk} from '../src/world/ferry-walk.js';
+import {createGangwayWalker} from '../src/people/ferry-gangway.js';
+import {groundHeight,routeAt} from '../src/world/layout.js';
 
 /**
  * The boarding rule on its own, as schedules.js applies it: you go when a bus you
@@ -151,8 +154,8 @@ test('they walk out to the pier and go aboard the ferry, rather than ending at a
   paused:()=>false,collides,getObserverPosition:()=>player.position});
 
  // On the island the service is the ferry at the outer pier, boarded by its gangway.
- const bus=built.ferry,door=bus.door;
- let walkedUp=false,stepped=false,inside=false,gone=false,stood=null;
+ const bus=built.ferry,door=bus.door,walk=createFerryWalk(bus),gangway=createGangwayWalker(bus,{radius:.32});
+ let walkedUp=false,stepped=false,inside=false,onGangway=false,gone=false,stood=null;
  for(let m=1240;m<1345;m+=1/60){
   bus.update(1/60,m,g.visible&&g.userData.place==='bus'&&g.position.z>20);
   ai.update(1/60,m,false);
@@ -160,15 +163,19 @@ test('they walk out to the pier and go aboard the ferry, rather than ending at a
   if(g.visible&&Math.hypot(g.position.x-door[0],g.position.z-door[1])<.9)walkedUp=true;
   if(g.userData.boarding){
    stepped=true;
-   // The step in is scripted rather than walked: the inside of a bus is inside the
-   // bus's own collider, and the walker will not take a step into one.
    assert.equal(g.userData.usingTownObject,true,'Boarding leaves the walker in charge of her');
+   walk.update();const floor=walk.floorAt(g.position.x,g.position.z,g.position.y,.001),foot=new THREE.Vector3(...gangway.access().foot);
+   assert.ok(floor||Math.hypot(g.position.x-foot.x,g.position.z-foot.z)<=.35001&&routeAt(g.position.x,g.position.z,.32)&&Math.abs(g.position.y-groundHeight(g.position.x,g.position.z))<.001,'every boarding step has a drawn deck, gangway or shore exactly below its soles');
+   assert.equal(walk.blocked(g.position.x,g.position.y,g.position.z,.32),false,'the complete standing body clears the rails and ship');
+   onGangway||=floor?.floor.part==='gangway';inside||=floor?.floor.part==='ship';
   }
-  if(stepped&&g.visible&&collides(g.position.x,g.position.z,.2))inside=true;
-  if(!g.visible&&g.userData.place==='away')gone=true;
+  if(!gone&&!g.visible&&g.userData.place==='away'){
+   assert.ok(g.position.distanceTo(new THREE.Vector3(...gangway.access().deck))<.001,'the passenger is recorded aboard only after completing the gangway');gone=true;
+  }
  }
  assert.ok(walkedUp,'She never reached the ferry\u2019s gangway');
  assert.ok(stepped,'She never got on: she was written off at the kerb instead');
+ assert.ok(onGangway,'She never physically walked the supported gangway');
  assert.ok(inside,'She was taken off the pier before she was aboard');
  assert.ok(gone,'She went aboard and stayed on the pier');
 

@@ -1,0 +1,38 @@
+{
+  "committedHead": "dcfc333b053fa497fa56a76f019467fc011dd054",
+  "beforeFailureCount": 1010,
+  "afterFailureCount": 1009,
+  "measuredFailureCount": 1009,
+  "added": [],
+  "removed": [
+    [
+      "HideFace",
+      "twins",
+      "Johansson"
+    ]
+  ],
+  "strictSubset": true,
+  "generatedBaselineExactlyMatchesFullReport": true,
+  "allRemovedProvenPass": true,
+  "bodiesUnchanged": true,
+  "fpsUnchanged": true,
+  "exclusionsUnchanged": true,
+  "fullAuditMoves": 155,
+  "fullAuditSha256": "c6eeefd3e1baca3c9994be6fd459ea5d93f6fe299568b722b8638eb53ada4327",
+  "baselineBeforeSha256": "b62911a50c5f303369543354d80a90a478f1de167641613f5295684a726f5757",
+  "baselineAfterSha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+  "demonstrated": [
+    {
+      "move": "HideFace",
+      "check": "twins",
+      "body": "Johansson",
+      "result": {
+        "result": "pass",
+        "lag": 0,
+        "difference": 0.181,
+        "atZero": 0.181,
+        "why": ""
+      }
+    }
+  ]
+}

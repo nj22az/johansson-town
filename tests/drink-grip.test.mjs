@@ -9,6 +9,7 @@ import {buildAvatar,HAND,MITTEN} from '../src/avatars/build.js';
 import {createAvatarAnimator} from '../src/avatars/animate.js';
 import {createAvatarActor,updateAvatarActor} from '../src/avatars/actors.js';
 import {fitAvatarHeldProp} from '../src/avatars/consume.js';
+import {wristExcess} from '../src/avatars/drink-can.js';
 import {createDrinkProp,disposeServing} from '../src/people/izakaya-beer.js';
 import {faceLayout} from '../src/avatars/face.js';
 import {shapeHeadPoint} from '../src/avatars/head-profile.js';
@@ -56,7 +57,8 @@ function check(a,prop,skin,label,sip){
  // side, as far toward it for its thickness)
  const thumb=prop.worldToLocal(tip),palm=prop.worldToLocal(a.bones.handR.localToWorld(new THREE.Vector3(...HAND.middle).multiplyScalar(a.measure.hand)));
  assert.ok(thumb.x<palm.x-a.measure.hand*.1*HAND.half[0]/MITTEN.half[0],label+' thumb wraps towards the vessel');
- if(sip)assert.ok(prop.localToWorld(new THREE.Vector3(0,prop.userData.rimHeight,0)).distanceTo(lips(a))<.015,label+' rim reaches lips');
+ if(sip){assert.ok(prop.localToWorld(new THREE.Vector3(0,prop.userData.rimHeight,0)).distanceTo(lips(a))<.015,label+' rim reaches lips');
+  assert.ok(wristExcess(a.bones.handR.quaternion,'R')<.05,label+' wrist stays within its anatomical bounds');}
 }
 test('every named character grips every drink with the visible hand throughout seated and standing sips',()=>{
  for(const name of names){

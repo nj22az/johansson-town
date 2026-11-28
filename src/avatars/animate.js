@@ -2,12 +2,13 @@ import * as THREE from '../../vendor/three.module.js';
 import {poseAvatarOnBicycle} from './bicycle-pose.js';
 import {bicycleRiderFit} from '../world/bicycle-fit.js';
 import {seeded} from './recipe.js';
-import {consumptionPhase,poseAvatarConsumption,drinkHeadTilt,heldGrip} from './consume.js';
-import {CAN_PARTS,playCanDrink,canEvents,levelWeights} from './drink-can.js';
+import {consumptionPhase,poseAvatarConsumption,drinkHeadTilt,heldGrip,canSocket} from './consume.js';
+import {CAN_PARTS,playCanDrink,restCan,canEvents,levelWeights,forgetWays,holdWrist} from './drink-can.js';
 import {beerMotion,beerStyleOf,playBeerDrink,restBeer,restTurn,beerFace,beerHand,BEER_HELD,beerPlan,beerPlanAt} from './drink-beer.js';
 import {tearTab,pocketTab} from './open-can.js';
 import {bodyLanguage,CONVERSATION_BIG} from './body-language.js';
 import {createFootGrounder,createLieGrounder,createSoleFinder} from './foot-ground.js';
+import {createSurfaceFootGrounder} from './surface-foot-ground.js';
 import {FUN_POSES,STILL_AT} from './fun-poses.js';
 import {PAIR_POSES,PAIR_ROLES,fitPair,solveRole,playPair,placePair} from './pair-poses.js';
 export {FUN_POSES,STILL_AT,PAIR_POSES,playPair,placePair,fitPair};
@@ -201,6 +202,9 @@ const SEAT_SETTLE=.3;
 /** The right arm and the head, as consume.js poses them for a bite or a sip: eased in from where the animator had them and
  *  out back to it (at `CONSUME_RATE`, a critically damped follow), never there in a frame. */
 const CONSUME_JOINTS=Object.freeze(['shoulderR','elbowR','handR','head']),CONSUME_RATE=9;
+/** A keyed drink hands its actual upper-body pose to the next sip, or back to the ordinary pose, over a quiet eased beat. */
+const HANDOFF=.35,HANDOFF_RELEASE=1,HANDOFF_JOINTS=Object.freeze(['spine','chest','neck','head','shoulderL','elbowL','handL','shoulderR','elbowR','handR']);
+const DRINK_HOLD_ACTIONS=new Set(['Sit','Stand','Idle','Talk','Listen']);
 /** Face down, how far the head is raised (radians, neck and head together) so its cheek, the widest thing on
  *  them, rests on the ground beside the chest rather than holding it up off it. */
 const PRONE_LIFT=m=>Math.asin(THREE.MathUtils.clamp((m.Rh*m.headSX*1.04-m.depth/2)/(m.headCentre-m.neckY),0,.9));
@@ -317,7 +321,9 @@ const REACH=Object.freeze({
  // little under a shoulder's width apart, palms up, their tops at the load's underside (CARRY.under above the floor, in the
  // move's own stance: the knees bent, the back straight and leaning in a little). CarryLegs: the same under his legs.
  CarryFurniture:{pose:m=>carryJoints(m),R:{under:m=>[-CARRY.spread*m.k,CARRY.under+CARRY.flank,m.depth/2+CARRY.reach*m.k],level:true,seed:[-.35,.1,.05,-1.4,0],hand:[-.7,0,0]}},
- CarryLegs:{pose:m=>carryJoints(m),seedFrom:'CarryFurniture',R:{under:m=>[-CARRY.legSpread*m.k,CARRY.legs,m.depth/2+CARRY.reach*m.k],level:true,seed:[-.35,.1,.05,-1.4,0],hand:[-.7,0,0]}},
+ // The fingers rise into the supported knees, with the wrists and the thicker forearms below them. The elbows brace beside
+ // the shoulders, clear of the carrier's own torso. Flat hands with level forearms cut through the undersides of his thighs.
+ CarryLegs:{pose:m=>carryJoints(m),seedFrom:'CarryFurniture',R:{under:m=>[-CARRY.legSpread*m.k,CARRY.legs,m.depth/2+CARRY.reach*m.k],elbow:m=>[-(m.shoulderX+m.armR*.4),CARRY.legs-m.hand*.7-m.fore*.23,m.depth/2],slope:.23,palm:[0,1,-.75],fingers:[0,.75,1],clampWrist:true,seed:[-.35,.1,.05,-1.4,0],hand:[-.7,0,0]}},
  // Carried stiff as a plank, both mittens laid on his belly, side by side (CarriedPlank).
  PlankHands:{pose:()=>({}),R:{touch:true,rest:true,on:['spine',(m,v)=>onFront(m,v,-1,PLANK.hands,-.4)],elbow:m=>[-(m.width/2+m.armR*.4),m.hipY+m.torso*.42,m.depth*.25],seed:[-.35,.3,.1,-1.6,0],hand:[.2,-1.07,0]}},
  // Reading the paper held open low over the lap, the mittens at its outer edges (SitRead: SIT_READ).
@@ -361,7 +367,9 @@ function bentJoints(mode,outfit='afterbath'){
  * (`lean`). (`flank` measured again on him as he is drawn since the cast's bodies were redrawn in Blender, 26 November 2026:
  * his underside over the four mittens under his body stands 14.9 mm over CARRY.under on average, 6 mm more on one side than
  * the other, and at the 17 mm it was one mitten went 9 mm into his side. 15.5: at 15, CarryLegs' arms, solved from
- * CarryFurniture's, came out mirrored on Vy (the principles audit's twins).) CarryLegs is the same at CARRY.legs (`legSpread` apart), under his legs, which are thinner than his body. `stations`: where each carrier stands round him, from his hips along his length toward his head (`along`, metres),
+ * CarryFurniture's, came out mirrored on Vy (the principles audit's twins).) CarryLegs supports his thinner legs at CARRY.legs
+ * (`legSpread` apart): the forearms slope up to wrists below the palms, the fingers rising into the load. `stations`: where
+ * each carrier stands round him, from his hips along his length toward his head (`along`, metres),
  * on his left (+1) or right (-1) side, `out` from his middle, facing him; two on one side (shoulders and knees) and one on
  * the other (the waist), as two big heads cannot stand side by side over a short body.
  */
@@ -546,6 +554,10 @@ export const EMOTION_GESTURE=Object.freeze({happy:'Hop',laugh:'Laugh',sad:'Slump
 export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bowDepth=1,initialTime}={}){
  const {bones,measure:m}=avatar;
  const groundFeet=createFootGrounder(avatar),groundLying=createLieGrounder(avatar);
+ const surfaceFeet=createSurfaceFootGrounder(avatar);
+ // Private timing for optional terrain contact. A minimum over drawn shoe vertices can have a cusp when its owning
+ // vertex changes; the authored stride phase remains smooth and is the source of landing/overlap timing.
+ const surfaceGait={moving:false,phase:0,phaseRate:0,speed:0,stepSize:0,time:0,dt:0};
  const supportSeat=createSeatSupport(avatar),findUnderside=createUndersideFinder(avatar),findSoles=createSoleFinder(avatar);
  const style=bodyLanguage(avatar.recipe?.profile||{},avatar.recipe?.name);
  const pick=list=>list[Math.floor(random()*list.length)];
@@ -587,6 +599,10 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
  let beerCue=null,beerHeldNow=false;
  let gesture=null,blinkIn=1+Math.random()*3,blinkT=-1,talkT=0,talkOpen=0,glance=[0,0],glanceIn=2,lastExpression='neutral';
  const headRestPosition=bones.head.position.clone();
+ // A shrug raises the shoulder origins, not just the arms. Reaches are solved from these fixed rest places so a second
+ // play (or another reach while a shrug is easing out) cannot bake the last frame's elevation into its cached solution.
+ const shoulderRest=Object.fromEntries(['L','R'].map(side=>[side,bones['shoulder'+side].position.clone()]));
+ let shoulderLift=0,shoulderWanted=0;
  // ---- Hands on this body's own shape (REACH): worked out the first time each move is played, then kept.
  const reached=new Map();let volume=null;
  // ---- How far each hand is closed this frame (a move's fist or grab: closeHand), 0 resting; build.js grip.
@@ -614,6 +630,12 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
  const comedyMove=name=>!!name&&(PUSHED.has(name)||!!FUN_POSES[name]||!!PAIR_ROLES[name]||STORY_POSES.has(name));
  // ---- The bite or the sip (CONSUME_JOINTS): how far its pose is in, its speed, what was consumed, and the animator's pose under it.
  let consumeW=0,consumeV=0,consumeFood=false,consumeHad=false,consumeWas=false;const consumeSaved=CONSUME_JOINTS.map(()=>new THREE.Quaternion()),headSaved=new THREE.Vector3(),consumeArm=[new THREE.Quaternion(),new THREE.Quaternion()];
+ let ownArmLast=false,genericDrinkLast=false,lastDrinkProp=null,handoffT=-1,handoffConsuming=false;
+ const handoffFrom=HANDOFF_JOINTS.map(j=>bones[j].quaternion.clone()),handoffLast=handoffFrom.map(q=>q.clone()),handoffHead=new THREE.Vector3(),handoffHeadLast=bones.head.position.clone(),handoffShoulder=new THREE.Vector3(),handoffShoulderLast=bones.shoulderR.position.clone(),consumeShoulderSaved=new THREE.Vector3();
+ // A can already held at rest supplies the actual under-pose of its existing keyed blend. This is not another clock.
+ let canUnderGesture=null,canUnderProp=null,canUnderRested=false,canRestProp=null;
+ const canUnder=HANDOFF_JOINTS.map(j=>bones[j].quaternion.clone()),canUnderHead=new THREE.Vector3(),canUnderShoulder=new THREE.Vector3(),canUnderRight={position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),elbow:new THREE.Vector3(),grasp:new THREE.Vector3()};
+ const canRest=canUnder.map(q=>q.clone()),canRestHead=new THREE.Vector3(),canRestShoulder=new THREE.Vector3(),canRestRight={position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),elbow:new THREE.Vector3()};
  const _q=[0,1,2,3].map(()=>new THREE.Quaternion()),_eu=new THREE.Euler(),_p=[0,1,2,3,4].map(()=>new THREE.Vector3());
  function reachFor(name,dynamic=null){
   if(reached.has(name)){const r=reached.get(name);if(r.R)solvedNow.R=true;if(r.L)solvedNow.L=true;return r;}
@@ -668,7 +690,8 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    // for a partner's collar stays an arm reaching forward, never one windmilled up over the head to come down on it)
    const bounds=want.bounds?want.bounds.map((b,i)=>b&&sg<0&&(i===1||i===2||i===4)?[-b[1],-b[0]]:b):null;
    // (tip: the end of the mitten goes to the place, not its middle: a lever pushed with the fingers' end)
-   const sh=bones['shoulder'+side].position,el=bones['elbow'+side].position,wr=bones['hand'+side].position,mit=new THREE.Vector3(0,m.hand*(want.tip?H.end:H.middle[1]),0);
+   const sh=shoulderRest[side].clone();sh.y+=(spec.shoulderLift||0)*k;
+   const el=bones['elbow'+side].position,wr=bones['hand'+side].position,mit=new THREE.Vector3(0,m.hand*(want.tip?H.end:H.middle[1]),0);
    // things fixed round the body to keep clear of (a wall, a cabinet, the pole a body hugs): boxes in the body's frame (or a
    // function of the body's measures giving them), each point of the forearm and the mitten at least `clear` outside them
    const box=r=>(typeof want.avoid==='function'?want.avoid(m,avatar):want.avoid||[]).map(b=>new THREE.Box3(new THREE.Vector3(...b.min),new THREE.Vector3(...b.max)).expandByScalar((b.clear??.012*k)+r)),_r=new THREE.Vector3();
@@ -713,8 +736,9 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
      _d.copy(M).sub(target);_d.addScaledVector(upC,-_d.dot(upC));c=(_d.lengthSq()+(top-targetUp)**2)*100/(k*k);
     }else c=M.distanceToSquared(target)*100/(k*k);
     if(elbowAt)c+=E.distanceToSquared(elbowAt)*10/(k*k);
-    // (level: the forearm level, from the elbow to the wrist: under a load, so it passes below what lies on the load's sides)
-    if(want.level){const u=_d.copy(W).sub(E).normalize().dot(upC);c+=u*u*8;}
+    // (level, or slope: the forearm's upward fraction from elbow to wrist; a sloping support keeps its thicker wrist end
+    // below the fingers that carry a load)
+    if(want.level||want.slope!==undefined){const u=_d.copy(W).sub(E).normalize().dot(upC);c+=(u-(want.slope||0))**2*8;}
     // (upper: the upper arm out of the head and the things round the body too, for an arm raised beside the head)
     if(want.upper)for(let i=1;i<=4;i++){const p=_p[3].copy(sh).lerp(E,i/4),r=headR(p),near=hairAt(p)+m.armR*1.2/m.Rh;if(r<near)c+=(near-r)**2*60;
      if(armBoxes.length){const b=inBox(p,armBoxes);if(b>0)c+=((b+.004*k)/k)**2*2000;}
@@ -816,7 +840,9 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    if(want.multiStart){for(const candidate of [[-.7,-.45,.4,-1.3,0],[-.7,.45,-.4,-1.3,0],[-1.6,-.3,-.3,-1,.2],[0,0,-.3,-1,0]]){const probe=solve([...candidate,...[0,0,0].slice(0,wrists)]);if(cost(probe)<cost(x))x=probe;}}
    // (the arm's angles, and the hand's turn with the wrist's bend on it, in the right arm's terms)
    const finish=x=>{const xr=mirror(x),h=wrists?mirror(hand):want.hand||[0,0,0];
-    out[side]=xr.slice(0,5);out['hand'+side]=wrists?[h[0]+xr[5],h[1]+xr[7],h[2]+xr[6]]:want.hand||null;};
+    out[side]=xr.slice(0,5);out['hand'+side]=wrists?[h[0]+xr[5],h[1]+xr[7],h[2]+xr[6]]:want.hand||null;
+    // A supporting wrist keeps its anatomical limits even at the solver's final numerical step.
+    if(wrists&&want.clampWrist)out['hand'+side]=out['hand'+side].map((v,i)=>THREE.MathUtils.clamp(v,...PALM.wrist[i]));};
    // (a side that is the other's mirror ends as its mirror: each arm is solved on its own, and an arm just long enough can
    // find two places, an elder's one hand on the top of the thigh and the other down its outer side; each is tried from
    // the other's, and the better of the two kept for both. `mirror` takes either arm's terms to the other's.)
@@ -952,13 +978,13 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   const trunk=WIND_TRUNK.has(g.name);
   if(!WIND_ON.has(g.name)&&!trunk||PAIR_ROLES[g.name]||g.ramp!==undefined||seated)return;
   JOINTS.forEach((j,i)=>{windBase[i*3]=target[j].x;windBase[i*3+1]=target[j].y;windBase[i*3+2]=target[j].z;});
-  const hands={L:handWish.L,R:handWish.R},solved={...solvedNow},pins={...pinWish},t0=g.t,span=Math.min(g.d===Infinity?WIND.within:g.d/2,WIND.within);
+  const hands={L:handWish.L,R:handWish.R},solved={...solvedNow},pins={...pinWish},shrug=shoulderWanted,t0=g.t,span=Math.min(g.d===Infinity?WIND.within:g.d/2,WIND.within);
   let far=0,contact=false;const tries=[];
   for(let k=1;k<=WIND.tries;k++){g.t=span*k/WIND.tries;solvedNow.L=solvedNow.R=false;applyGesture(g,s,seated);contact||=solvedNow.L||solvedNow.R;
    let n=0;JOINTS.forEach((j,i)=>{const T=target[j];if(!LEG_SET.has(j))n+=(T.x-windBase[i*3])**2+(T.y-windBase[i*3+1])**2+(T.z-windBase[i*3+2])**2;
     windTry[i*3]=T.x;windTry[i*3+1]=T.y;windTry[i*3+2]=T.z;T.set(windBase[i*3],windBase[i*3+1],windBase[i*3+2]);});
    tries.push([g.t,Math.sqrt(n),windTry.slice()]);far=Math.max(far,Math.sqrt(n));}
-  g.t=t0;handWish.L=hands.L;handWish.R=hands.R;Object.assign(solvedNow,solved);Object.assign(pinWish,pins);
+  g.t=t0;handWish.L=hands.L;handWish.R=hands.R;Object.assign(solvedNow,solved);Object.assign(pinWish,pins);shoulderWanted=shrug;
   if(contact||far<WIND.least)return;
   if(trunk){windTrunk(g,tries);return;}
   const best=tries.find(([,n])=>n>=.9*far),A=best[0];
@@ -1179,8 +1205,23 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   *  @param {boolean} [hold] also stretch a timed move to `seconds` (a Point held through a line: in and out at its own pace). */
  function play(name,seconds,hold){
   if(!(name in GESTURES))return false;
+  const idleCan=(name==='DrinkCan'||name==='DrinkCanOpened')&&!consumption&&!ownArmLast&&lastDrinkProp?.userData?.drinkKind==='can';
   if(gesture&&gesture.t<gesture.d)cut=true;
-  gesture={name,t:0,d:(GESTURES[name]===Infinity||hold)&&seconds?seconds:GESTURES[name]};return true;
+  gesture={name,t:0,d:(GESTURES[name]===Infinity||hold)&&seconds?seconds:GESTURES[name]};
+  canUnderGesture=idleCan?gesture:null;canUnderProp=idleCan?lastDrinkProp:null;canUnderRested=false;
+  if(idleCan){
+   HANDOFF_JOINTS.forEach((j,i)=>canUnder[i].copy(bones[j].quaternion));canUnderHead.copy(bones.head.position);canUnderShoulder.copy(bones.shoulderR.position);
+   avatar.root.updateWorldMatrix(true,true);const frame=bones.shoulderR.parent;
+   // Carry the can's real axis at palm height. The unchanged socket keeps the palm on its surface; using that
+   // off-centre surface as the trajectory pivot made the can's base whip round the delayed hand turn.
+   const grip=lastDrinkProp.userData.grip;canUnderRight.grasp.set(0,grip?.height??.06,0);
+   canUnderRight.startPosition=null;
+   canUnderRight.position.copy(frame.worldToLocal(lastDrinkProp.localToWorld(canUnderRight.grasp.clone())));
+   canUnderRight.quaternion.copy(frame.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(bones.handR.getWorldQuaternion(new THREE.Quaternion())));
+   canUnderRight.elbow.copy(frame.worldToLocal(bones.elbowR.getWorldPosition(new THREE.Vector3())));
+   forgetWays(avatar);   // a new keyed play never inherits another play's discretionary elbow pole
+  }
+  return true;
  }
  /** A move of one's own choosing: loops are held for a few seconds, not for ever. */
  const flourish=name=>play(name,2.6+random()*1.4);
@@ -1201,6 +1242,9 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   *   the feet up in the air, swaying gently)
   */
  function update(dt,s={}){
+  // The adapter fitted the previous vessel after update(): start a transfer from that actual rendered wrist, not an earlier solve.
+  HANDOFF_JOINTS.forEach((j,i)=>handoffLast[i].copy(bones[j].quaternion));handoffHeadLast.copy(bones.head.position);handoffShoulderLast.copy(bones.shoulderR.position);avatar.drinkHandoff=false;
+  if(canUnderGesture!==gesture||canUnderProp!==s.heldProp)canUnderGesture=null;
   time+=dt;
   // Getting down onto the floor and up again take a moment, however the scene seats them (FLOOR_SIT.ease): seated on it
   // without a blend of the scene's own (chairBlend), they are eased onto it, and off it again when they stand (still at that
@@ -1212,13 +1256,18 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    if(floorEase>0&&(!onFloor||floorEase<1))s={...s,seated:true,seatHeight:floorSeat.seatHeight,floorHeight:floorSeat.floorHeight,chairBlend:floorEase};
   }else floorEase=0;
   const firstSeen=firstUpdate;firstUpdate=false;
-  const action=gesture?.name||s.pose||s.seat;avatar.setOpenHands?.(false);   // always mitten hands (the creator): never fingers, in any move
+  // The keyed can expires later in this update. Its idle owner must take that very frame, rather than leaving a one-frame
+  // ordinary-arm gap between the final keyed under-pose and the held can's next frame.
+  const canEnding=(gesture?.name==='DrinkCan'||gesture?.name==='DrinkCanOpened')&&gesture.t+dt>=gesture.d;
+  const action=(!canEnding&&gesture?.name)||s.pose||s.seat;avatar.setOpenHands?.(false);   // always mitten hands (the creator): never fingers, in any move
+  const beerHere=BEER_HELD&&!!beerMotion(s.heldProp)&&Array.isArray(s.drinkRest);
   const eating=['Eat','EatStanding','SitEat'].includes(action),drinking=['Drink','DrinkStanding','DrinkHip','SitDrink','SitDrinkHip','SitToast'].includes(action);
   if(eating||drinking){
    if(action!==lastConsume)consumeTime=0;
    consumeTime+=dt;
    const t=Number.isFinite(s.consumeElapsed)?s.consumeElapsed:gesture?gesture.t+dt:consumeTime%5;
-   consumption={...consumptionPhase(t),food:eating,elapsed:consumeTime,cycle:Math.floor(consumeTime/5)};
+   const heldDrink=drinking&&!avatar.pixar&&s.heldProp?.userData?.drinkKind!=='can'&&!beerHere;
+   consumption={...consumptionPhase(t,2.4,heldDrink),food:eating,elapsed:consumeTime,cycle:Math.floor(consumeTime/5)};
    // (eating or drinking already the first time they are seen: the bite or the drink is where it is, not on its way)
    if(firstSeen){consumeW=1;consumeV=0;}
   }else{consumption=null;consumeTime=0;}
@@ -1227,15 +1276,32 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   consumeWas=consumeHad;consumeHad=false;
   // (the bite's or the sip's pose, eased in and out; a can's sip is the drink's own, drink-can.js)
   // (a glass of beer at a counter, `drinkRest` where it stands, is drunk as animated: drink-beer.js; elsewhere the drink below)
-  const beerHere=BEER_HELD&&!!beerMotion(s.heldProp)&&Array.isArray(s.drinkRest);
   const canSip=!!consumption&&!avatar.pixar&&!consumption.food&&(s.heldProp?.userData?.drinkKind==='can'||beerHere);
+  const canGesture=!avatar.pixar&&(gesture?.name==='DrinkCan'||gesture?.name==='DrinkCanOpened')&&gesture.t+dt<gesture.d;
+  const genericHold=!avatar.pixar&&!canSip&&!canGesture&&!s.driving&&!s.riding&&!s.climbing&&!s.tool&&!s.umbrella&&!s.workHeld?.R
+   &&(!action||drinking||DRINK_HOLD_ACTIONS.has(action))&&s.heldProp?.userData?.consumable==='drink'&&!Array.isArray(s.drinkRest);
+  if(firstSeen&&genericHold){consumeW=1;consumeV=0;}
   // (a glass of beer drunk as animated owns the arm: the old drinking arm's targets are left out under it, drink-beer.js)
   beerHeldNow=canSip&&beerHere;
-  if(canSip){consumeW=consumeV=0;}else [consumeW,consumeV]=follow(consumeW,consumeV,consumption?1:0,CONSUME_RATE,dt);
+  if(canSip||canGesture){consumeW=consumeV=0;handoffT=-1;}
+  else{
+   const genericDrink=!!consumption&&!consumption.food;
+   const genericJoin=!firstSeen&&(genericDrinkLast!==genericDrink||(genericDrink||genericHold)&&lastDrinkProp!==s.heldProp||!genericDrink&&!genericHold&&lastDrinkProp!==null);
+   if(ownArmLast||genericJoin||handoffT>=0&&handoffConsuming!==!!consumption){
+    handoffT=0;handoffConsuming=!!consumption;HANDOFF_JOINTS.forEach((j,i)=>handoffFrom[i].copy(handoffLast[i]));handoffHead.copy(handoffHeadLast);handoffShoulder.copy(handoffShoulderLast);
+    forgetWays(avatar);   // the new owner chooses its own safe solved pole; the visible pose still eases from the actual source
+   }else if(handoffT>=0)handoffT+=dt;
+   if(handoffT>=(handoffConsuming?HANDOFF:HANDOFF_RELEASE))handoffT=-1;
+   // The new owner solves its whole authored pose; the separate actual-source curve below supplies its gradual entry.
+   // Never attenuate its lip contact again with the former can's zero-filled generic-consumption history.
+   if(handoffT>=0){consumeW=handoffConsuming||genericHold?1:0;consumeV=0;}
+   else [consumeW,consumeV]=follow(consumeW,consumeV,consumption||genericHold?1:0,CONSUME_RATE,dt);
+  }
   let targetRoot=0,targetHips=0,targetLean=0,seatSlide=0,onLap=null;floorSit=0;
   const chairBlend=Number.isFinite(s.chairBlend)?THREE.MathUtils.clamp(s.chairBlend,0,1):(s.seated?1:0);
   const onChair=chairBlend>0||s.seated;
   const speed=s.speed||0,moving=speed>.08&&!s.seated&&!s.riding;
+  Object.assign(surfaceGait,{moving:false,phase,phaseRate:0,speed,stepSize,time,dt});
   // Arms hang a little out from the body, the way a toy's do.
   set('shoulderL',0,0,.13+clear);set('shoulderR',0,0,-.13-clear);set('elbowL',-.12);set('elbowR',-.12);
   if(!moving){stepSize=0;stepSizeV=0;}   // (a walk starts from a standstill)
@@ -1313,6 +1379,7 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    phase+=(backing?-1:1)*speed/stride*Math.PI*2*dt*.5;
    // (the stride's size follows what the speed asks, eased: the scene's speed can fall to nothing in a tenth of a second)
    [stepSize,stepSizeV]=follow(stepSize,stepSizeV,(run?.95:Math.min(.62,.25+speed*.3))*Math.sqrt(G.stride)*(backing?.6:1),12,dt);
+   Object.assign(surfaceGait,{moving:true,phase,phaseRate:(backing?-1:1)*speed/stride*Math.PI,stepSize,running:!!run,backing,legLift:G.lift,toe:G.toe,sway:G.sway,swagger:G.swagger,filterRate:14});
    const A=stepSize,sp=Math.sin(phase),cp=Math.cos(phase);
    set('thighL',-sp*A,G.toe,0);set('thighR',sp*A,-G.toe,0);
    set('kneeL',(Math.max(0,Math.sin(phase-.9))*A*1.5+.05)*G.lift);set('kneeR',(Math.max(0,Math.sin(phase+Math.PI-.9))*A*1.5+.05)*G.lift);
@@ -1430,7 +1497,7 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   if(named&&!posed)posed={name:named,t:0,d:Infinity,ramp:0};
   if(posed){const on=posed.name===named;posed.ramp=THREE.MathUtils.clamp(posed.ramp+(on?dt:-dt)/(RAMP_TIME[posed.name]||.5),0,1);posed.t+=dt;
    if(!on&&posed.ramp===0)posed=named?{name:named,t:0,d:Infinity,ramp:0}:null;}
-  wrap=0;reading=0;basketWanted=false;plankWanted=0;
+  wrap=0;reading=0;basketWanted=false;plankWanted=0;shoulderWanted=0;
   const crabbing=gesture?.name==='CrabWalk'||posed?.name==='CrabWalk';
   if(crabbing){
    // which way he is moved (along his own left, the body's +x), unless the scene says (s.crab)
@@ -1554,8 +1621,11 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   avatar.root.position.y=rootY+(s.seated||s.riding?0:(s.floorHeight||0))+(jumpLift!==null?jumpBase-(jumpHips===null?0:m.hipY+hipsY-jumpHips):0);
   bones.hips.position.y=m.hipY+(s.riding?0:hipsY);
   bones.head.position.copy(headRestPosition);
+  // The same eased envelope as the arms, with their time filter: a released or interrupted shrug settles home smoothly.
+  shoulderLift+=(shoulderWanted-shoulderLift)*k;
+  for(const side of ['L','R']){bones['shoulder'+side].position.copy(shoulderRest[side]);bones['shoulder'+side].position.y+=shoulderLift;}
   if(s.riding)poseAvatarOnBicycle(avatar,s.ridePhase||0,s.bicycleFit||bicycleRiderFit(m));
-  else if(beerHeldNow){
+  else if(beerHeldNow||canGesture){
    // (a resident's glass of beer at a counter: played once the body is set on its seat, below, so the glass on the counter and
    // the rim on the lip are where that leaves them; the drinking arm below is left out)
   }
@@ -1564,22 +1634,31 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    const t=Number.isFinite(s.consumeElapsed)?s.consumeElapsed:gesture?gesture.t:consumeTime%5,[a,b]=CAN_PARTS.sip;
    canCue={...playCanDrink(avatar,s.heldProp,a+Math.min(b-a,t*(b-a)/2.4),1),w:1};
   }
-  else if(consumption||consumeW>.001||sample(time-LAG*(1+lead)*drag,JOINTS.length*3+2)>.001){
+  else if(!(handoffT>=0&&!handoffConsuming&&!genericHold)&&(consumption||genericHold||consumeW>.001||sample(time-LAG*(1+lead)*drag,JOINTS.length*3+2)>.001)){
    // (eased in from where the animator had the arm and the head, and out back to it after: consumeW)
-   const C=consumption||{lift:0,food:consumeFood};consumeFood=C.food;
-   CONSUME_JOINTS.forEach((j,i)=>consumeSaved[i].copy(bones[j].quaternion));headSaved.copy(bones.head.position);
+   const C=consumption||{lift:0,food:genericHold?false:consumeFood};consumeFood=C.food;
+   CONSUME_JOINTS.forEach((j,i)=>consumeSaved[i].copy(bones[j].quaternion));headSaved.copy(bones.head.position);consumeShoulderSaved.copy(bones.shoulderR.position);
    // (the arm's reach starts from where it left the arm last frame, so its twist goes on from there: from the animator's arm
    // hanging down to a hand at the mouth was nearly a half turn, and the forearm's twist flipped as the hand came up)
    if(consumeWas){bones.shoulderR.quaternion.copy(consumeArm[0]);bones.elbowR.quaternion.copy(consumeArm[1]);bones.shoulderR.updateMatrixWorld(true);}
    bones.head.rotation.x+=drinkHeadTilt(s.heldProp,C.lift,C.food);
-   poseAvatarConsumption(avatar,C.lift,C.food,s.heldProp);consumeArm[0].copy(bones.shoulderR.quaternion);consumeArm[1].copy(bones.elbowR.quaternion);consumeHad=true;
+   if(genericHold&&s.heldProp?.userData?.drinkKind==='can')restCan(avatar,s.heldProp);
+   else poseAvatarConsumption(avatar,C.lift,C.food,s.heldProp,C.food?null:C.arc,C.food?0:C.prepare);
+   consumeArm[0].copy(bones.shoulderR.quaternion);consumeArm[1].copy(bones.elbowR.quaternion);consumeHad=true;
+   if(genericHold&&s.heldProp?.userData?.drinkKind==='can'){
+    // The real idle owner's solved target, before an interrupted release is blended from its displayed source.
+    // The keyed layer may use it as its exit base once it fully owns the body; it must not return to a cached sip.
+    canRestProp=s.heldProp;HANDOFF_JOINTS.forEach((j,i)=>canRest[i].copy(bones[j].quaternion));canRestHead.copy(bones.head.position);canRestShoulder.copy(bones.shoulderR.position);
+    avatar.root.updateWorldMatrix(true,true);const frame=bones.shoulderR.parent,S=canSocket(m,s.heldProp),point=new THREE.Vector3(0,s.heldProp.userData.grip?.height??.06,0).applyQuaternion(S.quaternion).add(S.position);
+    canRestRight.position.copy(frame.worldToLocal(bones.handR.localToWorld(point)));canRestRight.quaternion.copy(frame.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(bones.handR.getWorldQuaternion(new THREE.Quaternion())));canRestRight.elbow.copy(frame.worldToLocal(bones.elbowR.getWorldPosition(new THREE.Vector3())));
+   }
    // (the hand a level behind the arm, but on the way back to hands in the pockets only half a level, and behind the back a
    // quarter: with the whole of it the arm is down by the side while the forearm is still bent for the mouth, and the hand or
    // the forearm goes into the hip or the back (tests/stance-release.test.mjs). The overlap gives way to the body, as it does
    // to what a hand holds.)
    const handLag=!consumption&&stanceHere?(stanceCarry==='behind'?.25:.5):1,lagged=lv=>sample(time-(lv?LAG*lead*drag:0)-(lv>1?handLag*LAG*drag:0),JOINTS.length*3+2);
-   if(consumeW<.999||lagged(2)<.999){CONSUME_JOINTS.forEach((j,i)=>{const w=lagged(DRAG_LEVEL[JOINTS.indexOf(j)]);bones[j].quaternion.copy(consumeSaved[i].slerp(bones[j].quaternion,w));});
-    bones.head.position.lerpVectors(headSaved,bones.head.position,lagged(1));bones.head.parent.updateMatrixWorld(true);}
+   if(handoffT<0&&(consumeW<.999||lagged(2)<.999)){CONSUME_JOINTS.forEach((j,i)=>{const w=lagged(DRAG_LEVEL[JOINTS.indexOf(j)]);bones[j].quaternion.copy(consumeSaved[i].slerp(bones[j].quaternion,w));});
+    bones.head.position.lerpVectors(headSaved,bones.head.position,lagged(1));bones.shoulderR.position.lerpVectors(consumeShoulderSaved,bones.shoulderR.position,lagged(1));bones.head.parent.updateMatrixWorld(true);}
   }
   // A can bought and drunk (actors.js drinkBought): the motion over the pose so far, blended in and out (the arm comes up
   // from where it hung to the can held at the waist, and goes back); the tab's moments as the motion has them.
@@ -1587,9 +1666,20 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   if(canPart){
    // (blended in level by level within the motion's still beat at its start, out level by level from the can settled at
    // his waist: drink-can.js levelWeights; the face and the hands' cues by the hands' level)
-   const t=canPart[0]+gesture.t,blend={in:gesture.t,out:gesture.d-gesture.t},w=levelWeights(blend)[2];
+   const t=canPart[0]+gesture.t,blend={in:gesture.t,out:gesture.d-gesture.t},weights=levelWeights(blend),w=weights[2];
+   if(canUnderGesture===gesture){
+    if(!canUnderRested&&weights.every(w=>w===1)&&canRestProp===s.heldProp){
+     // With every keyed level at one, the under-pose has exactly zero visible contribution. Replace only that latent
+     // base with the actual idle owner's rest, so the original fade-out ends holding the can rather than repeating a sip.
+     canUnder.forEach((q,i)=>q.copy(canRest[i]));canUnderHead.copy(canRestHead);canUnderShoulder.copy(canRestShoulder);for(const key of ['position','quaternion','elbow'])canUnderRight[key].copy(canRestRight[key]);canUnderRested=true;
+    }
+    // The authored weights start at zero. Their base must therefore be the fitted pose actually displayed before play,
+    // not the ordinary arm rebuilt above. At full weight the keyed performance/contacts are unchanged.
+    HANDOFF_JOINTS.forEach((j,i)=>bones[j].quaternion.copy(canUnder[i]));
+    bones.head.position.lerpVectors(canUnderHead,bones.head.position,weights[1]);bones.shoulderR.position.lerpVectors(canUnderShoulder,bones.shoulderR.position,weights[1]);avatar.root.updateMatrixWorld(true);
+   }
    if(canLast<0)canLast=canPart[0]-1e-6;
-   const cue=playCanDrink(avatar,s.heldProp,t,w,blend);
+   const cue=playCanDrink(avatar,s.heldProp,t,w,blend,canUnderGesture===gesture?canUnderRight:null);
    canCue={...cue,w};
    // (the tab's moments once this frame's pose is made: torn off where the hooked finger holds the ring now)
    for(const e of canEvents(canLast,t)){if(e==='tabOff')tearTab(s.heldProp,bones.handL);else if(e==='tabPocketed')pocketTab(s.heldProp);}
@@ -1613,6 +1703,9 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   avatar.seatLevel=null;
   // (the seat's edge soft while the body sits down or stands up, hardening over SEAT_SETTLE once it is still on it: seat-support.js)
   seatSoft=onChair&&chairBlend<1?1:Math.max(0,seatSoft-dt/SEAT_SETTLE);const seatSoftness=()=>smooth(seatSoft);
+  // These branches bypass standing contact entirely. Forget its internal support history while leaving their own
+  // pose untouched, so standing again cannot resume a stale plank/landing correction after a long inactive interval.
+  if(onChair||s.riding||s.sleeping||lie||plankWanted>0)surfaceFeet.reset();
   if(onChair&&!s.riding){
    // Keep sit/stand transitions continuous and use the actual clothing surface
    // as the contact point. Camera eye height never determines this support.
@@ -1631,7 +1724,12 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    avatar.seatLevel=chairBlend<1?null:(Number.isFinite(s.seatHeight)?s.seatHeight:.45)-avatar.root.position.y;
   }else if(!s.riding&&!s.sleeping&&!lie){
    avatar.pixar?.seat?.(0);
+   // The previous lying/carried pose restores this tilt below. Contact needs the current standing frame now,
+   // before measuring either sole; keep the legacy no-sampler pose order unchanged.
+   if(s.groundSample&&plankWanted===0&&(lyingTilt||plankTilt))avatar.root.rotation.x=0;
    groundFeet(s.floorHeight||0,jumpLift!==null?{lift:jumpLift}:{airborne:!!s.airborne||['Tackle','Cheer','Hop','Gasp'].includes(gesture?.name)||!!FUN_POSES[gesture?.name]?.airborne});
+   const offSurface=jumpLift!==null||!!s.airborne||kneel>0||plankWanted>0||['Tackle','Cheer','Hop','Gasp'].includes(gesture?.name)||!!FUN_POSES[gesture?.name]?.airborne;
+   surfaceFeet(dt,offSurface?{airborne:true}:s.groundSample?{...s,surfaceGait}:s);
    // Kneeling rests on the knees as well as the toes: nothing on the body (a boot's leg, a knee in thick cloth) goes
    // below the floor; whichever is lowest touches it.
    if(kneel>0){const up=groundLying(s.floorHeight||0);if(up>0)avatar.root.position.y+=up;}
@@ -1690,6 +1788,20 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   // (drinking a glass of beer: the eyes on it, shut on the draught, the breath out after, content: drink-beer.js beerFace)
   let beerLook=null;if(beerCue){const f=beerFace(beerCue,beerCue.style,face);blink=Math.max(blink,f.blink);talkOpen=Math.max(talkOpen,f.talk);if(['neutral','smile','content'].includes(face))face=f.expression;beerLook=f.look;}
   avatar.paintFace({expression:face,blink,talk:talkOpen,look:canCue&&canCue.look*canCue.w>.15?[0,1]:beerLook||s.look||(headToW>.5?[0,0]:null)||eyes||gestureEyes||(face==='thinking'?[1,-1]:glance)});
+  if(handoffT>=0){
+   const duration=handoffConsuming?HANDOFF:HANDOFF_RELEASE,w=smooth(handoffT/duration);
+   // The upper body/upper arm leads; the forearms and wrists follow seven game frames later. Both curves still reach
+   // their actual target at the end of the same transfer, before the authored contact at .4 s in the accelerated fixture.
+   HANDOFF_JOINTS.forEach((j,i)=>{const lag=DRAG_LEVEL[JOINTS.indexOf(j)]===2?LAG:0,blend=smooth((handoffT-lag)/(duration-lag));bones[j].quaternion.slerp(handoffFrom[i],1-blend);});
+   bones.head.position.lerpVectors(handoffHead,bones.head.position,w);bones.shoulderR.position.lerpVectors(handoffShoulder,bones.shoulderR.position,w);avatar.root.updateMatrixWorld(true);
+   // Quaternion blends need not stay inside a joint's Euler limits. Keep the actual wrist inside the same bounds,
+   // after the exact first source frame; the post-update vessel fitter follows this hand instead of undoing it.
+   if(handoffT>0)for(const side of ['L','R'])holdWrist(bones['hand'+side].quaternion,side);
+  }
+  // The post-update vessel fitter must keep this hand's eased turn and fit the new vessel into its actual socket.
+  ownArmLast=!!(canCue?.w>0||beerHeldNow);
+  genericDrinkLast=!!consumption&&!consumption.food&&!ownArmLast;lastDrinkProp=genericDrinkLast||genericHold?s.heldProp:null;
+  avatar.drinkHandoff=genericDrinkLast||!!genericHold||handoffT>=0&&!consumption?.food;
  }
 
  /**
@@ -2234,7 +2346,7 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    }
    // (a toast on a Pixar body: the glass raised in front of the face with the elbow bent, not a straight arm overhead)
    // (from where the arm was: its constant turn out, set at once, stepped in a frame)
-   case 'SitToast':if(avatar.pixar){set('shoulderR',-1.35*q,.45*q,-.15*q);set('elbowR',-1.3*q);}else{toward('shoulderR',-1.9,0,-.2,inOut(t,d,.35));toward('elbowR',-.6,0,0,inOut(t,d,.35));}add('head',-.15*q);break;
+   case 'SitToast':if(avatar.pixar){set('shoulderR',-1.35*q,.45*q,-.15*q);set('elbowR',-1.3*q);}else{toward('shoulderR',-1.9,0,-.2,inOut(t,d,.35));toward('elbowR',-.6,0,0,inOut(t,d,.35));}add('head',-.15*inOut(t,d,.35));break;
    case 'SitDrink':{const lift=Math.max(0,Math.sin(t*2.6))**2;drinkArm(lift,inOut(t,d,.35));break;}
    // Playful poses for photos: struck, held while the move lasts, and kept alive with a
    // little bounce. The head is big and the arms short, so every hand stays at or
@@ -2437,7 +2549,12 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    // Under a man carried like a plank (CarriedPlank), the mittens' tops at his underside: CarryFurniture under his body,
    // CarryLegs under his legs (CARRY). It walks: the step goes on under the arms.
    case 'CarryFurniture':case 'CarryLegs':{const A=reachFor(g.name),J=carryJoints(),strain=Math.sin(t*17)*.004;
-    armTo('R',[A.R[0]+strain,...A.R.slice(1)],w,A.handR);armTo('L',[A.L[0]-strain,...A.L.slice(1)],w,A.handL);toward('chest',...J.chest,w);add('head',.06*w);
+    // The right hand takes the weight first; the left follows 0.1 s (six game frames) later into the same secure hold.
+    const left=g.name==='CarryLegs'?Math.min(w,smooth((t-.1)/.5)):w;
+    armTo('R',[A.R[0]+strain,...A.R.slice(1)],w,A.handR);armTo('L',[A.L[0]-strain,...A.L.slice(1)],left,A.handL);
+    // The elbows come round the outside of the torso as the hands turn under the load, also from a walking arm swing.
+    if(g.name==='CarryLegs'){add('shoulderR',0,0,-.06*Math.sin(Math.PI*w));add('shoulderL',0,0,.06*Math.sin(Math.PI*left));}
+    toward('chest',...J.chest,w);add('head',.06*w);
     // leaning in a little from the hips with a straight back, the knees well bent (walking, the step goes on under it)
     if(!seated){const walk=(s.speed||0)>.08;toward('hips',...J.hips,w);
      if(walk){add('thighL',-CARRY.lean*w);add('thighR',-CARRY.lean*w);}
@@ -2493,6 +2610,7 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    }
     const F=FUN_POSES[g.name];
     if(F){if(F.grip)for(const side of ['L','R'])if(F.grip[side])closeHand(side,F.grip[side]*w);
+     shoulderWanted=Math.max(shoulderWanted,(F.reach?.shoulderLift||0)*m.k*w);
      return F.play({t,d,w,q,e,m,seated,set,add,toward,armTo,grip:closeHand,reach:()=>reachFor('Fun:'+g.name,F.reach)})||null;}
     // A role of a pair pose (pair-poses.js): its body from the fit for this body and its partner (playPair; played alone,
     // the fit of this body with itself), the arms solved on the partner's body the first time (or by playPair, at once).
@@ -2504,6 +2622,8 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   return null;
  }
  return {update,play,stop,style,gait,get gesture(){return gesture?.name||null;},get gestureTime(){return gesture?.t??0;},get consumption(){return consumption;},
+  /** Authored walk timing for the optional real-floor overlay and its independent geometry audit. */
+  get surfaceGait(){return surfaceGait;},
   /** A can being drunk as animated (drink-can.js): this frame's cues and how far each contact was put right; or null. */
   get canCue(){return canCue;},
   /** A glass of beer being drunk as animated (drink-beer.js): this frame's cues and how far each contact was put right; or null. */

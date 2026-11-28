@@ -4,6 +4,23 @@
 
 Read the repository's [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md). Their working discipline applies here.
 
+## Owner's decision — 28 November 2026: seagull camera and Sakura rooftop home
+
+The owner wants a seagull point-of-view camera following real island life: flying, catching fish, walking on the street,
+landing on roofs and stealing fish at the market. The gulls' home is **on top of Sakura Konbini**, on its actual upper
+roof. Keep the existing gulls in their pixel-sprite look, with smooth supported landings and readable everyday/comic
+actions under the animation standard. The camera follows an actual gull and has a clear return control.
+
+The owner also wants a gull to enter Sakura and steal sandwiches, **physically removing the package from its shelf
+and depleting the real saved stock**. Use the actual continuous shop, doors, counted unit and existing stock system.
+Transfer its food, flavour print and wrapper at real bill contact; never substitute a decorative package or only alter
+a counter. Shortages and closed access leave an empty beak, and repeated rendering must not take more stock.
+
+The owner also requested a nest there, explicitly **"Cad first then 3d in blender"**. Complete and inspect the CAD plan
+and section before building the Blender model from those same dimensions. The original low grass/seaweed nest is a
+cartoon prop; use the actual upper-roof frame for placement. Keep generated CAD, Blender and game assets reproducible
+through their tools. This does not start the separately queued koi or opengame audit.
+
 ## Owner's decision — 28 November 2026: Three.js Game Skills
 
 The owner: "https://github.com/majidmanzarpour/threejs-game-skills use these skills". The unchanged, MIT-licensed pack

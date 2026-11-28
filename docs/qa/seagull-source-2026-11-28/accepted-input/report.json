@@ -1,0 +1,665 @@
+{
+  "runId": "seagull-source-2026-11-28T07-15-28-930Z",
+  "startedAt": "2026-11-28T07:15:28.931Z",
+  "scope": "Actual World source: Sakura rooftop nest, real seagull observer and input ownership",
+  "limits": "Chromium/SwiftShader at desktop and phone viewports, not physical devices. Static roof shots are explicitly posed. Input checks use ordinary running frames. No complete natural 278-second life-cycle/performance claim.",
+  "sourceIdentity": {
+    "mode": "source-modules",
+    "currentSourceSha256": "a862b33469cd163518778caa7651efd71d30e8420354c5d6fc206ba755f252f9",
+    "files": {
+      "index.html": "dcbb8a74f6947c143aeb2bf239822f66bf67e756c1b7a0c310ca606811c601fb",
+      "vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "src/game.js": "f01d63ba587c45dcce683e302b7b8ad3710a79f97ad7179cf18e838d79d2f869",
+      "src/island/play.js": "a5e35c74cc809e0793bb7c2091f80d398c207274708c0956e3a8257fce4fe810",
+      "src/island/ferry-player-walk.js": "86ba890068e23ecfc86768b3f64894bbc69552db3ae9a5630b605a438b2273aa",
+      "src/people/schedules.js": "fdbd2518e16a1c485399d0ed548c462bf7b5fef45e84bbb9fd035760ec990c34",
+      "src/people/residents.js": "44dcb4694bd075766457db09f35b4a2bcdf8d37679a7847ad54dc4a28af1763d",
+      "src/people/social.js": "5c637faebcde1cb01af0ccdf8c9cc899578c1dd5571cb58a6a6b5d5b45fe5bab",
+      "src/people/ferry-crew-aboard.js": "ef1ae1ff5d78a80a27b3a036a7ec4c07f01f159b4aa29f6c3487fd6f9baa15dd",
+      "src/people/master-commute.js": "9e4d31ebd5a6159d02ad8dbc07f9ed10e16742fd82ddc8cce83b0253daeb2c94",
+      "src/people/ferry-crew-walk.js": "ec0a75fa3ae09dbae2d1ba3526be543ccdf8673ab0a0aed22eebc17782038357",
+      "src/people/heading-turn.js": "6469a55107615e5580686f8da64a699e9b95b67fb18f34e15337632be3e641c7",
+      "src/people/neighbours.js": "282bde7c7a83d3fc272868ef68672ac64ce8cf43583078872cc776cad046a14f",
+      "src/people/ferry-gangway.js": "c6adebf94937c84c3e07d509f857481ef184711f3dfa216851c0e452a9b3d928",
+      "src/world/ferry.js": "1a06c0743d10cd5f2143c79039efbd4ae496a66775bc7c200e0c11c1eae983d3",
+      "src/world/ferry-model.js": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "src/world/ferry-interior.js": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "src/world/ferry-walk.js": "db369f5afce291711dc891171d2f752d667b5bad54f3e78b4618e501340025e9",
+      "src/world/ferry-ground-sample.js": "908ced009ee124f343192b143b53a29b957f4b52efe58833e3e9a794abbc4eb0",
+      "src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "src/avatars/animate.js": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b",
+      "src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "src/avatars/foot-ground.js": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "src/avatars/surface-foot-ground.js": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3",
+      "src/render/kikkou-ids.js": "22d6a11a9abb2d7ab1389e345290a91940a6f63deaaf86f86dd37db559a100d8",
+      "tools/ferry-look-support.mjs": "3c9997742597b2ba94205835df8ab9848324c6cd111f8b6eae898e4ef8efbef8",
+      "tools/ferry-crew-look.mjs": "1148f0de9538b3c4d5e1d1eaa1c82883b248e048eb4e50b5d033a40c732939e0",
+      "tools/ferry-passenger-look.mjs": "0ae94df3cbeb00b864f3897f47a3d2677f90ca965911cb5ae0621d39b73ec5d9",
+      "tests/ferry-drawn-surface-fixture.mjs": "19aa3348f8e614368a1450a719c47f935fc438b4d60599a7d566352f7e2de97d"
+    },
+    "runtime": null,
+    "sha256": "0df35227b98da9bd68db99ec5a5da720a4faf49b4b06282e7e1f5699a5b467de",
+    "coverage": "Canonical authored JS source hash, explicit capture/entry/vendor files, and active runtime graph when requested; external model/texture assets are not exhaustively hashed."
+  },
+  "assetSha256": "ecb8b336fc7e4b803717f505b2271d9c74f5965bd6d9b1d6ce19c616d7c9bbdf",
+  "cases": [
+    {
+      "id": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "network": [],
+      "shots": [
+        {
+          "file": "roof-overview.png",
+          "kind": "posed actual-World roof camera",
+          "view": {
+            "pos": [
+              -11.600000000000001,
+              9.49,
+              -25.200000000000003
+            ],
+            "at": [
+              -14.55,
+              7.11,
+              -28.1
+            ]
+          }
+        },
+        {
+          "file": "roof-low.png",
+          "kind": "posed actual-World roof camera",
+          "view": {
+            "pos": [
+              -13.600000000000001,
+              7.61,
+              -26.900000000000002
+            ],
+            "at": [
+              -14.8,
+              7.035,
+              -28.200000000000003
+            ]
+          }
+        },
+        {
+          "file": "seagull-view.png",
+          "kind": "actual real-input seagull observation"
+        },
+        {
+          "file": "held-view.png",
+          "kind": "actual held view while gull life runs"
+        },
+        {
+          "file": "returned-to-town.png",
+          "kind": "returned ordinary gameplay"
+        }
+      ],
+      "input": [
+        {
+          "kind": "ordinary keyboard/pointer inputs while following",
+          "before": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third"
+          },
+          "after": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third",
+            "blocked": {
+              "catchingUp": false,
+              "roomLoading": false,
+              "camera": false,
+              "inspector": false,
+              "viewer": false,
+              "photo": false,
+              "directory": false,
+              "started": true,
+              "hidden": false
+            },
+            "seagull": {
+              "active": true,
+              "held": false,
+              "name": "Shio",
+              "activity": "Resting beside the nest on Sakura"
+            }
+          },
+          "passed": true
+        },
+        {
+          "kind": "keyboard focus loop",
+          "passed": true
+        },
+        {
+          "kind": "real Hold control across running frames",
+          "passed": true
+        },
+        {
+          "kind": "real Escape return",
+          "returned": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third",
+            "card": true,
+            "barHidden": true
+          },
+          "passed": true
+        },
+        {
+          "kind": "software standard-pad polling: blocked movement/look, A hold/follow, B return",
+          "before": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "held": false,
+            "prefs": "third"
+          },
+          "returned": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third"
+          },
+          "passed": true,
+          "physicalController": false
+        }
+      ],
+      "setup": {
+        "ink": true,
+        "nest": {
+          "status": "ready",
+          "local": [
+            0.9,
+            6.99,
+            -7.35
+          ],
+          "world": [
+            -14.8,
+            6.99,
+            -28.200000000000003
+          ],
+          "meshes": 1
+        },
+        "birds": [
+          {
+            "id": "shio",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -8.33,
+              7.4624999999999995,
+              -27.400000000000002
+            ],
+            "card": true
+          },
+          {
+            "id": "nagi",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -13.8,
+              7.11,
+              -29.1
+            ],
+            "card": true
+          },
+          {
+            "id": "sora",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -15.7,
+              7.11,
+              -29.150000000000002
+            ],
+            "card": true
+          },
+          {
+            "id": "nami",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -15.7,
+              7.11,
+              -27.35
+            ],
+            "card": true
+          }
+        ],
+        "player": {
+          "position": [
+            -5.8,
+            0.04000000000000001,
+            -25
+          ],
+          "yaw": 0,
+          "room": null
+        },
+        "stock": {
+          "shelf": 24,
+          "reserve": 48
+        }
+      },
+      "entered": {
+        "seagull": {
+          "active": true,
+          "held": false,
+          "name": "Shio",
+          "activity": "Resting beside the nest on Sakura"
+        },
+        "lens": {
+          "position": [
+            -8.085614738869609,
+            7.522802237873902,
+            -27.400000000000002
+          ],
+          "rotation": [
+            0,
+            -1.5707963267948968,
+            0
+          ],
+          "quaternion": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865475
+          ],
+          "distance": 3.1769306817745058,
+          "ceiling": null,
+          "blocked": true
+        },
+        "player": {
+          "position": [
+            -5.8,
+            0.04000000000000001,
+            -25
+          ],
+          "yaw": 0,
+          "room": null
+        },
+        "documentWidth": 1280,
+        "buttons": [
+          {
+            "text": "Hold view",
+            "x": 630,
+            "y": 730,
+            "width": 91.546875,
+            "height": 44
+          },
+          {
+            "text": "Back to town",
+            "x": 733.546875,
+            "y": 730,
+            "width": 111.65625,
+            "height": 44
+          }
+        ],
+        "card": false,
+        "focus": "Back to town"
+      },
+      "passed": true
+    },
+    {
+      "id": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reducedMotion": "reduce",
+      "errors": [],
+      "network": [],
+      "shots": [
+        {
+          "file": "roof-overview.png",
+          "kind": "posed actual-World roof camera",
+          "view": {
+            "pos": [
+              -11.600000000000001,
+              9.49,
+              -25.200000000000003
+            ],
+            "at": [
+              -14.55,
+              7.11,
+              -28.1
+            ]
+          }
+        },
+        {
+          "file": "roof-low.png",
+          "kind": "posed actual-World roof camera",
+          "view": {
+            "pos": [
+              -13.600000000000001,
+              7.61,
+              -26.900000000000002
+            ],
+            "at": [
+              -14.8,
+              7.035,
+              -28.200000000000003
+            ]
+          }
+        },
+        {
+          "file": "seagull-view.png",
+          "kind": "actual real-input seagull observation"
+        },
+        {
+          "file": "held-view.png",
+          "kind": "actual held view while gull life runs"
+        },
+        {
+          "file": "returned-to-town.png",
+          "kind": "returned ordinary gameplay"
+        }
+      ],
+      "input": [
+        {
+          "kind": "ordinary keyboard/pointer inputs while following",
+          "before": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third"
+          },
+          "after": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third",
+            "blocked": {
+              "catchingUp": false,
+              "roomLoading": false,
+              "camera": false,
+              "inspector": false,
+              "viewer": false,
+              "photo": false,
+              "directory": false,
+              "started": true,
+              "hidden": false
+            },
+            "seagull": {
+              "active": true,
+              "held": true,
+              "name": "Shio",
+              "activity": "Resting beside the nest on Sakura"
+            }
+          },
+          "passed": true
+        },
+        {
+          "kind": "keyboard focus loop",
+          "passed": true
+        },
+        {
+          "kind": "real Hold control across running frames",
+          "passed": true
+        },
+        {
+          "kind": "real touch return",
+          "returned": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third",
+            "card": true,
+            "barHidden": true
+          },
+          "passed": true
+        },
+        {
+          "kind": "software standard-pad polling: blocked movement/look, A hold/follow, B return",
+          "before": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "held": true,
+            "prefs": "third"
+          },
+          "returned": {
+            "player": {
+              "position": [
+                -5.8,
+                0.04000000000000001,
+                -25
+              ],
+              "yaw": 0,
+              "room": null
+            },
+            "prefs": "third"
+          },
+          "passed": true,
+          "physicalController": false
+        }
+      ],
+      "setup": {
+        "ink": true,
+        "nest": {
+          "status": "ready",
+          "local": [
+            0.9,
+            6.99,
+            -7.35
+          ],
+          "world": [
+            -14.8,
+            6.99,
+            -28.200000000000003
+          ],
+          "meshes": 1
+        },
+        "birds": [
+          {
+            "id": "shio",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -8.33,
+              7.4624999999999995,
+              -27.400000000000002
+            ],
+            "card": true
+          },
+          {
+            "id": "nagi",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -13.8,
+              7.11,
+              -29.1
+            ],
+            "card": true
+          },
+          {
+            "id": "sora",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -15.7,
+              7.11,
+              -29.150000000000002
+            ],
+            "card": true
+          },
+          {
+            "id": "nami",
+            "activity": "Resting beside the nest on Sakura",
+            "position": [
+              -15.7,
+              7.11,
+              -27.35
+            ],
+            "card": true
+          }
+        ],
+        "player": {
+          "position": [
+            -5.8,
+            0.04000000000000001,
+            -25
+          ],
+          "yaw": 0,
+          "room": null
+        },
+        "stock": {
+          "shelf": 24,
+          "reserve": 48
+        }
+      },
+      "entered": {
+        "seagull": {
+          "active": true,
+          "held": true,
+          "name": "Shio",
+          "activity": "Resting beside the nest on Sakura"
+        },
+        "lens": {
+          "position": [
+            -8.08582236449776,
+            7.522904827893989,
+            -27.400000000000002
+          ],
+          "rotation": [
+            0,
+            -1.5707963267948968,
+            0
+          ],
+          "quaternion": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865475
+          ],
+          "distance": 4.107489387440641,
+          "ceiling": null,
+          "blocked": true
+        },
+        "player": {
+          "position": [
+            -5.8,
+            0.04000000000000001,
+            -25
+          ],
+          "yaw": 0,
+          "room": null
+        },
+        "documentWidth": 390,
+        "buttons": [
+          {
+            "text": "Follow gull",
+            "x": 25,
+            "y": 775,
+            "width": 166,
+            "height": 44
+          },
+          {
+            "text": "Back to town",
+            "x": 199,
+            "y": 775,
+            "width": 166,
+            "height": 44
+          }
+        ],
+        "card": false,
+        "focus": "Back to town"
+      },
+      "passed": true
+    }
+  ],
+  "finalSourceIdentity": {
+    "mode": "source-modules",
+    "currentSourceSha256": "a862b33469cd163518778caa7651efd71d30e8420354c5d6fc206ba755f252f9",
+    "files": {
+      "index.html": "dcbb8a74f6947c143aeb2bf239822f66bf67e756c1b7a0c310ca606811c601fb",
+      "vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "src/game.js": "f01d63ba587c45dcce683e302b7b8ad3710a79f97ad7179cf18e838d79d2f869",
+      "src/island/play.js": "a5e35c74cc809e0793bb7c2091f80d398c207274708c0956e3a8257fce4fe810",
+      "src/island/ferry-player-walk.js": "86ba890068e23ecfc86768b3f64894bbc69552db3ae9a5630b605a438b2273aa",
+      "src/people/schedules.js": "fdbd2518e16a1c485399d0ed548c462bf7b5fef45e84bbb9fd035760ec990c34",
+      "src/people/residents.js": "44dcb4694bd075766457db09f35b4a2bcdf8d37679a7847ad54dc4a28af1763d",
+      "src/people/social.js": "5c637faebcde1cb01af0ccdf8c9cc899578c1dd5571cb58a6a6b5d5b45fe5bab",
+      "src/people/ferry-crew-aboard.js": "ef1ae1ff5d78a80a27b3a036a7ec4c07f01f159b4aa29f6c3487fd6f9baa15dd",
+      "src/people/master-commute.js": "9e4d31ebd5a6159d02ad8dbc07f9ed10e16742fd82ddc8cce83b0253daeb2c94",
+      "src/people/ferry-crew-walk.js": "ec0a75fa3ae09dbae2d1ba3526be543ccdf8673ab0a0aed22eebc17782038357",
+      "src/people/heading-turn.js": "6469a55107615e5580686f8da64a699e9b95b67fb18f34e15337632be3e641c7",
+      "src/people/neighbours.js": "282bde7c7a83d3fc272868ef68672ac64ce8cf43583078872cc776cad046a14f",
+      "src/people/ferry-gangway.js": "c6adebf94937c84c3e07d509f857481ef184711f3dfa216851c0e452a9b3d928",
+      "src/world/ferry.js": "1a06c0743d10cd5f2143c79039efbd4ae496a66775bc7c200e0c11c1eae983d3",
+      "src/world/ferry-model.js": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "src/world/ferry-interior.js": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "src/world/ferry-walk.js": "db369f5afce291711dc891171d2f752d667b5bad54f3e78b4618e501340025e9",
+      "src/world/ferry-ground-sample.js": "908ced009ee124f343192b143b53a29b957f4b52efe58833e3e9a794abbc4eb0",
+      "src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "src/avatars/animate.js": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b",
+      "src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "src/avatars/foot-ground.js": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "src/avatars/surface-foot-ground.js": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3",
+      "src/render/kikkou-ids.js": "22d6a11a9abb2d7ab1389e345290a91940a6f63deaaf86f86dd37db559a100d8",
+      "tools/ferry-look-support.mjs": "3c9997742597b2ba94205835df8ab9848324c6cd111f8b6eae898e4ef8efbef8",
+      "tools/ferry-crew-look.mjs": "1148f0de9538b3c4d5e1d1eaa1c82883b248e048eb4e50b5d033a40c732939e0",
+      "tools/ferry-passenger-look.mjs": "0ae94df3cbeb00b864f3897f47a3d2677f90ca965911cb5ae0621d39b73ec5d9",
+      "tests/ferry-drawn-surface-fixture.mjs": "19aa3348f8e614368a1450a719c47f935fc438b4d60599a7d566352f7e2de97d"
+    },
+    "runtime": null,
+    "sha256": "0df35227b98da9bd68db99ec5a5da720a4faf49b4b06282e7e1f5699a5b467de",
+    "coverage": "Canonical authored JS source hash, explicit capture/entry/vendor files, and active runtime graph when requested; external model/texture assets are not exhaustively hashed."
+  },
+  "sourceStable": true,
+  "passed": true
+}

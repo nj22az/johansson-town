@@ -47,3 +47,6 @@ __pycache__/
 # already tracked under output/ stays; new loose files at its top level are not kept.
 /output/*.png
 /output/*.log
+# Generated application backups; the final editable nest CAD/Blender sources are tracked.
+/art/props/gull-nest/*.FCBak
+/art/props/gull-nest/*.blend1

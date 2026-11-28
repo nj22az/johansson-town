@@ -57,6 +57,18 @@ export const FERRY_CASINGS=Object.freeze({inner:2.75,aft:CAS0,fore:CAS1,top:CAS_
  bowHouses:Object.freeze({inner:2.25,aft:BH0,fore:BH1,top:BH_TOP})});
 /** The gangway: 2 m of aluminium plank with hand rails. */
 export const GANGWAY_LENGTH=FERRY_H1_ENABLED?FERRY_H1.gangwayLength:2;
+/** The exact drawn walking solids, in the gangway's frame. Size/position are the original centred BoxGeometry inputs;
+ * bounds and top are derived from them so shoe contact cannot silently omit the real raised anti-slip strips.
+ * The movement capsule retains its continuous deck plane; the visible sole samples these finite authored solids. */
+const gangwaySurface=(id,feature,size,position)=>Object.freeze({
+ id,feature,raised:feature==='tread',size:Object.freeze(size),position:Object.freeze(position),
+ x:Object.freeze([position[0]-size[0]/2,position[0]+size[0]/2]),
+ z:Object.freeze([position[2]-size[2]/2,position[2]+size[2]/2]),
+ bottom:position[1]-size[1]/2,top:position[1]+size[1]/2,
+});
+export const GANGWAY_PLATE=gangwaySurface('gangway-plate','plate',[GANGWAY_LENGTH,.06,1.4],[GANGWAY_LENGTH/2,0,0]);
+export const GANGWAY_TREADS=Object.freeze(Array.from({length:FERRY_H1_ENABLED?16:8},(_,i)=>gangwaySurface('gangway-tread-'+i,'tread',[.04,.03,1.36],[.15+i*.25,.045,0])));
+export const GANGWAY_SURFACES=Object.freeze([GANGWAY_PLATE,...GANGWAY_TREADS]);
 
 /**
  * The car deck's working fittings, as the creator's photographs of a working road ferry show them (2026-10-13): the
@@ -831,7 +843,7 @@ export function buildFerryModel({shadows=false}={}){
  ferry.userData.passengerDeck=FERRY_DECKS.passenger;
  // ---- The gangway, run out from the port casing's door to the pier while she is boarding.
  const gangway=new THREE.Group();gangway.name='Ferry gangway';gangway.visible=false;ferry.add(gangway);
- {const k4=createKit(shadows),G=GANGWAY_LENGTH;k4.box('paint',[G,.06,1.4],[G/2,0,0],0x9aa3a2);for(let i=0;i<(FERRY_H1_ENABLED?16:8);i++)k4.box('metal',[.04,.03,1.36],[.15+i*.25,.045,0],STEEL);
+ {const k4=createKit(shadows),G=GANGWAY_LENGTH;k4.box('paint',GANGWAY_PLATE.size,GANGWAY_PLATE.position,0x9aa3a2);for(const tread of GANGWAY_TREADS)k4.box('metal',tread.size,tread.position,STEEL);
   for(const dz of [-.68,.68]){k4.box('metal',[G,.04,.04],[G/2,.9,dz],WHITE);for(const x of [.1,G/2,G-.1])k4.box('metal',[.03,.9,.03],[x,.45,dz],WHITE);}k4.finish(gangway);}
  gangway.position.set(halfBreadth(GANGWAY_Z)-.05,CAR,GANGWAY_Z);gangway.rotation.z=-.2;
  ferry.userData.gangway=gangway;

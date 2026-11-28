@@ -490,3 +490,180 @@ Work continues on gangway routing first, then the outstanding strict pose/chair 
 and the approved next item in the owner's new ordering. Each motion change still requires its rendered sheets and
 the animation standard; generated data is only rewritten by its tool. The latest instruction does not authorise
 merging failing beer work or starting the proposed new creatures without asking.
+
+## 12. Strict repairs and Three.js skills · 28 November 2026
+
+The owner added **"https://github.com/majidmanzarpour/threejs-game-skills use these skills"**. All ten are copied
+unchanged into `.agents/skills`, pinned to `8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2`, with MIT licence and provenance.
+Commit `dcfc333` records that decision in `AGENTS.md`; developer skills and internal evidence stay out of Pages.
+Root has loaded director, gameplay, debug, QA and relevant graphics guidance. Existing owner decisions and the binding
+animation standard remain authoritative. Concise continuity state is `artifacts/game-progress.md`.
+
+- The chair is genuinely repaired in local commit `ec923d5`: Studio measured 161 bodies / 14,117,406 vertices into 59
+  clearance bands, retaining every old recipe plus the actual cast. Narrower authored padding and an outer-set narrower
+  coin housing make real space; no clearance box or tolerance was trimmed. All 12 official Studio checks and six
+  affected Town suites pass. All seven old anchors, seat, colliders and footprint remain. Official tools produced every
+  generated file. Root inspected the sheet. Reproduction, hashes and Studio source patch:
+  `docs/qa/onsen-clearance-2026-11-28/`.
+- Actual Thuận, crew/master and player now share supported gangway routes. Room controllers release crew normally;
+  actor identity persists throughout shore/queue/plank/deck. Kitano has drawn pedestrian concrete, connector, rail
+  opening and piles. Its departure backs 24 m before swinging, leaving at least 1.900 m actual hull clearance. The
+  22-minute advertised crossing and vehicle bow ramp remain.
+- Independent review found and regressions closed clock jumps replacing an occupied floor, held machinery removing
+  a deployed floor, and boarders meeting alighters at one deck endpoint. Both approach directions reserve access before
+  leaving distinct waiting locations. Alighters continue 0.70 m beyond the physical foot on actual shore before access
+  is released, so the last heel clears too.
+- Full-game CPU execution found defects missed at a coarse step: a real stair threshold could not be crossed at 60 Hz,
+  and `floorBelow` ignored the lobby's cut-away stairwell. Radius-valid nearest standing support now agrees with walking;
+  airborne support remains the valid floor below. Actual-game action→plank→stairs→upper deck→ashore passes. Both ports
+  pass strict real-physics 10/60 Hz tests. The latest five-file controller verification is green; rendered route review
+  and the complete publication guard remain pending.
+- Actual shoes still needed correction: flat grounding sinks up to 8.20 cm into Minato's 22.17° gangway despite exact
+  root support. An optional finite-floor leg/sole solver is being verified. It samples real adjoining shore/deck, keeps
+  the entity upright, and must preserve swing, knee continuity, anatomical lengths and all default no-sampler paths.
+  Do not call the ferry visually complete before contact tests and moving sheets pass.
+- HideFace and the plank knee carrier pass the original suites (5/5 and 19/19). Sheets and complete moving-cycle strips
+  were inspected. Official baseline generation proves 1,010→1,009 failure tuples, zero additions;
+  HideFace/Johansson/twins is the only removal. Durable evidence is being preserved before source commit.
+- The remaining can→next-drink lip fault is being repaired as an actual rendered-pose ownership handoff. Beer WIP,
+  Tama/gull polish, new creatures and animation stage 5 have not been marked complete. No creature/opengame audit has
+  started. No local work is published, and no full guard on these changes has passed yet.
+
+### New published source preserved · `056584e`
+
+Remote `main` advanced to `056584e` while repairs were in progress. Pages
+[run 46099720756](https://github.com/nj22az/johansson-town/actions/runs/46099720756) succeeded. Its Node guard job also
+succeeded; the browser jobs still stop at the stale 80,376-triangle helper assertion described above, already corrected
+locally to the actual 84,864. This is not a passing overall upstream workflow or a passing local publication guard.
+Local merge `5729c8e` preserves the published whole-World Kikkou source, tests and work-branch notes through `1f87f40`.
+Fresh live verification of that exact boot graph entered gameplay without page errors and confirmed actual Tama/four-gull
+objects and ink enabled. The inspected stills exposed a real regression: `pixelSprite` marked the **entire picture** as an
+outline, so `drawWithoutHulls` hid the animals when Kikkou became world-wide. Local code now marks only their material
+`noInk`, retaining the shader's one-dot contour and keeping the card in the picture. A new real render-selection
+regression passes. Rendered proof remains pending; object visibility flags alone did not establish visible animals.
+Evidence and this limitation: `docs/qa/takeover-056584e-2026-11-28/`.
+
+Generated runtime conflicts were resolved by retaining a complete existing graph, not merging chunks. Before final
+generation, restore the **current published `origin/main` runtime graph** as the cache-retention input, then run
+`npm run -s build:runtime` from the finished sources. The current local runtime is still the older graph; source-only
+capture tools bypass it. Nothing local has been published.
+
+A second ferry review reproduced a **160.70°** crew-body tip after ship→shore XYZ decomposition and **28.066 mm** support
+lag when NPC controllers step before the final world swell. The shared walker now steers with projected world heading
+and parent-relative quaternions; the run carries active support after its final hull/access pose without stepping gait
+twice. The reproducer now finishes upright at **0°**; the full production-order active-crossing regression passes at both
+ports/directions within **1 mm** support. Crew duty/master Euler handling and canonical NPC ownership while playing as
+a crew member are being repaired with their own regressions. The complete visual/guard review remains pending.
+
+### Latest focused integration · 28 November
+
+Source checks now pass player **11/11**, shared gangway **10/10**, carry **3/3**, heading **5/5**, crew turns **3/3**,
+crew ownership **20/20** and crew tasks **11/11**. Turns use the actual world/local quaternion and a shared quintic curve;
+station work receives only time remaining after travel and final facing. The shore-clear target freezes in the pier frame,
+waypoints advance in the arriving footfall, and an alighter steps to a real point 6 cm beyond the head onto the plank.
+The explicit plank preference retains the existing 0.24 m step, radius and solid checks; default floor queries are unchanged.
+Reserved shore approaches bind the real foot sampler early and preserve its prior owner on start/cancel/completion.
+
+The life selector’s land-only checkpoints also needed a conservative correction: actual ferry-supported NPCs use the
+existing safe home/land fallback, and aboard checkpoints retain the prior safe land record. Parented land heading uses
+the world quaternion. The real ferry/life suite passes **8/8**; this does not add aboard possession or a new save format.
+
+The generic drink’s strict handoff suite **7/7** and original grip suite **4/4** are green, including head-rest/contact and
+strengthened wrist bounds. The official three-move/three-body audit now has **zero added failure tuples and nine removals**
+against the unchanged 1,009 baseline. Final actual-geometry sheets, complete moving cycles and the full audit remain pending;
+do not promote the baseline or call all animation compliant from that targeted result.
+
+The optional gangway shoe solver is still **not accepted**. Current strict checks have rejected real knee/body pops at
+the 3 cm head lip, including support loss between shoe mesh vertices. Signed heel/foretoe support and finite edge contacts
+are under verification. The default animator remains unchanged without a sampler. Actual-game crew/passenger capture
+tools are prepared but unrun. No complete current guard, final runtime rebuild or local publication has occurred.
+
+Erik’s remaining real engine-maker references are fixed in local `b89d3a1`: cast, crew and authored guide now say
+Johansson Marine. Official article/catalogue tools regenerated the derived guide, retaining all 23 portraits without
+rendering. The strengthened brand suite passes **7/7**. Pixel-animal visibility fix `609ed7d` has eight inspected current-ink
+desktop/mobile source-scene pairs in `docs/qa/pixel-ink-visibility-2026-11-28/`; full-World confirmation awaits the final runtime.
+
+### Manual ferry boundary checks · 28 November
+
+Final review found two additional manual-player gaps. `ferryContactSample` now starts real shoe support before the
+root reaches the finite plank and keeps it through the same 0.95 m inboard / 0.70 m shore clearance endpoints as the
+scripted crossing. It excludes upper decks, stairs, unrelated shore, rail exterior and closed/hidden access. A person
+in the plank's first 5 cm can stand on the lower overlapping car deck: mid-crossing admission now validates the real
+plank with existing radius/step/solid checks, then walks to the safe end rather than waiting for an impossible floor-id
+change. The production access guard also protects manual feet against berth replacement and clock jumps, and ignores
+stowed vertical access when checking occupancy.
+
+Integrated focused results are selector **14/14**, shared **10/10**, player **14/14**, all sequential and green. The new
+selection suite is in the guard. These cover actual controller/floor selection; the still-unfinished shoe solver,
+rendered complete routes, final runtime and complete guard remain required. The normal animator exposes private
+authored stride timing to the optional contact overlay, and resets its internal history when seated/riding/sleeping/lying
+branches bypass standing contact. No ordinary gait key, phase equation, pose or no-sampler geometry was changed for that
+metadata. See `briefs/FERRY-GANGWAY-2026-11-28.md` for exact limits and pending motion review.
+
+### Full-World source visibility preflight · 28 November
+
+The pixel-card correction is also confirmed in the actual full World on desktop 1280×800 and mobile 390×844, with
+Kikkou enabled. Hidden/restored/hidden pairs have identical hidden backgrounds; actual Tama contributes 11,385 / 12,908
+changed pixels and gulls 290 / 266. Both contexts recorded zero errors and unchanged source identities. Root inspected
+the titles, ordinary-camera views and all four restored animal views. The warm paper/teal UI, full Figtree and unchanged
+studio logos fit both sizes. Unaltered generated proof and detailed limits: `docs/qa/world-source-preflight-2026-11-28/`.
+
+This pass uses frozen source views, not unpaused gameplay, the final runtime, animal pose/lens polish or completed ferry
+and drinking motion. The posed Tama view is partly occluded; raw render counters accumulate across audit draws. Do not
+claim final publication, presented FPS or a clean animal turnaround from it. Product writers resumed their two CPU slots
+after the browser closed; no full current guard or local publication has occurred.
+
+### Strict audit robustness and actual gangway tops · 28 November
+
+Local `938149c` makes an unresolvable significant anticipation stroke an explicit **failure**, with travel/frame-travel
+metrics, instead of crashing on a missing stroke. A new synthetic one-frame-jump check passes on all three real audit
+bodies. Thresholds, exclusions and the generated baseline are unchanged. Separate recorder fidelity work is still being
+measured: its generic held prop must use the same post-update fitter gate as the real actor, with old/current comparisons
+against the existing baseline; no rebase is authorised to accept newly exposed failures.
+
+The drawn passenger gangway also has real raised cross-cleats: the plate's top is local 0.03 m, but the 16 H1 metal strips
+reach 0.06 m. A floor-outline-only shoe check misses those 3 cm solids. Actual finite shoe support and independent merged
+mesh/raycast checks are being added while retaining the exact drawing and the existing capsule movement floor. No
+plate-only leg posture is accepted. The contact helper must also invalidate its four-corner plane fast path wherever a
+raised interior feature crosses the shoe. Full contact, continuity, complete rendered routes and the final guard remain
+pending; no local publication has occurred.
+
+### Warehouse setback and actual raised supports · 28 November
+
+The owner's latest steering was that the warehouse beside the ferry ramp was too close. The complete Harbour Warehouse
+now moves 1.6 m west and 0.4 m inland, to (−15.2, −41.0), with its door, sign, lamp, advertising, entrance and delivery
+destinations. Collision coverage includes the real projecting tin and closed door. The building circuits retain their
+widths; the coastal path turns inland earlier to miss the moved shed. Actual H1 mesh sweep clearance to its footing is
+1.609 m; even the full fixed landing envelope clears by 1.102 m. Warehouse 6/6, affected delivery/interior/walking suites,
+architecture and ground-standard pass. The warehouse suite joins the guard. Exact details are in
+`briefs/WAREHOUSE-RAMP-SETBACK-2026-11-28.md`.
+
+Root inspected the static full-World desktop and phone views in `docs/qa/warehouse-setback-2026-11-28/`. The two local
+cases pass with zero errors and stable source. The first live-before navigation had a certificate error; a separate
+TLS-verified live-only retry passed with the expected published boot. Both raw reports are preserved unchanged. These
+posed views establish placement, not unpaused ferry routes, final runtime or hardware performance. Browser is closed.
+
+Independent review then caught two active old-town signs still at the old coordinates. The big fascia visibly floats in
+the ramp-level capture. The static candidate is rejected pending both sign fixes, a full-World regression and fresh local
+views; the raw earlier captures/reports stay unchanged. The warehouse author owns that narrow correction.
+
+That correction is now complete: both signs follow the same warehouse layout, with real fascia brackets and enamel
+mounting studs. The full-World warehouse suite passes 7/7, including independent rays against wall/panel mounting faces.
+Fresh local desktop/phone cases pass with zero errors and stable source; root inspected all four corrected views in
+`docs/qa/warehouse-setback-2026-11-28/corrected-source-after/`. The old rejected captures remain. No publication occurred.
+
+The actual raised gangway support reader and independent merged-mesh/raycast suite now pass 19/19. All 56 drawn ferry
+mesh buffers remain byte-identical before/after the descriptor extraction. Selector 14/14, shared crossing 10/10 and carry
+3/3 pass against the new shoe sampler. Capsule movement retains its existing floor; shoe contact sees the plate, all
+16 raised cross-cleats and pitched riser faces, with finite shore support taking precedence where appropriate. New drawn
+surface tests join the guard. The optional gait solver and clean complete-motion review remain blocking.
+
+### Owner's new seagull scope · 28 November, active source work
+
+The warehouse correction and inspected evidence are committed locally as **14ac821**, not published. The owner added a
+real seagull POV and life around the island, Sakura's roof as home, a nest **CAD first then Blender**, and actual Sakura
+sandwich theft with physical shelf removal and saved stock depletion. See `briefs/SEAGULL-CAMERA-NEST-2026-11-28.md` and
+the newest exact continuation `artifacts/continuation-2026-11-28-gulls.md`. Root completed and inspected native CAD then
+Blender nest outputs; camera4/4, nest2/2 and actual stock/display adapter5/5 focused checks pass. Full gull/raid geometry,
+real game input/moving review, ferry foot solve, remaining four can audit additions, runtime and full guard are pending.
+No source-only or frozen view is final gameplay acceptance. No local publication, WIP beer merge, koi or opengame audit.

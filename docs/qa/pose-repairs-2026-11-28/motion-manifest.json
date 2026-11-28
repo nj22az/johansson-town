@@ -1,0 +1,247 @@
+{
+  "runId": "pose-repairs-20261128-r2",
+  "scope": "Unpaused actual game avatar/animator/ink pipeline with real keyboard-triggered poses; isolated rig QA, not full-town gameplay or a physical-device benchmark.",
+  "camera": "65\u00b0; performance three-quarter and game indoor 2.2 m over-right-shoulder boom",
+  "completeWebm": {
+    "path": "/workspace/pose-review/pose-repairs-20261128-r2/complete-motion-cycles.webm",
+    "bytes": 3856652,
+    "sha256": "08895c4345f1de38d8243a7b57c5620135ff56470dad01d1b970692722d1aa4f"
+  },
+  "originalDetailedReport": {
+    "path": "/workspace/pose-review/pose-repairs-20261128-r2/motion-report.json",
+    "sha256": "963c6c961128e11889ab25a6abb597b2d315c2007f60e3a55b0d9bd1b53379b2"
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "networkErrors": [],
+  "cases": [
+    {
+      "id": "hideface-vy-standing",
+      "who": "Vy",
+      "pose": "HideFace",
+      "seated": null,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 3.5,
+      "frames": 213,
+      "elapsed": 3.5499999999999923,
+      "events": [
+        {
+          "event": "play",
+          "clip": "HideFace",
+          "time": 0,
+          "duration": 2.8
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.06880889242997165,
+      "loadInMotionFixture": false,
+      "strip": "/workspace/pose-review/pose-repairs-20261128-r2/hideface-vy-standing-strip.png"
+    },
+    {
+      "id": "hideface-vy-seated",
+      "who": "Vy",
+      "pose": "HideFace",
+      "seated": true,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 3.5,
+      "frames": 214,
+      "elapsed": 3.566666666666659,
+      "events": [
+        {
+          "event": "play",
+          "clip": "HideFace",
+          "time": 0,
+          "duration": 2.8
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.07515717837977927,
+      "loadInMotionFixture": false,
+      "strip": "/workspace/pose-review/pose-repairs-20261128-r2/hideface-vy-seated-strip.png"
+    },
+    {
+      "id": "hideface-sverker-standing",
+      "who": "Sverker",
+      "pose": "HideFace",
+      "seated": null,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 3.5,
+      "frames": 212,
+      "elapsed": 3.5333333333333257,
+      "events": [
+        {
+          "event": "play",
+          "clip": "HideFace",
+          "time": 0,
+          "duration": 2.8
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.07557189154692213,
+      "loadInMotionFixture": false,
+      "strip": "/workspace/pose-review/pose-repairs-20261128-r2/hideface-sverker-standing-strip.png"
+    },
+    {
+      "id": "hideface-sverker-seated",
+      "who": "Sverker",
+      "pose": "HideFace",
+      "seated": true,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 3.5,
+      "frames": 211,
+      "elapsed": 3.516666666666659,
+      "events": [
+        {
+          "event": "play",
+          "clip": "HideFace",
+          "time": 0,
+          "duration": 2.8
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.06453621638952582,
+      "loadInMotionFixture": false,
+      "strip": "hideface-sverker-seated-strip.png"
+    },
+    {
+      "id": "hideface-fujita-seated",
+      "who": "Mr Fujita",
+      "pose": "HideFace",
+      "seated": true,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 3.5,
+      "frames": 211,
+      "elapsed": 3.516666666666659,
+      "events": [
+        {
+          "event": "play",
+          "clip": "HideFace",
+          "time": 0,
+          "duration": 2.8
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.06634986382731672,
+      "loadInMotionFixture": false,
+      "strip": "hideface-fujita-seated-strip.png"
+    },
+    {
+      "id": "hideface-interrupted",
+      "who": "Vy",
+      "pose": "HideFace",
+      "seated": null,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 2.4,
+      "frames": 147,
+      "elapsed": 2.449999999999996,
+      "events": [
+        {
+          "event": "play",
+          "clip": "HideFace",
+          "time": 0,
+          "duration": 2.8
+        },
+        {
+          "event": "interrupt",
+          "time": 1.3166666666666669
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.1153281460691909,
+      "loadInMotionFixture": false,
+      "strip": "/workspace/pose-review/pose-repairs-20261128-r2/hideface-interrupted-strip.png"
+    },
+    {
+      "id": "carry-thuan-standing",
+      "who": "Thuan",
+      "pose": "CarryLegs",
+      "seated": null,
+      "walking": null,
+      "gameCamera": null,
+      "duration": 3.5,
+      "frames": 213,
+      "elapsed": 3.5499999999999923,
+      "events": [
+        {
+          "event": "play",
+          "clip": "CarryLegs",
+          "time": 0,
+          "duration": 2.4
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.08703274247134433,
+      "loadInMotionFixture": false,
+      "strip": "carry-thuan-standing-strip.png"
+    },
+    {
+      "id": "carry-thuan-walking",
+      "who": "Thuan",
+      "pose": "CarryLegs",
+      "seated": null,
+      "walking": true,
+      "gameCamera": null,
+      "duration": 3.6,
+      "frames": 222,
+      "elapsed": 3.6999999999999917,
+      "events": [
+        {
+          "event": "play",
+          "clip": "CarryLegs",
+          "time": 0,
+          "duration": 2.4
+        },
+        {
+          "event": "walk-start",
+          "time": 0.19999999999999998
+        },
+        {
+          "event": "walk-stop",
+          "time": 2.7833333333333283
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.14934033499973923,
+      "loadInMotionFixture": false,
+      "strip": "carry-thuan-walking-strip.png"
+    },
+    {
+      "id": "carry-thuan-game-camera",
+      "who": "Thuan",
+      "pose": "CarryLegs",
+      "seated": null,
+      "walking": true,
+      "gameCamera": true,
+      "duration": 3.6,
+      "frames": 218,
+      "elapsed": 3.6333333333333253,
+      "events": [
+        {
+          "event": "play",
+          "clip": "CarryLegs",
+          "time": 0,
+          "duration": 2.4
+        },
+        {
+          "event": "walk-start",
+          "time": 0.19999999999999998
+        },
+        {
+          "event": "walk-stop",
+          "time": 2.7666666666666617
+        }
+      ],
+      "finite": true,
+      "maxJointStep": 0.14934033499973923,
+      "loadInMotionFixture": false,
+      "strip": "carry-thuan-game-camera-strip.png"
+    }
+  ],
+  "loadedGroupEvidence": "Still views plus the existing strict72-frame/18-sample held-group contact regression; no animated loaded-group pickup/walk captured."
+}

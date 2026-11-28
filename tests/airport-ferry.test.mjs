@@ -127,7 +127,7 @@ function trafficStub(s,values){const traffic={update(){}};Object.definePropertie
 
 test('one hull carries the player both ways on her timetable, preserves saves and returns at safe heights',()=>{
  const s=playerService();assert.equal(s.group.children.filter(o=>/ferry/i.test(o.name)&&o.isGroup).length,1);
- s.play.action('airport-ferry');s.choose('Go aboard for the 08:45');s.tick(0);assert.equal(s.play.cinematic,false);assert.ok(s.aboard());
+ s.play.action('airport-ferry');s.choose('Go aboard for the 08:45');s.finishWalk();assert.equal(s.play.cinematic,false);assert.ok(s.aboard());
  s.until(()=>s.state.island.journey.location==='airport',{seconds:2400,step:.25});
  assert.equal(s.run.berth,'airport');assert.equal(s.state.island.visits,1);
  s.until(()=>s.run.canUnload,{seconds:300,step:.25});assert.equal(s.aboard(),true,'He remains on the supported passenger deck to walk ashore');assert.equal(s.state.yen,1000-FERRY_FARE);
@@ -135,7 +135,7 @@ test('one hull carries the player both ways on her timetable, preserves saves an
  // Ashore on Kitano-jima's pier; her next sailing home is the 14:08, and he waits for it at the window.
  const k=AIRPORT_FERRY_PORTS.airport;s.player.position.set(k.landing[0],k.height,k.landing[1]);assert.equal(s.aboard(),false);
  s.play.action('airport-return');s.choose('Wait for the 14:08 boat');s.tick(.1);assert.equal(s.run.berth,'airport');
- s.play.action('airport-return');s.choose('Go aboard for the 14:08');assert.ok(s.aboard());
+ s.play.action('airport-return');s.choose('Go aboard for the 14:08');s.finishWalk();assert.ok(s.aboard());
  s.until(()=>s.state.island.journey.location==='town',{seconds:2400,step:.25});
  assert.equal(s.run.berth,'town');assert.equal(s.aboard(),true);s.until(()=>s.run.canUnload,{seconds:300,step:.25});
  assert.equal(s.state.yen,0);assert.deepEqual(s.state.inventory,['Saved keepsake']);assert.equal(s.state.island.treasury,43210);
@@ -148,13 +148,13 @@ test('missed her: the window shows the next sailing, and waiting for it brings h
  assert.ok(s.minutes>=14*60+39&&s.minutes<14*60+45-FERRY_WARNING_MINUTES,'time passes to just before her ('+s.minutes+')');
  s.tick(.1);assert.equal(s.run.berth,'town','she is alongside at Minato, in from Kitano-jima');assert.equal(s.run.operation,null);
  const p=AIRPORT_FERRY_PORTS.town;assert.deepEqual(s.arrivals.at(-1),{x:p.landing[0],z:p.landing[1],y:p.height});
- s.play.action('airport-ferry');s.choose('Go aboard for the 14:45');assert.ok(s.aboard());
+ s.play.action('airport-ferry');s.choose('Go aboard for the 14:45');s.finishWalk();assert.ok(s.aboard());
 });
 
 test('loading keeps passengers off vehicle lanes, waits for a car already on her ramp, and not for one still on the road',()=>{
  const s=playerService(),berth=s.run.ferry.position.clone();let loading=true;
  trafficStub(s,{prepareCrossing:()=>!loading,get loadingVehicles(){return loading;}});
- s.play.action('airport-ferry');s.choose('Go aboard');s.tick(0);
+ s.play.action('airport-ferry');s.choose('Go aboard');s.finishWalk();
  s.until(()=>s.run.operation?.plant.ready&&s.run.operation.blocking==='Waiting for the vehicle on the loading route.');
  assert.equal(s.run.phase,'preparing');assert.ok(Math.hypot(s.run.ferry.position.x-berth.x,s.run.ferry.position.z-berth.z)<.04,'Readiness cannot move the hull during loading (she heaves on the swell)');s.run.ferry.updateMatrixWorld(true);
  const local=s.player.position.clone().applyMatrix4(s.run.ferry.matrixWorld.clone().invert());
@@ -271,7 +271,7 @@ test('her own crossings go on untouched by his quick crossing, and from aboard t
  assert.equal(s.run.crossingProgress,progress);assert.equal(s.run.ferry.position.distanceTo(at),0);
  s.tick(1);assert.ok(s.run.crossingProgress>progress,'her crossing stopped for him');
  // Riding her, the signs do nothing until he is ashore.
- const t=playerService();t.play.action('airport-ferry');t.choose('Go aboard');t.tick(0);assert.ok(t.aboard());
+ const t=playerService();t.play.action('airport-ferry');t.choose('Go aboard');t.finishWalk();assert.ok(t.aboard());
  const where=t.state.island.journey.location;t.anchors.find(a=>a.label==='Quick crossing to Kitano-jima').fn();
  assert.ok(t.aboard());assert.equal(t.state.island.journey.location,where);
 });

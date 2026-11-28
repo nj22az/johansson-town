@@ -124,7 +124,7 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
     // (window.document), so the model is read from disk and handed over, as the room tests do (catalog-fixture.mjs).
     const {ONSEN_ASSETS}=await import('../src/world/interiors/onsen.js');
     await provideCatalog(...ONSEN_ASSETS);
-    source+='\nexport {applyFerryCamera,ferryExploreActive,changeView,inspectFerryMachinery};export const reviewFerryExplorer=()=>ferryExplorer;\n';
+    source+='\nexport {applyFerryCamera,ferryExploreActive,changeView,inspectFerryMachinery,islandPlay};export const reviewFerryExplorer=()=>ferryExplorer;\n';
     const api=await import(dataModule(source));
     const {Vector3}=await import(threeUrl);
     const {BOOKSHOP_WORKSHOP_ROOM}=await import('../src/world/bookshop-workshop-layout.js');
@@ -334,6 +334,33 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
     assert.equal(JSON.stringify(api.activities.state.sakura),savedShop,'Entering does not replay sales');
     for(const site of interiors){api.reviewSetMinutes(180);await api.enterRoom(site);api.simulate(.1);assert.equal(api.reviewCurrentRoom()?.id,site.id,'Overnight entry: '+site.id);api.leaveRoom();}
     api.runStabilityChecks();assert.equal(window.__JOHANSSON_STABILITY__.ok,true,'Post-walkthrough stability: '+JSON.stringify(window.__JOHANSSON_STABILITY__.failures));
+    // Exercise the actual simulation adapter, not a fixture that manually places the player aboard. The old
+    // Go aboard action cut straight to the upper deck; the old Go ashore action called an undefined stepFerryWalk.
+    api.leaveRoom();api.reviewSetMinutes(500);api.world.ferry.parkAt('town');api.simulate(.05);
+    const {AIRPORT_FERRY_PORTS}=await import('../src/world/airport-ferry.js');
+    const {createFerryWalk}=await import('../src/world/ferry-walk.js');
+    const boardingPort=AIRPORT_FERRY_PORTS.town;api.player.position.set(boardingPort.landing[0],boardingPort.height,boardingPort.landing[1]);
+    api.activities.state.island.journey.roundTrip=true;
+    const originalMenu=api.activities.menu;let boardingMenu=null;
+    api.activities.menu=(title,text,buttons)=>{boardingMenu={title,text,buttons};};
+    api.islandPlay.action('airport-ferry');
+    const chooseBoard=boardingMenu.buttons.find(([label])=>label.startsWith('Go aboard'))?.[1];assert.ok(chooseBoard,'the real boarding action is offered');
+    const shoreStart=api.player.position.clone();chooseBoard();api.activities.menu=originalMenu;
+    assert.ok(api.islandPlay.walking);assert.ok(api.player.position.distanceTo(shoreStart)<.001,'choosing boarding leaves feet on the shore');
+    const boardingWalk=createFerryWalk(api.world.ferry);let crossedGangway=false;
+    for(let i=0;i<1800&&api.islandPlay.walking;i++){
+      const previous=api.player.position.clone();api.simulate(.1);boardingWalk.update();
+      assert.ok(Math.hypot(api.player.position.x-previous.x,api.player.position.z-previous.z)<.13,'real simulation never cuts to deck');
+      const floor=boardingWalk.floorAt(api.player.position.x,api.player.position.z,api.player.position.y,.01);crossedGangway||=floor?.floor.part==='gangway';
+    }
+    assert.equal(api.islandPlay.walking,false,'real simulation completes the walk: '+JSON.stringify({walk:api.islandPlay.walkStatus,position:api.player.position.toArray(),crew:api.world.people.filter(p=>p.g.userData.ferryCrewOwned).map(p=>({name:p.profile.name,position:p.g.getWorldPosition(new Vector3()).toArray()}))}));assert.equal(api.islandPlay.walkStatus.blocked,null);
+    assert.ok(crossedGangway,'real game wiring steps the rendered gangway');
+    const shipLocal=api.world.ferry.ferry.worldToLocal(api.player.position.clone());
+    assert.ok(shipLocal.distanceTo(new Vector3(...api.world.ferry.ferry.userData.passengerDeck))<.02,'walk finishes at the existing upper passenger deck');
+    assert.equal(api.islandPlay.goAshore(),true,'the actual reverse action starts');
+    for(let i=0;i<1800&&api.islandPlay.walking;i++)api.simulate(.1);
+    assert.equal(api.islandPlay.walking,false);assert.equal(api.islandPlay.walkStatus.blocked,null);
+    assert.ok(Math.hypot(api.player.position.x-boardingPort.landing[0],api.player.position.z-boardingPort.landing[1])<.02,'the real adapter walks back to the shore landing');
     // Exercise the actual walking/controller/render wiring below deck after the ordinary town tour.
     api.leaveRoom();api.reviewSetMinutes(515);api.world.ferry.parkAt('town');api.world.ferry.update(0,515,0);api.simulate(.05);
     const ship=api.world.ferry.ferry;ship.updateMatrixWorld(true);api.player.position.copy(ship.localToWorld(new Vector3(0,-1,11.1-17.25)));api.reviewSetYaw(.4);

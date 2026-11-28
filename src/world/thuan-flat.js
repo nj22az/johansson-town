@@ -3,6 +3,7 @@ import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 import {createKit} from './okinawa/kit.js';
 import {SAKURA_BACK} from './okinawa/old-town.js';
 import {SAKURA_OFFICE,SAKURA_UPSTAIRS,sakuraOfficePortals} from './interiors/sakura-office-room.js';
+import {SAKURA_UPPER_ROOF} from './sakura-roof-layout.js';
 
 /**
  * The office storey's back wall over Nishi-machi, in the storefront's frame (x along the frontage, the back wall at
@@ -115,14 +116,15 @@ export function buildThuanFlat(parent,{sites=[],shopDoor}={}){
   kit.box(.65,.11,6.04,hw+.2,hoodY,-3.91,tile);
   for(let z=-6.8;z<-.95;z+=.26)kit.cyl(.035,.035,.63,hw+.2,hoodY+.07,z,ridge,{segments:6,rz:Math.PI/2});
   // The roof slab and low parapet belong to the same concrete structure below.
-  kit.block(-hw-.22,hw+.22,F+2.8,F+2.98,-D-.2,-.78,concrete);
-  for(const z of [-D-.12,-.88]){
-   kit.box(O.width+.3,.3,.14,0,F+3.13,z,plaster);
-   kit.box(O.width+.42,.055,.24,0,F+3.305,z,concrete);
+  const R=SAKURA_UPPER_ROOF;
+  kit.block(R.slab.minX,R.slab.maxX,R.slab.bottom,R.slab.top,R.slab.minZ,R.slab.maxZ,concrete);
+  for(const z of R.parapet.z){
+   kit.box(O.width+.3,R.parapet.wallHeight,.14,0,R.parapet.wallY,z,plaster);
+   kit.box(O.width+.42,R.parapet.capHeight,.24,0,R.parapet.capY,z,concrete);
   }
-  for(const x of [-hw-.08,hw+.08]){
-   kit.box(.14,.3,D-.88,x,F+3.13,(-D-.12-.88)/2,plaster);
-   kit.box(.24,.055,D-.78,x,F+3.305,(-D-.12-.88)/2,concrete);
+  for(const x of R.parapet.x){
+   kit.box(.14,R.parapet.wallHeight,D-.88,x,R.parapet.wallY,(-D-.12-.88)/2,plaster);
+   kit.box(.24,R.parapet.capHeight,D-.78,x,R.parapet.capY,(-D-.12-.88)/2,concrete);
   }
   for(const x of [-hw-.06,hw+.06])kit.box(.16,2.78,.2,x,F+1.4,-1,concrete);
   // Drainage is at the service corner, clear of both outlooks and the back's windows and fire door.

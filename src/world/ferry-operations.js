@@ -173,7 +173,7 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
    if(allReady()&&vehiclesReady()){note('bosun','Mate, vehicle securing is complete.');note('purser','Mate, all drivers and passengers are clear of the vehicle deck.');enter('closing-access');}else op.blocking=vehiclesReady()?pending():'Wheel securing and driver clearance are still in progress.';
   }else if(op.stage==='closing-access'){
    const blocked=checkAccess();if(blocked){op.blocking=blocked;return;}
-   if(op.tasks.every(t=>t.acknowledged)){mechanicalElapsed+=dt;op.gangway.out=op.origin==='town'?1-clamp(mechanicalElapsed/8):0;}
+   if(op.tasks.every(t=>t.acknowledged)){mechanicalElapsed+=dt;op.gangway.out=1-clamp(mechanicalElapsed/8);}
    if(allReady()&&mechanicalElapsed>=8){op.gangway.out=0;enter('raising-ramp');}
   }else if(op.stage==='raising-ramp'){
    const blocked=checkAccess();if(blocked){op.blocking=blocked;return;}
@@ -205,7 +205,7 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
   else if(op.stage==='opening-access'){
    if(op.lines.some(l=>l.status!=='fast')){op.blocking='All mooring lines must be fast before access opens.';return;}
    if(atStation('mate')){if(!command(()=>startMachine('rp1')))return;mechanicalElapsed+=dt;op.ramp.down=clamp(mechanicalElapsed/FERRY_MACHINERY.ramp.down);}
-   if(atStation('deck'))op.gangway.out=op.destination==='town'?clamp(mechanicalElapsed/8):0;
+   if(atStation('deck'))op.gangway.out=clamp(mechanicalElapsed/8);
    if(atStation('bosun'))getVehicles()?.advanceUnsecuring?.(dt,op.id);
    const released=getVehicles()?.readyToDisembark?.()??true;
    if(mechanicalElapsed>=FERRY_MACHINERY.ramp.down&&allReady()&&released){stopMachine('rp1');op.ramp.down=1;enter('alongside');}
@@ -215,7 +215,7 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
  function request(destination,{automatic=false,departs=null,sailing=null}={}){
   if(op&&op.stage!=='alongside'||!sailings[destination]||destination===getBerth())return false;
   const origin=getBerth();op={id:++serial,stage:'preparing',origin,destination,automatic:!!automatic,departs:Number.isFinite(departs)?departs:null,sailing,startedMinute:getMinutes(),elapsed:0,stageElapsed:0,sailingElapsed:0,progress:0,
-   tasks:[],lines:getLines(origin).map(l=>({...l,status:'fast',progress:0})),ramp:{down:1,locked:false},gangway:{out:origin==='town'?1:0},blocking:null};
+   tasks:[],lines:getLines(origin).map(l=>({...l,status:'fast',progress:0})),ramp:{down:1,locked:false},gangway:{out:1},blocking:null};
   for(const id of ['mainP','mainS'])plant.setTelegraph(id,'STOP');plant.setUnderway(false);preparePlant();preparationTasks();onStage(op.stage);
   note('master',`Prepare for departure from ${origin==='town'?'Minato':'Kitano-jima'}; report through your department.`, 'order');return true;
  }

@@ -220,6 +220,14 @@ export function createNeighbours({parent,register,onAction,characters,blocked=()
    const now=performance.now();
    for(const p of people){
     const {g,spec}=p;
+    if(g.userData.playerControlled){p.playerOwned=true;continue;}
+    if(p.playerOwned){p.playerOwned=false;p.ferryReturn=true;p.initialised=true;p.phaseKey=null;p.path=[];p.steps=[];}
+    // Ferry duties temporarily own this exact actor, including its quay approach.
+    // Do not hide, reposition or plan its street life in a different coordinate frame.
+    if(g.userData.ferryCrewOwned){p.ferryOwned=true;continue;}
+    if(p.ferryOwned){
+     p.ferryOwned=false;p.ferryReturn=true;p.initialised=true;p.phaseKey=null;p.path=[];p.steps=[];
+    }
     if(g.userData.inHome)continue;
     if(spec.canonical){
      const phase=canonicalDay(spec.name,minutes,getRain(),{kissaClosingHeld:getKissaClosing()});
@@ -243,7 +251,7 @@ export function createNeighbours({parent,register,onAction,characters,blocked=()
       p.phaseKey=key;
       // Unseen and out of reach on the web (people/attention.js), the new phase starts where it ends: no route searched.
       const [tx,tz]=phase.target;
-      if(!attends(g)&&!blocked(tx,tz,.3)){g.position.set(tx,groundAt(tx,tz),tz);p.path=[];}
+      if(!p.ferryReturn&&!attends(g)&&!blocked(tx,tz,.3)){g.position.set(tx,groundAt(tx,tz),tz);p.path=[];}
       else p.path=canonicalStreetRoute(navigation,spec.name,g.position,phase.target);
      }
      g.userData.activity=phase.activity;g.userData.place=phase.place;
@@ -252,6 +260,7 @@ export function createNeighbours({parent,register,onAction,characters,blocked=()
       if(len<.06)p.path.shift();else {const x=g.position.x+dx/len*step,z=g.position.z+dz/len*step;if(!blocked(x,z,.3)){g.position.set(x,groundAt(x,z),z);faceAlong(g,dx,dz);}}
      }
      const arrived=Math.hypot(g.position.x-phase.target[0],g.position.z-phase.target[1])<.35;
+     if(arrived)p.ferryReturn=false;
      // Indoors on arriving: at home, or behind a counter she keeps (Christina at Johansson Mart's till,
      // world/okinawa/kitahama-shop.js; the shop's room draws her there, interiors/kitahama-shop-room.js).
      const goesIn=phase.place==='home'||phase.place==='kitahama-shop';

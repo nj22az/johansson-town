@@ -1,0 +1,642 @@
+{
+  "runId": "world-source-preflight-2026-11-28T04-58-08-886Z",
+  "startedAt": "2026-11-28T04:58:08.891Z",
+  "scope": "Full World source modules: title, ordinary gameplay and actual animal-card raster visibility",
+  "limits": "Unpublished source preflight; unfinished ferry/drink candidates are not approved by these captures. SwiftShader, not physical-device performance. Posed animal views are separate from ordinary gameplay.",
+  "sourceIdentity": {
+    "mode": "source-modules",
+    "currentSourceSha256": "83178880529a9d011ead58edb6729322ff5969cfbd6cccad24e5424a205f50bd",
+    "files": {
+      "index.html": "4d591185f4e91c1d04a10948de55a90ed2f0313c9fcd7bef38ffb13bda05f24b",
+      "vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "src/game.js": "949a901e5697e3731965a8a56714c8d5c4cc2e9d762f400dfcddfbaf6d19f339",
+      "src/island/play.js": "a5e35c74cc809e0793bb7c2091f80d398c207274708c0956e3a8257fce4fe810",
+      "src/island/ferry-player-walk.js": "86ba890068e23ecfc86768b3f64894bbc69552db3ae9a5630b605a438b2273aa",
+      "src/people/schedules.js": "fdbd2518e16a1c485399d0ed548c462bf7b5fef45e84bbb9fd035760ec990c34",
+      "src/people/residents.js": "44dcb4694bd075766457db09f35b4a2bcdf8d37679a7847ad54dc4a28af1763d",
+      "src/people/social.js": "5c637faebcde1cb01af0ccdf8c9cc899578c1dd5571cb58a6a6b5d5b45fe5bab",
+      "src/people/ferry-crew-aboard.js": "ef1ae1ff5d78a80a27b3a036a7ec4c07f01f159b4aa29f6c3487fd6f9baa15dd",
+      "src/people/master-commute.js": "9e4d31ebd5a6159d02ad8dbc07f9ed10e16742fd82ddc8cce83b0253daeb2c94",
+      "src/people/ferry-crew-walk.js": "ec0a75fa3ae09dbae2d1ba3526be543ccdf8673ab0a0aed22eebc17782038357",
+      "src/people/heading-turn.js": "6469a55107615e5580686f8da64a699e9b95b67fb18f34e15337632be3e641c7",
+      "src/people/neighbours.js": "282bde7c7a83d3fc272868ef68672ac64ce8cf43583078872cc776cad046a14f",
+      "src/people/ferry-gangway.js": "c6adebf94937c84c3e07d509f857481ef184711f3dfa216851c0e452a9b3d928",
+      "src/world/ferry.js": "1a06c0743d10cd5f2143c79039efbd4ae496a66775bc7c200e0c11c1eae983d3",
+      "src/world/ferry-model.js": "2675dccdc8aeac769342cd3650bab7f2f6052d6d45a740b9f26889e3e7e486d9",
+      "src/world/ferry-interior.js": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "src/world/ferry-walk.js": "db369f5afce291711dc891171d2f752d667b5bad54f3e78b4618e501340025e9",
+      "src/world/ferry-ground-sample.js": "34eada2c438ebc942eb22ac789ec2dc3d292b7fc624b6b501b0e2f04227dce67",
+      "src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "src/avatars/animate.js": "0eb1753a940d8cad3938ec44db713a0414b9c33b37866ba41d7e33399234cb2c",
+      "src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "src/avatars/foot-ground.js": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "src/avatars/surface-foot-ground.js": "71123b5503f604fd12612c00c148a20308d996eea70e9c5f6494b658fb312744",
+      "src/render/kikkou-ids.js": "22d6a11a9abb2d7ab1389e345290a91940a6f63deaaf86f86dd37db559a100d8",
+      "tools/ferry-look-support.mjs": "24b3e61ad812c622ea7bbb4879ec1e527e81a163008164a8f72ca35174470397",
+      "tools/ferry-crew-look.mjs": "3d174676e470dfeb5e7b9bfcd7a138b36d12b96b9b3a028a6209e099ad103a62",
+      "tools/ferry-passenger-look.mjs": "ba9d5064cce290a28825d710e0caf91eedc830317470d3be058b12aef85d597a"
+    },
+    "runtime": null,
+    "sha256": "095c07cfe95af92ad6954df299ddc20b252229c36373be1c8b9936c3fcf97b4f",
+    "coverage": "Canonical authored JS source hash, explicit capture/entry/vendor files, and active runtime graph when requested; external model/texture assets are not exhaustively hashed."
+  },
+  "scenarios": [
+    {
+      "mode": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "errors": [],
+      "network": [],
+      "shots": [
+        {
+          "file": "title.png",
+          "state": "actual ready title",
+          "camera": "title"
+        },
+        {
+          "file": "ordinary-gameplay.png",
+          "state": "active ordinary gameplay after Start click",
+          "camera": "ordinary gameplay"
+        }
+      ],
+      "animalPairs": [
+        {
+          "animal": "tama",
+          "setup": {
+            "camera": {
+              "pos": [
+                25.5,
+                0.8599999986588955,
+                -38.65
+              ],
+              "at": [
+                24.4,
+                0.2599999986588955,
+                -39.85
+              ]
+            },
+            "cards": [
+              {
+                "name": "Tama, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              }
+            ]
+          },
+          "attempt": 0,
+          "offSha256": "fb0ce0607f0bdb7798cf1dafad19dfb8fb038757b176b7720945b09d046c2aa6",
+          "onSha256": "8ce52e508ffed7af3accb07d256fc62469effa4a9a7facb69cf5ebc945b37c89",
+          "backgroundStable": {
+            "pixels": 0,
+            "absoluteRgbDifference": 0,
+            "bbox": null,
+            "width": 1280,
+            "height": 800
+          },
+          "cardRaster": {
+            "pixels": 11385,
+            "absoluteRgbDifference": 1698776,
+            "bbox": [
+              555,
+              260,
+              670,
+              434
+            ],
+            "width": 1280,
+            "height": 800
+          }
+        },
+        {
+          "animal": "gulls",
+          "setup": {
+            "camera": {
+              "pos": [
+                50,
+                6,
+                -29
+              ],
+              "at": [
+                25,
+                7,
+                -48
+              ]
+            },
+            "cards": [
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              },
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              },
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              },
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              }
+            ]
+          },
+          "attempt": 0,
+          "offSha256": "03e86afa6b34288127bbb90fb8509a1903d5fbf92fcbb25c8372955e7fd71801",
+          "onSha256": "5444f8a014227029ca8661fb1aadfbe672c4924ca97cdefbb18f70de3f6d8e6e",
+          "backgroundStable": {
+            "pixels": 0,
+            "absoluteRgbDifference": 0,
+            "bbox": null,
+            "width": 1280,
+            "height": 800
+          },
+          "cardRaster": {
+            "pixels": 290,
+            "absoluteRgbDifference": 51386,
+            "bbox": [
+              151,
+              349,
+              607,
+              401
+            ],
+            "width": 1280,
+            "height": 800
+          }
+        }
+      ],
+      "title": {
+        "width": 1280,
+        "documentWidth": 1280,
+        "font": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+        "logos": [
+          {
+            "src": "./assets/graphics/brand/johansson-animation-studios.svg",
+            "complete": true,
+            "width": 1340
+          },
+          {
+            "src": "./assets/graphics/brand/johansson-animation-studios.svg",
+            "complete": true,
+            "width": 1340
+          }
+        ],
+        "button": {
+          "x": 476,
+          "y": 577.8125,
+          "width": 328,
+          "height": 69.1875
+        }
+      },
+      "enterToPlayWallMilliseconds": 52348,
+      "initial": {
+        "ink": true,
+        "player": {
+          "position": [
+            19.8,
+            0,
+            -40
+          ],
+          "yaw": -1.03,
+          "room": null
+        },
+        "renderer": {
+          "programs": 86,
+          "calls": 24889,
+          "triangles": 24635480,
+          "geometries": 1113,
+          "textures": 184,
+          "releasedCanvases": 258
+        },
+        "minutes": 29930880
+      },
+      "animals": {
+        "tama": {
+          "state": {
+            "spot": "counter",
+            "route": null,
+            "leg": 0,
+            "along": 0,
+            "mode": "settled",
+            "since": 0.25,
+            "yaw": -1.9477874452256718,
+            "x": 24.4,
+            "z": -39.85,
+            "stride": 0,
+            "pose": {
+              "height": 0.107,
+              "pitch": -0.45,
+              "front": 0.08,
+              "hind": 0.75,
+              "head": 0,
+              "tail": 0.6,
+              "tailCurl": 0.35,
+              "lie": 0
+            },
+            "from": null,
+            "to": "sit",
+            "blend": 1,
+            "tailSwing": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "y": 0.05999999865889549,
+            "minutes": 480.0008333333334,
+            "walkW": 0,
+            "tailPhase": 0.275
+          },
+          "position": [
+            24.4,
+            0.05999999865889549,
+            -39.85
+          ],
+          "card": "Tama, drawn"
+        },
+        "gulls": [
+          {
+            "position": [
+              30.999966312508597,
+              8.00159249960171,
+              -38.98250000893229
+            ],
+            "card": "Harbour gull, drawn"
+          },
+          {
+            "position": [
+              3.964068455969004,
+              8.104365516171216,
+              -29.265514637883783
+            ],
+            "card": "Harbour gull, drawn"
+          },
+          {
+            "position": [
+              -10.711617921438929,
+              7.790370881610383,
+              -43.440890921131704
+            ],
+            "card": "Harbour gull, drawn"
+          },
+          {
+            "position": [
+              22.99297330711245,
+              8.31349791793207,
+              -46.716525922946936
+            ],
+            "card": "Harbour gull, drawn"
+          }
+        ]
+      },
+      "renderCost": {
+        "synchronousRenderWallMilliseconds": [
+          79.60000000149012,
+          53.100000001490116,
+          43.5
+        ],
+        "renderer": {
+          "programs": 134,
+          "calls": 55782,
+          "triangles": 61967606,
+          "geometries": 1344,
+          "textures": 250,
+          "releasedCanvases": 261
+        },
+        "meaning": "Software render call wall time only; GPU completion/presented FPS and physical-device cost are not established."
+      },
+      "passed": true
+    },
+    {
+      "mode": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "network": [],
+      "shots": [
+        {
+          "file": "title.png",
+          "state": "actual ready title",
+          "camera": "title"
+        },
+        {
+          "file": "ordinary-gameplay.png",
+          "state": "active ordinary gameplay after Start click",
+          "camera": "ordinary gameplay"
+        }
+      ],
+      "animalPairs": [
+        {
+          "animal": "tama",
+          "setup": {
+            "camera": {
+              "pos": [
+                25.5,
+                0.8599999986588955,
+                -38.65
+              ],
+              "at": [
+                24.4,
+                0.2599999986588955,
+                -39.85
+              ]
+            },
+            "cards": [
+              {
+                "name": "Tama, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              }
+            ]
+          },
+          "attempt": 0,
+          "offSha256": "6cf260ba487c26247f382c8661837ae2068a314a99aa472105d9a6d6f0ae1f67",
+          "onSha256": "385e33d4c9327bf968536136865f2d807c53a54062408d73d831b2e16ddd758f",
+          "backgroundStable": {
+            "pixels": 0,
+            "absoluteRgbDifference": 0,
+            "bbox": null,
+            "width": 390,
+            "height": 844
+          },
+          "cardRaster": {
+            "pixels": 12908,
+            "absoluteRgbDifference": 2504508,
+            "bbox": [
+              104,
+              274,
+              229,
+              459
+            ],
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "animal": "gulls",
+          "setup": {
+            "camera": {
+              "pos": [
+                50,
+                6,
+                -29
+              ],
+              "at": [
+                25,
+                7,
+                -48
+              ]
+            },
+            "cards": [
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              },
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              },
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              },
+              {
+                "name": "Harbour gull, drawn",
+                "visible": true,
+                "outline": false,
+                "noInk": true
+              }
+            ]
+          },
+          "attempt": 0,
+          "offSha256": "7dc8349fd806818d868ef340e5f032a57011389f7dc7d2c231b54fa8bccacce9",
+          "onSha256": "9f196ee0256af7e49e703cca2e4dc1ec69c7293378cbc654d47dd7ca686419f3",
+          "backgroundStable": {
+            "pixels": 0,
+            "absoluteRgbDifference": 0,
+            "bbox": null,
+            "width": 390,
+            "height": 844
+          },
+          "cardRaster": {
+            "pixels": 266,
+            "absoluteRgbDifference": 44597,
+            "bbox": [
+              68,
+              368,
+              160,
+              398
+            ],
+            "width": 390,
+            "height": 844
+          }
+        }
+      ],
+      "title": {
+        "width": 390,
+        "documentWidth": 390,
+        "font": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+        "logos": [
+          {
+            "src": "./assets/graphics/brand/johansson-animation-studios.svg",
+            "complete": true,
+            "width": 1340
+          },
+          {
+            "src": "./assets/graphics/brand/johansson-animation-studios.svg",
+            "complete": true,
+            "width": 1340
+          }
+        ],
+        "button": {
+          "x": 40,
+          "y": 616.8125,
+          "width": 310,
+          "height": 69.1875
+        }
+      },
+      "enterToPlayWallMilliseconds": 27652,
+      "initial": {
+        "ink": true,
+        "player": {
+          "position": [
+            19.8,
+            0,
+            -40
+          ],
+          "yaw": -1.03,
+          "room": null
+        },
+        "renderer": {
+          "programs": 79,
+          "calls": 11570,
+          "triangles": 10984424,
+          "geometries": 731,
+          "textures": 134,
+          "releasedCanvases": 238
+        },
+        "minutes": 29930880
+      },
+      "animals": {
+        "tama": {
+          "state": {
+            "spot": "counter",
+            "route": null,
+            "leg": 0,
+            "along": 0,
+            "mode": "settled",
+            "since": 0.7500000000000001,
+            "yaw": -1.9477874452256718,
+            "x": 24.4,
+            "z": -39.85,
+            "stride": 0,
+            "pose": {
+              "height": 0.107,
+              "pitch": -0.45,
+              "front": 0.08,
+              "hind": 0.75,
+              "head": 0,
+              "tail": 0.6,
+              "tailCurl": 0.35,
+              "lie": 0
+            },
+            "from": null,
+            "to": "sit",
+            "blend": 1,
+            "tailSwing": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "y": 0.05999999865889549,
+            "minutes": 480.0008333333334,
+            "walkW": 0,
+            "tailPhase": 0.825
+          },
+          "position": [
+            24.4,
+            0.05999999865889549,
+            -39.85
+          ],
+          "card": "Tama, drawn"
+        },
+        "gulls": [
+          {
+            "position": [
+              30.999966312508597,
+              8.00159249960171,
+              -38.98250000893229
+            ],
+            "card": "Harbour gull, drawn"
+          },
+          {
+            "position": [
+              3.964068455969004,
+              8.104365516171216,
+              -29.265514637883783
+            ],
+            "card": "Harbour gull, drawn"
+          },
+          {
+            "position": [
+              -10.711617921438929,
+              7.790370881610383,
+              -43.440890921131704
+            ],
+            "card": "Harbour gull, drawn"
+          },
+          {
+            "position": [
+              22.99297330711245,
+              8.31349791793207,
+              -46.716525922946936
+            ],
+            "card": "Harbour gull, drawn"
+          }
+        ]
+      },
+      "renderCost": {
+        "synchronousRenderWallMilliseconds": [
+          14.5,
+          31.399999998509884,
+          22
+        ],
+        "renderer": {
+          "programs": 99,
+          "calls": 19468,
+          "triangles": 24868926,
+          "geometries": 910,
+          "textures": 168,
+          "releasedCanvases": 253
+        },
+        "meaning": "Software render call wall time only; GPU completion/presented FPS and physical-device cost are not established."
+      },
+      "passed": true
+    }
+  ],
+  "finalSourceIdentity": {
+    "mode": "source-modules",
+    "currentSourceSha256": "83178880529a9d011ead58edb6729322ff5969cfbd6cccad24e5424a205f50bd",
+    "files": {
+      "index.html": "4d591185f4e91c1d04a10948de55a90ed2f0313c9fcd7bef38ffb13bda05f24b",
+      "vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "src/game.js": "949a901e5697e3731965a8a56714c8d5c4cc2e9d762f400dfcddfbaf6d19f339",
+      "src/island/play.js": "a5e35c74cc809e0793bb7c2091f80d398c207274708c0956e3a8257fce4fe810",
+      "src/island/ferry-player-walk.js": "86ba890068e23ecfc86768b3f64894bbc69552db3ae9a5630b605a438b2273aa",
+      "src/people/schedules.js": "fdbd2518e16a1c485399d0ed548c462bf7b5fef45e84bbb9fd035760ec990c34",
+      "src/people/residents.js": "44dcb4694bd075766457db09f35b4a2bcdf8d37679a7847ad54dc4a28af1763d",
+      "src/people/social.js": "5c637faebcde1cb01af0ccdf8c9cc899578c1dd5571cb58a6a6b5d5b45fe5bab",
+      "src/people/ferry-crew-aboard.js": "ef1ae1ff5d78a80a27b3a036a7ec4c07f01f159b4aa29f6c3487fd6f9baa15dd",
+      "src/people/master-commute.js": "9e4d31ebd5a6159d02ad8dbc07f9ed10e16742fd82ddc8cce83b0253daeb2c94",
+      "src/people/ferry-crew-walk.js": "ec0a75fa3ae09dbae2d1ba3526be543ccdf8673ab0a0aed22eebc17782038357",
+      "src/people/heading-turn.js": "6469a55107615e5580686f8da64a699e9b95b67fb18f34e15337632be3e641c7",
+      "src/people/neighbours.js": "282bde7c7a83d3fc272868ef68672ac64ce8cf43583078872cc776cad046a14f",
+      "src/people/ferry-gangway.js": "c6adebf94937c84c3e07d509f857481ef184711f3dfa216851c0e452a9b3d928",
+      "src/world/ferry.js": "1a06c0743d10cd5f2143c79039efbd4ae496a66775bc7c200e0c11c1eae983d3",
+      "src/world/ferry-model.js": "2675dccdc8aeac769342cd3650bab7f2f6052d6d45a740b9f26889e3e7e486d9",
+      "src/world/ferry-interior.js": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "src/world/ferry-walk.js": "db369f5afce291711dc891171d2f752d667b5bad54f3e78b4618e501340025e9",
+      "src/world/ferry-ground-sample.js": "34eada2c438ebc942eb22ac789ec2dc3d292b7fc624b6b501b0e2f04227dce67",
+      "src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "src/avatars/animate.js": "0eb1753a940d8cad3938ec44db713a0414b9c33b37866ba41d7e33399234cb2c",
+      "src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "src/avatars/foot-ground.js": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "src/avatars/surface-foot-ground.js": "71123b5503f604fd12612c00c148a20308d996eea70e9c5f6494b658fb312744",
+      "src/render/kikkou-ids.js": "22d6a11a9abb2d7ab1389e345290a91940a6f63deaaf86f86dd37db559a100d8",
+      "tools/ferry-look-support.mjs": "24b3e61ad812c622ea7bbb4879ec1e527e81a163008164a8f72ca35174470397",
+      "tools/ferry-crew-look.mjs": "3d174676e470dfeb5e7b9bfcd7a138b36d12b96b9b3a028a6209e099ad103a62",
+      "tools/ferry-passenger-look.mjs": "ba9d5064cce290a28825d710e0caf91eedc830317470d3be058b12aef85d597a"
+    },
+    "runtime": null,
+    "sha256": "095c07cfe95af92ad6954df299ddc20b252229c36373be1c8b9936c3fcf97b4f",
+    "coverage": "Canonical authored JS source hash, explicit capture/entry/vendor files, and active runtime graph when requested; external model/texture assets are not exhaustively hashed."
+  },
+  "sourceStable": true,
+  "passed": true
+}

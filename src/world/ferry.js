@@ -18,6 +18,7 @@ import {PLANT_STATIONS,stationLabel,plantSound,telegraphFor} from './ferry-plant
 import {OUTER_PIER} from './layout.js';
 import {BERTH_X,BERTH_Z,townArrival,townDeparture} from './ferry-paths.js';
 import {lanternGlow,windowGlow} from '../render/dusk.js';
+import {gangwayBusy,carryGangwayWalkers} from '../people/ferry-gangway.js';
 
 /**
  * One Minato–Kitano-jima ferry, the town's Minato Maru (ferry-ship.js, ferry-model.js), carries a hundred
@@ -216,7 +217,7 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
  let phase='away',t=0,service=null,serviceAt=null,lastMinutes=null,clock=0,yaw=0,x=FERRY_BERTH.x,z=FERRY_BERTH.z,exposure=0,shipSeconds=null,plan=null;
  let berth='town',localService=false,crossing=null,crewController=null,vehicleController=null,accessGuard=()=>true;
  // The timetable (ferry-timetable.js): whether she keeps it, the last sailing begun and warned, and the clock last seen.
- let timetable=false,ranSailing=null,warnedSailing=null,keptMinutes=null;
+ let timetable=false,ranSailing=null,warnedSailing=null,keptMinutes=null,deferredSettle=false;
  const DOOR=[FERRY_TERMINAL.queue[0],FERRY_TERMINAL.queue[1]];
  // Her whistle: every signal she sounds, in order (the town's sound plays each one where she is).
  const whistle={count:0,kind:null,x,z,log:[]};
@@ -259,14 +260,15 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
   setOceanHole(x,z,yaw,FERRY_HULL.beam/2-.15,11,-.25);
  };
  const place=()=>{
-  const operation=operations.snapshot(),moored=phase==='waiting',access=operation?.gangway.out??(moored&&berth==='town'?1:0);
+  const operation=operations.snapshot(),moored=phase==='waiting',access=operation?.gangway.out??(moored?1:0);
   pose();
   ferry.userData.gangway.visible=true;ferry.userData.setGangway?.(access);ferry.userData.setGate?.(access);
   // Down, the ramp rests on its landing: the steel plate in Minato's quay, Kitano-jima's pier.
   const landing=berth==='airport'?AIRPORT_FERRY_PORTS.airport.height:MINATO_BERTH.landing.top,down=run.rampDown;
   if(down>=1)ferry.userData.restRamp?.(landing);else ferry.userData.setRamp?.(down,rampSlope(landing));
   ferry.userData.setRampLocked?.(operation?.ramp.locked??!moored);
-  if(access>=1&&berth==='town')ferry.userData.restGangway?.(OUTER_PIER.height);
+  if(access>=1)ferry.userData.restGangway?.(berth==='town'?OUTER_PIER.height:AIRPORT_FERRY_PORTS.airport.height);
+  carryGangwayWalkers(run);
   moor(operation?.lines||FERRY_MOORINGS[berth].map(l=>({...l,status:'fast',progress:0})),ferry.visible);
   // Her screws turn and the radar sweeps while she moves; alongside both are still.
   const moved=Math.hypot(x-last.x,z-last.z),dt=clock-last.t;last.x=x;last.z=z;last.t=clock;
@@ -291,7 +293,7 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
  if(solid)colliders.push(solid);
  const trackSolid=()=>{if(!ferry.visible)setOceanHole(0,0,0,0,0);if(!solid)return;const here=ferry.visible&&!['crossing','away'].includes(phase);solid.x=here?x:1e6;solid.z=here?z:1e6;solid.yaw=yaw;};
  const operations=createFerryOperations({plant,sailings:FERRY_SAILINGS,getBerth:()=>berth,getMinutes:()=>lastMinutes??0,getLines:location=>FERRY_MOORINGS[location],
-  getCrew:()=>crewController,getVehicles:()=>vehicleController,accessClear:()=>accessGuard(),
+  getCrew:()=>crewController,getVehicles:()=>vehicleController,accessClear:()=>{const clear=accessGuard();return clear!==true?clear:gangwayBusy(run)?'A person is still walking the passenger gangway.':true;},
   onStage:stage=>{phase=stage==='alongside'?'waiting':['passage','departing'].includes(stage)?'crossing':['arriving','making-fast','opening-access'].includes(stage)?'arriving':stage==='held'&&operations.snapshot()?.heldFrom==='passage'?'crossing':'preparing';},
   onPose:(p,op)=>{signalsBetween(FERRY_SAILINGS[op.destination],crossing?.seconds??-1,p.seconds+(p.progress>=1?1e-6:0));if(crossing)crossing.seconds=p.seconds;set(p.x,p.z,p.yaw);exposure=p.exposure;},
   onBerth:destination=>{berth=destination;exposure=0;const p=AIRPORT_FERRY_PORTS[destination];set(p.berth[0],p.berth[1],p.yaw);serviceAt=lastMinutes??0;},
@@ -303,7 +305,9 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
   */
  function keep(minutes){
   const jumped=keptMinutes===null||minutes<keptMinutes||minutes-keptMinutes>2;keptMinutes=minutes;
-  if(jumped)settle(minutes);
+  // A deliberate clock jump may replace a voyage, but must not replace the floor under a visible crossing.
+  if(jumped)deferredSettle=true;
+  if(deferredSettle){if(gangwayBusy(run)||accessGuard()!==true)return;settle(minutes);deferredSettle=false;}
   if(!operations.active){
    const due=sailingDue(minutes,berth);
    if(due&&due.key!==ranSailing&&run.beginCrossing(due.sailing.to,{automatic:true,departs:due.at,sailing:due.sailing.id}))ranSailing=due.key;
@@ -331,13 +335,13 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
   get destination(){return operations.active?operations.snapshot().destination:null;},
   get crossingProgress(){return operations.active?operations.snapshot().progress:null;},
   get automaticCrossing(){return operations.active&&operations.snapshot().automatic===true;},
-  get gangwayOut(){return operations.snapshot()?.gangway.out??(phase==='waiting'&&berth==='town'?1:0);},
+  get gangwayOut(){return operations.snapshot()?.gangway.out??(phase==='waiting'?1:0);},
   get operation(){return operations.snapshot();},
   procedure:FERRY_PROCEDURE,
   get completedVoyages(){return operations.completed;},
   bindCrewController(controller){crewController=controller;},
   /** From now on she sails to the timetable (island/play.js), not on anybody's request. */
-  keepTimetable(on=true){timetable=!!on;keptMinutes=null;if(timetable)localService=true;},
+  keepTimetable(on=true){timetable=!!on;keptMinutes=null;deferredSettle=false;if(timetable)localService=true;},
   get keepsTimetable(){return timetable;},
   /**
    * The sailing she is about to make from where she lies, from two minutes before it until her gangway is in:
@@ -354,6 +358,7 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
   /** Both passengers and vehicles use this single ferry group and these ports. */
   parkAt(location){
    if(!AIRPORT_FERRY_PORTS[location])throw new RangeError('Unknown ferry berth');
+   if(gangwayBusy(run)||accessGuard()!==true)return false;
    if(!operations.reset())return false;
    const p=AIRPORT_FERRY_PORTS[location];berth=location;localService=true;crossing=null;phase='waiting';exposure=0;
    serviceAt=lastMinutes??0;service=service??0;set(p.berth[0],p.berth[1],p.yaw);ferry.visible=true;place();trackSolid();

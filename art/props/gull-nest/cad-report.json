@@ -1,0 +1,51 @@
+{
+  "units": "mm",
+  "dxfEntities": 71,
+  "dxfAuditErrors": 0,
+  "dimensions": [
+    500,
+    430,
+    95
+  ],
+  "cupOpening": [
+    260,
+    220
+  ],
+  "cupFloor": 25,
+  "native": {
+    "application": "FreeCAD",
+    "version": "1.0.0",
+    "objects": [
+      {
+        "name": "DesignDimensions",
+        "type": "App::FeaturePython",
+        "geometry": null
+      },
+      {
+        "name": "OutsidePlan",
+        "type": "Sketcher::SketchObject",
+        "geometry": 96
+      },
+      {
+        "name": "CupPlan",
+        "type": "Sketcher::SketchObject",
+        "geometry": 96
+      },
+      {
+        "name": "Section",
+        "type": "Sketcher::SketchObject",
+        "geometry": 20
+      }
+    ],
+    "scope": "Editable 2D plan and cross-section sketches; no 3D model yet.",
+    "reopenedSketchesValid": true
+  },
+  "designSha256": "7651e1a5e3e1157b97f85e4c7510ae3b68dba8686f697bd2e327bc067e31dac8",
+  "generatorSha256": "63249a29515f870b4f04c0ecbb4804fd4cf1fb0d220041a8c5b867b40c982c9a",
+  "files": {
+    "sakura-gull-nest-cad.svg": "10fcdd1e15da30af2d297b492af97aa7d9467428cd61230ba190dddeaeabe3fa",
+    "sakura-gull-nest.FCStd": "df5628ad250334795603acc291681e5326ed428375cc49308d1f3bcb734592cd",
+    "sakura-gull-nest-cad.png": "2f1b7dbfd4b8b11fc5828906c569f4a9a0bbfb665943ddacbee8bf930aaf86d5",
+    "sakura-gull-nest.dxf": "f3f22573fb2bf5bac61506a1e9cbad70436eda0223c9dd1e9cb897b7a6548cda"
+  }
+}

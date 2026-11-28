@@ -118,7 +118,7 @@ export function updateAvatarActor(actor,dt,now=performance.now()){
  const umbrella=Number.isFinite(u.umbrella)?u.umbrella:null;
  if(actor.umbrellaColour!==umbrella){actor.umbrellaProp?.removeFromParent();actor.umbrellaProp=umbrella===null?null:buildUmbrella({canopy:umbrella});actor.umbrellaColour=umbrella;if(actor.umbrellaProp)avatar.bones.handR.add(actor.umbrellaProp);}
  actor.animator.update(dt,{
-  speed:actor.moving?actor.speed:0,running:actor.speed>3.2,seated,seatHeight:u.seatHeight,seatFront:u.seatFront,chairBlend:u.chairBlend,floorHeight:Number(u.floorHeight)||0,
+  speed:actor.moving?actor.speed:0,running:actor.speed>3.2,seated,seatHeight:u.seatHeight,seatFront:u.seatFront,chairBlend:u.chairBlend,floorHeight:Number(u.floorHeight)||0,groundSample:u.groundSample,
   pose:u.socialPose,seat:u.socialPose,climbing:!!u.climbing,driving:!!u.inVehicle,riding,ridePhase:u.bicyclePhase||0,bicycleFit:u.bicycleFit,carrying:!!u.carrying,heldProp:actor.heldProp,umbrella:!!actor.umbrellaProp,workHeld:u.workHeld,tool:!!actor.toolProp,dish:!!actor.dishProp,
   waving:!!(u.chat?.greeting||actor.gestureTime>0&&!actor.waved),
   talking:!!(u.chat?.speaking||u.speakingUntil>now),
@@ -247,7 +247,7 @@ export function createAvatarJohansson({scene,recipe=playerRecipe()}={}){
    drinkingArm?.setVisible(false);
    // Player and residents use the same measured seat support.
    animator.update(dt,{speed:state.speed||0,running:!!state.running,seated:!!state.seated,
-    seatHeight:state.seatHeight,seatFront:state.seatFront,seat:seatMove,sleeping:!!state.sleeping,airborne:!!state.airborne,
+    seatHeight:state.seatHeight,seatFront:state.seatFront,seat:seatMove,sleeping:!!state.sleeping,airborne:!!state.airborne,groundSample:state.groundSample,
     talking:tableDrink?.active?false:time<speakUntil,expression,gaze:tableDrink?.active?(tableDrink.lookAt||null):lookPoint,heldProp:held,tipsy:tableDrink?.active?0:state.tipsy||0});
    if(tableDrink?.active){
     tableDrink.update(dt);

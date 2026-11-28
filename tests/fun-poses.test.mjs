@@ -33,11 +33,11 @@ const AIRBORNE=new Set(NAMES.filter(name=>FUN_POSES[name].airborne));
 const stillAt=name=>Number.isFinite(GESTURES[name])?GESTURES[name]*STILL_AT:.7;
 
 function seeded(seed=7){let s=seed;return ()=>{s=(s*16807)%2147483647;return s/2147483647;};}
-function body(recipe,outfit){
+function body(recipe,outfit,state={}){
  const avatar=buildAvatar(recipe,{shadows:false});avatar.wear(outfit);const holder=new THREE.Group();holder.add(avatar.root);
  const rand=seeded(),own=fn=>{const o=Math.random;Math.random=rand;try{return fn();}finally{Math.random=o;}};
  const animator=own(()=>createAvatarAnimator(avatar,{random:rand}));
- const step=(n=1)=>{for(let i=0;i<n;i++){own(()=>animator.update(1/60,{}));avatar.springs?.update(1/60);}holder.updateMatrixWorld(true);};
+ const step=(n=1)=>{for(let i=0;i<n;i++){own(()=>animator.update(1/60,state));avatar.springs?.update(1/60);}holder.updateMatrixWorld(true);};
  return {avatar,animator,step,m:avatar.measure};
 }
 /** The distance from a point to the nearest of `points`, exactly, or (when that is `bound` or more) a distance no nearer
@@ -173,6 +173,33 @@ test('every funny pose is on the body’s list with what it is for and its face,
   assert.ok(p.label?.length>2&&p.label.length<20,name+' has a short label');assert.ok(p.use?.length>40,name+' says when to use it');
   assert.ok(EXPRESSION_NAMES.includes(p.face),name+'’s face is one the face painter knows: '+p.face);
   assert.ok(POSES.includes(name),name+' is in the photo studio');
+ }
+});
+
+test('HideFace really shrugs: shoulders rise smoothly, do not accumulate on repeat, and settle after a stop',()=>{
+ const cases=[...BODIES,['Mr Fujita (seated)',recipeFor('Mr Fujita'),'clothes',{seated:true,seatHeight:.45}],
+  ...['Vy','Sverker'].flatMap(who=>[false,true].map(seated=>[who+(seated?' (seated)':' (standing)'),recipeFor(who),'clothes',seated?{seated:true,seatHeight:.45}:{}]))];
+ for(const [who,recipe,outfit,state] of cases){
+  const b=body(recipe,outfit,state),bones=b.avatar.bones,k=b.m.k;b.step(20);
+  const rest=Object.fromEntries(['L','R'].map(s=>[s,bones['shoulder'+s].position.clone()]));
+  const lift=()=>['L','R'].map(s=>bones['shoulder'+s].position.y-rest[s].y);
+  let previous=lift(),fastest=0;
+  const frame=()=>{b.step();const now=lift();for(let i=0;i<2;i++)fastest=Math.max(fastest,Math.abs(now[i]-previous[i]));previous=now;
+   for(const s of ['L','R']){const p=bones['shoulder'+s].position;assert.equal(p.x,rest[s].x,who+': shoulder slid sideways');assert.equal(p.z,rest[s].z,who+': shoulder slid forwards');}return now;};
+  const peak=[];
+  for(let play=0;play<2;play++){
+   b.animator.play('HideFace');let high=0;
+   for(let f=0;f<180;f++){const up=frame();high=Math.max(high,...up);
+    if(f===Math.round(stillAt('HideFace')*60)-1){assert.ok(up.every(v=>v>.018*k&&v<.022*k),who+': both shoulders rise');
+     if(play===0&&['Mr Fujita','Vy','Sverker'].some(name=>who.startsWith(name))){const c=selfContact(b);assert.ok(c.head>-.003,'HideFace: arm through '+who+'’s head');assert.ok(c.near.L<=.05&&c.near.R<=.05,'HideFace: both hands cover '+who+'’s face');}}}
+   peak.push(high);assert.ok(high>.018*k&&high<.022*k,`${who}: a visible, restrained shrug (${high})`);
+   for(let f=0;f<90;f++)frame();assert.ok(lift().every(v=>Math.abs(v)<.00005*k),who+': shoulders home after the move');
+  }
+  assert.ok(Math.abs(peak[0]-peak[1])<.00005*k,who+': repeat does not add elevation');
+  b.animator.play('HideFace');for(let f=0;f<72;f++)frame();b.animator.stop();
+  for(let f=0;f<90;f++)frame();assert.ok(lift().every(v=>Math.abs(v)<.00005*k),who+': shoulders home after interruption');
+  assert.ok(fastest<.005*k,`${who}: shoulder jump ${(fastest*1000).toFixed(2)} mm`);
+  b.avatar.dispose();
  }
 });
 

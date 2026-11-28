@@ -5,6 +5,7 @@ import {createFerryExploration,withFerryInteriorView} from './render/ferry-explo
 import {createFerryExplorationUI} from './ui/ferry-exploration.js';
 import {canonicalResidentName} from './desktop/life-state.js';
 import {createLinuxLife} from './desktop/life.js';
+import {flatGroundLifePose} from './desktop/life-placement.js';
 import {buildLinuxBedroom} from './desktop/bedroom.js';
 import {workshopPropsReady,preloadWorkshopProps} from './world/interiors/workshop-props.js';
 import {createLaunchReport} from './render/launch-report.js';
@@ -31,6 +32,8 @@ import {createLightBudget} from './render/light-budget.js';
 import {japaneseSign,signText} from './world/okinawa/signs.js';
 import {WARDROBE_KEY} from './avatars/wardrobe.js';
 import {createIslandPlay,NAHA_ARRIVALS} from './island/play.js';
+import {holdFerrySupport,carryFerrySupport,playerFerryFloor} from './world/ferry-carry.js';
+import {ferryContactSample} from './world/ferry-ground-sample.js';
 import {createFerryWalk} from './world/ferry-walk.js';
 import {buildAirportArrivals} from './world/interiors/airport-arrivals.js';
 import {createBookshopCustomers} from './people/bookshop-customers.js';
@@ -165,6 +168,8 @@ import { createInkPipeline, GRADE_DEFAULTS } from './render/ink-pipeline.js?snap
 import {kikkouWanted} from './render/kikkou-ids.js';
 import {LOOKS,isLook,clearSavedLook,lookCSS,lookNeedsPipeline,lookFlatten} from './render/looks.js';
 import {createFreeCamera} from './input/free-camera.js';
+import {createSeagullCamera} from './input/seagull-camera.js';
+import {createGullSakuraTheft} from './people/gull-sakura-theft.js';
 import {createLookPicker,lookSwatch} from './ui/look-picker.js';
 import {createLookPreviews} from './render/look-previews.js';
 import {setupTownBookHome} from './ui/town-book-home.js';
@@ -479,8 +484,7 @@ function present(draw,view=camera){
   if(!pipeline){draw(renderer);firstFrameReady();return;}
  }
  pipeline.setCamera(view);
- // Kikkou ink (render/kikkou-ids.js): in the rooms it has reached (Sakura first) and aboard the Minato Maru indoors;
- // ?kikkou=1 everywhere, ?kikkou=0 nowhere.
+ // Kikkou ink (render/kikkou-ids.js) covers the whole World; ?kikkou=0 is the comparison override.
  pipeline.state.kikkou=kikkouWanted(current?.id,undefined,current?null:deckUnder()?.floor?.id);
  try{pipeline.render(draw);firstFrameReady();}
  catch(error){
@@ -605,7 +609,7 @@ const cameraControls=createCameraControls({onChange:()=>syncView(),onCentre:cent
 camera.fov=cameraControls.settings.fov;camera.updateProjectionMatrix();
 document.documentElement.classList.toggle('touch-controls',touch);
 function centreCamera(){spawnScene?.cancel();pitch=0;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
-function controlsAllowed(){return document.documentElement.dataset.desktopMenu!=='open'&&!concert?.active&&!concertLoading&&!islandPlay?.cinematic&&!spawnScene?.holding&&!photoStudio?.active&&!photoLoading&&!photoReturning&&started&&!document.hidden&&!roomLoading&&!activities?.paused&&!inspector?.active&&!itemViewer?.active&&!cameraControls.active&&$('#directory').classList.contains('hidden')&&$('#qte').classList.contains('hidden');}
+function controlsAllowed(){return !seagullCamera.active&&document.documentElement.dataset.desktopMenu!=='open'&&!concert?.active&&!concertLoading&&!islandPlay?.cinematic&&!spawnScene?.holding&&!photoStudio?.active&&!photoLoading&&!photoReturning&&started&&!document.hidden&&!roomLoading&&!activities?.paused&&!inspector?.active&&!itemViewer?.active&&!cameraControls.active&&$('#directory').classList.contains('hidden')&&$('#qte').classList.contains('hidden');}
 // Swipes scale to the screen and barely tip the view when they are mostly sideways (input/touch-feel.js).
 function dragLook(dx,dy){if(ferryExploreActive()&&ferryExplorer.mode==='inspect'){const turn=swipeLook(dx,dy,innerWidth,cameraControls.settings);ferryExplorer.orbit(-turn.yaw,-turn.pitch);return;}if(ferryCameraLocked())return;spawnScene?.cancel();const turn=swipeLook(dx,dy,innerWidth,cameraControls.settings);yaw+=turn.yaw;pitch=THREE.MathUtils.clamp(pitch+turn.pitch,-1.25,1.15);}
 const walkMotion=createMotion(),touchAutoRun=createAutoRun();
@@ -657,8 +661,16 @@ $('#photoButton').onclick=openPhotoStudio;
  * The loop draws the frozen world through renderStill; leaving puts the view straight back, as play recomputes it.
  */
 const freeCamera=createFreeCamera({canvas:renderer.domElement,settings:()=>cameraControls.settings,look:{id:()=>look,label:()=>LOOKS[look].label,next:nextLook},icon:name=>uiIcon(name),swatch:id=>lookSwatch(id,'free'),onChange:()=>resetInput()});
+const seagullCamera=createSeagullCamera({camera,getBird:()=>world.quietLife?.gulls?.observe('shio'),onChange:()=>resetInput()});
+function openSeagullCamera(){
+ if(!started||seagullCamera.active||freeCamera.active||photoLoading||photoStudio?.active||inspector?.active||itemViewer?.active||concert?.active||roomLoading||catchingUp||activities?.paused)return false;
+ if(current||deckUnder()||islandPlay?.active||characters?.jumping){say('Step outside onto the island to follow Shio the gull.',3);return false;}
+ toggleDir(false);cameraControls.close();if(pocket?.raised)lowerPocket();spawnScene?.cancel('seagull camera');pointWalk.cancel();walkMarker.visible=false;
+ ensureJohansson();resetInput();walkMotion.reset();setRunning(false);playerSpeed=0;playerRunning=false;
+ const entered=seagullCamera.enter();if(entered)world.gullNest?.load();return entered;
+}
 function openFreeCamera(){
- if(!started||freeCamera.active||photoLoading||photoStudio?.active||inspector?.active||itemViewer?.active||concert?.active||roomLoading||catchingUp||activities?.paused)return;
+ if(!started||seagullCamera.active||freeCamera.active||photoLoading||photoStudio?.active||inspector?.active||itemViewer?.active||concert?.active||roomLoading||catchingUp||activities?.paused)return;
  if(inspectFerryMachinery())return;
  toggleDir(false);cameraControls.close();if(pocket?.raised)lowerPocket();spawnScene?.cancel('free camera');
  const view=new THREE.Euler().setFromQuaternion(camera.quaternion,'YXZ'),feet=player.position.y;
@@ -858,7 +870,7 @@ activities=createActivities({say,onLaundry:wash=>{world.laundryWash=wash||null;}
   evictIfClosed();}});
 // The player's wash at the coin laundry turns its machine on the town clock (coin-laundry-dressing.js).
 world.laundryWash=activities.state.coinLaundry||null;
-islandPlay=createIslandPlay({world,player,camera,activities,register:reg,aboard:()=>!current&&!!deckUnder(),getMinutes:()=>minutes,getRain:()=>weather,passTime:value=>{minutes+=value;townClock.pass(value);activities.state.clockAhead=townClock.ahead;activities.save();},place:(x,z,_y,facing=0)=>{if(current)leaveRoom();standUpAt(x,z,facing);resetInput();},veil:run=>crossThreshold(run,{chime:false}),enterNaha:()=>crossThreshold(()=>enterRoom(NAHA_ARRIVALS)),leaveNaha:()=>leaveRoom()});
+islandPlay=createIslandPlay({world,player,camera,activities,register:reg,aboard:()=>!current&&!!deckUnder(),getMinutes:()=>minutes,getRain:()=>weather,passTime:value=>{minutes+=value;townClock.pass(value);activities.state.clockAhead=townClock.ahead;activities.save();},prepareFerryWalk:()=>{if(current)leaveRoom();if(seated)standUp();resetFerryInput();},ferryWalkSample:(x,z,r)=>({y:groundHeight(x,z),blocked:!routeAt(x,z,r)||environmentBlocked(x,z,r,'player',null)}),place:(x,z,_y,facing=0)=>{if(current)leaveRoom();standUpAt(x,z,facing);resetInput();},veil:run=>crossThreshold(run,{chime:false}),enterNaha:()=>crossThreshold(()=>enterRoom(NAHA_ARRIVALS)),leaveNaha:()=>leaveRoom()});
 syncView();
 hands=createHands({scene,camera,say,consume:name=>{const i=activities.state.inventory.indexOf(name);if(i<0)return false;const alcohol=alcoholOf(name);if(alcohol&&!wantsAnother(tipsy,alcohol)){say('Enough for tonight. The can goes back in your bag for tomorrow.',3);return false;}if(alcohol)tipsy=drinkUp(tipsy,alcohol);activities.state.inventory.splice(i,1);const left=SPECIAL_BY_NAME[name]?.cup?null:emptyFor(name);if(left)activities.state.inventory.push(left);activities.save();return true;},canColour,onDrink:name=>{if(!johansson)return;
  // (seen from behind him, the can he bought is in his hand while he drinks it, not only in front of the first-person
@@ -1103,7 +1115,7 @@ function followOnsenWear(){const w=onsenWear();if(w&&w!==bathWear){bathWear=w;jo
 function updateJohansson(dt){
  for(const entity of linuxBorrowed.keys())entity.visible=false;
  const ferryView=islandPlay?.phase==='ferry'&&islandPlay.cinematic;
- hands.firstPersonVisible=!ferryCameraLocked()&&!freeCamera.active&&(!thirdPerson||ferryExplorer?.active&&ferryExplorer.mode==='walk')&&!johansson?.drinking&&!spawnScene?.active&&!islandPlay?.cinematic&&current?.id!==CITY_RESTAURANT.id;
+ hands.firstPersonVisible=!seagullCamera.active&&!ferryCameraLocked()&&!freeCamera.active&&(!thirdPerson||ferryExplorer?.active&&ferryExplorer.mode==='walk')&&!johansson?.drinking&&!spawnScene?.active&&!islandPlay?.cinematic&&current?.id!==CITY_RESTAURANT.id;
  if((ferryView||ferryCameraLocked())&&!johansson)ensureJohansson();
  if(!johansson)return;
  followOnsenWear();
@@ -1117,7 +1129,8 @@ function updateJohansson(dt){
  const partner=conversationName?(conversationName==='Thuan'?storeClerk:world.people.find(p=>p.g.userData.name===conversationName)?.g):null;
  if(partner){partner.getWorldPosition(lookPoint);lookPoint.y+=1.5;johansson.lookAt(lookPoint);}else johansson.lookAt(spawnScene?.gaze||null);
  setSwingFocus(camera.position);
- johansson.update(dt,{sleeping:!!linuxLife?.inBed,speed:ferryView?0:playerSpeed,running:!ferryView&&playerRunning,seated,seatHeight:seated&&parkSeat?parkSeat.surfaceY-r.position.y:undefined,seatFront:seated?parkSeat?.front:undefined,tipsy,airborne:!ferryView&&!!characters?.jumping,firstPersonDrinking:!ferryCameraLocked()&&(!thirdPerson||ferryExplorer?.active&&ferryExplorer.mode==='walk')&&started&&!inspector?.active&&!spawnScene?.active,visible:!(ferryExplorer?.active&&ferryExplorer.mode!=='overview')&&(ferryCameraLocked()||freeCamera.active||!!linuxLife?.inBed||islandPlay?.phase!=='flight'&&((thirdPerson&&(current?thirdDistance>=.5:shipRoom()||houseboatCabin()?thirdDistance>=HEAD_CAM:!lensInsideHead()))||spawnScene?.active||ferryView)&&started&&!inspector?.active)});
+ const footSurface=!current?(player.userData.groundSample||ferryContactSample(world.ferry,player.position)):null;
+ johansson.update(dt,{groundSample:footSurface,sleeping:!!linuxLife?.inBed,speed:ferryView?0:playerSpeed,running:!ferryView&&playerRunning,seated,seatHeight:seated&&parkSeat?parkSeat.surfaceY-r.position.y:undefined,seatFront:seated?parkSeat?.front:undefined,tipsy,airborne:!ferryView&&!!characters?.jumping,firstPersonDrinking:!seagullCamera.active&&!ferryCameraLocked()&&(!thirdPerson||ferryExplorer?.active&&ferryExplorer.mode==='walk')&&started&&!inspector?.active&&!spawnScene?.active,visible:!(ferryExplorer?.active&&ferryExplorer.mode!=='overview')&&(seagullCamera.active||ferryCameraLocked()||freeCamera.active||!!linuxLife?.inBed||islandPlay?.phase!=='flight'&&((thirdPerson&&(current?thirdDistance>=.5:shipRoom()||houseboatCabin()?thirdDistance>=HEAD_CAM:!lensInsideHead()))||spawnScene?.active||ferryView)&&started&&!inspector?.active)});
  // Sakura: one thing in his hand, more in a basket, until he pays (shop-carry.js).
  shopCarry.sync(activities?.state?.konbini?.basket,current?.id==='market'&&johansson.ready);
 }
@@ -1128,7 +1141,7 @@ characters=createCharacters({mobile,shadows,onJump:()=>johansson?.jump(),canJump
 // The people of the new streets: shopkeepers at their counters, the old men at gateball,
 // Christina on her verandah, a postman on his round. See people/neighbours.js.
 // Who is simulated in full this frame: everybody on Linux; on the web, whoever is near or in view (edition.js).
-const observerAt={x:0,z:0,inside:false},attention=createAttention({camera,getObserver:()=>{const at=current?doors.get(current.id):player.position;if(!at)return null;observerAt.x=at.x;observerAt.z=at.z;observerAt.inside=!!current;return observerAt;}});
+const observerAt={x:0,z:0,inside:false},attention=createAttention({camera,getObserver:()=>{const at=current?doors.get(current.id):seagullCamera.active?camera.position:player.position;if(!at)return null;observerAt.x=at.x;observerAt.z=at.z;observerAt.inside=!!current;return observerAt;}});
 neighbours=createNeighbours({parent:town,register:reg,characters,getKissaClosing:()=>!!world.quarters?.higa?.closingHeld,attends:g=>attention.attends(g),getRain:()=>weather,getState:()=>activities.state,blocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c)),onAction:(kind,name)=>{
  const who=neighbours.talkTo(name,player.position);if(who)characters.gesture(who);activities.action(kind,name);
 }});
@@ -1150,7 +1163,7 @@ content={items:BUSINESS_CONTENT_CATALOGUE,objects:new Map()};
 const residentLedger=createResidentLedger(()=>activities.state);
 const townCleanup=createTownCleanup({parent:town,register:reg,action:activities.action,getState:()=>activities.state,blocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>circleHitsRect(x,z,r,c))});
 const npcActivities=createTownActivities({getTargets:()=>interactables,collides:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>circleHitsRect(x,z,r,c)),getPlayerPosition:()=>current?null:player.position,ledger:residentLedger,getState:()=>activities.state});
-castAI=createCastAI({activities:npcActivities,world,player,attends:g=>attention.attends(g),detourRetryMinutes:BUDGET.detourRetryMinutes||0,getObserverPosition:()=>current?doors.get(current.id):player.position,state:()=>activities.state,paused:()=>false,collides:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c))});
+castAI=createCastAI({activities:npcActivities,world,player,attends:g=>attention.attends(g),detourRetryMinutes:BUDGET.detourRetryMinutes||0,getObserverPosition:()=>current?doors.get(current.id):seagullCamera.active?camera.position:player.position,state:()=>activities.state,paused:()=>false,collides:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c))});
 // Stand points (people/stand-points.js): on Linux for everybody; on the web for the residents in view, near, or in the
 // room the player is in, and the rest keep one target a phase (edition.js, full-life.js).
 if(!BUDGET.residentsEverywhere){
@@ -1314,6 +1327,7 @@ const ramenMeals=createVenueService({room:ramenLife,place:'ramen',getMinutes:()=
 let storeClerk=world.people.find(p=>p.profile.name==='Thuan').g,storeWelcomed=false;
 const sakuraShop=createSakuraShop({stair:dir=>takeSakuraStair(dir),world,scene,state:activities.state,ledger:residentLedger,register:reg,action:activities.action,exit:leaveRoom,getMinutes:()=>minutes,getPlayerSeat:()=>parkSeat?.storeSeatId,getPlayerPosition:()=>player.position,isInside:()=>current?.id==='market',pay:activities.spend,say,onBorrow:npcActivities.release,getRain:()=>weather,save:()=>{if(!catchingUp)activities.save();}});
 storeService=sakuraShop.service;
+const gullTheft=createGullSakuraTheft({world,scene,shop:sakuraShop,state:activities.state,getMinutes:()=>minutes,isRunning:()=>started&&!catchingUp&&!document.hidden&&!activities.paused&&!window.__JOHANSSON_AUDIT__?.frozen&&!freeCamera.active,save:()=>activities.save()});
 /**
  * Puts the real shop behind the real glazing, and retires the stand-in shelves that
  * stood there while it was only a facade. The interior arrives with the rest of the
@@ -1713,7 +1727,7 @@ function ferryExploreActive(){
  if(!FERRY_H1_ENABLED)return false;
  ferryExplorer??=createFerryExploration(camera);
  const active=ferryExplorer.sync({ship:current?null:world.ferry?.ferry,position:player.position,deck:current?null:deckUnder(),
-  override:!!(freeCamera.active||inspector?.active||photoStudio?.active||pocket?.raised||conversationName||islandPlay?.cinematic||window.__JOHANSSON_AUDIT__?.camera)});
+  override:!!(seagullCamera.active||freeCamera.active||inspector?.active||photoStudio?.active||pocket?.raised||conversationName||islandPlay?.cinematic||window.__JOHANSSON_AUDIT__?.camera)});
  if(active&&!ferryExplorerUI)ferryExplorerUI=createFerryExplorationUI({explorer:ferryExplorer,onChange:()=>resetFerryInput()});
  ferryExplorerUI?.update(performance.now(),yaw);
  return active;
@@ -1740,7 +1754,7 @@ function inspectFerryMachinery(){
 }
 function shipRoom(){const d=current?null:deckUnder();return !!d&&[1.95,2.2,2.45,2.65].some(h=>ferryWalk.cameraBlocked(player.position.x,player.position.z,d.y+h,.05));}
 /** The ground under the player's feet: her deck aboard, the town's otherwise. */
-function playerGround(){if(current)return roomWalk()?roomWalk().floorBelow(player.position.x,player.position.z,player.position.y)?.y??player.position.y:0;const d=deckUnder();return d?d.y:groundHeight(player.position.x,player.position.z);}
+function playerGround(){if(current)return roomWalk()?roomWalk().floorBelow(player.position.x,player.position.z,player.position.y)?.y??player.position.y:0;const p=player.position,d=playerFerryFloor(shipWalk(),p,PLAYER_RADIUS,!!characters?.jumping);return d?d.y:groundHeight(p.x,p.z);}
 function entrancePoints(){return SITES.filter(s=>s.door).map(s=>[s.door[0],s.door[2]??s.door[1]]);}
 function inEntrance(x,z,r=1.2){return entrancePoints().some(([dx,dz])=>Math.hypot(x-dx,z-dz)<r);}
 function indoorNpc(g){return g.userData.inBookshop||g.userData.inWorkplace||g.userData.inIzakaya||g.userData.inOnsen||g.userData.inRamen||g.userData.inHome||g.userData.inMarket;}
@@ -1749,7 +1763,8 @@ const residentPoint=new THREE.Vector3();
 function residentEntities(){return [...world.people.map(p=>p.g),...(world.neighbours||[])];}
 function residentsAt(x,z,radius=PLAYER_RADIUS){return residentEntities().filter(g=>{if(g.userData.playerControlled||!residentInView(g))return false;g.getWorldPosition(residentPoint);return (!roomWalk()||Math.abs(residentPoint.y-player.position.y)<1.5)&&circleHitsCircle(x,z,radius,residentPoint.x,residentPoint.z,NPC_RADIUS);});}
 function overlapsResident(x,z){return residentsAt(x,z).length>0;}
-function residentBlocked(x,z){if(!current&&inEntrance(x,z))return false;return overlapsResident(x,z);}
+function gullPickupBlocked(x,z){return current?.id==='market'&&sakuraShop.gullBlocked(x,z,PLAYER_RADIUS);}
+function residentBlocked(x,z){if(!current&&inEntrance(x,z))return false;return overlapsResident(x,z)||gullPickupBlocked(x,z);}
 /** A step indoors from (x, y, z) to (nx, nz) by the room's own rules, as his feet take it in collides(): {ok, y}. */
 function roomStep(x,y,z,nx,nz){
  const w=roomWalk();if(!w)return {ok:!environmentBlocked(nx,nz),y};
@@ -1772,7 +1787,7 @@ function collides(x,z){
  // Enter raised surfaces through their steps, rather than snapping up from the side.
  return (!current&&!canStepBetween(groundHeight(player.position.x,player.position.z),groundHeight(x,z)))||environmentBlocked(x,z,PLAYER_RADIUS)||residentBlocked(x,z);
 }
-function occupiedByPerson(x,z){return overlapsResident(x,z);}
+function occupiedByPerson(x,z){return overlapsResident(x,z)||gullPickupBlocked(x,z);}
 function findClear(x0,z0,maxR=6){
  const ok=(x,z)=>!environmentBlocked(x,z)&&!occupiedByPerson(x,z)&&(!roomWalk()||!!roomWalk().floorAt(x,z,player.position.y));
  if(ok(x0,z0))return [x0,z0];
@@ -1837,6 +1852,7 @@ function replayInterrupted(){
  if(replayRecorder?.open){replayRecorder.cancel();replayNote='recording stopped: the room changed (a recording stays in one place)';}
 }
 function updatePlayer(dt){
+ if(seagullCamera.active){walkMotion.reset();playerSpeed=0;playerRunning=false;finishPlayerStep(dt,player.position.x,player.position.z);return;}
  if(linuxLife?.inBed){
   const moving=Math.hypot(controllerFrame.move.x,controllerFrame.move.y)>.15||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight;
   if(moving)linuxLife.wake();
@@ -1909,6 +1925,15 @@ function replayStep(frame){
  replayPlayer.check(player.position.x,player.position.z);
  finishPlayerStep(dt,fromX,fromZ);
 }
+function stepFerryWalk(dt){
+ const fromX=player.position.x,fromZ=player.position.z;
+ const lookX=controllerFrame.look.x+touchSticks.look.x+(keys.KeyL?1:0)-(keys.KeyJ?1:0),lookY=controllerFrame.look.y+touchSticks.look.y+(keys.KeyK?1:0)-(keys.KeyI?1:0);
+ if(ferryCameraLocked()){if(ferryExplorer.mode==='inspect')ferryExplorer.orbit(lookX*dt*1.6,lookY*dt*1.6*(cameraControls.settings.invertY?-1:1));}
+ else ({yaw,pitch}=lookStep(yaw,pitch,THREE.MathUtils.clamp(lookX,-1,1),THREE.MathUtils.clamp(lookY,-1,1),dt,cameraControls.settings));
+ walkMotion.reset();touchAutoRun.reset();setRunning(false);move2.set(0,0);playerRunning=false;
+ const step=islandPlay.stepWalk(dt);player.userData.climbing=!!step.climb;
+ finishPlayerStep(dt,fromX,fromZ);
+}
 function finishPlayerStep(dt,fromX,fromZ){
  if(ferryExploreActive()){playerSpeed=THREE.MathUtils.damp(playerSpeed,Math.hypot(player.position.x-fromX,player.position.z-fromZ)/Math.max(dt,1e-3),12,dt);player.visible=false;return;}
  playerSpeed=THREE.MathUtils.damp(playerSpeed,Math.hypot(player.position.x-fromX,player.position.z-fromZ)/Math.max(dt,1e-3),12,dt);
@@ -1933,7 +1958,8 @@ function setTime({updateHours=true}={}){
  ambient.color.set(c.skyFill);
  ambient.groundColor.set(c.groundFill);
  scene.environmentIntensity=(.12+day*.22)*(current?.4:weather?.65:overcast?.85:1);
- const cell=graphics.shadowRadius*2/Math.max(1,graphics.shadowSize),sx=Math.round(player.position.x/cell)*cell,sz=Math.round(player.position.z/cell)*cell;
+ const viewAt=seagullCamera.active?camera.position:player.position;
+ const cell=graphics.shadowRadius*2/Math.max(1,graphics.shadowSize),sx=Math.round(viewAt.x/cell)*cell,sz=Math.round(viewAt.z/cell)*cell;
  // The sun stands where the clock puts it (dusk.js sunPath): east and low in the morning, high over the south at
  // noon, low over the western sea through the evening, the moon's place at night. Its reach is fixed, so the shadow
  // camera's depth range holds at every hour. The cool bounce keeps to the quarter opposite it, so the shadow side
@@ -2180,8 +2206,8 @@ if(window.johanssonDesktop)setInterval(desktopCheckpoint,30000);
   doors.set(id,new THREE.Vector3(...door));return site;
  };
  linuxLife=createLinuxLife({state:activities.state,names:allEntities().map(g=>g.userData.name).filter(Boolean),getMinutes:()=>minutes,
-  getPose:()=>({x:(current?doors.get(current.id):player.position)?.x??0,z:(current?doors.get(current.id):player.position)?.z??0,yaw,atHome:!!current?.linuxResidence}),
-  getEntityPose:name=>{const g=canonicalEntity(name);if(!g||g.userData.hit?.inside||g.userData.indoors||g.userData.inVehicle)return null;const p=g.getWorldPosition(new THREE.Vector3());return {x:p.x,z:p.z,yaw:g.rotation.y};},
+  getPose:()=>{const p=(current?doors.get(current.id):player.position)||new THREE.Vector3(),walk=current?null:shipWalk();walk?.update();return flatGroundLifePose(p,{yaw,atHome:!!current?.linuxResidence,ferryWalk:walk,radius:PLAYER_RADIUS});},
+  getEntityPose:name=>{const g=canonicalEntity(name);if(!g||g.userData.hit?.inside||g.userData.indoors||g.userData.inVehicle)return null;const p=g.getWorldPosition(new THREE.Vector3()),walk=shipWalk();walk?.update();return flatGroundLifePose(p,{quaternion:g.getWorldQuaternion(new THREE.Quaternion()),ferryWalk:walk,radius:PLAYER_RADIUS});},
   applyIdentity:name=>{
    // Playing as Vy, the island is her drawing (render/looks.js `vy`); as anybody else it is as it was. The one exception
    // to "every start is Natural" (22 October): the owner's, 25 November 2026.
@@ -2291,7 +2317,7 @@ canvas.addEventListener('click',event=>{
 });
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement!==canvas||!controlsAllowed())return;spawnScene?.cancel();const c=cameraControls.settings;yaw-=e.movementX*.0023*c.sensitivity;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0018*c.sensitivity*(c.invertY?-1:1),-1.25,1.15);});
 document.addEventListener('keydown',e=>{
- if(!started)return;
+ if(!started||seagullCamera.active)return;
  if(photoLoading||photoStudio?.active||cameraControls.active||inspector?.active||itemViewer?.active||activities.paused)return;
  spawnScene?.cancel();
  // With the pocket camera up only walking and looking go through: Space or Enter takes the photo, F or Esc lowers it.
@@ -2320,6 +2346,7 @@ function cleanView(){if(!started)return;toggleDir(false);quietHud.photo(true);}
 $('#cleanViewButton').onclick=cleanView;
 townBook=setupTownBookHome({onClose:()=>toggleDir(false)});
 $('#freeCameraButton').onclick=openFreeCamera;
+$('#seagullCameraButton').onclick=openSeagullCamera;
 function toggleRunning(){if(!started||activities.paused||inspector?.active||seated)return;setRunning(!touchRunning);}
 // Touch-down works while another finger holds the movement stick; a synthetic click may be suppressed.
 $('#run').onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();e.stopPropagation();pressedControls.add('run');toggleRunning();};
@@ -2427,6 +2454,7 @@ function updateWaypoint(){
 $('#waypoint').onclick=()=>{clearNavigation();drawMap();};
 $('#mapScope').onclick=()=>{mapMode=mapMode==='local'?'world':'local';$('#mapScope').textContent=mapMode==='local'?'Show whole world':'Show local map';$('#mapScope').setAttribute('aria-pressed',String(mapMode==='world'));drawMap();};
 let elapsed=0,mapTick=0,stepTick=0,accumulator=0,saveTick=0;
+const ferryCarryTurn=new THREE.Quaternion();
 // The clock runs at real time: a minute a minute. While the town is catching up on time
 // you were away it runs at the old fast-forward rate, a town minute a simulated second.
 // It can also be set: a start time chosen on the board before you enter, or from the TIME
@@ -2437,8 +2465,8 @@ function advanceTown(dt,playerPaused,fastForward=false){
     // place in her frame is taken before each and put back after it, and his heading turns with her, so he stands
     // where he stood on her deck, not where she was.
     // Twice a step, round the two moves and never round his own walk (which would undo it): see hold() and carry().
-    const hold=()=>!current&&!catchingUp&&deckUnder()?{at:world.ferry.ferry.worldToLocal(player.position.clone()),yaw:world.ferry.ferry.rotation.y}:null;
-    const carry=held=>{if(!held)return;const f=world.ferry.ferry;f.updateMatrixWorld(true);player.position.copy(f.localToWorld(held.at));const turn=f.rotation.y-held.yaw;if(turn){yaw+=turn;player.rotation.y+=turn;}if(seated&&parkSeat?.aboard)pinAboardSeat();};
+    const hold=()=>!current&&!catchingUp?holdFerrySupport(world.ferry,shipWalk(),player.position):null;
+    const carry=held=>{if(!held)return;carryFerrySupport(held,player.position);const turn=world.ferry.ferry.rotation.y-held.yaw;if(turn){yaw+=turn;player.quaternion.premultiply(ferryCarryTurn.setFromAxisAngle(yAxis,turn));}if(seated&&parkSeat?.aboard)pinAboardSeat();};
     const crossing=hold();
     minutes+=fastForward?dt:dt*townClock.speed/60;elapsed+=dt;if(!fastForward)islandPlay?.tick(dt);carry(crossing);activities.tick(dt);
     if(!catchingUp&&(saveTick+=dt)>=15){activities.save();saveTick=0;}if(!playerPaused&&!islandPlay?.cinematic){shipWalk()?.update();characters?.physics?.(dt,playerGround());if(islandPlay?.walking)stepFerryWalk(dt);else if(stairPassage)stepStairPassage(dt);else{updatePlayer(dt);checkSakuraStair();}}
@@ -2524,6 +2552,7 @@ function updateController(dt){
  if(window.johanssonDesktop&&f.pressed[9])return; // The Deck Menu button belongs to the pause layer, even over a dialogue.
  if(controllerConnected!==f.connected){controllerConnected=f.connected;cameraControls.status(f.connected);if(f.connected)say(window.johanssonDesktop?'Controller connected · Left stick move · Right stick look · ☰ Menu pauses the island':'Controller connected · Left stick move · Right stick look · Menu opens town book',5);}
  if(!started||document.hidden||catchingUp)return;
+ if(seagullCamera.active){if(f.pressed[1]||f.pressed[9])seagullCamera.leave();else if(f.pressed[0])seagullCamera.hold(!seagullCamera.held);return;}
  if(quietHud.photoMode&&f.pressed.some(Boolean)){quietHud.button();return;}
  if(f.held.some(Boolean)||Math.hypot(f.move.x,f.move.y)>.2||Math.hypot(f.look.x,f.look.y)>.2)quietHud.wake();
  if(!$('#qte').classList.contains('hidden')){if(f.pressed[1]||f.pressed[9])activities.close();else window.__JOHANSSON_TOUCH_UI__?.controller?.(f);return;}
@@ -2674,6 +2703,7 @@ if(new URLSearchParams(location.search).has('audit'))window.__JOHANSSON_AUDIT__=
  face(facing,tilt){if(Number.isFinite(facing))yaw=facing;if(Number.isFinite(tilt))pitch=tilt;},
  /** Where he stands and which way he faces (a room's own frame indoors). */
  get player(){return {position:player.position.toArray(),yaw,room:current?.id??null};},
+ get seagull(){return {active:seagullCamera.active,held:seagullCamera.held,name:seagullCamera.bird?.name,activity:seagullCamera.bird?.activity};},
  /** Stand him at a point with its height (on a deck aboard the ferry, where the town's ground is the sea). */
  stand(x,y,z,facing){spawnScene?.cancel('placement');ensureKitanoAt(x,z);if(seated){seated=false;parkSeat=null;johansson?.seat?.(null);}player.position.set(x,y,z);if(Number.isFinite(facing))yaw=facing;},
  /** For the audit of his drinking (the owner, 27 October 2026: "test that he can drink beer in the izakaya"): a drink
@@ -2703,8 +2733,8 @@ if(new URLSearchParams(location.search).has('audit'))window.__JOHANSSON_AUDIT__=
   const seconds=Math.min(300000,Math.max(0,Number(milliseconds)||0))/1000,following=followRealClock;followRealClock=false;
   try{for(let elapsed=0;elapsed<seconds;elapsed+=SIM_STEP){
    const dt=Math.min(SIM_STEP,seconds-elapsed),paused=document.documentElement.dataset.desktopMenu==='open'||activities.paused||roomLoading||cameraControls.active||inspector?.active||itemViewer?.active||!$('#directory').classList.contains('hidden');
-   simulate(dt,!!paused);tickSubtitle(dt);hands?.update(paused?0:dt);updateJohansson(paused?0:dt);characters?.update(dt);castAI?.pose(dt);facing.update(dt);updateConversationLift(dt);
-   spawnScene?.update(dt,{paused:!!paused,unavailable:!!(islandPlay?.active||this.camera)});
+   simulate(dt,!!paused);seagullCamera.update(dt);sakuraShop.observe(seagullCamera.active,camera.position);tickSubtitle(dt);hands?.update(paused?0:dt);updateJohansson(paused?0:dt);characters?.update(dt);castAI?.pose(dt);facing.update(dt);updateConversationLift(dt);
+   spawnScene?.update(dt,{paused:!!paused,unavailable:!!(seagullCamera.active||islandPlay?.active||this.camera)});
   }}finally{followRealClock=following;}
   const view=this.camera;if(view){camera.position.set(...view.pos);camera.lookAt(...view.at);camera.updateMatrixWorld();}else if(!freeCamera.active)applyFerryCamera();
   setTime();updateContextControls();if(!activities.paused&&!roomLoading&&!cameraControls.active&&!inspector?.active&&!itemViewer?.active&&$('#directory').classList.contains('hidden'))interaction();else $('#prompt').classList.remove('on');$('#clock').textContent=fmt(minutes);drawMap();this.render();pocket?.frame();
@@ -2917,11 +2947,11 @@ function loop(){requestAnimationFrame(loop);if(graphicsLifecycle?.lost){clock.ge
 // The diorama covers the World with its own WebGL view. Hold the hidden scene and
 // its clock while it is open; keep controller Back and paused audio responsive.
 if(activities?.viewerActive){const dt=Math.min(clock.getDelta(),MAX_FRAME_DT);resetInput();updateController(dt);townAudio.update({player:player.position,yaw,minutes,rain:weather,inside:!!current,station:activities.state.radioStation||0,paused:true});return;}
-desktopFrameStats();if(document.documentElement.dataset.desktopMenu==='open'){clock.getDelta();return;}activeRoomLayout?.realUpdate?.();if(concert?.active){const dt=Math.min(clock.getDelta(),MAX_FRAME_DT);updateController(dt);concert.render();return;}if(concertLoading){clock.getDelta();return;}if(freeCamera.active){const dt=Math.min(clock.getDelta(),MAX_FRAME_DT);if(detailsStarted&&!document.hidden)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});freeCamera.update(dt,camera);updateJohansson(0);renderStill(null,{sweep:dt});return;}if(window.__JOHANSSON_AUDIT__?.frozen){const frozenDt=clock.getDelta();
+desktopFrameStats();if(document.documentElement.dataset.desktopMenu==='open'){clock.getDelta();return;}activeRoomLayout?.realUpdate?.();if(concert?.active){const dt=Math.min(clock.getDelta(),MAX_FRAME_DT);updateController(dt);concert.render();return;}if(concertLoading){clock.getDelta();return;}if(freeCamera.active){const dt=Math.min(clock.getDelta(),MAX_FRAME_DT);if(detailsStarted&&!document.hidden)detailStream.update(current?doors.get(current.id)||player.position:seagullCamera.active?camera.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});freeCamera.update(dt,camera);updateJohansson(0);renderStill(null,{sweep:dt});return;}if(window.__JOHANSSON_AUDIT__?.frozen){const frozenDt=clock.getDelta();
  // Before START the title still draws: its first frame is what marks the island drawn and opens START (islandDrawn).
  // Frozen, it never drew, and every ?visual-audit harness waited at 97% for ever ("Drawing the island").
  if(!started){renderTitle(frozenDt);return;}
- if(detailsStarted&&!document.hidden)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});if(window.__JOHANSSON_AUDIT__.renderFrozen!==false)window.__JOHANSSON_AUDIT__.render();return;}renderer.info.reset?.();lightBudget.update();colliderGrid.refresh();if(pocket?.raised&&!pocketCanRaise())lowerPocket();if(photoStudio?.active){clock.getDelta();photoStudio.render();return;}prepareTelevision();izakayaTV?.update({camera,active:sharedDining(current)&&(izakayaOpen(minutes)||satoRamenOpen(minutes)),paused:!started||document.hidden||roomLoading||!!inspector?.active||!!activities?.paused});if(detailsStarted&&!document.hidden&&!catchingUp)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});updateContextControls();const frameDt=Math.min(clock.getDelta(),MAX_FRAME_DT);governResolution(frameDt);updateWantCards(frameDt);sweepCel(frameDt);updateController(frameDt);activeRoomLayout?.workshop?.update(activities.state,activities.paused?0:frameDt);if(started&&!document.hidden&&!activities.paused)activeRoomLayout?.ownedUpdate?.(frameDt);activeRoomLayout?.keep?.setPlayerBottle(!!activities.state.izakayaBottle);if(started&&!document.hidden){const paused=catchingUp||cameraControls.active||roomLoading||inspector?.active||itemViewer?.active||activities.paused||!$('#directory').classList.contains('hidden');const before=player.position.clone();if(catchingUp)catchUpFrame();else simulate(frameDt,!!paused);if(!paused){if(player.position.distanceTo(before)>.01&&(stepTick+=frameDt)>.42){activities.footstep(current?'wood':routeAt(player.position.x,player.position.z)?.surface||'stone');stepTick=0;}interaction();}else{neighbourChats.cancel();chatBubble.hide();resetInput();$('#prompt').classList.remove('on');}townAudio.update({player:player.position,yaw,minutes,rain:weather,inside:!!current,station:activities.state.radioStation||0,paused,relax:!!(seated&&!current),ferry:world.ferry?.audio??null});$('#clock').textContent=fmt(minutes);setTime();hands?.update(paused?0:frameDt);updateJohansson(paused?0:frameDt);updateEarDefenders();if(!inspector?.active){characters?.update(frameDt);castAI?.pose(frameDt);if(!paused||conversationLine)facing.update(frameDt);}if(!paused||conversationLine)updateConversationLift(frameDt);if((mapTick+=frameDt)>.15){drawMap();mapTick=0;}tickSubtitle(frameDt);applyFerryCamera();if(current&&activeRoomLayout?.fixedCamera&&!window.__JOHANSSON_AUDIT__?.camera){const f=activeRoomLayout.fixedCamera;camera.position.set(...f.pos);camera.lookAt(...f.at);camera.updateMatrixWorld();}if(current&&window.__JOHANSSON_AUDIT__?.camera){const a=window.__JOHANSSON_AUDIT__.camera;camera.position.set(...a.pos);camera.lookAt(...a.at);camera.updateMatrixWorld();}spawnScene?.update(frameDt,{paused,unavailable:!!(islandPlay?.active||window.__JOHANSSON_AUDIT__?.camera)});placeWorldBalloons(frameDt);if(inspector?.active)present(()=>inspector.render(frameDt),inspector.camera);else if(streetFrontageOf(current))present(()=>shopStreetView.render({renderer,scene,camera,town,room,frontage:streetFrontageOf(current)}));else if(!current)renderOutdoor();else present(()=>renderer.render(scene,camera));pocket?.frame();}else{neighbourChats.cancel();chatBubble.hide();renderTitle(frameDt);}}renderOutdoor();loop();
+ if(detailsStarted&&!document.hidden)detailStream.update(current?doors.get(current.id)||player.position:seagullCamera.active?camera.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});if(window.__JOHANSSON_AUDIT__.renderFrozen!==false)window.__JOHANSSON_AUDIT__.render();return;}renderer.info.reset?.();lightBudget.update();colliderGrid.refresh();if(pocket?.raised&&!pocketCanRaise())lowerPocket();if(photoStudio?.active){clock.getDelta();photoStudio.render();return;}prepareTelevision();izakayaTV?.update({camera,active:sharedDining(current)&&(izakayaOpen(minutes)||satoRamenOpen(minutes)),paused:!started||document.hidden||roomLoading||!!inspector?.active||!!activities?.paused});if(detailsStarted&&!document.hidden&&!catchingUp)detailStream.update(current?doors.get(current.id)||player.position:seagullCamera.active?camera.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});updateContextControls();const frameDt=Math.min(clock.getDelta(),MAX_FRAME_DT);governResolution(frameDt);updateWantCards(frameDt);sweepCel(frameDt);updateController(frameDt);activeRoomLayout?.workshop?.update(activities.state,activities.paused?0:frameDt);if(started&&!document.hidden&&!activities.paused)activeRoomLayout?.ownedUpdate?.(frameDt);activeRoomLayout?.keep?.setPlayerBottle(!!activities.state.izakayaBottle);if(started&&!document.hidden){const paused=catchingUp||cameraControls.active||roomLoading||inspector?.active||itemViewer?.active||activities.paused||!$('#directory').classList.contains('hidden');const before=player.position.clone();if(catchingUp)catchUpFrame();else simulate(frameDt,!!paused);seagullCamera.update(frameDt);sakuraShop.observe(seagullCamera.active,camera.position);if(!paused&&!seagullCamera.active){if(player.position.distanceTo(before)>.01&&(stepTick+=frameDt)>.42){activities.footstep(current?'wood':routeAt(player.position.x,player.position.z)?.surface||'stone');stepTick=0;}interaction();}else{neighbourChats.cancel();chatBubble.hide();resetInput();$('#prompt').classList.remove('on');}townAudio.update({player:seagullCamera.active?camera.position:player.position,yaw:seagullCamera.active?new THREE.Euler().setFromQuaternion(camera.quaternion,'YXZ').y:yaw,minutes,rain:weather,inside:!!current,station:activities.state.radioStation||0,paused,relax:!!(seated&&!current),ferry:world.ferry?.audio??null});$('#clock').textContent=fmt(minutes);setTime();hands?.update(paused?0:frameDt);updateJohansson(paused?0:frameDt);updateEarDefenders();if(!inspector?.active){characters?.update(frameDt);castAI?.pose(frameDt);if(!paused||conversationLine)facing.update(frameDt);}if(!paused||conversationLine)updateConversationLift(frameDt);if((mapTick+=frameDt)>.15){drawMap();mapTick=0;}tickSubtitle(frameDt);applyFerryCamera();if(current&&activeRoomLayout?.fixedCamera&&!window.__JOHANSSON_AUDIT__?.camera){const f=activeRoomLayout.fixedCamera;camera.position.set(...f.pos);camera.lookAt(...f.at);camera.updateMatrixWorld();}if(current&&window.__JOHANSSON_AUDIT__?.camera){const a=window.__JOHANSSON_AUDIT__.camera;camera.position.set(...a.pos);camera.lookAt(...a.at);camera.updateMatrixWorld();}spawnScene?.update(frameDt,{paused,unavailable:!!(seagullCamera.active||islandPlay?.active||window.__JOHANSSON_AUDIT__?.camera)});placeWorldBalloons(frameDt);if(inspector?.active)present(()=>inspector.render(frameDt),inspector.camera);else if(streetFrontageOf(current))present(()=>shopStreetView.render({renderer,scene,camera,town,room,frontage:streetFrontageOf(current)}));else if(!current)renderOutdoor();else present(()=>renderer.render(scene,camera));pocket?.frame();}else{neighbourChats.cancel();chatBubble.hide();renderTitle(frameDt);}}renderOutdoor();loop();
 
 // The title shares the live world, assets, camera and render budget with play.
 // Never advance activities, player input, catch-up or saves while previewing.
@@ -2955,7 +2985,7 @@ function renderOutdoor(){
   if(started&&!firstFrameReported){firstFrameReported=true;launchReport.stage('Rendering first gameplay frame');}
   const audit=window.__JOHANSSON_AUDIT__?.camera;
   if(audit){camera.position.set(...audit.pos);camera.lookAt(...audit.at);camera.updateMatrixWorld();}
-  present(()=>{const draw=()=>townSections.render({renderer,scene,camera,town,position:player.position});
+  present(()=>{const draw=()=>townSections.render({renderer,scene,camera,town,position:seagullCamera.active?camera.position:player.position});
    if(ferryExplorer?.active&&!ferryExplorer.floor?.startsWith('er-'))return withFerryInteriorView(town,world.ferry.ferry,[...world.people.map(p=>p.g),...(world.neighbours||[])],draw);
    return draw();
   });

@@ -23,6 +23,7 @@ import {buildSakuraCorners} from './sakura-corners.js';
 import {buildSakuraSurfaces} from './sakura-surfaces.js';
 import {buildCapStand} from './sakura-cap-stand.js';
 import {shelfArtMaterial,flavouredArt,flavourForColumn,setFlavour,flavourTint} from './shelf-flavours.js';
+import {copyStockUnit} from './stock-unit.js';
 let model=null;
 const sakuraFoodGlass=new THREE.MeshStandardMaterial({color:0xf1f7ef,transparent:true,opacity:.09,roughness:.12,depthWrite:false,side:THREE.DoubleSide});
 sakuraFoodGlass.name='Sakura clear food wrappers';
@@ -92,7 +93,9 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
   // A konbini board is full from upright to upright. Where the shelf says how wide it is,
   // the packs stand shoulder to shoulder and the rest of the board is filled with the
   // line's other flavours: on display, never counted as stock, never sold out.
-  const tight=size.x+.015,across=shelf.width?Math.max(columns,Math.floor(shelf.width/tight)):columns;
+  // Every visible sandwich is real counted stock: gulls can take the exact pack,
+  // and an empty sandwich shelf must not retain unsold decorative flavours.
+  const tight=size.x+.015,across=spec.id==='sandwich'?columns:shelf.width?Math.max(columns,Math.floor(shelf.width/tight)):columns;
   if(across>columns)gap.spacing=tight;
   const first=Math.floor((across-columns)/2),extra=(across-columns)*rows*shelf.levels.length;
   const art=flavouredArt(template.art,spec.capacity+extra);
@@ -195,7 +198,9 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
   }
  };
  let mounted=false,disposed=false,last='';
- return {smallOffice,dispose:()=>{disposed=true;life.dispose();smallOffice.dispose();},cashDrawer:equipment.getObjectByName('Sakura cash drawer'),officeDoor:life.officeDoor,frontDoor:life.frontDoor,restroomDoor:life.restroomDoor,loadBackRooms:life.loadBackRooms,layout,unitPositions,unitApproaches,refrigerator,updateLighting,decorations,tick:(time,minutes,dt)=>{decorations.tick(time);life.tick(time);smallOffice.tick(time,minutes,dt);},accessShelf:id=>refrigerator.open(SAKURA_SHELVES[id]?.fridge),advertising:ads,ready:async()=>{const [ok]=await Promise.all([preloadSakuraInterior(),life.ready,capStand.ready,preloadTradePosters()]);if(disposed)return false;if(ok&&!mounted){
+ return {smallOffice,dispose:()=>{disposed=true;life.dispose();smallOffice.dispose();},cashDrawer:equipment.getObjectByName('Sakura cash drawer'),officeDoor:life.officeDoor,frontDoor:life.frontDoor,restroomDoor:life.restroomDoor,loadBackRooms:life.loadBackRooms,layout,unitPositions,unitApproaches,refrigerator,updateLighting,decorations,
+  stockUnit(id,slot){const batch=batches.find(batch=>batch.spec.id===id);return batch?copyStockUnit(batch,slot):null;},
+  tick:(time,minutes,dt)=>{decorations.tick(time);life.tick(time);smallOffice.tick(time,minutes,dt);},accessShelf:id=>refrigerator.open(SAKURA_SHELVES[id]?.fridge),advertising:ads,ready:async()=>{const [ok]=await Promise.all([preloadSakuraInterior(),life.ready,capStand.ready,preloadTradePosters()]);if(disposed)return false;if(ok&&!mounted){
    const interior=model.clone(true);
    interior.traverse(o=>{if(o.isMesh&&o.name==='sakura-light'){
     const prepare=m=>{const mat=m.clone();mat.emissive.set(PALETTE.sakuraTube);mat.emissiveIntensity=lightLevel;return mat;};

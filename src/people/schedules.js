@@ -13,7 +13,6 @@ import {PROFILES} from './profiles.js';
 import {RESIDENTS,HOME_OWNERS,residentHomeDescription} from './residents.js';
 import {BUS_STATION} from '../world/bus-station.js';
 import {transitStop,awayPlace} from '../world/transit.js';
-import {ferryWords} from './social.js';
 import {thuanHasCommutePriority,yieldAsideTarget,commuteCrowdRadii,residentCommitted} from './thuan-commute-yield.js';
 import {STAFF_BENCH} from '../world/staff-bench.js';
 import {MARKET_THRESHOLD} from '../world/town-grid.js';
@@ -23,6 +22,7 @@ import * as THREE from '../../vendor/three.module.js';
 import {alignedStep,forwardOnly,travelError,travelYaw} from './facing.js';
 import {umbrellaColourFor,wantsUmbrella} from '../avatars/umbrella.js';
 import {DOOR_POINT as KITAHAMA_SHOP_DOOR} from '../world/okinawa/kitahama-shop.js';
+import {createGangwayWalker} from './ferry-gangway.js';
 const HOME_RESIDENT_NAMES=new Set(HOME_OWNERS.map(p=>p.name));
 /** How close a walker comes to a stand point or a quay spot before standing on it (stand-points.js). */
 const STAND_STOP=.12;
@@ -91,6 +91,8 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
  };
  const patrol=NIGHT_PATROL;
  const navigation=createNavigation(collides),routes=new Map(),destinations=new Map(),initialised=new Set(),patrols=new Map();let clockMinutes=1002;
+ const run=world.ferry||world.bus,gangway=run?.ferry?.userData.gangway?createGangwayWalker(run,{radius:.32}):null;
+ const transfers=new Map(),crewOwned=new WeakSet(),continuousWalk=new WeakSet(),queueTargets=new WeakMap(),arrivals=new WeakSet();
  // Visiting workers use the ferry; residents with playable homes sleep here.
  const commuterMode=profile=>!profile||!HOME_RESIDENT_NAMES.has(profile.name);
  for(const person of world.people)person.g.userData.scheduled=true;
@@ -267,41 +269,43 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
   if(collides(target[0],target[1],.3))return false;
   routes.delete(g);g.position.set(target[0],groundHeight(target[0],target[1]),target[1]);return true;
  }
- /** True while the Harbour Line is standing at the terminus with its doors to you. */
- const atTheStop=()=>{const run=world.ferry||world.bus;return !run||['waiting','turning'].includes(run.phase);};
- /**
-  * Somebody who has been waiting has got on once the bus they were waiting for has
-  * pulled away. Without the memory they would blink out the moment their shift ended
-  * whenever the service happened to be up the road, which is the thing this replaces.
-  */
- const seenAtStop=new WeakSet(),aboard=new WeakSet();
+ /** A town arrival requires this berth and its physically open gangway, not merely a waiting ship elsewhere. */
+ const atTheStop=()=>{if(!run)return true;if(gangway){const a=gangway.access();return a.open&&a.berth==='town'&&run.operation?.stage!=='closing-access';}return ['waiting','turning'].includes(run.phase);};
+ const aboard=new WeakSet();
  // Queue places are handed out in the order people arrive at the stop and given back
  // when they board, so the queue does not grow a gap where somebody used to stand.
  const queued=new Map();
- /** Whether someone stepping aboard is nearer her deck (the doorway) than the queue on the pier they came from. */
- const nearerDeck=g=>{const run=world.ferry||world.bus;if(!run?.doorway)return false;const [dx,dz]=run.doorway,[qx,qz]=run.queueSpot(g.userData.busQueue??0);
-  return Math.hypot(g.position.x-dx,g.position.z-dz)<Math.hypot(g.position.x-qx,g.position.z-qz);};
  const queueNumber=g=>{
   const taken=new Set(queued.values());
   let place=0;while(taken.has(place))place++;
   queued.set(g,place);return place;
  };
- function boarded(g){
-  const run=world.ferry||world.bus;
-  if(!run)return true;                                   // No service modelled: as before.
-  // Somebody who has walked through the door is on it. Without this the hold put them
-  // straight back on the pavement the frame after they got on, because the bus was
-  // still standing there and "still standing there" used to mean "still boarding".
-  if(aboard.has(g))return true;
-  if(atTheStop()){seenAtStop.add(g);return false;}        // It is here; you are still getting on.
-  return seenAtStop.has(g);                               // It has gone, and you were here for it.
+ function leaveQueue(g){
+  queued.delete(g);delete g.userData.busQueue;queueTargets.delete(g);
+  let place=0;for(const waiting of queued.keys()){queued.set(waiting,place);waiting.userData.busQueue=place++;routes.delete(waiting);}
  }
- /** The kerb beside the bus's own door, so people step off it rather than out of it. */
- // You get off where you would have got on: the door, at the front of the bus, on the
- // flank away from the carriageway. It used to be worked out as an offset from the bus
- // and pointed at the shelter, which stopped being behind the bus when the bus stopped
- // coming down to the shelter.
- const alightingPoint=()=>(world.ferry||world.bus)?.door||transitStop().arrival;
+ function clearPlans(g){
+  routes.delete(g);for(const key of destinations.keys())if(key.startsWith(g.userData.name+'/'))destinations.delete(key);
+ }
+ function beginTransfer(p,direction){
+  if(!gangway?.start(p,direction))return false;
+  const u=p.g.userData;activities?.release?.(p,clockMinutes);clearPlans(p.g);
+  transfers.set(p.g,direction);u.boarding=true;u.usingTownObject=true;u.ferryGangwayOwned=true;
+  delete u.socialPose;delete u.chatHold;delete u.chat;return true;
+ }
+ function advanceTransfer(p,dt,day){
+  const g=p.g,u=g.userData,direction=transfers.get(g),result=gangway.step(p,dt);
+  u.place='bus';u.activity=direction==='board'?'walking aboard the ferry via the gangway':'walking ashore via the ferry gangway';
+  if(!result.done)return false;
+  transfers.delete(g);delete u.boarding;delete u.usingTownObject;delete u.ferryGangwayOwned;clearPlans(g);
+  if(direction==='board'){
+   world.busStation?.board(p.profile.name,clockMinutes);aboard.add(g);leaveQueue(g);
+   u.commuterAwayDay=day;u.place='away';u.activity=awayPlace(p.profile.name);g.visible=false;
+  }else{
+   aboard.delete(g);arrivals.delete(g);delete u.commuterAwayDay;initialised.add(g);continuousWalk.add(g);g.visible=true;
+  }
+  return true;
+ }
  return {
  replan({at=null,radius=12}={}){
   navigation.clearCache();if(!at){routes.clear();return;}
@@ -314,11 +318,34 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
  update(dt,minutes,rain){if(paused())return;
   // Drink wears off on the town clock for everyone (drunk.js), wherever they are.
   const passed=Number.isFinite(clockMinutes)?minutes-clockMinutes:0;
-  if(passed>0)for(const p of world.people){const u=p.g?.userData;if(u?.tipsy)u.tipsy=soberUp(u.tipsy,passed);}
+  if(passed>0)for(const p of world.people){const u=p.g?.userData;if(u?.tipsy&&!u.ferryCrewOwned)u.tipsy=soberUp(u.tipsy,passed);}
   clockMinutes=minutes;const minute=((minutes%1440)+1440)%1440,transit=commuterMode(),day=Math.floor(minutes/1440);
   const outside=[];
   for(const p of world.people){const v=p.profile;if(!v)continue;const g=p.g;
-   if(g.userData.playerControlled){outside.push(p);continue;}
+   // The crew controller owns this same physical body from its shore approach until its return ashore.
+   if(g.userData.ferryCrewOwned){
+    if(!crewOwned.has(g)){
+     crewOwned.add(g);clearPlans(g);leaveQueue(g);arrivals.delete(g);
+     if(transfers.has(g)){gangway.cancel(p);transfers.delete(g);delete g.userData.ferryGangwayOwned;}
+    }
+    continue;
+   }
+   if(crewOwned.has(g)){
+    crewOwned.delete(g);initialised.add(g);continuousWalk.add(g);clearPlans(g);aboard.delete(g);
+    leaveQueue(g);delete g.userData.commuterAwayDay;
+   }
+   if(g.userData.playerControlled){
+    arrivals.delete(g);
+    if(transfers.has(g)){
+     gangway.cancel(p);transfers.delete(g);delete g.userData.boarding;delete g.userData.usingTownObject;delete g.userData.ferryGangwayOwned;
+    }
+    if(queueTargets.has(g)){gangway.cancel(p);leaveQueue(g);clearPlans(g);}
+    outside.push(p);continue;
+   }
+   if(transfers.has(g)){
+    const direction=transfers.get(g),done=advanceTransfer(p,dt,day);
+    if(!done||direction==='alight')outside.push(p);continue;
+   }
    if(p===thuan&&staffBreak?.active){
     staffBreak.update(dt,residentPlan(v,minutes,rain,state(),transit).place==='nap');
     routes.delete(g);outside.push(p);continue;
@@ -331,42 +358,42 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
    // The calendar can keep a commuter home for a whole weekend, even during their
    // ordinary shift hours. Their actual presence must follow that plan too.
    const phase=commuterMode(v)?scheduled.place==='away'?'away':townPhase(v,minutes,rain):'town';
-   // They leave on the bus, not by ceasing to exist at the kerb. While the service is
-   // somewhere up the road they wait in the queue, and they only go once there has
-   // been a bus standing there for them to go in.
-   // Somebody who was already away when the game loaded is away.
-   //
-   // The hold below exists so that nobody blinks out at the kerb while you are
-   // watching them, and there is nothing to preserve for a person you have never seen.
-   // Held from the first frame, they spawn on the plan's target instead -- which for
-   // 'away' is the far end of the bus road -- and stand in a clump at the mouth of the
-   // tunnel until the next service, which is now as much as two and a half hours.
-   if(transit&&phase==='away'&&!initialised.has(g))seenAtStop.add(g);
-   const holdForBus=transit&&phase==='away'&&initialised.has(g)&&!boarded(g);
-   if(transit&&phase==='away'&&!holdForBus){g.visible=false;delete g.userData.indoors;delete g.userData.usingTownObject;g.userData.place='away';g.userData.activity=awayPlace(v.name);g.userData.commuterAwayDay=day;routes.delete(g);continue;}
-   // Coming back is the same in reverse: nobody is put down on the platform until the
-   // bus they would have been on is at it.
-   if(transit&&phase==='arriving'&&(!g.visible||g.userData.commuterAwayDay===day)){
+   // A missed boat does not carry somebody who remained on the pier. Only a completed physical crossing is aboard.
+   const holdForBus=transit&&phase==='away'&&initialised.has(g)&&!!gangway&&!aboard.has(g);
+   if(aboard.has(g)&&phase!=='arriving'&&!arrivals.has(g)){g.visible=false;g.userData.place='away';continue;}
+   if(transit&&phase==='away'&&!holdForBus&&!arrivals.has(g)){g.visible=false;delete g.userData.indoors;delete g.userData.usingTownObject;g.userData.place='away';g.userData.activity=awayPlace(v.name);g.userData.commuterAwayDay=day;routes.delete(g);continue;}
+   // Hidden arrivals enter on the supported deck, then walk the actual gangway before the street resumes ownership.
+   if(transit&&(phase==='arriving'||arrivals.has(g))&&(!initialised.has(g)||aboard.has(g)||!g.visible||Number.isFinite(g.userData.commuterAwayDay))){
+    arrivals.add(g);
+    g.visible=false;
     if(!atTheStop())continue;
-    const step=alightingPoint();
-    g.position.set(step[0],groundHeight(step[0],step[1]),step[1]);g.visible=true;
-    aboard.delete(g);delete g.userData.commuterAwayDay;routes.delete(g);
+    if(gangway){
+     g.position.fromArray(gangway.access().deck);
+     if(!beginTransfer(p,'alight'))continue;
+     initialised.add(g);g.visible=true;delete g.userData.commuterAwayDay;
+     advanceTransfer(p,dt,day);outside.push(p);continue;
+    }
+    const step=transitStop().arrival;g.position.set(step[0],groundHeight(...step),step[1]);g.visible=true;
+    aboard.delete(g);arrivals.delete(g);delete g.userData.commuterAwayDay;routes.delete(g);
    }
    const plan=activities?.plan(p,scheduled,minutes,rain,dt)||scheduled;let target=clearOfTunnelMouth(plan.target),tag=plan.place;
    g.userData.place=plan.place;g.userData.activity=plan.activity;delete g.userData.justArrived;
    // Still on the platform: the plan has written them off as away, so put them back in
    // the queue rather than sending them walking up the bus road on foot.
    if(holdForBus){g.visible=true;target=transitStop().queue;tag='bus';g.userData.place='bus';g.userData.activity='waiting for the ferry';}
-   // The bus stands at the arch, not at the shelter, so that is where it is boarded --
-   // and they set off for it as soon as they are going, rather than waiting on the
-   // platform for it to show and then having twelve metres of road to cover in the
-   // time it stands there. They wait at the door instead, which is where you wait for
-   // a bus that only stops in one place.
-   if(transit&&tag==='bus'&&(world.ferry||world.bus)&&phase!=='arriving'){
+   // Wait on the pier. Only a person who has reached that waiting place may reserve the short approach to the foot.
+   const boardingApproach=transit&&tag==='bus'&&!!gangway&&phase!=='arriving';
+   if(boardingApproach){
     // Each of them gets their own place in the queue: the same door for everybody put
     // the whole evening shift in one another's coats on the kerb.
     if(!Number.isFinite(g.userData.busQueue))g.userData.busQueue=queueNumber(g);
-    target=(world.ferry||world.bus).queueSpot(g.userData.busQueue);
+    const open=atTheStop(),waiting=open?gangway.waitingPoint(p):null,front=open&&g.userData.busQueue===0&&gangway.available(p),point=open?(front?gangway.access().foot:waiting):null;
+    if(!open)gangway.cancel(p);
+    target=point?[point[0],point[2]]:run.queueSpot(g.userData.busQueue);
+    const key=(open?(front?'gangway':'waiting'):'shore')+'/'+g.userData.busQueue;
+    if(queueTargets.get(g)!==key){routes.delete(g);queueTargets.set(g,key);}
+   }else if(queueTargets.has(g)){
+    gangway.cancel(p);leaveQueue(g);
    }
    if(tag==='patrol'){
     let index=patrols.get(g)||0;
@@ -391,16 +418,16 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
     const spawn=rememberedDoor||(savedWalk?clearOfTunnelMouth(remembered.position):transit&&phase==='arriving'?transitStop().arrival:clearOfTunnelMouth(target));
     delete g.userData.indoors;
     if(rememberedDoor)g.userData.indoors=remembered.indoors;
-    else if(!savedWalk&&indoorDoor(v,tag))g.userData.indoors=tag;
+    else if(!savedWalk&&tag!=='bus'&&indoorDoor(v,tag))g.userData.indoors=tag;
     // Everybody restored from the same saved waypoint used to arrive in one another's
     // coats, and the crowd rule cannot separate bodies that start in the same place:
     // it only lets a step through when it increases the gap, and three people walking
     // the same way keep the gap at nothing. So they are set down a pace apart.
     const place=Number.isFinite(g.userData.busQueue)?g.userData.busQueue:0;
-    const settle=place?[spawn[0]-(place%2)*.72,spawn[1]-Math.floor(place/2)*.95]:spawn;
+    const settle=place&&!boardingApproach?[spawn[0]-(place%2)*.72,spawn[1]-Math.floor(place/2)*.95]:spawn;
     g.position.set(settle[0],groundHeight(...settle),settle[1]);
    }
-   if(g.userData.indoors&&g.userData.indoors!==tag){delete g.userData.indoors;routes.delete(g);}
+   if(g.userData.indoors&&(g.userData.indoors!==tag||tag==='bus')){delete g.userData.indoors;routes.delete(g);}
    if(p===thuan&&tag==='nap'&&staffBreak?.update(dt,true)){routes.delete(g);outside.push(p);continue;}
    const indoor=['home','bookshop','paper','izakaya','ramen','market','onsen','kitahama-shop'].includes(tag)||tag==='work'&&v.workSite;
    const arrived=()=>Math.hypot(g.position.x-target[0],g.position.z-target[1])<(tag==='onsen'?ONSEN_ENTRY_RADIUS:.85);
@@ -412,8 +439,9 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
     move(p,yieldTarget,dt,'yield-thuan');
    }else if(!g.userData.indoors&&!g.userData.usingTownObject&&!g.userData.chatHold&&!(g.userData.facePlayerUntil>performance.now())&&!(tag==='escort'&&g.position.distanceTo(player.position)>6)){
     // Unseen and out of reach on the web (people/attention.js), they keep the timetable without walking it.
-    if(!seatedOn(g,plan.stand)&&(attends(g)||!settle(g,target,tag)))move(p,target,dt,tag,plan.pace,plan.stand?STAND_STOP:0);
+    if(!seatedOn(g,plan.stand)&&(boardingApproach||continuousWalk.has(g)||attends(g)||!settle(g,target,tag)))move(p,target,dt,tag,boardingApproach?1.1:plan.pace,plan.stand||boardingApproach?STAND_STOP:0);
    }
+   if(continuousWalk.has(g)&&arrived())continuousWalk.delete(g);
    standOnPoint(g,plan.stand&&!yieldTarget&&!g.userData.usingTownObject&&!g.userData.chatHold&&(seatedOn(g,plan.stand)||Math.hypot(g.position.x-target[0],g.position.z-target[1])<STAND_STOP+.02)?plan.stand:null,dt);
    // Playing (social.js sistersAtPlay): once both are there, they turn to each other,
    // keep their eyes on each other and play; until then, whoever is first waits.
@@ -424,38 +452,9 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
     g.rotation.y+=Math.atan2(Math.sin(yaw-g.rotation.y),Math.cos(yaw-g.rotation.y))*(1-Math.exp(-dt*6));
     g.userData.lookTarget=[partner.g.position.x,partner.g.position.y+1.3,partner.g.position.z];g.userData.lookSource='play';
    }else if(g.userData.playing){delete g.userData.playing;if(g.userData.socialPose==='Janken')delete g.userData.socialPose;if(g.userData.lookSource==='play'){delete g.userData.lookTarget;delete g.userData.lookSource;}}
-   // A passenger caught halfway through the step when the bus goes is put back on
-   // their feet, rather than left holding a hand on a door that is not there.
-   // On her gangway when it closes (the timetable does not wait, world/ferry-timetable.js): the nearer end. Nearer the
-   // deck, the last step aboard is taken; nearer the pier, they step back off it and wait for the next boat.
-   const stepping=g.userData.boarding&&transit&&tag==='bus'&&!(world.ferry||world.bus)?.boarding&&nearerDeck(g);
-   if(g.userData.boarding&&!stepping&&!(transit&&tag==='bus'&&(world.ferry||world.bus)?.boarding)){
-    delete g.userData.boarding;delete g.userData.usingTownObject;
-   }
-   // Getting on, rather than ceasing to exist at the kerb. The last two metres are
-   // walked by hand because the inside of a bus is inside the bus's own collider and
-   // the walker will not take a step into one.
-   //
-   // Either still inside their departing window, or past it and held at the door for
-   // the bus they are plainly waiting for. Asking only for 'departing' meant the one
-   // person whose departure time had come and gone -- which is everybody, by the time
-   // the bus they are catching is standing there -- never got on it.
-   if(transit&&tag==='bus'&&(stepping||(phase==='departing'||holdForBus)&&(world.ferry||world.bus)?.boarding&&(g.userData.boarding||arrived()))){
-    const [insideX,insideZ]=(world.ferry||world.bus).doorway;
-    g.userData.boarding=true;g.userData.usingTownObject=true;
-    g.userData.activity='going aboard the ferry';
-    const dx=insideX-g.position.x,dz=insideZ-g.position.z,reach=Math.hypot(dx,dz);
-    if(reach>.3){
-     const step=Math.min(reach,dt*1.1);
-     g.position.x+=dx/reach*step;g.position.z+=dz/reach*step;
-     g.rotation.y=Math.atan2(-dx,-dz);
-     outside.push(p);continue;
-    }
-    world.busStation?.board(v.name,minutes);aboard.add(g);
-    queued.delete(g);delete g.userData.busQueue;
-    delete g.userData.boarding;delete g.userData.usingTownObject;
-    g.userData.commuterAwayDay=day;g.userData.place='away';g.userData.activity=ferryWords('left by bus');
-    g.visible=false;routes.delete(g);continue;
+   if(boardingApproach&&g.userData.busQueue===0&&(phase==='departing'||holdForBus)&&atTheStop()&&run.boarding!==false&&beginTransfer(p,'board')){
+    // The street approach already spent this frame's stride; the gangway takes over on the next one.
+    const done=advanceTransfer(p,0,day);if(!done)outside.push(p);continue;
    }
    if(indoor&&(g.userData.indoors===tag||arrived())){
     if(!g.userData.indoors)g.userData.justArrived=true;
@@ -467,7 +466,7 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
   // Ten distinct low-poly residents remain present; camera rank cannot hide a neighbour.
   outside.forEach(p=>{if(!(transit&&p.g.userData.commuterAwayDay===day))p.g.visible=true;});world.updateHomes?.(minutes);
   // In the rain, everyone out in the street has an umbrella up (avatars/umbrella.js); it folds away indoors.
-  for(const p of world.people){const u=p.g?.userData;if(!u)continue;
+  for(const p of world.people){const u=p.g?.userData;if(!u||u.ferryCrewOwned)continue;
    const up=p.g.visible&&wantsUmbrella(u,rain);
    if(up)u.umbrella=umbrellaColourFor(p.profile?.name,p.profile?.age).canopy;else delete u.umbrella;}
   if(world.cat){const s=state();const spots=[TOWN_DESTINATIONS.books,[-4,-18],TOWN_DESTINATIONS.pier];let target=spots[minute<600?0:minute<1080?1:2];if(s.quest===3)target=spots[0];else if(s.quest===1)target=spots[1];if(s.quest===2||s.inventory.some(pierFishOfItem))target=[player.position.x+.8,player.position.z+.8];move({g:world.cat},target,dt,'cat-'+Math.round(target[0]/3)+'-'+Math.round(target[1]/3));}

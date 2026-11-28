@@ -53,7 +53,7 @@ export const FERRY_FLOORS=Object.freeze([
  // The bow ramp's leaf and flap (ferry-model.js FERRY_RAMP): their tops, 0.07 and 0.05 over their pivots.
  floor('ramp','ramp',[-FERRY_RAMP.width/2,FERRY_RAMP.width/2],[0,FERRY_RAMP.leaf],.07,(x,z,r)=>Math.abs(x)<=FERRY_RAMP.clear/2-.05),
  floor('flap','flap',[-FERRY_RAMP.flapWidth/2,FERRY_RAMP.flapWidth/2],[0,FERRY_RAMP.flap],.05),
- // The gangway: 2 m of plank, 1.4 m wide between hand rails 0.68 m out (batch 6f).
+ // The gangway's actual model length, 1.4 m wide between hand rails 0.68 m out (batch 6f).
  floor('gangway','gangway',[0,GANGWAY_LENGTH],[-.7,.7],.03,(x,z,r)=>Math.abs(z)<=.66-r),
  // The green forecastle tops carry the forward mooring stations. Their aft rail has the actual ladder opening.
  ...[1,-1].map(s=>floor('forecastle-'+(s>0?'p':'s'),'ship',
@@ -137,7 +137,8 @@ export function createFerryWalk(run){
  /** Out, for walking: the ship visible and lying alongside; the gangway run out; the ramp down on its landing. */
  function partOpen(part){
   if(!ferry.visible)return false;
-  const stage=run.operation?.stage,accessOpen=run.phase==='waiting'||['preparing','securing','alongside'].includes(stage);
+  const operation=run.operation,stage=operation?.stage==='held'?operation.heldFrom:operation?.stage;
+  const accessOpen=run.phase==='waiting'||['preparing','securing','alongside'].includes(stage);
   // While the gangway and the ramp are still fully out as she closes up, they are still floors: whoever is on them when
   // she sails is walked off to the nearer end (island/play.js clearAccess) before they move, never left on nothing.
   if(part==='gangway')return (accessOpen||stage==='closing-access')&&(run.gangwayOut??(parts.gangway?.visible?1:0))>=1;
@@ -172,18 +173,26 @@ export function createFerryWalk(run){
   return null;
  }
  /** The floor under (x, z) nearest to feet at `y`, within a step of them: {floor, y}, or null. */
- function floorAt(x,z,y,step=FERRY_STEP){
+ function floorAt(x,z,y,step=FERRY_STEP,radius=null){
   let best=null;
-  for(const i of open){const h=heightOn(i,x,z);if(h===null||Math.abs(h-y)>step)continue;if(!best||Math.abs(h-y)<Math.abs(best.y-y))best={floor:FERRY_FLOORS[i],y:h};}
+  for(const i of open){
+   const h=heightOn(i,x,z);if(h===null||Math.abs(h-y)>step)continue;const f=FERRY_FLOORS[i];
+   if(radius!==null&&f.inside){const p=local(f.part,x,h,z);if(!f.inside(p.x,p.z,radius))continue;}
+   if(!best||Math.abs(h-y)<Math.abs(best.y-y))best={floor:f,y:h};
+  }
   return best;
  }
  /**
   * The floor under feet at `y`: the highest at (x, z) no more than a step above them (in the air, during a jump, it is
   * the one he comes down on), or null.
   */
- function floorBelow(x,z,y,step=FERRY_STEP){
+ function floorBelow(x,z,y,step=FERRY_STEP,radius=null){
   let best=null;
-  for(const i of open){const h=heightOn(i,x,z);if(h===null||h>y+step)continue;if(!best||h>best.y)best={floor:FERRY_FLOORS[i],y:h};}
+  for(const i of open){
+   const h=heightOn(i,x,z);if(h===null||h>y+step)continue;const f=FERRY_FLOORS[i];
+   if(radius!==null&&f.inside){const p=local(f.part,x,h,z);if(!f.inside(p.x,p.z,radius))continue;}
+   if(!best||h>best.y)best={floor:f,y:h};
+  }
   return best;
  }
  /** A point in a part's frame. */
@@ -217,12 +226,12 @@ export function createFerryWalk(run){
   * it is not onto one of her floors (the shore decides),
   * else {ok, y, floor}: ok false where a bulwark, a rail or something standing on her deck is in the way.
   */
- function move(x,y,z,nx,nz,r){
-  // Every floor there within a step, nearest first: where two meet (a ladder's foot on the deck), the one you can
-  // stand on.
+ function move(x,y,z,nx,nz,r,preferredPart=null){
+  // Every real floor there within a step, nearest first. An explicit transfer may prefer its actual destination part
+  // at an overlapping threshold; the same step height, full-radius inside test and solids still admit or reject it.
   const options=[];for(const i of open){const h=heightOn(i,nx,nz);if(h!==null&&Math.abs(h-y)<=FERRY_STEP)options.push({floor:FERRY_FLOORS[i],y:h});}
   if(!options.length)return null;
-  options.sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y));
+  options.sort((a,b)=>(preferredPart?Number(b.floor.part===preferredPart)-Number(a.floor.part===preferredPart):0)||Math.abs(a.y-y)-Math.abs(b.y-y));
   for(const on of options){
    const f=on.floor,p=local(f.part,nx,on.y,nz);
    if(f.inside&&!f.inside(p.x,p.z,r))continue;

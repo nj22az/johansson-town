@@ -46,7 +46,7 @@ test('a background arrival does not change Johansson’s journey or advance the 
 });
 
 test('a passenger aboard at her time walks freely and accounts only the remaining advertised journey time',()=>{
- const s=ferryServiceFixture({minute:8*60+41.9});s.play.action('airport-ferry');assert.match(s.menu.text,/does not wait/);s.choose('Go aboard');s.tick(0);
+ const s=ferryServiceFixture({minute:8*60+41.9});s.play.action('airport-ferry');assert.match(s.menu.text,/does not wait/);s.choose('Go aboard');s.finishWalk();
  assert.equal(s.play.cinematic,false);assert.equal(s.play.snapshot().cinematic,false);assert.ok(s.aboard());
  s.until(()=>s.state.island.journey.location==='airport',{seconds:2400,step:.25});assert.equal(s.state.island.visits,1);
  assert.ok(Math.abs(s.minutes-(8*60+45+22))<.3,'the advertised arrival, 09:07 ('+s.minutes+')');assert.equal(s.timePasses.length,1);

@@ -9,6 +9,7 @@ import {AIRPORT_FERRY_PORTS} from '../src/world/airport-ferry.js';
 import {restoreIsland} from '../src/island/services.js';
 import {chiefWatchHolder} from '../src/people/ferry-crew-aboard.js';
 import {FERRY_RELIEF} from '../src/people/ferry-crew.js';
+import {QUICK_CROSSING} from '../src/world/ferry-quick-crossing.js';
 
 /**
  * The Minato Maru keeps her timetable and never waits for Nils (the owner, 21 October 2026; briefs/ferry-timetable.md).
@@ -16,20 +17,8 @@ import {FERRY_RELIEF} from '../src/people/ferry-crew.js';
  */
 const DEPARTS=8*60+45;   // the 08:45 out of Minato (Harbour Line 08:30 + BUS_DWELL)
 const port=AIRPORT_FERRY_PORTS;
-/** game.js stepFerryWalk, for the fixture: measured on the level, his feet on her floors (or the ground), ladders climbed. */
-function walkOff(f,{seconds=240}={}){
- for(let i=0;i<seconds*10&&f.play.walking;i++){
-  const t=f.play.walkTarget();if(!t)break;const p=f.player.position,dx=t.at.x-p.x,dz=t.at.z-p.z,dy=t.at.y-p.y;
-  const d=t.climb?Math.hypot(dx,dy,dz):Math.hypot(dx,dz),step=Math.min(d,.1*(t.climb?.55:1.18));
-  if(d<1e-3){if(t.climb)p.y=t.at.y;f.play.walkReached();f.tick(.1);continue;}
-  p.x+=dx/d*step;p.z+=dz/d*step;
-  if(t.climb)p.y+=dy/d*step;
-  else{f.walk.update();const deck=f.walk.floorBelow(p.x,p.z,Math.max(p.y,t.at.y)+.3);p.y=deck?deck.y:t.shore?t.at.y:p.y+dy*step/d;}
-  if(step>=d-1e-6)f.play.walkReached();
-  f.tick(.1);
- }
- assert.equal(f.play.walking,false,'the walk ends');
-}
+/** The fixture uses the same incremental stepWalk API as the game. */
+function walkOff(f,options){f.finishWalk(options);assert.equal(f.play.walking,false,'the walk ends');}
 const stageAt=(f,stage)=>{let at=null;f.until(()=>{if(at===null&&f.run.operation?.stage===stage)at=f.minutes;return at!==null;},{seconds:1800,step:.25});return at;};
 const onGangway=f=>{f.run.ferry.updateWorldMatrix(true,true);const p=f.run.ferry.userData.gangway.worldToLocal(f.player.position.clone());return p.x>=0&&p.x<=GANGWAY_LENGTH&&Math.abs(p.y-.03)<.35&&Math.abs(p.z)<.7;};
 
@@ -62,7 +51,7 @@ test('ashore, she sails at her time: the gangway closes at 08:45 and nothing ask
 
 test('two minutes before: the horn, the 出港 sign and the Go ashore / Stay aboard prompt; Go ashore lands him on the quay and she leaves without him',()=>{
  const f=ferryServiceFixture({minute:DEPARTS-5});
- f.anchors.find(a=>/Board the Minato/.test(a.label)).fn();f.choose('Go aboard');assert.ok(f.aboard());
+ f.anchors.find(a=>/Board the Minato/.test(a.label)).fn();f.choose('Go aboard');f.finishWalk();assert.ok(f.aboard());
  assert.equal(f.play.departurePrompt,null,'no prompt before the warning');
  f.until(()=>!!f.play.departurePrompt,{seconds:600,step:.1});
  assert.ok(f.minutes>=DEPARTS-FERRY_WARNING_MINUTES&&f.minutes<DEPARTS-FERRY_WARNING_MINUTES+.05,'prompt at T−2 ('+f.minutes+')');
@@ -78,9 +67,9 @@ test('two minutes before: the horn, the 出港 sign and the Go ashore / Stay abo
  assert.equal(f.state.island.journey.location,'town');assert.equal(f.play.landingSigns.departing('town'),null,'the sign is the landing sign again');
 });
 
-test('Stay aboard: he crosses on his own feet, lands at the advertised time at Kitano-jima, and goes ashore down her ramp',()=>{
+test('Stay aboard: he crosses on his own feet, lands at the advertised time at Kitano-jima, and goes ashore via her passenger gangway',()=>{
  const f=ferryServiceFixture({minute:DEPARTS-4});
- f.anchors.find(a=>/Board the Minato/.test(a.label)).fn();f.choose('Go aboard');
+ f.anchors.find(a=>/Board the Minato/.test(a.label)).fn();f.choose('Go aboard');f.finishWalk();
  f.until(()=>!!f.play.departurePrompt,{seconds:600,step:.1});f.play.stayAboard();assert.equal(f.play.departurePrompt,null);
  const closing=stageAt(f,'closing-access');assert.ok(closing>=DEPARTS&&closing<DEPARTS+.5);
  f.until(()=>f.run.operation?.sailingKind==='sea',{seconds:900,step:.25});
@@ -122,9 +111,11 @@ test('the chief’s watch: Erik’s while Johansson is ashore or off duty, Johan
  assert.equal(chiefWatchHolder({minutes:10*60,playerAboard:true}),'player');
  assert.equal(chiefWatchHolder({minutes:23*60+30,playerAboard:true}),'relief');
  const f=ferryServiceFixture({minute:DEPARTS-5,identity:'Johansson'});
- f.player.position.set(port.town.landing[0]+6,port.town.height,port.town.landing[1]-12);f.tick(.2);
+ // A real pedestrian must start on the public pier. The old +6/-12 offset was
+ // water, concealed by the former instantaneous boarding placement.
+ const q=QUICK_CROSSING.town;f.player.position.set(q.stand[0],q.ground,q.stand[1]);f.tick(.2);
  assert.equal(f.crew.chiefWatch,'relief');assert.ok(f.crew.snapshot().some(c=>c.name===FERRY_RELIEF.chief.name&&c.post==='chief'),'Erik keeps the working watch');
- f.anchors.find(a=>/Board the Minato/.test(a.label)).fn();f.choose('Go aboard');f.tick(.2);
+ f.anchors.find(a=>/Board the Minato/.test(a.label)).fn();f.choose('Go aboard');f.finishWalk();f.tick(.2);
  assert.equal(f.crew.chiefWatch,'player');assert.ok(!f.crew.snapshot().some(c=>c.post==='chief'),'no second Johansson and no Erik at the chief’s station');
  // He does nothing at all: she still prepares and sails at her time.
  const closing=stageAt(f,'closing-access');assert.ok(closing>=DEPARTS&&closing<DEPARTS+.5);

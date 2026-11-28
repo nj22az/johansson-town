@@ -30,6 +30,13 @@ test('late Sakura street mounting cannot expose interior lights before another s
   const copy=shop.group.getObjectByName('Sakura window stand-in');
   assert.ok(copy,'The street has its merged window copy');
   for(const person of [worker,customer]){assert.equal(person.visible,true,'Street view reveals live occupants');assert.equal(person.children[0].layers.isEnabled(0),true,'The stand-in never hides live people');}
+  const observer=shop.group.localToWorld(new THREE.Vector3(0,1.1,0));shop.observe(true,observer);
+  assert.ok(lights().every(l=>l.visible),'A seagull lens actually inside the shared shop sees its real lights');
+  shop.observe(true,observer);assert.ok(lights().every(l=>l.visible),'A held lens keeps the real room visible independently of the departing bird');
+  shop.observe(true,observer.clone().add(new THREE.Vector3(0,7,0)));
+  assert.ok(lights().every(l=>!l.visible),'A held rooftop view does not turn on shop lights when the gull goes inside');
+  shop.observe(true,observer.clone().add(new THREE.Vector3(30,0,0)));
+  assert.ok(lights().every(l=>!l.visible),'An outside lens never lights the shop through a wall');
   let released=0;copy.traverse(o=>o.geometry?.addEventListener('dispose',()=>released++));
   inside=true;shop.enter(scene);
   assert.equal(shop.group.getObjectByName('Sakura window stand-in'),undefined,'Entry releases the expanded exterior copy');

@@ -1,11 +1,12 @@
 import {FERRY_H1} from './ferry-engine-room-plan.js';
 import * as THREE from '../../vendor/three.module.js';
-import {AIRPORT_ISLAND,AIRPORT_JETTY} from './airport-island.js';
-import {AIRPORT_LANDING,AIRPORT_LANDING_HEIGHT,airportWorld} from './airport-ground.js';
+import {AIRPORT_ISLAND,AIRPORT_FERRY_BERTH,AIRPORT_PASSENGER_PIER} from './airport-island.js';
+import {AIRPORT_PASSENGER_LANDING,AIRPORT_PASSENGER_LANDING_HEIGHT,airportWorld} from './airport-ground.js';
 import {SEA_LEVEL} from './ocean.js';
 import {GANGWAY_Z,FERRY_HULL,FERRY_DECKS} from './ferry-model.js';
 import {BERTH_X,BERTH_Z,TOWN_UNBERTHING,TOWN_BERTHING,HARBOUR_MOUTH,passage,roundedTrack} from './ferry-paths.js';
 import {timeFerryPassage} from './ferry-sailing-profile.js';
+import {CROSSING_MINUTES as PUBLISHED_CROSSING_MINUTES} from '../people/commuter-schedule.js';
 
 /**
  * Shared passenger and car crossing on the town ferry, the Minato Maru (ferry-ship.js).
@@ -26,18 +27,20 @@ const FIXED_MINUTES=Object.freeze({airport:2+2.5+1.5+1.6,town:1.5+2+1.5+1.6+2.9}
 const MANOEUVRE_MINUTES=Object.freeze({airport:3,town:1.5});
 const polyLength=(keys,from,to)=>{let L=0;for(let k=from+1;k<=to;k++)L+=Math.hypot(keys[k][0]-keys[k-1][0],keys[k][1]-keys[k-1][1]);return L;};
 /** At Kitano-jima she lies bow to the jetty's west face, 1.9 m off it, with her ramp down on it. */
-const AIRPORT_BERTH_U=AIRPORT_JETTY.minX-1.9-FERRY_HULL.length/2;
+const AIRPORT_BERTH_U=AIRPORT_FERRY_BERTH.u;
 export const AIRPORT_FERRY_PORTS=Object.freeze({
  // Wait on the pier beyond the complete 4 m gangway sweep, clear of its foot and rails.
  // Until 21 October 2026 it was at x −3.2, 0.7 m short of that line, inside the south rail's footprint once she ran the
  // gangway out (ferry-walk.js), so he was penned against it (the owner: "the railing by the ships at the dock you can
  // get stuck when spawning there").
  town:Object.freeze({title:'Minato–Kitano-jima shared ferry',landing:Object.freeze([FERRY_H1.shore.landingX,BERTH_Z+GANGWAY_Z]),height:.098,berth:Object.freeze([BERTH_X,BERTH_Z]),yaw:0}),
- airport:Object.freeze({title:'Kitano-jima shared ferry pier',landing:AIRPORT_LANDING,height:AIRPORT_LANDING_HEIGHT,berth:Object.freeze(airportWorld(AIRPORT_BERTH_U,31)),yaw:AIRPORT_ISLAND.yaw+Math.PI/2}),
+ airport:Object.freeze({title:'Kitano-jima shared ferry pier',landing:AIRPORT_PASSENGER_LANDING,height:AIRPORT_PASSENGER_LANDING_HEIGHT,berth:Object.freeze(airportWorld(AIRPORT_BERTH_U,AIRPORT_FERRY_BERTH.v)),yaw:AIRPORT_ISLAND.yaw+AIRPORT_FERRY_BERTH.yaw}),
 });
-const BERTH_YAW=(AIRPORT_ISLAND.yaw+Math.PI/2)*180/Math.PI;
+const BERTH_YAW=AIRPORT_FERRY_PORTS.airport.yaw*180/Math.PI;
 /** On Kitano-jima's leading line, `d` metres short of her berth there: she comes in along it, bow first. */
-const onLeadingLine=d=>airportWorld(AIRPORT_BERTH_U-d,31);
+const onLeadingLine=d=>airportWorld(AIRPORT_BERTH_U-d,AIRPORT_FERRY_BERTH.v);
+// Back the whole swept hull 1.5 m clear of the passenger finger before starting the 180° swing.
+const KITANO_SWING_ASTERN=Math.ceil(AIRPORT_BERTH_U-AIRPORT_PASSENGER_PIER.minX+Math.hypot(FERRY_HULL.length/2,FERRY_HULL.beam/2)+1.5);
 /**
  * The sea between: out of Minato round the breakwater's west end, south of it, south-east across the
  * strait, and onto Kitano-jima's leading line to the jetty. Each corner is a steady turn (ferry-paths.js
@@ -65,8 +68,9 @@ const outboundRoute=(()=>{
 /** To Minato: astern off the jetty, a swing on the thruster, the sea, and in to the Minato berth as on any arrival. */
 const inboundRoute=(()=>{
  const arrival=TOWN_BERTHING.keys,first=arrival[0];
- const track=roundedTrack([onLeadingLine(26),onLeadingLine(65),...[...SEA_CORNERS].reverse(),[first[0],first[1]]],[...SEA_RADII].reverse());
- const head=[[...AIRPORT_FERRY_PORTS.airport.berth,BERTH_YAW],[...onLeadingLine(16),BERTH_YAW],[...onLeadingLine(26),BERTH_YAW+180]];
+ // Keep 40 m of leading line after the swing, so the following 60 m sea turn has its full tangent run.
+ const track=roundedTrack([onLeadingLine(KITANO_SWING_ASTERN+10),onLeadingLine(KITANO_SWING_ASTERN+50),...[...SEA_CORNERS].reverse(),[first[0],first[1]]],[...SEA_RADII].reverse());
+ const head=[[...AIRPORT_FERRY_PORTS.airport.berth,BERTH_YAW],[...onLeadingLine(KITANO_SWING_ASTERN),BERTH_YAW],[...onLeadingLine(KITANO_SWING_ASTERN+10),BERTH_YAW+180]];
  const keys=[...head,...track.slice(1,-1),...arrival];
  // Out along the leading line to its first turn; at sea until just short of the turn round the breakwater's end, which is the approach's.
  const out=head.length-1+track.turns[0].from,inside=head.length-2+track.turns.at(-1).from;
@@ -86,10 +90,11 @@ const inboundRoute=(()=>{
 /**
  * The crossing in town minutes, the same both ways: the harbour legs, and the longer of the two
  * sea legs at her sea pace, rounded up to a whole minute (the shorter way takes its time at sea). Kitano-jima lies far across the strait,
- * so it is the sea that sets it.
+ * so it is the sea that sets it. A refined water track may be shorter; it keeps the published crossing's minimum,
+ * with the sea leg taking the remaining time, rather than bringing every advertised arrival forward.
  */
 const harbourMinutes=(route,way)=>FIXED_MINUTES[way]+route.manoeuvre;
-const CROSSING=Math.ceil(Math.max(harbourMinutes(outboundRoute,'airport')+outboundRoute.sea/SEA_PACE,harbourMinutes(inboundRoute,'town')+inboundRoute.sea/SEA_PACE));
+const CROSSING=Math.max(PUBLISHED_CROSSING_MINUTES,Math.ceil(Math.max(harbourMinutes(outboundRoute,'airport')+outboundRoute.sea/SEA_PACE,harbourMinutes(inboundRoute,'town')+inboundRoute.sea/SEA_PACE)));
 const outbound=passage(outboundRoute.keys,outboundRoute.legs(CROSSING-harbourMinutes(outboundRoute,'airport')));
 const inbound=passage(inboundRoute.keys,inboundRoute.legs(CROSSING-harbourMinutes(inboundRoute,'town')));
 /**

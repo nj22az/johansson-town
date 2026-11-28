@@ -1,6 +1,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import {SEA_LEVEL} from './ocean.js';
 import {TROPIC_OUTLINE,buildTropicalIsland,shoreSigned} from './tropical-island.js';
+import {FERRY_HULL,FERRY_DECKS,GANGWAY_Z,GANGWAY_LENGTH,halfBreadth} from './ferry-model.js';
 
 /**
  * Kitano-jima: the airport island, out to the east-south-east.
@@ -35,6 +36,32 @@ export const AIRPORT_REACH=Math.max(...TROPIC_OUTLINE.map(([u,v])=>Math.hypot(u,
 
 /** Local-frame pier bounds; the same rectangle is drawn and used for walking. */
 export const AIRPORT_JETTY=Object.freeze({minX:-55.2,maxX:-48,minZ:28,maxZ:34,top:1.15,thickness:.5,landing:Object.freeze([-51,33])});
+/** The cargo court and passenger finger meet at this level; the vehicle jetty is 7 cm lower. */
+export const AIRPORT_CARGO_TOP=1.22;
+/** Her bow remains 1.9 m off the vehicle jetty, with its ramp centred on v 31. */
+export const AIRPORT_FERRY_BERTH=Object.freeze({u:AIRPORT_JETTY.minX-1.9-FERRY_HULL.length/2,v:31,yaw:Math.PI/2});
+/**
+ * A passenger finger along her port side, joined to the vehicle jetty beyond her bow. Its landing is derived from
+ * the drawn H1 gangway's 4 m plank, including its 3 cm top, rested at the cargo court's level. No invisible walk over
+ * the water: the same outline draws the concrete and supports a person's full radius (airport-ground.js).
+ * The two slabs butt at v 28, with a 7 cm step: no overlapping top faces (JSY-STD-403 rules 1, 2 and 5).
+ */
+export const AIRPORT_PASSENGER_PIER=(()=>{
+ const B=AIRPORT_FERRY_BERTH,J=AIRPORT_JETTY,width=2.4,half=width/2,top=AIRPORT_CARGO_TOP;
+ const head=[B.u+GANGWAY_Z,B.v-(halfBreadth(GANGWAY_Z)-.05)],drop=top-FERRY_HULL.origin-FERRY_DECKS.car.y;
+ const slope=Math.atan2(GANGWAY_LENGTH,.03)-Math.acos(drop/Math.hypot(GANGWAY_LENGTH,.03));
+ const foot=Object.freeze([head[0],head[1]-GANGWAY_LENGTH*Math.cos(slope)+.03*Math.sin(slope)]);
+ const minX=foot[0]-half,maxX=J.minX+width,minZ=foot[1]-half,maxZ=foot[1]+half;
+ const freeze=points=>Object.freeze(points.map(Object.freeze));
+ return Object.freeze({minX,maxX,minZ,maxZ,top,thickness:J.thickness,foot,slope,
+  // Wait east of the plank's complete width and rails, on the middle of the finger.
+  landing:Object.freeze([foot[0]+2,foot[1]]),
+  connector:Object.freeze({minX:J.minX,maxX,minZ:maxZ,maxZ:J.minZ}),
+  outline:freeze([[minX,minZ],[maxX,minZ],[maxX,J.minZ],[J.minX,J.minZ],[J.minX,maxZ],[minX,maxZ]]),
+  // The joined slabs' outside edge, without an artificial radius-sized gap at their seam.
+  walkingOutline:freeze([[minX,minZ],[maxX,minZ],[maxX,J.minZ],[J.maxX,J.minZ],[J.maxX,J.maxZ],[J.minX,J.maxZ],[J.minX,maxZ],[minX,maxZ]]),
+ });
+})();
 
 /** Minutes past midnight of the day's departures. */
 export const AIRPORT_DEPARTURES=Object.freeze([555,760,975,1140]);
@@ -90,12 +117,33 @@ export function buildAirportIsland({parent,shadows=false,plants=true}={}){
  const J=AIRPORT_JETTY;
  const jetty=add(new THREE.BoxGeometry(J.maxX-J.minX,J.thickness,J.maxZ-J.minZ),mat(0x9a958a),(J.minX+J.maxX)/2,J.top-J.thickness/2,(J.minZ+J.maxZ)/2);
  jetty.name='Airport shared ferry pier';
+ const P=AIRPORT_PASSENGER_PIER,shape=new THREE.Shape();P.outline.forEach(([u,v],i)=>i?shape.lineTo(u,-v):shape.moveTo(u,-v));shape.closePath();
+ const concrete=new THREE.ExtrudeGeometry(shape,{depth:P.thickness,bevelEnabled:false});concrete.rotateX(-Math.PI/2);
+ const passengerPier=add(concrete,mat(0x9a958a),0,P.top-P.thickness,0);passengerPier.name='Airport passenger gangway pier';
+ // Concrete piles carry the slab down through the water. Their tops bed against its underside, with no second floor.
+ const pileTop=P.top-P.thickness,pileBottom=-.4,pileGeometry=new THREE.CylinderGeometry(.18,.22,pileTop-pileBottom,8),pileMat=mat(0x8c8b80);
+ const pile=(u,v)=>{const p=add(pileGeometry,pileMat,u,(pileTop+pileBottom)/2,v);p.name='Airport passenger pier pile';};
+ const bays=Math.ceil((P.maxX-P.minX-1.4)/4.1);
+ for(let i=0;i<=bays;i++)for(const v of [P.minZ+.5,P.maxZ-.5])pile(P.minX+.7+(P.maxX-P.minX-1.4)*i/bays,v);
+ for(const u of [P.connector.minX+.5,P.connector.maxX-.5])pile(u,J.minZ-.5);
  const approach=add(new THREE.BoxGeometry(88,.08,1.4),mat(0xc4c0aa),0,1.1,20.1);approach.name='Airport terminal approach';
  // Rails along the sides leave a broad, unobstructed route into the arrival plaza.
  for(const z of [J.minZ+.12,J.maxZ-.12]){
-  add(new THREE.BoxGeometry(6.8,.06,.06),mat(0x536e75),-51.6,J.top+.85,z);
-  for(const x of [-54.7,-52,-49])add(new THREE.BoxGeometry(.08,.9,.08),mat(0x536e75),x,J.top+.45,z);
+  const from=z<J.minZ+.2?P.connector.maxX:J.minX+.2,to=J.maxX-.2;
+  add(new THREE.BoxGeometry(to-from,.06,.06),mat(0x536e75),(from+to)/2,J.top+.85,z);
+  for(const x of [-54.7,-52,-49])if(x>=from)add(new THREE.BoxGeometry(.08,.9,.08),mat(0x536e75),x,J.top+.45,z);
  }
+ // The finger's waterside rails stop at the gangway's real 1.4 m opening. Their return ends butt, rather than overlap.
+ const rail=([u0,v0],[u1,v1],skipFirst=false)=>{
+  const length=Math.hypot(u1-u0,v1-v0),m=add(new THREE.BoxGeometry(length,.06,.06),mat(0x536e75),(u0+u1)/2,P.top+.85,(v0+v1)/2);
+  m.name='Airport passenger pier rail';m.rotation.y=-Math.atan2(v1-v0,u1-u0);
+  const n=Math.max(1,Math.ceil(length/2.7));for(let i=skipFirst?1:0;i<=n;i++){const t=i/n,p=add(new THREE.BoxGeometry(.08,.9,.08),mat(0x536e75),u0+(u1-u0)*t,P.top+.45,v0+(v1-v0)*t);p.name='Airport passenger pier rail post';}
+ };
+ const inset=.12,west=P.minX+inset,east=P.maxX-inset,south=P.minZ+inset,north=P.maxZ-inset;
+ rail([west,south],[east,south]);rail([west,south+.04],[west,north],true);
+ rail([east,south+.04],[east,J.minZ-.04],true);rail([P.connector.minX+inset,north+.04],[P.connector.minX+inset,J.minZ-.04],true);
+ // The west stub is shorter than a body: leave that whole end of the landing opening clear.
+ rail([P.foot[0]+.8,north],[P.connector.minX+inset-.04,north]);
  const sewage=buildSewagePlant(add,mat);
 
  const plane=buildPlane();plane.visible=false;group.add(plane);
@@ -124,7 +172,7 @@ export function buildAirportIsland({parent,shadows=false,plants=true}={}){
   plane.position.set(x,y,-4);plane.rotation.set(0,0,pitch);plane.visible=true;
   if(t>roll+climb){flight=null;plane.visible=false;}
  };
- return {group,plane,jetty,sewage,tropic,update,setDepartures:times=>{departures=times;}};
+ return {group,plane,jetty,passengerPier,sewage,tropic,update,setDepartures:times=>{departures=times;}};
 }
 
 /**

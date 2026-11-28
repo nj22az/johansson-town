@@ -4,10 +4,13 @@ import * as THREE from '../vendor/three.module.js';
 import {FERRY_MANNING,FERRY_CAR_PLACES} from '../src/world/ferry-ship.js';
 import {FERRY_CREW,crewFor,crewOnDuty,FERRY_PEOPLE} from '../src/people/ferry-crew.js';
 import {createFerryCrewAboard,CREW_POSTS} from '../src/people/ferry-crew-aboard.js';
-import {crewRoute,crewWalkSegment,crewBlocked,crewBlockedBetween,crewObstacleAt,crewFloorsAt,CREW_RADIUS} from '../src/people/ferry-crew-walk.js';
+import {crewRoute,stepCrewRoute,crewWalkSegment,crewBlocked,crewBlockedBetween,crewObstacleAt,crewFloorsAt,CREW_RADIUS,crewWorldYaw} from '../src/people/ferry-crew-walk.js';
+import {createMasterCommute} from '../src/people/master-commute.js';
 import {FERRY_CLIMBS} from '../src/world/ferry-walk.js';
 import {ferryServiceFixture} from './ferry-service-fixture.mjs';
 import {QUICK_CROSSING} from '../src/world/ferry-quick-crossing.js';
+import {groundHeight} from '../src/world/layout.js';
+import {SHORE_SPEED} from '../src/people/shore-walker.js';
 
 function fixture(){
  let bound=null;
@@ -16,6 +19,36 @@ function fixture(){
  crew.update(.1,600);assert.equal(bound,crew);return {run,crew};
 }
 const task=(id,post,station,seconds=3,target)=>({id,post,station,seconds,action:'Work at '+station,...(target?{target}: {})});
+
+test('a reparented crew actor follows the ship route without retaining folded XYZ pitch/roll',()=>{
+ const parent=new THREE.Group(),ship=new THREE.Group();parent.add(ship);ship.rotation.set(.03,1.56,-.025);
+ for(const yaw of [Math.PI/2+.001,-Math.PI/2-.001,Math.PI-.01,-Math.PI+.01]){
+  const g=new THREE.Group();parent.add(g);g.quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw);
+  const point=g.getWorldPosition(new THREE.Vector3()),heading=crewWorldYaw(g);ship.attach(g);
+  assert.ok(g.getWorldPosition(new THREE.Vector3()).distanceTo(point)<1e-12,'attach keeps the actual world position');
+  assert.ok(Math.abs(Math.atan2(Math.sin(crewWorldYaw(g)-heading),Math.cos(crewWorldYaw(g)-heading)))<1e-12,'attach keeps actual world heading');
+  const start=[...CREW_POSTS['car-deck'].pos],goal=[start[0]+.25,start[1],start[2]];g.position.set(...start);
+  const b={g,route:[{pos:start},{pos:goal}],routeIndex:1};const before=g.getWorldPosition(new THREE.Vector3());
+  let movement=stepCrewRoute(b,1/60);assert.equal(b.blocked,undefined);assert.equal(movement.moved,false,'reparented body turns before its first stride');
+  for(let frame=0;frame<200&&!movement.moved;frame++)movement=stepCrewRoute(b,1/60);
+  assert.equal(movement.moved,true,'the physical stride follows the completed eased turn');
+  const travel=g.getWorldPosition(new THREE.Vector3()).sub(before).normalize(),face=g.getWorldDirection(new THREE.Vector3()).negate();
+  assert.ok(face.dot(travel)>1-1e-10,'duty movement faces its actual world travel, including ±90° heading branches');
+  assert.ok(new THREE.Vector3(0,1,0).applyQuaternion(g.quaternion).distanceTo(new THREE.Vector3(0,1,0))<1e-12,'the crew stands on ship-up rather than retaining attach compensation');
+ }
+});
+
+test('the master begins his return upright with the same actual world heading after ship reparenting',()=>{
+ const parent=new THREE.Group(),ship=new THREE.Group();parent.add(ship);ship.rotation.set(.03,1.58,-.025);
+ for(const yaw of [Math.PI/2+.001,-Math.PI/2-.001,Math.PI-.01,-Math.PI+.01]){
+  const g=new THREE.Group();parent.add(g);g.quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw);ship.attach(g);
+  const commute=createMasterCommute({shed:{fujita:g},run:{berth:'town'}}),before=g.getWorldPosition(new THREE.Vector3()),heading=crewWorldYaw(g);
+  commute.markAboard();parent.attach(g);commute.beginReturn();
+  assert.ok(g.getWorldPosition(new THREE.Vector3()).distanceTo(before)<1e-12,'watch/parent changes cannot place the body elsewhere');
+  assert.ok(Math.abs(Math.atan2(Math.sin(crewWorldYaw(g)-heading),Math.cos(crewWorldYaw(g)-heading)))<1e-12,'flattening never extracts a folded Euler.y');
+  const up=new THREE.Vector3(0,1,0).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion()));assert.ok(up.y>1-1e-12,'the returning master remains world-up');
+ }
+});
 
 test('eight roles match the manning plan, with separate deck and bosun identities and no invented households',()=>{
  assert.deepEqual(FERRY_CREW.map(c=>c.post),FERRY_MANNING.map(c=>c.post));
@@ -130,14 +163,28 @@ test('the first line hand waits at station without working until the real counte
 test('the master is the shed’s own body: on the bridge by day, in his chair after he signs off, never both',()=>{
  // The last boat back from Kitano-jima is alongside at Minato before the shore power (world/ferry-timetable.js).
  const s=ferryServiceFixture({minute:23*60+9});
- assert.equal(s.crew.commute.state,'aboard');assert.equal(s.shed.fujita.visible,false);assert.equal(s.shed.fujita.userData.onWatch,true);
+ assert.equal(s.crew.commute.state,'aboard');assert.equal(s.shed.fujita.visible,true);assert.equal(s.shed.fujita.userData.onWatch,true);
+ assert.equal(s.crew.bodies.get('Mr Fujita').g,s.shed.fujita,'one actor, rather than a hidden shed copy and a bridge copy');
  assert.equal(s.crew.snapshot().find(c=>c.post==='master').name,'Mr Fujita');
  const minutesTo=target=>{const n=Math.ceil((target-s.minutes)*60/.5);for(let i=0;i<n;i++)s.tick(.5);};
  // 23:10: the shore power goes on, the bridge lets him go, and he walks from the gangway back to his chair.
  minutesTo(23*60+10.2);
- assert.ok(!s.crew.snapshot().some(c=>c.post==='master'),'nobody is on the bridge after the shore power');
- assert.equal(s.shed.fujita.visible,true);assert.ok(['to-shed','settling','ashore'].includes(s.crew.commute.state),s.crew.commute.state);
- s.until(()=>s.crew.commute.state==='ashore',{seconds:120,step:.1});
+ assert.equal(s.shed.fujita.visible,true);
+ assert.equal(s.shed.fujita.userData.aboardFerry,true,'the master is still physically aboard while he walks down from the bridge');
+ const master=s.crew.bodies.get('Mr Fujita');let crossedGangway=false;
+ for(let i=0;i<2400&&s.crew.commute.state!=='ashore';i++){
+  const before=s.shed.fujita.getWorldPosition(new THREE.Vector3()),mode=master.mode;s.tick(.1);
+  const after=s.shed.fujita.getWorldPosition(new THREE.Vector3());
+  if(mode==='returning'){
+   assert.ok(Math.hypot(after.x-before.x,after.z-before.z)<=SHORE_SPEED*.1+1e-6,'quay travel stays within the authored walking pace');
+   assert.ok(Math.abs(after.y-before.y)<=.24,'only an authored walkable ground step is allowed');
+   const support=s.crew.commute.state==='to-shed'?groundHeight(after.x,after.z):s.crew.commute.chair[1];
+   assert.ok(Math.abs(after.y-support)<.025,'feet remain on actual ground or the shed floor, never an invented slope');
+  }else assert.ok(after.distanceTo(before)<.14,'a bounded ship/gangway step, including every parent change');
+  const floor=s.walk.floorAt(after.x,after.z,after.y,.2);crossedGangway||=floor?.floor.part==='gangway';
+  assert.equal(master.g,s.shed.fujita);assert.equal(s.shed.fujita.visible,true);
+ }
+ assert.equal(s.crew.commute.state,'ashore');assert.equal(master.mode,'ashore');assert.ok(crossedGangway,'the master actually crosses the gangway before the quay walk');
  const at=s.shed.fujita.getWorldPosition(new THREE.Vector3());
  assert.ok(Math.hypot(at.x-s.crew.commute.chair[0],at.z-s.crew.commute.chair[2])<.01,'back in his chair');
  assert.equal(s.shed.fujita.userData.onWatch,false);

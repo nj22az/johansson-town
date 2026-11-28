@@ -1,0 +1,28 @@
+{
+  "application": "FreeCAD",
+  "version": "1.0.0",
+  "objects": [
+    {
+      "name": "DesignDimensions",
+      "type": "App::FeaturePython",
+      "geometry": null
+    },
+    {
+      "name": "OutsidePlan",
+      "type": "Sketcher::SketchObject",
+      "geometry": 96
+    },
+    {
+      "name": "CupPlan",
+      "type": "Sketcher::SketchObject",
+      "geometry": 96
+    },
+    {
+      "name": "Section",
+      "type": "Sketcher::SketchObject",
+      "geometry": 20
+    }
+  ],
+  "scope": "Editable 2D plan and cross-section sketches; no 3D model yet.",
+  "reopenedSketchesValid": true
+}

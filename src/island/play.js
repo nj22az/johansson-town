@@ -6,7 +6,10 @@ import {createFerryRun} from '../world/ferry.js';
 import {buildQuickCrossings,QUICK_CROSSING} from '../world/ferry-quick-crossing.js';
 import {nextSailing,timetableBerth,ferryTimetableText,placeName,FERRY_WARNING_MINUTES} from '../world/ferry-timetable.js';
 import {serviceTime} from '../people/commuter-schedule.js';
-import {crewRoute} from '../people/ferry-crew-walk.js';
+import {createGangwayWalker,gangwayBusy} from '../people/ferry-gangway.js';
+import {createPlayerFerryWalk} from './ferry-player-walk.js';
+import {createFerryWalk} from '../world/ferry-walk.js';
+import {standingHitsRect,townBoundsBlocked} from '../../physics.js';
 import {GANGWAY_Z,GANGWAY_LENGTH,FERRY_RAMP,FERRY_DECKS,FERRY_HULL} from '../world/ferry-model.js';
 import * as THREE from '../../vendor/three.module.js';
 import {AIRPORT_LANDING,AIRPORT_HEIGHT,AIRPORT_COUNTER} from '../world/airport-ground.js';
@@ -19,28 +22,21 @@ export const NAHA_ARRIVALS={id:'naha-airport-arrivals',title:'Naha Commuter Arri
  * her gangway or ramp as it closes he is walked off to the nearer end. Mid-crossing saves retain the last safe shore.
  * `aboard()` says whether he stands on her decks.
  */
-export function createIslandPlay({world,player,camera,activities,aboard=()=>false,getMinutes,getRain,passTime,place,enterNaha,leaveNaha,register=()=>{},veil=run=>run()}){
+export function createIslandPlay({world,player,camera,activities,aboard=()=>false,getMinutes,getRain,passTime,place,enterNaha,leaveNaha,register=()=>{},veil=run=>run(),prepareFerryWalk=()=>{},ferryWalkSample=null}){
  let ride=null,observedVoyage=0;const a=activities,state=a.state,s=islandState(state);
  const thuan=world.people.find(p=>p.profile?.name==='Thuan'||p.g.userData.name==='Thuan')?.g;if(thuan)thuan.userData.alternativeOutfit=['nozomi','sailor'].includes(state.thuanOutfit)?state.thuanOutfit:'clothes';
  const ferryRun=world.ferry||(world.ferry=createFerryRun({parent:world.group,colliders:world.colliders})),boat=ferryRun.ferry;ferryRun.parkAt(timetableBerth(getMinutes()));ferryRun.keepTimetable();
- // His walk off her (Go ashore, or off the gangway as it closes): points in her frame (`local`) or the world's (`world`), walked by game.js.
+ // A passenger uses the same supported gangway as the residents. Only emergency
+ // bow-ramp clearance retains a separate route; ordinary boarding never uses it.
  let walk=null,choice=null,voyage=null;
+ const shoreSample=ferryWalkSample||((x,z,r)=>{const y=groundHeight(x,z);return {y,blocked:townBoundsBlocked(x,z,r)||(world.colliders||[]).some(c=>!c.disabled&&(!c.only||c.only==='player')&&standingHitsRect(x,z,r,y,c))};});
+ const transfer=createGangwayWalker(ferryRun,{radius:.32,speed:1.1}),playerWalk=createPlayerFerryWalk({run:ferryRun,player,transfer,sample:shoreSample,prepare:prepareFerryWalk,landing:berth=>{const p=AIRPORT_FERRY_PORTS[berth];return [p.landing[0],p.height,p.landing[1]];}}),feet=createFerryWalk(ferryRun);
  registerAirportFerryPier({parent:world.group,register,onBoard:()=>ferry(false)});
  const landingSigns=buildQuickCrossings({parent:world.group,colliders:world.colliders,register,onUse:location=>quickCrossing(location)});
  const aircraft=buildPlane();aircraft.name='Boarded commuter aircraft';aircraft.userData.dynamicProp=true;aircraft.visible=false;world.group.add(aircraft);
  const result=(title,r,back)=>{a.save();if(!r.ok){a.menu(title,r.message,[['Back',back]]);return false;}return true;};
- // Passengers ride on the open upper deck, not among the cars (ferry-ship.js FERRY_DECKS.passenger).
- function standOnFerry(){boat.updateWorldMatrix(true,false);player.position.copy(new THREE.Vector3(...(boat.userData.passengerDeck||[1.3,boat.userData.deckY??1.01,.2])).applyMatrix4(boat.matrixWorld));}
- /** Her way off at the berth she lies at: the gangway at Minato, the bow ramp at Kitano-jima, in her frame then the shore's. */
- function exitRoute(){
-  const deck=FERRY_DECKS.car.y,port=AIRPORT_FERRY_PORTS[ferryRun.berth],shore=[port.landing[0],port.height,port.landing[1]];boat.updateWorldMatrix(true,false);const at=boat.worldToLocal(player.position.clone()).toArray();
-  const door=ferryRun.berth==='town'?[3.25,deck,GANGWAY_Z]:[0,deck,FERRY_HULL.length/2-1.05];
-  const plan=crewRoute(at,door,{obstacles:ferryRun.vehicleObstacles?.()||[]});
-  const inboard=plan.ok?plan.path.slice(1):[{pos:door}];
-  return [...inboard.map(p=>({local:p.pos,climb:!!p.climb})),{world:shore}];
- }
- /** Go ashore: walked from wherever he is aboard to the quay end of her gangway (or off her ramp). */
- function goAshore(){if(!aboard()||walk)return false;choice=ferryRun.operation?.id??null;walk={why:'ashore',route:exitRoute(),index:0};return true;}
+ /** Go ashore over her actual stairs, deck and passenger gangway at either berth. */
+ function goAshore(){if(!aboard()||walk||playerWalk.active||!playerWalk.begin('alight'))return false;choice=ferryRun.operation?.id??null;return true;}
  function stayAboard(){choice=ferryRun.operation?.id??null;return true;}
  /**
   * Her access guard: a car still on its way aboard holds her (the cars are her own business); a person on the gangway
@@ -48,6 +44,8 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   */
  function clearAccess(){
   if(world.traffic?.loadingVehicles||ferryRun.loadingVehicles)return 'A vehicle is still on the loading route.';
+  if(gangwayBusy(ferryRun))return 'A passenger is still walking on the gangway.';
+  if(playerWalk.holdingAccess)return 'A passenger is still walking to the safe end of the gangway.';
   if(walk)return 'Walking a passenger off the '+(ferryRun.berth==='town'?'gangway':'ramp')+'.';
   boat.updateWorldMatrix(true,true);
   const deck=FERRY_DECKS.car.y,port=AIRPORT_FERRY_PORTS[ferryRun.berth],shore=[port.landing[0],port.height,port.landing[1]];
@@ -56,9 +54,9 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
    return p.x>=-width/2&&p.x<=width/2&&p.z>=0&&p.z<=length&&Math.abs(p.y-height)<.35?p:null;
   };
   const gangway=boat.userData.gangway,q=gangway?.worldToLocal(player.position.clone());
-  const onGangway=q&&q.x>=0&&q.x<=GANGWAY_LENGTH&&Math.abs(q.z)<.7&&Math.abs(q.y-.03)<.35;
-  if(onGangway){walk={why:'gangway',route:q.x<GANGWAY_LENGTH/2?[{local:[3.25,deck,GANGWAY_Z]}]:[{world:shore}],index:0};return 'Clearing the passenger gangway before it is stowed.';}
-  const leaf=onSurface(boat.userData.ramp,FERRY_RAMP.leaf,FERRY_RAMP.width,.07),flap=onSurface(boat.userData.flap,FERRY_RAMP.flap,FERRY_RAMP.flapWidth,.05);
+  const onGangway=feet.partOpen('gangway')&&q&&q.x>=0&&q.x<=GANGWAY_LENGTH&&Math.abs(q.z)<.7&&Math.abs(q.y-.03)<.35;
+  if(onGangway){playerWalk.begin(q.x<GANGWAY_LENGTH/2?'board':'alight',ferryRun.berth,{clear:true});return 'Clearing the passenger gangway before it is stowed.';}
+  const leaf=feet.partOpen('ramp')&&onSurface(boat.userData.ramp,FERRY_RAMP.leaf,FERRY_RAMP.width,.07),flap=feet.partOpen('flap')&&onSurface(boat.userData.flap,FERRY_RAMP.flap,FERRY_RAMP.flapWidth,.05);
   if(leaf||flap){
    const progress=leaf?leaf.z:FERRY_RAMP.leaf+flap.z;
    const toe=boat.userData.flap.localToWorld(new THREE.Vector3(0,.05,FERRY_RAMP.flap+.6));
@@ -74,7 +72,7 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   * Minato Maru, her cars and her passengers are left as they are: the residents still go by ferry.
   */
  function quickCrossing(location){
-  if(ride||aboard())return;const q=QUICK_CROSSING[location];
+  if(ride||aboard()||walk||playerWalk.active)return;const q=QUICK_CROSSING[location];
   ride={kind:'quick',location,elapsed:0,duration:1};
   // Behind the veil Kitano-jima is finished before he is put there (world/kitano-on-demand.js).
   void veil(()=>{
@@ -89,7 +87,7 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   * time to a few minutes before it, as waiting for a flight does. She never waits for him.
   */
  function ferry(home=false){
-  const j=s.journey,now=getMinutes(),from=home?'airport':'town',next=nextSailing(now,from),here=ferryRun.berth===from&&(ferryRun.phase==='waiting'&&!ferryRun.operation||['alongside','preparing','securing'].includes(ferryRun.operation?.stage));
+  const j=s.journey,now=getMinutes(),from=home?'airport':'town',next=nextSailing(now,from),here=ferryRun.berth===from&&transfer.access().open&&(ferryRun.phase==='waiting'&&!ferryRun.operation||['alongside','preparing','securing'].includes(ferryRun.operation?.stage));
   const title=home?'Kitano-jima → Minato':'Minato → Kitano-jima',ticket=!home&&!j.roundTrip&&FERRY_FARE;
   const text=ferryTimetableText(now)+'\nPassengers ride the upper deck; cars go on the car deck below. You can walk her decks and go below throughout.\n'
    +(FERRY_FARE?'Return fare ¥'+FERRY_FARE+'. The return journey remains valid until used.':'No fare while the game is being built: passengers sail free.')
@@ -97,7 +95,13 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   const buttons=[];
   if(ticket)buttons.push(['Buy return ticket · ¥'+FERRY_FARE,()=>{if(!result('Airport ferry',buyFerry(state,getMinutes()),()=>ferry(home)))return;ferry(home);}]);
   else if(aboard())buttons.push(['Stay aboard for the '+serviceTime(next.at),()=>{if(!home&&!j.roundTrip)buyFerry(state,getMinutes());stayAboard();a.close();}]);
-  else if(here&&next.wait<=30)buttons.push(['Go aboard for the '+serviceTime(next.at)+' to '+placeName(next.sailing.to),()=>{if(!home&&!j.roundTrip)buyFerry(state,getMinutes());a.close();standOnFerry();a.save();}]);
+  else if(here&&next.wait<=30)buttons.push(['Go aboard for the '+serviceTime(next.at)+' to '+placeName(next.sailing.to),()=>{
+   // The menu can remain open while she leaves. Boarding is authorised against
+   // the live berth and access, never against the time the menu was drawn.
+   const access=transfer.access();if(walk||playerWalk.active||aboard()||!access.open||access.berth!==from){ferry(home);return;}
+   if(!home&&!j.roundTrip&&!buyFerry(state,getMinutes()).ok)return;
+   if(!playerWalk.begin('board',from)){ferry(home);return;}a.close();a.save();
+  }]);
   else if(next)buttons.push(['Wait for the '+serviceTime(next.at)+' boat',()=>{if(!home&&!j.roundTrip)buyFerry(state,getMinutes());a.close();
    const wait=Math.max(0,next.wait-FERRY_WARNING_MINUTES-3);if(wait>0)passTime(wait);const port=AIRPORT_FERRY_PORTS[from];place(...port.landing,port.height);a.save();}]);
   buttons.push(['Stay here',a.close]);
@@ -143,16 +147,29 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   aircraft.position.set(x,y,z);aircraft.rotation.y=AIRPORT_ISLAND.yaw;player.position.set(x,y+.7,z);camera.position.set(x-9,y+6,z+13);camera.lookAt(x,y+1,z);
   if(t>=1){const destination=ride.location;ride=null;aircraft.visible=false;passTime(45);flightArrival(state,destination,getMinutes());place(...AIRPORT_COUNTER);a.save();if(destination==='naha')enterNaha();}
  }
- /** The walk he is on (game.js steps it): the next point in the world, and done() when he reaches the end. */
+ /** Emergency bow-ramp clearance target. Ordinary transfers are stepped here. */
  function walkTarget(){
   if(!walk)return null;const p=walk.route[walk.index];if(!p){walk=null;return null;}
   if(p.world)return {at:new THREE.Vector3(...p.world),climb:false,shore:true};
   boat.updateWorldMatrix(true,false);return {at:boat.localToWorld(new THREE.Vector3(...p.local)),climb:!!p.climb,shore:false};
  }
- return {action,boat,goAshore,stayAboard,walkTarget,landingSigns,
-  walkReached(){if(walk&&++walk.index>=walk.route.length)walk=null;},cancelWalk(){walk=null;},get walking(){return !!walk;},
+ function stepWalk(dt){
+  if(!walk)return playerWalk.step(dt);
+  const t=walkTarget();if(!t)return {done:true,moving:false,speed:0,climb:false};
+  const from=player.position.clone(),elapsed=Math.min(.1,Math.max(0,dt)),d=from.distanceTo(t.at),step=Math.min(d,elapsed*1.1);
+  if(d<1e-6){if(++walk.index>=walk.route.length)walk=null;return {done:!walk,moving:false,speed:0,climb:false};}
+  const next=from.clone().lerp(t.at,step/d);feet.update();
+  const support=feet.move(from.x,from.y,from.z,next.x,next.z,.32);
+  if(support&&!support.ok)return {done:false,moving:false,speed:0,blocked:'The ramp clearance route is obstructed.',stage:'ramp',climb:false};
+  if(support)next.y=support.y;
+  else{const shore=shoreSample(next.x,next.z,.32);if(shore.blocked||Math.abs(shore.y-from.y)>.24)return {done:false,moving:false,speed:0,blocked:'There is no safe shore at the end of the ramp.',stage:'ramp',climb:false};next.y=shore.y;}
+  player.position.copy(next);if(step>=d-1e-6&&++walk.index>=walk.route.length)walk=null;
+  return {done:!walk,moving:true,speed:elapsed?Math.hypot(next.x-from.x,next.z-from.z)/elapsed:0,stage:'ramp',climb:false};
+ }
+ return {action,boat,goAshore,stayAboard,walkTarget,stepWalk,landingSigns,
+  walkReached(){if(walk&&++walk.index>=walk.route.length)walk=null;},cancelWalk(){walk=null;playerWalk.cancel();},get walking(){return !!walk||playerWalk.active;},get walkStatus(){return walk?{stage:'ramp',direction:'clear'}:playerWalk.status;},
   /** The Go ashore / Stay aboard prompt: aboard, two minutes before she sails, until he has chosen. */
-  get departurePrompt(){const d=ferryRun.departing;if(!d||walk||!aboard()||choice===ferryRun.operation?.id||d.stage==='closing-access')return null;return {at:d.at,to:d.to,time:serviceTime(d.at),place:placeName(d.to)};},
+  get departurePrompt(){const d=ferryRun.departing;if(!d||walk||playerWalk.active||!aboard()||choice===ferryRun.operation?.id||d.stage==='closing-access')return null;return {at:d.at,to:d.to,time:serviceTime(d.at),place:placeName(d.to)};},
   get phase(){return ride?.kind||null;},get active(){return !!ride;},
   get cinematic(){return !!ride&&!ride.afoot;},tick,
   returnFlight(){a.close();s.journey.location='airport';leaveNaha();fly('airport');},

@@ -1,11 +1,27 @@
+import * as THREE from '../../vendor/three.module.js';
 import * as WALK from '../world/ferry-walk.js';
 import {FERRY_DECKS} from '../world/ferry-model.js';
+import {stepHeadingTurn,headingDifference} from './heading-turn.js';
 
 /** Ship-local walking over the same floors and solids as the player, including stacked decks. */
 export const CREW_RADIUS=.18;
 const EPS=1e-6,STEP=.15,HEIGHT=1.82;
 const length=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const UP=new THREE.Vector3(0,1,0),headingVector=new THREE.Vector3(),headingQuaternion=new THREE.Quaternion(),parentQuaternion=new THREE.Quaternion();
+/** A heading is the projected quaternion direction, never the folded XYZ Euler.y
+ * produced by attaching a shore actor to a pitching/rolling ship (or back again). */
+export function crewLocalYaw(g){headingVector.set(0,0,1).applyQuaternion(g.quaternion);return Math.atan2(headingVector.x,headingVector.z);}
+export function crewWorldYaw(g){g.getWorldQuaternion(headingQuaternion);headingVector.set(0,0,1).applyQuaternion(headingQuaternion);return Math.atan2(headingVector.x,headingVector.z);}
+/** Duty routes and station yaws are explicitly in the ship's frame. */
+export function setCrewLocalYaw(g,yaw){if(g.rotation.order!=='YXZ')g.rotation.reorder('YXZ');g.quaternion.setFromAxisAngle(UP,yaw);}
+/** Stand upright on shore without changing the actual projected world heading. */
+export function setCrewWorldYaw(g,yaw=crewWorldYaw(g)){
+ if(g.rotation.order!=='YXZ')g.rotation.reorder('YXZ');
+ headingQuaternion.setFromAxisAngle(UP,yaw);
+ if(g.parent){g.parent.getWorldQuaternion(parentQuaternion);headingQuaternion.premultiply(parentQuaternion.invert());}
+ g.quaternion.copy(headingQuaternion);
+}
 const shipFloors=WALK.FERRY_FLOORS.filter(f=>f.part==='ship');
 const shipSolids=WALK.FERRY_SOLIDS.filter(s=>s.part==='ship'&&s.walk);
 const solidsByZ=new Map();
@@ -149,22 +165,38 @@ export function crewRoute(start,goal,{obstacles=[],exclude=null}={}){
  return {ok:true,path:path.filter((p,i)=>!i||length(p.pos,path[i-1].pos)>.001)};
 }
 
-export function stepCrewRoute(body,dt,{speed=1.18,climbSpeed=.55,obstacles=[]}={}){
- let budget=Math.min(Math.max(dt,0),.5),moved=false,climbing=false;
+export function stepCrewRoute(body,dt,{speed=1.18,climbSpeed=.55,obstacles=[],finalYaw=body.yaw}={}){
+ let budget=Math.min(Math.max(dt,0),.5),moved=false,climbing=false,turning=false;
+ const turn=(yaw,phase)=>{
+  // A frame which finished a stride keeps that stride's facing. The next turn
+  // begins on the next frame, rather than rotating after a visible corner step.
+  if(moved&&Math.abs(headingDifference(crewLocalYaw(body.g),yaw))>(phase==='station'?EPS:.02)){turning=true;return false;}
+  if(body.headingPhase!==phase){body.headingPhase=phase;body.headingTurn=null;}
+  const result=stepHeadingTurn(body.headingTurn,crewLocalYaw(body.g),yaw,budget,{exact:phase==='station'});
+  body.headingTurn=result.state;setCrewLocalYaw(body.g,result.yaw);budget=Math.max(0,budget-result.consumed);turning=!result.done;
+  return result.done;
+ };
  while(budget>EPS&&body.routeIndex<body.route.length){
   const node=body.route[body.routeIndex],target=node.pos,a=body.g.position.toArray(),d=length(a,target),rate=node.climb?climbSpeed:speed;
   if(d<EPS){body.g.position.set(...target);body.routeIndex++;continue;}
-  const step=Math.min(d,budget*rate),p=mix(a,target,step/d);
-  if(node.climb?crewBlocked(p)||crewObstacleAt(p,obstacles):!crewWalkSegment(a,p,CREW_RADIUS,obstacles)){
-   body.blocked='The walking route is obstructed';return {arrived:false,moved,climbing:false};
-  }
+  let yaw=null;
   if(node.climb){
    const c=WALK.FERRY_CLIMBS.find(c=>c.id===node.climb);
-   if(c)body.g.rotation.y=Math.atan2(c.to[0]-c.from[0],c.to[2]-c.from[2])+Math.PI;
-  }else if(Math.hypot(target[0]-a[0],target[2]-a[2])>.001)body.g.rotation.y=Math.atan2(target[0]-a[0],target[2]-a[2])+Math.PI;
+   if(c)yaw=Math.atan2(c.to[0]-c.from[0],c.to[2]-c.from[2])+Math.PI;
+  }else if(Math.hypot(target[0]-a[0],target[2]-a[2])>.001)yaw=Math.atan2(target[0]-a[0],target[2]-a[2])+Math.PI;
+  if(yaw!==null&&!turn(yaw,'route'))break;
+  if(budget<=EPS)break;
+  const step=Math.min(d,budget*rate),p=mix(a,target,step/d);
+  if(node.climb?crewBlocked(p)||crewObstacleAt(p,obstacles):!crewWalkSegment(a,p,CREW_RADIUS,obstacles)){
+   body.blocked='The walking route is obstructed';body.turning=false;return {arrived:false,moved,climbing:false,turning:false};
+  }
   body.g.position.set(...p);moved=true;climbing=!!node.climb;budget-=step/rate;
   if(step>=d-EPS)body.routeIndex++;
  }
+ let arrived=body.routeIndex>=body.route.length;
+ if(arrived&&Number.isFinite(finalYaw))arrived=turn(finalYaw,'station');
+ body.turning=turning;
  body.g.userData.climbing=climbing;
- return {arrived:body.routeIndex>=body.route.length,moved,climbing};
+ body.g.userData.turning=turning;
+ return {arrived,moved,climbing,turning,remainingTime:arrived?budget:0};
 }

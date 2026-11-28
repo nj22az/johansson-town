@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "runId": "pose-repairs-20261128-r2",
+  "scope": "Narrow isolated rig QA; state:null makes no full-world active-gameplay claim.",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": null,
+      "report": "docs/qa/pose-repairs-2026-11-28/game-camera-capture.json"
+    }
+  ],
+  "artifacts": [
+    "docs/qa/pose-repairs-2026-11-28/hideface.png",
+    "docs/qa/pose-repairs-2026-11-28/plank.png",
+    "docs/qa/pose-repairs-2026-11-28/perspective.png",
+    "docs/qa/pose-repairs-2026-11-28/hideface-fujita-seated-strip.png",
+    "docs/qa/pose-repairs-2026-11-28/hideface-sverker-seated-strip.png",
+    "docs/qa/pose-repairs-2026-11-28/carry-thuan-standing-strip.png",
+    "docs/qa/pose-repairs-2026-11-28/carry-thuan-walking-strip.png",
+    "docs/qa/pose-repairs-2026-11-28/carry-thuan-game-camera-strip.png",
+    "docs/qa/pose-repairs-2026-11-28/source-identity.json",
+    "docs/qa/pose-repairs-2026-11-28/motion-manifest.json",
+    "docs/qa/pose-repairs-2026-11-28/animation-audit.json.gz",
+    "docs/qa/pose-repairs-2026-11-28/baseline-before.json",
+    "docs/qa/pose-repairs-2026-11-28/baseline-after.json",
+    "docs/qa/pose-repairs-2026-11-28/baseline-generation-identity.json",
+    "/workspace/pose-review/pose-repairs-20261128-r2/complete-motion-cycles.webm",
+    "docs/qa/pose-repairs-2026-11-28/baseline-subset-proof.json",
+    "docs/qa/pose-repairs-2026-11-28/baseline-source.json",
+    "docs/qa/pose-repairs-2026-11-28/README.md"
+  ]
+}
