@@ -1,0 +1,21 @@
+{
+  "status": "WORDING_ONLY_NO_RECOMPUTATION",
+  "files": {
+    "/tmp/can-reference-early-causal-r1/PRECISION-ADDENDUM.md": "0d3680d5c78a8c0eb7371d1657bb1fcb36dc1d4328874e4dde3cb80779634f07",
+    "/tmp/can-reference-early-causal-r1/analysis-seal.json": "9e90f1be14546a453742bffd465fc79873a6125b6ecc7d873f5b7f0c849eb7a7",
+    "/tmp/can-reference-early-causal-r1/README.md": "0b0886b4de4084bb24c4ef0a3443a23d072d17b312157b4479b158a043bb6170",
+    "/tmp/can-reference-early-causal-r1/causal-receipt.json": "e41cc3209ea3fc292e071c81ae69dbf17583edcb7b9e2bf0fe4df7fa801f5f1f",
+    "/tmp/can-reference-early-stencil-independent-r1/README.md": "7b9997d8edcd8b4b2cc47bb65749a80a549dbc6a9061b92e4a3cd7f1948396c5",
+    "/tmp/can-reference-early-stencil-independent-r1/SHA256SUMS": "6f4e700406928871885e545975e19b194adaeab2de26ddf66f800243b664ec45",
+    "/tmp/can-reference-early-stencil-independent-r1/audit-saved.py": "54dd007f82f722f024a8da426bf344feb5eda2570a589a22613560701dfecb35",
+    "/tmp/can-reference-early-stencil-independent-r1/receipt.json": "350ccf6f90a03632dc0347550b13cf591dcdb2184b9a6cc5d749d8f22abbdba9",
+    "/tmp/can-reference-early-independent-r1/README.md": "3a1e1d0b2f85c4b7b6955095c66b80c7234aeacca06f2e4f1d70fff01da3685e",
+    "/tmp/can-reference-early-independent-r1/ease-analysis-source.py": "976839c417390ce778db403716d460c3fa7b1ecee658da6bb83a2c3ed0b65992",
+    "/tmp/can-reference-early-independent-r1/ease-receipt.json": "375d79b75364769c49b7afef31fd367feba8e401f04b677286d6fb10309a707c",
+    "/tmp/can-reference-early-independent-r1/original-audit-measures.js.txt": "0cf912975d3ace883c80cd889573984d8d01b3e642ac05a00035330731203c31",
+    "/tmp/can-reference-early-independent-r1/q-byte-analysis-source.py": "c2a9692520a7fea0e093b5bd8fa606979a462471da607574c8565b5db3c378fb",
+    "/tmp/can-reference-early-independent-r1/q-byte-verification.json": "9320b541becd178d3cb17e809c140664b31835caaac872219b2fa9556293804d"
+  },
+  "allOriginal11SealMembersAndProducersRemainExact": true,
+  "noModelOrAnalysisRerun": true
+}

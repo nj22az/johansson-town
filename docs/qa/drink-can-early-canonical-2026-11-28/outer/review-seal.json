@@ -1,0 +1,10 @@
+{
+  "status": "OUTER_VERIFIER_SOURCE_PREPARED_UNRUN",
+  "files": {
+    "/tmp/can-reference-early-integrity-r1/root-verify-inputs.py": "c7f15842e77272c4b95979214d54774384dc094ead6c15b3a03c597f1c39c580",
+    "/tmp/can-reference-early-integrity-r1/ADDENDUM.md": "2e661427c17e0fc544d289b9b6cf11f3af790a44d7664a7e19a4decc43dffd74",
+    "/tmp/can-reference-early-canonical-r1/review-seal.json": "1566818a361d1540903eb24f262c8fe20f02229df8677d7f08d6b6f06b711f4e"
+  },
+  "originalSixFilesRecheckedUnchanged": true,
+  "noVerifierOrModelExecution": true
+}

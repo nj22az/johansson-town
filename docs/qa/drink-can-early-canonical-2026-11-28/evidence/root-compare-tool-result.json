@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "1de782",
+      "wall_time_seconds": 1.000642824,
+      "session_id": 40692,
+      "original_token_count": 151,
+      "output": "{\"status\": \"PASS_FULL_CANONICAL_RECORD_AND_42PAYLOAD_NEUTRALITY\", \"checks\": 10273, \"result\": {\"fullRecordSha256\": \"04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a\", \"records\": 6, \"statusRows\": 42, \"loadedModules\": 186, \"traceEvents\": 2256, \"eligibleCanCalls\": 56, \"originalRawFrameIndicesPerTargetBody\": [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89], \"observationsSha256\": \"43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48\", \"onlyDeclaredIgnoredReportFields\": [\"generated\", \"seconds\"]}, \"error\": null}\n"
+    },
+    {
+      "chunk_id": "15ad99",
+      "wall_time_seconds": 0.000023691,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ]
+}

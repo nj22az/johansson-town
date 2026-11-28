@@ -1,0 +1,662 @@
+{
+  "status": "SAVED_CANONICAL_CAUSAL_RECEIPT_COMPLETE_NO_REPAIR_PROPOSAL",
+  "inputs": {
+    "/tmp/can-reference-early-causal-r1/return-record-gate.json": "b0a9dee4bd6e692ee81949fb1cd0d2d6750f8ce278fdaf1cbaa0f8a9625c379c",
+    "/tmp/can-reference-early-causal-r1/stage-geometry.json": "27061adc2d172d9876ebc71f0d0ebb1f4bc7c2c821498f8a904bb4105a888534",
+    "/tmp/can-reference-early-causal-r1/summary.json": "2d05f0550a4356f919e0db16a368831d53b6426aade0835d3ea3d8a798d3f3fe",
+    "/tmp/can-reference-early-causal-r1/physical-stages.json": "0653202d1cb6293482766cf40310d60cee11623bbc78fd7274445e71ebe506e7",
+    "/tmp/can-reference-early-causal-r1/actual-pass-order.json": "e09e2fa9b9645951f2f5e735d5dfa919d9554e794fb331111f05619bd17ac317",
+    "/tmp/can-reference-early-canonical-r1/results/observe/observations.json": "43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48",
+    "/tmp/can-reference-early-stencil-independent-r1/receipt.json": "350ccf6f90a03632dc0347550b13cf591dcdb2184b9a6cc5d749d8f22abbdba9",
+    "/tmp/can-reference-early-independent-r1/ease-receipt.json": "375d79b75364769c49b7afef31fd367feba8e401f04b677286d6fb10309a707c"
+  },
+  "producerSha256": "52a352394d966276e2d7ee721a13d6f7acb3b4649dfdc9af2b0353ebfb913c94",
+  "fullNativeQBundleBitComparisons": 560,
+  "returnVsRecordQuaternionBitComparisons": 168,
+  "allOriginal42PayloadsNeutral": true,
+  "fixtureScope": "Canonical direct animator on selected active266, not an actual resident/player adapter",
+  "observedWindow": "Actual raw .55..1.0, recording indices62..89 per target body",
+  "invariants": {
+    "allLevelsOneUnderRemoved": true,
+    "maxSourceReferenceReconstructionM": 5.640599496620651e-16,
+    "maxPhysicalFKVsExistingFreshGeometryM": 2.2890463418088597e-16,
+    "rightSizeAdjustmentM": 0.0,
+    "reachClampUsed": false,
+    "rightCandidateAngles": [
+      0
+    ],
+    "rightHistoryStates": [
+      {
+        "a": 0,
+        "ease": 1,
+        "va": 0,
+        "ve": 0
+      }
+    ],
+    "actualRightPosesPerFrame": 2,
+    "postMainSoftSteadyContactsElbowBitsUnchanged": true,
+    "maxContactFix": {
+      "lip": 0,
+      "ring": 0,
+      "pocket": 0
+    },
+    "maxCue": {
+      "lip": 0,
+      "ring": 0,
+      "mouth": 0,
+      "pocket": 0
+    }
+  },
+  "findings": {
+    "Johansson": {
+      "exactFinalStencil": {
+        "recordIndex77": {
+          "rawTime": 0.8000000000000008,
+          "stageSpeeds": {
+            "native": 1.2668077892177365,
+            "mainBefore": 1.2668077892177365,
+            "firstReach": 1.2661152337812593,
+            "finalReach": 1.2687287664253055,
+            "finalTurn": 1.2687287664253055,
+            "finalTwist": 1.2687287799196878,
+            "mainAfter": 1.2687287799196878,
+            "softAfter": 1.2687287799196878,
+            "return": 1.2687287799196878
+          }
+        },
+        "recordIndex78": {
+          "rawTime": 0.8166666666666675,
+          "stageVectorSteps": {
+            "native": 0.8815881613258346,
+            "mainBefore": 0.8815881613258346,
+            "firstReach": 0.8821114696910352,
+            "finalReach": 0.8848064837673735,
+            "finalTurn": 0.8848064837673735,
+            "finalTwist": 0.884806483215901,
+            "mainAfter": 0.884806483215901,
+            "softAfter": 0.884806483215901,
+            "return": 0.884806483215901
+          }
+        },
+        "actualFinalStrokePeak": 1.7849040384469614,
+        "nativeStepAgainstActualFinalPeak": 0.4939134778880893,
+        "firstReachStepAgainstActualFinalPeak": 0.4942066636022389,
+        "finalStepAgainstActualFinalPeak": 0.49571655627255345,
+        "actualFinalRestCut": 0.5143113337714958,
+        "nativeEndShareAgainstActualFinalRun": 0.5922404974286729,
+        "finalEndShareAgainstActualFinalRun": 0.5937523829407513
+      },
+      "rawStepConditioning": {
+        "upperM": 0.23077676191820895,
+        "foreM": 0.20965963294645004,
+        "nativeReachM": 0.3659543362859593,
+        "targetReachM": 0.3659543110026767,
+        "targetClampUsed": false,
+        "nativeBendRad": 1.1817235658366931,
+        "targetBendRad": 1.1817237725122332,
+        "reachSlackM": 0.0744820838619823,
+        "unbiasedPoleProjectionM": 0.12233319784806593,
+        "nativeLineCrossM": 0.12233319784806591,
+        "biasPlaneTurnRad": 0.010440188448004978,
+        "targetCorrectionM": 3.255185755794315e-08
+      },
+      "rightGoalCorrectionRangeM": [
+        3.1875367644947437e-08,
+        4.248174518991184e-08
+      ],
+      "stepActualPassOrder": {
+        "speed": {
+          "pass1-reach": 0.4126768064714744,
+          "pass2-reach": 0.44058972181942374,
+          "pass1-turn": 0.4126768064714744,
+          "pass2-turn": 0.44058972181942374,
+          "pass1-twist": 0.44058831731110853,
+          "pass2-twist": 0.4405897832830885,
+          "return": 0.4405897832830885
+        },
+        "vectorVelocityStep": {
+          "pass1-reach": 0.8821114696910352,
+          "pass2-reach": 0.8848064837673735,
+          "pass1-turn": 0.8821114696910352,
+          "pass2-turn": 0.8848064837673735,
+          "pass1-twist": 0.8848063553014531,
+          "pass2-twist": 0.884806483215901,
+          "return": 0.884806483215901
+        },
+        "withinFrameFromFirstReachRad": {
+          "pass1-reach": 2.7755575615628914e-17,
+          "pass2-reach": 0.01805039907413742,
+          "pass1-turn": 2.7755575615628914e-17,
+          "pass2-turn": 0.01805039907413742,
+          "pass1-twist": 0.018050398976460193,
+          "pass2-twist": 0.01805039758504508,
+          "return": 0.01805039758504508
+        }
+      },
+      "stepPhysical": {
+        "body": "Johansson",
+        "recordIndex": 78,
+        "rawTime": 0.8166666666666675,
+        "physical": {
+          "native": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29597665009054913,
+              0.8035938927168869,
+              -0.03421140991556045
+            ],
+            "handR": [
+              0.17625918347629785,
+              0.7147568761420126,
+              -0.18163214916476272
+            ]
+          },
+          "firstReach": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845893654024,
+              0.8032149964832127,
+              -0.03331602423724012
+            ],
+            "handR": [
+              0.17625920790669525,
+              0.7147569006506901,
+              -0.18163214360251903
+            ]
+          },
+          "finalReach": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845663943073,
+              0.8032149962828719,
+              -0.03331602649165747
+            ],
+            "handR": [
+              0.17625920587174482,
+              0.7147568994417222,
+              -0.1816321454941139
+            ]
+          },
+          "finalTurn": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845663943073,
+              0.8032149962828719,
+              -0.03331602649165747
+            ],
+            "handR": [
+              0.17625920587174482,
+              0.7147568994417222,
+              -0.1816321454941139
+            ]
+          },
+          "finalTwist": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845663943073,
+              0.8032149962828719,
+              -0.03331602649165747
+            ],
+            "handR": [
+              0.17625920587174496,
+              0.7147568994417222,
+              -0.18163214549411383
+            ]
+          },
+          "mainAfter": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845663943073,
+              0.8032149962828719,
+              -0.03331602649165747
+            ],
+            "handR": [
+              0.17625920587174496,
+              0.7147568994417222,
+              -0.18163214549411383
+            ]
+          },
+          "softAfter": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845663943073,
+              0.8032149962828719,
+              -0.03331602649165747
+            ],
+            "handR": [
+              0.17625920587174496,
+              0.7147568994417222,
+              -0.18163214549411383
+            ]
+          },
+          "return": {
+            "shoulderR": [
+              0.23740714943930297,
+              1.0232576228153063,
+              0.005479560268678083
+            ],
+            "elbowR": [
+              0.29514845663943073,
+              0.8032149962828719,
+              -0.03331602649165747
+            ],
+            "handR": [
+              0.17625920587174496,
+              0.7147568994417222,
+              -0.18163214549411383
+            ]
+          }
+        },
+        "nativeSegmentM": {
+          "upper": 0.23077676191820895,
+          "fore": 0.20965963294645001
+        },
+        "stages": {
+          "native": {
+            "elbowDisplacementFromNativeM": 0.0,
+            "wristDisplacementFromNativeM": 0.0,
+            "wristErrorToMainGoalM": 3.255185755479834e-08,
+            "upperSegmentM": 0.23077676191820895,
+            "foreSegmentM": 0.20965963294645001
+          },
+          "firstReach": {
+            "elbowDisplacementFromNativeM": 0.0012771759692431577,
+            "wristDisplacementFromNativeM": 3.50493672748318e-08,
+            "wristErrorToMainGoalM": 2.9986617328302685e-09,
+            "upperSegmentM": 0.23077676140100623,
+            "foreSegmentM": 0.2096596289043957
+          },
+          "finalReach": {
+            "elbowDisplacementFromNativeM": 0.0012771759377567828,
+            "wristDisplacementFromNativeM": 3.2525469641242106e-08,
+            "wristErrorToMainGoalM": 3.148021097735e-11,
+            "upperSegmentM": 0.23077676139626943,
+            "foreSegmentM": 0.2096596289246233
+          },
+          "finalTurn": {
+            "elbowDisplacementFromNativeM": 0.0012771759377567828,
+            "wristDisplacementFromNativeM": 3.2525469641242106e-08,
+            "wristErrorToMainGoalM": 3.148021097735e-11,
+            "upperSegmentM": 0.23077676139626943,
+            "foreSegmentM": 0.2096596289246233
+          },
+          "finalTwist": {
+            "elbowDisplacementFromNativeM": 0.0012771759377567828,
+            "wristDisplacementFromNativeM": 3.2525469746194796e-08,
+            "wristErrorToMainGoalM": 3.148006127573195e-11,
+            "upperSegmentM": 0.23077676139626943,
+            "foreSegmentM": 0.20965962892462317
+          },
+          "mainAfter": {
+            "elbowDisplacementFromNativeM": 0.0012771759377567828,
+            "wristDisplacementFromNativeM": 3.2525469746194796e-08,
+            "wristErrorToMainGoalM": 3.148006127573195e-11,
+            "upperSegmentM": 0.23077676139626943,
+            "foreSegmentM": 0.20965962892462317
+          },
+          "softAfter": {
+            "elbowDisplacementFromNativeM": 0.0012771759377567828,
+            "wristDisplacementFromNativeM": 3.2525469746194796e-08,
+            "wristErrorToMainGoalM": 3.148006127573195e-11,
+            "upperSegmentM": 0.23077676139626943,
+            "foreSegmentM": 0.20965962892462317
+          },
+          "return": {
+            "elbowDisplacementFromNativeM": 0.0012771759377567828,
+            "wristDisplacementFromNativeM": 3.2525469746194796e-08,
+            "wristErrorToMainGoalM": 3.148006127573195e-11,
+            "upperSegmentM": 0.23077676139626943,
+            "foreSegmentM": 0.20965962892462317
+          }
+        }
+      },
+      "physicalRange": {
+        "firstReachElbowDisplacementRangeM": [
+          0.0002394634526937345,
+          0.0016740987746050686
+        ],
+        "finalElbowDisplacementRangeM": [
+          0.0002394645008809429,
+          0.0016740987563317658
+        ],
+        "maxFinalWristErrorM": 7.481934785442046e-10
+      },
+      "causalStatement": "The end feature is already present in the native sampled motion before goal/size/main correction. At raw.800, native end speed1.266807789 versus final1.268728780; against the actual final run rest/peak this is.592240497 versus.593752383. At the next original raw.816667 frame native speed already falls to.411244157, below the actual final rest cut.514311334. Main geometry/twist slightly changes the local motion, while later stages leave the elbow bits unchanged."
+    },
+    "Sverker": {
+      "exactFinalStencil": {
+        "recordIndex77": {
+          "rawTime": 0.8000000000000008,
+          "stageSpeeds": {
+            "native": 1.2668077892177365,
+            "mainBefore": 1.2668077892177365,
+            "firstReach": 1.145115993902699,
+            "finalReach": 1.142367083623532,
+            "finalTurn": 1.142367083623532,
+            "finalTwist": 1.1423671139044114,
+            "mainAfter": 1.1423671139044114,
+            "softAfter": 1.1423671139044114,
+            "return": 1.1423671139044114
+          }
+        },
+        "recordIndex78": {
+          "rawTime": 0.8166666666666675,
+          "stageVectorSteps": {
+            "native": 0.8815881613258346,
+            "mainBefore": 0.8815881613258346,
+            "firstReach": 1.015838999456738,
+            "finalReach": 1.0158030338360717,
+            "finalTurn": 1.0158030338360717,
+            "finalTwist": 1.015803033211612,
+            "mainAfter": 1.015803033211612,
+            "softAfter": 1.015803033211612,
+            "return": 1.015803033211612
+          }
+        },
+        "actualFinalStrokePeak": 1.914399231876384,
+        "nativeStepAgainstActualFinalPeak": 0.46050382106649335,
+        "firstReachStepAgainstActualFinalPeak": 0.5306306973708254,
+        "finalStepAgainstActualFinalPeak": 0.5306119101479059
+      },
+      "rawStepConditioning": {
+        "upperM": 0.22050187265953594,
+        "foreM": 0.2003124160889935,
+        "nativeReachM": 0.34969968047380373,
+        "targetReachM": 0.3650372566652449,
+        "targetClampUsed": false,
+        "nativeBendRad": 1.1813049010524956,
+        "targetBendRad": 1.042789561818375,
+        "reachSlackM": 0.05577703208328455,
+        "unbiasedPoleProjectionM": 0.12236686536851699,
+        "nativeLineCrossM": 0.12236686536851697,
+        "biasPlaneTurnRad": 0.011766315260776776,
+        "targetCorrectionM": 0.024648052436138414
+      },
+      "rightGoalCorrectionRangeM": [
+        0.024554877978500117,
+        0.02477941712171848
+      ],
+      "stepActualPassOrder": {
+        "speed": {
+          "pass1-reach": 0.3102687311360632,
+          "pass2-reach": 0.30438216237061627,
+          "pass1-turn": 0.3102687311360632,
+          "pass2-turn": 0.30438216237061627,
+          "pass1-twist": 0.3043814349104008,
+          "pass2-twist": 0.30438225455667123,
+          "return": 0.30438225455667123
+        },
+        "vectorVelocityStep": {
+          "pass1-reach": 1.015838999456738,
+          "pass2-reach": 1.0158030338360717,
+          "pass1-turn": 1.015838999456738,
+          "pass2-turn": 1.0158030338360717,
+          "pass1-twist": 1.0158029388185839,
+          "pass2-twist": 1.0158030332116117,
+          "return": 1.0158030332116117
+        },
+        "withinFrameFromFirstReachRad": {
+          "pass1-reach": 2.7755575615628914e-17,
+          "pass2-reach": 0.010181532793350203,
+          "pass1-turn": 2.7755575615628914e-17,
+          "pass2-turn": 0.010181532793350203,
+          "pass1-twist": 0.010181532706107426,
+          "pass2-twist": 0.010181530478195163,
+          "return": 0.010181530478195163
+        }
+      },
+      "stepPhysical": {
+        "body": "Sverker",
+        "recordIndex": 78,
+        "rawTime": 0.8166666666666675,
+        "physical": {
+          "native": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.30396819889034826,
+              0.8195246707044836,
+              -0.03187922116733131
+            ],
+            "handR": [
+              0.18976392635563757,
+              0.7346385050351979,
+              -0.1728642808445686
+            ]
+          },
+          "firstReach": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.2869412518237835,
+              0.8181800017732385,
+              -0.04385923311230465
+            ],
+            "handR": [
+              0.16880126799757472,
+              0.7217006664717063,
+              -0.17370431225161811
+            ]
+          },
+          "finalReach": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.28694124905704727,
+              0.8181800017553422,
+              -0.043859235177800916
+            ],
+            "handR": [
+              0.16880126594572203,
+              0.7217006650776981,
+              -0.17370431396488512
+            ]
+          },
+          "finalTurn": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.28694124905704727,
+              0.8181800017553422,
+              -0.043859235177800916
+            ],
+            "handR": [
+              0.16880126594572203,
+              0.7217006650776981,
+              -0.17370431396488512
+            ]
+          },
+          "finalTwist": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.28694124905704727,
+              0.8181800017553422,
+              -0.043859235177800916
+            ],
+            "handR": [
+              0.16880126594572206,
+              0.7217006650776981,
+              -0.17370431396488512
+            ]
+          },
+          "mainAfter": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.28694124905704727,
+              0.8181800017553422,
+              -0.043859235177800916
+            ],
+            "handR": [
+              0.16880126594572206,
+              0.7217006650776981,
+              -0.17370431396488512
+            ]
+          },
+          "softAfter": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.28694124905704727,
+              0.8181800017553422,
+              -0.043859235177800916
+            ],
+            "handR": [
+              0.16880126594572206,
+              0.7217006650776981,
+              -0.17370431396488512
+            ]
+          },
+          "return": {
+            "shoulderR": [
+              0.24771914386534075,
+              1.0292746023555386,
+              0.006358009740955838
+            ],
+            "elbowR": [
+              0.28694124905704727,
+              0.8181800017553422,
+              -0.043859235177800916
+            ],
+            "handR": [
+              0.16880126594572206,
+              0.7217006650776981,
+              -0.17370431396488512
+            ]
+          }
+        },
+        "nativeSegmentM": {
+          "upper": 0.22050187265953594,
+          "fore": 0.2003124160889935
+        },
+        "stages": {
+          "native": {
+            "elbowDisplacementFromNativeM": 0.0,
+            "wristDisplacementFromNativeM": 0.0,
+            "wristErrorToMainGoalM": 0.024648052436138414,
+            "upperSegmentM": 0.22050187265953594,
+            "foreSegmentM": 0.2003124160889935
+          },
+          "firstReach": {
+            "elbowDisplacementFromNativeM": 0.02086254411964079,
+            "wristDisplacementFromNativeM": 0.02464804992076783,
+            "wristErrorToMainGoalM": 2.9927963394377782e-09,
+            "upperSegmentM": 0.22050187216322653,
+            "foreSegmentM": 0.200312412234931
+          },
+          "finalReach": {
+            "elbowDisplacementFromNativeM": 0.02086254756494475,
+            "wristDisplacementFromNativeM": 0.024648052455935463,
+            "wristErrorToMainGoalM": 2.209889379009794e-11,
+            "upperSegmentM": 0.22050187215861936,
+            "foreSegmentM": 0.20031241224778487
+          },
+          "finalTurn": {
+            "elbowDisplacementFromNativeM": 0.02086254756494475,
+            "wristDisplacementFromNativeM": 0.024648052455935463,
+            "wristErrorToMainGoalM": 2.209889379009794e-11,
+            "upperSegmentM": 0.22050187215861936,
+            "foreSegmentM": 0.20031241224778487
+          },
+          "finalTwist": {
+            "elbowDisplacementFromNativeM": 0.02086254756494475,
+            "wristDisplacementFromNativeM": 0.024648052455935442,
+            "wristErrorToMainGoalM": 2.2098872872866675e-11,
+            "upperSegmentM": 0.22050187215861936,
+            "foreSegmentM": 0.20031241224778484
+          },
+          "mainAfter": {
+            "elbowDisplacementFromNativeM": 0.02086254756494475,
+            "wristDisplacementFromNativeM": 0.024648052455935442,
+            "wristErrorToMainGoalM": 2.2098872872866675e-11,
+            "upperSegmentM": 0.22050187215861936,
+            "foreSegmentM": 0.20031241224778484
+          },
+          "softAfter": {
+            "elbowDisplacementFromNativeM": 0.02086254756494475,
+            "wristDisplacementFromNativeM": 0.024648052455935442,
+            "wristErrorToMainGoalM": 2.2098872872866675e-11,
+            "upperSegmentM": 0.22050187215861936,
+            "foreSegmentM": 0.20031241224778484
+          },
+          "return": {
+            "elbowDisplacementFromNativeM": 0.02086254756494475,
+            "wristDisplacementFromNativeM": 0.024648052455935442,
+            "wristErrorToMainGoalM": 2.2098872872866675e-11,
+            "upperSegmentM": 0.22050187215861936,
+            "foreSegmentM": 0.20031241224778484
+          }
+        }
+      },
+      "physicalRange": {
+        "firstReachElbowDisplacementRangeM": [
+          0.013184374322011415,
+          0.02203303546434176
+        ],
+        "finalElbowDisplacementRangeM": [
+          0.013184376994542026,
+          0.022033026055337197
+        ],
+        "maxFinalWristErrorM": 5.334205247322684e-10
+      },
+      "causalStatement": "The native sampled motion already has a vector-velocity step.881588161 at raw.816667. First geometric reach amplifies it to1.015838999, already above half the actual final stroke peak; first twist changes it to1.015802939 and final return1.015803033. The target is24.648052mm from native wrist on this frame, with healthy bent-arm geometry/no clamp or discrete pole choice. No later soft/steady/contact change creates the elbow feature."
+    }
+  },
+  "limits": [
+    "Native/intermediate stage ratios use the actual final run as an explicitly diagnostic reference, not a separately complete native-stage principles audit.",
+    "Observed geometric reach includes both genuine body retargeting and the existing discretionary plane bias; this trace alone does not quantify a counterfactual split between them.",
+    "First-pass forearm twist is retained: final-pass negligible twist does not imply every twist call is negligible.",
+    "SO(3) stage effects are not treated as additive scalar speed contributions.",
+    "No key/control/solver/threshold/baseline variant, repair proposal, active actual-caller replay or visual acceptance."
+  ]
+}

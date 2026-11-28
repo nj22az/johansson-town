@@ -1,0 +1,162 @@
+--- control/src/avatars/drink-can.js
++++ observe/src/avatars/drink-can.js
+@@ -150,12 +150,14 @@
+ const ARM=['shoulder','elbow','hand'],steadied=new WeakMap(),_d=new THREE.Quaternion();
+ export function steady(avatar,side,before,t,much){
+  const all=steadied.get(avatar)||steadied.set(avatar,{}).get(avatar),was=all[side],fresh=!was||Math.abs(t-was.t)>.1,now={t,j:[]};
++ globalThis.__canCanonicalProbe?.(avatar,null,t,'steady-before',{side,before,much,was,fresh,now});
+  ARM.forEach((j,i)=>{const b=avatar.bones[j+side],q=_d.copy(b.quaternion).multiply(before[i].clone().invert());if(q.w<0)q.set(-q.x,-q.y,-q.z,-q.w);
+   const s=Math.hypot(q.x,q.y,q.z),a=2*Math.atan2(s,q.w),v=s>1e-9?[q.x/s*a,q.y/s*a,q.z/s*a]:[0,0,0];
+   const p=fresh?{s1:v,s2:v}:was.j[i],s1=p.s1.map((x,c)=>x+(v[c]-x)*.35),s2=p.s2.map((x,c)=>x+(s1[c]-x)*.35);now.j.push({s1,s2});
+   const ang=Math.hypot(...s2),d=ang>1e-9?new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...s2).divideScalar(ang),ang):new THREE.Quaternion();
+   b.quaternion.slerp(d.multiply(before[i]),much);});
+  all[side]=now;avatar.bones['shoulder'+side].updateWorldMatrix(false,true);
++ globalThis.__canCanonicalProbe?.(avatar,null,t,'steady-after',{side,before,much,was,fresh,now});
+ }
+ /** A new performance on this body (drink-beer.js too): the ways its elbows took last time forgotten. */
+ export const forgetWays=avatar=>{chosen.delete(avatar);steadied.delete(avatar);};
+@@ -171,11 +173,13 @@
+  const context=stable&&typeof stable==='object'?stable:null,authority=context?.authority??1;
+  const hand=avatar.bones['hand'+side],point=()=>pt?hand.localToWorld(pt.clone()):hand.getWorldPosition(new THREE.Vector3());
+  const at=point(),off=_v.copy(goal).sub(at),d=off.length();if(w<=0)return d;   // (posed even when it is on its goal: the arm keeps the way it has, not another for a frame)
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'bring-input',{side,pt,goal,w,keepWorld,firm,tag,twist,stable:!!stable,biasWeight,at,off,d});
+  const aim=at.clone().addScaledVector(off,w);
+  const handLocal=hand.quaternion.clone(),k0=keepWorld===true?1:keepWorld===false?0:keepWorld;let k=k0;
+  hand.getWorldQuaternion(_m);const keep=_m.clone(),elbow=avatar.bones['elbow'+side].getWorldPosition(new THREE.Vector3()),shoulder=avatar.bones['shoulder'+side].getWorldPosition(new THREE.Vector3());
+  // (the elbow kept on the side it is: its way from the line from the shoulder to the wrist)
+  const wrist=hand.getWorldPosition(new THREE.Vector3()),to=wrist.clone().addScaledVector(off,w),line=to.clone().sub(shoulder).normalize(),out=(context?.polePoint||elbow).clone().sub(shoulder);out.addScaledVector(line,-out.dot(line));
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'bring-geometry',{side,tag,at,aim,handLocal,k0,k,keep,elbow,shoulder,wrist,to,line,out,authority,biasWeight});
+  // (where the arm hangs nearly straight that way is all but nothing, and turns over from one frame to the next: steadied by the
+  // way an elbow goes when the arm bends, back and out, as much as the arm is straight)
+  const bend=new THREE.Vector3(side==='R'?-.4:.4,0,-1).normalize().transformDirection(avatar.root.matrixWorld);bend.addScaledVector(line,-bend.dot(line));
+@@ -183,6 +187,7 @@
+  // Correcting a contact may need several numerical passes within one frame. They share one physical elbow reference
+  // and one tracker step, rather than rotating a new reference and advancing the performance clock on every iteration.
+  if(context?.pole){pole=context.pole.clone();pole.addScaledVector(line,-pole.dot(line)).normalize();}else if(context)context.pole=pole.clone();
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'bring-pole',{side,tag,line,out,bend,pole,inv,authority,biasWeight});
+  // (the elbow turned round by as much as the arm is moved: a contact coming on turns it from where it was, not at once)
+  // Generic procedural drinks can enter the search from any arm pose. Evaluate each candidate from the same pose;
+  // otherwise parallel-transported free roll accumulates with the number of trial poles. Keyed performances keep their
+@@ -191,15 +196,19 @@
+  const pose=(a,turn=true)=>{const p=pole.clone().applyAxisAngle(line,a*Math.min(1,w)*authority).transformDirection(inv);const local=hand.quaternion.clone();
+   if(base){ARM.forEach((j,i)=>avatar.bones[j+side].quaternion.copy(base[i]));avatar.bones['shoulder'+side].updateWorldMatrix(true,true);}
+   reach(avatar,to,side,[p.x,p.y,p.z]);
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'pose-after-reach',{side,tag,a,turn,k,to,p,pole,line});
+   // (keepWorld: 1 the hand's turn in the world kept, 0 its turn at the wrist, or between)
+   if(turn)hand.quaternion.copy(handLocal).slerp(hand.parent.getWorldQuaternion(_m).invert().multiply(keep),k);else hand.quaternion.copy(local);
+-  twistIntoForearm(avatar,side,twist);};
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'pose-after-turn',{side,tag,a,turn,k,to,p,pole,line});
++  twistIntoForearm(avatar,side,twist);
++  globalThis.__canCanonicalProbe?.(avatar,null,null,'pose-after-twist',{side,tag,a,turn,k,to,p,pole,line,twist});};
+  // (where the hand's turn in the world is kept, the elbow is turned about the line from the shoulder as little as will do
+  // to keep the wrist within what a wrist does: a body built narrower holds the same can with its elbow a little out)
+  // (and where the turn need not be held exactly, `firm` less than 1, let go toward the wrist's own as far as that does)
+  // (the last frame's way tried first (for this arm and this contact, `tag`), and kept while it will do: the elbow is not
+  // sent from one side to the other and back between frames for a turn of the wrist a hair less)
+  let best=0;const last=(chosen.get(avatar)||chosen.set(avatar,{}).get(avatar))[tag];
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'bring-history',{side,tag,last,best,k,k0,firm});
+  if(k0>0&&stable){
+   if(context?.state)best=context.state.a;
+   else{
+@@ -230,9 +239,12 @@
+   if(last){[c.a,c.va]=follow(last.a,last.va||0,want.a,.06);[c.ease,c.ve]=follow(last.ease,last.ve||0,want.ease,.1);}
+   chosen.get(avatar)[tag]=c;best=c.a;k=Math.min(k0,firm)+(k0-Math.min(k0,firm))*c.ease;}
+  pose(best);
++ globalThis.__canCanonicalProbe?.(avatar,null,null,'bring-final-pose',{side,tag,best,k,k0,firm});
+  // (a hand turned other than it was carries its point elsewhere: the wrist moved again for it, the turn at the wrist kept;
+  // up to five times, so a contact lands to a fraction of a millimetre: the torn tab hangs from the finger where it tore)
+- for(let i=0;i<5&&pt;i++){const miss=aim.clone().sub(point());if(miss.length()<2e-4)break;to.add(miss);pose(best,false);}
++ for(let i=0;i<5&&pt;i++){const miss=aim.clone().sub(point());
++  globalThis.__canCanonicalProbe?.(avatar,null,null,'bring-refinement',{side,tag,i,miss,aim,to,best,k});
++  if(miss.length()<2e-4)break;to.add(miss);pose(best,false);}
+  return d;
+ }
+ /** The hand's turn about the forearm's line moved into the forearm (the elbow's own twist, as the game turns it, and as
+@@ -285,6 +297,7 @@
+ export function playCanDrink(avatar,prop,t,w=1,blend=null,under=null){
+  const cues=canCues(t),fix={lip:0,ring:0,pocket:0,R:0,L:0},sampled=referenceMeta?samplePose(t):null,
+   reference=sampled?referenceForTarget(sampled,avatar.measure.k):null;
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'can-input',{sampled,reference,cues,w,blend,under:!!under});
+  // (a new play of it, not the next frame: the ways the elbows took last time forgotten, so no play starts from another's)
+  const lastT=played.get(avatar);if(lastT===undefined||Math.abs(t-lastT)>.1)chosen.delete(avatar);played.set(avatar,t);
+  // (blended level by level where the move says how far in and out it is; the hands' level is the contacts' weight)
+@@ -292,6 +305,7 @@
+  // The actual-source layer owns entry and exit only. At full keyed ownership keep the original retarget, including
+  // its off-lip wrist/world-turn relaxation; the procedural stable pole search must not replace the authored core.
+  if(lw?.every(weight=>weight===1))under=null;
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'can-weights',{w,lw,under:!!under});
+  if(w<=0&&!(lw&&lw[0]>0))return {...cues,fix};
+  // each wrist where the animated body's was, in this body's size, from its chest (a narrower body's arms, turned as his
+  // were, crossed in front of it): the arm put there, the hand's turn kept
+@@ -304,11 +318,15 @@
+   // (and the right one, as it goes to the mouth, from this body's lower lip: a bigger head's is further out)
+   const mouth=M.reach.mouth?sampleTrack(M,M.contact.mouth,t):0,lip=mouth>0?lipOf(avatar):null;
+   for(const side of ['R','L']){const goal=chest.localToWorld(reachAt(side,t,reference).multiplyScalar(k));
++   globalThis.__canCanonicalProbe?.(avatar,prop,t,'raw-chest-goal',{side,goal,k,mouth,lip});
+    if(side==='R'&&mouth>0)goal.lerp(avatar.bones.head.localToWorld(reachAt('mouth',t,reference).multiplyScalar(k).add(lip)),mouth);
++   globalThis.__canCanonicalProbe?.(avatar,prop,t,'mixed-absolute-goal',{side,goal,k,mouth,lip});
+    goals[side]=goal.sub(avatar.bones['hand'+side].getWorldPosition(_v));}
+   // (the paths are the motion's body's in this body's size; what is not of this body's size put right: the can in the hand
+   // and the hooked finger, near where they make a contact (the rim at the lip, the ring, the pocket))
+-  if(prop)sizeContacts(avatar,prop,t,mouth,goals);}
++  globalThis.__canCanonicalProbe?.(avatar,prop,t,'goals-before-size',{goals,mouth});
++  if(prop)sizeContacts(avatar,prop,t,mouth,goals);
++  globalThis.__canCanonicalProbe?.(avatar,prop,t,'goals-after-size',{goals,mouth});}
+  // A can already displayed in its socket supplies the physical under-pose as well as its joint rotations. Let the
+  // existing hand-level weight move that held object, rather than a leading upper-arm turn swinging a bent forearm
+  // before the hand's level has begun. At full weight this is the same authored/retargeted target as the normal path.
+@@ -353,17 +371,23 @@
+    avatar.bones.handR.quaternion.copy(avatar.bones.handR.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(turn));avatar.bones.handR.updateWorldMatrix(false,true);
+   }
+   const polePoint=side==='R'&&heldTarget?underFrame.localToWorld(under.elbow.clone().lerp(heldTarget.elbow,heldWeight)):null;
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'main-before',{side,goal,much,firm,near,w,lw,underArm,polePoint,before,heldWeight});
+   fix[side]=bring(avatar,side,null,goal,much,side==='R'?1:near,firm,side,underArm??(side==='L'?w:1),underArm!==null?{authority:underArm,polePoint}:false);
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'main-after',{side,fix,w,underArm});
+   // (the left, hanging or easy at his side, steadied where no contact holds it; by as much as the move is in, so it ends on the
+   // animator's own arm)
+   if(side==='L')steady(avatar,side,before,t,w*(1-Math.max(near,prop?.userData?.sealed?sampleTrack(M,POCKET_NEAR,t):0)));
+   // (off the lip, the right wrist kept within what a wrist does, softly: the can a little less tipped on a body whose arm
+   // will not turn it so, rather than the wrist bent past its end)
+   const off=1-Math.max(cues.lip,sampleTrack(M,LIP_NEAR,t));   // (let go of over 0.3 s each side of the lip, as the rim is)
+-  if(side==='R'&&off>0){const q=avatar.bones.handR.quaternion,soft=q.clone();softWrist(soft,'R');q.slerp(soft,off*(under?w:1));
+-   if(under&&wristExcess(q,'R')>0)holdWrist(q,'R');avatar.bones.handR.updateWorldMatrix(false,true);}}
++  if(side==='R'&&off>0){const q=avatar.bones.handR.quaternion,soft=q.clone();softWrist(soft,'R');
++   globalThis.__canCanonicalProbe?.(avatar,prop,t,'soft-target',{q,soft,off,w,under:!!under});
++   q.slerp(soft,off*(under?w:1));
++   if(under&&wristExcess(q,'R')>0)holdWrist(q,'R');avatar.bones.handR.updateWorldMatrix(false,true);
++   globalThis.__canCanonicalProbe?.(avatar,prop,t,'soft-after',{q,off,w,under:!!under});}}
+  if(prop)placeCan(avatar,prop);
+  const near=prop&&M.reach?.mouth?sampleTrack(M,M.contact.mouth,t):0;
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'placed-before-contacts',{near,cues,fix,w});
+  if(prop&&(cues.lip>0||near>0)){
+   // the rim on the lip: this body's lip, the rim where the hand has put it. And near his mouth (the can coming to it, between
+   // the pulls, leaving it) the rim where the motion's own was from its lip, in this body's size: the contact comes on and goes
+@@ -374,10 +398,12 @@
+   // The wrist path already owns the near-mouth body/socket adaptation. Applying that guide again here pulled the
+   // authored counter-movement toward the head early. The rim solve begins with its existing widened lip approach.
+   const contact=on*w;
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'lip-target',{lip,rim,on,near,contact,w});
+   // The approaching/leaving contact owns only this fraction of the arm. A full twist decomposition on its last tiny
+   // positional correction left a visible forearm/wrist roll when that correction disappeared on the next frame.
+   // Its discretionary elbow bias has that same ownership, so a vanishing contact cannot retain a finite pole pose.
+   fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,contact,true,1,'lip',contact,false,contact);placeCan(avatar,prop);
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'lip-after',{fix,contact,w});
+  }
+  const S=prop?.userData?.sealed;
+  if(S&&!S.off)liftTab(prop,cues.tab);
+@@ -402,6 +428,7 @@
+   const f=1-smooth((t-S.lastFixAt)/.25),hand=avatar.bones.handL.getWorldPosition(new THREE.Vector3());
+   fix.ring=bring(avatar,'L',null,hand.clone().add(S.lastFix),f,true,.4,'ring');   // (the elbow on the way the ring had it, the hand held as firmly)
+  }
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'can-return',{cues,fix,w,lw});
+  return {...cues,fix};
+ }
+ 
+@@ -419,6 +446,7 @@
+  // the hand let go of this body's hook all at once jumped 19 mm in a frame on Vy)
+  const ring=S?at(RING_NEAR):0,pocket=S?at(POCKET_NEAR):0;if(mouth<=0&&ring<=0&&pocket<=0)return;
+  const own=canSocket(m,prop,'R'),theirs=canSocket(m0,prop,'R'),handR=avatar.bones.handR.getWorldQuaternion(new THREE.Quaternion());
++ globalThis.__canCanonicalProbe?.(avatar,prop,t,'size-locals',{f,x,i,j,u,ring,pocket,mouth,own,theirs,handR,m0k:m0.k});
+  // (a point of the can, from the wrist: in this body's socket, less the motion's body's in this body's size)
+  const held=p=>p.clone().applyQuaternion(own.quaternion).add(own.position).sub(p.clone().applyQuaternion(theirs.quaternion).add(theirs.position).multiplyScalar(f)).applyQuaternion(handR);
+  if(mouth>0)goals.R.addScaledVector(held(canRim(prop)),-mouth);

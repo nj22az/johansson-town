@@ -1601,3 +1601,61 @@ Analytic ideal support0 is not written over computed supportY. ONE NEW EXTERNAL 
 only, retaining original raw curves/P/D/clock/guards, actualR-history and terminal readmission and frozen e/A/B. No
 imports/forecast/model trial/moving retry yet. General safe abort, global C2 and full ferry remain unproved. Town/main
 source and compiled product945 stay unchanged; WIPbeer remains unmerged; no newcreature or opengame audit.
+
+### 16:37 UTC · early elbow cause preserved; v09 core02 source clear, harness still unrun
+
+The v08 failure archive and preceding continuation were committed locally as15c965a. Canonical neutral QA is now
+`docs/qa/drink-can-early-canonical-2026-11-28/`:35 files/3,956,641B, manifest
+d5c8cd74a1e3fc1186e32703038e551edfb6427ddd1ffb6a442e3fbf4ccc57f2. Root read README/full collector, verified34 hashes,
+ALL29 exact original raw/decoded copies, both common-record aliases,8 external references and4 sibling references.
+No mismatch. Raw observations are30,517,010B and retained losslessly; the common six-record file is stored once.
+
+Saved-only causal extraction CLOSED0 (agent session82499), receipt e41cc3209ea3fc292e071c81ae69dbf17583edcb7b9e2bf0fe4df7fa801f5f1f,
+seal9e90f1be14546a453742bffd465fc79873a6125b6ecc7d873f5b7f0c849eb7a7. Root read all four sealed producers plus the
+separate ease producer, full causal report and independent stencil producer/report. All11 sealed members/producers
+were rehashed exact. Root also checked all56 actual R pole histories directly: a0/ease1/va0/ve0. All560 native-bundle
+quaternion comparisons and168 return-to-record right-arm quaternion comparisons are bit-exact; no unobserved later
+elbow change. Reference reconstruction max5.640599496620651e-16m; physical FK against fresh original operands
+max2.2890463418088597e-16m. Right size correction is exactly0, no clamp or candidate switch, healthy bent-arm geometry.
+
+Clock correction is essential: Joh run records64–77 labels.566667–.783333 but actual raw.583333–.800000. Sverker's
+step record78 is label.800 but ACTUAL raw.8166666666666675. At actual raw.800, native Joh elbow speed1.266807789 versus
+final1.268728780 already contains the high-speed cutoff. Official end share is rounded.594; offline final derivation
+is.5937523829407513. Native.592240497 uses the FINAL run's rest/peak as window context, not a complete native audit.
+At Sverker raw.816667, native vector-velocity step.881588161→FIRST geometric reach1.015838999→first twist1.015802939→
+final1.015803033. Actual final share.530611910; target correction24.648052mm, bend1.181305→1.042790rad, slack55.777032mm,
+pole projection122.366865mm. Body retarget and discretionary plane bias are observed together; no no-bias counterfactual.
+First twist is NOT negligible in local pose (Joh.019131611rad); only its effect on that Sverker cross-frame step is small.
+Later soft/steady/contact stages leave elbow bits unchanged; mouth/lip/ring/pocket cues and fixes0 in this window.
+
+Independent saved stencil receipt350ccf6f… has125 checks and exact rounded ease payload reproduction. Original causal
+README's one 'published full precision' phrase is preserved with a separate precision addendum0d3680d5/sealef5e7986…;
+no official full-precision output claim. Causal QA `docs/qa/drink-can-early-causal-2026-11-28/`:29 files/494,209B,
+manifest233175932d834a815b349e5582e7f8c6456680acb21d768a12e6b49e676e952a. Root read README/full collector and verified
+28 hashes/ALL24 original raw/decoded copies/25 exact local-or-sibling input references. No mismatch. Full raw records
+and observations are referenced from neutral QA, not duplicated. Root also inspected an external offline saved-stage
+plot at `/tmp/can-reference-early-plot-r1/early-elbow-stages.png`; it is not a new motion sample or visual acceptance.
+
+ONE next can SOURCE proposal is being prepared: inspect exporting the already-baked Blender curves at half frames
+(game60Hz), preserving original authored controls, integer bake/lag/filter and every original knot. This separates the
+observed30Hz SLERP corner from unobserved control-handle behavior. No new runtime interpolation framework, guessed pose,
+key, sample/import/bake/variant or general plane-bias edit is authorized yet. Remaining official six failures/+2 additions
+stay true. Vy pocket curve proposal remains unselected/unmeasured.
+
+V09 external source core01 c9d9b457…/patch8f1b3ea8… was read fully by root/peer. Two explicit source deltas accepted:
+actual timestamps validate sequential additions of nominal dt; measured body jet uses the EXISTING nonuniform3-point
+contact-history weights/order and actual spacings, with tiny residuals retained; row0 passively clones the stored ordinary
+forecast already checked against real prep42, labelled separately from actual contacts/history. No new update/FK call.
+Core02 pins c47f22f51f62aa5fe3c9430949aa95a87c4bde8735cc76bca4cdf2e6d7207c2c,29-line delta
+9564f5bfade0c7d0350b1dffb3e7bb698b993a11697d8f1e837158d06d1c7e91 corrects ONLY strict loadedDrop to original
+Math.hypot→square arithmetic and cached root up-column scope check. Direct r² interval roots unchanged. Root read delta
+and checked13 members/9 lineages/10 V08 pins/208 physical inputs; peer reconstructed both diffs and cleared source.
+Full raw/native/body horizon is retained; original solved-joint rows stop at the first full guard refusal. No later-solve
+claim or global C2/safe-abort claim. Core02 held immutable; all361 V08 live input bytes remain exact.
+
+V09 harness01 was frozen before inherited passive guard continuation was noticed. New harness adds a barrier AFTER all
+original current-frame guards/capture, stopping before another native/root tick if any violation. Source-only a/b revisions
+remain separate; b also avoids repeating new full body audits in every successful-row serialization, while preserving live
+diagnostics/guards, full failure context and full initial/K/N admission events. Final harness/protocol/graph/runner review
+is PENDING; placeholder runner hashes are NOT executable. No v09 module import, forecast, physical trial or moving proof.
+Town/main product945 unchanged; no WIP merge, new creature, stage5 implementation or opengame audit.

@@ -1,0 +1,3700 @@
+{
+  "status": "OFFLINE_ORIGINAL_EASE_FORMULAS_REPRODUCED_AFTER_EXACT_Q_BYTE_GATE",
+  "inputs": {
+    "/tmp/can-reference-early-independent-r1/q-byte-verification.json": {
+      "sha256": "9320b541becd178d3cb17e809c140664b31835caaac872219b2fa9556293804d",
+      "bytes": 3940
+    },
+    "/tmp/can-reference-early-canonical-r1/results/control/records.json": {
+      "sha256": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+      "bytes": 4613359
+    },
+    "/tmp/can-reference-early-canonical-r1/results/observe/observations.json": {
+      "sha256": "43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48",
+      "bytes": 30517010
+    },
+    "/tmp/can-reference-early-canonical-r1/neutrality.json": {
+      "sha256": "b7a9d749f2d9d7d4591b7046360c78154bb6ec003f8c0189330315b44280fceb",
+      "bytes": 1132142
+    },
+    "/tmp/can-reference-early-canonical-r1/results/control/animation-audit.json": {
+      "sha256": "4408e45b5287b10a4c1ed8a2e221170e6c6a42c3cbb6abf79539a4bb435e7c6e",
+      "bytes": 21177
+    },
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/output/reference-contact-audit/animation-audit.json": {
+      "sha256": "037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615",
+      "bytes": 21177
+    },
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/animation-audit.mjs": {
+      "sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+      "bytes": 47836
+    }
+  },
+  "byteGate": "q-byte-verification.json",
+  "allInputsStable": true,
+  "bodies": [
+    {
+      "body": "Johansson",
+      "move": "DrinkCan",
+      "n": 695,
+      "start": 30,
+      "end": 635,
+      "officialEasePayload": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "why": "elbowR ends at 59% of its top speed (0.567-0.783 s)",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      },
+      "derivedRoundedEasePayload": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "why": "elbowR ends at 59% of its top speed (0.567-0.783 s)",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      },
+      "structuredPayloadExactlyReproducedExceptProse": true,
+      "elbowMotion": {
+        "peak": 5.143113337714959,
+        "travel": 1.6307648345696701,
+        "rest": 0.5143113337714958,
+        "moving": true
+      },
+      "elbowAllRuns": [
+        {
+          "fromIndex": 64,
+          "toIndex": 77,
+          "lengthFrames": 14,
+          "peak": 1.7849040384469614,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.0097973179229306,
+          "endRatio": 0.5937523829407513,
+          "edgeDenominator": 1.2705927046754657
+        },
+        {
+          "fromIndex": 80,
+          "toIndex": 99,
+          "lengthFrames": 20,
+          "peak": 2.8805682102073753,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.104209691034439,
+          "endRatio": 0.011372215263764382,
+          "edgeDenominator": 2.3662568764358793
+        },
+        {
+          "fromIndex": 118,
+          "toIndex": 121,
+          "lengthFrames": 4,
+          "peak": 0.6940020094263473,
+          "short": true,
+          "wobble": true
+        },
+        {
+          "fromIndex": 128,
+          "toIndex": 167,
+          "lengthFrames": 40,
+          "peak": 2.3803519703500857,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.2085347099538525,
+          "endRatio": 0.01658205268820222,
+          "edgeDenominator": 1.8660406365785898
+        },
+        {
+          "fromIndex": 180,
+          "toIndex": 187,
+          "lengthFrames": 8,
+          "peak": 0.562634052467032,
+          "short": false,
+          "wobble": true
+        },
+        {
+          "fromIndex": 206,
+          "toIndex": 219,
+          "lengthFrames": 14,
+          "peak": 0.9319374740554259,
+          "short": false,
+          "wobble": true
+        },
+        {
+          "fromIndex": 250,
+          "toIndex": 305,
+          "lengthFrames": 56,
+          "peak": 4.293783070230208,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.02372917196708186,
+          "endRatio": 0.00972787842516912,
+          "edgeDenominator": 3.779471736458712
+        },
+        {
+          "fromIndex": 402,
+          "toIndex": 435,
+          "lengthFrames": 34,
+          "peak": 2.1763459168409316,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.11522988307991716,
+          "endRatio": 0.16740833338971361,
+          "edgeDenominator": 1.6620345830694356
+        },
+        {
+          "fromIndex": 442,
+          "toIndex": 457,
+          "lengthFrames": 16,
+          "peak": 1.7999249140717386,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.3381315593520265,
+          "endRatio": 0.35583177344917566,
+          "edgeDenominator": 1.2856135803002426
+        },
+        {
+          "fromIndex": 470,
+          "toIndex": 513,
+          "lengthFrames": 44,
+          "peak": 0.764929992588385,
+          "short": false,
+          "wobble": true
+        },
+        {
+          "fromIndex": 542,
+          "toIndex": 563,
+          "lengthFrames": 22,
+          "peak": 1.8582488744732064,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.37280703803452786,
+          "endRatio": 0.1404721091166974,
+          "edgeDenominator": 1.3439375407017105
+        },
+        {
+          "fromIndex": 566,
+          "toIndex": 571,
+          "lengthFrames": 6,
+          "peak": 0.7543795919524262,
+          "short": true,
+          "wobble": true
+        },
+        {
+          "fromIndex": 574,
+          "toIndex": 629,
+          "lengthFrames": 56,
+          "peak": 5.143113337714959,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.03468378336968781,
+          "endRatio": 0.005478805402864555,
+          "edgeDenominator": 4.628802003943463
+        },
+        {
+          "fromIndex": 656,
+          "toIndex": 680,
+          "lengthFrames": 25,
+          "peak": 0.6505523868404653,
+          "short": false,
+          "wobble": true
+        }
+      ],
+      "focusRuns": [
+        {
+          "fromIndex": 64,
+          "toIndex": 77,
+          "lengthFrames": 14,
+          "peak": 1.7849040384469614,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.0097973179229306,
+          "endRatio": 0.5937523829407513,
+          "edgeDenominator": 1.2705927046754657
+        },
+        {
+          "fromIndex": 80,
+          "toIndex": 99,
+          "lengthFrames": 20,
+          "peak": 2.8805682102073753,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.104209691034439,
+          "endRatio": 0.011372215263764382,
+          "edgeDenominator": 2.3662568764358793
+        }
+      ],
+      "elbowGlobalWorstStep": {
+        "index": 78,
+        "ratio": 0.49571655627255345,
+        "deltaOmega": 0.884806483215901,
+        "maxRatioOverAllowed": 0.9914331125451069
+      },
+      "focusStepMaximum": {
+        "recordIndex": 78,
+        "auditLabelSeconds": 0.8,
+        "canonicalStateTimeSeconds": 0.8166666666666667,
+        "actualRepeatedAddRawTime": 0.8166666666666675,
+        "actualObservedRawTime": 0.8166666666666675,
+        "elbowRQuaternion": [
+          -0.5531752677271281,
+          -0.13512974543772296,
+          0.09040547744045487,
+          0.8170458522802296
+        ],
+        "angularVelocity": [
+          0.3769368512501568,
+          -0.05189408615331495,
+          0.22213727990899768
+        ],
+        "speed": 0.4405897832830885,
+        "previousAngularVelocity": [
+          1.2580808810653314,
+          -0.07593533498925745,
+          0.14539270474975005
+        ],
+        "deltaOmegaVector": [
+          -0.8811440298151747,
+          0.024041248835942497,
+          0.07674457515924762
+        ],
+        "deltaOmegaNorm": 0.884806483215901,
+        "stepReferencePeak": 1.7849040384469614,
+        "stepRatio": 0.49571655627255345,
+        "stepAllowed": 0.5,
+        "rest": 0.5143113337714958
+      },
+      "focusRows": [
+        {
+          "recordIndex": 62,
+          "auditLabelSeconds": 0.5333333333333333,
+          "canonicalStateTimeSeconds": 0.55,
+          "actualRepeatedAddRawTime": 0.55,
+          "actualObservedRawTime": 0.55,
+          "elbowRQuaternion": [
+            -0.6605369425445211,
+            -0.07992428372668763,
+            0.0783347494913924,
+            0.7424060367624488
+          ],
+          "angularVelocity": [
+            0.08099013324085029,
+            -0.06186970886208939,
+            0.33808386240680877
+          ],
+          "speed": 0.3531118244649369,
+          "previousAngularVelocity": [
+            0.03614270602363511,
+            -0.04253550088339668,
+            0.23114446213861922
+          ],
+          "deltaOmegaVector": [
+            0.04484742721721518,
+            -0.01933420797869271,
+            0.10693940026818954
+          ],
+          "deltaOmegaNorm": 0.11756333891093267,
+          "stepReferencePeak": 5.143113337714959,
+          "stepRatio": 0.022858399415161452,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 63,
+          "auditLabelSeconds": 0.55,
+          "canonicalStateTimeSeconds": 0.5666666666666667,
+          "actualRepeatedAddRawTime": 0.5666666666666668,
+          "actualObservedRawTime": 0.5666666666666668,
+          "elbowRQuaternion": [
+            -0.6598486375271027,
+            -0.08221962169405157,
+            0.08003237835111274,
+            0.7425863773189947
+          ],
+          "angularVelocity": [
+            0.08090967920805742,
+            -0.061727416566602834,
+            0.3380849825768877
+          ],
+          "speed": 0.35306954780829247,
+          "previousAngularVelocity": [
+            0.08099013324085029,
+            -0.06186970886208939,
+            0.33808386240680877
+          ],
+          "deltaOmegaVector": [
+            -8.045403279287322e-05,
+            0.0001422922954865541,
+            1.1201700789165159e-06
+          ],
+          "deltaOmegaNorm": 0.00016346621525096627,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 9.158263510524501e-05,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 64,
+          "auditLabelSeconds": 0.5666666666666667,
+          "canonicalStateTimeSeconds": 0.5833333333333334,
+          "actualRepeatedAddRawTime": 0.5833333333333335,
+          "actualObservedRawTime": 0.5833333333333335,
+          "elbowRQuaternion": [
+            -0.6583170463756838,
+            -0.08557573116580286,
+            0.08229587722787816,
+            0.7433188072939662
+          ],
+          "angularVelocity": [
+            0.20437566204652702,
+            -0.09790081761065147,
+            0.475522698208812
+          ],
+          "speed": 0.5267597344497577,
+          "previousAngularVelocity": [
+            0.08090967920805742,
+            -0.061727416566602834,
+            0.3380849825768877
+          ],
+          "deltaOmegaVector": [
+            0.1234659828384696,
+            -0.03617340104404864,
+            0.1374377156319243
+          ],
+          "deltaOmegaNorm": 0.18825910214245828,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.10547295433667227,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 65,
+          "auditLabelSeconds": 0.5833333333333334,
+          "canonicalStateTimeSeconds": 0.6,
+          "actualRepeatedAddRawTime": 0.6000000000000002,
+          "actualObservedRawTime": 0.6000000000000002,
+          "elbowRQuaternion": [
+            -0.6567732467175099,
+            -0.08892871347927445,
+            0.08455840469329211,
+            0.744036600239906
+          ],
+          "angularVelocity": [
+            0.204287435532007,
+            -0.09772836320336935,
+            0.47545892798293293
+          ],
+          "speed": 0.5266359097985376,
+          "previousAngularVelocity": [
+            0.20437566204652702,
+            -0.09790081761065147,
+            0.475522698208812
+          ],
+          "deltaOmegaVector": [
+            -8.822651452000674e-05,
+            0.00017245440728212713,
+            -6.377022587905623e-05
+          ],
+          "deltaOmegaNorm": 0.00020393891772794274,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.00011425763701301794,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 66,
+          "auditLabelSeconds": 0.6,
+          "canonicalStateTimeSeconds": 0.6166666666666667,
+          "actualRepeatedAddRawTime": 0.6166666666666669,
+          "actualObservedRawTime": 0.6166666666666669,
+          "elbowRQuaternion": [
+            -0.6534683014692877,
+            -0.09310388903118619,
+            0.08702240876361811,
+            0.746148742014533
+          ],
+          "angularVelocity": [
+            0.47761796466062345,
+            -0.12250885656937116,
+            0.5628946087666398
+          ],
+          "speed": 0.7483165644852716,
+          "previousAngularVelocity": [
+            0.204287435532007,
+            -0.09772836320336935,
+            0.47545892798293293
+          ],
+          "deltaOmegaVector": [
+            0.27333052912861644,
+            -0.024780493366001813,
+            0.08743568078370684
+          ],
+          "deltaOmegaNorm": 0.28804279070878025,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.16137718583426214,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 67,
+          "auditLabelSeconds": 0.6166666666666667,
+          "canonicalStateTimeSeconds": 0.6333333333333333,
+          "actualRepeatedAddRawTime": 0.6333333333333336,
+          "actualObservedRawTime": 0.6333333333333336,
+          "elbowRQuaternion": [
+            -0.6501381879312467,
+            -0.09727230904041867,
+            0.08948322930689159,
+            0.7482320403284649
+          ],
+          "angularVelocity": [
+            0.47757470417965037,
+            -0.12221304541998394,
+            0.5626622098545419
+          ],
+          "speed": 0.7480657651179501,
+          "previousAngularVelocity": [
+            0.47761796466062345,
+            -0.12250885656937116,
+            0.5628946087666398
+          ],
+          "deltaOmegaVector": [
+            -4.32604809730841e-05,
+            0.00029581114938721786,
+            -0.00023239891209791974
+          ],
+          "deltaOmegaNorm": 0.00037866206525093865,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.00021214701580282778,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 68,
+          "auditLabelSeconds": 0.6333333333333333,
+          "canonicalStateTimeSeconds": 0.65,
+          "actualRepeatedAddRawTime": 0.6500000000000004,
+          "actualObservedRawTime": 0.6500000000000004,
+          "elbowRQuaternion": [
+            -0.6440971317979318,
+            -0.1018124170729535,
+            0.09128774302731171,
+            0.7526218602547841
+          ],
+          "angularVelocity": [
+            0.9125923890634408,
+            -0.1507567870261558,
+            0.5396117388716031
+          ],
+          "speed": 1.070856342437679,
+          "previousAngularVelocity": [
+            0.47757470417965037,
+            -0.12221304541998394,
+            0.5626622098545419
+          ],
+          "deltaOmegaVector": [
+            0.4350176848837904,
+            -0.02854374160617186,
+            -0.023050470982938775
+          ],
+          "deltaOmegaNorm": 0.4365620867174198,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.24458574652409376,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 69,
+          "auditLabelSeconds": 0.65,
+          "canonicalStateTimeSeconds": 0.6666666666666666,
+          "actualRepeatedAddRawTime": 0.6666666666666671,
+          "actualObservedRawTime": 0.6666666666666671,
+          "elbowRQuaternion": [
+            -0.6380051687704091,
+            -0.10633818055064652,
+            0.09308717213149939,
+            0.7569520290929628
+          ],
+          "angularVelocity": [
+            0.9124844689083851,
+            -0.1500253769092365,
+            0.5393192048873202
+          ],
+          "speed": 1.070514233663461,
+          "previousAngularVelocity": [
+            0.9125923890634408,
+            -0.1507567870261558,
+            0.5396117388716031
+          ],
+          "deltaOmegaVector": [
+            -0.0001079201550556741,
+            0.0007314101169192955,
+            -0.00029253398428286115
+          ],
+          "deltaOmegaNorm": 0.0007950997742167604,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.0004454579949903491,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 70,
+          "auditLabelSeconds": 0.6666666666666666,
+          "canonicalStateTimeSeconds": 0.6833333333333333,
+          "actualRepeatedAddRawTime": 0.6833333333333338,
+          "actualObservedRawTime": 0.6833333333333338,
+          "elbowRQuaternion": [
+            -0.6288748636451199,
+            -0.11081068770562671,
+            0.09377740536408478,
+            0.7638345341792634
+          ],
+          "angularVelocity": [
+            1.3974606236533638,
+            -0.16360176021673287,
+            0.44475319595440166
+          ],
+          "speed": 1.4756243207264226,
+          "previousAngularVelocity": [
+            0.9124844689083851,
+            -0.1500253769092365,
+            0.5393192048873202
+          ],
+          "deltaOmegaVector": [
+            0.4849761547449787,
+            -0.013576383307496359,
+            -0.09456600893291855
+          ],
+          "deltaOmegaNorm": 0.4942963877072524,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.2769316316508186,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 71,
+          "auditLabelSeconds": 0.6833333333333333,
+          "canonicalStateTimeSeconds": 0.7,
+          "actualRepeatedAddRawTime": 0.7000000000000005,
+          "actualObservedRawTime": 0.7000000000000005,
+          "elbowRQuaternion": [
+            -0.6196484087310254,
+            -0.11525863827276059,
+            0.09445861911728522,
+            0.7706029231119678
+          ],
+          "angularVelocity": [
+            1.3975055411803,
+            -0.16246695885475138,
+            0.44463601485063226
+          ],
+          "speed": 1.4755061626612767,
+          "previousAngularVelocity": [
+            1.3974606236533638,
+            -0.16360176021673287,
+            0.44475319595440166
+          ],
+          "deltaOmegaVector": [
+            4.491752693613904e-05,
+            0.0011348013619814912,
+            -0.00011718110376940372
+          ],
+          "deltaOmegaNorm": 0.0011417193729028696,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.0006396530840370979,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 72,
+          "auditLabelSeconds": 0.7,
+          "canonicalStateTimeSeconds": 0.7166666666666667,
+          "actualRepeatedAddRawTime": 0.7166666666666672,
+          "actualObservedRawTime": 0.7166666666666672,
+          "elbowRQuaternion": [
+            -0.6081627852306387,
+            -0.11920038809039453,
+            0.0938981717685641,
+            0.779174195838489
+          ],
+          "angularVelocity": [
+            1.7519397027403751,
+            -0.15744279117029214,
+            0.30298757719541225
+          ],
+          "speed": 1.7849040384469614,
+          "previousAngularVelocity": [
+            1.3975055411803,
+            -0.16246695885475138,
+            0.44463601485063226
+          ],
+          "deltaOmegaVector": [
+            0.35443416156007523,
+            0.005024167684459235,
+            -0.14164843765522
+          ],
+          "deltaOmegaNorm": 0.38172384917880076,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.21386239313511626,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 73,
+          "auditLabelSeconds": 0.7166666666666667,
+          "canonicalStateTimeSeconds": 0.7333333333333333,
+          "actualRepeatedAddRawTime": 0.733333333333334,
+          "actualObservedRawTime": 0.733333333333334,
+          "elbowRQuaternion": [
+            -0.596541105006359,
+            -0.12310812777061864,
+            0.09332646507584999,
+            0.7875742948089479
+          ],
+          "angularVelocity": [
+            1.7519467795165415,
+            -0.1559998807300576,
+            0.30332769617538846
+          ],
+          "speed": 1.7848420580861608,
+          "previousAngularVelocity": [
+            1.7519397027403751,
+            -0.15744279117029214,
+            0.30298757719541225
+          ],
+          "deltaOmegaVector": [
+            7.0767761664036755e-06,
+            0.001442910440234535,
+            0.00034011897997621166
+          ],
+          "deltaOmegaNorm": 0.0014824714296871923,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.0008305608580375476,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 74,
+          "auditLabelSeconds": 0.7333333333333333,
+          "canonicalStateTimeSeconds": 0.75,
+          "actualRepeatedAddRawTime": 0.7500000000000007,
+          "actualObservedRawTime": 0.7500000000000007,
+          "elbowRQuaternion": [
+            -0.5849008982357742,
+            -0.12616070595556772,
+            0.09220261530418598,
+            0.7959102293642234
+          ],
+          "angularVelocity": [
+            1.7476823845694442,
+            -0.11544343348122249,
+            0.19091653068798797
+          ],
+          "speed": 1.7618654958191926,
+          "previousAngularVelocity": [
+            1.7519467795165415,
+            -0.1559998807300576,
+            0.30332769617538846
+          ],
+          "deltaOmegaVector": [
+            -0.004264394947097294,
+            0.040556447248835115,
+            -0.11241116548740049
+          ],
+          "deltaOmegaNorm": 0.11957959944718043,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.06699497388735039,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 75,
+          "auditLabelSeconds": 0.75,
+          "canonicalStateTimeSeconds": 0.7666666666666667,
+          "actualRepeatedAddRawTime": 0.7666666666666674,
+          "actualObservedRawTime": 0.7666666666666674,
+          "elbowRQuaternion": [
+            -0.5731322893275811,
+            -0.12918120198728703,
+            0.09107139734382355,
+            0.8040756161800716
+          ],
+          "angularVelocity": [
+            1.747732138211416,
+            -0.11405769073674683,
+            0.19179195716067532
+          ],
+          "speed": 1.7619196742714378,
+          "previousAngularVelocity": [
+            1.7476823845694442,
+            -0.11544343348122249,
+            0.19091653068798797
+          ],
+          "deltaOmegaVector": [
+            4.975364197168375e-05,
+            0.001385742744475657,
+            0.0008754264726873462
+          ],
+          "deltaOmegaNorm": 0.0016398566668578633,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.0009187365995791553,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 76,
+          "auditLabelSeconds": 0.7666666666666667,
+          "canonicalStateTimeSeconds": 0.7833333333333333,
+          "actualRepeatedAddRawTime": 0.7833333333333341,
+          "actualObservedRawTime": 0.7833333333333341,
+          "elbowRQuaternion": [
+            -0.5645728502784342,
+            -0.13133154326242022,
+            0.09031404022098671,
+            0.8098474526469562
+          ],
+          "angularVelocity": [
+            1.2581193936312702,
+            -0.07655782146121475,
+            0.14442593477464416
+          ],
+          "speed": 1.2686939580897878,
+          "previousAngularVelocity": [
+            1.747732138211416,
+            -0.11405769073674683,
+            0.19179195716067532
+          ],
+          "deltaOmegaVector": [
+            -0.4896127445801457,
+            0.03749986927553209,
+            -0.04736602238603116
+          ],
+          "deltaOmegaNorm": 0.4933258759964442,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.2763878983800637,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 77,
+          "auditLabelSeconds": 0.7833333333333333,
+          "canonicalStateTimeSeconds": 0.8,
+          "actualRepeatedAddRawTime": 0.8000000000000008,
+          "actualObservedRawTime": 0.8000000000000008,
+          "elbowRQuaternion": [
+            -0.5559490373993757,
+            -0.13346752291706504,
+            0.08955608301193123,
+            0.8155285378862612
+          ],
+          "angularVelocity": [
+            1.2580808810653314,
+            -0.07593533498925745,
+            0.14539270474975005
+          ],
+          "speed": 1.2687287799196878,
+          "previousAngularVelocity": [
+            1.2581193936312702,
+            -0.07655782146121475,
+            0.14442593477464416
+          ],
+          "deltaOmegaVector": [
+            -3.851256593878638e-05,
+            0.0006224864719572981,
+            0.0009667699751058911
+          ],
+          "deltaOmegaNorm": 0.0011504854672142882,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.000644564325270574,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 78,
+          "auditLabelSeconds": 0.8,
+          "canonicalStateTimeSeconds": 0.8166666666666667,
+          "actualRepeatedAddRawTime": 0.8166666666666675,
+          "actualObservedRawTime": 0.8166666666666675,
+          "elbowRQuaternion": [
+            -0.5531752677271281,
+            -0.13512974543772296,
+            0.09040547744045487,
+            0.8170458522802296
+          ],
+          "angularVelocity": [
+            0.3769368512501568,
+            -0.05189408615331495,
+            0.22213727990899768
+          ],
+          "speed": 0.4405897832830885,
+          "previousAngularVelocity": [
+            1.2580808810653314,
+            -0.07593533498925745,
+            0.14539270474975005
+          ],
+          "deltaOmegaVector": [
+            -0.8811440298151747,
+            0.024041248835942497,
+            0.07674457515924762
+          ],
+          "deltaOmegaNorm": 0.884806483215901,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.49571655627255345,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 79,
+          "auditLabelSeconds": 0.8166666666666667,
+          "canonicalStateTimeSeconds": 0.8333333333333334,
+          "actualRepeatedAddRawTime": 0.8333333333333343,
+          "actualObservedRawTime": 0.8333333333333343,
+          "elbowRQuaternion": [
+            -0.5503921565571559,
+            -0.1367898843856691,
+            0.09126510062079406,
+            0.818552187044556
+          ],
+          "angularVelocity": [
+            0.3769354367711802,
+            -0.051087502793838294,
+            0.2232724488945304
+          ],
+          "speed": 0.44106784384145653,
+          "previousAngularVelocity": [
+            0.3769368512501568,
+            -0.05189408615331495,
+            0.22213727990899768
+          ],
+          "deltaOmegaVector": [
+            -1.414478976613509e-06,
+            0.0008065833594766564,
+            0.0011351689855327307
+          ],
+          "deltaOmegaNorm": 0.0013925470700306088,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0004834279101935787,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 80,
+          "auditLabelSeconds": 0.8333333333333334,
+          "canonicalStateTimeSeconds": 0.85,
+          "actualRepeatedAddRawTime": 0.850000000000001,
+          "actualObservedRawTime": 0.850000000000001,
+          "elbowRQuaternion": [
+            -0.5535569962062877,
+            -0.13962835437103838,
+            0.09486535836000094,
+            0.8155238429207615
+          ],
+          "angularVelocity": [
+            -0.5388982744332511,
+            -0.1253970536550832,
+            0.5223316454732183
+          ],
+          "speed": 0.7608982317729955,
+          "previousAngularVelocity": [
+            0.3769354367711802,
+            -0.051087502793838294,
+            0.2232724488945304
+          ],
+          "deltaOmegaVector": [
+            -0.9158337112044312,
+            -0.0743095508612449,
+            0.2990591965786879
+          ],
+          "deltaOmegaNorm": 0.966286551177223,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.33544998092847067,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 81,
+          "auditLabelSeconds": 0.85,
+          "canonicalStateTimeSeconds": 0.8666666666666667,
+          "actualRepeatedAddRawTime": 0.8666666666666677,
+          "actualObservedRawTime": 0.8666666666666677,
+          "elbowRQuaternion": [
+            -0.556692388115952,
+            -0.14245326428824184,
+            0.09848133752478481,
+            0.8124666631171096
+          ],
+          "angularVelocity": [
+            -0.5383496806766761,
+            -0.12317361259780893,
+            0.5237911183637959
+          ],
+          "speed": 0.7611499544780058,
+          "previousAngularVelocity": [
+            -0.5388982744332511,
+            -0.1253970536550832,
+            0.5223316454732183
+          ],
+          "deltaOmegaVector": [
+            0.000548593756575011,
+            0.0022234410572742613,
+            0.0014594728905775733
+          ],
+          "deltaOmegaNorm": 0.0027156410593553826,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0009427449243286207,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 82,
+          "auditLabelSeconds": 0.8666666666666667,
+          "canonicalStateTimeSeconds": 0.8833333333333333,
+          "actualRepeatedAddRawTime": 0.8833333333333344,
+          "actualObservedRawTime": 0.8833333333333344,
+          "elbowRQuaternion": [
+            -0.5622684324069578,
+            -0.1477484045050231,
+            0.10461189282718213,
+            0.8068958859628376
+          ],
+          "angularVelocity": [
+            -0.9580289329905205,
+            -0.2678460773450161,
+            0.9219709824386697
+          ],
+          "speed": 1.3563153947570576,
+          "previousAngularVelocity": [
+            -0.5383496806766761,
+            -0.12317361259780893,
+            0.5237911183637959
+          ],
+          "deltaOmegaVector": [
+            -0.4196792523138444,
+            -0.14467246474720716,
+            0.3981798640748738
+          ],
+          "deltaOmegaNorm": 0.5963287692484947,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.20701775682151413,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 83,
+          "auditLabelSeconds": 0.8833333333333333,
+          "canonicalStateTimeSeconds": 0.9,
+          "actualRepeatedAddRawTime": 0.9000000000000011,
+          "actualObservedRawTime": 0.9000000000000011,
+          "elbowRQuaternion": [
+            -0.5677619577573528,
+            -0.15301248406631301,
+            0.11075680583563653,
+            0.8012281005111501
+          ],
+          "angularVelocity": [
+            -0.9572286581426757,
+            -0.264553779377961,
+            0.9239463496963349
+          ],
+          "speed": 1.3564484005187858,
+          "previousAngularVelocity": [
+            -0.9580289329905205,
+            -0.2678460773450161,
+            0.9219709824386697
+          ],
+          "deltaOmegaVector": [
+            0.0008002748478448396,
+            0.0032922979670551022,
+            0.001975367257665228
+          ],
+          "deltaOmegaNorm": 0.003921956340734058,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0013615217743626047,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 84,
+          "auditLabelSeconds": 0.9,
+          "canonicalStateTimeSeconds": 0.9166666666666666,
+          "actualRepeatedAddRawTime": 0.9166666666666679,
+          "actualObservedRawTime": 0.9166666666666679,
+          "elbowRQuaternion": [
+            -0.5702458924758749,
+            -0.1612260367518374,
+            0.11778259412018505,
+            0.7968394115378497
+          ],
+          "angularVelocity": [
+            -0.5576838699460088,
+            -0.4246409617684338,
+            1.2478622944535567
+          ],
+          "speed": 1.4312552361925082,
+          "previousAngularVelocity": [
+            -0.9572286581426757,
+            -0.264553779377961,
+            0.9239463496963349
+          ],
+          "deltaOmegaVector": [
+            0.39954478819666683,
+            -0.16008718239047282,
+            0.32391594475722174
+          ],
+          "deltaOmegaNorm": 0.5386886698351873,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.18700778128645892,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 85,
+          "auditLabelSeconds": 0.9166666666666666,
+          "canonicalStateTimeSeconds": 0.9333333333333333,
+          "actualRepeatedAddRawTime": 0.9333333333333346,
+          "actualObservedRawTime": 0.9333333333333346,
+          "elbowRQuaternion": [
+            -0.5726366266318857,
+            -0.1694121018365348,
+            0.12481309156339639,
+            0.7923436916872393
+          ],
+          "angularVelocity": [
+            -0.5565756344765476,
+            -0.42244373894007536,
+            1.2497476205271654
+          ],
+          "speed": 1.4318185165990673,
+          "previousAngularVelocity": [
+            -0.5576838699460088,
+            -0.4246409617684338,
+            1.2478622944535567
+          ],
+          "deltaOmegaVector": [
+            0.0011082354694612606,
+            0.002197222828358436,
+            0.0018853260736086952
+          ],
+          "deltaOmegaNorm": 0.003100069098755743,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0010762005522974808,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 86,
+          "auditLabelSeconds": 0.9333333333333333,
+          "canonicalStateTimeSeconds": 0.95,
+          "actualRepeatedAddRawTime": 0.9500000000000013,
+          "actualObservedRawTime": 0.9500000000000013,
+          "elbowRQuaternion": [
+            -0.5675020259850911,
+            -0.18004230372383137,
+            0.13027356946752355,
+            0.7928146164522554
+          ],
+          "angularVelocity": [
+            0.5687866021278797,
+            -0.5490464649749396,
+            1.3470265222554016
+          ],
+          "speed": 1.5618740893942566,
+          "previousAngularVelocity": [
+            -0.5565756344765476,
+            -0.42244373894007536,
+            1.2497476205271654
+          ],
+          "deltaOmegaVector": [
+            1.1253622366044271,
+            -0.12660272603486422,
+            0.09727890172823628
+          ],
+          "deltaOmegaNorm": 1.1366316899225666,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.39458593130858,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 87,
+          "auditLabelSeconds": 0.95,
+          "canonicalStateTimeSeconds": 0.9666666666666667,
+          "actualRepeatedAddRawTime": 0.966666666666668,
+          "actualObservedRawTime": 0.966666666666668,
+          "elbowRQuaternion": [
+            -0.5622642002954782,
+            -0.190644566753959,
+            0.13572263655066436,
+            0.7931538212697955
+          ],
+          "angularVelocity": [
+            0.5694468507148823,
+            -0.5483976288786113,
+            1.348327711734626
+          ],
+          "speed": 1.563009050959179,
+          "previousAngularVelocity": [
+            0.5687866021278797,
+            -0.5490464649749396,
+            1.3470265222554016
+          ],
+          "deltaOmegaVector": [
+            0.0006602485870026431,
+            0.0006488360963282647,
+            0.0013011894792243073
+          ],
+          "deltaOmegaNorm": 0.0015968752416458563,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0005543611972066079,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 88,
+          "auditLabelSeconds": 0.9666666666666667,
+          "canonicalStateTimeSeconds": 0.9833333333333333,
+          "actualRepeatedAddRawTime": 0.9833333333333347,
+          "actualObservedRawTime": 0.9833333333333347,
+          "elbowRQuaternion": [
+            -0.5484901108289603,
+            -0.20180007981386872,
+            0.137720586079572,
+            0.7996676599557386
+          ],
+          "angularVelocity": [
+            1.886588672993075,
+            -0.553638708385952,
+            1.1519380578304843
+          ],
+          "speed": 2.27874832519243,
+          "previousAngularVelocity": [
+            0.5694468507148823,
+            -0.5483976288786113,
+            1.348327711734626
+          ],
+          "deltaOmegaVector": [
+            1.3171418222781925,
+            -0.005241079507340651,
+            -0.19638965390414165
+          ],
+          "deltaOmegaNorm": 1.3317127862528424,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.46230906164064445,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 89,
+          "auditLabelSeconds": 0.9833333333333333,
+          "canonicalStateTimeSeconds": 1.0,
+          "actualRepeatedAddRawTime": 1.0000000000000013,
+          "actualObservedRawTime": 1.0000000000000013,
+          "elbowRQuaternion": [
+            -0.5345129290290714,
+            -0.2128875061238222,
+            0.13967037758724038,
+            0.8058951695659259
+          ],
+          "angularVelocity": [
+            1.8872726889790274,
+            -0.5538521866882601,
+            1.1524856013412408
+          ],
+          "speed": 2.2796432853769857,
+          "previousAngularVelocity": [
+            1.886588672993075,
+            -0.553638708385952,
+            1.1519380578304843
+          ],
+          "deltaOmegaVector": [
+            0.0006840159859524686,
+            -0.00021347830230811216,
+            0.0005475435107564763
+          ],
+          "deltaOmegaNorm": 0.000901806382083432,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0003130654496872719,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        }
+      ],
+      "focusEndpointStencils": [
+        {
+          "recordIndex": 62,
+          "auditLabelSeconds": 0.5333333333333333,
+          "canonicalStateTimeSeconds": 0.55,
+          "actualRepeatedAddRawTime": 0.55,
+          "actualObservedRawTime": 0.55,
+          "elbowRQuaternion": [
+            -0.6605369425445211,
+            -0.07992428372668763,
+            0.0783347494913924,
+            0.7424060367624488
+          ],
+          "angularVelocity": [
+            0.08099013324085029,
+            -0.06186970886208939,
+            0.33808386240680877
+          ],
+          "speed": 0.3531118244649369,
+          "previousAngularVelocity": [
+            0.03614270602363511,
+            -0.04253550088339668,
+            0.23114446213861922
+          ],
+          "deltaOmegaVector": [
+            0.04484742721721518,
+            -0.01933420797869271,
+            0.10693940026818954
+          ],
+          "deltaOmegaNorm": 0.11756333891093267,
+          "stepReferencePeak": 5.143113337714959,
+          "stepRatio": 0.022858399415161452,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 63,
+          "auditLabelSeconds": 0.55,
+          "canonicalStateTimeSeconds": 0.5666666666666667,
+          "actualRepeatedAddRawTime": 0.5666666666666668,
+          "actualObservedRawTime": 0.5666666666666668,
+          "elbowRQuaternion": [
+            -0.6598486375271027,
+            -0.08221962169405157,
+            0.08003237835111274,
+            0.7425863773189947
+          ],
+          "angularVelocity": [
+            0.08090967920805742,
+            -0.061727416566602834,
+            0.3380849825768877
+          ],
+          "speed": 0.35306954780829247,
+          "previousAngularVelocity": [
+            0.08099013324085029,
+            -0.06186970886208939,
+            0.33808386240680877
+          ],
+          "deltaOmegaVector": [
+            -8.045403279287322e-05,
+            0.0001422922954865541,
+            1.1201700789165159e-06
+          ],
+          "deltaOmegaNorm": 0.00016346621525096627,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 9.158263510524501e-05,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 64,
+          "auditLabelSeconds": 0.5666666666666667,
+          "canonicalStateTimeSeconds": 0.5833333333333334,
+          "actualRepeatedAddRawTime": 0.5833333333333335,
+          "actualObservedRawTime": 0.5833333333333335,
+          "elbowRQuaternion": [
+            -0.6583170463756838,
+            -0.08557573116580286,
+            0.08229587722787816,
+            0.7433188072939662
+          ],
+          "angularVelocity": [
+            0.20437566204652702,
+            -0.09790081761065147,
+            0.475522698208812
+          ],
+          "speed": 0.5267597344497577,
+          "previousAngularVelocity": [
+            0.08090967920805742,
+            -0.061727416566602834,
+            0.3380849825768877
+          ],
+          "deltaOmegaVector": [
+            0.1234659828384696,
+            -0.03617340104404864,
+            0.1374377156319243
+          ],
+          "deltaOmegaNorm": 0.18825910214245828,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.10547295433667227,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 65,
+          "auditLabelSeconds": 0.5833333333333334,
+          "canonicalStateTimeSeconds": 0.6,
+          "actualRepeatedAddRawTime": 0.6000000000000002,
+          "actualObservedRawTime": 0.6000000000000002,
+          "elbowRQuaternion": [
+            -0.6567732467175099,
+            -0.08892871347927445,
+            0.08455840469329211,
+            0.744036600239906
+          ],
+          "angularVelocity": [
+            0.204287435532007,
+            -0.09772836320336935,
+            0.47545892798293293
+          ],
+          "speed": 0.5266359097985376,
+          "previousAngularVelocity": [
+            0.20437566204652702,
+            -0.09790081761065147,
+            0.475522698208812
+          ],
+          "deltaOmegaVector": [
+            -8.822651452000674e-05,
+            0.00017245440728212713,
+            -6.377022587905623e-05
+          ],
+          "deltaOmegaNorm": 0.00020393891772794274,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.00011425763701301794,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 66,
+          "auditLabelSeconds": 0.6,
+          "canonicalStateTimeSeconds": 0.6166666666666667,
+          "actualRepeatedAddRawTime": 0.6166666666666669,
+          "actualObservedRawTime": 0.6166666666666669,
+          "elbowRQuaternion": [
+            -0.6534683014692877,
+            -0.09310388903118619,
+            0.08702240876361811,
+            0.746148742014533
+          ],
+          "angularVelocity": [
+            0.47761796466062345,
+            -0.12250885656937116,
+            0.5628946087666398
+          ],
+          "speed": 0.7483165644852716,
+          "previousAngularVelocity": [
+            0.204287435532007,
+            -0.09772836320336935,
+            0.47545892798293293
+          ],
+          "deltaOmegaVector": [
+            0.27333052912861644,
+            -0.024780493366001813,
+            0.08743568078370684
+          ],
+          "deltaOmegaNorm": 0.28804279070878025,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.16137718583426214,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 75,
+          "auditLabelSeconds": 0.75,
+          "canonicalStateTimeSeconds": 0.7666666666666667,
+          "actualRepeatedAddRawTime": 0.7666666666666674,
+          "actualObservedRawTime": 0.7666666666666674,
+          "elbowRQuaternion": [
+            -0.5731322893275811,
+            -0.12918120198728703,
+            0.09107139734382355,
+            0.8040756161800716
+          ],
+          "angularVelocity": [
+            1.747732138211416,
+            -0.11405769073674683,
+            0.19179195716067532
+          ],
+          "speed": 1.7619196742714378,
+          "previousAngularVelocity": [
+            1.7476823845694442,
+            -0.11544343348122249,
+            0.19091653068798797
+          ],
+          "deltaOmegaVector": [
+            4.975364197168375e-05,
+            0.001385742744475657,
+            0.0008754264726873462
+          ],
+          "deltaOmegaNorm": 0.0016398566668578633,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.0009187365995791553,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 76,
+          "auditLabelSeconds": 0.7666666666666667,
+          "canonicalStateTimeSeconds": 0.7833333333333333,
+          "actualRepeatedAddRawTime": 0.7833333333333341,
+          "actualObservedRawTime": 0.7833333333333341,
+          "elbowRQuaternion": [
+            -0.5645728502784342,
+            -0.13133154326242022,
+            0.09031404022098671,
+            0.8098474526469562
+          ],
+          "angularVelocity": [
+            1.2581193936312702,
+            -0.07655782146121475,
+            0.14442593477464416
+          ],
+          "speed": 1.2686939580897878,
+          "previousAngularVelocity": [
+            1.747732138211416,
+            -0.11405769073674683,
+            0.19179195716067532
+          ],
+          "deltaOmegaVector": [
+            -0.4896127445801457,
+            0.03749986927553209,
+            -0.04736602238603116
+          ],
+          "deltaOmegaNorm": 0.4933258759964442,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.2763878983800637,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 77,
+          "auditLabelSeconds": 0.7833333333333333,
+          "canonicalStateTimeSeconds": 0.8,
+          "actualRepeatedAddRawTime": 0.8000000000000008,
+          "actualObservedRawTime": 0.8000000000000008,
+          "elbowRQuaternion": [
+            -0.5559490373993757,
+            -0.13346752291706504,
+            0.08955608301193123,
+            0.8155285378862612
+          ],
+          "angularVelocity": [
+            1.2580808810653314,
+            -0.07593533498925745,
+            0.14539270474975005
+          ],
+          "speed": 1.2687287799196878,
+          "previousAngularVelocity": [
+            1.2581193936312702,
+            -0.07655782146121475,
+            0.14442593477464416
+          ],
+          "deltaOmegaVector": [
+            -3.851256593878638e-05,
+            0.0006224864719572981,
+            0.0009667699751058911
+          ],
+          "deltaOmegaNorm": 0.0011504854672142882,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.000644564325270574,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 78,
+          "auditLabelSeconds": 0.8,
+          "canonicalStateTimeSeconds": 0.8166666666666667,
+          "actualRepeatedAddRawTime": 0.8166666666666675,
+          "actualObservedRawTime": 0.8166666666666675,
+          "elbowRQuaternion": [
+            -0.5531752677271281,
+            -0.13512974543772296,
+            0.09040547744045487,
+            0.8170458522802296
+          ],
+          "angularVelocity": [
+            0.3769368512501568,
+            -0.05189408615331495,
+            0.22213727990899768
+          ],
+          "speed": 0.4405897832830885,
+          "previousAngularVelocity": [
+            1.2580808810653314,
+            -0.07593533498925745,
+            0.14539270474975005
+          ],
+          "deltaOmegaVector": [
+            -0.8811440298151747,
+            0.024041248835942497,
+            0.07674457515924762
+          ],
+          "deltaOmegaNorm": 0.884806483215901,
+          "stepReferencePeak": 1.7849040384469614,
+          "stepRatio": 0.49571655627255345,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 79,
+          "auditLabelSeconds": 0.8166666666666667,
+          "canonicalStateTimeSeconds": 0.8333333333333334,
+          "actualRepeatedAddRawTime": 0.8333333333333343,
+          "actualObservedRawTime": 0.8333333333333343,
+          "elbowRQuaternion": [
+            -0.5503921565571559,
+            -0.1367898843856691,
+            0.09126510062079406,
+            0.818552187044556
+          ],
+          "angularVelocity": [
+            0.3769354367711802,
+            -0.051087502793838294,
+            0.2232724488945304
+          ],
+          "speed": 0.44106784384145653,
+          "previousAngularVelocity": [
+            0.3769368512501568,
+            -0.05189408615331495,
+            0.22213727990899768
+          ],
+          "deltaOmegaVector": [
+            -1.414478976613509e-06,
+            0.0008065833594766564,
+            0.0011351689855327307
+          ],
+          "deltaOmegaNorm": 0.0013925470700306088,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0004834279101935787,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 80,
+          "auditLabelSeconds": 0.8333333333333334,
+          "canonicalStateTimeSeconds": 0.85,
+          "actualRepeatedAddRawTime": 0.850000000000001,
+          "actualObservedRawTime": 0.850000000000001,
+          "elbowRQuaternion": [
+            -0.5535569962062877,
+            -0.13962835437103838,
+            0.09486535836000094,
+            0.8155238429207615
+          ],
+          "angularVelocity": [
+            -0.5388982744332511,
+            -0.1253970536550832,
+            0.5223316454732183
+          ],
+          "speed": 0.7608982317729955,
+          "previousAngularVelocity": [
+            0.3769354367711802,
+            -0.051087502793838294,
+            0.2232724488945304
+          ],
+          "deltaOmegaVector": [
+            -0.9158337112044312,
+            -0.0743095508612449,
+            0.2990591965786879
+          ],
+          "deltaOmegaNorm": 0.966286551177223,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.33544998092847067,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 81,
+          "auditLabelSeconds": 0.85,
+          "canonicalStateTimeSeconds": 0.8666666666666667,
+          "actualRepeatedAddRawTime": 0.8666666666666677,
+          "actualObservedRawTime": 0.8666666666666677,
+          "elbowRQuaternion": [
+            -0.556692388115952,
+            -0.14245326428824184,
+            0.09848133752478481,
+            0.8124666631171096
+          ],
+          "angularVelocity": [
+            -0.5383496806766761,
+            -0.12317361259780893,
+            0.5237911183637959
+          ],
+          "speed": 0.7611499544780058,
+          "previousAngularVelocity": [
+            -0.5388982744332511,
+            -0.1253970536550832,
+            0.5223316454732183
+          ],
+          "deltaOmegaVector": [
+            0.000548593756575011,
+            0.0022234410572742613,
+            0.0014594728905775733
+          ],
+          "deltaOmegaNorm": 0.0027156410593553826,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.0009427449243286207,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 82,
+          "auditLabelSeconds": 0.8666666666666667,
+          "canonicalStateTimeSeconds": 0.8833333333333333,
+          "actualRepeatedAddRawTime": 0.8833333333333344,
+          "actualObservedRawTime": 0.8833333333333344,
+          "elbowRQuaternion": [
+            -0.5622684324069578,
+            -0.1477484045050231,
+            0.10461189282718213,
+            0.8068958859628376
+          ],
+          "angularVelocity": [
+            -0.9580289329905205,
+            -0.2678460773450161,
+            0.9219709824386697
+          ],
+          "speed": 1.3563153947570576,
+          "previousAngularVelocity": [
+            -0.5383496806766761,
+            -0.12317361259780893,
+            0.5237911183637959
+          ],
+          "deltaOmegaVector": [
+            -0.4196792523138444,
+            -0.14467246474720716,
+            0.3981798640748738
+          ],
+          "deltaOmegaNorm": 0.5963287692484947,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.20701775682151413,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 97,
+          "auditLabelSeconds": 1.1166666666666667,
+          "canonicalStateTimeSeconds": 1.1333333333333333,
+          "actualRepeatedAddRawTime": 1.1333333333333342,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.407623563431472,
+            -0.2538162712635614,
+            0.11422616015113755,
+            0.8696969100470078
+          ],
+          "angularVelocity": [
+            1.242764329926303,
+            0.017997799957691407,
+            -0.056767821712728844
+          ],
+          "speed": 1.2441903737461153,
+          "previousAngularVelocity": [
+            1.2429223496432054,
+            0.01790881265803989,
+            -0.05682692409596844
+          ],
+          "deltaOmegaVector": [
+            -0.00015801971690243555,
+            8.898729965151758e-05,
+            5.9102383239598155e-05
+          ],
+          "deltaOmegaNorm": 0.000190740824507485,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 6.621638877759932e-05,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 98,
+          "auditLabelSeconds": 1.1333333333333333,
+          "canonicalStateTimeSeconds": 1.15,
+          "actualRepeatedAddRawTime": 1.1500000000000008,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.40402059918799926,
+            -0.25326151116876516,
+            0.11254906430287291,
+            0.8717560842762812
+          ],
+          "angularVelocity": [
+            0.520221072437357,
+            0.08796678421599992,
+            -0.1206506865619049
+          ],
+          "speed": 0.541225191118297,
+          "previousAngularVelocity": [
+            1.242764329926303,
+            0.017997799957691407,
+            -0.056767821712728844
+          ],
+          "deltaOmegaVector": [
+            -0.7225432574889459,
+            0.06996898425830851,
+            -0.06388286484917606
+          ],
+          "deltaOmegaNorm": 0.7287286450539835,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.25298086761900407,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 99,
+          "auditLabelSeconds": 1.15,
+          "canonicalStateTimeSeconds": 1.1666666666666667,
+          "actualRepeatedAddRawTime": 1.1666666666666674,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.4004093342308957,
+            -0.2527015336256125,
+            0.1108699936261465,
+            0.8737975420847137
+          ],
+          "angularVelocity": [
+            0.5202200317252084,
+            0.08799052281078679,
+            -0.12061868334084266
+          ],
+          "speed": 0.5412209163396874,
+          "previousAngularVelocity": [
+            0.520221072437357,
+            0.08796678421599992,
+            -0.1206506865619049
+          ],
+          "deltaOmegaVector": [
+            -1.0407121486810667e-06,
+            2.3738594786867906e-05,
+            3.200322106224063e-05
+          ],
+          "deltaOmegaNorm": 3.9859881116106786e-05,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 1.3837506424899838e-05,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 100,
+          "auditLabelSeconds": 1.1666666666666667,
+          "canonicalStateTimeSeconds": 1.1833333333333333,
+          "actualRepeatedAddRawTime": 1.183333333333334,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.3996610113807238,
+            -0.2514474964941303,
+            0.10998274845484338,
+            0.8746136447898731
+          ],
+          "angularVelocity": [
+            0.127899788591333,
+            0.123565306193023,
+            -0.14145365964355439
+          ],
+          "speed": 0.22723529356778566,
+          "previousAngularVelocity": [
+            0.5202200317252084,
+            0.08799052281078679,
+            -0.12061868334084266
+          ],
+          "deltaOmegaVector": [
+            -0.39232024313387537,
+            0.035574783382236214,
+            -0.020834976302711722
+          ],
+          "deltaOmegaNorm": 0.39448046164905387,
+          "stepReferencePeak": 2.8805682102073753,
+          "stepRatio": 0.13694536385259032,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        },
+        {
+          "recordIndex": 101,
+          "auditLabelSeconds": 1.1833333333333333,
+          "canonicalStateTimeSeconds": 1.2,
+          "actualRepeatedAddRawTime": 1.2000000000000006,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.39891184892606807,
+            -0.25019241633609196,
+            0.10909537292981152,
+            0.8754263482805008
+          ],
+          "angularVelocity": [
+            0.1278150514963557,
+            0.1235770380888288,
+            -0.141447166982269
+          ],
+          "speed": 0.2271899486754064,
+          "previousAngularVelocity": [
+            0.127899788591333,
+            0.123565306193023,
+            -0.14145365964355439
+          ],
+          "deltaOmegaVector": [
+            -8.47370949773052e-05,
+            1.173189580580547e-05,
+            6.4926612853843935e-06
+          ],
+          "deltaOmegaNorm": 8.579141737352197e-05,
+          "stepReferencePeak": 5.143113337714959,
+          "stepRatio": 1.668083352245128e-05,
+          "stepAllowed": 0.5,
+          "rest": 0.5143113337714958
+        }
+      ]
+    },
+    {
+      "body": "Sverker",
+      "move": "DrinkCan",
+      "n": 695,
+      "start": 30,
+      "end": 635,
+      "officialEasePayload": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR steps by 53% of its top speed in a frame at 0.8 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      },
+      "derivedRoundedEasePayload": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR steps by 53% of its top speed in a frame at 0.8 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      },
+      "structuredPayloadExactlyReproducedExceptProse": true,
+      "elbowMotion": {
+        "peak": 4.9954708262536425,
+        "travel": 1.4967581043357059,
+        "rest": 0.4995470826253643,
+        "moving": true
+      },
+      "elbowAllRuns": [
+        {
+          "fromIndex": 64,
+          "toIndex": 77,
+          "lengthFrames": 14,
+          "peak": 1.914399231876384,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.09943122052081815,
+          "endRatio": 0.45433724761936184,
+          "edgeDenominator": 1.4148521492510198
+        },
+        {
+          "fromIndex": 80,
+          "toIndex": 99,
+          "lengthFrames": 20,
+          "peak": 3.0067462487408725,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.20556283838385947,
+          "endRatio": 0.03242155329772117,
+          "edgeDenominator": 2.507199166115508
+        },
+        {
+          "fromIndex": 118,
+          "toIndex": 123,
+          "lengthFrames": 6,
+          "peak": 0.8020163167011913,
+          "short": true,
+          "wobble": true
+        },
+        {
+          "fromIndex": 126,
+          "toIndex": 165,
+          "lengthFrames": 40,
+          "peak": 2.3890825055888083,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.06005481121597773,
+          "endRatio": 0.13421162237866968,
+          "edgeDenominator": 1.889535422963444
+        },
+        {
+          "fromIndex": 178,
+          "toIndex": 189,
+          "lengthFrames": 12,
+          "peak": 0.5741896879131129,
+          "short": false,
+          "wobble": true
+        },
+        {
+          "fromIndex": 206,
+          "toIndex": 221,
+          "lengthFrames": 16,
+          "peak": 0.9822879904722293,
+          "short": false,
+          "wobble": true
+        },
+        {
+          "fromIndex": 250,
+          "toIndex": 305,
+          "lengthFrames": 56,
+          "peak": 3.8704389641785553,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.038973442535662615,
+          "endRatio": 0.0032809012633689375,
+          "edgeDenominator": 3.3708918815531907
+        },
+        {
+          "fromIndex": 404,
+          "toIndex": 435,
+          "lengthFrames": 32,
+          "peak": 2.1047254640048383,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.2855838446353362,
+          "endRatio": 0.13304981206726085,
+          "edgeDenominator": 1.605178381379474
+        },
+        {
+          "fromIndex": 442,
+          "toIndex": 460,
+          "lengthFrames": 19,
+          "peak": 3.3538797799384437,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.21168106624625652,
+          "endRatio": 0.10206634813828101,
+          "edgeDenominator": 2.8543326973130796
+        },
+        {
+          "fromIndex": 462,
+          "toIndex": 497,
+          "lengthFrames": 36,
+          "peak": 3.6786116341861366,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.18386924141354644,
+          "endRatio": 0.016752850125962747,
+          "edgeDenominator": 3.1790645515607725
+        },
+        {
+          "fromIndex": 542,
+          "toIndex": 563,
+          "lengthFrames": 22,
+          "peak": 2.1639439852104667,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.2621621307843449,
+          "endRatio": 0.10990620482454182,
+          "edgeDenominator": 1.6643969025851024
+        },
+        {
+          "fromIndex": 568,
+          "toIndex": 571,
+          "lengthFrames": 4,
+          "peak": 0.6559651978932906,
+          "short": true,
+          "wobble": true
+        },
+        {
+          "fromIndex": 576,
+          "toIndex": 628,
+          "lengthFrames": 53,
+          "peak": 4.9954708262536425,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.24785358657700673,
+          "endRatio": 0.02255099734150954,
+          "edgeDenominator": 4.495923743628278
+        },
+        {
+          "fromIndex": 655,
+          "toIndex": 681,
+          "lengthFrames": 27,
+          "peak": 0.6784938101938739,
+          "short": false,
+          "wobble": true
+        }
+      ],
+      "focusRuns": [
+        {
+          "fromIndex": 64,
+          "toIndex": 77,
+          "lengthFrames": 14,
+          "peak": 1.914399231876384,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.09943122052081815,
+          "endRatio": 0.45433724761936184,
+          "edgeDenominator": 1.4148521492510198
+        },
+        {
+          "fromIndex": 80,
+          "toIndex": 99,
+          "lengthFrames": 20,
+          "peak": 3.0067462487408725,
+          "short": false,
+          "wobble": false,
+          "startRatio": 0.20556283838385947,
+          "endRatio": 0.03242155329772117,
+          "edgeDenominator": 2.507199166115508
+        }
+      ],
+      "elbowGlobalWorstStep": {
+        "index": 78,
+        "ratio": 0.5306119101479058,
+        "deltaOmega": 1.0158030332116117,
+        "maxRatioOverAllowed": 1.0612238202958115
+      },
+      "focusStepMaximum": {
+        "recordIndex": 78,
+        "auditLabelSeconds": 0.8,
+        "canonicalStateTimeSeconds": 0.8166666666666667,
+        "actualRepeatedAddRawTime": 0.8166666666666675,
+        "actualObservedRawTime": 0.8166666666666675,
+        "elbowRQuaternion": [
+          -0.48849713251034416,
+          -0.12789565937176617,
+          0.1101395696264711,
+          0.8560855839517846
+        ],
+        "angularVelocity": [
+          0.11873487377643985,
+          0.14589613032819634,
+          0.23930086876890566
+        ],
+        "speed": 0.3043822545566712,
+        "previousAngularVelocity": [
+          1.1286127669380583,
+          0.0665971779556471,
+          0.16370907465091192
+        ],
+        "deltaOmegaVector": [
+          -1.0098778931616186,
+          0.07929895237254925,
+          0.07559179411799374
+        ],
+        "deltaOmegaNorm": 1.0158030332116117,
+        "stepReferencePeak": 1.914399231876384,
+        "stepRatio": 0.5306119101479058,
+        "stepAllowed": 0.5,
+        "rest": 0.4995470826253643
+      },
+      "focusRows": [
+        {
+          "recordIndex": 62,
+          "auditLabelSeconds": 0.5333333333333333,
+          "canonicalStateTimeSeconds": 0.55,
+          "actualRepeatedAddRawTime": 0.55,
+          "actualObservedRawTime": 0.55,
+          "elbowRQuaternion": [
+            -0.6077438717287422,
+            -0.06497755404681593,
+            0.0988682575723794,
+            0.7852708905118917
+          ],
+          "angularVelocity": [
+            0.167850124637895,
+            -0.1939855561804392,
+            0.33552520801125535
+          ],
+          "speed": 0.4223520161649372,
+          "previousAngularVelocity": [
+            0.0899034577741625,
+            -0.141377286737686,
+            0.22385796744500427
+          ],
+          "deltaOmegaVector": [
+            0.0779466668637325,
+            -0.05260826944275321,
+            0.11166724056625107
+          ],
+          "deltaOmegaNorm": 0.1459893335302549,
+          "stepReferencePeak": 4.9954708262536425,
+          "stepRatio": 0.029224339127957577,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 63,
+          "auditLabelSeconds": 0.55,
+          "canonicalStateTimeSeconds": 0.5666666666666667,
+          "actualRepeatedAddRawTime": 0.5666666666666668,
+          "actualObservedRawTime": 0.5666666666666668,
+          "elbowRQuaternion": [
+            -0.6066251407782557,
+            -0.06809417430364327,
+            0.09998206576041224,
+            0.7857306844783399
+          ],
+          "angularVelocity": [
+            0.1672450778305746,
+            -0.19560014041064316,
+            0.3355184601598562
+          ],
+          "speed": 0.42285099987496694,
+          "previousAngularVelocity": [
+            0.167850124637895,
+            -0.1939855561804392,
+            0.33552520801125535
+          ],
+          "deltaOmegaVector": [
+            -0.000605046807320403,
+            -0.0016145842302039692,
+            -6.74785139914702e-06
+          ],
+          "deltaOmegaNorm": 0.0017242416909964977,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0009006698614825996,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 64,
+          "auditLabelSeconds": 0.5666666666666667,
+          "canonicalStateTimeSeconds": 0.5833333333333334,
+          "actualRepeatedAddRawTime": 0.5833333333333335,
+          "actualObservedRawTime": 0.5833333333333335,
+          "elbowRQuaternion": [
+            -0.6044002036514594,
+            -0.07252887134723723,
+            0.10159970674917343,
+            0.7868401719744148
+          ],
+          "angularVelocity": [
+            0.3305394830000265,
+            -0.2646219441039164,
+            0.4802189123436513
+          ],
+          "speed": 0.640227558681896,
+          "previousAngularVelocity": [
+            0.1672450778305746,
+            -0.19560014041064316,
+            0.3355184601598562
+          ],
+          "deltaOmegaVector": [
+            0.1632944051694519,
+            -0.06902180369327321,
+            0.14470045218379513
+          ],
+          "deltaOmegaNorm": 0.22883901111242516,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.11953567850532949,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 65,
+          "auditLabelSeconds": 0.5833333333333334,
+          "canonicalStateTimeSeconds": 0.6,
+          "actualRepeatedAddRawTime": 0.6000000000000002,
+          "actualObservedRawTime": 0.6000000000000002,
+          "elbowRQuaternion": [
+            -0.6021675099238228,
+            -0.07697056789521177,
+            0.10320400580882738,
+            0.787920525714721
+          ],
+          "angularVelocity": [
+            0.3293603064397465,
+            -0.2664095112532498,
+            0.4798895213337755
+          ],
+          "speed": 0.6401142021782046,
+          "previousAngularVelocity": [
+            0.3305394830000265,
+            -0.2646219441039164,
+            0.4802189123436513
+          ],
+          "deltaOmegaVector": [
+            -0.001179176560279993,
+            -0.0017875671493334244,
+            -0.0003293910098758346
+          ],
+          "deltaOmegaNorm": 0.0021666453588616674,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0011317625512929433,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 66,
+          "auditLabelSeconds": 0.6,
+          "canonicalStateTimeSeconds": 0.6166666666666667,
+          "actualRepeatedAddRawTime": 0.6166666666666669,
+          "actualObservedRawTime": 0.6166666666666669,
+          "elbowRQuaternion": [
+            -0.597856267236292,
+            -0.08242535652837407,
+            0.10501050696080724,
+            0.7904092217122516
+          ],
+          "angularVelocity": [
+            0.638338600571403,
+            -0.3088385471807825,
+            0.5739740764677155
+          ],
+          "speed": 0.912306778261107,
+          "previousAngularVelocity": [
+            0.3293603064397465,
+            -0.2664095112532498,
+            0.4798895213337755
+          ],
+          "deltaOmegaVector": [
+            0.3089782941316565,
+            -0.04242903592753272,
+            0.09408455513393998
+          ],
+          "deltaOmegaNorm": 0.3257602075898769,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.17016315205610769,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 67,
+          "auditLabelSeconds": 0.6166666666666667,
+          "canonicalStateTimeSeconds": 0.6333333333333333,
+          "actualRepeatedAddRawTime": 0.6333333333333336,
+          "actualObservedRawTime": 0.6333333333333336,
+          "elbowRQuaternion": [
+            -0.5935176382681424,
+            -0.0878830169959748,
+            0.10679215361358577,
+            0.7928485506889191
+          ],
+          "angularVelocity": [
+            0.6376764513187061,
+            -0.31103727578198975,
+            0.5727156300471334
+          ],
+          "speed": 0.9117996690022346,
+          "previousAngularVelocity": [
+            0.638338600571403,
+            -0.3088385471807825,
+            0.5739740764677155
+          ],
+          "deltaOmegaVector": [
+            -0.0006621492526969197,
+            -0.002198728601207234,
+            -0.0012584464205820378
+          ],
+          "deltaOmegaNorm": 0.002618498899768635,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.001367791449227721,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 68,
+          "auditLabelSeconds": 0.6333333333333333,
+          "canonicalStateTimeSeconds": 0.65,
+          "actualRepeatedAddRawTime": 0.6500000000000004,
+          "actualObservedRawTime": 0.6500000000000004,
+          "elbowRQuaternion": [
+            -0.5861722971136595,
+            -0.09372376748026476,
+            0.10804494802549014,
+            0.7974610854032557
+          ],
+          "angularVelocity": [
+            1.089021423517317,
+            -0.3237043888589505,
+            0.5535477797937697
+          ],
+          "speed": 1.263790859581142,
+          "previousAngularVelocity": [
+            0.6376764513187061,
+            -0.31103727578198975,
+            0.5727156300471334
+          ],
+          "deltaOmegaVector": [
+            0.4513449721986109,
+            -0.012667113076960723,
+            -0.01916785025336376
+          ],
+          "deltaOmegaNorm": 0.4519293597079136,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.23606850242253724,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 69,
+          "auditLabelSeconds": 0.65,
+          "canonicalStateTimeSeconds": 0.6666666666666666,
+          "actualRepeatedAddRawTime": 0.6666666666666671,
+          "actualObservedRawTime": 0.6666666666666671,
+          "elbowRQuaternion": [
+            -0.5787524601135872,
+            -0.09956116070357311,
+            0.10925689844761124,
+            0.8019950718775053
+          ],
+          "angularVelocity": [
+            1.0910411111757738,
+            -0.3261737197530664,
+            0.5512592812207668
+          ],
+          "speed": 1.2651667071438673,
+          "previousAngularVelocity": [
+            1.089021423517317,
+            -0.3237043888589505,
+            0.5535477797937697
+          ],
+          "deltaOmegaVector": [
+            0.002019687658456837,
+            -0.0024693308941159398,
+            -0.0022884985730028395
+          ],
+          "deltaOmegaNorm": 0.003926061515182145,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.00205080604390655,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 70,
+          "auditLabelSeconds": 0.6666666666666666,
+          "canonicalStateTimeSeconds": 0.6833333333333333,
+          "actualRepeatedAddRawTime": 0.6833333333333338,
+          "actualObservedRawTime": 0.6833333333333338,
+          "elbowRQuaternion": [
+            -0.5681343049677487,
+            -0.10509502535714144,
+            0.10961193405035716,
+            0.808803852040596
+          ],
+          "angularVelocity": [
+            1.5631180412502301,
+            -0.2873680167866919,
+            0.45610134031206845
+          ],
+          "speed": 1.6534650950619847,
+          "previousAngularVelocity": [
+            1.0910411111757738,
+            -0.3261737197530664,
+            0.5512592812207668
+          ],
+          "deltaOmegaVector": [
+            0.4720769300744563,
+            0.03880570296637453,
+            -0.09515794090869839
+          ],
+          "deltaOmegaNorm": 0.48313305021414227,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.2523679711993005,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 71,
+          "auditLabelSeconds": 0.6833333333333333,
+          "canonicalStateTimeSeconds": 0.7,
+          "actualRepeatedAddRawTime": 0.7000000000000005,
+          "actualObservedRawTime": 0.7000000000000005,
+          "elbowRQuaternion": [
+            -0.5573718134905913,
+            -0.11062172528414206,
+            0.10991253305883371,
+            0.8154868058262164
+          ],
+          "angularVelocity": [
+            1.5691412658817359,
+            -0.29007238553936476,
+            0.4538048098306979
+          ],
+          "speed": 1.6590012376640682,
+          "previousAngularVelocity": [
+            1.5631180412502301,
+            -0.2873680167866919,
+            0.45610134031206845
+          ],
+          "deltaOmegaVector": [
+            0.00602322463150573,
+            -0.002704368752672881,
+            -0.0022965304813705734
+          ],
+          "deltaOmegaNorm": 0.006990486217987628,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0036515299952016565,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 72,
+          "auditLabelSeconds": 0.7,
+          "canonicalStateTimeSeconds": 0.7166666666666667,
+          "actualRepeatedAddRawTime": 0.7166666666666672,
+          "actualObservedRawTime": 0.7166666666666672,
+          "elbowRQuaternion": [
+            -0.5444783081147965,
+            -0.11512200682539837,
+            0.10937599737019764,
+            0.8236062085257854
+          ],
+          "angularVelocity": [
+            1.8713587667554736,
+            -0.19844394833173418,
+            0.3125735651794979
+          ],
+          "speed": 1.9076335780728637,
+          "previousAngularVelocity": [
+            1.5691412658817359,
+            -0.29007238553936476,
+            0.4538048098306979
+          ],
+          "deltaOmegaVector": [
+            0.3022175008737378,
+            0.09162843720763059,
+            -0.14123124465119996
+          ],
+          "deltaOmegaNorm": 0.3459442914765432,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.1807064512544066,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 73,
+          "auditLabelSeconds": 0.7166666666666667,
+          "canonicalStateTimeSeconds": 0.7333333333333333,
+          "actualRepeatedAddRawTime": 0.733333333333334,
+          "actualObservedRawTime": 0.733333333333334,
+          "elbowRQuaternion": [
+            -0.5314040276779329,
+            -0.11961658642248058,
+            0.1087886914042021,
+            0.8315447385769489
+          ],
+          "angularVelocity": [
+            1.878034891904503,
+            -0.20132378520546682,
+            0.3120546383386647
+          ],
+          "speed": 1.914399231876384,
+          "previousAngularVelocity": [
+            1.8713587667554736,
+            -0.19844394833173418,
+            0.3125735651794979
+          ],
+          "deltaOmegaVector": [
+            0.006676125149029266,
+            -0.0028798368737326385,
+            -0.0005189268408332115
+          ],
+          "deltaOmegaNorm": 0.007289265565950273,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0038075995041043525,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 74,
+          "auditLabelSeconds": 0.7333333333333333,
+          "canonicalStateTimeSeconds": 0.75,
+          "actualRepeatedAddRawTime": 0.7500000000000007,
+          "actualObservedRawTime": 0.7500000000000007,
+          "elbowRQuaternion": [
+            -0.5189086323622267,
+            -0.1225227254440868,
+            0.10815063837697085,
+            0.8390622458391118
+          ],
+          "angularVelocity": [
+            1.773400347267769,
+            -0.05965087806857463,
+            0.20287962163710616
+          ],
+          "speed": 1.7859639301563208,
+          "previousAngularVelocity": [
+            1.878034891904503,
+            -0.20132378520546682,
+            0.3120546383386647
+          ],
+          "deltaOmegaVector": [
+            -0.10463454463673383,
+            0.14167290713689218,
+            -0.10917501670155855
+          ],
+          "deltaOmegaNorm": 0.20721675805721096,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.10824114145413076,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 75,
+          "auditLabelSeconds": 0.75,
+          "canonicalStateTimeSeconds": 0.7666666666666667,
+          "actualRepeatedAddRawTime": 0.7666666666666674,
+          "actualObservedRawTime": 0.7666666666666674,
+          "elbowRQuaternion": [
+            -0.5063032496711928,
+            -0.1254299946530088,
+            0.10748623157536377,
+            0.8463870543719941
+          ],
+          "angularVelocity": [
+            1.7728776371594113,
+            -0.06281158620278517,
+            0.20441453036456797
+          ],
+          "speed": 1.7857283421409356,
+          "previousAngularVelocity": [
+            1.773400347267769,
+            -0.05965087806857463,
+            0.20287962163710616
+          ],
+          "deltaOmegaVector": [
+            -0.0005227101083578045,
+            -0.0031607081342105367,
+            0.0015349087274618145
+          ],
+          "deltaOmegaNorm": 0.0035523578885977305,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0018555993073168513,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 76,
+          "auditLabelSeconds": 0.7666666666666667,
+          "canonicalStateTimeSeconds": 0.7833333333333333,
+          "actualRepeatedAddRawTime": 0.7833333333333341,
+          "actualObservedRawTime": 0.7833333333333341,
+          "elbowRQuaternion": [
+            -0.49799120555746285,
+            -0.12663851757339498,
+            0.10772312610636942,
+            0.8510952785147483
+          ],
+          "angularVelocity": [
+            1.1423194564329808,
+            0.06972649538229424,
+            0.1618697738301769
+          ],
+          "speed": 1.1558362117460546,
+          "previousAngularVelocity": [
+            1.7728776371594113,
+            -0.06281158620278517,
+            0.20441453036456797
+          ],
+          "deltaOmegaVector": [
+            -0.6305581807264304,
+            0.1325380815850794,
+            -0.042544756534391076
+          ],
+          "deltaOmegaNorm": 0.6457399001609313,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.3373068111440967,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 77,
+          "auditLabelSeconds": 0.7833333333333333,
+          "canonicalStateTimeSeconds": 0.8,
+          "actualRepeatedAddRawTime": 0.8000000000000008,
+          "actualObservedRawTime": 0.8000000000000008,
+          "elbowRQuaternion": [
+            -0.4897315738100095,
+            -0.1278529511281793,
+            0.10796466605576459,
+            0.8556636251222962
+          ],
+          "angularVelocity": [
+            1.1286127669380583,
+            0.0665971779556471,
+            0.16370907465091192
+          ],
+          "speed": 1.1423671139044111,
+          "previousAngularVelocity": [
+            1.1423194564329808,
+            0.06972649538229424,
+            0.1618697738301769
+          ],
+          "deltaOmegaVector": [
+            -0.013706689494922486,
+            -0.0031293174266471407,
+            0.0018393008207350237
+          ],
+          "deltaOmegaNorm": 0.014179174587263267,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.007406592288153843,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 78,
+          "auditLabelSeconds": 0.8,
+          "canonicalStateTimeSeconds": 0.8166666666666667,
+          "actualRepeatedAddRawTime": 0.8166666666666675,
+          "actualObservedRawTime": 0.8166666666666675,
+          "elbowRQuaternion": [
+            -0.48849713251034416,
+            -0.12789565937176617,
+            0.1101395696264711,
+            0.8560855839517846
+          ],
+          "angularVelocity": [
+            0.11873487377643985,
+            0.14589613032819634,
+            0.23930086876890566
+          ],
+          "speed": 0.3043822545566712,
+          "previousAngularVelocity": [
+            1.1286127669380583,
+            0.0665971779556471,
+            0.16370907465091192
+          ],
+          "deltaOmegaVector": [
+            -1.0098778931616186,
+            0.07929895237254925,
+            0.07559179411799374
+          ],
+          "deltaOmegaNorm": 1.0158030332116117,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.5306119101479058,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 79,
+          "auditLabelSeconds": 0.8166666666666667,
+          "canonicalStateTimeSeconds": 0.8333333333333334,
+          "actualRepeatedAddRawTime": 0.8333333333333343,
+          "actualObservedRawTime": 0.8333333333333343,
+          "elbowRQuaternion": [
+            -0.48740798687063375,
+            -0.1279373951428138,
+            0.11233515029392396,
+            0.8564147892487218
+          ],
+          "angularVelocity": [
+            0.09804120962096753,
+            0.14386423813198135,
+            0.24036399292766616
+          ],
+          "speed": 0.29678922974624444,
+          "previousAngularVelocity": [
+            0.11873487377643985,
+            0.14589613032819634,
+            0.23930086876890566
+          ],
+          "deltaOmegaVector": [
+            -0.020693664155472316,
+            -0.002031892196214996,
+            0.0010631241587605034
+          ],
+          "deltaOmegaNorm": 0.020820339936068754,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.006924541751665155,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 80,
+          "auditLabelSeconds": 0.8333333333333334,
+          "canonicalStateTimeSeconds": 0.85,
+          "actualRepeatedAddRawTime": 0.850000000000001,
+          "actualObservedRawTime": 0.850000000000001,
+          "elbowRQuaternion": [
+            -0.49294743200141383,
+            -0.12884918333158626,
+            0.1172553481349035,
+            0.8524387957834858
+          ],
+          "angularVelocity": [
+            -0.865095730403628,
+            0.058359358194404166,
+            0.5275364517228026
+          ],
+          "speed": 1.0149340596057137,
+          "previousAngularVelocity": [
+            0.09804120962096753,
+            0.14386423813198135,
+            0.24036399292766616
+          ],
+          "deltaOmegaVector": [
+            -0.9631369400245955,
+            -0.08550487993757719,
+            0.2871724587951364
+          ],
+          "deltaOmegaNorm": 1.0086683651347081,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.3354684039456624,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 81,
+          "auditLabelSeconds": 0.85,
+          "canonicalStateTimeSeconds": 0.8666666666666667,
+          "actualRepeatedAddRawTime": 0.8666666666666677,
+          "actualObservedRawTime": 0.8666666666666677,
+          "elbowRQuaternion": [
+            -0.4985769658575364,
+            -0.12973275006958307,
+            0.12220021749642478,
+            0.848326310759735
+          ],
+          "angularVelocity": [
+            -0.8831642418809799,
+            0.05932762588996199,
+            0.5289185643353358
+          ],
+          "speed": 1.0311419364129741,
+          "previousAngularVelocity": [
+            -0.865095730403628,
+            0.058359358194404166,
+            0.5275364517228026
+          ],
+          "deltaOmegaVector": [
+            -0.01806851147735189,
+            0.0009682676955578215,
+            0.0013821126125331817
+          ],
+          "deltaOmegaNorm": 0.01814714535708526,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.00603547617783998,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 82,
+          "auditLabelSeconds": 0.8666666666666667,
+          "canonicalStateTimeSeconds": 0.8833333333333333,
+          "actualRepeatedAddRawTime": 0.8833333333333344,
+          "actualObservedRawTime": 0.8833333333333344,
+          "elbowRQuaternion": [
+            -0.5064766146875008,
+            -0.13329106207972477,
+            0.12937278796621812,
+            0.8420080838659975
+          ],
+          "angularVelocity": [
+            -1.2417096194686759,
+            -0.14731021022719812,
+            0.9127475006010557
+          ],
+          "speed": 1.5481121009060357,
+          "previousAngularVelocity": [
+            -0.8831642418809799,
+            0.05932762588996199,
+            0.5289185643353358
+          ],
+          "deltaOmegaVector": [
+            -0.358545377587696,
+            -0.2066378361171601,
+            0.3838289362657199
+          ],
+          "deltaOmegaNorm": 0.5644277061055383,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.18772043245814382,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 83,
+          "auditLabelSeconds": 0.8833333333333333,
+          "canonicalStateTimeSeconds": 0.9,
+          "actualRepeatedAddRawTime": 0.9000000000000011,
+          "actualObservedRawTime": 0.9000000000000011,
+          "elbowRQuaternion": [
+            -0.5143968376639594,
+            -0.1367835000882747,
+            0.1365843600447283,
+            0.8354824236002116
+          ],
+          "angularVelocity": [
+            -1.2580432738933263,
+            -0.1419210422841255,
+            0.9155764394909643
+          ],
+          "speed": 1.5624002937090746,
+          "previousAngularVelocity": [
+            -1.2417096194686759,
+            -0.14731021022719812,
+            0.9127475006010557
+          ],
+          "deltaOmegaVector": [
+            -0.0163336544246504,
+            0.00538916794307262,
+            0.00282893888990865
+          ],
+          "deltaOmegaNorm": 0.017430843158762595,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.005797244501780642,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 84,
+          "auditLabelSeconds": 0.9,
+          "canonicalStateTimeSeconds": 0.9166666666666666,
+          "actualRepeatedAddRawTime": 0.9166666666666679,
+          "actualObservedRawTime": 0.9166666666666679,
+          "elbowRQuaternion": [
+            -0.5184567514152868,
+            -0.14385752958853876,
+            0.14432794406700786,
+            0.8304679721143559
+          ],
+          "angularVelocity": [
+            -0.7277460678572197,
+            -0.380093660803634,
+            1.2285974315297485
+          ],
+          "speed": 1.4776796604901377,
+          "previousAngularVelocity": [
+            -1.2580432738933263,
+            -0.1419210422841255,
+            0.9155764394909643
+          ],
+          "deltaOmegaVector": [
+            0.5302972060361065,
+            -0.2381726185195085,
+            0.3130209920387842
+          ],
+          "deltaOmegaNorm": 0.6602450033124709,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.2195878696411312,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 85,
+          "auditLabelSeconds": 0.9166666666666666,
+          "canonicalStateTimeSeconds": 0.9333333333333333,
+          "actualRepeatedAddRawTime": 0.9333333333333346,
+          "actualObservedRawTime": 0.9333333333333346,
+          "elbowRQuaternion": [
+            -0.522544569534477,
+            -0.1508471510147254,
+            0.15211371737308282,
+            0.8252597935656266
+          ],
+          "angularVelocity": [
+            -0.7447704434261746,
+            -0.3728845774436115,
+            1.2304243279961986
+          ],
+          "speed": 1.4858229869070603,
+          "previousAngularVelocity": [
+            -0.7277460678572197,
+            -0.380093660803634,
+            1.2285974315297485
+          ],
+          "deltaOmegaVector": [
+            -0.017024375568954864,
+            0.007209083360022517,
+            0.0018268964664500675
+          ],
+          "deltaOmegaNorm": 0.01857788462402834,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.006178733783008178,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 86,
+          "auditLabelSeconds": 0.9333333333333333,
+          "canonicalStateTimeSeconds": 0.95,
+          "actualRepeatedAddRawTime": 0.9500000000000013,
+          "actualObservedRawTime": 0.9500000000000013,
+          "elbowRQuaternion": [
+            -0.5179451128900796,
+            -0.16108129832064458,
+            0.15802854329666555,
+            0.8251137223208459
+          ],
+          "angularVelocity": [
+            0.5260866027273529,
+            -0.5613107457160466,
+            1.3134472812040383
+          ],
+          "speed": 1.5221631408386527,
+          "previousAngularVelocity": [
+            -0.7447704434261746,
+            -0.3728845774436115,
+            1.2304243279961986
+          ],
+          "deltaOmegaVector": [
+            1.2708570461535276,
+            -0.18842616827243508,
+            0.0830229532078397
+          ],
+          "deltaOmegaNorm": 1.2874295566776663,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.4281803152550036,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 87,
+          "auditLabelSeconds": 0.95,
+          "canonicalStateTimeSeconds": 0.9666666666666667,
+          "actualRepeatedAddRawTime": 0.966666666666668,
+          "actualObservedRawTime": 0.966666666666668,
+          "elbowRQuaternion": [
+            -0.513356762682486,
+            -0.17122378712062253,
+            0.16394009679716937,
+            0.824785362154405
+          ],
+          "angularVelocity": [
+            0.511981588844389,
+            -0.556172595530008,
+            1.3106680208656454
+          ],
+          "speed": 1.5130445347887413,
+          "previousAngularVelocity": [
+            0.5260866027273529,
+            -0.5613107457160466,
+            1.3134472812040383
+          ],
+          "deltaOmegaVector": [
+            -0.014105013882963813,
+            0.005138150186038581,
+            -0.0027792603383929304
+          ],
+          "deltaOmegaNorm": 0.015266836345538463,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.005077527360990878,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 88,
+          "auditLabelSeconds": 0.9666666666666667,
+          "canonicalStateTimeSeconds": 0.9833333333333333,
+          "actualRepeatedAddRawTime": 0.9833333333333347,
+          "actualObservedRawTime": 0.9833333333333347,
+          "elbowRQuaternion": [
+            -0.4990924901064521,
+            -0.18260505455979048,
+            0.16610478765078465,
+            0.8306450987081146
+          ],
+          "angularVelocity": [
+            1.9523168287275317,
+            -0.5921205047603006,
+            1.0932429380717554
+          ],
+          "speed": 2.314590204233588,
+          "previousAngularVelocity": [
+            0.511981588844389,
+            -0.556172595530008,
+            1.3106680208656454
+          ],
+          "deltaOmegaVector": [
+            1.4403352398831426,
+            -0.035947909230292674,
+            -0.21742508279388995
+          ],
+          "deltaOmegaNorm": 1.4570969501221218,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.48460921859711525,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 89,
+          "auditLabelSeconds": 0.9833333333333333,
+          "canonicalStateTimeSeconds": 1.0,
+          "actualRepeatedAddRawTime": 1.0000000000000013,
+          "actualObservedRawTime": 1.0000000000000013,
+          "elbowRQuaternion": [
+            -0.48467647100207134,
+            -0.19387057439488883,
+            0.16816099641730323,
+            0.836196626665012
+          ],
+          "angularVelocity": [
+            1.9490526242687332,
+            -0.5908088468944569,
+            1.0849651067669306
+          ],
+          "speed": 2.307598428808481,
+          "previousAngularVelocity": [
+            1.9523168287275317,
+            -0.5921205047603006,
+            1.0932429380717554
+          ],
+          "deltaOmegaVector": [
+            -0.003264204458798492,
+            0.0013116578658437517,
+            -0.008277831304824845
+          ],
+          "deltaOmegaNorm": 0.008994329781423846,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.0029913830557501747,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        }
+      ],
+      "focusEndpointStencils": [
+        {
+          "recordIndex": 62,
+          "auditLabelSeconds": 0.5333333333333333,
+          "canonicalStateTimeSeconds": 0.55,
+          "actualRepeatedAddRawTime": 0.55,
+          "actualObservedRawTime": 0.55,
+          "elbowRQuaternion": [
+            -0.6077438717287422,
+            -0.06497755404681593,
+            0.0988682575723794,
+            0.7852708905118917
+          ],
+          "angularVelocity": [
+            0.167850124637895,
+            -0.1939855561804392,
+            0.33552520801125535
+          ],
+          "speed": 0.4223520161649372,
+          "previousAngularVelocity": [
+            0.0899034577741625,
+            -0.141377286737686,
+            0.22385796744500427
+          ],
+          "deltaOmegaVector": [
+            0.0779466668637325,
+            -0.05260826944275321,
+            0.11166724056625107
+          ],
+          "deltaOmegaNorm": 0.1459893335302549,
+          "stepReferencePeak": 4.9954708262536425,
+          "stepRatio": 0.029224339127957577,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 63,
+          "auditLabelSeconds": 0.55,
+          "canonicalStateTimeSeconds": 0.5666666666666667,
+          "actualRepeatedAddRawTime": 0.5666666666666668,
+          "actualObservedRawTime": 0.5666666666666668,
+          "elbowRQuaternion": [
+            -0.6066251407782557,
+            -0.06809417430364327,
+            0.09998206576041224,
+            0.7857306844783399
+          ],
+          "angularVelocity": [
+            0.1672450778305746,
+            -0.19560014041064316,
+            0.3355184601598562
+          ],
+          "speed": 0.42285099987496694,
+          "previousAngularVelocity": [
+            0.167850124637895,
+            -0.1939855561804392,
+            0.33552520801125535
+          ],
+          "deltaOmegaVector": [
+            -0.000605046807320403,
+            -0.0016145842302039692,
+            -6.74785139914702e-06
+          ],
+          "deltaOmegaNorm": 0.0017242416909964977,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0009006698614825996,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 64,
+          "auditLabelSeconds": 0.5666666666666667,
+          "canonicalStateTimeSeconds": 0.5833333333333334,
+          "actualRepeatedAddRawTime": 0.5833333333333335,
+          "actualObservedRawTime": 0.5833333333333335,
+          "elbowRQuaternion": [
+            -0.6044002036514594,
+            -0.07252887134723723,
+            0.10159970674917343,
+            0.7868401719744148
+          ],
+          "angularVelocity": [
+            0.3305394830000265,
+            -0.2646219441039164,
+            0.4802189123436513
+          ],
+          "speed": 0.640227558681896,
+          "previousAngularVelocity": [
+            0.1672450778305746,
+            -0.19560014041064316,
+            0.3355184601598562
+          ],
+          "deltaOmegaVector": [
+            0.1632944051694519,
+            -0.06902180369327321,
+            0.14470045218379513
+          ],
+          "deltaOmegaNorm": 0.22883901111242516,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.11953567850532949,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 65,
+          "auditLabelSeconds": 0.5833333333333334,
+          "canonicalStateTimeSeconds": 0.6,
+          "actualRepeatedAddRawTime": 0.6000000000000002,
+          "actualObservedRawTime": 0.6000000000000002,
+          "elbowRQuaternion": [
+            -0.6021675099238228,
+            -0.07697056789521177,
+            0.10320400580882738,
+            0.787920525714721
+          ],
+          "angularVelocity": [
+            0.3293603064397465,
+            -0.2664095112532498,
+            0.4798895213337755
+          ],
+          "speed": 0.6401142021782046,
+          "previousAngularVelocity": [
+            0.3305394830000265,
+            -0.2646219441039164,
+            0.4802189123436513
+          ],
+          "deltaOmegaVector": [
+            -0.001179176560279993,
+            -0.0017875671493334244,
+            -0.0003293910098758346
+          ],
+          "deltaOmegaNorm": 0.0021666453588616674,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0011317625512929433,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 66,
+          "auditLabelSeconds": 0.6,
+          "canonicalStateTimeSeconds": 0.6166666666666667,
+          "actualRepeatedAddRawTime": 0.6166666666666669,
+          "actualObservedRawTime": 0.6166666666666669,
+          "elbowRQuaternion": [
+            -0.597856267236292,
+            -0.08242535652837407,
+            0.10501050696080724,
+            0.7904092217122516
+          ],
+          "angularVelocity": [
+            0.638338600571403,
+            -0.3088385471807825,
+            0.5739740764677155
+          ],
+          "speed": 0.912306778261107,
+          "previousAngularVelocity": [
+            0.3293603064397465,
+            -0.2664095112532498,
+            0.4798895213337755
+          ],
+          "deltaOmegaVector": [
+            0.3089782941316565,
+            -0.04242903592753272,
+            0.09408455513393998
+          ],
+          "deltaOmegaNorm": 0.3257602075898769,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.17016315205610769,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 75,
+          "auditLabelSeconds": 0.75,
+          "canonicalStateTimeSeconds": 0.7666666666666667,
+          "actualRepeatedAddRawTime": 0.7666666666666674,
+          "actualObservedRawTime": 0.7666666666666674,
+          "elbowRQuaternion": [
+            -0.5063032496711928,
+            -0.1254299946530088,
+            0.10748623157536377,
+            0.8463870543719941
+          ],
+          "angularVelocity": [
+            1.7728776371594113,
+            -0.06281158620278517,
+            0.20441453036456797
+          ],
+          "speed": 1.7857283421409356,
+          "previousAngularVelocity": [
+            1.773400347267769,
+            -0.05965087806857463,
+            0.20287962163710616
+          ],
+          "deltaOmegaVector": [
+            -0.0005227101083578045,
+            -0.0031607081342105367,
+            0.0015349087274618145
+          ],
+          "deltaOmegaNorm": 0.0035523578885977305,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.0018555993073168513,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 76,
+          "auditLabelSeconds": 0.7666666666666667,
+          "canonicalStateTimeSeconds": 0.7833333333333333,
+          "actualRepeatedAddRawTime": 0.7833333333333341,
+          "actualObservedRawTime": 0.7833333333333341,
+          "elbowRQuaternion": [
+            -0.49799120555746285,
+            -0.12663851757339498,
+            0.10772312610636942,
+            0.8510952785147483
+          ],
+          "angularVelocity": [
+            1.1423194564329808,
+            0.06972649538229424,
+            0.1618697738301769
+          ],
+          "speed": 1.1558362117460546,
+          "previousAngularVelocity": [
+            1.7728776371594113,
+            -0.06281158620278517,
+            0.20441453036456797
+          ],
+          "deltaOmegaVector": [
+            -0.6305581807264304,
+            0.1325380815850794,
+            -0.042544756534391076
+          ],
+          "deltaOmegaNorm": 0.6457399001609313,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.3373068111440967,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 77,
+          "auditLabelSeconds": 0.7833333333333333,
+          "canonicalStateTimeSeconds": 0.8,
+          "actualRepeatedAddRawTime": 0.8000000000000008,
+          "actualObservedRawTime": 0.8000000000000008,
+          "elbowRQuaternion": [
+            -0.4897315738100095,
+            -0.1278529511281793,
+            0.10796466605576459,
+            0.8556636251222962
+          ],
+          "angularVelocity": [
+            1.1286127669380583,
+            0.0665971779556471,
+            0.16370907465091192
+          ],
+          "speed": 1.1423671139044111,
+          "previousAngularVelocity": [
+            1.1423194564329808,
+            0.06972649538229424,
+            0.1618697738301769
+          ],
+          "deltaOmegaVector": [
+            -0.013706689494922486,
+            -0.0031293174266471407,
+            0.0018393008207350237
+          ],
+          "deltaOmegaNorm": 0.014179174587263267,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.007406592288153843,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 78,
+          "auditLabelSeconds": 0.8,
+          "canonicalStateTimeSeconds": 0.8166666666666667,
+          "actualRepeatedAddRawTime": 0.8166666666666675,
+          "actualObservedRawTime": 0.8166666666666675,
+          "elbowRQuaternion": [
+            -0.48849713251034416,
+            -0.12789565937176617,
+            0.1101395696264711,
+            0.8560855839517846
+          ],
+          "angularVelocity": [
+            0.11873487377643985,
+            0.14589613032819634,
+            0.23930086876890566
+          ],
+          "speed": 0.3043822545566712,
+          "previousAngularVelocity": [
+            1.1286127669380583,
+            0.0665971779556471,
+            0.16370907465091192
+          ],
+          "deltaOmegaVector": [
+            -1.0098778931616186,
+            0.07929895237254925,
+            0.07559179411799374
+          ],
+          "deltaOmegaNorm": 1.0158030332116117,
+          "stepReferencePeak": 1.914399231876384,
+          "stepRatio": 0.5306119101479058,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 79,
+          "auditLabelSeconds": 0.8166666666666667,
+          "canonicalStateTimeSeconds": 0.8333333333333334,
+          "actualRepeatedAddRawTime": 0.8333333333333343,
+          "actualObservedRawTime": 0.8333333333333343,
+          "elbowRQuaternion": [
+            -0.48740798687063375,
+            -0.1279373951428138,
+            0.11233515029392396,
+            0.8564147892487218
+          ],
+          "angularVelocity": [
+            0.09804120962096753,
+            0.14386423813198135,
+            0.24036399292766616
+          ],
+          "speed": 0.29678922974624444,
+          "previousAngularVelocity": [
+            0.11873487377643985,
+            0.14589613032819634,
+            0.23930086876890566
+          ],
+          "deltaOmegaVector": [
+            -0.020693664155472316,
+            -0.002031892196214996,
+            0.0010631241587605034
+          ],
+          "deltaOmegaNorm": 0.020820339936068754,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.006924541751665155,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 80,
+          "auditLabelSeconds": 0.8333333333333334,
+          "canonicalStateTimeSeconds": 0.85,
+          "actualRepeatedAddRawTime": 0.850000000000001,
+          "actualObservedRawTime": 0.850000000000001,
+          "elbowRQuaternion": [
+            -0.49294743200141383,
+            -0.12884918333158626,
+            0.1172553481349035,
+            0.8524387957834858
+          ],
+          "angularVelocity": [
+            -0.865095730403628,
+            0.058359358194404166,
+            0.5275364517228026
+          ],
+          "speed": 1.0149340596057137,
+          "previousAngularVelocity": [
+            0.09804120962096753,
+            0.14386423813198135,
+            0.24036399292766616
+          ],
+          "deltaOmegaVector": [
+            -0.9631369400245955,
+            -0.08550487993757719,
+            0.2871724587951364
+          ],
+          "deltaOmegaNorm": 1.0086683651347081,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.3354684039456624,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 81,
+          "auditLabelSeconds": 0.85,
+          "canonicalStateTimeSeconds": 0.8666666666666667,
+          "actualRepeatedAddRawTime": 0.8666666666666677,
+          "actualObservedRawTime": 0.8666666666666677,
+          "elbowRQuaternion": [
+            -0.4985769658575364,
+            -0.12973275006958307,
+            0.12220021749642478,
+            0.848326310759735
+          ],
+          "angularVelocity": [
+            -0.8831642418809799,
+            0.05932762588996199,
+            0.5289185643353358
+          ],
+          "speed": 1.0311419364129741,
+          "previousAngularVelocity": [
+            -0.865095730403628,
+            0.058359358194404166,
+            0.5275364517228026
+          ],
+          "deltaOmegaVector": [
+            -0.01806851147735189,
+            0.0009682676955578215,
+            0.0013821126125331817
+          ],
+          "deltaOmegaNorm": 0.01814714535708526,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.00603547617783998,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 82,
+          "auditLabelSeconds": 0.8666666666666667,
+          "canonicalStateTimeSeconds": 0.8833333333333333,
+          "actualRepeatedAddRawTime": 0.8833333333333344,
+          "actualObservedRawTime": 0.8833333333333344,
+          "elbowRQuaternion": [
+            -0.5064766146875008,
+            -0.13329106207972477,
+            0.12937278796621812,
+            0.8420080838659975
+          ],
+          "angularVelocity": [
+            -1.2417096194686759,
+            -0.14731021022719812,
+            0.9127475006010557
+          ],
+          "speed": 1.5481121009060357,
+          "previousAngularVelocity": [
+            -0.8831642418809799,
+            0.05932762588996199,
+            0.5289185643353358
+          ],
+          "deltaOmegaVector": [
+            -0.358545377587696,
+            -0.2066378361171601,
+            0.3838289362657199
+          ],
+          "deltaOmegaNorm": 0.5644277061055383,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.18772043245814382,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 97,
+          "auditLabelSeconds": 1.1166666666666667,
+          "canonicalStateTimeSeconds": 1.1333333333333333,
+          "actualRepeatedAddRawTime": 1.1333333333333342,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.34698813454072,
+            -0.23852338987558683,
+            0.13936848692275056,
+            0.8962601474042021
+          ],
+          "angularVelocity": [
+            1.3500577100028381,
+            0.027597526010611665,
+            -0.10266529074979684
+          ],
+          "speed": 1.3542369090025401,
+          "previousAngularVelocity": [
+            1.343968302745622,
+            0.027711573652036144,
+            -0.1006335106106197
+          ],
+          "deltaOmegaVector": [
+            0.006089407257216184,
+            -0.00011404764142447857,
+            -0.002031780139177139
+          ],
+          "deltaOmegaNorm": 0.0064204375351455826,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.0021353439911446642,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 98,
+          "auditLabelSeconds": 1.1333333333333333,
+          "canonicalStateTimeSeconds": 1.15,
+          "actualRepeatedAddRawTime": 1.1500000000000008,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.34297701789870594,
+            -0.23798044721508185,
+            0.1376031251014332,
+            0.8982190445031965
+          ],
+          "angularVelocity": [
+            0.5544176402869695,
+            0.10803933593062669,
+            -0.13042628649164043
+          ],
+          "speed": 0.5797089219407459,
+          "previousAngularVelocity": [
+            1.3500577100028381,
+            0.027597526010611665,
+            -0.10266529074979684
+          ],
+          "deltaOmegaVector": [
+            -0.7956400697158686,
+            0.08044180992001503,
+            -0.027760995741843583
+          ],
+          "deltaOmegaNorm": 0.8001779040971194,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.26612751389719297,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 99,
+          "auditLabelSeconds": 1.15,
+          "canonicalStateTimeSeconds": 1.1666666666666667,
+          "actualRepeatedAddRawTime": 1.1666666666666674,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.33894947946403353,
+            -0.23743234091930832,
+            0.135831763866436,
+            0.9001604667139574
+          ],
+          "angularVelocity": [
+            0.5555545442121678,
+            0.10812110861603119,
+            -0.1305279445836993
+          ],
+          "speed": 0.5808343740175803,
+          "previousAngularVelocity": [
+            0.5544176402869695,
+            0.10803933593062669,
+            -0.13042628649164043
+          ],
+          "deltaOmegaVector": [
+            0.0011369039251982738,
+            8.177268540450477e-05,
+            -0.000101658092058865
+          ],
+          "deltaOmegaNorm": 0.0011443651842355895,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.0003805991891450143,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 100,
+          "auditLabelSeconds": 1.1666666666666667,
+          "canonicalStateTimeSeconds": 1.1833333333333333,
+          "actualRepeatedAddRawTime": 1.183333333333334,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.3381188628758293,
+            -0.23610460300376793,
+            0.13502030721005984,
+            0.900943820514333
+          ],
+          "angularVelocity": [
+            0.12306279427550061,
+            0.14627433239715013,
+            -0.1307600450122647
+          ],
+          "speed": 0.23160056352421865,
+          "previousAngularVelocity": [
+            0.5555545442121678,
+            0.10812110861603119,
+            -0.1305279445836993
+          ],
+          "deltaOmegaVector": [
+            -0.43249174993666717,
+            0.03815322378111893,
+            -0.00023210042856541824
+          ],
+          "deltaOmegaNorm": 0.43417143632300564,
+          "stepReferencePeak": 3.0067462487408725,
+          "stepRatio": 0.14439909470405843,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        },
+        {
+          "recordIndex": 101,
+          "auditLabelSeconds": 1.1833333333333333,
+          "canonicalStateTimeSeconds": 1.2,
+          "actualRepeatedAddRawTime": 1.2000000000000006,
+          "actualObservedRawTime": null,
+          "elbowRQuaternion": [
+            -0.3372873311598939,
+            -0.23477604840286412,
+            0.13420898230989683,
+            0.901723578654657
+          ],
+          "angularVelocity": [
+            0.12299887510088187,
+            0.1462809258599478,
+            -0.13069475038941003
+          ],
+          "speed": 0.23153390750789846,
+          "previousAngularVelocity": [
+            0.12306279427550061,
+            0.14627433239715013,
+            -0.1307600450122647
+          ],
+          "deltaOmegaVector": [
+            -6.391917461874563e-05,
+            6.593462797688243e-06,
+            6.529462285467802e-05
+          ],
+          "deltaOmegaNorm": 9.161071121512394e-05,
+          "stepReferencePeak": 4.9954708262536425,
+          "stepRatio": 1.8338754123768443e-05,
+          "stepAllowed": 0.5,
+          "rest": 0.4995470826253643
+        }
+      ]
+    }
+  ],
+  "clockContract": "recordMove labels first played index start as0; actual sealed gesture already advanced1/60, using repeated binary64 additions; 62..89 observed clocks verified bit-exact.",
+  "formulaContract": "Literal qMul/conjugate qInv/qLog including1e-12 branch; NO Q normalization; original full-clip peak/rest, movingRuns, ref/allow overwrite and checkEase step-index semantics.",
+  "precisionLimit": "Independent Python binary64/libm reproduction of original mathematical formulas; Math.hypot/atan2 may differ at final bits from JS/V8. All rounded structured original ease payload fields match exactly; raw source Q identity is separately bit-proved. Prose spelling of integral floats is not an equality gate.",
+  "noReplayTestImportSourceTuningOrProposal": true
+}

@@ -1,0 +1,3032 @@
+{
+  "status": "PASS_INDEPENDENT_SAVED_STENCIL_REPRODUCTION",
+  "producerSha256": "54dd007f82f722f024a8da426bf344feb5eda2570a589a22613560701dfecb35",
+  "inputs": {
+    "/tmp/can-reference-early-canonical-r1/neutrality.json": "b7a9d749f2d9d7d4591b7046360c78154bb6ec003f8c0189330315b44280fceb",
+    "/tmp/can-reference-early-canonical-r1/results/control/records.json": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+    "/tmp/can-reference-early-canonical-r1/results/observe/records.json": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+    "/tmp/can-reference-early-canonical-r1/results/observe/observations.json": "43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48",
+    "/tmp/can-reference-early-canonical-r1/sources/control/tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+    "/tmp/can-reference-early-canonical-r1/results/control/animation-audit.json": "4408e45b5287b10a4c1ed8a2e221170e6c6a42c3cbb6abf79539a4bb435e7c6e",
+    "/tmp/can-reference-early-integrity-r1/receipts/before-control.json": "c1547401a632f35ea92f8a2ca5e6790b956c87778db76b1527dcb2cb874d4061",
+    "/tmp/can-reference-early-integrity-r1/receipts/after-control.json": "68e9222f2b357127ec8c7a027c6a5a077b022ea7c873bb34355767f4a4df5cbe",
+    "/tmp/can-reference-early-integrity-r1/receipts/before-observe.json": "ec04ac59c81e5736741470543265351c7df41961365a8a8e9e1126e1f29fef0a",
+    "/tmp/can-reference-early-integrity-r1/receipts/after-observe.json": "ea0433f7fef935630888a36b4c92f96939be83395fe9916769921f5da1cff7a0",
+    "/tmp/can-reference-early-integrity-r1/receipts/before-comparison.json": "cb0799dd27a43587c204441fd7487028a54358e6b002a6b906445a1043c4d3af",
+    "/tmp/can-reference-early-integrity-r1/receipts/after-comparison.json": "3aa81de08f1b964fd821cef33de8d4d3ead1a299d7b1daf977df5b3069897e20"
+  },
+  "checks": [
+    {
+      "name": "input hash: /tmp/can-reference-early-canonical-r1/neutrality.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-canonical-r1/results/control/records.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-canonical-r1/results/observe/records.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-canonical-r1/results/observe/observations.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-canonical-r1/sources/control/tools/animation-audit.mjs",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-canonical-r1/results/control/animation-audit.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-integrity-r1/receipts/before-control.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-integrity-r1/receipts/after-control.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-integrity-r1/receipts/before-observe.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-integrity-r1/receipts/after-observe.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-integrity-r1/receipts/before-comparison.json",
+      "pass": true
+    },
+    {
+      "name": "input hash: /tmp/can-reference-early-integrity-r1/receipts/after-comparison.json",
+      "pass": true
+    },
+    {
+      "name": "closed neutrality gate passes",
+      "pass": true
+    },
+    {
+      "name": "all six outer receipts pass",
+      "pass": true
+    },
+    {
+      "name": "dependency link literal and target unchanged",
+      "pass": true
+    },
+    {
+      "name": "native-endian encoding is known x64 little-endian fixture",
+      "pass": true
+    },
+    {
+      "name": "original ease thresholds",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 715a700bc8bb1dbfa656f7ce96d95b6f3091166852ae550c945b812d618c0d9f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 33a2a2617b7c0c693b9458199f2ab75b6c2e920b44cedc3d753798d8de83e9ca",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 47603b063cc355dd83c5bb637d32e496b200f3630db3536e066a51a9e16084a8",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 05a2b12fc89d3d6b89af65dde10af12812870d97c50dd695de3223001bf319a7",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 71e4ef69132d674bb735fac072398679895334e937ec1d0078b12d43e7b6a7f4",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 5b58aedb78b5022707e47498d83beec080cd6f541d7ff760be031f80b6676867",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 62042f97de476bfb91ef05a39705f8b39c39b40fa503a7cf0365d9847e432b25",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 887935028696d6fad4f81df13bc8471b04b76a0bbb5ca367e0ca0bcb20968e18",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 23b5898080313e629ce20571551dd292eae86cc362ce329b3c7a5447f2cab027",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 95e999504a6e59eab7ebd945c51a7e3b806bd9caf87e8231ec60bb52c3901b3e",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 1349b2ff5d9ff2ba91c564d0af29c1f67e8cb02ce12bf7a57195adb508bfe6f8",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 57d878dd0e2b075e310174c9c8e8a96f9e40c37440a49da8b72ec4129abbad96",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 57d878dd0e2b075e310174c9c8e8a96f9e40c37440a49da8b72ec4129abbad96",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "Johansson all published ease numeric/status fields reproduced",
+      "pass": true,
+      "reproduced": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      }
+    },
+    {
+      "name": "Johansson 28 source calls",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Johansson all traced right arm return components bit-identical to final recording",
+      "pass": true,
+      "maxAbsoluteDifference": 0.0
+    },
+    {
+      "name": "typed array hash 715a700bc8bb1dbfa656f7ce96d95b6f3091166852ae550c945b812d618c0d9f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 33a2a2617b7c0c693b9458199f2ab75b6c2e920b44cedc3d753798d8de83e9ca",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 67ce4e367b581830e4247a4368a55d31fdc06da2cb1816e7f24292566d452e73",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 05a2b12fc89d3d6b89af65dde10af12812870d97c50dd695de3223001bf319a7",
+      "pass": true
+    },
+    {
+      "name": "typed array hash abb6fc0f3882eca9f3c2d4a60c1e10eaf7791749b2580c7f4eaab6d722fc5faf",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 7d37ce970b56a2f6122398954161f1a8dc8df39b3b615524ad9fc482de360183",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 887401cb21940f3d211cc9603621a09839f012c5bafad6821da2a4cf5255465c",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 3890928e025af02ca9b0d64708ff6e030b4c17605b8750af3d6db5738afdd8e0",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 04224304373933f8adb5f7f0155f38615b575a7601283fa259a5f46812d6b772",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 2c7043139c20ed27b76b4eeb5ccf32caeafabe2570a614e1d12204f7f24aac09",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 5bbec29e955ab116bcd576b134afeba137b7a1e4ce081ab1fdf422d2b69233a5",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 57d878dd0e2b075e310174c9c8e8a96f9e40c37440a49da8b72ec4129abbad96",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash 57d878dd0e2b075e310174c9c8e8a96f9e40c37440a49da8b72ec4129abbad96",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "typed array hash ae1e8b6574acbd2d7e50ea7a1f0b46d61eea3a79cd9741c2e3a5d6d9358dda4f",
+      "pass": true
+    },
+    {
+      "name": "Sverker all published ease numeric/status fields reproduced",
+      "pass": true,
+      "reproduced": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sverker 28 source calls",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker enclosing return matches input",
+      "pass": true
+    },
+    {
+      "name": "Sverker all traced right arm return components bit-identical to final recording",
+      "pass": true,
+      "maxAbsoluteDifference": 0.0
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-canonical-r1/neutrality.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-canonical-r1/results/control/records.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-canonical-r1/results/observe/records.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-canonical-r1/results/observe/observations.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-canonical-r1/sources/control/tools/animation-audit.mjs",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-canonical-r1/results/control/animation-audit.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-integrity-r1/receipts/before-control.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-integrity-r1/receipts/after-control.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-integrity-r1/receipts/before-observe.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-integrity-r1/receipts/after-observe.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-integrity-r1/receipts/before-comparison.json",
+      "pass": true
+    },
+    {
+      "name": "stable after: /tmp/can-reference-early-integrity-r1/receipts/after-comparison.json",
+      "pass": true
+    }
+  ],
+  "results": {
+    "Johansson": {
+      "publishedEase": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "why": "elbowR ends at 59% of its top speed (0.567-0.783 s)",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      },
+      "reproducedEase": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      },
+      "elbowGlobalPeak": 5.143113337714959,
+      "elbowGlobalRest": 0.5143113337714958,
+      "earlyElbowRuns": [
+        {
+          "joint": "elbowR",
+          "a": 64,
+          "b": 77,
+          "length": 14,
+          "short": false,
+          "peak": 1.7849040384469614,
+          "rest": 0.5143113337714958,
+          "peakIndex": 72,
+          "analysisFrom": 0.5666666666666667,
+          "analysisTo": 0.7833333333333333,
+          "startSpeed": 0.0097973179229306,
+          "endSpeed": 0.5937523829407513
+        },
+        {
+          "joint": "elbowR",
+          "a": 80,
+          "b": 99,
+          "length": 20,
+          "short": false,
+          "peak": 2.8805682102073753,
+          "rest": 0.5143113337714958,
+          "peakIndex": 91,
+          "analysisFrom": 0.8333333333333334,
+          "analysisTo": 1.15,
+          "startSpeed": 0.104209691034439,
+          "endSpeed": 0.011372215263764382
+        }
+      ],
+      "elbowMaximumStep": {
+        "index": 78,
+        "ratio": 0.49571655627255345,
+        "overAllowance": 0.9914331125451069
+      },
+      "returnVsRecordedMaxDifference": 0.0,
+      "returnVsRecordedBitExact": true,
+      "traceRows": [
+        {
+          "recordIndex": 62,
+          "analysisTime": 0.5333333333333333,
+          "actualRawTime": 0.55,
+          "callId": 637,
+          "nativeSampledQ": [
+            -0.6597403287887573,
+            -0.08159885555505753,
+            0.08464880287647247,
+            0.7422391176223755
+          ],
+          "returnQ": [
+            -0.6605369425445211,
+            -0.07992428372668763,
+            0.0783347494913924,
+            0.7424060367624488
+          ],
+          "recordedQ": [
+            -0.6605369425445211,
+            -0.07992428372668763,
+            0.0783347494913924,
+            0.7424060367624488
+          ],
+          "recordedAngularVelocity": [
+            0.08099013324085029,
+            -0.06186970886208939,
+            0.33808386240680877
+          ],
+          "recordedSpeed": 0.3531118244649369,
+          "recordedVelocityStep": 0.11756333891093267,
+          "stepReference": 5.143113337714959,
+          "stepRatio": 0.022858399415161452,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": null,
+          "nativeSampledSpeed": null,
+          "nativeSampledVelocityStep": null
+        },
+        {
+          "recordIndex": 63,
+          "analysisTime": 0.55,
+          "actualRawTime": 0.5666666666666668,
+          "callId": 638,
+          "nativeSampledQ": [
+            -0.6590020060539246,
+            -0.08399976044893265,
+            0.08659985661506653,
+            0.7424020767211914
+          ],
+          "returnQ": [
+            -0.6598486375271027,
+            -0.08221962169405157,
+            0.08003237835111274,
+            0.7425863773189947
+          ],
+          "recordedQ": [
+            -0.6598486375271027,
+            -0.08221962169405157,
+            0.08003237835111274,
+            0.7425863773189947
+          ],
+          "recordedAngularVelocity": [
+            0.08090967920805742,
+            -0.061727416566602834,
+            0.3380849825768877
+          ],
+          "recordedSpeed": 0.35306954780829247,
+          "recordedVelocityStep": 0.00016346621525096627,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 9.158263510524501e-05,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.0839464638566063,
+            -0.05028743939424388,
+            0.3694295297758264
+          ],
+          "nativeSampledSpeed": 0.3821701359672763,
+          "nativeSampledVelocityStep": null
+        },
+        {
+          "recordIndex": 64,
+          "analysisTime": 0.5666666666666667,
+          "actualRawTime": 0.5833333333333335,
+          "callId": 639,
+          "nativeSampledQ": [
+            -0.6574079394340515,
+            -0.0875006765127182,
+            0.0891507938504219,
+            0.7431087493896484
+          ],
+          "returnQ": [
+            -0.6583170463756838,
+            -0.08557573116580286,
+            0.08229587722787816,
+            0.7433188072939662
+          ],
+          "recordedQ": [
+            -0.6583170463756838,
+            -0.08557573116580286,
+            0.08229587722787816,
+            0.7433188072939662
+          ],
+          "recordedAngularVelocity": [
+            0.20437566204652702,
+            -0.09790081761065147,
+            0.475522698208812
+          ],
+          "recordedSpeed": 0.5267597344497577,
+          "recordedVelocityStep": 0.18825910214245828,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.10547295433667227,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.2085652896183845,
+            -0.08647331209584515,
+            0.512838089429252
+          ],
+          "nativeSampledSpeed": 0.5603392005811048,
+          "nativeSampledVelocityStep": 0.19340445728909939
+        },
+        {
+          "recordIndex": 65,
+          "analysisTime": 0.5833333333333334,
+          "actualRawTime": 0.6000000000000002,
+          "callId": 640,
+          "nativeSampledQ": [
+            -0.6557993292808533,
+            -0.09099990129470825,
+            0.09169991314411163,
+            0.7437992691993713
+          ],
+          "returnQ": [
+            -0.6567732467175099,
+            -0.08892871347927445,
+            0.08455840469329211,
+            0.744036600239906
+          ],
+          "recordedQ": [
+            -0.6567732467175099,
+            -0.08892871347927445,
+            0.08455840469329211,
+            0.744036600239906
+          ],
+          "recordedAngularVelocity": [
+            0.204287435532007,
+            -0.09772836320336935,
+            0.47545892798293293
+          ],
+          "recordedSpeed": 0.5266359097985376,
+          "recordedVelocityStep": 0.00020393891772794274,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.00011425763701301794,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.2085888953337746,
+            -0.08647992971231198,
+            0.5128680714126732
+          ],
+          "nativeSampledSpeed": 0.5603764486255339,
+          "nativeSampledVelocityStep": 3.87290843765846e-05
+        },
+        {
+          "recordIndex": 66,
+          "analysisTime": 0.6,
+          "actualRawTime": 0.6166666666666669,
+          "callId": 641,
+          "nativeSampledQ": [
+            -0.6524161696434021,
+            -0.09540287405252457,
+            0.09450268745422363,
+            0.7458691000938416
+          ],
+          "returnQ": [
+            -0.6534683014692877,
+            -0.09310388903118619,
+            0.08702240876361811,
+            0.746148742014533
+          ],
+          "recordedQ": [
+            -0.6534683014692877,
+            -0.09310388903118619,
+            0.08702240876361811,
+            0.746148742014533
+          ],
+          "recordedAngularVelocity": [
+            0.47761796466062345,
+            -0.12250885656937116,
+            0.5628946087666398
+          ],
+          "recordedSpeed": 0.7483165644852716,
+          "recordedVelocityStep": 0.28804279070878025,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.16137718583426214,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.482701704504963,
+            -0.11259447250540847,
+            0.6108322055526543
+          ],
+          "nativeSampledSpeed": 0.7866348797956317,
+          "nativeSampledVelocityStep": 0.292261480655267
+        },
+        {
+          "recordIndex": 67,
+          "analysisTime": 0.6166666666666667,
+          "actualRawTime": 0.6333333333333336,
+          "callId": 642,
+          "nativeSampledQ": [
+            -0.649004340171814,
+            -0.09980184584856033,
+            0.09730128198862076,
+            0.7479073405265808
+          ],
+          "returnQ": [
+            -0.6501381879312467,
+            -0.09727230904041867,
+            0.08948322930689159,
+            0.7482320403284649
+          ],
+          "recordedQ": [
+            -0.6501381879312467,
+            -0.09727230904041867,
+            0.08948322930689159,
+            0.7482320403284649
+          ],
+          "recordedAngularVelocity": [
+            0.47757470417965037,
+            -0.12221304541998394,
+            0.5626622098545419
+          ],
+          "recordedSpeed": 0.7480657651179501,
+          "recordedVelocityStep": 0.00037866206525093865,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.00021214701580282778,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.4827970423224397,
+            -0.11260013701635127,
+            0.610831330763907
+          ],
+          "nativeSampledSpeed": 0.7866935169265108,
+          "nativeSampledVelocityStep": 9.550995435444604e-05
+        },
+        {
+          "recordIndex": 68,
+          "analysisTime": 0.6333333333333333,
+          "actualRawTime": 0.6500000000000004,
+          "callId": 643,
+          "nativeSampledQ": [
+            -0.6428747177124023,
+            -0.10470395535230637,
+            0.09950379282236099,
+            0.7522287964820862
+          ],
+          "returnQ": [
+            -0.6440971317979318,
+            -0.1018124170729535,
+            0.09128774302731171,
+            0.7526218602547841
+          ],
+          "recordedQ": [
+            -0.6440971317979318,
+            -0.1018124170729535,
+            0.09128774302731171,
+            0.7526218602547841
+          ],
+          "recordedAngularVelocity": [
+            0.9125923890634408,
+            -0.1507567870261558,
+            0.5396117388716031
+          ],
+          "recordedSpeed": 1.070856342437679,
+          "recordedVelocityStep": 0.4365620867174198,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.24458574652409376,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.9175570605401189,
+            -0.1451030841356382,
+            0.6024120147944767
+          ],
+          "nativeSampledSpeed": 1.1071883759963514,
+          "nativeSampledVelocityStep": 0.43605458361708455
+        },
+        {
+          "recordIndex": 69,
+          "analysisTime": 0.65,
+          "actualRawTime": 0.6666666666666671,
+          "callId": 644,
+          "nativeSampledQ": [
+            -0.6366903781890869,
+            -0.10959714651107788,
+            0.10169782489538193,
+            0.7564862370491028
+          ],
+          "returnQ": [
+            -0.6380051687704091,
+            -0.10633818055064652,
+            0.09308717213149939,
+            0.7569520290929628
+          ],
+          "recordedQ": [
+            -0.6380051687704091,
+            -0.10633818055064652,
+            0.09308717213149939,
+            0.7569520290929628
+          ],
+          "recordedAngularVelocity": [
+            0.9124844689083851,
+            -0.1500253769092365,
+            0.5393192048873202
+          ],
+          "recordedSpeed": 1.070514233663461,
+          "recordedVelocityStep": 0.0007950997742167604,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.0004454579949903491,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.9175577733035897,
+            -0.14510310916125857,
+            0.6024104945933539
+          ],
+          "nativeSampledSpeed": 1.1071881428349544,
+          "nativeSampledVelocityStep": 1.679187154735986e-06
+        },
+        {
+          "recordIndex": 70,
+          "analysisTime": 0.6666666666666666,
+          "actualRawTime": 0.6833333333333338,
+          "callId": 645,
+          "nativeSampledQ": [
+            -0.627485454082489,
+            -0.11445577442646027,
+            0.10270553827285767,
+            0.7632911801338196
+          ],
+          "returnQ": [
+            -0.6288748636451199,
+            -0.11081068770562671,
+            0.09377740536408478,
+            0.7638345341792634
+          ],
+          "recordedQ": [
+            -0.6288748636451199,
+            -0.11081068770562671,
+            0.09377740536408478,
+            0.7638345341792634
+          ],
+          "recordedAngularVelocity": [
+            1.3974606236533638,
+            -0.16360176021673287,
+            0.44475319595440166
+          ],
+          "recordedSpeed": 1.4756243207264226,
+          "recordedVelocityStep": 0.4942963877072524,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.2769316316508186,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.4016014967464456,
+            -0.16223948347606895,
+            0.5007187997107099
+          ],
+          "nativeSampledSpeed": 1.4971732438379308,
+          "nativeSampledVelocityStep": 0.49490724619587667
+        },
+        {
+          "recordIndex": 71,
+          "analysisTime": 0.6833333333333333,
+          "actualRawTime": 0.7000000000000005,
+          "callId": 646,
+          "nativeSampledQ": [
+            -0.6181822419166565,
+            -0.11929657310247421,
+            0.1036970242857933,
+            0.769977867603302
+          ],
+          "returnQ": [
+            -0.6196484087310254,
+            -0.11525863827276059,
+            0.09445861911728522,
+            0.7706029231119678
+          ],
+          "recordedQ": [
+            -0.6196484087310254,
+            -0.11525863827276059,
+            0.09445861911728522,
+            0.7706029231119678
+          ],
+          "recordedAngularVelocity": [
+            1.3975055411803,
+            -0.16246695885475138,
+            0.44463601485063226
+          ],
+          "recordedSpeed": 1.4755061626612767,
+          "recordedVelocityStep": 0.0011417193729028696,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.0006396530840370979,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.4017029602779485,
+            -0.1622411534609156,
+            0.5006973878662655
+          ],
+          "nativeSampledSpeed": 1.4972612514001669,
+          "nativeSampledVelocityStep": 0.0001037116394477069
+        },
+        {
+          "recordIndex": 72,
+          "analysisTime": 0.7,
+          "actualRawTime": 0.7166666666666672,
+          "callId": 647,
+          "nativeSampledQ": [
+            -0.6066539287567139,
+            -0.12361171841621399,
+            0.10330936312675476,
+            0.7784717679023743
+          ],
+          "returnQ": [
+            -0.6081627852306387,
+            -0.11920038809039453,
+            0.0938981717685641,
+            0.779174195838489
+          ],
+          "recordedQ": [
+            -0.6081627852306387,
+            -0.11920038809039453,
+            0.0938981717685641,
+            0.779174195838489
+          ],
+          "recordedAngularVelocity": [
+            1.7519397027403751,
+            -0.15744279117029214,
+            0.30298757719541225
+          ],
+          "recordedSpeed": 1.7849040384469614,
+          "recordedVelocityStep": 0.38172384917880076,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.21386239313511626,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.754590173866356,
+            -0.1624220658573143,
+            0.3436390455265419
+          ],
+          "nativeSampledSpeed": 1.7952869963646816,
+          "nativeSampledVelocityStep": 0.38625993986173013
+        },
+        {
+          "recordIndex": 73,
+          "analysisTime": 0.7166666666666667,
+          "actualRawTime": 0.733333333333334,
+          "callId": 648,
+          "nativeSampledQ": [
+            -0.5949898958206177,
+            -0.12789900600910187,
+            0.10289843380451202,
+            0.7867914438247681
+          ],
+          "returnQ": [
+            -0.596541105006359,
+            -0.12310812777061864,
+            0.09332646507584999,
+            0.7875742948089479
+          ],
+          "recordedQ": [
+            -0.596541105006359,
+            -0.12310812777061864,
+            0.09332646507584999,
+            0.7875742948089479
+          ],
+          "recordedAngularVelocity": [
+            1.7519467795165415,
+            -0.1559998807300576,
+            0.30332769617538846
+          ],
+          "recordedSpeed": 1.7848420580861608,
+          "recordedVelocityStep": 0.0014824714296871923,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.0008305608580375476,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.7545851332486888,
+            -0.16241538043038842,
+            0.3436104710049734
+          ],
+          "nativeSampledSpeed": 1.795275995885292,
+          "nativeSampledVelocityStep": 2.977593059030068e-05
+        },
+        {
+          "recordIndex": 74,
+          "analysisTime": 0.7333333333333333,
+          "actualRawTime": 0.7500000000000007,
+          "callId": 649,
+          "nativeSampledQ": [
+            -0.5833458304405212,
+            -0.1312602162361145,
+            0.10175798088312149,
+            0.7950620651245117
+          ],
+          "returnQ": [
+            -0.5849008982357742,
+            -0.12616070595556772,
+            0.09220261530418598,
+            0.7959102293642234
+          ],
+          "recordedQ": [
+            -0.5849008982357742,
+            -0.12616070595556772,
+            0.09220261530418598,
+            0.7959102293642234
+          ],
+          "recordedAngularVelocity": [
+            1.7476823845694442,
+            -0.11544343348122249,
+            0.19091653068798797
+          ],
+          "recordedSpeed": 1.7618654958191926,
+          "recordedVelocityStep": 0.11957959944718043,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.06699497388735039,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.7489567399005284,
+            -0.12806491407183485,
+            0.2089056958074236
+          ],
+          "nativeSampledSpeed": 1.7660384735334886,
+          "nativeSampledVelocityStep": 0.13912947139896048
+        },
+        {
+          "recordIndex": 75,
+          "analysisTime": 0.75,
+          "actualRawTime": 0.7666666666666674,
+          "callId": 650,
+          "nativeSampledQ": [
+            -0.571575403213501,
+            -0.13459299504756927,
+            0.10059548914432526,
+            0.8031604886054993
+          ],
+          "returnQ": [
+            -0.5731322893275811,
+            -0.12918120198728703,
+            0.09107139734382355,
+            0.8040756161800716
+          ],
+          "recordedQ": [
+            -0.5731322893275811,
+            -0.12918120198728703,
+            0.09107139734382355,
+            0.8040756161800716
+          ],
+          "recordedAngularVelocity": [
+            1.747732138211416,
+            -0.11405769073674683,
+            0.19179195716067532
+          ],
+          "recordedSpeed": 1.7619196742714378,
+          "recordedVelocityStep": 0.0016398566668578633,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.0009187365995791553,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.7489585091505269,
+            -0.1280644267591268,
+            0.20890584700227438
+          ],
+          "nativeSampledSpeed": 1.7660402082180675,
+          "nativeSampledVelocityStep": 1.8413525234300546e-06
+        },
+        {
+          "recordIndex": 76,
+          "analysisTime": 0.7666666666666667,
+          "actualRawTime": 0.7833333333333341,
+          "callId": 651,
+          "nativeSampledQ": [
+            -0.5630660653114319,
+            -0.13675355911254883,
+            0.0995028093457222,
+            0.8089216351509094
+          ],
+          "returnQ": [
+            -0.5645728502784342,
+            -0.13133154326242022,
+            0.09031404022098671,
+            0.8098474526469562
+          ],
+          "recordedQ": [
+            -0.5645728502784342,
+            -0.13133154326242022,
+            0.09031404022098671,
+            0.8098474526469562
+          ],
+          "recordedAngularVelocity": [
+            1.2581193936312702,
+            -0.07655782146121475,
+            0.14442593477464416
+          ],
+          "recordedSpeed": 1.2686939580897878,
+          "recordedVelocityStep": 0.4933258759964442,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.2763878983800637,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.2590279016361159,
+            -0.08741174182519165,
+            0.11077165852887905
+          ],
+          "nativeSampledSpeed": 1.2669105848639808,
+          "nativeSampledVelocityStep": 0.5013132353320721
+        },
+        {
+          "recordIndex": 77,
+          "analysisTime": 0.7833333333333333,
+          "actualRawTime": 0.8000000000000008,
+          "callId": 652,
+          "nativeSampledQ": [
+            -0.5544946789741516,
+            -0.13889867067337036,
+            0.09839905798435211,
+            0.814592182636261
+          ],
+          "returnQ": [
+            -0.5559490373993757,
+            -0.13346752291706504,
+            0.08955608301193123,
+            0.8155285378862612
+          ],
+          "recordedQ": [
+            -0.5559490373993757,
+            -0.13346752291706504,
+            0.08955608301193123,
+            0.8155285378862612
+          ],
+          "recordedAngularVelocity": [
+            1.2580808810653314,
+            -0.07593533498925745,
+            0.14539270474975005
+          ],
+          "recordedSpeed": 1.2687287799196878,
+          "recordedVelocityStep": 0.0011504854672142882,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.000644564325270574,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.2589265335556443,
+            -0.08740572808077864,
+            0.11075286285675551
+          ],
+          "nativeSampledSpeed": 1.2668077892177365,
+          "nativeSampledVelocityStep": 0.00010327114868602094
+        },
+        {
+          "recordIndex": 78,
+          "analysisTime": 0.8,
+          "actualRawTime": 0.8166666666666675,
+          "callId": 653,
+          "nativeSampledQ": [
+            -0.5517970323562622,
+            -0.140299454331398,
+            0.09869954735040665,
+            0.8161461353302002
+          ],
+          "returnQ": [
+            -0.5531752677271281,
+            -0.13512974543772296,
+            0.09040547744045487,
+            0.8170458522802296
+          ],
+          "recordedQ": [
+            -0.5531752677271281,
+            -0.13512974543772296,
+            0.09040547744045487,
+            0.8170458522802296
+          ],
+          "recordedAngularVelocity": [
+            0.3769368512501568,
+            -0.05189408615331495,
+            0.22213727990899768
+          ],
+          "recordedSpeed": 0.4405897832830885,
+          "recordedVelocityStep": 0.884806483215901,
+          "stepReference": 1.7849040384469614,
+          "stepRatio": 0.49571655627255345,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.3786293680508863,
+            -0.05917929329586564,
+            0.14919574221675475
+          ],
+          "nativeSampledSpeed": 0.41124415692046,
+          "nativeSampledVelocityStep": 0.8815881613258346
+        },
+        {
+          "recordIndex": 79,
+          "analysisTime": 0.8166666666666667,
+          "actualRawTime": 0.8333333333333343,
+          "callId": 654,
+          "nativeSampledQ": [
+            -0.5490940809249878,
+            -0.14169874787330627,
+            0.09899938106536865,
+            0.8176895976066589
+          ],
+          "returnQ": [
+            -0.5503921565571559,
+            -0.1367898843856691,
+            0.09126510062079406,
+            0.818552187044556
+          ],
+          "recordedQ": [
+            -0.5503921565571559,
+            -0.1367898843856691,
+            0.09126510062079406,
+            0.818552187044556
+          ],
+          "recordedAngularVelocity": [
+            0.3769354367711802,
+            -0.051087502793838294,
+            0.2232724488945304
+          ],
+          "recordedSpeed": 0.44106784384145653,
+          "recordedVelocityStep": 0.0013925470700306088,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.0004834279101935787,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.37844766514570743,
+            -0.059190554998038214,
+            0.1492464187864619
+          ],
+          "nativeSampledSpeed": 0.4110968870908624,
+          "nativeSampledVelocityStep": 0.00018897324255976675
+        },
+        {
+          "recordIndex": 80,
+          "analysisTime": 0.8333333333333334,
+          "actualRawTime": 0.850000000000001,
+          "callId": 655,
+          "nativeSampledQ": [
+            -0.552355945110321,
+            -0.14390155673027039,
+            0.10180111229419708,
+            0.8147587180137634
+          ],
+          "returnQ": [
+            -0.5535569962062877,
+            -0.13962835437103838,
+            0.09486535836000094,
+            0.8155238429207615
+          ],
+          "recordedQ": [
+            -0.5535569962062877,
+            -0.13962835437103838,
+            0.09486535836000094,
+            0.8155238429207615
+          ],
+          "recordedAngularVelocity": [
+            -0.5388982744332511,
+            -0.1253970536550832,
+            0.5223316454732183
+          ],
+          "recordedSpeed": 0.7608982317729955,
+          "recordedVelocityStep": 0.966286551177223,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.33544998092847067,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.534656387009652,
+            -0.1201235632113926,
+            0.3994160066687102
+          ],
+          "nativeSampledSpeed": 0.6781004859104551,
+          "nativeSampledVelocityStep": 0.9487131622643591
+        },
+        {
+          "recordIndex": 81,
+          "analysisTime": 0.85,
+          "actualRawTime": 0.8666666666666677,
+          "callId": 656,
+          "nativeSampledQ": [
+            -0.5556001663208008,
+            -0.1460997760295868,
+            0.10459960252046585,
+            0.8118018507957458
+          ],
+          "returnQ": [
+            -0.556692388115952,
+            -0.14245326428824184,
+            0.09848133752478481,
+            0.8124666631171096
+          ],
+          "recordedQ": [
+            -0.556692388115952,
+            -0.14245326428824184,
+            0.09848133752478481,
+            0.8124666631171096
+          ],
+          "recordedAngularVelocity": [
+            -0.5383496806766761,
+            -0.12317361259780893,
+            0.5237911183637959
+          ],
+          "recordedSpeed": 0.7611499544780058,
+          "recordedVelocityStep": 0.0027156410593553826,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.0009427449243286207,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.5346540427003947,
+            -0.12012288937537371,
+            0.39941705043999387
+          ],
+          "nativeSampledSpeed": 0.6780991329517745,
+          "nativeSampledVelocityStep": 2.6531677984490445e-06
+        },
+        {
+          "recordIndex": 82,
+          "analysisTime": 0.8666666666666667,
+          "actualRawTime": 0.8833333333333344,
+          "callId": 657,
+          "nativeSampledQ": [
+            -0.5612820982933044,
+            -0.15065830945968628,
+            0.10985587537288666,
+            0.8063474297523499
+          ],
+          "returnQ": [
+            -0.5622684324069578,
+            -0.1477484045050231,
+            0.10461189282718213,
+            0.8068958859628376
+          ],
+          "recordedQ": [
+            -0.5622684324069578,
+            -0.1477484045050231,
+            0.10461189282718213,
+            0.8068958859628376
+          ],
+          "recordedAngularVelocity": [
+            -0.9580289329905205,
+            -0.2678460773450161,
+            0.9219709824386697
+          ],
+          "recordedSpeed": 1.3563153947570576,
+          "recordedVelocityStep": 0.5963287692484947,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.20701775682151413,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.95212147135312,
+            -0.2605796724799871,
+            0.7848354676414706
+          ],
+          "nativeSampledSpeed": 1.2611121176126305,
+          "nativeSampledVelocityStep": 0.5852815717448365
+        },
+        {
+          "recordIndex": 83,
+          "analysisTime": 0.8833333333333333,
+          "actualRawTime": 0.9000000000000011,
+          "callId": 658,
+          "nativeSampledQ": [
+            -0.5669024586677551,
+            -0.15520069003105164,
+            0.11510051041841507,
+            0.8008034825325012
+          ],
+          "returnQ": [
+            -0.5677619577573528,
+            -0.15301248406631301,
+            0.11075680583563653,
+            0.8012281005111501
+          ],
+          "recordedQ": [
+            -0.5677619577573528,
+            -0.15301248406631301,
+            0.11075680583563653,
+            0.8012281005111501
+          ],
+          "recordedAngularVelocity": [
+            -0.9572286581426757,
+            -0.264553779377961,
+            0.9239463496963349
+          ],
+          "recordedSpeed": 1.3564484005187858,
+          "recordedVelocityStep": 0.003921956340734058,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.0013615217743626047,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.9521961819271811,
+            -0.26060741214730765,
+            0.7849147760204185
+          ],
+          "nativeSampledSpeed": 1.261223611322751,
+          "nativeSampledVelocityStep": 0.00011243210391584606
+        },
+        {
+          "recordIndex": 84,
+          "analysisTime": 0.9,
+          "actualRawTime": 0.9166666666666679,
+          "callId": 659,
+          "nativeSampledQ": [
+            -0.5694843530654907,
+            -0.16291047632694244,
+            0.12140786647796631,
+            0.7964972853660583
+          ],
+          "returnQ": [
+            -0.5702458924758749,
+            -0.1612260367518374,
+            0.11778259412018505,
+            0.7968394115378497
+          ],
+          "recordedQ": [
+            -0.5702458924758749,
+            -0.1612260367518374,
+            0.11778259412018505,
+            0.7968394115378497
+          ],
+          "recordedAngularVelocity": [
+            -0.5576838699460088,
+            -0.4246409617684338,
+            1.2478622944535567
+          ],
+          "recordedSpeed": 1.4312552361925082,
+          "recordedVelocityStep": 0.5386886698351873,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.18700778128645892,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.5520461719714529,
+            -0.42767328307333363,
+            1.1420136434172161
+          ],
+          "nativeSampledSpeed": 1.338601723737917,
+          "nativeSampledVelocityStep": 0.5617389400708452
+        },
+        {
+          "recordIndex": 85,
+          "analysisTime": 0.9166666666666666,
+          "actualRawTime": 0.9333333333333346,
+          "callId": 660,
+          "nativeSampledQ": [
+            -0.5719938278198242,
+            -0.1706005334854126,
+            0.1276998370885849,
+            0.7920929789543152
+          ],
+          "returnQ": [
+            -0.5726366266318857,
+            -0.1694121018365348,
+            0.12481309156339639,
+            0.7923436916872393
+          ],
+          "recordedQ": [
+            -0.5726366266318857,
+            -0.1694121018365348,
+            0.12481309156339639,
+            0.7923436916872393
+          ],
+          "recordedAngularVelocity": [
+            -0.5565756344765476,
+            -0.42244373894007536,
+            1.2497476205271654
+          ],
+          "recordedSpeed": 1.4318185165990673,
+          "recordedVelocityStep": 0.003100069098755743,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.0010762005522974808,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.5518155749238252,
+            -0.4277018718867049,
+            1.1420399403199755
+          ],
+          "nativeSampledSpeed": 1.3385382120918163,
+          "nativeSampledVelocityStep": 0.00023384577336214266
+        },
+        {
+          "recordIndex": 86,
+          "analysisTime": 0.9333333333333333,
+          "actualRawTime": 0.9500000000000013,
+          "callId": 661,
+          "nativeSampledQ": [
+            -0.5669512748718262,
+            -0.18091663718223572,
+            0.13261213898658752,
+            0.7926218509674072
+          ],
+          "returnQ": [
+            -0.5675020259850911,
+            -0.18004230372383137,
+            0.13027356946752355,
+            0.7928146164522554
+          ],
+          "recordedQ": [
+            -0.5675020259850911,
+            -0.18004230372383137,
+            0.13027356946752355,
+            0.7928146164522554
+          ],
+          "recordedAngularVelocity": [
+            0.5687866021278797,
+            -0.5490464649749396,
+            1.3470265222554016
+          ],
+          "recordedSpeed": 1.5618740893942566,
+          "recordedVelocityStep": 1.1366316899225666,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.39458593130858,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.5731356243331258,
+            -0.5552962180264965,
+            1.270169837685151
+          ],
+          "nativeSampledSpeed": 1.5000565823326049,
+          "nativeSampledVelocityStep": 1.1393914114452959
+        },
+        {
+          "recordIndex": 87,
+          "analysisTime": 0.95,
+          "actualRawTime": 0.966666666666668,
+          "callId": 662,
+          "nativeSampledQ": [
+            -0.5618201494216919,
+            -0.1912044733762741,
+            0.1375037133693695,
+            0.7930269241333008
+          ],
+          "returnQ": [
+            -0.5622642002954782,
+            -0.190644566753959,
+            0.13572263655066436,
+            0.7931538212697955
+          ],
+          "recordedQ": [
+            -0.5622642002954782,
+            -0.190644566753959,
+            0.13572263655066436,
+            0.7931538212697955
+          ],
+          "recordedAngularVelocity": [
+            0.5694468507148823,
+            -0.5483976288786113,
+            1.348327711734626
+          ],
+          "recordedSpeed": 1.563009050959179,
+          "recordedVelocityStep": 0.0015968752416458563,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.0005543611972066079,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.5731377788521486,
+            -0.555295925365695,
+            1.270168176313386
+          ],
+          "nativeSampledSpeed": 1.5000558904236172,
+          "nativeSampledVelocityStep": 2.7363769303702065e-06
+        },
+        {
+          "recordIndex": 88,
+          "analysisTime": 0.9666666666666667,
+          "actualRawTime": 0.9833333333333347,
+          "callId": 663,
+          "nativeSampledQ": [
+            -0.5481224656105042,
+            -0.2021937370300293,
+            0.1391306221485138,
+            0.7995762228965759
+          ],
+          "returnQ": [
+            -0.5484901108289603,
+            -0.20180007981386872,
+            0.137720586079572,
+            0.7996676599557386
+          ],
+          "recordedQ": [
+            -0.5484901108289603,
+            -0.20180007981386872,
+            0.137720586079572,
+            0.7996676599557386
+          ],
+          "recordedAngularVelocity": [
+            1.886588672993075,
+            -0.553638708385952,
+            1.1519380578304843
+          ],
+          "recordedSpeed": 2.27874832519243,
+          "recordedVelocityStep": 1.3317127862528424,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.46230906164064445,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.8891697131891587,
+            -0.5598347251598711,
+            1.1019863246629216
+          ],
+          "nativeSampledSpeed": 2.2575984993949056,
+          "nativeSampledVelocityStep": 1.326742547792511
+        },
+        {
+          "recordIndex": 89,
+          "analysisTime": 0.9833333333333333,
+          "actualRawTime": 1.0000000000000013,
+          "callId": 664,
+          "nativeSampledQ": [
+            -0.534229040145874,
+            -0.21311157941818237,
+            0.14070764183998108,
+            0.8058437705039978
+          ],
+          "returnQ": [
+            -0.5345129290290714,
+            -0.2128875061238222,
+            0.13967037758724038,
+            0.8058951695659259
+          ],
+          "recordedQ": [
+            -0.5345129290290714,
+            -0.2128875061238222,
+            0.13967037758724038,
+            0.8058951695659259
+          ],
+          "recordedAngularVelocity": [
+            1.8872726889790274,
+            -0.5538521866882601,
+            1.1524856013412408
+          ],
+          "recordedSpeed": 2.2796432853769857,
+          "recordedVelocityStep": 0.000901806382083432,
+          "stepReference": 2.8805682102073753,
+          "stepRatio": 0.0003130654496872719,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.8894369132967457,
+            -0.5598315117661659,
+            1.1019551442682594
+          ],
+          "nativeSampledSpeed": 2.257806083540835,
+          "nativeSampledVelocityStep": 0.0002690324151563903
+        }
+      ]
+    },
+    "Sverker": {
+      "publishedEase": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR steps by 53% of its top speed in a frame at 0.8 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      },
+      "reproducedEase": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      },
+      "elbowGlobalPeak": 4.9954708262536425,
+      "elbowGlobalRest": 0.4995470826253643,
+      "earlyElbowRuns": [
+        {
+          "joint": "elbowR",
+          "a": 64,
+          "b": 77,
+          "length": 14,
+          "short": false,
+          "peak": 1.914399231876384,
+          "rest": 0.4995470826253643,
+          "peakIndex": 73,
+          "analysisFrom": 0.5666666666666667,
+          "analysisTo": 0.7833333333333333,
+          "startSpeed": 0.09943122052081815,
+          "endSpeed": 0.45433724761936184
+        },
+        {
+          "joint": "elbowR",
+          "a": 80,
+          "b": 99,
+          "length": 20,
+          "short": false,
+          "peak": 3.0067462487408725,
+          "rest": 0.4995470826253643,
+          "peakIndex": 91,
+          "analysisFrom": 0.8333333333333334,
+          "analysisTo": 1.15,
+          "startSpeed": 0.20556283838385947,
+          "endSpeed": 0.03242155329772117
+        }
+      ],
+      "elbowMaximumStep": {
+        "index": 78,
+        "ratio": 0.5306119101479058,
+        "overAllowance": 1.0612238202958115
+      },
+      "returnVsRecordedMaxDifference": 0.0,
+      "returnVsRecordedBitExact": true,
+      "traceRows": [
+        {
+          "recordIndex": 62,
+          "analysisTime": 0.5333333333333333,
+          "actualRawTime": 0.55,
+          "callId": 1241,
+          "nativeSampledQ": [
+            -0.6597403287887573,
+            -0.08159885555505753,
+            0.08464880287647247,
+            0.7422391176223755
+          ],
+          "returnQ": [
+            -0.6077438717287422,
+            -0.06497755404681593,
+            0.0988682575723794,
+            0.7852708905118917
+          ],
+          "recordedQ": [
+            -0.6077438717287422,
+            -0.06497755404681593,
+            0.0988682575723794,
+            0.7852708905118917
+          ],
+          "recordedAngularVelocity": [
+            0.167850124637895,
+            -0.1939855561804392,
+            0.33552520801125535
+          ],
+          "recordedSpeed": 0.4223520161649372,
+          "recordedVelocityStep": 0.1459893335302549,
+          "stepReference": 4.9954708262536425,
+          "stepRatio": 0.029224339127957577,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": null,
+          "nativeSampledSpeed": null,
+          "nativeSampledVelocityStep": null
+        },
+        {
+          "recordIndex": 63,
+          "analysisTime": 0.55,
+          "actualRawTime": 0.5666666666666668,
+          "callId": 1242,
+          "nativeSampledQ": [
+            -0.6590020060539246,
+            -0.08399976044893265,
+            0.08659985661506653,
+            0.7424020767211914
+          ],
+          "returnQ": [
+            -0.6066251407782557,
+            -0.06809417430364327,
+            0.09998206576041224,
+            0.7857306844783399
+          ],
+          "recordedQ": [
+            -0.6066251407782557,
+            -0.06809417430364327,
+            0.09998206576041224,
+            0.7857306844783399
+          ],
+          "recordedAngularVelocity": [
+            0.1672450778305746,
+            -0.19560014041064316,
+            0.3355184601598562
+          ],
+          "recordedSpeed": 0.42285099987496694,
+          "recordedVelocityStep": 0.0017242416909964977,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.0009006698614825996,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.0839464638566063,
+            -0.05028743939424388,
+            0.3694295297758264
+          ],
+          "nativeSampledSpeed": 0.3821701359672763,
+          "nativeSampledVelocityStep": null
+        },
+        {
+          "recordIndex": 64,
+          "analysisTime": 0.5666666666666667,
+          "actualRawTime": 0.5833333333333335,
+          "callId": 1243,
+          "nativeSampledQ": [
+            -0.6574079394340515,
+            -0.0875006765127182,
+            0.0891507938504219,
+            0.7431087493896484
+          ],
+          "returnQ": [
+            -0.6044002036514594,
+            -0.07252887134723723,
+            0.10159970674917343,
+            0.7868401719744148
+          ],
+          "recordedQ": [
+            -0.6044002036514594,
+            -0.07252887134723723,
+            0.10159970674917343,
+            0.7868401719744148
+          ],
+          "recordedAngularVelocity": [
+            0.3305394830000265,
+            -0.2646219441039164,
+            0.4802189123436513
+          ],
+          "recordedSpeed": 0.640227558681896,
+          "recordedVelocityStep": 0.22883901111242516,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.11953567850532949,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.2085652896183845,
+            -0.08647331209584515,
+            0.512838089429252
+          ],
+          "nativeSampledSpeed": 0.5603392005811048,
+          "nativeSampledVelocityStep": 0.19340445728909939
+        },
+        {
+          "recordIndex": 65,
+          "analysisTime": 0.5833333333333334,
+          "actualRawTime": 0.6000000000000002,
+          "callId": 1244,
+          "nativeSampledQ": [
+            -0.6557993292808533,
+            -0.09099990129470825,
+            0.09169991314411163,
+            0.7437992691993713
+          ],
+          "returnQ": [
+            -0.6021675099238228,
+            -0.07697056789521177,
+            0.10320400580882738,
+            0.787920525714721
+          ],
+          "recordedQ": [
+            -0.6021675099238228,
+            -0.07697056789521177,
+            0.10320400580882738,
+            0.787920525714721
+          ],
+          "recordedAngularVelocity": [
+            0.3293603064397465,
+            -0.2664095112532498,
+            0.4798895213337755
+          ],
+          "recordedSpeed": 0.6401142021782046,
+          "recordedVelocityStep": 0.0021666453588616674,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.0011317625512929433,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.2085888953337746,
+            -0.08647992971231198,
+            0.5128680714126732
+          ],
+          "nativeSampledSpeed": 0.5603764486255339,
+          "nativeSampledVelocityStep": 3.87290843765846e-05
+        },
+        {
+          "recordIndex": 66,
+          "analysisTime": 0.6,
+          "actualRawTime": 0.6166666666666669,
+          "callId": 1245,
+          "nativeSampledQ": [
+            -0.6524161696434021,
+            -0.09540287405252457,
+            0.09450268745422363,
+            0.7458691000938416
+          ],
+          "returnQ": [
+            -0.597856267236292,
+            -0.08242535652837407,
+            0.10501050696080724,
+            0.7904092217122516
+          ],
+          "recordedQ": [
+            -0.597856267236292,
+            -0.08242535652837407,
+            0.10501050696080724,
+            0.7904092217122516
+          ],
+          "recordedAngularVelocity": [
+            0.638338600571403,
+            -0.3088385471807825,
+            0.5739740764677155
+          ],
+          "recordedSpeed": 0.912306778261107,
+          "recordedVelocityStep": 0.3257602075898769,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.17016315205610769,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.482701704504963,
+            -0.11259447250540847,
+            0.6108322055526543
+          ],
+          "nativeSampledSpeed": 0.7866348797956317,
+          "nativeSampledVelocityStep": 0.292261480655267
+        },
+        {
+          "recordIndex": 67,
+          "analysisTime": 0.6166666666666667,
+          "actualRawTime": 0.6333333333333336,
+          "callId": 1246,
+          "nativeSampledQ": [
+            -0.649004340171814,
+            -0.09980184584856033,
+            0.09730128198862076,
+            0.7479073405265808
+          ],
+          "returnQ": [
+            -0.5935176382681424,
+            -0.0878830169959748,
+            0.10679215361358577,
+            0.7928485506889191
+          ],
+          "recordedQ": [
+            -0.5935176382681424,
+            -0.0878830169959748,
+            0.10679215361358577,
+            0.7928485506889191
+          ],
+          "recordedAngularVelocity": [
+            0.6376764513187061,
+            -0.31103727578198975,
+            0.5727156300471334
+          ],
+          "recordedSpeed": 0.9117996690022346,
+          "recordedVelocityStep": 0.002618498899768635,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.001367791449227721,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.4827970423224397,
+            -0.11260013701635127,
+            0.610831330763907
+          ],
+          "nativeSampledSpeed": 0.7866935169265108,
+          "nativeSampledVelocityStep": 9.550995435444604e-05
+        },
+        {
+          "recordIndex": 68,
+          "analysisTime": 0.6333333333333333,
+          "actualRawTime": 0.6500000000000004,
+          "callId": 1247,
+          "nativeSampledQ": [
+            -0.6428747177124023,
+            -0.10470395535230637,
+            0.09950379282236099,
+            0.7522287964820862
+          ],
+          "returnQ": [
+            -0.5861722971136595,
+            -0.09372376748026476,
+            0.10804494802549014,
+            0.7974610854032557
+          ],
+          "recordedQ": [
+            -0.5861722971136595,
+            -0.09372376748026476,
+            0.10804494802549014,
+            0.7974610854032557
+          ],
+          "recordedAngularVelocity": [
+            1.089021423517317,
+            -0.3237043888589505,
+            0.5535477797937697
+          ],
+          "recordedSpeed": 1.263790859581142,
+          "recordedVelocityStep": 0.4519293597079136,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.23606850242253724,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.9175570605401189,
+            -0.1451030841356382,
+            0.6024120147944767
+          ],
+          "nativeSampledSpeed": 1.1071883759963514,
+          "nativeSampledVelocityStep": 0.43605458361708455
+        },
+        {
+          "recordIndex": 69,
+          "analysisTime": 0.65,
+          "actualRawTime": 0.6666666666666671,
+          "callId": 1248,
+          "nativeSampledQ": [
+            -0.6366903781890869,
+            -0.10959714651107788,
+            0.10169782489538193,
+            0.7564862370491028
+          ],
+          "returnQ": [
+            -0.5787524601135872,
+            -0.09956116070357311,
+            0.10925689844761124,
+            0.8019950718775053
+          ],
+          "recordedQ": [
+            -0.5787524601135872,
+            -0.09956116070357311,
+            0.10925689844761124,
+            0.8019950718775053
+          ],
+          "recordedAngularVelocity": [
+            1.0910411111757738,
+            -0.3261737197530664,
+            0.5512592812207668
+          ],
+          "recordedSpeed": 1.2651667071438673,
+          "recordedVelocityStep": 0.003926061515182145,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.00205080604390655,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.9175577733035897,
+            -0.14510310916125857,
+            0.6024104945933539
+          ],
+          "nativeSampledSpeed": 1.1071881428349544,
+          "nativeSampledVelocityStep": 1.679187154735986e-06
+        },
+        {
+          "recordIndex": 70,
+          "analysisTime": 0.6666666666666666,
+          "actualRawTime": 0.6833333333333338,
+          "callId": 1249,
+          "nativeSampledQ": [
+            -0.627485454082489,
+            -0.11445577442646027,
+            0.10270553827285767,
+            0.7632911801338196
+          ],
+          "returnQ": [
+            -0.5681343049677487,
+            -0.10509502535714144,
+            0.10961193405035716,
+            0.808803852040596
+          ],
+          "recordedQ": [
+            -0.5681343049677487,
+            -0.10509502535714144,
+            0.10961193405035716,
+            0.808803852040596
+          ],
+          "recordedAngularVelocity": [
+            1.5631180412502301,
+            -0.2873680167866919,
+            0.45610134031206845
+          ],
+          "recordedSpeed": 1.6534650950619847,
+          "recordedVelocityStep": 0.48313305021414227,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.2523679711993005,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.4016014967464456,
+            -0.16223948347606895,
+            0.5007187997107099
+          ],
+          "nativeSampledSpeed": 1.4971732438379308,
+          "nativeSampledVelocityStep": 0.49490724619587667
+        },
+        {
+          "recordIndex": 71,
+          "analysisTime": 0.6833333333333333,
+          "actualRawTime": 0.7000000000000005,
+          "callId": 1250,
+          "nativeSampledQ": [
+            -0.6181822419166565,
+            -0.11929657310247421,
+            0.1036970242857933,
+            0.769977867603302
+          ],
+          "returnQ": [
+            -0.5573718134905913,
+            -0.11062172528414206,
+            0.10991253305883371,
+            0.8154868058262164
+          ],
+          "recordedQ": [
+            -0.5573718134905913,
+            -0.11062172528414206,
+            0.10991253305883371,
+            0.8154868058262164
+          ],
+          "recordedAngularVelocity": [
+            1.5691412658817359,
+            -0.29007238553936476,
+            0.4538048098306979
+          ],
+          "recordedSpeed": 1.6590012376640682,
+          "recordedVelocityStep": 0.006990486217987628,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.0036515299952016565,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.4017029602779485,
+            -0.1622411534609156,
+            0.5006973878662655
+          ],
+          "nativeSampledSpeed": 1.4972612514001669,
+          "nativeSampledVelocityStep": 0.0001037116394477069
+        },
+        {
+          "recordIndex": 72,
+          "analysisTime": 0.7,
+          "actualRawTime": 0.7166666666666672,
+          "callId": 1251,
+          "nativeSampledQ": [
+            -0.6066539287567139,
+            -0.12361171841621399,
+            0.10330936312675476,
+            0.7784717679023743
+          ],
+          "returnQ": [
+            -0.5444783081147965,
+            -0.11512200682539837,
+            0.10937599737019764,
+            0.8236062085257854
+          ],
+          "recordedQ": [
+            -0.5444783081147965,
+            -0.11512200682539837,
+            0.10937599737019764,
+            0.8236062085257854
+          ],
+          "recordedAngularVelocity": [
+            1.8713587667554736,
+            -0.19844394833173418,
+            0.3125735651794979
+          ],
+          "recordedSpeed": 1.9076335780728637,
+          "recordedVelocityStep": 0.3459442914765432,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.1807064512544066,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.754590173866356,
+            -0.1624220658573143,
+            0.3436390455265419
+          ],
+          "nativeSampledSpeed": 1.7952869963646816,
+          "nativeSampledVelocityStep": 0.38625993986173013
+        },
+        {
+          "recordIndex": 73,
+          "analysisTime": 0.7166666666666667,
+          "actualRawTime": 0.733333333333334,
+          "callId": 1252,
+          "nativeSampledQ": [
+            -0.5949898958206177,
+            -0.12789900600910187,
+            0.10289843380451202,
+            0.7867914438247681
+          ],
+          "returnQ": [
+            -0.5314040276779329,
+            -0.11961658642248058,
+            0.1087886914042021,
+            0.8315447385769489
+          ],
+          "recordedQ": [
+            -0.5314040276779329,
+            -0.11961658642248058,
+            0.1087886914042021,
+            0.8315447385769489
+          ],
+          "recordedAngularVelocity": [
+            1.878034891904503,
+            -0.20132378520546682,
+            0.3120546383386647
+          ],
+          "recordedSpeed": 1.914399231876384,
+          "recordedVelocityStep": 0.007289265565950273,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.0038075995041043525,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.7545851332486888,
+            -0.16241538043038842,
+            0.3436104710049734
+          ],
+          "nativeSampledSpeed": 1.795275995885292,
+          "nativeSampledVelocityStep": 2.977593059030068e-05
+        },
+        {
+          "recordIndex": 74,
+          "analysisTime": 0.7333333333333333,
+          "actualRawTime": 0.7500000000000007,
+          "callId": 1253,
+          "nativeSampledQ": [
+            -0.5833458304405212,
+            -0.1312602162361145,
+            0.10175798088312149,
+            0.7950620651245117
+          ],
+          "returnQ": [
+            -0.5189086323622267,
+            -0.1225227254440868,
+            0.10815063837697085,
+            0.8390622458391118
+          ],
+          "recordedQ": [
+            -0.5189086323622267,
+            -0.1225227254440868,
+            0.10815063837697085,
+            0.8390622458391118
+          ],
+          "recordedAngularVelocity": [
+            1.773400347267769,
+            -0.05965087806857463,
+            0.20287962163710616
+          ],
+          "recordedSpeed": 1.7859639301563208,
+          "recordedVelocityStep": 0.20721675805721096,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.10824114145413076,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.7489567399005284,
+            -0.12806491407183485,
+            0.2089056958074236
+          ],
+          "nativeSampledSpeed": 1.7660384735334886,
+          "nativeSampledVelocityStep": 0.13912947139896048
+        },
+        {
+          "recordIndex": 75,
+          "analysisTime": 0.75,
+          "actualRawTime": 0.7666666666666674,
+          "callId": 1254,
+          "nativeSampledQ": [
+            -0.571575403213501,
+            -0.13459299504756927,
+            0.10059548914432526,
+            0.8031604886054993
+          ],
+          "returnQ": [
+            -0.5063032496711928,
+            -0.1254299946530088,
+            0.10748623157536377,
+            0.8463870543719941
+          ],
+          "recordedQ": [
+            -0.5063032496711928,
+            -0.1254299946530088,
+            0.10748623157536377,
+            0.8463870543719941
+          ],
+          "recordedAngularVelocity": [
+            1.7728776371594113,
+            -0.06281158620278517,
+            0.20441453036456797
+          ],
+          "recordedSpeed": 1.7857283421409356,
+          "recordedVelocityStep": 0.0035523578885977305,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.0018555993073168513,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.7489585091505269,
+            -0.1280644267591268,
+            0.20890584700227438
+          ],
+          "nativeSampledSpeed": 1.7660402082180675,
+          "nativeSampledVelocityStep": 1.8413525234300546e-06
+        },
+        {
+          "recordIndex": 76,
+          "analysisTime": 0.7666666666666667,
+          "actualRawTime": 0.7833333333333341,
+          "callId": 1255,
+          "nativeSampledQ": [
+            -0.5630660653114319,
+            -0.13675355911254883,
+            0.0995028093457222,
+            0.8089216351509094
+          ],
+          "returnQ": [
+            -0.49799120555746285,
+            -0.12663851757339498,
+            0.10772312610636942,
+            0.8510952785147483
+          ],
+          "recordedQ": [
+            -0.49799120555746285,
+            -0.12663851757339498,
+            0.10772312610636942,
+            0.8510952785147483
+          ],
+          "recordedAngularVelocity": [
+            1.1423194564329808,
+            0.06972649538229424,
+            0.1618697738301769
+          ],
+          "recordedSpeed": 1.1558362117460546,
+          "recordedVelocityStep": 0.6457399001609313,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.3373068111440967,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.2590279016361159,
+            -0.08741174182519165,
+            0.11077165852887905
+          ],
+          "nativeSampledSpeed": 1.2669105848639808,
+          "nativeSampledVelocityStep": 0.5013132353320721
+        },
+        {
+          "recordIndex": 77,
+          "analysisTime": 0.7833333333333333,
+          "actualRawTime": 0.8000000000000008,
+          "callId": 1256,
+          "nativeSampledQ": [
+            -0.5544946789741516,
+            -0.13889867067337036,
+            0.09839905798435211,
+            0.814592182636261
+          ],
+          "returnQ": [
+            -0.4897315738100095,
+            -0.1278529511281793,
+            0.10796466605576459,
+            0.8556636251222962
+          ],
+          "recordedQ": [
+            -0.4897315738100095,
+            -0.1278529511281793,
+            0.10796466605576459,
+            0.8556636251222962
+          ],
+          "recordedAngularVelocity": [
+            1.1286127669380583,
+            0.0665971779556471,
+            0.16370907465091192
+          ],
+          "recordedSpeed": 1.1423671139044111,
+          "recordedVelocityStep": 0.014179174587263267,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.007406592288153843,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.2589265335556443,
+            -0.08740572808077864,
+            0.11075286285675551
+          ],
+          "nativeSampledSpeed": 1.2668077892177365,
+          "nativeSampledVelocityStep": 0.00010327114868602094
+        },
+        {
+          "recordIndex": 78,
+          "analysisTime": 0.8,
+          "actualRawTime": 0.8166666666666675,
+          "callId": 1257,
+          "nativeSampledQ": [
+            -0.5517970323562622,
+            -0.140299454331398,
+            0.09869954735040665,
+            0.8161461353302002
+          ],
+          "returnQ": [
+            -0.48849713251034416,
+            -0.12789565937176617,
+            0.1101395696264711,
+            0.8560855839517846
+          ],
+          "recordedQ": [
+            -0.48849713251034416,
+            -0.12789565937176617,
+            0.1101395696264711,
+            0.8560855839517846
+          ],
+          "recordedAngularVelocity": [
+            0.11873487377643985,
+            0.14589613032819634,
+            0.23930086876890566
+          ],
+          "recordedSpeed": 0.3043822545566712,
+          "recordedVelocityStep": 1.0158030332116117,
+          "stepReference": 1.914399231876384,
+          "stepRatio": 0.5306119101479058,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.3786293680508863,
+            -0.05917929329586564,
+            0.14919574221675475
+          ],
+          "nativeSampledSpeed": 0.41124415692046,
+          "nativeSampledVelocityStep": 0.8815881613258346
+        },
+        {
+          "recordIndex": 79,
+          "analysisTime": 0.8166666666666667,
+          "actualRawTime": 0.8333333333333343,
+          "callId": 1258,
+          "nativeSampledQ": [
+            -0.5490940809249878,
+            -0.14169874787330627,
+            0.09899938106536865,
+            0.8176895976066589
+          ],
+          "returnQ": [
+            -0.48740798687063375,
+            -0.1279373951428138,
+            0.11233515029392396,
+            0.8564147892487218
+          ],
+          "recordedQ": [
+            -0.48740798687063375,
+            -0.1279373951428138,
+            0.11233515029392396,
+            0.8564147892487218
+          ],
+          "recordedAngularVelocity": [
+            0.09804120962096753,
+            0.14386423813198135,
+            0.24036399292766616
+          ],
+          "recordedSpeed": 0.29678922974624444,
+          "recordedVelocityStep": 0.020820339936068754,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.006924541751665155,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.37844766514570743,
+            -0.059190554998038214,
+            0.1492464187864619
+          ],
+          "nativeSampledSpeed": 0.4110968870908624,
+          "nativeSampledVelocityStep": 0.00018897324255976675
+        },
+        {
+          "recordIndex": 80,
+          "analysisTime": 0.8333333333333334,
+          "actualRawTime": 0.850000000000001,
+          "callId": 1259,
+          "nativeSampledQ": [
+            -0.552355945110321,
+            -0.14390155673027039,
+            0.10180111229419708,
+            0.8147587180137634
+          ],
+          "returnQ": [
+            -0.49294743200141383,
+            -0.12884918333158626,
+            0.1172553481349035,
+            0.8524387957834858
+          ],
+          "recordedQ": [
+            -0.49294743200141383,
+            -0.12884918333158626,
+            0.1172553481349035,
+            0.8524387957834858
+          ],
+          "recordedAngularVelocity": [
+            -0.865095730403628,
+            0.058359358194404166,
+            0.5275364517228026
+          ],
+          "recordedSpeed": 1.0149340596057137,
+          "recordedVelocityStep": 1.0086683651347081,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.3354684039456624,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.534656387009652,
+            -0.1201235632113926,
+            0.3994160066687102
+          ],
+          "nativeSampledSpeed": 0.6781004859104551,
+          "nativeSampledVelocityStep": 0.9487131622643591
+        },
+        {
+          "recordIndex": 81,
+          "analysisTime": 0.85,
+          "actualRawTime": 0.8666666666666677,
+          "callId": 1260,
+          "nativeSampledQ": [
+            -0.5556001663208008,
+            -0.1460997760295868,
+            0.10459960252046585,
+            0.8118018507957458
+          ],
+          "returnQ": [
+            -0.4985769658575364,
+            -0.12973275006958307,
+            0.12220021749642478,
+            0.848326310759735
+          ],
+          "recordedQ": [
+            -0.4985769658575364,
+            -0.12973275006958307,
+            0.12220021749642478,
+            0.848326310759735
+          ],
+          "recordedAngularVelocity": [
+            -0.8831642418809799,
+            0.05932762588996199,
+            0.5289185643353358
+          ],
+          "recordedSpeed": 1.0311419364129741,
+          "recordedVelocityStep": 0.01814714535708526,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.00603547617783998,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.5346540427003947,
+            -0.12012288937537371,
+            0.39941705043999387
+          ],
+          "nativeSampledSpeed": 0.6780991329517745,
+          "nativeSampledVelocityStep": 2.6531677984490445e-06
+        },
+        {
+          "recordIndex": 82,
+          "analysisTime": 0.8666666666666667,
+          "actualRawTime": 0.8833333333333344,
+          "callId": 1261,
+          "nativeSampledQ": [
+            -0.5612820982933044,
+            -0.15065830945968628,
+            0.10985587537288666,
+            0.8063474297523499
+          ],
+          "returnQ": [
+            -0.5064766146875008,
+            -0.13329106207972477,
+            0.12937278796621812,
+            0.8420080838659975
+          ],
+          "recordedQ": [
+            -0.5064766146875008,
+            -0.13329106207972477,
+            0.12937278796621812,
+            0.8420080838659975
+          ],
+          "recordedAngularVelocity": [
+            -1.2417096194686759,
+            -0.14731021022719812,
+            0.9127475006010557
+          ],
+          "recordedSpeed": 1.5481121009060357,
+          "recordedVelocityStep": 0.5644277061055383,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.18772043245814382,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.95212147135312,
+            -0.2605796724799871,
+            0.7848354676414706
+          ],
+          "nativeSampledSpeed": 1.2611121176126305,
+          "nativeSampledVelocityStep": 0.5852815717448365
+        },
+        {
+          "recordIndex": 83,
+          "analysisTime": 0.8833333333333333,
+          "actualRawTime": 0.9000000000000011,
+          "callId": 1262,
+          "nativeSampledQ": [
+            -0.5669024586677551,
+            -0.15520069003105164,
+            0.11510051041841507,
+            0.8008034825325012
+          ],
+          "returnQ": [
+            -0.5143968376639594,
+            -0.1367835000882747,
+            0.1365843600447283,
+            0.8354824236002116
+          ],
+          "recordedQ": [
+            -0.5143968376639594,
+            -0.1367835000882747,
+            0.1365843600447283,
+            0.8354824236002116
+          ],
+          "recordedAngularVelocity": [
+            -1.2580432738933263,
+            -0.1419210422841255,
+            0.9155764394909643
+          ],
+          "recordedSpeed": 1.5624002937090746,
+          "recordedVelocityStep": 0.017430843158762595,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.005797244501780642,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.9521961819271811,
+            -0.26060741214730765,
+            0.7849147760204185
+          ],
+          "nativeSampledSpeed": 1.261223611322751,
+          "nativeSampledVelocityStep": 0.00011243210391584606
+        },
+        {
+          "recordIndex": 84,
+          "analysisTime": 0.9,
+          "actualRawTime": 0.9166666666666679,
+          "callId": 1263,
+          "nativeSampledQ": [
+            -0.5694843530654907,
+            -0.16291047632694244,
+            0.12140786647796631,
+            0.7964972853660583
+          ],
+          "returnQ": [
+            -0.5184567514152868,
+            -0.14385752958853876,
+            0.14432794406700786,
+            0.8304679721143559
+          ],
+          "recordedQ": [
+            -0.5184567514152868,
+            -0.14385752958853876,
+            0.14432794406700786,
+            0.8304679721143559
+          ],
+          "recordedAngularVelocity": [
+            -0.7277460678572197,
+            -0.380093660803634,
+            1.2285974315297485
+          ],
+          "recordedSpeed": 1.4776796604901377,
+          "recordedVelocityStep": 0.6602450033124709,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.2195878696411312,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.5520461719714529,
+            -0.42767328307333363,
+            1.1420136434172161
+          ],
+          "nativeSampledSpeed": 1.338601723737917,
+          "nativeSampledVelocityStep": 0.5617389400708452
+        },
+        {
+          "recordIndex": 85,
+          "analysisTime": 0.9166666666666666,
+          "actualRawTime": 0.9333333333333346,
+          "callId": 1264,
+          "nativeSampledQ": [
+            -0.5719938278198242,
+            -0.1706005334854126,
+            0.1276998370885849,
+            0.7920929789543152
+          ],
+          "returnQ": [
+            -0.522544569534477,
+            -0.1508471510147254,
+            0.15211371737308282,
+            0.8252597935656266
+          ],
+          "recordedQ": [
+            -0.522544569534477,
+            -0.1508471510147254,
+            0.15211371737308282,
+            0.8252597935656266
+          ],
+          "recordedAngularVelocity": [
+            -0.7447704434261746,
+            -0.3728845774436115,
+            1.2304243279961986
+          ],
+          "recordedSpeed": 1.4858229869070603,
+          "recordedVelocityStep": 0.01857788462402834,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.006178733783008178,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            -0.5518155749238252,
+            -0.4277018718867049,
+            1.1420399403199755
+          ],
+          "nativeSampledSpeed": 1.3385382120918163,
+          "nativeSampledVelocityStep": 0.00023384577336214266
+        },
+        {
+          "recordIndex": 86,
+          "analysisTime": 0.9333333333333333,
+          "actualRawTime": 0.9500000000000013,
+          "callId": 1265,
+          "nativeSampledQ": [
+            -0.5669512748718262,
+            -0.18091663718223572,
+            0.13261213898658752,
+            0.7926218509674072
+          ],
+          "returnQ": [
+            -0.5179451128900796,
+            -0.16108129832064458,
+            0.15802854329666555,
+            0.8251137223208459
+          ],
+          "recordedQ": [
+            -0.5179451128900796,
+            -0.16108129832064458,
+            0.15802854329666555,
+            0.8251137223208459
+          ],
+          "recordedAngularVelocity": [
+            0.5260866027273529,
+            -0.5613107457160466,
+            1.3134472812040383
+          ],
+          "recordedSpeed": 1.5221631408386527,
+          "recordedVelocityStep": 1.2874295566776663,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.4281803152550036,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.5731356243331258,
+            -0.5552962180264965,
+            1.270169837685151
+          ],
+          "nativeSampledSpeed": 1.5000565823326049,
+          "nativeSampledVelocityStep": 1.1393914114452959
+        },
+        {
+          "recordIndex": 87,
+          "analysisTime": 0.95,
+          "actualRawTime": 0.966666666666668,
+          "callId": 1266,
+          "nativeSampledQ": [
+            -0.5618201494216919,
+            -0.1912044733762741,
+            0.1375037133693695,
+            0.7930269241333008
+          ],
+          "returnQ": [
+            -0.513356762682486,
+            -0.17122378712062253,
+            0.16394009679716937,
+            0.824785362154405
+          ],
+          "recordedQ": [
+            -0.513356762682486,
+            -0.17122378712062253,
+            0.16394009679716937,
+            0.824785362154405
+          ],
+          "recordedAngularVelocity": [
+            0.511981588844389,
+            -0.556172595530008,
+            1.3106680208656454
+          ],
+          "recordedSpeed": 1.5130445347887413,
+          "recordedVelocityStep": 0.015266836345538463,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.005077527360990878,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            0.5731377788521486,
+            -0.555295925365695,
+            1.270168176313386
+          ],
+          "nativeSampledSpeed": 1.5000558904236172,
+          "nativeSampledVelocityStep": 2.7363769303702065e-06
+        },
+        {
+          "recordIndex": 88,
+          "analysisTime": 0.9666666666666667,
+          "actualRawTime": 0.9833333333333347,
+          "callId": 1267,
+          "nativeSampledQ": [
+            -0.5481224656105042,
+            -0.2021937370300293,
+            0.1391306221485138,
+            0.7995762228965759
+          ],
+          "returnQ": [
+            -0.4990924901064521,
+            -0.18260505455979048,
+            0.16610478765078465,
+            0.8306450987081146
+          ],
+          "recordedQ": [
+            -0.4990924901064521,
+            -0.18260505455979048,
+            0.16610478765078465,
+            0.8306450987081146
+          ],
+          "recordedAngularVelocity": [
+            1.9523168287275317,
+            -0.5921205047603006,
+            1.0932429380717554
+          ],
+          "recordedSpeed": 2.314590204233588,
+          "recordedVelocityStep": 1.4570969501221218,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.48460921859711525,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.8891697131891587,
+            -0.5598347251598711,
+            1.1019863246629216
+          ],
+          "nativeSampledSpeed": 2.2575984993949056,
+          "nativeSampledVelocityStep": 1.326742547792511
+        },
+        {
+          "recordIndex": 89,
+          "analysisTime": 0.9833333333333333,
+          "actualRawTime": 1.0000000000000013,
+          "callId": 1268,
+          "nativeSampledQ": [
+            -0.534229040145874,
+            -0.21311157941818237,
+            0.14070764183998108,
+            0.8058437705039978
+          ],
+          "returnQ": [
+            -0.48467647100207134,
+            -0.19387057439488883,
+            0.16816099641730323,
+            0.836196626665012
+          ],
+          "recordedQ": [
+            -0.48467647100207134,
+            -0.19387057439488883,
+            0.16816099641730323,
+            0.836196626665012
+          ],
+          "recordedAngularVelocity": [
+            1.9490526242687332,
+            -0.5908088468944569,
+            1.0849651067669306
+          ],
+          "recordedSpeed": 2.307598428808481,
+          "recordedVelocityStep": 0.008994329781423846,
+          "stepReference": 3.0067462487408725,
+          "stepRatio": 0.0029913830557501747,
+          "stepAllowance": 0.5,
+          "nativeSampledAngularVelocity": [
+            1.8894369132967457,
+            -0.5598315117661659,
+            1.1019551442682594
+          ],
+          "nativeSampledSpeed": 2.257806083540835,
+          "nativeSampledVelocityStep": 0.0002690324151563903
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Python offline implementation of the original saved-record equations; no original JS code imported or executed.",
+    "Math.hypot/atan2 can differ at floating-point ulps across runtimes; published rounded numeric/status fields match exactly.",
+    "Authored sampled quaternions are separate from the recorded final retargeted quaternions.",
+    "No stage causality, new source variant, repair feasibility, genuine active caller or visual acceptance."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "READY_FOR_ROOT_REVIEW_NO_EXECUTION",
+  "files": {
+    "/tmp/can-reference-early-canonical-r1/manifest.json": "9d43dc4cab6bb400da0dc1215befad658cc83114562e30737906abb7b51a3af9",
+    "/tmp/can-reference-early-canonical-r1/record-canonical.mjs": "966968c1bbecc1f8e7bc5a7f1007d2635604891b44e80760c21327f230cc6cc8",
+    "/tmp/can-reference-early-canonical-r1/runtime-observer.diff": "21f6f91e4be1da25ba4389d30588adcde7173fc32c38c3041422b36618d83cf0",
+    "/tmp/can-reference-early-canonical-r1/PROTOCOL.md": "1528a27bb7a9d41939c3f780de7bd9f32cae8c7576abeee6dc58da6651dcbf10",
+    "/tmp/can-reference-early-canonical-r1/review-input-pins.json": "595d531e8744b763b5c3d14cd700bdee37ed7eda1494d6febe44382ac8ce9f55",
+    "/tmp/can-reference-early-canonical-r1/compare-saved.py": "c7b33a8a6e7fdb1d31e9b4703821b5432eeb31d3b3403ea767539d279685433b"
+  },
+  "guardFiles": 1420,
+  "declaredInventory": 195,
+  "onlyObservedModule": "src/avatars/drink-can.js",
+  "sourceLevelPeerReview": "handoff_source_review: no concrete blocker in passive callbacks, canonical schedule, bit-exact record encoding and neutrality gates; no execution or edits",
+  "noNewImportsRuntimeTestComparatorOrBakeExecuted": true,
+  "originalAuditToolSha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+}

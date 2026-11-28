@@ -1,0 +1,94 @@
+{
+  "status": "PASS_CAN_RETURN_Q_COMPONENT_BYTES_EXACT",
+  "inputs": {
+    "/tmp/can-reference-early-canonical-r1/results/control/records.json": {
+      "sha256": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+      "bytes": 4613359
+    },
+    "/tmp/can-reference-early-canonical-r1/results/observe/observations.json": {
+      "sha256": "43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48",
+      "bytes": 30517010
+    },
+    "/tmp/can-reference-early-canonical-r1/neutrality.json": {
+      "sha256": "b7a9d749f2d9d7d4591b7046360c78154bb6ec003f8c0189330315b44280fceb",
+      "bytes": 1132142
+    }
+  },
+  "neutralityChecks": 10273,
+  "architecture": "x64 little-endian Float64",
+  "componentComparisons": 672,
+  "negativeZeroTagsRetained": 0,
+  "rows": [
+    {
+      "body": "Johansson",
+      "move": "DrinkCan",
+      "recordFrames": [
+        62,
+        89
+      ],
+      "calls": 28,
+      "joints": {
+        "shoulderR": {
+          "allFrameBytesExactlyEqual": true,
+          "arraySha256": "23b5898080313e629ce20571551dd292eae86cc362ce329b3c7a5447f2cab027",
+          "canonicalSelectedBytesSha256": "ae5e47f972da35d519ced9d57cf5ee88775c678e324e26fa1c67db435c9ca47d",
+          "observedSelectedBytesSha256": "ae5e47f972da35d519ced9d57cf5ee88775c678e324e26fa1c67db435c9ca47d",
+          "negativeZeroTags": 0
+        },
+        "elbowR": {
+          "allFrameBytesExactlyEqual": true,
+          "arraySha256": "95e999504a6e59eab7ebd945c51a7e3b806bd9caf87e8231ec60bb52c3901b3e",
+          "canonicalSelectedBytesSha256": "fb44847cfe8b9bf66bd424ff29b8a8c7a44eef8ce970e7ef03103c291bc5a9d0",
+          "observedSelectedBytesSha256": "fb44847cfe8b9bf66bd424ff29b8a8c7a44eef8ce970e7ef03103c291bc5a9d0",
+          "negativeZeroTags": 0
+        },
+        "handR": {
+          "allFrameBytesExactlyEqual": true,
+          "arraySha256": "1349b2ff5d9ff2ba91c564d0af29c1f67e8cb02ce12bf7a57195adb508bfe6f8",
+          "canonicalSelectedBytesSha256": "1bc6188f18a2425b6a19d4285d7c2e09cb27670d2c5be2bbf19497f91dc8ad82",
+          "observedSelectedBytesSha256": "1bc6188f18a2425b6a19d4285d7c2e09cb27670d2c5be2bbf19497f91dc8ad82",
+          "negativeZeroTags": 0
+        }
+      }
+    },
+    {
+      "body": "Sverker",
+      "move": "DrinkCan",
+      "recordFrames": [
+        62,
+        89
+      ],
+      "calls": 28,
+      "joints": {
+        "shoulderR": {
+          "allFrameBytesExactlyEqual": true,
+          "arraySha256": "04224304373933f8adb5f7f0155f38615b575a7601283fa259a5f46812d6b772",
+          "canonicalSelectedBytesSha256": "b4f864b93a88f7b24002e9ae23b12f974f0c8053f1545b1cd3f6e66a0599a24b",
+          "observedSelectedBytesSha256": "b4f864b93a88f7b24002e9ae23b12f974f0c8053f1545b1cd3f6e66a0599a24b",
+          "negativeZeroTags": 0
+        },
+        "elbowR": {
+          "allFrameBytesExactlyEqual": true,
+          "arraySha256": "2c7043139c20ed27b76b4eeb5ccf32caeafabe2570a614e1d12204f7f24aac09",
+          "canonicalSelectedBytesSha256": "2414d6a3d6b1d1731eef82b80e333202077bc3cfb74270d99b6da457e4c2b055",
+          "observedSelectedBytesSha256": "2414d6a3d6b1d1731eef82b80e333202077bc3cfb74270d99b6da457e4c2b055",
+          "negativeZeroTags": 0
+        },
+        "handR": {
+          "allFrameBytesExactlyEqual": true,
+          "arraySha256": "5bbec29e955ab116bcd576b134afeba137b7a1e4ce081ab1fdf422d2b69233a5",
+          "canonicalSelectedBytesSha256": "bdd637e3a878d803fec6c9a32ea5cff995997c7eb11ea31367d241cbcc2fab75",
+          "observedSelectedBytesSha256": "bdd637e3a878d803fec6c9a32ea5cff995997c7eb11ea31367d241cbcc2fab75",
+          "negativeZeroTags": 0
+        }
+      }
+    }
+  ],
+  "mismatch": null,
+  "inputsStable": true,
+  "derivedAngularAnalysisPerformed": false,
+  "limits": [
+    "Exact can-return joint bits only; canonical direct animator, not real actor/player proof.",
+    "Negative-zero tags decode to IEEE754 negative zero; no quaternion normalization."
+  ]
+}

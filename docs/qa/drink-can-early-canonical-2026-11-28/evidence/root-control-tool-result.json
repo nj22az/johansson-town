@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "c9cd67",
+      "wall_time_seconds": 1.000785035,
+      "session_id": 31674,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "6114a9",
+      "wall_time_seconds": 0.000021842,
+      "exit_code": 0,
+      "original_token_count": 57,
+      "output": "{\"status\":\"CANONICAL_SOURCE_TAKE_FINISHED_NEUTRALITY_UNCHECKED\",\"mode\":\"control\",\"records\":6,\"recordsSha256\":\"04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a\",\"traceEvents\":0,\"eligibleInputs\":0,\"error\":null}\n"
+    }
+  ]
+}

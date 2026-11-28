@@ -1,0 +1,286 @@
+{
+  "kind": "Exact analysis input mapping; local and sibling lossless locations",
+  "neutralArchive": {
+    "relativePath": "../drink-can-early-canonical-2026-11-28/",
+    "copyManifestSha256": "d5c8cd74a1e3fc1186e32703038e551edfb6427ddd1ffb6a442e3fbf4ccc57f2"
+  },
+  "fullRawObservationDuplicated": false,
+  "references": [
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/manifest.json",
+      "originalSha256": "9d43dc4cab6bb400da0dc1215befad658cc83114562e30737906abb7b51a3af9",
+      "originalBytes": 257564,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/protocol/manifest.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "2ff60f4126ed2195961ccd6681e03f9b4c9903061020274b21ff4bb2a7ee37c1",
+        "storedBytes": 67689
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/neutrality.json",
+      "originalSha256": "b7a9d749f2d9d7d4591b7046360c78154bb6ec003f8c0189330315b44280fceb",
+      "originalBytes": 1132142,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/evidence/neutrality.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "e63c72e3122fca656dae9f25266021e54eb9f34a84d3f2d8ecb3943f2e061afa",
+        "storedBytes": 49088
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/results/control/animation-audit.json",
+      "originalSha256": "4408e45b5287b10a4c1ed8a2e221170e6c6a42c3cbb6abf79539a4bb435e7c6e",
+      "originalBytes": 21177,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/evidence/results/control/animation-audit.json",
+        "encoding": "exact-copy",
+        "storedSha256": "4408e45b5287b10a4c1ed8a2e221170e6c6a42c3cbb6abf79539a4bb435e7c6e",
+        "storedBytes": 21177
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/results/control/records.json",
+      "originalSha256": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+      "originalBytes": 4613359,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/evidence/shared-records.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "17e370f70cbeacd6aa7377d8d38a7a283a6b6abf663d5b2b67272470348507f9",
+        "storedBytes": 1544137
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/results/observe/observations.json",
+      "originalSha256": "43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48",
+      "originalBytes": 30517010,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/evidence/results/observe/observations.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "4801cbeec63921f0bef03db06f5c54316be45c869550e0cdfb594037b73ab740",
+        "storedBytes": 987293
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/results/observe/records.json",
+      "originalSha256": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+      "originalBytes": 4613359,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/evidence/shared-records.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "17e370f70cbeacd6aa7377d8d38a7a283a6b6abf663d5b2b67272470348507f9",
+        "storedBytes": 1544137
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/review-seal.json",
+      "originalSha256": "1566818a361d1540903eb24f262c8fe20f02229df8677d7f08d6b6f06b711f4e",
+      "originalBytes": 1300,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/protocol/review-seal.json",
+        "encoding": "exact-copy",
+        "storedSha256": "1566818a361d1540903eb24f262c8fe20f02229df8677d7f08d6b6f06b711f4e",
+        "storedBytes": 1300
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/sources/control/tools/animation-audit.mjs",
+      "originalSha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+      "originalBytes": 47836,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/source/animation-audit.mjs",
+        "encoding": "exact-copy",
+        "storedSha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+        "storedBytes": 47836
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-causal-r1/actual-pass-order.json",
+      "originalSha256": "e09e2fa9b9645951f2f5e735d5dfa919d9554e794fb331111f05619bd17ac317",
+      "originalBytes": 123101,
+      "losslessLocation": {
+        "relativePath": "analysis/actual-pass-order.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "64d8cf41c0e3b2e416638b0999b73fcae2bb9acfeab552c98c99de3cfa905d34",
+        "storedBytes": 19213
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-causal-r1/physical-stages.json",
+      "originalSha256": "0653202d1cb6293482766cf40310d60cee11623bbc78fd7274445e71ebe506e7",
+      "originalBytes": 351622,
+      "losslessLocation": {
+        "relativePath": "analysis/physical-stages.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "5ab7df44e50080193e2b729655ae6e5b4b43924724a511a46b7f127b9fa798cb",
+        "storedBytes": 26850
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-causal-r1/return-record-gate.json",
+      "originalSha256": "b0a9dee4bd6e692ee81949fb1cd0d2d6750f8ce278fdaf1cbaa0f8a9625c379c",
+      "originalBytes": 27516,
+      "losslessLocation": {
+        "relativePath": "analysis/return-record-gate.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "c562a9adeeb65afe2a8ba9787c0aa824a669a40f49014ee31c748e99530de907",
+        "storedBytes": 1962
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-causal-r1/stage-geometry.json",
+      "originalSha256": "27061adc2d172d9876ebc71f0d0ebb1f4bc7c2c821498f8a904bb4105a888534",
+      "originalBytes": 554731,
+      "losslessLocation": {
+        "relativePath": "analysis/stage-geometry.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "69f004d358bb64404ff8ef94151d56485779dbca01edabed31de882718206e01",
+        "storedBytes": 71338
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-causal-r1/summary.json",
+      "originalSha256": "2d05f0550a4356f919e0db16a368831d53b6426aade0835d3ea3d8a798d3f3fe",
+      "originalBytes": 4425,
+      "losslessLocation": {
+        "relativePath": "analysis/summary.json",
+        "encoding": "exact-copy",
+        "storedSha256": "2d05f0550a4356f919e0db16a368831d53b6426aade0835d3ea3d8a798d3f3fe",
+        "storedBytes": 4425
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-independent-r1/ease-receipt.json",
+      "originalSha256": "375d79b75364769c49b7afef31fd367feba8e401f04b677286d6fb10309a707c",
+      "originalBytes": 120671,
+      "losslessLocation": {
+        "relativePath": "independent/ease/ease-receipt.json",
+        "encoding": "exact-copy",
+        "storedSha256": "375d79b75364769c49b7afef31fd367feba8e401f04b677286d6fb10309a707c",
+        "storedBytes": 120671
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-independent-r1/q-byte-verification.json",
+      "originalSha256": "9320b541becd178d3cb17e809c140664b31835caaac872219b2fa9556293804d",
+      "originalBytes": 3940,
+      "losslessLocation": {
+        "relativePath": "independent/ease/q-byte-verification.json",
+        "encoding": "exact-copy",
+        "storedSha256": "9320b541becd178d3cb17e809c140664b31835caaac872219b2fa9556293804d",
+        "storedBytes": 3940
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-integrity-r1/receipts/after-comparison.json",
+      "originalSha256": "3aa81de08f1b964fd821cef33de8d4d3ead1a299d7b1daf977df5b3069897e20",
+      "originalBytes": 1067501,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/outer/receipts/after-comparison.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "01cf26c2f54149b268809e9fcc06bce5e26397a4aa5c6e3ca39279c5ba6257de",
+        "storedBytes": 157914
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-integrity-r1/receipts/after-control.json",
+      "originalSha256": "68e9222f2b357127ec8c7a027c6a5a077b022ea7c873bb34355767f4a4df5cbe",
+      "originalBytes": 1067492,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/outer/receipts/after-control.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "f388bc6b7776eade83ed8577d6a5411e5cbb661a778d3301978620bc99f66daf",
+        "storedBytes": 157913
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-integrity-r1/receipts/after-observe.json",
+      "originalSha256": "ea0433f7fef935630888a36b4c92f96939be83395fe9916769921f5da1cff7a0",
+      "originalBytes": 1067492,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/outer/receipts/after-observe.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "540d6702d3c3fef3a5476f64b304563f056eb6095c8744e8a9e5c8cfebf08f48",
+        "storedBytes": 157915
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-integrity-r1/receipts/before-comparison.json",
+      "originalSha256": "cb0799dd27a43587c204441fd7487028a54358e6b002a6b906445a1043c4d3af",
+      "originalBytes": 1067504,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/outer/receipts/before-comparison.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "1b74b04c3deaf34755c7f422a354e5366beadd96a51ecb9b31bc72ed82706743",
+        "storedBytes": 157915
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-integrity-r1/receipts/before-control.json",
+      "originalSha256": "c1547401a632f35ea92f8a2ca5e6790b956c87778db76b1527dcb2cb874d4061",
+      "originalBytes": 1067495,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/outer/receipts/before-control.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "33caaef44420f2fb02ec82d4e458824ca8d36bdcc1aca97dd0cc05397a3b2349",
+        "storedBytes": 157914
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-integrity-r1/receipts/before-observe.json",
+      "originalSha256": "ec04ac59c81e5736741470543265351c7df41961365a8a8e9e1126e1f29fef0a",
+      "originalBytes": 1067495,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/outer/receipts/before-observe.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "f8ea4443fafe473eff62938ba44e56d2ce03d7de0d9f6bc97991cc48730b4f43",
+        "storedBytes": 157913
+      }
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-stencil-independent-r1/receipt.json",
+      "originalSha256": "350ccf6f90a03632dc0347550b13cf591dcdb2184b9a6cc5d749d8f22abbdba9",
+      "originalBytes": 94897,
+      "losslessLocation": {
+        "relativePath": "independent/stencil/receipt.json",
+        "encoding": "exact-copy",
+        "storedSha256": "350ccf6f90a03632dc0347550b13cf591dcdb2184b9a6cc5d749d8f22abbdba9",
+        "storedBytes": 94897
+      }
+    },
+    {
+      "originalPath": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/output/reference-contact-audit/animation-audit.json",
+      "originalSha256": "037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615",
+      "originalBytes": 21177,
+      "losslessLocation": {
+        "relativePath": "../drink-can-reference-contact-2026-11-28/official/reference-animation-audit.json.gz",
+        "encoding": "gzip-mtime-zero",
+        "storedSha256": "a22f561df3f5bc96e275e884be535578aa524f48f923c5920530cc101a8fcc32",
+        "storedBytes": 2883
+      }
+    },
+    {
+      "originalPath": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/animation-audit.mjs",
+      "originalSha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+      "originalBytes": 47836,
+      "losslessLocation": {
+        "relativePath": "../drink-can-early-canonical-2026-11-28/source/animation-audit.mjs",
+        "encoding": "exact-copy",
+        "storedSha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+        "storedBytes": 47836
+      }
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-metadata-2026-11-28/postcheck/referenceFK.raw.json",
+      "originalSha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c",
+      "originalBytes": 2045,
+      "losslessLocation": {
+        "relativePath": "../drink-can-reference-metadata-2026-11-28/postcheck/referenceFK.raw.json",
+        "encoding": "exact-copy",
+        "storedSha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c",
+        "storedBytes": 2045
+      }
+    }
+  ],
+  "reproductionLimit": "Original producers retain their absolute paths. These copies do not promise a standalone rerunnable package."
+}

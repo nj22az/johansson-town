@@ -1,0 +1,17 @@
+{
+  "kind": "Two exact original files represented by one lossless stored payload",
+  "storedPath": "evidence/shared-records.json.gz",
+  "originalAliases": [
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/results/control/records.json",
+      "originalSha256": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+      "originalBytes": 4613359
+    },
+    {
+      "originalPath": "/tmp/can-reference-early-canonical-r1/results/observe/records.json",
+      "originalSha256": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+      "originalBytes": 4613359
+    }
+  ],
+  "byteEqualityIndependentlyChecked": true
+}

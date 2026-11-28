@@ -1,0 +1,86 @@
+{
+  "status": "SAVED_CANONICAL_EARLY_STAGE_EXTRACTION_NOT_A_REPAIR_PROPOSAL",
+  "returnVsRecordBitChecks": 168,
+  "nativeSampleEqualsNativeTargetElbowBits": true,
+  "maxSourceReferenceReconstructionErrorM": 5.640599496620651e-16,
+  "maxPhysicalFKVersusOriginalFreshGeometryM": 2.2890463418088597e-16,
+  "allWeightsOne": true,
+  "maxRightSizeAdjustmentM": 0.0,
+  "maxNativeToMainTargetM": 0.02477941712171848,
+  "anyTargetReachClamp": false,
+  "rightCandidateValues": [
+    0
+  ],
+  "allSubsequentElbowQBitsExact": true,
+  "minimumPoleProjectionM": 0.1181783313040713,
+  "minimumReachSlackM": 0.05564984304155063,
+  "bodyRanges": {
+    "Johansson": {
+      "nativeBendRad": {
+        "min": 1.1583063942548788,
+        "max": 1.4497022644022768
+      },
+      "targetBendRad": {
+        "min": 1.1583063540806455,
+        "max": 1.4497024586238978
+      },
+      "biasPlaneTurnRad": {
+        "min": 0.001992339402076075,
+        "max": 0.012371193387922043
+      },
+      "unbiasedPoleProjectionM": {
+        "min": 0.12019267889902789,
+        "max": 0.14554312252662613
+      },
+      "reachSlackM": {
+        "min": 0.07164238453163924,
+        "max": 0.11042941236754666
+      }
+    },
+    "Sverker": {
+      "nativeBendRad": {
+        "min": 1.1577098825910517,
+        "max": 1.4493949621757898
+      },
+      "targetBendRad": {
+        "min": 1.0415720469427971,
+        "max": 1.3233762484156188
+      },
+      "biasPlaneTurnRad": {
+        "min": 0.004300740681421718,
+        "max": 0.013108863022929114
+      },
+      "unbiasedPoleProjectionM": {
+        "min": 0.1181783313040713,
+        "max": 0.14380467692173834
+      },
+      "reachSlackM": {
+        "min": 0.05564984304155063,
+        "max": 0.08857860783739696
+      }
+    }
+  },
+  "inputPins": {
+    "/tmp/can-reference-early-canonical-r1/neutrality.json": "b7a9d749f2d9d7d4591b7046360c78154bb6ec003f8c0189330315b44280fceb",
+    "/tmp/can-reference-early-canonical-r1/results/control/records.json": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+    "/tmp/can-reference-early-canonical-r1/results/observe/records.json": "04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a",
+    "/tmp/can-reference-early-canonical-r1/results/observe/observations.json": "43441076c1e4337f182352b4bc7f5b3c52ba06be1ec1d7e7f2eefb6f23c6eb48",
+    "/tmp/can-reference-early-canonical-r1/results/control/animation-audit.json": "4408e45b5287b10a4c1ed8a2e221170e6c6a42c3cbb6abf79539a4bb435e7c6e",
+    "/tmp/can-reference-early-canonical-r1/manifest.json": "9d43dc4cab6bb400da0dc1215befad658cc83114562e30737906abb7b51a3af9",
+    "/tmp/can-reference-early-canonical-r1/review-seal.json": "1566818a361d1540903eb24f262c8fe20f02229df8677d7f08d6b6f06b711f4e",
+    "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-metadata-2026-11-28/postcheck/referenceFK.raw.json": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+    "/tmp/can-reference-early-integrity-r1/receipts/after-comparison.json": "3aa81de08f1b964fd821cef33de8d4d3ead1a299d7b1daf977df5b3069897e20",
+    "/tmp/can-reference-early-integrity-r1/receipts/after-control.json": "68e9222f2b357127ec8c7a027c6a5a077b022ea7c873bb34355767f4a4df5cbe",
+    "/tmp/can-reference-early-integrity-r1/receipts/after-observe.json": "ea0433f7fef935630888a36b4c92f96939be83395fe9916769921f5da1cff7a0",
+    "/tmp/can-reference-early-integrity-r1/receipts/before-comparison.json": "cb0799dd27a43587c204441fd7487028a54358e6b002a6b906445a1043c4d3af",
+    "/tmp/can-reference-early-integrity-r1/receipts/before-control.json": "c1547401a632f35ea92f8a2ca5e6790b956c87778db76b1527dcb2cb874d4061",
+    "/tmp/can-reference-early-integrity-r1/receipts/before-observe.json": "ec04ac59c81e5736741470543265351c7df41961365a8a8e9e1126e1f29fef0a"
+  },
+  "scriptSha256": "f431e6f27d15ac1a5b3e9d45e26d2581f7de941efd611374d7df1931bf75d27c",
+  "limits": [
+    "Pure saved math only. No new runtime replay, source/curve/tolerance variant or proposal.",
+    "Per-stage angular velocities are compared at matching original frames, not assigned to search trials.",
+    "Intermediate stage global-stroke rest/peak baselines are unavailable outside this window; no stage-wide principles pass/fail claim."
+  ]
+}

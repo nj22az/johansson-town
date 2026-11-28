@@ -1,0 +1,21 @@
+{
+  "status": "SAVED_CAUSAL_ANALYSIS_CLOSED_INPUTS_STABLE_NO_REPAIR_PROPOSAL",
+  "files": {
+    "/tmp/can-reference-early-causal-r1/return-record-gate.json": "b0a9dee4bd6e692ee81949fb1cd0d2d6750f8ce278fdaf1cbaa0f8a9625c379c",
+    "/tmp/can-reference-early-causal-r1/summary.json": "2d05f0550a4356f919e0db16a368831d53b6426aade0835d3ea3d8a798d3f3fe",
+    "/tmp/can-reference-early-causal-r1/physical-stages.json": "0653202d1cb6293482766cf40310d60cee11623bbc78fd7274445e71ebe506e7",
+    "/tmp/can-reference-early-causal-r1/actual-pass-order.json": "e09e2fa9b9645951f2f5e735d5dfa919d9554e794fb331111f05619bd17ac317",
+    "/tmp/can-reference-early-causal-r1/stage-geometry.json": "27061adc2d172d9876ebc71f0d0ebb1f4bc7c2c821498f8a904bb4105a888534",
+    "/tmp/can-reference-early-causal-r1/README.md": "0b0886b4de4084bb24c4ef0a3443a23d072d17b312157b4479b158a043bb6170",
+    "/tmp/can-reference-early-causal-r1/causal-receipt.json": "e41cc3209ea3fc292e071c81ae69dbf17583edcb7b9e2bf0fe4df7fa801f5f1f"
+  },
+  "producers": {
+    "/tmp/analyse-can-reference-early-causal-r1.py": "f431e6f27d15ac1a5b3e9d45e26d2581f7de941efd611374d7df1931bf75d27c",
+    "/tmp/analyse-can-reference-early-physical-r1.py": "719807366f05e7b3cd48aedea70fa4ee0b414d8be80ef757a2e0c60a5f7f25dd",
+    "/tmp/analyse-can-reference-early-pass-order-r1.py": "b2bf27e68a2822c5bd6b6281cfb25767e91df57b36bfa83e8776d7c424b35ce0",
+    "/tmp/seal-can-reference-early-causal-r1.py": "52a352394d966276e2d7ee721a13d6f7acb3b4649dfdc9af2b0353ebfb913c94"
+  },
+  "sourceRecordEndGateExact": true,
+  "all56ActualHistoryStatesAndTwoPassCountsVerified": true,
+  "noActiveModelOrNodeProcess": true
+}
