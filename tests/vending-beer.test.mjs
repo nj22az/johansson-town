@@ -4,8 +4,8 @@ import {readFileSync,existsSync} from 'node:fs';
 import * as THREE from '../vendor/three.module.js';
 import {installDOM} from './fixtures.mjs';
 import {VENDING_PRODUCTS,RETIRED_VENDING,VENDING_BEER_HOURS,VENDING_BEER_STOCK,DRINKING_AGE,DRINKABLE,EMPTY_CAN,emptyFor,canColour,alcoholOf,
- beerOnSale,vendingRefusal,residentVendingChoice,vendingBuyersOf} from '../src/commerce/vending-catalogue.js';
-import {VENDING_COLUMNS,VENDING_MACHINE,createVendingMachine} from '../src/world/vending.js';
+ beerOnSale,vendingRefusal,residentVendingChoice,vendingBuyersOf,vendingProductsFor} from '../src/commerce/vending-catalogue.js';
+import {VENDING_COLUMNS,VENDING_MACHINE,createVendingMachine,vendingColumnsFor} from '../src/world/vending.js';
 import {LAGER_ALCOHOL,LIMIT} from '../src/people/drunk.js';
 import {castMember,CAST} from '../src/people/cast.js';
 import {PRODUCTS} from '../src/commerce/products-data.js';
@@ -55,8 +55,9 @@ test('the line-up: beer where the teas and coffee were, every can with who press
  assert.ok(VENDING_COLUMNS.filter(c=>c.id==='jugon-draft').length>=VENDING_COLUMNS.filter(c=>c.id==='tako-black').length);
 });
 
-test('the long can stands in the window: the top row is tall enough for it, under the lit header',()=>{
- const g=createVendingMachine(),M=VENDING_MACHINE;
+test('the long can stands in Sakura’s window: the top row is tall enough for it, under the lit header',()=>{
+ const g=createVendingMachine({stock:'sakura'}),M=VENDING_MACHINE;
+ assert.ok(g.userData.samples.some(s=>s.size===500),'Sakura has the long can');
  for(const s of g.userData.samples.filter(s=>s.size===500)){const C=M.cans[500];assert.ok(s.y+C.height<s.top-.02,'the long can clear of the top of its window');}
  const [top]=M.bands;assert.ok(top.top<M.header.bottom-.02,'the window’s glass below the header’s bezel');
  assert.ok(M.header.top<M.size.height-.015,'the header inside the cabinet');
@@ -69,9 +70,9 @@ test('the night: no beer from 23:00 to 05:00, the soft drinks still sold; the ru
   assert.equal(beerOnSale(m),on,`beer at ${Math.floor(m%1440/60)}:${String(m%60).padStart(2,'0')}`);
  assert.equal(beerOnSale(12*60,{open:false}),false,'indoors, not while its hall is shut');
  const kame=VENDING_PRODUCTS.find(p=>p.id==='kame-lager'),soda=VENDING_PRODUCTS.find(p=>p.id==='shikuwasa');
- assert.match(vendingRefusal(kame,{minutes:23*60+30}),/^Sale stopped/);assert.equal(vendingRefusal(soda,{minutes:23*60+30}),null);assert.equal(vendingRefusal(kame,{minutes:21*60}),null);
+ assert.match(vendingRefusal(kame,{minutes:23*60+30,stock:'sakura'}),/^Sale stopped/);assert.equal(vendingRefusal(soda,{minutes:23*60+30,stock:'sakura'}),null);assert.equal(vendingRefusal(kame,{minutes:21*60,stock:'sakura'}),null);
  // the machine's beer buttons: lit by day, dark with 販売中止 by night (the lit atlas's own cells), the rest untouched
- const g=createVendingMachine(),beer=g.getObjectByName('Beer buttons'),lit=g.getObjectByName('Vending lit panels'),before=lit.geometry;
+ const g=createVendingMachine({stock:'sakura'}),beer=g.getObjectByName('Beer buttons'),lit=g.getObjectByName('Vending lit panels'),before=lit.geometry;
  const vAt=geo=>{const uv=geo.attributes.uv;let lo=1,hi=0;for(let i=0;i<uv.count;i++){lo=Math.min(lo,uv.getX(i));hi=Math.max(hi,uv.getX(i));}return [lo,hi];};
  assert.equal(beer.geometry.attributes.position.count,6*VENDING_COLUMNS.filter(c=>c.beer).length,'one lamp for each beer column');
  const day=vAt(beer.geometry);g.userData.beerOnSale(false);const night=vAt(beer.geometry);
@@ -81,40 +82,66 @@ test('the night: no beer from 23:00 to 05:00, the soft drinks still sold; the ru
  assert.ok(g.userData.parts.includes('Alcohol sticker'),'the sticker every alcohol machine carries: the warning, the stop hours, the seller');
 });
 
-test('the Port Terminal’s machine keeps the hours too: the hall never shuts, the beer stops at eleven',async()=>{
+test('the Port Terminal’s machine sells soft drinks only, at every hour',async()=>{
  const {buildPortHall}=await import('../src/world/interiors/port-hall.js');
- const room=new THREE.Group(),hall=buildPortHall({room,reg:(object,label,fn)=>{object.userData.hit={label,fn};},collider(){},action(){}});
+ const room=new THREE.Group(),prompts=[],orders=[],hall=buildPortHall({room,reg:(object,label,fn)=>{object.userData.hit={label,fn};prompts.push(object);},collider(){},action:(...args)=>orders.push(args)});
  let machine=null;room.traverse(o=>{if(o.name==='Harbour vending machine')machine=o;});assert.ok(machine);
- hall.tick(0,23*60+20);assert.equal(machine.userData.beerSelling,false,'dark at 23:20');
- hall.tick(0,5*60+10);assert.equal(machine.userData.beerSelling,true,'lit again at 05:10');
+ assert.equal(machine.userData.vendingStock,'soft');assert.ok(machine.userData.columns.every(c=>!c.beer));
+ assert.equal(machine.getObjectByName('Beer buttons'),undefined);assert.ok(!machine.userData.parts.includes('Alcohol sticker'));
+ for(const minutes of [12*60,23*60+20,5*60+10]){hall.tick(0,minutes);assert.equal(machine.userData.beerSelling,false,'no beer at '+minutes);}
+ const prompt=prompts.find(p=>/Buy a drink from the vending machine/.test(p.userData.hit.label));assert.ok(prompt);
+ assert.equal(prompt.userData.vendingStock,'soft');prompt.userData.hit.fn();assert.deepEqual(orders.at(-1),['vending','soft']);
 });
 
 test('the machine’s menu: the beer buttons dark at night and refused, the soft drinks sold; by day a beer is bought',async()=>{
  const {createActivities}=await import('../activities.js?snappy=1');
  const dom=installDOM();let minutes=23*60+30;const said=[];
  const acts=createActivities({say:s=>said.push(s),onWeather(){},onTime(){},getMinutes:()=>minutes});
- acts.state.yen=1000;acts.action('vending');
+ acts.state.yen=1000;acts.action('vending','sakura');
  assert.ok(dom.has('Kame · Island lager · not sold until 5:00')&&dom.has('Jugon · Big draft · not sold until 5:00'),'the beer stopped (in English; the lamps say 販売中止): '+dom.labels().join(' | '));
  dom.button('Kame · Island lager · not sold until 5:00');assert.equal(acts.state.yen,1000);assert.ok(!acts.state.inventory.includes('Kame lager'),'no beer at night');
  dom.button('Shikuwasa · Citrus soda · ¥120');assert.equal(acts.state.yen,880);assert.ok(acts.state.inventory.includes('Shikuwasa soda'),'the soda still sells');
- minutes=19*60;acts.action('vending');dom.button('Jugon · Big draft · ¥280');assert.equal(acts.state.yen,600);assert.ok(acts.state.inventory.includes('Jugon big draft'));
+ minutes=19*60;acts.action('vending','sakura');dom.button('Jugon · Big draft · ¥280');assert.equal(acts.state.yen,600);assert.ok(acts.state.inventory.includes('Jugon big draft'));
+});
+
+test('every other machine and a missing or unknown stock choice offer soft drinks only',async()=>{
+ const soft=VENDING_PRODUCTS.filter(p=>!p.alcohol);
+ assert.deepEqual(vendingProductsFor('sakura'),VENDING_PRODUCTS);
+ for(const stock of [undefined,'soft','port-hall','unknown']){
+  assert.deepEqual(vendingProductsFor(stock),soft,'soft catalogue for '+stock);
+  const columns=vendingColumnsFor(stock);assert.equal(columns.length,16);assert.ok(columns.every(c=>!c.beer&&soft.some(p=>p.id===c.id)));
+  for(const p of beers)assert.ok(vendingRefusal(p,{minutes:21*60,stock}),p.id+' refused at '+stock);
+  const machine=createVendingMachine({stock});assert.equal(machine.userData.vendingStock,'soft');
+  assert.ok(machine.userData.columns.every(c=>!c.beer));assert.deepEqual(machine.userData.samples.map(s=>s.id),columns.map(c=>c.id),'displayed cans match the machine’s stock');assert.equal(machine.getObjectByName('Beer buttons'),undefined);
+  assert.ok(!machine.userData.parts.includes('Alcohol sticker'));machine.userData.beerOnSale(true);assert.equal(machine.userData.beerSelling,false);
+ }
+ const {createActivities}=await import('../activities.js?snappy=1'),dom=installDOM();
+ const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>21*60});acts.state.yen=1000;
+ for(const stock of [undefined,'soft','port-hall','unknown']){
+  acts.action('vending',stock);
+  for(const p of beers)assert.ok(!dom.labels().some(label=>label.startsWith(p.brand[0]+p.brand.slice(1).toLowerCase()+' · ')),p.id+' absent at '+stock);
+  for(const p of soft)assert.ok(dom.has(p.label),p.id+' sold at '+stock);
+ }
+ dom.button('J-coffee · Black coffee · ¥120');assert.equal(acts.state.yen,880);assert.ok(acts.state.inventory.includes('J-Coffee'));
 });
 
 test('a resident at a machine: never a beer for a child; a grown-up’s beer in their own evening, counted as a bar’s',async()=>{
  for(const c of CAST.filter(c=>c.age!==null&&c.age<DRINKING_AGE))for(let m=0;m<1440;m+=30)for(const place of ['evening','stroll','park','work'])
-  assert.ok(!residentVendingChoice({name:c.name,age:c.age,place,minutes:m}).alcohol,`${c.name} (${c.age}) at ${m}`);
+  assert.ok(!residentVendingChoice({name:c.name,age:c.age,place,minutes:m,stock:'sakura'}).alcohol,`${c.name} (${c.age}) at ${m}`);
  for(const p of beers)for(const name of p.for){const age=castMember(name).age;if(age===null)continue;
-  assert.equal(residentVendingChoice({name,age,place:'evening',minutes:21*60}).id,p.for.includes(name)&&beers.find(b=>b.for.includes(name)).id,`${name}’s evening can`);
-  assert.ok(!residentVendingChoice({name,age,place:'evening',minutes:23*60+15}).alcohol,`${name}: none after eleven`);
-  assert.ok(!residentVendingChoice({name,age,place:'work',minutes:21*60}).alcohol,`${name}: none at work`);
-  assert.ok(!residentVendingChoice({name,age,place:'evening',minutes:21*60,tipsy:LIMIT}).alcohol,`${name}: none past their limit`);}
- assert.ok(!residentVendingChoice({name:'Ryo',age:null,place:'evening',minutes:21*60}).alcohol,'no recorded age, no beer');
+  assert.equal(residentVendingChoice({name,age,place:'evening',minutes:21*60,stock:'sakura'}).id,p.for.includes(name)&&beers.find(b=>b.for.includes(name)).id,`${name}’s evening can`);
+  assert.ok(!residentVendingChoice({name,age,place:'evening',minutes:23*60+15,stock:'sakura'}).alcohol,`${name}: none after eleven`);
+  assert.ok(!residentVendingChoice({name,age,place:'work',minutes:21*60,stock:'sakura'}).alcohol,`${name}: none at work`);
+  assert.ok(!residentVendingChoice({name,age,place:'evening',minutes:21*60,tipsy:LIMIT,stock:'sakura'}).alcohol,`${name}: none past their limit`);
+  for(const stock of [undefined,'soft','port-hall','unknown'])assert.ok(!residentVendingChoice({name,age,place:'evening',minutes:21*60,stock}).alcohol,`${name}: none at ${stock}`);}
+ assert.ok(!residentVendingChoice({name:'Ryo',age:null,place:'evening',minutes:21*60,stock:'sakura'}).alcohol,'no recorded age, no beer');
  // in the street: the machine's label, a grown-up and a child, each walked up to it in the evening
  const {createTownActivities}=await import('../src/people/town-activities.js');
  const {createResidentLedger}=await import('../src/people/resident-personalities.js');
  const machine=new THREE.Object3D();machine.position.set(0,1,0);machine.userData.hit={label:'Buy a drink',inside:false,fn:()=>{throw Error('a resident pressed the player’s button');}};
  const street=new THREE.Group();street.add(machine);
- for(const [name,beer] of [['Ryo',true],['Vy',false],['Riku',false]]){
+ for(const [name,stock,beer] of [['Ryo','sakura',true],['Ryo','soft',false],['Ryo',undefined,false],['Vy','sakura',false],['Riku','sakura',false]]){
+  machine.userData.vendingStock=stock;
   const state={},ledger=createResidentLedger(()=>state),activity=createTownActivities({getTargets:()=>[machine],collides:()=>false,ledger});
   const g=new THREE.Group();g.userData={name,hit:{inside:false}};g.position.set(2,0,0);street.add(g);const person={g,profile:{...castMember(name),name}},base={place:'evening',target:[2,0]};
   let use=null;for(let m=21*60;m<21*60+40&&!use?.drink;m+=1){activity.plan(person,base,m,false,.1);use=activity.stateFor(person);if(use?.target)g.position.set(use.target[0],0,use.target[1]);}
@@ -123,6 +150,36 @@ test('a resident at a machine: never a beer for a child; a grown-up’s beer in 
   assert.equal(!!use.drink.alcohol,beer,`${name}: ${use.drink.inventoryName}`);assert.equal(bought.cost,use.drink.price,'paid what it costs');
   assert.equal((g.userData.tipsy||0)>0,beer,'a beer counts toward the evening');
   activity.release(person,21*60+40);street.remove(g);
+ }
+});
+
+test('only the machine by Sakura is black and stocks beer, and its purchase prompt carries that stock',async()=>{
+ installDOM();globalThis.self=globalThis;
+ const {createTown}=await import('../src/world/town.js');
+ const {createIslandBusinesses}=await import('../src/world/businesses.js');
+ const {SAKURA_VENDING}=await import('../src/world/okinawa/old-town.js');
+ const prompts=[],orders=[],world=createTown({scene:new THREE.Scene(),sites:createIslandBusinesses(),mobile:true,kitano:'distant',shadows:false,
+  register:(object,label,fn)=>{object.userData.hit={label,fn};if(label==='Buy a drink')prompts.push(object);},enter(){},onAction:(...args)=>orders.push(args),getPlayerPosition:()=>new THREE.Vector3()});
+ world.group.updateMatrixWorld(true);
+ const machines=[];world.group.traverse(o=>{if(o.name==='Harbour vending machine')machines.push(o);});
+ assert.ok(machines.length>=6,'all street machines are checked');assert.equal(prompts.length,machines.length,'every machine has its own purchase prompt');
+ const sakura=machines.filter(m=>m.userData.vendingStock==='sakura');assert.equal(sakura.length,1,'one beer machine');
+ const at=sakura[0].getWorldPosition(new THREE.Vector3());
+ assert.ok(Math.abs(at.x-SAKURA_VENDING.x)<.001&&Math.abs(at.z-SAKURA_VENDING.z)<.001,'the beer machine is by Sakura');
+ function cabinetColour(machine){
+  const geometry=machine.getObjectByName('Vending machine body').geometry,P=geometry.attributes.position,C=geometry.attributes.color,colour=new THREE.Color(0);let count=0;
+  for(let i=0;i<P.count;i++)if(P.getZ(i)<-VENDING_MACHINE.size.depth/2+.02&&P.getY(i)>1.65){colour.r+=C.getX(i);colour.g+=C.getY(i);colour.b+=C.getZ(i);count++;}
+  assert.ok(count>20,'the upper back of the actual cabinet is sampled');return colour.multiplyScalar(1/count);
+ }
+ for(const machine of machines){
+  const beer=machine===sakura[0],stock=beer?'sakura':'soft',colour=cabinetColour(machine);
+  assert.equal(machine.userData.vendingStock,stock);
+  assert.deepEqual(machine.userData.samples.map(s=>s.id),vendingColumnsFor(stock).map(c=>c.id),'the real machine displays its own stock');
+  if(beer){assert.ok(Math.max(colour.r,colour.g,colour.b)<.05,'Sakura’s cabinet is black');assert.ok(machine.userData.columns.some(c=>c.beer));assert.ok(machine.userData.parts.includes('Alcohol sticker'));assert.ok(machine.getObjectByName('Beer buttons'));}
+  else{assert.ok(colour.r>.3&&colour.r>4*colour.g&&colour.r>4*colour.b,'the other cabinets stay red');assert.ok(machine.userData.columns.every(c=>!c.beer));assert.ok(!machine.userData.parts.includes('Alcohol sticker'));assert.equal(machine.getObjectByName('Beer buttons'),undefined);}
+  const expected=machine.localToWorld(new THREE.Vector3(0,0,.95)),prompt=prompts.find(p=>{const point=p.getWorldPosition(new THREE.Vector3());return Math.hypot(point.x-expected.x,point.z-expected.z)<.001;});
+  assert.ok(prompt,'a prompt in front of this machine');assert.equal(prompt.userData.vendingStock,stock,'residents read the same stock');
+  prompt.userData.hit.fn();assert.deepEqual(orders.at(-1),['vending',stock],'the player reads the same stock');
  }
 });
 

@@ -23,7 +23,8 @@ test('vending is drawn in code, so it is always there and never waits on a downl
 test('the drinks machine: a 1990s can machine’s size, its window of dummy cans, its money panel and its pocket',async()=>{
  installDOM();
  const THREE=await import('../vendor/three.module.js');
- const {VENDING_MACHINE:M,VENDING_COLUMNS,vendingPoints}=await import('../src/world/vending.js');
+ const {VENDING_MACHINE:M,vendingColumnsFor,vendingPoints}=await import('../src/world/vending.js');
+ const VENDING_COLUMNS=vendingColumnsFor();
  const {VENDING_PRODUCTS}=await import('../src/commerce/vending-catalogue.js');
  const g=createVendingMachine(),parts=g.userData.parts,body=g.getObjectByName('Vending machine body');
  const b=new THREE.Box3().setFromObject(body),size=b.getSize(new THREE.Vector3());

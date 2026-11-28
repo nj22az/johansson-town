@@ -15,10 +15,21 @@ const pendingAudio=new Map();
 function loadSound(name){
  if(buffers.has(name))return Promise.resolve(true);
  if(pendingAudio.has(name))return pendingAudio.get(name);
- const task=(async()=>{try{const response=await fetch(assetURL('audio/'+name+'.wav'));if(!response.ok)throw Error(name);buffers.set(name,await ctx.decodeAudioData(await response.arrayBuffer()));return true;}catch{return false;}})();
+ const task=(async()=>{try{const file=name==='studio-ident'?'studio/johansson-ident.mp3':name+'.wav',response=await fetch(assetURL('audio/'+file));if(!response.ok)throw Error(name);buffers.set(name,await ctx.decodeAudioData(await response.arrayBuffer()));return true;}catch{return false;}})();
  pendingAudio.set(name,task);return task;
 }
 function voice(name,loop=false){if(!ctx)return null;if(!buffers.has(name)){void loadSound(name);return null;}const source=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner();source.buffer=buffers.get(name);source.loop=loop;gain.gain.value=0;source.connect(gain).connect(pan).connect(master);source.start();return {source,gain,pan};}
+
+let studioIdent=null;
+/** Called only from a title-screen gesture. Share the town's context and mute control; never gate game readiness. */
+export async function playStudioIdent(){
+ unlockTownAudio();if(!enabled||!ctx||document.hidden||studioIdent)return false;
+ if(!await loadSound('studio-ident')||!enabled||document.hidden||studioIdent)return false;
+ const v=voice('studio-ident');if(!v)return false;studioIdent=v;v.gain.gain.value=.85;
+ // Audio time pauses with a hidden tab. Keep ownership until the source ends, rather than a wall-clock timeout.
+ v.source.onended=()=>{if(studioIdent===v)studioIdent=null;v.source.disconnect();v.gain.disconnect();v.pan.disconnect();};
+ return true;
+}
 /**
  * The shore at the beach corner, synthesised: there is no recording of it, and a loop
  * would repeat. Brown noise through a low-pass is the sea; its level follows a swell

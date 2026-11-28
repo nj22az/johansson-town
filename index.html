@@ -4,73 +4,84 @@
 <meta charset="utf-8">
 <script>/* A shared islander (?avatar=code) opens in Johansson Studio, where looks are made and sent to World (src/studio-handoff.js). */{const c=new URLSearchParams(location.search).get('avatar');if(c)location.replace('/avatar-creator/?r='+encodeURIComponent(c));}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=resizes-content">
-<meta name="theme-color" content="#16815E">
+<meta name="theme-color" content="#fff5df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Johansson World">
 <meta name="description" content="A small harbour town with a 1990s way of life and your device’s calendar. Walk its streets, meet the residents, browse the shops and settle into daily life.">
-<style>:root,html,body{margin:0;background:#f7f8f9!important}</style>
+<style>:root,html,body{margin:0;background:#fff5df!important}</style>
 <script>/* The title's backdrop while the town is built: its own view by day or by night, by the hour here (title-screen.css). */{const h=new Date().getHours();document.documentElement.dataset.titleLight=h>=6&&h<19?'day':'night';}</script>
 <link rel="icon" type="image/png" href="./assets/icons/town-192.png">
 <link rel="apple-touch-icon" href="./assets/icons/town-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap">
-<!-- LINE Seed JP draws ā ē ī ō ū with the bar beside the letter, not over it: those ten letters, and only those, come
-     from Figtree, which sits first in the font lists (line-ui.css, src/feed/comic.js). The face is line-ui.css's own,
-     a file of the ten letters with a range of the ten (assets/fonts/figtree-macrons.woff2): Google's text= subset,
-     linked here before, also took every plain vowel. -->
+<link rel="preload" href="./assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The complete local Figtree face draws plain letters and the island's long vowels at the same weights. -->
 <link rel="stylesheet" href="./base.css?h=71f517c5">
 <link rel="stylesheet" href="./context-controls.css?h=f898462d">
 <title>Johansson World</title>
-<link rel="stylesheet" href="./landing.css?h=2fccf85a">
+<link rel="stylesheet" href="./landing.css?h=e66e3684">
 <link rel="stylesheet" href="./dual-controls.css?h=396f3a7b">
-<link rel="stylesheet" href="./tomodachi-ui.css?h=e851b42d">
+<link rel="stylesheet" href="./tomodachi-ui.css?h=36c19e57">
 <link rel="stylesheet" href="./photo-mode.css?h=23db1895">
 <link rel="stylesheet" href="./quiet-ui.css?h=4a35d3c8">
 <link rel="stylesheet" href="./context-rail.css?h=a4e11923">
-<link rel="stylesheet" href="./line-ui.css?h=0d0e4612">
-<link rel="stylesheet" href="./quiet-hud.css?h=5576c077">
-<link rel="stylesheet" href="./title-screen.css?h=ceb6eab4">
-<link rel="stylesheet" href="./town-directory.css?h=5fef277a">
+<link rel="stylesheet" href="./line-ui.css?h=b7152428">
+<link rel="stylesheet" href="./title-screen.css?h=71529c27">
+<link rel="stylesheet" href="./studio-loading.css?h=db8f07a7">
+<link rel="stylesheet" href="./town-directory.css?h=0815501d">
 <link rel="stylesheet" href="./ferry-operations.css?h=1625ed17">
-<link rel="stylesheet" href="./town-book.css?h=61d9ed28">
-<link rel="modulepreload" data-town-runtime href="./runtime/title-menu-BiWnPxTL.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/staff-bench-DoWLzgHO.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/friendship-BCOqg6Jq.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/compact-shops-qwl8T_mG.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/cast-qq4fui9w.js">
+<link rel="stylesheet" href="./town-book.css?h=629dbe48">
+<link rel="stylesheet" href="./quiet-hud.css?h=cc0b1ed3">
+<link rel="modulepreload" data-town-runtime href="./runtime/title-menu-BE5GPMZz.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/staff-bench-Dc5qAllJ.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/friendship-TroLMuJR.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/compact-shops-DeQFpkdK.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/cast-B9JZMipe.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/harbour-park-plan-W1RAhF3M.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/preload-helper-PPVm8Dsz.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/fish-DYpmxfHr.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/fish-BPFT6uUs.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-CNkdjL5F.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-v_STCNJY.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-BAUm7Puh.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/game-BLbNzlqh.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/halloween-B_qimJzs.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/animate-qe0eSizJ.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/actors-BcFHSVx6.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/pixar-Wdf5Jk7m.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/onsen-CXaZT13a.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/sakura-interior-BNFsNNNB.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/sato-ramen-C72bsmZq.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/town-hall-RTbP4M7r.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/studio-handoff-DH_Ftr2D.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/storyteller-CydEH0Pk.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/game-BGoEjkxc.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/halloween-d7wP6tFl.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/animate-DKYPeFig.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/actors-DjeLmWTF.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/pixar-D7HuSfFj.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/onsen-C1-8Ptbq.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/sakura-interior-DCRLbjPf.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/sato-ramen-C9Y5mlPk.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/town-hall-00_dAJ-m.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/studio-handoff-DK2_OxZo.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/storyteller-DuajDe4Q.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/thuan-voice-Dz-XGNqd.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/hat-models-AnaTq3s2.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/hat-models-Drj3RIJD.js">
 </head>
 <body>
 <canvas id="game" aria-label="Johansson World three-dimensional game"></canvas>
 <div id="ink"></div>
 <div id="threshold"></div>
-<section id="start">
+<section id="start" class="loading-island">
   <div id="splash" class="splash done" aria-hidden="true"></div>
   <section id="title" class="title-screen" data-weather="sunny" aria-labelledby="titleLogo">
     <div class="title-backdrop" aria-hidden="true"></div>
+    <div class="studio-loading" aria-label="Loading Johansson World">
+      <div class="studio-ident">
+        <button id="playStudioIdent" class="studio-ident-medallion" type="button" aria-label="Play the Johansson Animation Studios jingle"><img id="studioIdentLogo" class="studio-ident-logo" src="./assets/graphics/brand/johansson-animation-studios.svg" width="320" height="320" alt="Johansson Animation Studios"></button>
+        <p class="studio-ident-presents" aria-hidden="true">PRESENTS</p>
+        <p class="studio-ident-world" aria-hidden="true"><span>JOHANSSON</span><span>WORLD</span></p>
+        <p class="studio-ident-sound">Tap the badge for its jingle</p>
+        <div class="title-loading">
+          <aside class="island-fact" aria-label="Island fact"><span class="island-fact-icon" aria-hidden="true">✿</span><p class="island-fact-label">A LITTLE ISLAND LIFE</p><p id="loadingFact" aria-live="polite" aria-atomic="true"></p></aside>
+          <div class="load-meter">
+            <p class="load-meter-head"><span id="bootStatus" role="status">Loading the island…</span><b data-load-percent>0%</b></p>
+            <div class="title-bar" id="bootProgress" role="progressbar" aria-label="Loading the island" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-load-fill></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <details class="title-settings"><summary aria-label="Island settings">Settings</summary><div class="title-utilities">
     <button id="titleWeather" class="title-weather" type="button" aria-label="Weather: sunny. Tap to change" title="Change the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g data-icon="sunny"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><g data-icon="cloudy"><path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.8 11 3.5 3.5 0 0 0 7 18z"/></g><g data-icon="rain"><path d="M7 14h10a3.6 3.6 0 0 0 .4-7.2A5 5 0 0 0 6.8 8 3 3 0 0 0 7 14z"/><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/></g></svg></button>
     <button id="titleDice" class="title-weather title-dice" type="button" aria-label="Random weather" title="Random weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></button>
@@ -99,15 +110,11 @@
           <div class="title-slots-foot"><button id="titleImport" type="button">Import a save file</button><input id="titleImportFile" type="file" accept="application/json,.json" hidden><button id="titleSlotsClose" type="button">Close</button></div>
         </div>
       </div>
-      <div class="title-loading">
-        <aside class="island-fact" aria-label="Island fact"><span class="island-fact-icon" aria-hidden="true">✿</span><p class="island-fact-label">A LITTLE ISLAND LIFE</p><p id="loadingFact" aria-live="polite" aria-atomic="true"></p></aside>
-        <div class="load-meter">
-          <p class="load-meter-head"><span id="bootStatus" role="status">Loading the island…</span><b data-load-percent>0%</b></p>
-          <div class="title-bar" id="bootProgress" role="progressbar" aria-label="Loading the island" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-load-fill></span></div>
-        </div>
-      </div>
     </div>
-    <footer class="title-foot"><a id="openStudio" href="/avatar-creator/" class="title-studio">Johansson Studio <span aria-hidden="true">↗</span></a><span>© 1997 JOHANSSON CO.</span></footer>
+    <footer class="title-foot">
+      <img class="title-maker" src="./assets/graphics/brand/johansson-animation-studios.svg" width="64" height="64" alt="Johansson Animation Studios">
+      <div class="title-foot-links"><a id="openStudio" href="/avatar-creator/" class="title-studio">Johansson Studio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M8 2h6v6M7 9l7-7"/></svg></a><span>© 1997 JOHANSSON CO.</span></div>
+    </footer>
   </section>
   <div class="board-wrap">
     <article id="board" class="board-frame">
@@ -138,7 +145,7 @@
 
 
 
-      <section class="island-brochure-hero" aria-label="Welcome to the island"><img src="./assets/images/title/sakura-current-119667983af8.webp" width="1600" height="1000" alt="The current Sakura Shōten shop and its upstairs office, captured from the published game"><div><p class="board-tiny">KITANO-JIMA VISITOR BUREAU · 1997 EDITION</p><h2>Take the long way home.</h2><p>Step off the boat into a town with time for you. Meet Thuan at Sakura, follow the harbour deliveries, browse a book, or spend the afternoon walking through the garden.</p><a href="#roll-heading">Meet your neighbours</a></div></section>
+      <section class="island-brochure-hero" aria-label="Welcome to the island"><img src="./assets/images/title/sakura-current-2da7bd18e958.webp" width="1600" height="1000" alt="The current Sakura Shōten shop and its upstairs office, captured from the running game"><div><p class="board-tiny">KITANO-JIMA VISITOR BUREAU · 1997 EDITION</p><h2>Take the long way home.</h2><p>Step off the boat into a town with time for you. Meet Thuan at Sakura, follow the harbour deliveries, browse a book, or spend the afternoon walking through the garden.</p><a href="#roll-heading">Meet your neighbours</a></div></section>
       <section aria-labelledby="dir-heading">
         <div class="section-bar paper">
           <div>
@@ -404,8 +411,8 @@
 <div id="fatal" class="modal hidden"><div class="modal-card"><h2>JOHANSSON WORLD</h2><p>Unable to start the graphics engine.</p><button id="retry">RETRY</button></div></div>
 <div id="iosFullscreen" class="modal hidden"><div class="modal-card"><h2>INSTALL JOHANSSON WORLD</h2><p>On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen, and turn on Open as Web App if offered. Open the town from its new icon. Your save stays on this device; installed apps and Safari may have separate saves. Reopen while online to get the latest town updates. Previously visited content can load offline.</p><button id="closeFullscreenHelp">CLOSE</button></div></div>
 <script src="./resident-guide.js?h=ef68a2da"></script>
-<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-oi_L0_h_.js";</script>
-<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-KInXl3c-.js";</script>
+<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-CY0_CwoE.js";</script>
+<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-ABi-wZzZ.js";</script>
 <script src="./landing.js?h=6eab0b5e"></script>
 <script>
 // Title screen: the Johansson Co. splash, the START menu, and the town guide page
@@ -456,39 +463,6 @@
   document.querySelectorAll("[data-guide-close]").forEach((link) => link.addEventListener("click", closeGuide));
   document.getElementById("board").tabIndex = -1;
 
-  // The Johansson Co. jingle when START is pressed: our own, not a borrowed blip. Four
-  // plucked notes climbing the Ryukyu scale (sol, ti, do, mi), the way a sanshin opens a
-  // song, then a soft open fifth that rings out like the harbour bell. The press is the
-  // user gesture browsers ask for, so this never autoplays.
-  function chime() {
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = new Ctx(), t0 = ctx.currentTime + .02;
-      const out = ctx.createGain(); out.gain.value = .9;
-      const tone = ctx.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = 3200; tone.Q.value = .4;
-      out.connect(tone).connect(ctx.destination);
-      // A pluck: a triangle for the body, a quieter octave sine for the bite, quick decay.
-      const pluck = (freq, at, level, decay) => {
-        for (const [type, mult, share] of [["triangle", 1, 1], ["sine", 2, .35], ["sine", 3, .08]]) {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = type; osc.frequency.value = freq * mult;
-          osc.detune.setValueAtTime(-8, t0 + at); osc.detune.linearRampToValueAtTime(0, t0 + at + .04);
-          gain.gain.setValueAtTime(.0001, t0 + at);
-          gain.gain.exponentialRampToValueAtTime(level * share, t0 + at + .008);
-          gain.gain.exponentialRampToValueAtTime(.0001, t0 + at + decay);
-          osc.connect(gain).connect(out);
-          osc.start(t0 + at); osc.stop(t0 + at + decay + .05);
-        }
-      };
-      // G4 B4 C5 E5, then C5 and G5 together, held.
-      [[392, 0], [493.9, .11], [523.3, .22], [659.3, .33]].forEach(([f, at]) => pluck(f, at, .05, .42));
-      pluck(523.3, .5, .04, 1.3); pluck(784, .5, .028, 1.4);
-      setTimeout(() => ctx.close(), 2200);
-    } catch {}
-  }
-  enter.addEventListener("click", () => { if (!window.__JOHANSSON_BOOTING__) chime(); }, { capture: true });
-
   document.addEventListener("keydown", (event) => {
     if (!splash.classList.contains("done")) { endSplash(); event.preventDefault(); return; }
     if (start.classList.contains("guide-open") && event.key === "Escape") { closeGuide(event); return; }
@@ -531,11 +505,27 @@
 <script type="module">
 import {createLoadingFacts} from './loading-facts.js?h=2738098f';
 import {createLoadingProgress} from './loading-progress.js?h=282b5bd3';
-import {createTitleMenu} from './runtime/title-menu-BiWnPxTL.js';
-import {unlockTownAudio} from './runtime/audio-DMw0ZnV4.js';
+import {createTitleMenu,titleSoundEnabled} from './runtime/title-menu-BE5GPMZz.js';
+import {unlockTownAudio,playStudioIdent,townAudio} from './runtime/audio-CPjAj0EZ.js';
 (() => {
   const enter=document.getElementById('enter');
   const status=document.getElementById('bootStatus');
+  let identPlayed=false,identPending=false;
+  const playIdent=(replay=false)=>{
+    if((identPlayed&&!replay)||identPending)return;
+    identPending=true;
+    townAudio.setEnabled(titleSoundEnabled());
+    void playStudioIdent().then(played=>{
+      identPending=false;if(!played)return;identPlayed=true;
+      // The sound and the optional replay share their first frame; readiness never waits for either.
+      if(!document.getElementById('start').classList.contains('hidden')){
+        for(const animation of document.querySelector('.studio-ident').getAnimations({subtree:true})){
+          if(animation.animationName==='studio-ident-appear'){animation.currentTime=0;animation.play();}
+        }
+      }
+    }).catch(()=>{identPending=false;});
+  };
+  document.getElementById('playStudioIdent').addEventListener('click',()=>playIdent(true));
   // One bar, on the START button while the island loads and on the loading card after START (loading-progress.js).
   // It glides towards the running step's end as a transform animation, which the compositor keeps playing while
   // the town is built in one blocking stretch. Each glide starts where the bar is now by the clock (never from a
@@ -555,13 +545,15 @@ import {unlockTownAudio} from './runtime/audio-DMw0ZnV4.js';
     bar.setAttribute('aria-valuenow',p);if(enter.disabled)enter.setAttribute('aria-label','Loading the island, '+p+' percent');else enter.removeAttribute('aria-label');
   };
   const progress=window.__JOHANSSON_LOADING__=createLoadingProgress({now:()=>performance.now(),onChange:state=>{
+    // The studio presentation follows real work, never a minimum intro duration. Its fade cannot intercept Start.
+    document.getElementById('start').classList.toggle('loading-island',!state.ready&&!state.error);
     if(!state.error)moveTo(state.target/100,state.seconds);
     status.textContent=state.label;
     for(const el of document.querySelectorAll('[data-load-label]'))el.textContent=state.label;
     if(!window.__JOHANSSON_BOOTING__){
       const waiting=!state.ready||!!state.error;
       enter.classList.toggle('loading',waiting);
-      if(enter.disabled!==waiting){enter.disabled=waiting;if(!waiting&&document.activeElement===document.body)enter.focus({preventScroll:true});}
+      if(enter.disabled!==waiting){enter.disabled=waiting;if(!waiting&&(document.activeElement===document.body||document.activeElement?.closest?.('.studio-loading')))enter.focus({preventScroll:true});}
     }
     showPercent();
   }});
@@ -610,7 +602,7 @@ import {unlockTownAudio} from './runtime/audio-DMw0ZnV4.js';
     loadingFacts.start();
     if(progress.snapshot().ready)progress.start('frame');
     window.__JOHANSSON_STARTUP__={startedAt:performance.now(),stage:'code'};
-    try{unlockTownAudio();}catch(error){console.warn('Town audio unavailable:',error);}
+    try{unlockTownAudio();playIdent();}catch(error){console.warn('Town audio unavailable:',error);}
     if(!isIPhone||standalone())fullscreen();
     const watchdog=setTimeout(()=>{
       if(progress.snapshot().completed<progress.snapshot().total&&!progress.snapshot().error){
@@ -638,7 +630,7 @@ import {unlockTownAudio} from './runtime/audio-DMw0ZnV4.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-CNkdjL5F.js'); } catch (error) {
+    try { await import('./runtime/boot-v_STCNJY.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;

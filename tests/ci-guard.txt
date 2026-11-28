@@ -111,6 +111,7 @@ canvas-release.test.mjs
 graphics-lifecycle.test.mjs
 startup-recovery.test.mjs
 loading-progress.test.mjs
+studio-ident-audio.test.mjs
 startup-failure.test.mjs
 pixar-startup-memory.test.mjs
 compile-visible.test.mjs

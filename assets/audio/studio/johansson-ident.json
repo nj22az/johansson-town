@@ -1,0 +1,82 @@
+{
+  "title": "Johansson Animation Studios ident",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "tools/render-studio-jingle.py",
+  "provenance": "Original melody, arrangement and synthesis; no recording, sample or quoted melody used.",
+  "seconds": 2.2,
+  "sampleRate": 48000,
+  "channels": 2,
+  "masterPeakDbfs": -9.0,
+  "masterRmsDbfs": -19.15,
+  "melody": [
+    {
+      "note": "D5",
+      "seconds": 0.06,
+      "duration": 0.25
+    },
+    {
+      "note": "F#5",
+      "seconds": 0.34,
+      "duration": 0.19
+    },
+    {
+      "note": "E5",
+      "seconds": 0.56,
+      "duration": 0.25
+    },
+    {
+      "note": "B4",
+      "seconds": 0.84,
+      "duration": 0.19
+    },
+    {
+      "note": "A4",
+      "seconds": 1.06,
+      "duration": 0.25
+    },
+    {
+      "note": "D5",
+      "seconds": 1.34,
+      "duration": 0.7
+    }
+  ],
+  "pictureBeats": [
+    {
+      "seconds": 0.06,
+      "picture": "paper and medallion arrive",
+      "note": "D5"
+    },
+    {
+      "seconds": 0.34,
+      "picture": "sailor arrives",
+      "note": "F#5"
+    },
+    {
+      "seconds": 0.56,
+      "picture": "sailor settles",
+      "note": "E5"
+    },
+    {
+      "seconds": 0.84,
+      "picture": "first lettering reveal",
+      "note": "B4"
+    },
+    {
+      "seconds": 1.06,
+      "picture": "second lettering reveal",
+      "note": "A4"
+    },
+    {
+      "seconds": 1.34,
+      "picture": "complete logo holds",
+      "note": "D5 and celesta glint"
+    },
+    {
+      "seconds": 2.16,
+      "picture": "hold; room tail has faded to silence"
+    }
+  ],
+  "sha256": "b90a9244bddc65cfbaab957ce0119ed2ed26af46d125a891963297368594b18a",
+  "bytes": 36253
+}

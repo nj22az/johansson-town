@@ -87,7 +87,7 @@ function sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group}){
  // The vending pair at the south end of the frontage, with a bin between them and the door.
  // One machine, not a bank: vending is kept to a few places worth stopping at (Sakura,
  // the onsen lane, the fish quay) rather than every frontage (docs/AMPLIFY-AUDIT.md).
- vending(SAKURA_VENDING.x,SAKURA_VENDING.z,SAKURA_VENDING.ry,SAKURA_VENDING.y);
+ vending(SAKURA_VENDING.x,SAKURA_VENDING.z,SAKURA_VENDING.ry,SAKURA_VENDING.y,'sakura');
  // The can recycling box (空きかん): a blue box with a round hole in the lid. Bring your
  // empties back here and Thuan gives a little for each from the till.
  {const bx=front+.4,bz=door-doorClear-.5;

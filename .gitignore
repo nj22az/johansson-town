@@ -36,6 +36,8 @@ __pycache__/
 # made again by their tools; the sheets that were looked at are kept in art/characters/body-kit/review/
 /output/drink-beer/
 /output/drink-beer-game/
+# Reproducible uncompressed studio-jingle master; the compact CC0 MP3 and generator are tracked.
+/output/studio-jingle/
 # The principles audit's report (tools/animation-audit.mjs rewrites it in about 95 s; the baseline in tests/ is what is kept)
 /output/animation-audit/
 # Review sheets the animation stages shoot (tools/hand-shots.mjs --moves): looked at, reported, not kept

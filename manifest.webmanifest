@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f8f9",
-  "theme_color": "#06c755",
+  "background_color": "#fff5df",
+  "theme_color": "#fff5df",
   "icons": [
     {
       "src": "./assets/icons/town-192.png",

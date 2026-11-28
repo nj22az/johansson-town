@@ -70,7 +70,7 @@ export const SUPPLIERS=Object.freeze({
   stationery:['A4 copy paper by the ream','account ledgers and receipt books','ballpoint pens by the box','envelopes, long and square','cellophane tape and glue','exercise books and pencils'],
   alcohol:['Umineko lager, crates and kegs','awamori, from the 180 ml bottles to the clay kame','sake for warming','shōchū for the mixes',
    // the beer in Minato Drinks' machines is Sakura's, under its licence (vending-catalogue.js VENDING_BEER_STOCK, 27 November 2026)
-   'Kame, Jugon and Tako cans for the drinks machines’ beer columns, loaded on Minato Drinks’ van at the depot each morning']},
+   'Kame, Jugon and Tako cans for the black drinks machine outside Sakura, loaded on Minato Drinks’ van at the depot each morning']},
 });
 
 export const ACCOUNTS=Object.freeze({

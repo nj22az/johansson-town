@@ -1,65 +1,76 @@
-/* The live canvas is the title's scenery. Only the controls have surfaces. */
-#start{--title-green:#16815e;--title-text:#263d39;--title-surface:#f5f5ec;background:transparent;color:var(--title-text)}
+/* Johansson World: warm paper, inked edges and the town itself as the scene. */
+#start{--title-green:#397e83;--title-text:#33434a;--title-surface:#fff5df;background:transparent;color:var(--title-text)}
 #start:not(.guide-open){overflow-y:auto;overflow-x:hidden}
 #start .title-screen,#start .title-screen[data-weather]{position:relative;display:flex;flex-direction:column;min-height:100svh;min-height:100dvh;height:auto;background:transparent;color:var(--title-text);isolation:isolate}
-#start .title-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#f5f5eced 0%,#f5f5ecba 19%,transparent 35%,transparent 65%,#f5f5ec40 100%);pointer-events:none}
-#start .title-center{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));min-height:0}
+#start .title-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#fff5dff5 0%,#fff5dfd9 20%,#fff5df08 42%,transparent 63%,#263d3950 100%);pointer-events:none}
+#start .title-center{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 66px) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));min-height:0}
 #start .title-logo,#start .title-logo *{animation:none;transform:none;text-shadow:none}
-#start .title-logo{margin:0;gap:4px}
+#start .title-logo{margin:0;gap:5px}
 /* The wordmark, and nothing else decides it (brand/ records it; tests/brand.test.mjs holds the two together). */
 #start :is(.logo-main,.logo-town){display:flex;justify-content:center}
-#start .logo-main{margin:0;font:800 clamp(28px,6.9vw,52px)/1.12 var(--line-font);letter-spacing:.035em;color:var(--title-text)}
-#start .logo-town{position:relative;margin:0;padding:0;font:800 clamp(24px,5.6vw,40px)/1.1 var(--line-font);letter-spacing:.18em;text-indent:.18em;color:var(--title-green);background:none;border:0;border-radius:0;box-shadow:none}
-#start .title-tag{margin:12px 0 0;font:400 14px/1.5 var(--line-font);color:var(--title-text);animation:none}
+#start .logo-main{margin:0;font:800 clamp(30px,8.5vw,68px)/1.08 var(--world-font);letter-spacing:.025em;color:var(--title-text)}
+#start .logo-town{position:relative;margin:0;padding:0;font:800 clamp(24px,6.5vw,46px)/1.08 var(--world-font);letter-spacing:.2em;text-indent:.2em;color:var(--title-green);background:none;border:0;border-radius:0;box-shadow:none}
+#start .title-tag{display:block;margin:12px 0 0;font:500 13px/1.5 var(--world-font);color:var(--title-text);animation:none}
 /* The scenery's window between the title and the menu: 230 where the screen has the room, less on a phone's browser
    (an iPhone's Safari leaves 664 or 629 of height), so the whole title fits and the footer is not cut at the fold.
    466 is everything else on the screen, measured (9 November 2026: the copyright pill sat half under the fold). */
-#start .title-world-space{flex:1;min-height:230px;min-height:clamp(120px,calc(100dvh - 466px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px);width:100%;pointer-events:none}
-#start .title-menu{display:flex;flex-direction:column;gap:12px;width:min(352px,100%);padding:16px;margin:0;border:1px solid #f5f5ec70;border-radius:18px;background:#f5f5eceb;box-shadow:0 4px 20px #263d3912;box-sizing:border-box}
-#start .title-player{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;width:100%;font:400 12px/1.4 var(--line-font);color:var(--title-text)}
+#start .title-world-space{flex:1;min-height:clamp(24px,calc(100dvh - 590px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),240px);width:100%;pointer-events:none}
+#start .title-menu{display:flex;flex-direction:column;gap:13px;width:min(368px,100%);padding:18px;margin:0;border:2px solid #33434ad9;border-radius:23px 18px 25px 16px;background:#fff5dff5;box-shadow:4px 5px 0 #33434a30,inset 0 0 0 3px #fffaf0;box-sizing:border-box;animation:none;opacity:1}
+#start .title-player{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;width:100%;font:400 11px/1.4 var(--world-font);color:var(--title-text)}
 #start .title-player b{font-size:15px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #start .title-player span{text-align:right}
-#start .title-menu #enter{display:flex;flex-direction:column;justify-content:center;gap:2px;width:100%;min-height:64px;padding:10px 16px;background:var(--title-green);color:white;border:0;border-radius:14px;font:700 20px/1.3 var(--line-font);box-shadow:none;text-shadow:none}
+#start .title-menu #enter{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;min-height:64px;padding:10px 42px 10px 17px;background:#2d686d;color:#fffaf0;border:2px solid var(--title-text);border-radius:12px 16px 11px 15px;font:800 21px/1.2 var(--world-font);box-shadow:0 3px 0 #254e54;text-shadow:none;text-align:left}
+#start .title-menu #enter::after{content:"→";position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:27px;font-weight:500;line-height:1}
 #start .title-menu #enter b{animation:none;font:inherit}
-#start #titleActionHint{font:400 12px/1.5 var(--line-font)}
-#start .title-menu #enter:hover{background:#126c4f}
+#start #titleActionHint{font:500 12px/1.5 var(--world-font);opacity:.85}
+#start .title-menu #enter:hover{background:#2b666c}
+#start .title-menu #enter:active{box-shadow:0 1px 0 #254e54}
 #start .title-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
-#start #title .title-menu .title-secondary :is(button,.title-guide){display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 4px;border:1px solid #263d3920;border-radius:12px;background:#f5f5ec;color:var(--title-text);font:700 13px/1.4 var(--line-font);box-shadow:none;text-shadow:none;text-decoration:none;margin:0}
-#start .title-settings{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 12px);right:max(16px,env(safe-area-inset-right));font:700 13px/1.4 var(--line-font)}
-#start .title-settings summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid #263d3920;border-radius:14px;background:#f5f5eceb;cursor:pointer;list-style:none}
+#start #title .title-menu .title-secondary :is(button,.title-guide){display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 4px;border:1px solid #33434a70;border-radius:9px 12px 8px 11px;background:#f3e4c5;color:var(--title-text);font:700 13px/1.4 var(--world-font);box-shadow:0 2px 0 #33434a25;text-shadow:none;text-decoration:none;margin:0}
+#start #title .title-menu .title-secondary :is(button,.title-guide):hover{background:#ead7ae}
+#start .title-settings{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 12px);right:max(18px,env(safe-area-inset-right));font:700 12px/1.4 var(--world-font)}
+#start .title-settings summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;box-sizing:border-box;border:1px solid #33434a75;border-radius:10px 13px 8px 12px;background:#fff5dfed;cursor:pointer;list-style:none;box-shadow:2px 2px 0 #33434a1a}
 #start .title-settings summary::-webkit-details-marker{display:none}
-#start .title-utilities{display:flex;flex-wrap:wrap;gap:8px;width:208px;padding:12px;margin-top:8px;box-sizing:border-box;border-radius:16px;background:var(--title-surface);box-shadow:0 4px 20px #263d3918}
+#start .title-utilities{display:flex;flex-wrap:wrap;gap:8px;width:208px;padding:12px;margin-top:8px;box-sizing:border-box;border:1px solid #33434a75;border-radius:12px 16px 10px 14px;background:var(--title-surface);box-shadow:3px 4px 0 #33434a25}
 #start .title-weather{position:static;display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #263d3920;border-radius:12px;background:transparent;color:var(--title-text);backdrop-filter:none}
 #start .title-screen[data-weather-mode=random] .title-dice{color:var(--title-green)}
 #start #installTown{min-height:44px;padding:8px 12px;font-size:13px;background:transparent;color:var(--title-text);border-radius:12px}
 #start [hidden]{display:none!important}
-#start .title-foot{position:static;display:flex;flex-direction:column;gap:0;align-items:center;justify-content:center;padding:8px 16px calc(env(safe-area-inset-bottom) + 12px);background:transparent;border:0;color:var(--title-text);font:400 10px/1.5 var(--line-font);text-shadow:none}
+#start .title-foot{position:static;display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:center;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:transparent;border:0;color:var(--title-text);font:500 10px/1.5 var(--world-font);text-shadow:none;animation:none;opacity:1}
+/* The studio's approved sailor mark is a quiet production credit, beside the existing creator link. The two-column
+   arrangement uses the footer's existing height on phones and keeps the live street visible above the menu. */
+#start .title-maker{display:block;flex:0 0 52px;width:52px;height:52px;padding:4px;box-sizing:border-box;border:1px solid #33434a70;border-radius:11px 15px 10px 13px;background:#fff5dff2;object-fit:contain}
+#start .title-foot-links{display:flex;flex-direction:column;align-items:center;gap:0}
 /* The Studio link sits on the scenery too, so it has the footer's light backing (below): without it the link was dark
    ink on the night harbour. The pill is 32 high in a 44-point target (the ::after reaches the rest). */
-#start #openStudio.title-studio{position:relative;border:0;background:#f5f5ecd9;padding:0 12px;margin:6px 0;border-radius:999px;display:flex;align-items:center;gap:8px;justify-content:center;min-height:32px;font:700 12px/1.4 var(--line-font);color:var(--title-text);text-decoration:none}
+#start #openStudio.title-studio{position:relative;border:0;background:#fff5dfe8;padding:0 10px;margin:4px 0;border-radius:5px 8px 4px 7px;display:flex;align-items:center;gap:8px;justify-content:center;min-height:30px;font:700 12px/1.4 var(--world-font);color:var(--title-text);text-decoration:none}
 #start #openStudio.title-studio::after{content:"";position:absolute;inset:-6px 0}
+#start #openStudio.title-studio svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #start .title-loading{width:min(352px,100%);margin:0;padding:16px;box-sizing:border-box;border-radius:18px;background:var(--title-surface)}
 #start .title-screen :is(button,a,summary):focus-visible{outline:3px solid var(--title-green);outline-offset:3px}
 #start.guide-open{background:var(--title-surface)}
-@media(min-width:768px){#start .title-center{padding-top:calc(env(safe-area-inset-top) + 48px)}#start .title-world-space{min-height:270px}#start .title-foot{flex-direction:row;gap:24px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}}
-@media(max-height:600px){#start .title-world-space{min-height:100px}#start .title-center{padding-top:calc(env(safe-area-inset-top) + 60px)}#start .logo-main{font-size:28px}#start .logo-town{font-size:24px}#start .title-tag{display:block;margin-top:8px}}
+@media(min-width:768px){#start .title-center{padding-top:calc(env(safe-area-inset-top) + 52px)}#start .title-foot{gap:18px}#start .title-foot-links{flex-direction:row;gap:18px}}
+@media(max-height:620px){#start .title-center{padding-top:calc(env(safe-area-inset-top) + 56px)}#start .title-tag{margin-top:8px}#start .title-menu{padding:13px;gap:10px}#start .title-foot{padding-top:10px}#start .title-maker{width:44px;height:44px;flex-basis:44px}}
+@media(max-height:460px) and (min-width:620px){#start .title-center{display:grid;grid-template-columns:1fr minmax(280px,340px);grid-template-rows:1fr auto auto;gap:8px 36px;align-items:end;padding:60px 38px 4px}#start .title-logo,#start .title-tag,#start .title-wip{grid-column:1;justify-self:center}#start .title-logo{align-self:end}#start .title-tag{margin:0}#start .title-wip{margin:0 0 10px}#start .title-world-space{display:none}#start .title-menu{grid-column:2;grid-row:1/4;align-self:center}#start .title-foot{padding-top:8px;padding-bottom:8px}#start .logo-main{font-size:32px}#start .logo-town{font-size:26px}}
+@media(max-height:460px) and (min-width:620px){#start .title-screen::before{background:linear-gradient(90deg,#fff5dfeb 0%,#fff5dfb8 40%,#fff5df00 62%)}#start .title-tag{padding:2px 8px;border-radius:4px;background:#fff5dfc9}}
 
 #start .title-utilities #enterBuild{min-height:44px;font-size:13px;border-radius:12px;background:transparent;color:var(--title-text)}
 #start .title-slots{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#263d3960}
-#start .title-slots-card{border:1px solid #263d3920;border-radius:18px;background:var(--title-surface);color:var(--title-text);box-shadow:0 4px 20px #263d3920}
-#start .title-slots-card :is(button,input){border-radius:12px;color:var(--title-text)}
-#start .title-new button{background:var(--title-green);border-color:var(--title-green);color:white}
+#start .title-slots-card{border:2px solid #33434ac4;border-radius:21px 16px 23px 15px;background:var(--title-surface);color:var(--title-text);box-shadow:5px 6px 0 #33434a35}
+#start .title-slots-card :is(button,input){border:1px solid #33434a70;border-radius:9px 12px 8px 11px;background:#f3e4c5;color:var(--title-text);box-shadow:0 2px 0 #33434a25;font-family:var(--world-font)}
+#start .title-new button{background:#2d686d;border-color:var(--title-text);color:#fffaf0}
+#start .title-slots-card,#start .title-slots-card :is(h2,p,label){font-family:var(--world-font)}
 
-/* The canonical current-game Sakura capture also used on the World page. Keep it local to the game so the
-   offline package has the same title. The content hash changes its URL when the capture changes. Day/night
-   shading and cover cropping share this one verified view; the current live world replaces it when ready. */
-#start .title-backdrop{position:absolute;inset:0;z-index:-2;background:#cfd9d2 url(assets/images/title/sakura-current-119667983af8.webp) center/cover no-repeat;transition:opacity 1.2s ease;pointer-events:none}
-:root[data-title-light=night] #start .title-backdrop{background-color:#1d2a36;background-image:linear-gradient(#13243b88,#101e3066),url(assets/images/title/sakura-current-119667983af8.webp)}
+/* A real-game Sakura capture, kept local for the title and offline package. Its provenance is recorded beside it
+   in assets/images/title/current-capture.json. The content hash changes its URL when the capture changes. Day/night
+   shading and cover cropping share this one view; the current live world replaces it when ready. */
+#start .title-backdrop{position:absolute;inset:0;z-index:-2;background:#cfd9d2 url(assets/images/title/sakura-current-2da7bd18e958.webp) center/cover no-repeat;transition:opacity 200ms ease;pointer-events:none}
+:root[data-title-light=night] #start .title-backdrop{background-color:#1d2a36;background-image:linear-gradient(#13243b88,#101e3066),url(assets/images/title/sakura-current-2da7bd18e958.webp)}
 @media (orientation:portrait){#start .title-backdrop{background-position:50% center}}
 #start .title-screen[data-scene=ready] .title-backdrop{opacity:0}
 /* The footer and the work-in-progress stamp sit on the scenery at every hour: a light backing keeps them readable at night. */
-#start .title-foot>:is(span,a){padding:2px 10px;border-radius:999px;background:#f5f5ecd9}
-#start .title-wip{background:#f5f5ecd9}
+#start .title-foot-links>:is(span,a){padding:2px 10px;border-radius:5px;background:#fff5dfe8}
+#start .title-wip{margin:14px 0 0;padding:4px 10px;border:1px solid #8f5942;border-radius:3px 5px 2px 4px;background:#fff5dfe8;color:#965b43;font:800 9px/1.3 var(--world-font);letter-spacing:.15em;transform:rotate(-2deg);animation:none;opacity:1}
 
 /* Loading (index.html, loading-progress.js): until the island is ready the START button is the bar, with its number
    and one readable line; it becomes START when the island has been drawn. After START, until the first playable
@@ -71,6 +82,7 @@
 #start .title-menu #enter .enter-loading{display:none}
 #start .title-menu #enter.loading,#start .title-menu #enter.loading:disabled{background:#eef1ea;box-shadow:inset 0 0 0 1px #263d3926;color:var(--title-text);cursor:progress;opacity:1}
 #start .title-menu #enter.loading .enter-fill{display:block}
+#start .title-menu #enter.loading::after{display:none}
 #start .title-menu #enter.loading :is(b,#titleActionHint){display:none}
 #start .title-menu #enter.loading .enter-loading{display:flex;flex-direction:column;gap:2px}
 #start .title-menu #enter .enter-loading strong{font:700 20px/1.3 var(--line-font)}
@@ -84,3 +96,4 @@
 #start .title-loading .title-bar span{display:block;width:100%;height:100%;border-radius:999px;background:var(--title-green);opacity:1;animation:none;transform-origin:left;transform:scaleX(0);transition:none}
 /* While the World loads on a short screen the wordmark gives its room to the island fact (from landing.css, unchanged). */
 @media(max-height:620px){#start.booting .logo-main{font-size:clamp(1.6rem,9vh,3rem)}#start.booting .logo-town{font-size:clamp(1.2rem,6vh,2rem)}}
+@media(prefers-reduced-motion:reduce){#start .title-backdrop{transition:none}}

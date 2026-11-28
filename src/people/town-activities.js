@@ -123,7 +123,7 @@ export function createTownActivities({getTargets,collides,getPlayerPosition=()=>
   if(use.phase==='walking'&&arrived){
    // At a drinks machine the can is chosen by who they are, their age and the hour (vending-catalogue.js): a beer only for
    // a grown-up in their own evening while the machine sells it, and it counts toward their evening as a bar's does.
-   if(use.vending){use.drink=residentVendingChoice({name:person.profile.name,age:person.profile.age??null,place:base.place,minutes,tipsy:g.userData.tipsy||0});use.cost=use.drink.price;}
+   if(use.vending){use.drink=residentVendingChoice({name:person.profile.name,age:person.profile.age??null,place:base.place,minutes,tipsy:g.userData.tipsy||0,stock:use.object.userData.vendingStock});use.cost=use.drink.price;}
    if(!ledger.purchase(person.profile.name,minutes,use.transaction,use.label,use.cost)){release(person,minutes);return base;}
    if(use.drink?.alcohol)g.userData.tipsy=drinkUp(g.userData.tipsy,use.drink.alcohol);
    use.paid=true;use.phase='using';use.deadline=minutes+use.remaining+2;g.userData.usingTownObject=true;

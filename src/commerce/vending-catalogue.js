@@ -57,6 +57,10 @@ export const VENDING_PRODUCTS=Object.freeze([
   placed:'The right end of the bottom row, where a machine keeps its warm columns behind red buttons.'},
 ].map(p=>Object.freeze({...p,...(p.abv?{alcohol:beerUnits(p.size,p.abv)}:{}),label:p.buttonLabel||`${p.brand[0]+p.brand.slice(1).toLowerCase()} · ${p.subtitle}${p.hot?' (hot)':''} · ¥${p.price}`})));
 
+// The owner, 27 November 2026: beer only by Sakura, its machine painted black to tell it apart.
+const SOFT_VENDING_PRODUCTS=Object.freeze(VENDING_PRODUCTS.filter(p=>!p.alcohol));
+export const vendingProductsFor=(stock='soft')=>stock==='sakura'?VENDING_PRODUCTS:SOFT_VENDING_PRODUCTS;
+
 /**
  * The machines' drinks that are no longer sold (the owner, 27 November 2026: "replace the generic teas and coffe"), kept
  * so that a can bought before still drinks, leaves its empty and is printed as itself in his hand: their names are in
@@ -82,8 +86,8 @@ export const VENDING_AD=Object.freeze({brand:'MINATO DRINKS',tagline:'A break at
  * Drinks' van loads them at the depot in the Quay Warehouse on its morning round; Sakura takes the beer's takings, the
  * bottler the soft drinks'. The machine's sticker names Sakura as the seller (販売管理者).
  */
-export const VENDING_BEER_STOCK=Object.freeze({supplier:'sakura',seller:'Sakura Shōten',licence:'酒類小売業免許 (retail liquor licence)',
- restock:'Every morning with the soft drinks: the van loads the beer at Sakura Trading’s depot in the Quay Warehouse before its round (VENDING_MACHINE.operator).',
+export const VENDING_BEER_STOCK=Object.freeze({machine:'sakura',supplier:'sakura',seller:'Sakura Shōten',licence:'酒類小売業免許 (retail liquor licence)',
+ restock:'Only the black machine outside Sakura: every morning the van loads its beer at Sakura Trading’s depot in the Quay Warehouse with the soft drinks before its round (VENDING_MACHINE.operator).',
  why:'No licence to sell alcohol from machines alone has been granted in Japan since 1973, so a beer machine is a licensed shop’s; Sakura holds the island’s only one since Higa Liquor closed, and sells and supplies all its alcohol.'});
 
 /** Japan's drinking age, under the Minors' Drinking Prohibition Act of 1922 (未成年者飲酒禁止法): twenty. */
@@ -95,7 +99,7 @@ export const DRINKING_AGE=20;
  * 5時00分まで）の自粛指導, 昭和52年～), and since 1989 every alcohol machine carries its stop hours (販売停止時間) with the
  * warning to minors; the trade's own association resolved in May 1995 to take the outdoor ones away by May 2000, so in
  * 1997 they still stand. Through those hours the beer buttons are dark (販売中止) and the soft drinks still sell. The rule
- * is every alcohol machine's: the Port Terminal's, indoors, keeps it too, and also stops whenever its hall is shut.
+ * applies to Sakura's black machine; every other machine, including the Port Terminal's, sells soft drinks only.
  */
 export const VENDING_BEER_HOURS=Object.freeze({stop:23*60,start:5*60,
  rule:'No alcohol from a vending machine from 23:00 to 05:00; the beer buttons read 販売中止 (sale stopped) and the soft drinks still sell.',
@@ -111,7 +115,8 @@ export function beerOnSale(minutes,{open=true}={}){const m=minute(minutes);retur
  * beer at night, and beer to anybody under twenty.
  * `age` null is the player as Johansson (a grown man); a resident with no recorded age never gets a beer (residentVendingChoice).
  */
-export function vendingRefusal(product,{minutes=720,open=true,age=null}={}){
+export function vendingRefusal(product,{minutes=720,open=true,age=null,stock='soft'}={}){
+ if(product?.alcohol&&stock!=='sakura')return 'Beer is only sold at the black machine by Sakura. This machine sells soft drinks.';
  if(!product?.alcohol)return null;
  if(!beerOnSale(minutes,{open}))return 'Sale stopped. The beer buttons are dark from eleven at night to five in the morning; the soft drinks still sell.';
  if(age!==null&&!(age>=DRINKING_AGE))return 'No beer under twenty: the sticker on the machine says so.';
@@ -124,10 +129,11 @@ export function vendingRefusal(product,{minutes=720,open=true,age=null}={}){
  * (drunk.js wantsAnother), and then the beer that names them (`for`); otherwise their own soft drink or coffee, and if
  * none names them, the J-Coffee for a grown-up and the shikuwasa for a child. Never random.
  */
-export function residentVendingChoice({name,age=null,place='stroll',minutes=720,open=true,tipsy=0}={}){
+export function residentVendingChoice({name,age=null,place='stroll',minutes=720,open=true,tipsy=0,stock='soft'}={}){
  const adult=Number.isFinite(age)&&age>=DRINKING_AGE;
+ const products=vendingProductsFor(stock);
  if(adult&&place==='evening'&&beerOnSale(minutes,{open})){
-  const beer=VENDING_PRODUCTS.find(p=>p.alcohol&&p.for.includes(name));
+  const beer=products.find(p=>p.alcohol&&p.for.includes(name));
   if(beer&&wantsAnother(tipsy,beer.alcohol))return beer;
  }
  const own=VENDING_PRODUCTS.find(p=>!p.alcohol&&!p.hot&&p.for.includes(name));

@@ -1,0 +1,35 @@
+/* Everyday register: one studio ident while genuine island work proceeds. The approved sailor drawing is unchanged.
+   Warm paper, a hand-inked surround and island colours follow the owner's cartoon direction. No repeated motion or gate. */
+#start .studio-loading{--studio-badge-size:clamp(168px,31vh,264px);--studio-paper:#fff5df;--studio-ink:#33434a;--studio-teal:#397e83;--studio-coral:#c76c51;--studio-honey:#d9ad57;position:fixed;inset:0;z-index:2;display:grid;place-items:center;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 44px) max(28px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 28px) max(28px,env(safe-area-inset-left));background:radial-gradient(ellipse at 18% 20%,#d9ad571c 0%,transparent 48%),radial-gradient(ellipse at 90% 85%,#397e8310 0%,transparent 54%),var(--studio-paper);color:var(--studio-ink);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 200ms cubic-bezier(.4,0,1,1),visibility 0s 200ms}
+#start.loading-island .studio-loading,#start.booting .studio-loading{opacity:1;visibility:visible;transition:none}
+#start.loading-island .title-center,#start.loading-island .title-foot{visibility:hidden;opacity:0}
+#start .title-center,#start .title-foot{transition:opacity 200ms cubic-bezier(0,0,.2,1)}
+#start .studio-loading::before{content:"";position:absolute;inset:19px 20px 21px 18px;border:1px solid #33434a2b;border-radius:26px 19px 32px 22px / 20px 29px 23px 31px;pointer-events:none}
+#start .studio-loading::after{content:none}
+#start .studio-ident{position:relative;display:flex;flex-direction:column;align-items:center;width:min(440px,100%);text-align:center}
+/* Explicit button specificity protects the badge from the general white rectangular UI-button rule. It remains a
+   genuine keyboard-accessible sound control; this changes its surround, never the owner's logo artwork. */
+#start .studio-loading button.studio-ident-medallion{appearance:none;position:relative;display:grid;place-items:center;box-sizing:border-box;width:var(--studio-badge-size);height:var(--studio-badge-size);min-width:0;min-height:0;max-width:100%;margin:0;padding:12px;border:2px solid var(--studio-ink);border-radius:48% 52% 47% 53% / 51% 47% 53% 49%;background:var(--studio-paper);color:var(--studio-ink);font:inherit;line-height:1;letter-spacing:normal;text-shadow:none;box-shadow:7px 9px 0 #d9ad574d,0 0 0 5px #fff5df;cursor:pointer;transform:none;animation:studio-ident-appear 200ms cubic-bezier(0,0,.2,1) both}
+#start.loading-island .studio-ident-medallion{pointer-events:auto}
+#start .studio-loading button.studio-ident-medallion:hover{background:var(--studio-paper);border-color:var(--studio-coral);transform:none}
+#start .studio-loading button.studio-ident-medallion:focus-visible{outline:2px solid var(--studio-teal);outline-offset:11px}
+#start .studio-ident-logo{display:block;width:100%;height:100%;object-fit:contain;animation:studio-ident-appear 400ms cubic-bezier(0,0,.2,1) 200ms both}
+#start .studio-ident-sound{margin:17px 0 0;font:400 11px/1.5 var(--world-font,Figtree,sans-serif);letter-spacing:.025em;color:#6b7168}
+#start .studio-ident-presents{margin:28px 0 14px;padding-left:.3em;font:600 10px/1.4 var(--world-font,Figtree,sans-serif);letter-spacing:.3em;color:#9d503e;animation:studio-ident-appear 300ms cubic-bezier(0,0,.2,1) 700ms both}
+#start .studio-ident-world{display:flex;flex-direction:column;gap:7px;margin:0;padding-left:.06em;font:700 clamp(23px,5.5vw,32px)/1.1 var(--world-font,Figtree,sans-serif);letter-spacing:.06em;color:var(--studio-ink);animation:studio-ident-appear 300ms cubic-bezier(0,0,.2,1) 1100ms both}
+#start .studio-ident-world span+span{font-size:.75em;letter-spacing:.24em;text-indent:.24em;color:var(--studio-teal)}
+/* The original progress elements still receive the real loading model and compositor fill. */
+#start .studio-loading .title-loading{display:block;width:min(296px,100%);margin:34px 0 0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#start .studio-loading .island-fact{display:none}
+#start .studio-loading .load-meter{margin:0}
+#start .studio-loading .load-meter-head{gap:16px;margin:0 0 13px;font:400 12px/1.5 var(--world-font,Figtree,sans-serif);text-align:left;color:#5b675f}
+#start .studio-loading .load-meter-head b{flex-shrink:0;font:600 11px/1.5 var(--world-font,Figtree,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:.03em;color:#9d503e}
+#start .studio-loading #bootStatus{font:inherit;color:inherit}
+#start .studio-loading .title-bar{height:3px;border:0;border-radius:2px;background:#397e8324;box-shadow:none}
+#start .studio-loading .title-bar span{border-radius:2px;background:var(--studio-teal)}
+#start.loading-island .title-settings summary{border:0;border-radius:0;background:transparent;color:#33434a;font:500 12px/1.4 var(--world-font,Figtree,sans-serif);letter-spacing:.03em;box-shadow:none}
+#start.loading-island .title-settings summary:focus-visible{outline:1px solid #397e83;outline-offset:2px}
+@keyframes studio-ident-appear{from{opacity:0}to{opacity:1}}
+@media(max-height:620px){#start .studio-loading{--studio-badge-size:clamp(120px,30vh,186px);padding-top:28px;padding-bottom:24px}#start .studio-ident-presents{margin:20px 0 10px}#start .studio-ident-sound{margin-top:13px}#start .studio-loading .title-loading{margin-top:26px}}
+@media(max-height:420px) and (min-width:620px){#start .studio-loading{--studio-badge-size:154px;padding:28px 52px}#start .studio-ident{display:grid;grid-template-columns:154px minmax(220px,296px);grid-template-rows:auto auto auto;column-gap:40px;width:auto;max-width:100%;text-align:left}#start .studio-loading button.studio-ident-medallion{grid-column:1;grid-row:1/4}#start .studio-ident-presents{grid-column:2;grid-row:1;margin:0 0 14px;padding:0}#start .studio-ident-world{grid-column:2;grid-row:2;align-items:flex-start;padding:0}#start .studio-ident-world span+span{text-indent:0}#start .studio-loading .title-loading{grid-column:2;grid-row:3;margin-top:24px}#start .studio-ident-sound{grid-column:1;grid-row:4;margin:16px -20px 0;text-align:center}}
+@media(prefers-reduced-motion:reduce){#start .studio-loading,#start .title-center,#start .title-foot{transition:none}#start .studio-loading *,#start .studio-loading::before,#start .studio-loading::after{animation:none!important;transition:none!important}#start .studio-ident-medallion,#start .studio-ident-logo,#start .studio-ident-presents,#start .studio-ident-world{opacity:1}}

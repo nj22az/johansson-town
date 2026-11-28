@@ -1,24 +1,26 @@
 {
  "name": "Johansson World",
  "town": "Minato Machi",
- "readFrom": "The drawn title screen: title-screen.css and line-ui.css, the last stylesheets of index.html.",
+ "readFrom": "The drawn title screen: title-screen.css and the original World game skin in line-ui.css (legacy filename). Owner chose hand-drawn cartoon on 27 November 2026.",
  "colours": {
-  "ink": {"hex": "#263d39", "token": "--title-text", "use": "JOHANSSON in the wordmark; words on the title"},
-  "green": {"hex": "#16815e", "token": "--title-green", "use": "WORLD in the wordmark; Start"},
-  "cream": {"hex": "#f5f5ec", "token": "--title-surface", "use": "the title's surfaces"},
-  "interfaceGreen": {"hex": "#06c755", "token": "--line-green", "use": "buttons and marks inside the game; the old names --gold and --rust resolve to it"}
+  "ink": {"hex": "#33434a", "token": "--title-text", "use": "JOHANSSON in the wordmark; hand-drawn outlines and words"},
+  "green": {"hex": "#397e83", "token": "--title-green", "use": "WORLD in the wordmark; sea-teal Start button"},
+  "cream": {"hex": "#fff5df", "token": "--title-surface", "use": "warm paper surfaces"},
+  "interfaceGreen": {"hex": "#397e83", "token": "--world-teal", "use": "primary controls; legacy --line-green resolves to this sea teal"},
+  "coral": {"hex": "#c76c51", "token": "--world-coral", "use": "small playful accents"},
+  "honey": {"hex": "#d9ad57", "token": "--world-brass", "use": "warm secondary accents"}
  },
  "typeface": {
-  "family": "LINE Seed JP",
+  "family": "Figtree",
   "weights": [400, 700, 800],
   "licence": "SIL Open Font License 1.1",
-  "stack": "Figtree,\"LINE Seed JP\",-apple-system,BlinkMacSystemFont,\"SF Pro Text\",Arial,\"Noto Sans JP\",\"Noto Sans KR\",sans-serif",
-  "longVowels": "Figtree draws ā ē ī ō ū and their capitals, and nothing else (assets/fonts/figtree-macrons.woff2)"
+  "stack": "Figtree,\"Hiragino Kaku Gothic ProN\",\"Noto Sans JP\",system-ui,sans-serif",
+  "longVowels": "Complete local Latin and Latin-ext faces draw both plain letters and ā ē ī ō ū at consistent weights; cmap and hashes in assets/fonts/figtree-coverage.json"
  },
  "wordmark": {
-  "main": {"text": "JOHANSSON", "weight": 800, "size": [28, 52], "spacing": 0.035, "line": 1.12, "colour": "ink"},
-  "town": {"text": "WORLD", "weight": 800, "size": [24, 40], "spacing": 0.18, "line": 1.1, "colour": "green"},
-  "gap": 4,
+  "main": {"text": "JOHANSSON", "weight": 800, "size": [30, 68], "spacing": 0.025, "line": 1.08, "colour": "ink"},
+  "town": {"text": "WORLD", "weight": 800, "size": [24, 46], "spacing": 0.2, "line": 1.08, "colour": "green"},
+  "gap": 5,
   "outlines": "brand/wordmark.svg"
  }
 }

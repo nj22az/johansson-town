@@ -56,7 +56,7 @@ import {PROFILES} from './src/people/profiles.js';
 import {RESIDENTS,residentHomeDescription} from './src/people/residents.js';
 import {gossipAt,izakayaOpen,onsenInvitationDay} from './src/people/social.js';
 import {DRINKS,DISHES,menuItem} from './src/people/izakaya-beer.js';
-import {VENDING_PRODUCTS,DRINKABLE,EMPTY_CAN,CAN_REFUND,BEER_STOPPED_LABEL,beerOnSale,vendingRefusal} from './src/commerce/vending-catalogue.js';
+import {vendingProductsFor,DRINKABLE,EMPTY_CAN,CAN_REFUND,BEER_STOPPED_LABEL,beerOnSale,vendingRefusal} from './src/commerce/vending-catalogue.js';
 import {SAKURA_SPECIALS,SPECIAL_BY_NAME,specialsOpen} from './src/commerce/sakura-specials.js';
 import {MEDICINES,STAMINA_DRINK} from './src/world/interiors/sakura-dressing.js';
 import {STORE_ITEMS} from './src/commerce/catalogue.js';
@@ -1165,11 +1165,11 @@ export function createActivities({say,onLaundry=()=>{},onKaraoke=null,getResiden
   // The beer is in the top row and is Sakura's (vending-catalogue.js); from eleven at night to five in the morning its
   // buttons are dark (the lamps read 販売中止; the menu says it in English), as every alcohol machine's were
   // (VENDING_BEER_HOURS), and the soft drinks still sell. The
-  // Port Terminal's hall is open round the clock (town.js isOpen), so its machine keeps the same hours.
-  function vending(){const now=getMinutes(),night=!beerOnSale(now);
-    show("MINATO DRINKS · Vending machine",'Beer in the top row, Sakura’s: ¥220 to ¥280'+(night?', but its buttons are dark, sale stopped from eleven at night to five in the morning':'; not after eleven at night')+'. Cold drinks behind the blue buttons, hot behind the red, ¥120. Drink it now or keep it in your bag; the empty can goes to the recycling box by Sakura’s door.',
-      [...VENDING_PRODUCTS.map(product=>{const no=vendingRefusal(product,{minutes:now});return [no?product.label.replace(/ · ¥\d+$/,'')+' · '+BEER_STOPPED_LABEL:product.label,()=>buyDrink(product),!!no];}),['Leave',close]]);}
-  function buyDrink(product){const no=vendingRefusal(product,{minutes:getMinutes()});if(no){say(no);return;}if(!spend(product.price))return;onTime(1);onMove('Give');const name=product.inventoryName;addItem(name);townAudio.play('clunk',.7);close();if(!onPurchase(name))receipt('Thank you',`${product.brand} — ${name} is in your bag.`);}
+  // Only Sakura's black machine sells beer; every other machine has a soft-drinks-only menu.
+  function vending(stock='soft'){const now=getMinutes(),night=stock==='sakura'&&!beerOnSale(now);
+    show("MINATO DRINKS · Vending machine",(stock==='sakura'?'Beer in the top row, Sakura’s: ¥220 to ¥280'+(night?', but its buttons are dark, sale stopped from eleven at night to five in the morning':'; not after eleven at night')+'. ':'')+'Cold drinks behind the blue buttons, hot behind the red, ¥120. Drink it now or keep it in your bag; the empty can goes to the recycling box by Sakura’s door.',
+      [...vendingProductsFor(stock).map(product=>{const no=vendingRefusal(product,{minutes:now,stock});return [no?product.label.replace(/ · ¥\d+$/,'')+' · '+BEER_STOPPED_LABEL:product.label,()=>buyDrink(product,stock),!!no];}),['Leave',close]]);}
+  function buyDrink(product,stock){const no=vendingRefusal(product,{minutes:getMinutes(),stock});if(no){say(no);return;}if(!spend(product.price))return;onTime(1);onMove('Give');const name=product.inventoryName;addItem(name);townAudio.play('clunk',.7);close();if(!onPurchase(name))receipt('Thank you',`${product.brand} — ${name} is in your bag.`);}
 
   function legacyResident(name){
     if(name==='Nhung'){
@@ -1476,7 +1476,7 @@ export function createActivities({say,onLaundry=()=>{},onKaraoke=null,getResiden
       case 'sakura-hot-snacks':thuanConversation('hot-case');break;
       case 'store-catalogue':show('Thuan’s mail-order book',realShop.enabled?'Real-world products. Current prices and Shopify checkout are shown separately from town yen.':'A pink ribbon marks the next page. Thuan is still preparing the mail-order selection.',[...STORE_ITEMS.filter(i=>realShop.enabled&&SHOPIFY_CONFIG.products[i.id]).map(i=>[i.name,()=>realProduct(i)]),['Close',close]]);break;
       case 'travel-progress':show('Earn your town shortcuts',travelStatusText(state),[['Back to exploring',close]]);break;
-      case 'vending':vending();break;
+      case 'vending':vending(name);break;
       case 'coin-laundry':coinLaundry();break;
       case 'recycle-cans':recycleCans();break;
       case 'sakura-specials':specialsMenu();break;

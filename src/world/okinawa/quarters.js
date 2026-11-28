@@ -64,12 +64,13 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
  const anchor=(x,y,z,label,fn)=>{const a=new THREE.Object3D();a.position.set(x,y,z);group.add(a);register?.(a,label,fn);return a;};
  const inspect=(x,y,z,label,title,text)=>anchor(x,y,z,label,()=>onAction?.('inspect',title,text));
  const vendings=[],ropeMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92});
- const vending=(x,z,ry,y=0)=>{
-  const machine=createVendingMachine({shadows});machine.position.set(x,y,z);machine.rotation.y=ry;group.add(machine);vendings.push(machine);
+ const vending=(x,z,ry,y=0,stock='soft')=>{
+  const machine=createVendingMachine({shadows,stock});machine.position.set(x,y,z);machine.rotation.y=ry;group.add(machine);vendings.push(machine);
   // its collider is its footprint: the cabinet and the pad's lip in front of it (so nobody stands on the pad's edge)
   const S=VENDING_MACHINE.size,across=S.width+.06,deep=S.depth+S.padFront+.04,off=(S.padFront+.04)/2,side=Math.abs(Math.sin(ry))>.5;
   colliders.push({id:'vending',x:x+Math.sin(ry)*off,z:z+Math.cos(ry)*off,w:side?deep:across,d:side?across:deep,height:2.2});
-  anchor(x+Math.sin(ry)*.95,1,z+Math.cos(ry)*.95,'Buy a drink',()=>onAction?.('vending'));
+  const prompt=anchor(x+Math.sin(ry)*.95,1,z+Math.cos(ry)*.95,'Buy a drink',()=>onAction?.('vending',stock));
+  prompt.userData.vendingStock=stock;
  };
 
  buildNishiGround(kit,solid);

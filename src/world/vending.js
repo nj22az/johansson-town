@@ -62,7 +62,7 @@ export const VENDING_MACHINE=Object.freeze({
   why:'Johansson Vending builds the island’s drinks machines at its Urasoe works and sells them to the bottlers; Minato Drinks, the island’s bottler, owns and fills this one and puts its own name on the light panel.'}),
  // how many cans one column holds, by the can it is set up for (a short coffee can stacks deeper than a long one)
  columnCapacity:Object.freeze({190:36,350:25,500:18}),
- operator:Object.freeze({name:VENDING_AD.brand,why:'Minato Drinks owns the machines, fills them from its van every morning and keeps the soft drinks’ takings; Sakura gives the wall and the power and takes a share. The beer in them is Sakura’s, under its liquor licence: the van loads it at Sakura Trading’s depot in the Quay Warehouse on the same round, and its takings are Sakura’s (vending-catalogue.js VENDING_BEER_STOCK).'}),
+ operator:Object.freeze({name:VENDING_AD.brand,why:'Minato Drinks owns the machines, fills them from its van every morning and keeps the soft drinks’ takings; Sakura gives the wall and the power and takes a share. Only the black machine by Sakura sells beer, under Sakura’s liquor licence: the van loads it at Sakura Trading’s depot in the Quay Warehouse on the same round, and its takings are Sakura’s (vending-catalogue.js VENDING_BEER_STOCK).'}),
  size:Object.freeze({width:1.03,height:1.83,depth:.74,door:.21,pad:.04,padFront:.12,padSide:.07}),
  // the window: two rows of eight columns, each band of glass with its price plates inside and the buttons on the rail below;
  // the top row's band is the taller, for the 500 ml long can (16.8 cm on a 3.4 cm lip, with room above it), the lit
@@ -100,15 +100,27 @@ export const VENDING_COLUMNS=Object.freeze([
 ].map(([id,size,soldOut=false],i)=>{const product=VENDING_PRODUCTS.find(p=>p.id===id);if(!product)throw Error('vending column: no product '+id);
  return Object.freeze({row:Math.floor(i/8),col:i%8,id,size:product.size??size,soldOut,hot:!!product.hot,beer:!!product.alcohol,price:product.price});}));
 
+// Ordinary machines repeat the four soft drinks across the display. Only Sakura stocks the beer row above.
+const SOFT_COLUMNS=Object.freeze(VENDING_COLUMNS.map((c,i)=>{
+ const product=VENDING_PRODUCTS.find(p=>p.id===(i<8?['j-coffee','j-coffee','j-coffee','shikuwasa','shikuwasa','ryukyu-cola','ryukyu-cola','ryukyu-cola'][i]:c.id));
+ return Object.freeze({...c,id:product.id,size:product.size,price:product.price,hot:!!product.hot,beer:false});
+}));
+export const vendingColumnsFor=(stock='soft')=>stock==='sakura'?VENDING_COLUMNS:SOFT_COLUMNS;
+const LIVERIES=Object.freeze({
+ soft:Object.freeze({cabinet:0xc4262e,face:0xf2ecdc,vents:0x7e1a1f,grille:0x5a1418,slats:0x2a0b0d}),
+ sakura:Object.freeze({cabinet:0x171b1e,face:0x242a2d,vents:0x101315,grille:0x121618,slats:0x090c0e,
+  why:'The owner chose black for Sakura’s beer machine so it is recognisable beside the red soft-drink machines.'}),
+});
+
 /** The machine's model: the maker's series, its number of columns, C for cans (JV-16C). */
 export const vendingModel=()=>`${VENDING_MACHINE.maker.series}-${VENDING_COLUMNS.length}C`;
 /** How many cans it holds full: each column's capacity for the can it is set up for. */
-export const vendingCapacity=()=>VENDING_COLUMNS.reduce((n,c)=>n+VENDING_MACHINE.columnCapacity[c.size],0);
+export const vendingCapacity=(stock='soft')=>vendingColumnsFor(stock).reduce((n,c)=>n+VENDING_MACHINE.columnCapacity[c.size],0);
 /** The lines on its maker's plate (Johansson Marine's style, johansson-marine.js makerPlate): the maker, the model and
  *  what it holds, its rating and year, its serial number and works; every number the machine's own data. */
-export function vendingMakerPlate(){
+export function vendingMakerPlate(stock='soft'){
  const M=VENDING_MACHINE,R=M.rating;
- return [M.maker.name.toUpperCase(),`${vendingModel()} · ${VENDING_COLUMNS.length} columns · ${vendingCapacity()} cans`,`${R.volts} V ${R.hz} Hz · ${R.amps.toFixed(1)} A · ${M.maker.built}`,`No. ${M.maker.serial} · ${M.maker.works}`];
+ return [M.maker.name.toUpperCase(),`${vendingModel()} · ${VENDING_COLUMNS.length} columns · ${vendingCapacity(stock)} cans`,`${R.volts} V ${R.hz} Hz · ${R.amps.toFixed(1)} A · ${M.maker.built}`,`No. ${M.maker.serial} · ${M.maker.works}`];
 }
 
 /** A point in a machine's own frame (x across, y up, z out of its front) to the town's, for a machine standing at
@@ -198,7 +210,7 @@ export function vendingCanTexture(id){
  if(A)withArt(A.file,img=>{drawArt(ctx,img,[0,0,c.width,c.height]);map.needsUpdate=true;});
  return map;
 }
-function paintLit(ctx){
+function paintLit(ctx,stock){
  cell(ctx,LIT.white,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);});
  cell(ctx,LIT.header,(c,w,h)=>{
   const g=c.createLinearGradient(0,0,0,h*.74);g.addColorStop(0,'#fffdf6');g.addColorStop(1,'#f6eedb');c.fillStyle=g;c.fillRect(0,0,w,h*.74);
@@ -212,7 +224,7 @@ function paintLit(ctx){
  });
  LABELLED.forEach((id,i)=>{const p=VENDING_PRODUCTS.find(q=>q.id===id);cell(ctx,LIT.label(i),(c,w,h)=>paintCan(c,p,w,h));
   // the drawn print, squeezed into the cell: the dummy can's band stretches it back to its own proportions
-  if(p.art)withArt(p.art.file,img=>{drawArt(ctx,img,LIT.label(i));if(atlases?.lit)atlases.lit.needsUpdate=true;});});
+  if(p.art)withArt(p.art.file,img=>{drawArt(ctx,img,LIT.label(i));const atlas=atlases.get(stock);if(atlas?.lit)atlas.lit.needsUpdate=true;});});
  // a price plate for each price and temperature the window shows (blue strip cold, red strip hot)
  PRICES.forEach(([price,hot],i)=>cell(ctx,LIT.price(i),(c,w,h)=>{
   c.fillStyle='#fbfaf4';c.fillRect(0,0,w,h);c.fillStyle=hot?'#d6322a':'#2a63c4';c.fillRect(0,0,w,h*.22);
@@ -232,7 +244,7 @@ function paintLit(ctx){
  cell(ctx,LIT.backdrop,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fdfefe');g.addColorStop(.55,'#eef6f8');g.addColorStop(1,'#dbe8ee');c.fillStyle=g;c.fillRect(0,0,w,h);
   c.fillStyle='rgba(42,99,196,.045)';for(let x=-h;x<w;x+=46)c.fillRect(x,0,14,h);});
 }
-function paintPrint(ctx){
+function paintPrint(ctx,stock){
  const P=id=>VENDING_PRODUCTS.find(p=>p.id===id);
  // the front poster: J-Coffee, the machine's own hero and the port's can (the story's free can)
  cell(ctx,PRINT.poster,(c,w,h)=>{const p=P('j-coffee');
@@ -255,7 +267,7 @@ function paintPrint(ctx){
   c.fillStyle='#fffaf0';c.textAlign='center';c.textBaseline='middle';c.font=`bold 58px ${JP}`;c.fillText('ビール',w/2,h*.16,w*.9);
   c.fillStyle='#4a3a18';c.font=`900 30px ${BOLD}`;c.fillText('KAME · JUGON · TAKO',w/2,h*.7,w*.92);c.font=`bold 20px ${JP}`;c.fillText('販売時間 午前5時〜午後11時',w/2,h*.79,w*.92);
   c.fillStyle='#2a63c4';c.fillRect(0,h*.86,w,h*.14);c.fillStyle='#fff';c.font=`bold 26px ${JP}`;c.fillText('つめた〜い ¥220から',w/2,h*.93,w*.9);});
- withArt(VENDING_BEER_POSTER.file,img=>{drawArt(ctx,img,PRINT.sideA);if(atlases?.print)atlases.print.needsUpdate=true;});
+ if(stock==='sakura')withArt(VENDING_BEER_POSTER.file,img=>{drawArt(ctx,img,PRINT.sideA);const atlas=atlases.get(stock);if(atlas?.print)atlas.print.needsUpdate=true;});
  cell(ctx,PRINT.sideB,(c,w,h)=>{const p=P('ryukyu-cola');
   c.fillStyle=p.color;c.fillRect(0,0,w,h);c.fillStyle='#fff8e8';c.beginPath();c.moveTo(0,h*.55);c.bezierCurveTo(w*.3,h*.45,w*.6,h*.68,w,h*.56);c.lineTo(w,h*.64);c.bezierCurveTo(w*.6,h*.76,w*.3,h*.53,0,h*.63);c.fill();
   c.fillStyle='rgba(255,255,255,.55)';for(const [x,y,r] of [[40,70,9],[70,120,6],[200,60,11],[180,140,7],[120,40,5],[220,200,8],[30,220,6]]){c.beginPath();c.arc(x,y,r,0,7);c.fill();}
@@ -277,7 +289,7 @@ function paintPrint(ctx){
   c.font=`16px ${JP}`;for(const [i,t] of [`自動販売機  ${model}`,`定格電圧 ${R.volts}V  ${R.hz}Hz`,`定格電流 ${R.amps.toFixed(1)}A`,`製造 ${M.maker.built}年  No. ${M.maker.serial}`,'屋外用'].entries())c.fillText(t,14,52+i*21,w-28);});
  // the maker's aluminium plate, in the house style of Johansson Marine's (johansson-marine.js livery.plate / plateText,
  // ferry-model.js drawPlate): a framed plate, the maker's name bold, then the model's own numbers
- cell(ctx,PRINT.badge,(c,w,h)=>{const lines=vendingMakerPlate(),rowH=(h-16)/lines.length;
+ cell(ctx,PRINT.badge,(c,w,h)=>{const lines=vendingMakerPlate(stock),rowH=(h-16)/lines.length;
   c.fillStyle='#dcd8c8';c.fillRect(0,0,w,h);c.strokeStyle='#1d2326';c.lineWidth=3;c.strokeRect(5,5,w-10,h-10);
   c.fillStyle='#1d2326';c.textAlign='center';c.textBaseline='middle';
   lines.forEach((line,i)=>{let size=Math.round(rowH*(i===0?.78:.66));const weight=i===0?'bold ':'';c.font=weight+size+'px Arial,sans-serif';const tw=c.measureText(line).width;
@@ -292,15 +304,15 @@ function paintPrint(ctx){
   c.fillStyle='#c4262e';c.textAlign='left';c.font=`bold 25px ${JP}`;c.fillText('未成年者の飲酒は法律で禁止されています',h+14,h*.3,w-h-24);
   c.fillStyle='#2b2f33';c.font=`bold 21px ${JP}`;c.fillText(`販売停止時間 午後${hm(H.stop-720)}〜午前${hm(H.start)}　販売管理者 さくら商店`,h+14,h*.72,w-h-24);});
 }
-let atlases=null;
-function paintAtlases(){
- if(atlases)return atlases;atlases={lit:null,print:null};
- if(typeof document==='undefined'||!document.createElement)return atlases;
+const atlases=new Map();
+function paintAtlases(stock){
+ if(atlases.has(stock))return atlases.get(stock);const atlas={lit:null,print:null};atlases.set(stock,atlas);
+ if(typeof document==='undefined'||!document.createElement)return atlas;
  for(const [key,paint] of [['lit',paintLit],['print',paintPrint]]){
   const canvas=document.createElement('canvas');canvas.width=S;canvas.height=S;const ctx=canvas.getContext?.('2d');if(!ctx)continue;
-  paint(ctx);const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;atlases[key]=t;
+  paint(ctx,stock);const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;atlas[key]=t;
  }
- return atlases;
+ return atlas;
 }
 
 /* -------------------------------------------------- the geometry -------------------------------------------------- */
@@ -362,13 +374,14 @@ function sampleCan(lit,product,size,[x,y,z]){
 
 let geometryCache=new Map();
 /** Builds (once for each kind) the machine's merged geometries: body, print, lit, clear (glass), flap, lever, pool. */
-function machineGeometry({pad=true}={}){
- const key=pad?'pad':'bare';if(geometryCache.has(key))return geometryCache.get(key);
+function machineGeometry({pad=true,stock='soft'}={}){
+ const key=stock+(pad?'-pad':'-bare');if(geometryCache.has(key))return geometryCache.get(key);
+ const columns=vendingColumnsFor(stock),livery=LIVERIES[stock];
  const M=VENDING_MACHINE,{width:W,height:H,depth:D,door:DOOR}=M.size,F=D/2,Y=pad?M.size.pad:0,WW=M.windowWidth;
  const body=bucket(),print=bucket({uv:true}),lit=bucket({uv:true}),clear=bucket({alpha:true}),flapB=bucket({alpha:true});let hingeAt=[0,0,0];
  // the beer's button lamps, twice over (lit, and dark with 販売中止 for the night): a machine wears one or the other
  const beerOn=bucket({uv:true}),beerOff=bucket({uv:true});
- const RED=0xc4262e,CREAM=0xf2ecdc,DARK=0x2b2f33,STEEL=0xbfc4c7,CHROME=0xdfe3e5,KICK=0x3a3d40,GREYP=0xe4e1d8;
+ const RED=livery.cabinet,CREAM=livery.face,DARK=0x2b2f33,STEEL=0xbfc4c7,CHROME=0xdfe3e5,KICK=0x3a3d40,GREYP=0xe4e1d8;
  const face=F+.008;   // the cream face panel's front, on the door
  // ---- the concrete pad it stands on, poured flush with its back
  if(pad){const s=M.size,e=.006,shape=roundRect(new THREE.Shape(),-W/2-s.padSide+e,-(F+s.padFront)+e,W/2+s.padSide-e,D/2-e,.03);
@@ -397,7 +410,7 @@ function machineGeometry({pad=true}={}){
   for(const s of [-1,1])lit.add(planeGeo(.19,h).rotateY(-s*Math.PI/2),{c:0xe2eaee,at:[s*(WW/2-.001),mid,F-.095]});
   lit.add(planeGeo(WW,.19-.035).rotateX(-Math.PI/2),{c:0xd5dde0,at:[0,yb+lip,back+(.19-.035)/2]});             // the shelf the cans stand on
   lit.add(planeGeo(WW,lip),{c:0xc9d2d6,at:[0,yb+lip/2,F-.035]});                                                   // its lip
-  for(let c=0;c<8;c++){const col=VENDING_COLUMNS[b.row*8+c],x=colX(c);
+  for(let c=0;c<8;c++){const col=columns[b.row*8+c],x=colX(c);
    lit.add(planeGeo(.074,.026),{cellRect:LIT.price(priceKey(col)),at:[x,yb+lip/2,F-.034],name:'Price plate'});
    sampleCan(lit,VENDING_PRODUCTS.find(p=>p.id===col.id),col.size,[x,yb+lip,F-.105]);
    samples.push(Object.freeze({id:col.id,row:b.row,col:c,size:col.size,soldOut:col.soldOut,hot:col.hot,x,y:yb+lip,z:F-.105,glass:F-.008,back,top:yt}));
@@ -423,7 +436,7 @@ function machineGeometry({pad=true}={}){
  body.add(boxGeo(.632,.432,.006),{c:DARK,at:[-.13,Y+.71,face+.002]});
  print.add(planeGeo(.62,.034),{cellRect:PRINT.takeOut,at:[(P.x0+P.x1)/2,Y+.392,face+.001],name:'Take-out label'});
  // the alcohol sticker on the cream face, between the poster's frame and the buttons of the bottom row
- if(VENDING_COLUMNS.some(c=>c.beer))print.add(planeGeo(.53,.05),{cellRect:PRINT.notice,at:[-.13,Y+.966,face+.001],name:'Alcohol sticker'});
+ if(columns.some(c=>c.beer))print.add(planeGeo(.53,.05),{cellRect:PRINT.notice,at:[-.13,Y+.966,face+.001],name:'Alcohol sticker'});
  print.add(planeGeo(.17,.074),{cellRect:PRINT.badge,at:[.34,Y+.2,face+.004],name:'Maker’s plate'});
  body.add(boxGeo(.176,.08,.004),{c:0x8a9094,at:[.34,Y+.2,face+.001]});
  // the money panel: stainless, with its slots, lit labels, lever housing and change cup
@@ -457,13 +470,13 @@ function machineGeometry({pad=true}={}){
   body.add(boxGeo(w-.014,.01,.008),{c:0x23282b,at:[cx,Y+P.y0+.016,F-.006],name:'Flap lip'});}
  // ---- the sides: a poster on each, the louvres low at the back, the rating plate on the right
  for(const s of [-1,1]){const x=s*(W/2+.0035);
-  print.add(planeGeo(.45,.73).rotateY(s*Math.PI/2),{cellRect:s<0?PRINT.sideA:PRINT.sideB,at:[x,Y+1.145,-.095],name:'Vending side poster'});
+  print.add(planeGeo(.45,.73).rotateY(s*Math.PI/2),{cellRect:s<0&&stock==='sakura'?PRINT.sideA:PRINT.sideB,at:[x,Y+1.145,-.095],name:'Vending side poster'});
   body.add(boxGeo(.004,.742,.462),{c:0xe9e3d3,at:[s*(W/2+.0005),Y+1.145,-.095]});
-  for(let i=0;i<6;i++)body.add(boxGeo(.006,.012,.22),{c:0x7e1a1f,at:[s*(W/2+.002),Y+.14+i*.034,-.21],name:'Vending vents'});}
+  for(let i=0;i<6;i++)body.add(boxGeo(.006,.012,.22),{c:livery.vents,at:[s*(W/2+.002),Y+.14+i*.034,-.21],name:'Vending vents'});}
  print.add(planeGeo(.11,.07).rotateY(Math.PI/2),{cellRect:PRINT.rating,at:[W/2+.0025,Y+.52,-.25],name:'Vending rating plate'});
  // ---- the back: the condenser grille and the cord's grommet
- body.add(boxGeo(.6,.26,.006),{c:0x5a1418,at:[0,Y+.3,-D/2-.002],name:'Back grille'});
- for(let i=0;i<7;i++)body.add(boxGeo(.58,.01,.004),{c:0x2a0b0d,at:[0,Y+.19+i*.035,-D/2-.006]});
+ body.add(boxGeo(.6,.26,.006),{c:livery.grille,at:[0,Y+.3,-D/2-.002],name:'Back grille'});
+ for(let i=0;i<7;i++)body.add(boxGeo(.58,.01,.004),{c:livery.slats,at:[0,Y+.19+i*.035,-D/2-.006]});
  body.add(new THREE.CylinderGeometry(.016,.016,.012,12).rotateX(Math.PI/2),{c:0x1d1f22,at:[M.cord.x,Y+M.cord.y,-D/2-.005],name:'Cord grommet'});
  // ---- the lever, its own piece (pivot at its back, so it can be pushed down)
  const lever=new THREE.BoxGeometry(.044,.014,.034);lever.translate(0,0,.017);
@@ -478,15 +491,15 @@ function machineGeometry({pad=true}={}){
  geometryCache.set(key,out);return out;
 }
 
-let shared=null;
-function sharedMaterials(){
- if(shared)return shared;const A=paintAtlases();
- shared={body:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.12}),
+const shared=new Map();
+function sharedMaterials(stock){
+ if(shared.has(stock))return shared.get(stock);const A=paintAtlases(stock);
+ const mats={body:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.12}),
   // The printed and lit panels are decals a millimetre or two over the body: drawn with polygon offset, as the town's
   // decal layers are, so a phone's depth buffer never lets the body flash through them at a distance.
   print:new THREE.MeshStandardMaterial({vertexColors:true,map:A.print,roughness:.55,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}),
   lever:new THREE.MeshStandardMaterial({color:0xd8342c,roughness:.4}),lit:A.lit};
- return shared;
+ shared.set(stock,mats);return mats;
 }
 
 /**
@@ -497,10 +510,11 @@ function sharedMaterials(){
  * userData.setLever(k) pushes the coin-return lever down (0 … 1); userData.setFlap(k) swings the take-out flap (+ in, - out). userData.takeOut is where a dropped can lies (its
  * axis across the machine), userData.cordExit where its power cord leaves the back, userData.top its height.
  * userData.beerOnSale(on) lights the beer's buttons or darkens them to 販売中止 (VENDING_BEER_HOURS: the street calls it
- * with commerce/vending-catalogue.js beerOnSale(minutes), the Port Terminal with its hall's hours too).
+ * with commerce/vending-catalogue.js beerOnSale(minutes)). Only stock:'sakura' has beer; other machines stay red and soft-only.
  */
-export function createVendingMachine({shadows=false,pad=true}={}){
- const M=VENDING_MACHINE,G=machineGeometry({pad}),mats=sharedMaterials(),{depth:D}=M.size,F=D/2;
+export function createVendingMachine({shadows=false,pad=true,stock='soft'}={}){
+ stock=stock==='sakura'?'sakura':'soft';
+ const columns=vendingColumnsFor(stock),M=VENDING_MACHINE,G=machineGeometry({pad,stock}),mats=sharedMaterials(stock),{depth:D}=M.size,F=D/2;
  const group=new THREE.Group();group.name='Harbour vending machine';
  const add=(geo,mat,name,cast=false)=>{if(!geo)return null;const m=new THREE.Mesh(geo,mat);m.name=name;m.castShadow=shadows&&cast;m.receiveShadow=true;group.add(m);return m;};
  add(G.body,mats.body,'Vending machine body',true);
@@ -516,15 +530,16 @@ export function createVendingMachine({shadows=false,pad=true}={}){
  const lever=add(G.lever,mats.lever,'Coin return lever',true);lever.position.set(.41,G.Y+.658,F+.008+.012+.006);
  const poolMat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false});
  const pool=pad?add(G.glow,poolMat,'Vending light on the pavement'):null;if(pool){pool.visible=false;pool.receiveShadow=false;pool.renderOrder=1;}
- const cans=VENDING_COLUMNS.map(()=>'can');
+ const cans=columns.map(()=>'can');
  group.userData.parts=[...G.names,'Coin return lever',...cans];
- group.userData.columns=VENDING_COLUMNS;group.userData.samples=G.samples;   // where each dummy can stands, in its frame
+ group.userData.columns=columns;group.userData.samples=G.samples;   // where each dummy can stands, in its frame
+ group.userData.vendingStock=stock;group.userData.cabinetColour=LIVERIES[stock].cabinet;
  group.userData.lever=lever;group.userData.flap=flap;
  // the flap: + pushed in (a hand reaching for the can, 1 = fully in), - stirred outward (the chute's cold air); radians = k × swing
  group.userData.setFlap=k=>{flap.rotation.x=THREE.MathUtils.clamp(k,-1,1)*M.flap.swing;};
  group.userData.setLever=k=>{lever.rotation.x=THREE.MathUtils.clamp(k,0,1)*M.lever.travel;};
  group.userData.night=k=>{if(!pool)return;poolMat.opacity=THREE.MathUtils.clamp(k,0,1);pool.visible=poolMat.opacity>.02;};
- group.userData.beerOnSale=on=>{if(beer)beer.geometry=on?G.beerOn:G.beerOff;group.userData.beerSelling=!!on;};group.userData.beerSelling=true;
+ group.userData.beerOnSale=on=>{if(beer)beer.geometry=on?G.beerOn:G.beerOff;group.userData.beerSelling=!!beer&&!!on;};group.userData.beerSelling=!!beer;
  const at=vendingPoints({pad});
  group.userData.takeOut=at.takeOut;group.userData.cordExit=at.cordExit;group.userData.top=at.top;
  return group;

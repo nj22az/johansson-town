@@ -1,0 +1,38 @@
+{
+  "physicalDevice": false,
+  "scope": "static layout without game scripts",
+  "views": [
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "startVisible": true,
+      "footerVisible": true,
+      "primaryFont": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "startVisible": true,
+      "footerVisible": true,
+      "primaryFont": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "startVisible": true,
+      "footerVisible": true,
+      "primaryFont": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "overflow": false,
+      "startVisible": true,
+      "footerVisible": true,
+      "primaryFont": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import {renderComic,releaseComicRenderer} from './comic.js';
 
 /**
  * The town feed on the title page's guide: each day's edition from the storyteller, newest
- * first, as LINE-style posts. Comics are drawn only when they scroll into view, one at a time.
+ * first, as illustrated island posts. Comics are drawn only when they scroll into view, one at a time.
  */
 const DAY=86400000;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

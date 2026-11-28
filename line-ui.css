@@ -1,30 +1,42 @@
-/* Canonical LINE presentation. Layout/input mechanics remain in the existing sheets. */
-/* Figtree, for ā ē ī ō ū and their capitals and nothing else: LINE Seed JP draws their bars beside the letter. The
-   file holds just those ten letters and the range names just those ten. Google's `text=` subset, loaded here until
-   9 November 2026, also declared A E I O U a e i o u (it reaches ā as a plus a combining macron), so with Figtree
-   first in the lists every plain vowel on the island was drawn in Figtree among LINE Seed JP's consonants: the title
-   read JoHaNSSoN WoRLD, with small light vowels (the owner: "Johansson Worlds landing page is a bit off"). */
-@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("./assets/fonts/figtree-macrons.woff2") format("woff2");unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B}
+/* Johansson World: hand-drawn paper, marine ink and quiet, tactile controls.
+   Layout, visibility and input mechanics remain in the existing sheets. */
+/* Self-hosted Figtree Variable, OFL-1.1. These are the full Latin faces, including the
+   island's Vietnamese and romanised Japanese names; Japanese uses the system stack. */
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("./assets/fonts/figtree-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url("./assets/fonts/figtree-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
- --line-green:#06c755;--line-green-hover:#05b34c;--line-white:#fff;
- --line-surface:#f7f8f9;--line-text:#000;--line-secondary:#666;
- --line-disabled:#999;--line-border:#e5e5e5;--line-danger:#d93025;
- --line-font:Figtree,"LINE Seed JP",-apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,"Noto Sans JP","Noto Sans KR",sans-serif;
- --line-shadow:0 2px 8px rgb(0 0 0 / .08);--line-overlay:rgb(0 0 0 / .24);
- --ink:var(--line-text);--paper:var(--line-white);--gold:var(--line-green);--rust:var(--line-green);
+ --world-ink:#33434a;--world-cream:#fff5df;--world-teal:#397e83;--world-teal-deep:#2d686d;
+ --world-coral:#c76c51;--world-honey:#d9ad57;
+ --world-sea:var(--world-teal);--world-sea-deep:var(--world-teal-deep);
+ --world-paper:var(--world-cream);--world-panel:#f3ead6;--world-canvas:#e9dfcb;
+ --world-edge:#a5afa1;--world-brass:var(--world-honey);--world-brass-deep:#785e2d;--world-brass-pale:#efdcad;
+ --world-secondary:#5d6b69;--world-danger:#9d503e;
+ --world-control-radius:9px 12px 10px 11px;--world-panel-radius:18px 16px 19px 15px;
+ --world-control-shadow:inset 0 1px 0 rgb(255 255 255 / .6),1px 2px 0 rgb(51 67 74 / .2),0 4px 7px rgb(51 67 74 / .04);
+ --world-selected-shadow:inset 0 1px 0 rgb(255 255 255 / .16),1px 2px 0 rgb(51 67 74 / .32),0 4px 7px rgb(51 67 74 / .05);
+ --world-panel-shadow:inset 0 3px 0 var(--world-brass-pale),3px 4px 0 rgb(51 67 74 / .14),0 6px 14px rgb(51 67 74 / .05);
+ /* Compatibility aliases for existing tools and dynamically created controls. */
+ /* The deeper teal keeps small light button labels above 4.5:1 contrast on cream. */
+ --line-green:var(--world-teal-deep);--line-green-hover:#25565a;--line-white:var(--world-paper);
+ --line-surface:var(--world-panel);--line-text:var(--world-ink);--line-secondary:var(--world-secondary);
+ --line-disabled:#7b8585;--line-border:var(--world-edge);--line-danger:var(--world-danger);
+ --world-font:Figtree,"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+ --line-font:var(--world-font);
+ --line-shadow:2px 3px 0 rgb(51 67 74 / .14),0 5px 12px rgb(51 67 74 / .05);--line-overlay:rgb(33 46 51 / .3);
+ --ink:var(--line-text);--paper:var(--line-white);--gold:var(--world-brass-deep);--rust:var(--world-danger);
  --isle-font:var(--line-font);--isle-ink:var(--line-text);--isle-white:var(--line-white);--isle-cream:var(--line-white);--isle-edge:var(--line-border);
- --isle-sky:var(--line-green);--isle-sky-deep:var(--line-green-hover);--isle-leaf:var(--line-green);--isle-leaf-deep:var(--line-green-hover);
- --isle-sun:var(--line-green);--isle-sun-deep:var(--line-green-hover);--isle-peach:var(--line-danger);--isle-peach-deep:var(--line-danger);
- --isle-berry:var(--line-green);--isle-berry-deep:var(--line-green-hover);--isle-grape:var(--line-green);--isle-grape-deep:var(--line-green-hover);
- color-scheme:light;background:var(--line-surface)!important;
+ --isle-sky:#446879;--isle-sky-deep:var(--world-ink);--isle-leaf:var(--world-sea);--isle-leaf-deep:var(--world-sea-deep);
+ --isle-sun:var(--world-honey);--isle-sun-deep:var(--world-brass-deep);--isle-peach:var(--world-coral);--isle-peach-deep:var(--world-danger);
+ --isle-berry:#875663;--isle-berry-deep:#6a4250;--isle-grape:#69627c;--isle-grape-deep:#514b62;
+ color-scheme:light;background:var(--world-canvas)!important;
 }
-html,body{font-family:var(--line-font);color:var(--line-text);background:var(--line-surface)!important}
+html,body{font-family:var(--line-font);color:var(--line-text);background:var(--world-canvas)!important}
 :is(#hud,#directory,#activity,#mobile,#cameraPanel,#photoStudio,#inspect-caption,#qte,.modal-card){font-family:var(--line-font);letter-spacing:normal;color:var(--line-text)}
 :is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(button,input,select,textarea,a,summary){font-family:var(--line-font);letter-spacing:normal;-webkit-tap-highlight-color:transparent}
-:is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(button,a){min-height:44px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);box-shadow:none;font-size:16px;font-weight:700;line-height:1.35;padding:12px 16px;text-decoration:none;max-width:100%;white-space:normal;overflow-wrap:break-word}
-:is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(input,select,textarea):not([type=range]):not([type=checkbox]){min-height:48px;padding:12px 16px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);font-size:16px;line-height:1.4;max-width:100%;min-width:0;box-shadow:none}
+:is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(button,a){min-height:44px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--world-control-shadow);font-size:16px;font-weight:700;line-height:1.35;padding:12px 16px;text-decoration:none;max-width:100%;white-space:normal;overflow-wrap:break-word}
+:is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(input,select,textarea):not([type=range]):not([type=checkbox]){min-height:48px;padding:12px 16px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);font-size:16px;line-height:1.4;max-width:100%;min-width:0;box-shadow:inset 0 1px 2px rgb(51 67 74 / .06)}
 :is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--line-green);outline-offset:3px}
-:is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(button,a):hover:not(:disabled){background:var(--line-surface)}
+:is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(button,a):hover:not(:disabled){border-color:var(--world-brass-deep)}
 :is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) button:disabled{color:var(--line-disabled);opacity:.55;box-shadow:none;cursor:default}
 :is(#directory,#activity,#cameraPanel,#photoStudio,#inspect-caption,.modal-card) :is(input[type=range],input[type=checkbox]){accent-color:var(--line-green)}
 :is(#directory,#activity,#cameraPanel,#photoStudio,.modal-card) h2{font-family:var(--line-font);font-size:24px;line-height:1.25;font-weight:700;letter-spacing:normal}
@@ -34,9 +46,9 @@ html,body{font-family:var(--line-font);color:var(--line-text);background:var(--l
 .icon-control{gap:8px;min-height:44px;align-items:center;justify-content:center}
 .ui-control-label{min-width:0;line-height:1.35;white-space:normal;overflow-wrap:break-word;text-align:inherit}
 
-/* World controls: compact white surfaces, with the town remaining visible. */
+/* World controls: compact ivory surfaces, with the town remaining visible. */
 #hud{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#hud :is(.placard,#clock,.timecard,#waypoint,#prompt,#subtitle){background:var(--line-white);color:var(--line-text);border:1px solid var(--line-border);border-radius:12px;box-shadow:var(--line-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;letter-spacing:normal}
+#hud :is(.placard,#clock,.timecard,#waypoint,#prompt,#subtitle){background:var(--line-white);color:var(--line-text);border:1px solid var(--line-border);border-radius:var(--world-panel-radius);box-shadow:var(--line-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;letter-spacing:normal}
 #hud .placard{padding:12px 16px;max-width:min(560px,calc(100% - 88px))}
 #hud .placard b{font:700 16px/1.3 var(--line-font);letter-spacing:normal}
 #hud .placard small{font:400 14px/1.4 var(--line-font);color:var(--line-secondary);letter-spacing:normal;margin-top:4px}
@@ -50,22 +62,22 @@ body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden
 #hud .timecard small{font-size:14px;color:var(--line-secondary);letter-spacing:normal}
 #hud .timecard div{font:400 16px/1.4 var(--line-font)}
 #hud #waypoint{min-height:44px;padding:12px 16px;font:700 16px/1.4 var(--line-font)}
-:is(#exitRoomButton,#enterBuildingButton){min-height:44px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);box-shadow:var(--line-shadow);font:700 16px/1.4 var(--line-font);letter-spacing:normal;padding:12px 16px}
+:is(#exitRoomButton,#enterBuildingButton){min-height:44px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--line-shadow);font:700 16px/1.4 var(--line-font);letter-spacing:normal;padding:12px 16px}
 
 /* One card language for quick menus, longer tools, and system dialogs. */
-#activity .activity-card,#cameraPanel .camera-card,.modal-card{background:var(--line-white);color:var(--line-text);border:1px solid var(--line-border);border-radius:12px;box-shadow:var(--line-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;padding:24px}
+#activity .activity-card,#cameraPanel .camera-card,.modal-card{background:var(--line-white);color:var(--line-text);border:1px solid var(--line-border);border-radius:var(--world-panel-radius);box-shadow:var(--world-panel-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;padding:24px}
 
-:is(#closeDirectory,#closeActivity){display:grid!important;place-items:center;width:44px;height:44px;min-height:44px!important;padding:10px!important;background:var(--line-white)!important;color:var(--line-text)!important;border:1px solid var(--line-border)!important;border-radius:8px!important;box-shadow:none!important;flex:0 0 44px}
+:is(#closeDirectory,#closeActivity){display:grid!important;place-items:center;width:44px;height:44px;min-height:44px!important;padding:10px!important;background:var(--line-white)!important;color:var(--line-text)!important;border:1px solid var(--line-border)!important;border-radius:var(--world-control-radius)!important;box-shadow:var(--world-control-shadow)!important;flex:0 0 44px}
 :is(#closeDirectory,#closeActivity)::before,:is(#closeDirectory,#closeActivity)::after{content:none!important}
 :is(#closeDirectory,#closeActivity)>.ui-control-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 
-#activity:not(.conversation) .activity-card{gap:16px;width:min(560px,100%);max-height:60dvh;border:1px solid var(--line-border);border-radius:12px;background:var(--line-white);color:var(--line-text);box-shadow:var(--line-shadow);animation:none}
+#activity:not(.conversation) .activity-card{gap:16px;width:min(560px,100%);max-height:60dvh;border:1px solid var(--line-border);border-radius:var(--world-panel-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--world-panel-shadow);animation:none}
 #activity:not(.conversation) .activity-card header{top:16px;right:16px}
 #activity:not(.conversation) #activityTitle{font:700 24px/1.3 var(--line-font);margin:0;padding-right:56px;color:var(--line-text)}
 #activity:not(.conversation) #activityBody{font:400 20px/1.5 var(--line-font);color:var(--line-text)}
 #activity:not(.conversation) #activityBody p{margin:0 0 16px;background:none;color:var(--line-text)}
 #activity:not(.conversation) #activityActions{gap:8px;max-height:24dvh;padding:0}
-#activity:not(.conversation) #activityActions button{flex:1 1 160px;padding:12px 16px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-green);color:var(--line-white);font:700 16px/1.4 var(--line-font);box-shadow:none}
+#activity:not(.conversation) #activityActions button{flex:1 1 160px;padding:12px 16px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-green);color:var(--line-white);font:700 16px/1.4 var(--line-font);box-shadow:var(--world-selected-shadow)}
 #activity:not(.conversation) #activityActions button:hover:not(:disabled){background:var(--line-green-hover)}
 #activity:is(.office-records,.sakura-records,.workshop-tool,.magazine-view,.flyer-view,.pocket-album-view) .activity-card{width:min(1060px,100%);max-height:calc(100dvh - 48px)}
 .modal-card h2{margin:0 0 16px}.modal-card p{font:400 20px/1.5 var(--line-font);margin:0 0 24px}
@@ -73,7 +85,7 @@ body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden
 
 /* Conversation phases remain controlled by dialogue-box; only bubbles change. */
 #activity.conversation.rpg{--panel:var(--line-white);--ink:var(--line-text);--line-colour:var(--line-green)}
-#activity.conversation.rpg .activity-card{padding:24px;border:1px solid var(--line-border);border-radius:12px;background:var(--line-white);box-shadow:var(--line-shadow);animation:none}
+#activity.conversation.rpg .activity-card{padding:24px;border:1px solid var(--line-border);border-radius:var(--world-panel-radius);background:var(--line-white);box-shadow:var(--world-panel-shadow);animation:none}
 #activity.conversation.rpg #activityTitle{position:relative;top:auto;left:auto;display:block;width:auto;height:auto;min-height:24px;margin:0 56px 16px 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--line-text);box-shadow:none;font-size:0;line-height:1.3;white-space:normal}
 #activity.conversation.rpg #activityTitle::before{font:700 20px/1.3 var(--line-font)}
 #activity.conversation.rpg #activityTitle[data-hearts]::after{font:400 14px/1.3 var(--line-font);color:var(--line-green);letter-spacing:normal}
@@ -84,27 +96,27 @@ body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden
 #activity.conversation.rpg #activityBody{margin:0 0 16px;min-height:0;color:var(--line-text)}
 /* The spoken lines are speech balloons (see the "Speech balloons" block below). */
 #activity.conversation.rpg #activityActions{gap:8px;padding:0}
-#activity.conversation.rpg #activityActions button{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;padding:12px 16px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);font:700 16px/1.4 var(--line-font);box-shadow:none}
+#activity.conversation.rpg #activityActions button{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;padding:12px 16px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);font:700 16px/1.4 var(--line-font);box-shadow:var(--world-control-shadow)}
 #activity.conversation.rpg #activityActions button::before,#activity.conversation.rpg #activityActions button::after{content:none}
-#activity.conversation.rpg #activityActions button.selected{background:var(--line-surface);border-color:var(--line-green);box-shadow:none}
+#activity.conversation.rpg #activityActions button.selected{background:#e1e9db;border-color:var(--line-green);box-shadow:inset 3px 0 0 var(--line-green)}
 #activity.conversation.rpg #activityActions button:focus-visible{outline:2px solid var(--line-green);outline-offset:2px}
 #activityBody .chat-log{display:flex;flex-direction:column;gap:12px;padding:16px 0;max-height:32dvh;overflow:auto}
-#activityBody .chat-log .chat-line{display:flex;flex-direction:column;gap:4px;width:fit-content;max-width:85%;padding:12px 16px;border:1px solid var(--line-border);border-radius:18px;font:400 18px/1.5 var(--line-font);margin:0;background:var(--line-surface);color:var(--line-text);border-bottom-left-radius:4px;align-self:flex-start}
+#activityBody .chat-log .chat-line{display:flex;flex-direction:column;gap:4px;width:fit-content;max-width:85%;padding:12px 16px;border:1px solid var(--line-border);border-radius:14px 17px 13px 16px;font:400 18px/1.5 var(--line-font);margin:0;background:var(--line-surface);color:var(--line-text);border-bottom-left-radius:4px;align-self:flex-start}
 #activityBody .chat-log .chat-line b{font-size:14px;line-height:1.4}
-#activityBody .chat-log .chat-you{background:var(--line-green);color:var(--line-white);border-color:var(--line-green);border-radius:18px 18px 4px 18px;align-self:flex-end}
+#activityBody .chat-log .chat-you{background:#e1e9db;color:var(--line-text);border-color:#a9bcb2;border-radius:15px 12px 5px 13px;align-self:flex-end}
 #activityBody .chat-input{display:flex;gap:8px;align-items:center;margin:16px 0}
 #activityBody .chat-input input{flex:1;min-width:0}
 #activityBody .chat-input button{flex:0 0 auto;background:var(--line-green);color:var(--line-white)}
 #activityBody .chat-status{font-size:14px;color:var(--line-secondary)}
 
-/* Artwork stays original; surrounding products, pages, and records share LINE UI. */
+/* Artwork stays original; surrounding products, pages, and records share the town's materials. */
 #activity.bag-view .bag-grid{gap:8px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-#activity.bag-view .bag-tile{border:1px solid var(--line-border);border-radius:12px;background:var(--line-white);box-shadow:none;padding:16px 8px;gap:8px;min-height:120px;font:700 16px/1.35 var(--line-font)}
+#activity.bag-view .bag-tile{border:1px solid var(--line-border);border-radius:var(--world-panel-radius);background:var(--line-white);box-shadow:var(--world-control-shadow);padding:16px 8px;gap:8px;min-height:120px;font:700 16px/1.35 var(--line-font)}
 #activity.bag-view .bag-tile .ui-icon,#activity.bag-view .bag-hero{color:var(--line-text)}
 #activity.bag-view .bag-n{font-size:14px;color:var(--line-secondary)}
 #activity.bag-view .bag-name{color:var(--line-text)}
-#activity.bag-view .bag-hero{border-radius:12px;background:var(--line-surface)}
-#activity .mag-cover{padding:12px;border:1px solid var(--line-border);border-radius:12px;background:var(--line-white);box-shadow:none;gap:8px}
+#activity.bag-view .bag-hero{border-radius:var(--world-panel-radius);background:var(--line-surface)}
+#activity .mag-cover{padding:12px;border:1px solid var(--line-border);border-radius:var(--world-panel-radius);background:var(--line-white);box-shadow:var(--world-control-shadow);gap:8px}
 #activity .mag-cover:hover,#activity .mag-cover:focus-visible{box-shadow:var(--line-shadow);transform:none}
 #activity .mag-cover-name{font:700 16px/1.4 var(--line-font);color:var(--line-text)}
 #activity .mag-cover-issue,#activity .mag-reader .mag-hint,#activity .mag-hint{font:400 14px/1.5 var(--line-font);color:var(--line-secondary)}
@@ -112,23 +124,23 @@ body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden
 #activity .mag-head{flex-wrap:wrap;gap:8px}
 #activity .mag-nav{gap:8px;flex-wrap:wrap}
 #activity .mag-count{font-size:16px;color:var(--line-secondary)}
-#activity .mag-back,#activity .mag-turn{border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);box-shadow:none;font:700 16px/1.4 var(--line-font);min-height:44px}
-#activity .mag-buy{border:1px solid var(--line-green);border-radius:8px;background:var(--line-green);color:var(--line-white);box-shadow:none}
+#activity .mag-back,#activity .mag-turn{border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--world-control-shadow);font:700 16px/1.4 var(--line-font);min-height:44px}
+#activity .mag-buy{border:1px solid var(--line-green);border-radius:var(--world-control-radius);background:var(--line-green);color:var(--line-white);box-shadow:var(--world-selected-shadow)}
 #activity :is(.office-workbook,.town-archive,.sakura-ledger){font:400 16px/1.5 var(--line-font);color:var(--line-text)}
 #activity :is(.office-workbook,.town-archive,.sakura-ledger) :is(table,caption){font-family:var(--line-font);font-size:16px;line-height:1.5;background:var(--line-white);color:var(--line-text)}
 #activity :is(.office-workbook,.town-archive,.sakura-ledger) :is(th,td){border-color:var(--line-border);padding:12px 16px;color:var(--line-text)}
 #activity :is(.office-workbook,.town-archive,.sakura-ledger) :is(thead th,caption){background:var(--line-surface);color:var(--line-text)}
-#activity :is(.office-workbook,.town-archive,.sakura-ledger) :is(.office-calculated,.office-workbook-formula,.archive-paper,.archive-finding){background:var(--line-surface);color:var(--line-text);border-color:var(--line-border);border-radius:12px}
+#activity :is(.office-workbook,.town-archive,.sakura-ledger) :is(.office-calculated,.office-workbook-formula,.archive-paper,.archive-finding){background:var(--line-surface);color:var(--line-text);border-color:var(--line-border);border-radius:var(--world-panel-radius)}
 #activity :is(.office-workbook,.town-archive,.sakura-ledger) :is(dt,.archive-policy,.office-workbook-count,.office-workbook-note,.sakura-ledger-note){font-size:14px;line-height:1.5;color:var(--line-secondary)}
 #activity :is(.office-workbook,.town-archive,.sakura-ledger) button[aria-pressed=true]{background:var(--line-green);color:var(--line-white);border-color:var(--line-green)}
 #activity :is(.office-workbook-download,.archive-paper){border-color:var(--line-border);box-shadow:none}
 #activity .office-workbook-download{background:var(--line-green);color:var(--line-white)}
-#activity .arcade-track{border-radius:8px;background:var(--line-surface);border:1px solid var(--line-border)}
+#activity .arcade-track{border-radius:var(--world-control-radius);background:var(--line-surface);border:1px solid var(--line-border)}
 #activity .target-zone{background:var(--line-green)}#activity .arcade-marker{background:var(--line-text)}
-#inspect-caption{background:var(--line-white);color:var(--line-text);border:1px solid var(--line-border);border-radius:12px;box-shadow:var(--line-shadow);font:400 18px/1.5 var(--line-font);padding:16px}
+#inspect-caption{background:var(--line-white);color:var(--line-text);border:1px solid var(--line-border);border-radius:var(--world-panel-radius);box-shadow:var(--line-shadow);font:400 18px/1.5 var(--line-font);padding:16px}
 
 /* Tools retain their current stage and scrolling geometry. */
-#cameraPanel .camera-card{padding:24px;background:var(--line-white);border:1px solid var(--line-border);border-radius:12px}
+#cameraPanel .camera-card{padding:24px;background:var(--line-white);border:1px solid var(--line-border);border-radius:var(--world-panel-radius)}
 #cameraPanel :is(p,dl){font:400 16px/1.5 var(--line-font)}
 #cameraPanel label{font:700 16px/1.5 var(--line-font)}
 #cameraPanel .camera-help{color:var(--line-secondary)}
@@ -137,21 +149,21 @@ body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden
 #photoStudio h2{font:700 24px/1.25 var(--line-font)}
 #photoStudio header p,#photoStudio label,#photoStudio .photo-status{font:400 14px/1.5 var(--line-font);color:var(--line-secondary)}
 #photoStudio .photo-tools{background:var(--line-surface);padding:16px}
-#photoStudio details{padding:16px;border:1px solid var(--line-border);border-radius:12px;background:var(--line-white);box-shadow:none;margin:0 0 16px}
+#photoStudio details{padding:16px;border:1px solid var(--line-border);border-radius:var(--world-panel-radius);background:var(--line-white);box-shadow:none;margin:0 0 16px}
 #photoStudio summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 0;font-size:16px;list-style:none}
 #photoStudio summary::-webkit-details-marker{display:none}
 #photoStudio summary::before{content:'›';flex:0 0 12px;font-size:20px}
 #photoStudio details[open]>summary::before{transform:rotate(90deg)}
 #photoStudio .photo-tabs{background:var(--line-surface);gap:8px;padding:8px 0}
-#photoStudio .photo-tabs button{min-height:72px;gap:8px;font-size:14px;border-radius:8px}
+#photoStudio .photo-tabs button{min-height:72px;gap:8px;font-size:14px;border-radius:var(--world-control-radius)}
 #photoStudio .photo-tabs button[aria-pressed=true],#photoStudio .photo-chip.on{background:var(--line-green);color:var(--line-white);border-color:var(--line-green);box-shadow:none}
-#photoStudio .photo-chip{min-height:64px;padding:8px 12px;border-radius:8px;background:var(--line-white);color:var(--line-text);font-size:14px;gap:8px;box-shadow:none}
+#photoStudio .photo-chip{min-height:64px;padding:8px 12px;border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);font-size:14px;gap:8px;box-shadow:var(--world-control-shadow)}
 #photoStudio .photo-chips-title{font-size:14px;color:var(--line-secondary);letter-spacing:normal}
-#photoStudio :is(.primary,[data-capture]){background:var(--line-green);color:var(--line-white);border-color:var(--line-green);box-shadow:none}
-#photoStudio [data-close]{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;background:var(--line-white);color:var(--line-text);border-color:var(--line-border);border-radius:8px;box-shadow:none}
+#photoStudio :is(.primary,[data-capture]){background:var(--line-green);color:var(--line-white);border-color:var(--line-green);box-shadow:var(--world-selected-shadow)}
+#photoStudio [data-close]{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;background:var(--line-white);color:var(--line-text);border-color:var(--line-border);border-radius:var(--world-control-radius);box-shadow:var(--world-control-shadow)}
 #photoStudio [data-close]::before,#photoStudio [data-close]::after{content:none}
 #photoStudio .photo-stage{background:var(--line-surface)}
-#photoStudio .photo-frame{border:1px solid var(--line-border);border-radius:12px;box-shadow:var(--line-shadow)}
+#photoStudio .photo-frame{border:1px solid var(--line-border);border-radius:var(--world-panel-radius);box-shadow:var(--line-shadow)}
 #photoStudio .photo-precise{background:var(--line-surface)}
 #photoStudio .photo-film{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
 #photoStudio .photo-film .photo-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
@@ -159,36 +171,36 @@ body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden
 #photoStudio .photo-film .photo-row button.icon-control{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:8px}
 #photoStudio .photo-film .photo-row button.icon-control>.ui-control-label{flex:0 1 auto;width:auto;text-align:center}
 #photoStudio .photo-film .photo-row button.icon-control>.ui-icon{margin:0}
-#photoStudio .photo-place-grid button{border-radius:12px;font-size:16px;gap:8px;min-height:96px}
-#photoStudio .photo-swatch{width:44px;height:44px;min-height:44px;padding:0;border-radius:8px;box-shadow:0 0 0 1px var(--line-border)}
+#photoStudio .photo-place-grid button{border-radius:var(--world-panel-radius);font-size:16px;gap:8px;min-height:96px}
+#photoStudio .photo-swatch{width:44px;height:44px;min-height:44px;padding:0;border-radius:var(--world-control-radius);box-shadow:0 0 0 1px var(--line-border)}
 #photoStudio .photo-swatch.on{box-shadow:0 0 0 3px var(--line-green)}
 
 /* Creator CSS is injected after boot; these scoped rules stay authoritative. */
-body>.shm{background:var(--line-surface);color:var(--line-text);font-family:var(--line-font)}
+body>.shm{background:var(--world-canvas);color:var(--line-text);font-family:var(--line-font)}
 body>.shm :is(button,input,select,textarea,a){font-family:var(--line-font);letter-spacing:normal;-webkit-tap-highlight-color:transparent}
 body>.shm :is(button,a){min-height:44px;padding:12px 16px;max-width:100%;white-space:normal;overflow-wrap:break-word;font-size:16px;line-height:1.35;font-weight:700;text-decoration:none}
-body>.shm :is(input,select,textarea):not([type=range]):not([type=checkbox]){min-height:48px;padding:12px 16px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);font-size:16px;line-height:1.4;max-width:100%;min-width:0;box-shadow:none}
+body>.shm :is(input,select,textarea):not([type=range]):not([type=checkbox]){min-height:48px;padding:12px 16px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);font-size:16px;line-height:1.4;max-width:100%;min-width:0;box-shadow:none}
 body>.shm :is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--line-green);outline-offset:3px}
 body>.shm button:disabled{color:var(--line-disabled);opacity:.55;box-shadow:none;cursor:default}
 body>.shm :is(input[type=range],input[type=checkbox]){accent-color:var(--line-green)}
-body>.shm :is(.shm-panel,.shm-stage,.shm-share>div,.shm-type){background:var(--line-white);border:1px solid var(--line-border);border-radius:12px;box-shadow:none}
+body>.shm :is(.shm-panel,.shm-stage,.shm-share>div,.shm-type){background:var(--line-white);border:1px solid var(--line-border);border-radius:var(--world-panel-radius);box-shadow:none}
 body>.shm :is(.shm-top,.shm-foot){background:var(--line-white);border-color:var(--line-border)}
-body>.shm :is(button,.shm-select,.shm-name,.shm-text){font-family:var(--line-font);letter-spacing:normal;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);box-shadow:none;font-size:16px;min-height:44px}
+body>.shm :is(button,.shm-select,.shm-name,.shm-text){font-family:var(--line-font);letter-spacing:normal;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--world-control-shadow);font-size:16px;min-height:44px}
 body>.shm :is(.shm-note,.shm-top h2 small,.shm-body h4,.shm-type small,.shm-persona-moment b,.shm-pad b){font-family:var(--line-font);font-size:14px;line-height:1.5;letter-spacing:normal;color:var(--line-secondary)}
 body>.shm :is(.shm-type span,.shm-persona-moment p,.shm-share p){font-size:16px;line-height:1.5;color:var(--line-text)}
-body>.shm :is(.shm-tabs,.shm-category,.shm-pages){background:var(--line-surface);border-color:var(--line-border);border-radius:8px}
-body>.shm :is(.shm-tabs button,.shm-pages button,.shm-grid button,.shm-chips button,.shm-toggle,.shm-pips button,.shm-dots button){border-color:var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);font-size:14px;box-shadow:none}
-body>.shm .shm-grid button{gap:8px;border-radius:12px;padding:8px}
-body>.shm .shm-grid button canvas{border-radius:8px;background:var(--line-surface)}
-body>.shm :is(.shm-tabs button[aria-selected=true],.shm-pages button[aria-selected=true],.shm-chips button[aria-pressed=true],.shm-toggle[aria-pressed=true],.shm-pips button[aria-pressed=true],.shm-dots button[aria-current=step],.shm-next,.shm-save){background:var(--line-green);color:var(--line-white);border-color:var(--line-green);box-shadow:none}
+body>.shm :is(.shm-tabs,.shm-category,.shm-pages){background:var(--line-surface);border-color:var(--line-border);border-radius:var(--world-control-radius)}
+body>.shm :is(.shm-tabs button,.shm-pages button,.shm-grid button,.shm-chips button,.shm-toggle,.shm-pips button,.shm-dots button){border-color:var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);font-size:14px;box-shadow:var(--world-control-shadow)}
+body>.shm .shm-grid button{gap:8px;border-radius:var(--world-panel-radius);padding:8px}
+body>.shm .shm-grid button canvas{border-radius:var(--world-control-radius);background:var(--line-surface)}
+body>.shm :is(.shm-tabs button[aria-selected=true],.shm-pages button[aria-selected=true],.shm-chips button[aria-pressed=true],.shm-toggle[aria-pressed=true],.shm-pips button[aria-pressed=true],.shm-dots button[aria-current=step],.shm-next,.shm-save){background:var(--line-green);color:var(--line-white);border-color:var(--line-green);box-shadow:var(--world-selected-shadow)}
 body>.shm .shm-grid button[aria-pressed=true]{background:var(--line-surface);border-color:var(--line-green)}
 body>.shm .shm-meter i{background:var(--line-border)}body>.shm .shm-meter i.on,body>.shm .shm-pips button.on{background:var(--line-green)}
 body>.shm .shm-dial>div:first-child{color:var(--line-secondary);font-size:14px}
 body>.shm .shm-dial>div:first-child strong{color:var(--line-text)}
-body>.shm .shm-swatches button{min-width:44px;min-height:44px;border-radius:8px}
+body>.shm .shm-swatches button{min-width:44px;min-height:44px;border-radius:var(--world-control-radius)}
 body>.shm .shm-swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--line-green)}
-body>.shm .shm-bubble{background:var(--line-surface);color:var(--line-text);border:1px solid var(--line-border);border-radius:18px 18px 18px 4px;box-shadow:var(--line-shadow);font:400 18px/1.5 var(--line-font)}
-body>.shm .shm-step>span{font-size:14px}body>.shm .shm-step button,body>.shm .shm-pad button{border-radius:8px;font-size:20px}
+body>.shm .shm-bubble{background:var(--line-surface);color:var(--line-text);border:1px solid var(--line-border);border-radius:14px 17px 13px 5px;box-shadow:var(--line-shadow);font:400 18px/1.5 var(--line-font)}
+body>.shm .shm-step>span{font-size:14px}body>.shm .shm-step button,body>.shm .shm-pad button{border-radius:var(--world-control-radius);font-size:20px}
 body>.shm .shm-foot{min-height:64px;flex-wrap:nowrap;gap:8px}
 body>.shm .shm-dots button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;height:auto;padding:8px;white-space:nowrap;overflow-wrap:normal}
 body>.shm .shm-dots button span{margin:0}
@@ -196,17 +208,17 @@ body>.shm .shm-foot :is(.shm-pill,.shm-next,.shm-save){flex:0 0 auto;white-space
 body>.shm .shm-share{background:var(--line-overlay)}body>.shm .shm-share>div{box-sizing:border-box;max-height:calc(100dvh - 24px);overflow-y:auto;padding:24px}
 
 /* Touch hit areas and control-off visibility are left to the input styles. */
-.touch-controls #mobile :is(#act,#drink),.touch-controls #mobile #movementActions :is(#run,#jump){min-height:44px;border:1px solid var(--line-border);border-radius:8px;background:var(--line-white);color:var(--line-text);box-shadow:var(--line-shadow);filter:none;text-shadow:none;font-family:var(--line-font);letter-spacing:normal}
+.touch-controls #mobile :is(#act,#drink),.touch-controls #mobile #movementActions :is(#run,#jump){min-height:44px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--line-shadow);filter:none;text-shadow:none;font-family:var(--line-font);letter-spacing:normal}
 .touch-controls #mobile #act.available,.touch-controls #mobile #movementActions #run[aria-pressed=true]{background:var(--line-green);color:var(--line-white);border-color:var(--line-green)}
 .touch-controls #mobile :is(.act-glyph,.act-label,.jump-glyph,.jump-label,#drink b,#run b){color:inherit;letter-spacing:normal}
 .touch-controls #mobile :is(.act-label,.jump-label,#drink b,#run b){font:700 14px/1.3 var(--line-font)}
-.touch-controls #mobile .stick-base{border:1px solid var(--line-border);background:rgb(247 248 249 / .86);box-shadow:var(--line-shadow)}
+.touch-controls #mobile .stick-base{border:1px solid var(--line-border);background:rgb(255 245 223 / .86);box-shadow:var(--line-shadow)}
 .touch-controls #mobile .stick-knob{border:1px solid var(--line-green);background:var(--line-green);box-shadow:none}
 /* Touch captions sit under the place card, never on the thumb zone: the action buttons own the bottom edge.
    (The class lives on <html>; these rules previously targeted body.touch-controls and never applied.) */
 @media(pointer:coarse){html.touch-controls body #hud #subtitle{top:max(76px,calc(env(safe-area-inset-top) + 70px));bottom:auto;left:max(16px,env(safe-area-inset-left));right:auto;transform:none;width:calc(100vw - 88px);max-width:calc(100vw - 88px);font-size:16px;padding:10px 14px}}
 @media(pointer:coarse) and (max-height:520px){html.touch-controls body #hud #subtitle{top:max(66px,calc(env(safe-area-inset-top) + 60px));width:fit-content;max-width:min(50vw,420px);font-size:15px;padding:10px 12px}}
-#qte .qte-card{border:1px solid var(--line-border);border-radius:12px;background:var(--line-white);box-shadow:var(--line-shadow);backdrop-filter:none}
+#qte .qte-card{border:1px solid var(--line-border);border-radius:var(--world-panel-radius);background:var(--line-white);box-shadow:var(--line-shadow);backdrop-filter:none}
 #qte #qteGlyph{color:var(--line-text);text-shadow:none}#qte #qteText{font:700 16px/1.4 var(--line-font);letter-spacing:normal;color:var(--line-text)}
 #qte .qte-track{background:var(--line-border);height:8px;border-radius:4px}#qte .qte-track span{background:var(--line-green)}
 #qte.good .qte-card{border-color:var(--line-green);box-shadow:var(--line-shadow)}#qte.bad .qte-card{border-color:var(--line-danger)}
@@ -283,44 +295,40 @@ body>.shm .shm-share{background:var(--line-overlay)}body>.shm .shm-share>div{box
  #activity:not(.conversation) #activityActions{max-height:35dvh}
 }
 
-/* One typeface for every piece of interface text: LINE Seed JP, with the LINE stack behind it. (Figtree comes
-   first only for ā ē ī ō ū and their capitals, which LINE Seed JP draws wrongly: the face at the top of this sheet
-   holds and names just those.)
+/* One complete Figtree family for every piece of Latin interface text, with local Japanese fallbacks.
    Product packaging, shop signs and other in-world artwork are painted into their own textures
    and keep their own lettering. */
 body,body :is(div,p,span,a,b,i,em,strong,small,h1,h2,h3,h4,h5,h6,li,dt,dd,label,legend,summary,button,input,select,textarea,th,td,caption,figcaption,blockquote,time,output,kbd,code){font-family:var(--line-font)!important;letter-spacing:normal}
 
 /* ---- Speech balloons --------------------------------------------------------------------
-   A soft white balloon wraps beside the active speaker, with a short rounded tail,
-   a faint cool edge and bold, rounded words. Conversation lines and neighbours' street
+   A quiet ivory balloon wraps beside the active speaker, with a short tail,
+   a warm edge and clear marine lettering. Conversation lines and neighbours' street
    chats share the same placement, which protects faces, replies and screen margins.
    The full sentence reserves its footprint while the visible words appear.
-   Figtree comes first only for
-   the macron letters it is limited to (the face at the top of this sheet); everything else is M PLUS Rounded 1c,
-   loaded by tomodachi-ui.css. */
+   Its placement and reserved sentence footprint are independent of the visual skin. */
 :root{
- --balloon-font:Figtree,"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Arial Rounded MT Bold","LINE Seed JP",system-ui,sans-serif;
- --balloon-ink:#2b2f3a;--balloon-paper:#fff;--balloon-edge:#d9e3ee;
- --balloon-shadow:0 0 0 1.5px var(--balloon-edge),0 8px 22px rgb(31 52 82 / .18),0 2px 4px rgb(31 52 82 / .08);
+ --balloon-font:var(--line-font);
+ --balloon-ink:var(--world-ink);--balloon-paper:var(--world-paper);--balloon-edge:var(--world-edge);
+ --balloon-shadow:0 0 0 1.5px var(--balloon-edge),0 6px 16px rgb(51 67 74 / .13),0 2px 4px rgb(51 67 74 / .06);
  --balloon-safe-top:env(safe-area-inset-top,0px);--balloon-safe-right:env(safe-area-inset-right,0px);--balloon-safe-bottom:env(safe-area-inset-bottom,0px);--balloon-safe-left:env(safe-area-inset-left,0px);
 }
 /* The conversation: the line leaves the panel and floats above it (Thuan's free chat, with its
    transcript and input box, stays inside the panel). */
 #activity.conversation.rpg #activityBody:not(:has(.chat-log,.chat-input)){position:fixed;left:var(--balloon-x,16px);top:var(--balloon-y,24px);bottom:auto;transform:none;
  width:var(--balloon-width,320px);max-width:calc(100vw - 24px);height:var(--balloon-height,auto);margin:0;min-height:0;z-index:2;pointer-events:none}
-#activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own){position:relative;display:grid;width:100%;max-width:none;margin:0;padding:16px 20px 18px;border:0;border-radius:28px;
+#activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own){position:relative;display:grid;width:100%;max-width:none;margin:0;padding:16px 20px 18px;border:0;border-radius:19px 22px 18px 21px;
  background:var(--balloon-paper);color:var(--balloon-ink);box-shadow:var(--balloon-shadow);font:700 clamp(18px,1.7vw,21px)/1.4 var(--balloon-font);letter-spacing:normal;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 #activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own)::before{content:attr(data-full-line);grid-area:1/1;visibility:hidden;pointer-events:none}
 #activity.conversation.rpg #activityBody .balloon-text{grid-area:1/1;min-width:0}
 #activity.conversation.rpg #activityBody .rpg-own,#activity.conversation.rpg.player-speaking #activityBody .rpg-line{display:none}
 #activity.conversation.rpg.player-speaking #activityBody .rpg-own{display:grid}
-#activity.conversation.rpg #activityBody[data-balloon-overflow="true"]{overflow:auto;pointer-events:auto;overscroll-behavior:contain;border-radius:24px}
+#activity.conversation.rpg #activityBody[data-balloon-overflow="true"]{overflow:auto;pointer-events:auto;overscroll-behavior:contain;border-radius:19px 22px 18px 21px}
 /* A short side tail points to the active speaker; it does not stretch across a face. */
 #activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own)::after,.neighbour-chat::after{content:"";position:absolute;left:calc(var(--balloon-tail-x,50%) - 8px);top:calc(var(--balloon-tail-y,100%) - 8px);bottom:auto;width:16px;height:16px;margin:0;
  border:0;border-radius:3px;background:var(--balloon-paper);transform:rotate(45deg);box-shadow:1.5px 1.5px 0 0 var(--balloon-edge)}
 #activityBody[data-balloon-overflow="true"] :is(.rpg-line,.rpg-own)::after{display:none}
 /* "Tap to go on" sits inside the balloon's corner. */
-#activity.conversation.rpg.listening #activityBody::after,#activity.conversation.rpg.player-speaking #activityBody::after{right:20px;bottom:8px;font-size:12px;color:#8a93a3;z-index:1}
+#activity.conversation.rpg.listening #activityBody::after,#activity.conversation.rpg.player-speaking #activityBody::after{right:20px;bottom:8px;font-size:12px;color:var(--line-secondary);z-index:1}
 /* Johansson's own line: the same balloon (the camera is on him while he says it). */
 #activity.conversation.rpg #activityBody .rpg-own{color:var(--balloon-ink)}
 /* The panel keeps only a quiet reminder of who you are talking to, and the replies. */
@@ -332,30 +340,30 @@ body,body :is(div,p,span,a,b,i,em,strong,small,h1,h2,h3,h4,h5,h6,li,dt,dd,label,
 }
 @keyframes balloon-pop{from{scale:.9}to{scale:1}}
 /* The street chats: the same balloon, a size smaller. The name stays in the markup only. */
-.neighbour-chat{left:var(--balloon-x,16px);top:var(--balloon-y,80px);width:var(--balloon-width,248px);height:var(--balloon-height,auto);max-width:calc(100vw - 24px);padding:12px 16px 14px;border:0;border-radius:24px;
+.neighbour-chat{left:var(--balloon-x,16px);top:var(--balloon-y,80px);width:var(--balloon-width,248px);height:var(--balloon-height,auto);max-width:calc(100vw - 24px);padding:12px 16px 14px;border:0;border-radius:17px 20px 16px 19px;
  background:var(--balloon-paper);color:var(--balloon-ink);box-shadow:var(--balloon-shadow);font:700 17px/1.4 var(--balloon-font);letter-spacing:normal;text-align:left;margin-top:0;transform:none;white-space:pre-wrap;overflow-wrap:anywhere}
 .neighbour-chat strong{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:520px){
- #activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own){padding:12px 16px 14px;border-radius:24px;font-size:18px}
- .neighbour-chat{font-size:16px;padding:10px 14px 12px;border-radius:22px}
+ #activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own){padding:12px 16px 14px;border-radius:17px 20px 16px 19px;font-size:18px}
+ .neighbour-chat{font-size:16px;padding:10px 14px 12px;border-radius:14px 17px 13px 16px}
 }
 @media(max-height:520px){
- #activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own){padding:12px 22px 14px;font-size:17px;border-radius:30px}
+ #activity.conversation.rpg #activityBody :is(.rpg-line,.rpg-own){padding:12px 22px 14px;font-size:17px;border-radius:14px}
 }
 /* Bag browsing and read-only resident records share the town's controls and touch sizes. */
 .bag-controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.bag-controls select,.bag-controls input,.resident-compare select{min-width:0;min-height:44px;padding:10px 12px;border:1px solid #cbd3ce;border-radius:10px;background:#fff;color:#26372f;font:inherit}
+.bag-controls select,.bag-controls input,.resident-compare select{min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);font:inherit}
 .bag-controls select{flex:1 1 140px}.bag-controls input{flex:2 1 180px}
-.bag-status{font-size:14px;color:#53655a}
+.bag-status{font-size:14px;color:var(--line-secondary)}
 .resident-compare{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.resident-compare select{max-width:100%}
 .personality-reference summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}
 .personality-reference-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
-.personality-reference article{border-left:4px solid;padding:12px;background:#f5f8f6;border-radius:8px}
+.personality-reference article{border-left:4px solid;padding:12px;background:var(--line-surface);border-radius:var(--world-control-radius)}
 .personality-reference article h4,.personality-reference article p{margin:0 0 6px}
 #activity.resident-record #activityBody h3{font-size:16px;line-height:1.4;margin:18px 0 6px}
 #activity.resident-record #activityBody p{font-size:16px;line-height:1.5;margin:0 0 10px}
 #activity.resident-record .personality-reference small{font-size:12px}
 @media(max-width:520px){.bag-controls select,.bag-controls input{flex-basis:100%;width:100%}}
 .resident-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px;margin:12px 0}
-.resident-list button{min-height:48px;border:1px solid var(--line-border);border-radius:10px;background:#fff;color:var(--line-text);font:600 16px var(--line-font);padding:12px;cursor:pointer}
+.resident-list button{min-height:48px;border:1px solid var(--line-border);border-radius:var(--world-control-radius);background:var(--line-white);color:var(--line-text);box-shadow:var(--world-control-shadow);font:600 16px var(--line-font);padding:12px;cursor:pointer}
 .resident-list button:focus-visible{outline:3px solid var(--line-green);outline-offset:2px}

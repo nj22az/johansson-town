@@ -1,11 +1,19 @@
 {
-  "file": "sakura-current-119667983af8.webp",
-  "sha256": "119667983af80d566880cebfdc1d31437961b73b0816d48a39a85141a398d316",
+  "file": "sakura-current-2da7bd18e958.webp",
+  "sha256": "2da7bd18e9585806ade9856a9ad2e6b0c6e8da6ff2802c6e973d6776e17af34f",
   "width": 1600,
   "height": 1000,
-  "source": "/assets/world/sakura-current.webp",
-  "sourceEvidence": "/assets/world/sakura-current.json",
-  "description": "Exact copy of the current published-game Sakura capture used on the World page; no image generation, retouching or reconstructed shop. Night tint is CSS presentation, not a separate night capture.",
-  "architecture": "Retained upstairs office, tiled eaves and current shopfront.",
-  "updated": "2026-10-26"
+  "source": "Local compiled Johansson World, tools/cloud-boot-smoke.mjs --world-hero, Chromium / SwiftShader; no physical device",
+  "sourceFile": "sakura-current.png",
+  "sourceSha256": "b07d73412fe087690984877add8d0525cc94c361e7fb097993b5ebd0886c1e95",
+  "sourceEvidence": "docs/qa/sakura-machine-logo-2026-11-27/clean-hero.json",
+  "sourceEvidenceSha256": "02c7eaf62235c73cb5af351f5c27817bbd92c79c957352d6bce1a16bd6cdfdb8",
+  "description": "Converted from an actual running-game PNG with Pillow, preserving its dimensions. No image generation, retouching, crop or reconstructed shop. Night tint is CSS presentation, not a separate night capture.",
+  "repository": {
+    "head": "0643dfca8ae24d8b9711ecb3692bf6b25952f1cb",
+    "workingTreeDirty": true,
+    "runtimeSourceSha256": "8b89a8a53b706783688acd193510ba05f73bbc82bf7e4e51c279e62aaf7eea1a"
+  },
+  "generator": "tools/update-title-capture.mjs",
+  "updated": "2026-11-27T19:15:37.435Z"
 }

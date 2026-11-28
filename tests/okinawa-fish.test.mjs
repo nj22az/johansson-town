@@ -67,24 +67,45 @@ test('the catch story reads right with every pier fish', async () => {
  for(const f of fishAt('pier'))assert.equal(expand('I caught {a $fish} last night.',{vars:{fish:f.name}},seeded(f.id)),`I caught ${aFish(f)} last night.`);
 });
 
-test('the long vowels draw right: Figtree supplies ā ē ī ō ū, which LINE Seed JP draws with the bar beside the letter, and no other letter', () => {
+test('the complete self-hosted Figtree family draws plain and long vowels consistently across the interface and comics', async () => {
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
- const page=read('index.html'),css=read('line-ui.css');
- // The face is the island's own: one file, one range, the ten letters. Google's text= subset also declared the plain
- // vowels, and with Figtree first in the lists every A E I O U was drawn in it (9 November 2026: JoHaNSSoN WoRLD).
- const face=css.match(/@font-face\{[^}]*font-family:"Figtree"[^}]*\}/)?.[0]||'';
- assert.ok(face,'line-ui.css declares the Figtree face');
- assert.match(face,/src:url\("\.\/assets\/fonts\/figtree-macrons\.woff2"\) format\("woff2"\)/);
- const range=face.match(/unicode-range:([^;}]+)/)?.[1]||'',drawn=new Set();
- for(const part of range.split(',')){const [a,b]=part.trim().replace(/^U\+/i,'').split('-').map(h=>parseInt(h,16));for(let c=a;c<=(b??a);c++)drawn.add(String.fromCodePoint(c));}
- assert.deepEqual([...drawn].sort().join(''),[...'āēīōūĀĒĪŌŪ'].sort().join(''),'the range is the ten long vowels and nothing else');
- for(const c of 'AEIOUaeiou')assert.ok(!drawn.has(c),c+' stays with LINE Seed JP');
- // The file itself maps only those ten: read its character map (WOFF2 is compressed, so ask for the size and the
- // range above; tools/font-audit.mjs reads the map in a browser).
- assert.ok(readFileSync(new URL('../assets/fonts/figtree-macrons.woff2',import.meta.url)).length<4096,'a file of ten letters is small');
- for(const p of ['index.html','creator/index.html'])assert.doesNotMatch(read(p),/family=Figtree/,p+' no longer links Google\'s subset, which took the plain vowels');
- assert.match(page,/family=LINE\+Seed\+JP/,'LINE Seed JP is still loaded');
- assert.match(css,/--line-font:Figtree,"LINE Seed JP",/);
- assert.match(read('src/feed/comic.js'),/const FONT='Figtree,"LINE Seed JP",/);
- for(const f of FISH)for(const c of f.name.normalize('NFC'))if(c.charCodeAt(0)>0x7f)assert.ok(drawn.has(c),`${f.name}: ${c} is drawn by Figtree`);
+ const {createHash}=await import('node:crypto');
+ const css=read('line-ui.css'),coverage=JSON.parse(read('assets/fonts/figtree-coverage.json'));
+ assert.equal(coverage.family,'Figtree');assert.equal(coverage.sourcePackage,'@fontsource-variable/figtree@5.3.0');
+ const files=['figtree-latin-wght-normal.woff2','figtree-latin-ext-wght-normal.woff2'];
+ assert.deepEqual(coverage.files.map(f=>f.file).sort(),files.toSorted(),'both complete Latin subsets have measured character maps');
+ const faces=[...css.matchAll(/@font-face\{[^}]*font-family:"Figtree"[^}]*\}/g)].map(m=>m[0]);
+ assert.equal(faces.length,2,'one complete variable family, without the old special-case macron face');
+ const declared=new Map();
+ for(const face of faces){
+  assert.match(face,/font-style:normal;/);assert.match(face,/font-weight:300\s+900;/,'every weight from light to black uses the same family');
+  const source=face.match(/src:url\("\.\/assets\/fonts\/([^"/]+)"\) format\("woff2-variations"\)/)?.[1];
+  assert.ok(files.includes(source),'a self-hosted full Latin font: '+source);assert.ok(!declared.has(source),'one declaration for '+source);
+  const range=face.match(/unicode-range:([^;}]+)/)?.[1];assert.ok(range,source+' declares its glyph range');
+  const points=new Set();
+  for(const part of range.split(',')){
+   assert.match(part.trim(),/^U\+[0-9a-f]+(?:-[0-9a-f]+)?$/i,'an explicit valid Unicode range');
+   const [a,b]=part.trim().replace(/^U\+/i,'').split('-').map(h=>parseInt(h,16)),last=b??a;
+   assert.ok(a<=last&&last<=0x10ffff,'ordered Unicode bounds');for(let cp=a;cp<=last;cp++)points.add(cp);
+  }
+  declared.set(source,points);
+ }
+ const actual=new Map();
+ for(const entry of coverage.files){
+  const bytes=readFileSync(new URL('../assets/fonts/'+entry.file,import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256,entry.file+' measured cmap belongs to the delivered bytes');
+  assert.ok(Array.isArray(entry.codePoints)&&entry.codePoints.length>100,entry.file+' is a full font, not ten patched vowels');
+  assert.equal(new Set(entry.codePoints).size,entry.codePoints.length,entry.file+' maps each code point once');
+  assert.ok(entry.codePoints.every(cp=>Number.isInteger(cp)&&cp>=0&&cp<=0x10ffff));actual.set(entry.file,new Set(entry.codePoints));
+ }
+ const has=cp=>files.some(file=>declared.get(file).has(cp)&&actual.get(file).has(cp));
+ for(let cp=32;cp<=126;cp++)assert.ok(has(cp),String.fromCodePoint(cp)+' is covered by the declared full font');
+ for(const c of 'AEIOUaeiou')assert.ok(actual.get('figtree-latin-wght-normal.woff2').has(c.codePointAt(0)),c+' shares the Latin family with every consonant');
+ for(const c of 'āēīōūĀĒĪŌŪ')assert.ok(has(c.codePointAt(0)),c+' has an actual glyph in its declared range');
+ for(const f of FISH)for(const c of f.name.normalize('NFC'))assert.ok(has(c.codePointAt(0)),`${f.name}: ${c} is drawn by Figtree`);
+ for(const p of ['index.html','creator/index.html'])assert.doesNotMatch(read(p),/fonts\.(?:googleapis|gstatic)\.com|LINE(?:\+| )Seed(?:\+| )JP/,p+' has no external LINE font dependency');
+ assert.doesNotMatch(css,/figtree-macrons\.woff2|LINE Seed JP/,'no patched-vowel or LINE fallback');
+ assert.match(css,/--world-font:Figtree,/,"the World font token selects the whole Figtree family");
+ assert.match(css,/--line-font:var\(--world-font\)/,"existing controls alias the same World family");
+ const comic=read('src/feed/comic.js');assert.match(comic,/const FONT='Figtree,/,'the storyteller draws the same full Latin family');assert.doesNotMatch(comic,/LINE Seed JP/);
 });

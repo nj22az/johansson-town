@@ -1,15 +1,14 @@
 /* ==== Town guide page (landing.css) ==== */
-/* The entry board shares LINE's green, white surfaces and system typography.
-   Reference: awesome-design-md-jp/design-md/line/DESIGN.md. */
+/* The entry board shares the World's warm paper, marine ink and sea-teal controls. */
 :root {
-  --harbour-navy: #06c755;
-  --harbour-navy-deep: #05b34c;
-  --ink: #111111;
-  --ink-muted: #666666;
-  --paper: #ffffff;
-  --paper-warm: #f7f8f9;
-  --surface: #f7f8f9;
-  --line: #e5e5e5;
+  --harbour-navy: #397e83;
+  --harbour-navy-deep: #2d686d;
+  --ink: #33434a;
+  --ink-muted: #5d6b69;
+  --paper: #fff5df;
+  --paper-warm: #f3ead6;
+  --surface: #f3ead6;
+  --line: #a5afa1;
   --sakura: #eee0e9;
   --matcha: #d6e2db;
   --vermillion: #d93025;
@@ -395,7 +394,7 @@
    The start page is only this screen. The visitor's guide is a menu page behind
    TOWN GUIDE, like an options screen, and BACK returns to the title. */
 #start {
-  --ts-navy: #06c755;
+  --ts-navy: #2d686d;
   --ts-ink: #000000;
   --ts-red: #d7263d;
   --ts-cream: #ffffff;
@@ -776,23 +775,23 @@
 #start .title-screen{font-family:var(--gothic);background:linear-gradient(180deg,#2f8fdc 0%,#6bbcf0 45%,#bfe5fa 100%);color:#000}
 #start :is(button,input,select,a){font-family:var(--gothic);letter-spacing:normal;text-shadow:none;box-sizing:border-box}
 #start :is(button,.title-guide,.board-back a,.board-cta a,.guide-nav a){min-height:44px;padding:12px 16px;border:1px solid #e5e5e5;border-radius:8px;background:#fff;color:#000;font-size:16px;font-weight:700;line-height:1.4;box-shadow:none;text-decoration:none}
-#start :is(button,.title-guide,.board-back a,.board-cta a,.guide-nav a):focus-visible{outline:2px solid #06c755;outline-offset:3px;box-shadow:none}
+#start :is(button,.title-guide,.board-back a,.board-cta a,.guide-nav a):focus-visible{outline:2px solid #2d686d;outline-offset:3px;box-shadow:none}
 #start :is(input,select){min-height:48px;padding:12px 16px;border:1px solid #e5e5e5;border-radius:8px;font-size:16px;background:#fff;color:#000}
 #start .title-menu{gap:8px;padding:24px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;box-shadow:0 2px 8px #00000014;width:min(360px,calc(100vw - 32px));box-sizing:border-box}
 #start .title-menu :is(#enter,.title-guide){width:100%;padding:12px 24px;color:#000;background:#f7f8f9;border:1px solid #e5e5e5;border-radius:8px;font:700 16px/1.4 var(--gothic);text-shadow:none;letter-spacing:normal;box-shadow:none}
-#start .title-menu #enter{background:#06c755;color:#fff;border-color:#06c755}
-#start .title-menu #enter:hover{background:#05b34c}
+#start .title-menu #enter{background:#2d686d;color:#fff;border-color:#2d686d}
+#start .title-menu #enter:hover{background:#25565a}
 #start .title-menu #enter b{animation:none}
 #start .title-cursor{display:none}
 #start .title-tag{font:400 20px/1.5 var(--gothic);color:#666}
 #start .title-foot{font:400 14px/1.5 var(--gothic);letter-spacing:normal;text-shadow:none;color:#000;background:#fff;border-top:1px solid #e5e5e5}
 #start .title-loading #bootStatus{font:400 16px/1.5 var(--gothic);letter-spacing:normal;background:#fff;color:#666;text-shadow:none}
 #start .title-bar{border:1px solid #e5e5e5;box-shadow:none;background:#fff;border-radius:8px}
-#start .title-bar span{background:#06c755}
+#start .title-bar span{background:#2d686d}
 #start :is(.board-frame,.paper,.roll-card,.player-card,.clock-setup){border-color:#e5e5e5;border-radius:12px;background:#fff;box-shadow:0 2px 8px #00000014}
 #start :is(h1,h2,h3,h4){font-family:var(--gothic);font-weight:700;letter-spacing:normal}
-#start :is(.board-back a,.board-cta a,.clock-speeds button[aria-pressed=true],.clock-modes button[aria-pressed=true],.guide-nav button){background:#06c755;color:#fff;border-color:#06c755;box-shadow:none;border-radius:8px}
-#start .board-foot{background:#06c755}
+#start :is(.board-back a,.board-cta a,.clock-speeds button[aria-pressed=true],.clock-modes button[aria-pressed=true],.guide-nav button){background:#2d686d;color:#fff;border-color:#2d686d;box-shadow:none;border-radius:8px}
+#start .board-foot{background:#2d686d}
 @media(max-width:767px){#start{font-size:16px}#start .title-tag{font-size:16px}#start .title-menu{padding:16px}#start .title-foot{font-size:12px}}
 
 #start .title-menu :is(#enter,.title-guide){justify-content:center!important;gap:12px}
@@ -809,7 +808,7 @@
 #start .title-weather svg { width: 26px; height: 26px; }
 #start .title-weather:not(.title-dice) g { display: none; }
 #start .title-dice { left: 70px; }
-#start .title-screen[data-weather-mode="random"] .title-dice { color: #06c755; }
+#start .title-screen[data-weather-mode="random"] .title-dice { color: #2d686d; }
 #start .title-screen[data-weather="sunny"] .title-weather g[data-icon="sunny"],
 #start .title-screen[data-weather="cloudy"] .title-weather g[data-icon="cloudy"],
 #start .title-screen[data-weather="rain"] .title-weather g[data-icon="rain"] { display: inline; }
@@ -819,11 +818,11 @@
 #start .article-lead{position:relative;background:#f7f8f9}
 #start .article-lead img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
 #start .article-lead figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:6px 10px;border-radius:8px;background:#ffffffe6;font-size:12px;line-height:1.5;color:#111}
-#start .article-card .resident-role{font-size:12px;font-weight:700;color:#06c755;letter-spacing:normal}
+#start .article-card .resident-role{font-size:12px;font-weight:700;color:#2d686d;letter-spacing:normal}
 #start .article-card h3{font:700 1.3rem/1.35 var(--line-font,system-ui,sans-serif);color:#111;margin:.4rem 0 .6rem}
 #start .article-card .resident-bio{font-size:.9375rem;color:#555}
 #start .article-body p{font-size:1rem;line-height:1.8;color:#222;padding:0 0 1rem;margin:0}
-#start .article-quote{margin:.5rem 0 1.25rem;padding:0 0 0 14px;border-left:3px solid #06c755;font:700 1.15rem/1.6 var(--line-font,system-ui,sans-serif);color:#111}
+#start .article-quote{margin:.5rem 0 1.25rem;padding:0 0 0 14px;border-left:3px solid #2d686d;font:700 1.15rem/1.6 var(--line-font,system-ui,sans-serif);color:#111}
 #start .article-inline{float:right;width:min(42%,300px);margin:0 0 1rem 1.25rem}
 #start .article-inline img{display:block;width:100%;height:auto;border-radius:8px}
 #start .article-inline figcaption{font-size:12px;line-height:1.5;color:#777;margin-top:6px}
@@ -841,19 +840,19 @@
 #start .feed-head b{font-size:15px;color:#111}
 #start .feed-head span{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #start .feed-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#f7f8f9;flex:none}
-#start .feed-kind{flex:none;font-size:11px;font-weight:700;color:#06c755;background:#e6f9ee;border-radius:999px;padding:4px 10px}
+#start .feed-kind{flex:none;font-size:11px;font-weight:700;color:#2d686d;background:#e6f9ee;border-radius:999px;padding:4px 10px}
 #start .feed-post h3{font:700 1.15rem/1.4 var(--line-font,system-ui,sans-serif);color:#111;margin:0 0 10px}
 #start .feed-comic{margin:0;border-radius:8px;overflow:hidden;background:#f7f8f9}
 #start .feed-comic img{display:block;width:100%;height:auto;min-height:240px;opacity:0;transition:opacity .3s}
 #start .feed-comic.drawn img{min-height:0;opacity:1}
 #start .feed-meta{margin:-4px 0 10px;font-size:13px;color:#777}
 #start .feed-recipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
-#start .feed-recipe h4{margin:0 0 6px;font-size:13px;color:#06c755}
+#start .feed-recipe h4{margin:0 0 6px;font-size:13px;color:#2d686d}
 #start .feed-recipe :is(ul,ol),#start .feed-lessons{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7;color:#222}
 #start .feed-lessons{list-style:none;padding:0;display:grid;gap:8px}
 #start .feed-lessons li{background:#f7f8f9;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.6}
-#start .feed-lessons li span{display:block;font-size:11px;font-weight:700;color:#06c755}
-#start .feed-tip{margin:12px 0 0;padding:10px 12px;border-left:3px solid #06c755;background:#f7f8f9;border-radius:0 8px 8px 0;font-size:14px;line-height:1.6;color:#333}
+#start .feed-lessons li span{display:block;font-size:11px;font-weight:700;color:#2d686d}
+#start .feed-tip{margin:12px 0 0;padding:10px 12px;border-left:3px solid #2d686d;background:#f7f8f9;border-radius:0 8px 8px 0;font-size:14px;line-height:1.6;color:#333}
 #start .feed-more{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border:1px solid #e5e5e5;border-radius:8px;background:#f7f8f9;color:#111;font-weight:700;cursor:pointer}
 @media(max-width:560px){#start .feed-recipe{grid-template-columns:1fr}#start .feed-post{padding:12px}}
 
@@ -864,7 +863,7 @@
 #start .title-foot{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
 
 /* Johansson World title menu (2026-10-07): the save line, two modes side by side, then Load / New game / Guide.
-   LINE look: green #06c755 for the main choice, white cards, 8px buttons, 12px cards. */
+   LINE look: green #2d686d for the main choice, white cards, 8px buttons, 12px cards. */
 #start .title-menu{width:min(440px,calc(100vw - 32px))}
 #start .title-save{margin:0 0 4px;font:400 14px/1.45 var(--gothic);color:#555;text-align:center;overflow-wrap:anywhere}
 #start .title-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -883,14 +882,14 @@
 #start #titleSlotList{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
 #start #titleSlotList button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#f7f8f9}
 #start #titleSlotList button span{font:400 13px/1.4 var(--gothic);color:#555}
-#start #titleSlotList button:hover{border-color:#06c755}
+#start #titleSlotList button:hover{border-color:#2d686d}
 #start .title-new{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
 #start .title-new.hidden{display:none}
 #start .title-new label{font:700 14px/1.4 var(--gothic)}
-#start .title-new button{background:#06c755;color:#fff;border-color:#06c755}
+#start .title-new button{background:#2d686d;color:#fff;border-color:#2d686d}
 #start .title-slots-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 /* Sister app: Johansson Studio (characters, scenes, comics). Same weight as Install, never louder than the modes. */
 #openStudio{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;color:#000;font:700 15px/1 var(--line-font,inherit);text-decoration:none;-webkit-tap-highlight-color:transparent}
 #openStudio:active{transform:scale(.97);background:#f7f8f9}
-#openStudio:focus-visible{outline:3px solid #06c755;outline-offset:2px}
+#openStudio:focus-visible{outline:3px solid #2d686d;outline-offset:2px}

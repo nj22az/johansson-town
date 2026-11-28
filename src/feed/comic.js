@@ -20,7 +20,7 @@ import {fitAvatarHeldProp,poseAvatarConsumption} from '../avatars/consume.js';
  * Bubbles, marks and sound effects go on top.
  */
 const PAGE=1080,GAP=18,RADIUS=22,INK='#111';
-const FONT='Figtree,"LINE Seed JP","Noto Sans JP","Hiragino Sans",system-ui,sans-serif';
+const FONT='Figtree,"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif';
 const VIEW_W=1600,VIEW_H=1200;
 let renderer=null,views=null;const images=new Map();
 
@@ -193,7 +193,7 @@ function sceneCamera(data){
 /** Renders a strip ({panels, place}) as one Sunday-page image; returns a data URL. */
 export async function renderComic({panels,place,props={},sitting=false},{base='./',quality=.86}={}){
  // The lettering is set in the interface face; wait for it so the first page is not in a fallback.
- try{await Promise.all(['700 22px','800 40px'].map(f=>document.fonts?.load(f+' Figtree,"LINE Seed JP"','āēīōū Aa')));}catch{}
+ try{await Promise.all(['700 22px','800 40px'].map(f=>document.fonts?.load(f+' Figtree','āēīōū Aa')));}catch{}
  // The hats from World's catalogue (Johansson's trucker cap) before anyone is built, so they wear them and not the stand-in.
  await loadHatModels();
  const set=(await placeViews(base))[place];

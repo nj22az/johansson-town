@@ -1,0 +1,27 @@
+{
+  "source": false,
+  "viewport": [
+    1600,
+    1000
+  ],
+  "physicalDevice": false,
+  "steps": [
+    {
+      "name": "page loaded",
+      "s": 1.7
+    },
+    {
+      "name": "island ready",
+      "s": 29.6
+    },
+    {
+      "name": "playing",
+      "s": 44.7
+    },
+    {
+      "name": "photographed sakura-current",
+      "s": 86.7
+    }
+  ],
+  "errors": []
+}

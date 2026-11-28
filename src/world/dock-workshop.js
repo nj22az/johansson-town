@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three.module.js';
-import {DOCK_WORKSHOP_PLOT as P} from './dock-workshop-layout.js';
+import {DOCK_WORKSHOP_PLOT as P,ANIMATION_STUDIO_SIGN as STUDIO} from './dock-workshop-layout.js';
+import {assetURL} from '../assets.js';
 /** Salt-worn industrial shed with a passenger entrance clear of the loading bay. */
 export function buildDockWorkshop({parent,site,colliders,register,enter,label}){
  const group=new THREE.Group();group.name='Dock electrical workshop';parent.add(group);
@@ -18,6 +19,14 @@ export function buildDockWorkshop({parent,site,colliders,register,enter,label}){
  box('Rain canopy',[2.0,.13,1.1],[P.x,2.48,front+.45],0x456570);
  box('Electrical meter cabinet',[.8,.95,.2],[P.x-2.7,1.15,front+.12],0xd3d5c9);
  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=192;const ctx=canvas.getContext('2d');ctx.fillStyle='#294b60';ctx.fillRect(0,0,1024,192);ctx.fillStyle='#f8edce';ctx.textAlign='center';ctx.font='bold 46px sans-serif';ctx.fillText('DOCK ELECTRICAL & REPAIRS',512,78,970);ctx.font='26px sans-serif';ctx.fillText('CHIN & TETSUO · INSTRUMENTS · FORM 3D',512,140,970);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(P.width-.7,.7),new THREE.MeshBasicMaterial({map:texture}));sign.position.set(P.x,2.97,front+.1);group.add(sign);
+ // The cream enamel plaque clears the corrugation by 20 mm; its logo is paint with depth offset (JSY-STD-403).
+ const plaque=box('Johansson Animation Studios sign',[STUDIO.size,STUDIO.size,.06],[P.x+STUDIO.x,STUDIO.y,front+STUDIO.wallOffset],0xf4ecd9);
+ plaque.userData.purpose={for:STUDIO.for,why:STUDIO.why};
+ const logoMap=typeof Image==='undefined'?null:new THREE.TextureLoader().load(assetURL(STUDIO.logo));
+ if(logoMap){logoMap.colorSpace=THREE.SRGBColorSpace;logoMap.anisotropy=4;}
+ const logo=new THREE.Mesh(new THREE.PlaneGeometry(STUDIO.size-.10,STUDIO.size-.10),new THREE.MeshBasicMaterial({map:logoMap,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));
+ logo.name='Johansson Animation Studios sailor logo';logo.userData.logoSource=STUDIO.logo;
+ logo.position.set(plaque.position.x,plaque.position.y,plaque.position.z+.032);group.add(logo);
  colliders.push({id:'dock-workshop',x:P.x,z:P.z,w:P.width,d:P.depth,height:3.5});
  Object.assign(site,{x:P.x,z:P.z,door:[...P.door],exitPosition:[...P.door],entryFacing:0});
  const entrance=new THREE.Object3D();entrance.name='Dock workshop entrance';entrance.position.set(P.door[0],1.1,P.door[2]);parent.add(entrance);register?.(entrance,'Enter '+site.title,()=>enter(site));

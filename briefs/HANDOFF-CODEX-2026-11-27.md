@@ -42,11 +42,12 @@ first job of section 1 is done; check the Pages run and the live page.
 
 ## 3. The owner's open requests, in order
 
-1. **"Fix all outstanding errors"** (27 Nov). Done for most; four files still fail outside the guard, and each needs a decision
+1. **"Fix all outstanding errors"** (27 Nov). Done for most; five files still fail outside the guard, and each needs a decision
    or a tool rather than a code fix:
    - `tests/onsen-seats.test.mjs` test 2: the massage chair's clear space was measured in Studio on 14 Oct. Sverker's redrawn
      body leaves it by up to 38 mm, though it touches none of the chair's geometry. Re-measure with Studio's
-     `modeller/tools/keep-clear.mjs`, which is in the Office site's checkout, not this one.
+     `town-studio/modeller/tools/keep-clear.mjs` in `nj22az/jojo` (located by Codex on 27 Nov; it is absent from the Office
+     site's `main`). It takes `TOWN` pointing to this checkout.
    - `tests/fujitas-back-moves.test.mjs`, the plank carry. Thuan carries at her knees with her forearms level. The kit's forearm
      is thicker than its flat hand, so his thigh sits 34 mm into her forearm. A choreography decision: either the load rests
      on the forearms, or the forearms slope up to the hands.
@@ -82,8 +83,8 @@ first job of section 1 is done; check the Pages run and the live page.
 4. **Queued by the owner, for when the animation is "truly spotless":** "audit this repo add it to our toolbox as well and
    give suggestions on how Johansson world can become a fun game https://github.com/nexu-io/opengame that someone would like
    to buy". Not started.
-5. **A question the owner has not answered:** beer in Sakura's drinks machine only, or in every machine (it is in all of
-   them now, `src/commerce/`, the vending products; beer stops 23:00 to 05:00).
+5. **Answered after takeover:** beer only in the machine by Sakura, its cabinet black so it is recognisable. Section 8
+   records the local implementation; beer still stops 23:00 to 05:00.
 
 ## 4. Seen and not fixed (smaller)
 
@@ -173,3 +174,151 @@ Not started: the mug's handle hand, the small glass from the bottle, kanpai, the
 - **Workflow** (the owner, 24 Oct): Codex prototypes detailed three.js rooms and characters on `development`; Claude takes
   them to Pixar standard in Blender (`nj22az/jojo`, branch `pixar`); `main` keeps the simplified cartoon World. This
   handover carries the work branch's state so Codex can continue it.
+
+## 7. Codex takeover assessment · 27 November 2026, 18:46 UTC
+
+The owner additionally asked: "Identify if anything else needs to be taken care of now". This is the assessment before
+the implementation queue above. **No gameplay code changed, no beer branch merge, no publication and no opengame audit.**
+The old publication permission in section 1 was used by Claude; it is not permission for another push to `main`.
+
+### Verified state and checks
+
+- Cloned the Office site at `/workspace/nj22az.github.io` (`main`, `e851a0d`) and the Town inside its `johansson-town/`.
+  Town `main` and `origin/claude/dreamy-ritchie-cxufpl` are both `0643dfca8ae24d8b9711ecb3692bf6b25952f1cb`;
+  `origin/wip/beer-booth` is `147baae881dd5696b28b502b4e5e1c494d814f5b`. Local Town work now uses
+  `claude/dreamy-ritchie-cxufpl`; these handover edits are uncommitted and unpublished.
+- **Pages succeeded:** [Publish Johansson Town, run 46050903077](https://github.com/nj22az/johansson-town/actions/runs/46050903077),
+  exact `0643dfc` head, completed successfully at 18:38:54 UTC.
+- **The live game loads:** a fresh Chromium/SwiftShader context at
+  `https://nj22az.github.io/johansson-town/?audit&visual-audit` reached "Island ready" and entered gameplay, all 37 loading
+  assets succeeded, no page errors or failed requests. Opened and inspected the street screenshot. Local evidence:
+  `/workspace/johansson-checks/live-report.json`, `live-street.png`; runner `/workspace/check-johansson-live.mjs`.
+  This was software rendering at a 390×844 viewport, **not a physical phone test**. The interactive Cloud Browser alone
+  could show only the title and recovery screen because its graphics renderer reports WebGL disabled, including on retry.
+- `tests/runtime-package.test.mjs` passed on the unchanged published checkout; no runtime regeneration needed for this
+  assessment. `node tests/office-workbooks.test.mjs` reproduced exactly the stale service-work-log cached cell:
+  `Harbour master` versus `Sverker` (2 pass, 1 fail). The installed `@oai/artifact-tool` is available in the environment;
+  the existing workbook builder has not yet been run. Locked npm dependencies installed successfully.
+- Full local guard and the other outstanding test files **not rerun** in this assessment. The earlier 1,038/1,041 result
+  remains Claude's recorded run, not a claim about a new full-suite run.
+
+### Additional immediate work
+
+1. **Repair and rerun the browser smoke checks before the next release.**
+   [Guard workflow run 46050903137](https://github.com/nj22az/johansson-town/actions/runs/46050903137) already has failures
+   in `iphone-startup` and all three ferry-exploration profiles (iPad portrait, iPad landscape, desktop). All four stop at
+   the same stale assertion in `tools/ferry-exploration-check.mjs:34`: 84,864 actual versus 80,376 expected triangles.
+   The loader uses `minato-engine-room-h1-f2.glb`; its GLB JSON was independently counted (84,864 triangles,
+   two primitives, 3,745,628 bytes), and `docs/qa/ferry-engine-room-h1/blender-finish-audit.json` agrees. The generator
+   detail commit `4397257` records that asset change. This is evidence for correcting the exact expected asset count,
+   **not removing or loosening the check**. All subsequent ferry interaction assertions still need to run. The phone job
+   did pass cold startup, advancing frames, rotation and warm reload before this assertion.
+   The Node `guard` job was still running when last checked; do not call the overall GitHub workflow green.
+2. **Complete the testing inventory.** `tests/ci-guard.txt` has 182 files, while `tests/` has 491 `*.test.mjs` files.
+   A green guard does not establish that every test in the repository passes. Preserve the existing rule: add each
+   repaired known-failing file to the guard. Review CI resource limits when adding more: its Node job has 15 minutes
+   and uses the tool's default concurrency 4, while the handover's reliable local command is concurrency 2 and took
+   1,447 seconds. This is a configuration concern to measure, not a confirmed timeout in the current run.
+3. **Correct the chair-tool dependency.** The tool is in `nj22az/jojo/town-studio/modeller/tools/keep-clear.mjs`, verified
+   through GitHub. Obtain its applicable instructions and asset source before running its measurement/check/export
+   workflow; never enlarge the published card's generated boxes by hand. The Office+Town layout alone does not supply it.
+
+After these checks, keep section 3's repair → beer → animation order. The handover's clipping/floating issues remain
+bugs, including HoldOn's jaw crossing, Vy's toes and the seated shirt hem. The detailed record also leaves a visual
+brand review of magazine bitmaps and synchronising jojo's brand rules open; the source-string brand test cannot verify
+bitmap lettering. The owner's vending-machine scope decision was subsequently answered and implemented in section 8.
+Kikkou phone validation, further standalone-web simulation stages and the rest of the Blender cast are longer-term
+work recorded in AGENTS.md; this assessment did not start them. Ask the owner before the queued opengame audit, as requested.
+
+## 8. Owner steering after takeover · Sakura's machine and the studio logo
+
+The owner: "Only by Sakura , repaint it to be black so we can see that it’s different"; then "Can you bring my Johansson
+Animation Studios logo into the Johansson World". The owner chose both the title screen and an in-world sign, and put
+the sign **outside the existing workshop**. These choices are now recorded at the top of AGENTS.md.
+
+Implemented locally on `claude/dreamy-ritchie-cxufpl`, based on `0643dfc`, not committed or published yet:
+
+- `vending-catalogue.js` separates Sakura stock from soft-drinks-only stock. Player menus and their purchase callbacks
+  carry the machine's stock; resident purchases read the same stock from their interaction anchor. Missing and unknown
+  stock default to soft drinks. Existing saved cans, age rules and the night stop remain supported.
+- `vending.js` builds matching displays, buttons, side posters, maker capacity plates and liveries. Only Sakura has
+  the three beers, beer lamps and alcohol notice; its cabinet and lower face are black. Other street machines and the
+  Port Terminal's remain red with soft drinks. The Studio catalogue's Sakura-machine prop uses that same black variant.
+- Copied the approved sailor vector unchanged from the Office site's `animation-studio/johansson-logo.svg` to
+  `assets/graphics/brand/johansson-animation-studios.svg`. A small static title credit keeps the existing World wordmark
+  and avatar Studio link. A cream enamel logo plaque sits left of the electrical workshop entrance, clear of its meter,
+  door and canopy. The existing electrical workshop name and purpose remain. The plaque clears the wall corrugation
+  by 20 mm; the logo is offset paint, following JSY-STD-403.
+- Added `tools/update-title-capture.mjs` so the title/Guide image can be refreshed from a clean real-game PNG rather than
+  retouching the old red machine in a picture. It records hashes/provenance and retains older images for cached CSS.
+
+Checks completed:
+
+- Direct Node files: vending-beer **11/11**, vending **4/4**, vending-loop **3/3**, vending-placement **3/3**, systems
+  **8/8**, no-real-brands **6/6**, brand **5/5**. Regressions exercise actual cabinet vertices, exactly one beer machine,
+  real player callbacks and resident purchases, no beer at the terminal, and safe defaults. No thresholds loosened.
+- Final runtime build and runtime-package checks succeeded for the new stock, logo, refreshed title image, original
+  cue and hand-drawn UI. Runtime outputs, stylesheet hashes and service-worker version were generated by the tools.
+- Current compiled game entered gameplay with no page errors or failed requests. Six street machines were inspected
+  through the harness: exactly one black/Sakura/beer at `[-6.81,0.04,-32.73]`, five red/soft-only. Inspected real-game
+  screenshots of the black machine, soft machine and workshop plaque. Full title screenshots at 320×568, 390×844 and
+  1280×900 have no horizontal overflow. This is **Chromium/SwiftShader software rendering, not physical-device testing**.
+  Local review: `/workspace/johansson-checks/current-request/report.json` and PNGs.
+- Clean Sakura hero recaptured using `TOWN_CHROMIUM_PATH=/usr/bin/chromium node tools/cloud-boot-smoke.mjs --world-hero
+  /workspace/johansson-checks/clean-hero`: four steps, no errors, clean photograph at 86.7 seconds. This is the input for
+  the title-image generator; the earlier review capture had interface overlays and is not the title image.
+- The first town-wide z-fighting scan was interrupted deliberately so it did not compete with the software browser;
+  its separate rerun passed **13/13** in 69 seconds, including the workshop plaque. Local log: `/workspace/no-z-current.log`.
+- No full local guard on these changes; no publication permission requested or used. Original section 3's test repair,
+  beer work and animation stage 5 remain queued after the owner's new steering. `wip/beer-booth` is untouched.
+
+## 9. Original free studio jingle and hand-drawn game interface
+
+The owner asked for a more sophisticated loading screen like the video jingle, supplied `https://youtu.be/RNQ7FRAx0cI`,
+then requested **"Make your own jingle public domain and free"**. After seeing the screens, the owner rejected LINE UI
+and chose **"Hand-drawn cartoon: warmer colour and playful shapes"**. These are the current instructions in AGENTS.md.
+
+- The reference film's current two-second warm-paper badge source was located in `nj22az/Animation`, branch
+  `fog-film-2026-11-17`, `Badge.tsx`. Its audio master and image sequence are not in that repository; direct video
+  retrieval was blocked by the proxy. No film recording, sample or melody was copied.
+- `tools/render-studio-jingle.py` composes and synthesises the original 2.2-second D–F♯–E–B–A–D cue: soft reed,
+  plucked bass, quiet bell and room tail. MP3, generated cue/hash JSON and dedication are in `assets/audio/studio/`;
+  the WAV is reproducible in ignored `output/studio-jingle/`. Melody, arrangement, master, MP3 and generator are
+  **CC0-1.0**, free for commercial reuse without payment or attribution; logo rights remain separate. Deterministic
+  MP3 SHA-256: `b90a9244bddc65cfbaab957ce0119ed2ed26af46d125a891963297368594b18a`.
+- Measurements: 36,253 bytes, 48 kHz stereo, 128 kb/s MP3, decoded 2.199977 seconds, −16.9 LUFS, −9.4 dBFS encoded
+  true peak and silence by 2.16 seconds. See `assets/audio/studio/README.md`.
+- Badge tap or Start plays through the shared town audio context and mute control. Importing the title is silent.
+  Muting during decode prevents deferred playback; saved mute is read before an early badge tap. Ownership remains
+  with the source until onended, preventing overlap after a hidden tab resumes. Start does not repeat a cue heard.
+  The old title-only AudioContext chime is removed. `tests/studio-ident-audio.test.mjs` passes 2/2 and is in the guard.
+- `studio-loading.css`, `title-screen.css` and the global game skin use original warm paper, marine ink, sea teal,
+  coral and honey, uneven static inked outlines and soft tactile controls. The approved sailor SVG is unchanged.
+  Genuine progress/readiness and error recovery remain in control: no artificial hold or wait for the ident.
+  Finite opacity reveals are static for reduced motion; the old delayed title-menu reveal is removed.
+- The complete self-hosted Figtree Variable replaces LINE Seed JP. Fonts and OFL licence are in `assets/fonts/`.
+  `tools/render-world-wordmark.py` regenerates the SVG from `brand/brand.json` and writes measured font cmap/hash data.
+  Exact brand assertions were updated for the owner's new visual choice; long-vowel regressions now bind actual font
+  hashes and cmap coverage, rather than requiring the rejected LINE family. No tolerance was relaxed.
+
+The separate town-wide z-fighting rerun passed **13/13**. Six startup-focused files passed, including heavy boot.
+After the final UI/audio build, eight files passed together: runtime-package, brand, studio-ident-audio,
+loading-progress, startup-failure, startup-recovery, title-preview-save and start-order. A separate UI regression run
+passed nine files: brand, comic-effects-mcp, home-directory, no-real-brands, okinawa-fish, quiet-hud, studio-ident-audio,
+town-directory and ui-icons. The strict quiet-HUD contrast tests pass; its stylesheet was placed last as required by
+the existing order assertion. No input/layout mechanics or contrast thresholds were loosened.
+
+The compiled-game browser review passed genuine delayed loading, actual gesture-only MP3 playback, one shared audio
+context, saved mute before activities initialise, prevention of overlap after suspended-tab resume, immediate ready
+controls, gameplay entry without repeated cue, static reduced motion and injected startup failure/retry. Saved games,
+the Town book and Field book opened and closed. The menu fits a 390×844 viewport; it computes the new paper and Figtree
+styles. No page errors. Inspected the loading/title/menu/Field book phone screenshots and reduced-motion 320×568 and
+844×390 loading screenshots. Static layout checks cover 320×568, 390×844, 844×390 and 1280×900; the offline real-glyph
+font audit passed. These are **Chromium/SwiftShader software renders, not physical phone tests**.
+
+Durable evidence: `docs/qa/sakura-machine-logo-2026-11-27/loading-review.json` and `font-review.json`; local screenshots
+and runner report: `/workspace/johansson-checks/loading-final/` and `/workspace/johansson-checks/cartoon-ui/`. The detailed
+timed brief is `briefs/LOADING-STUDIO-IDENT-2026-11-27.md`.
+
+No push, beer merge, animation stage 5 or opengame audit was performed. The original repair → beer → animation queue
+remains in section 3, and the full publication guard has not been run on this unpublished local work.

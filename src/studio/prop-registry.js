@@ -18,7 +18,7 @@ const ENTRIES=[
   source:'world/interiors/sato-ramen.js buildRamenDrinksStand',load:()=>import('../world/interiors/sato-ramen.js'),build:m=>m.buildRamenDrinksStand(),
   purpose:{for:'Mrs Sato, serving coffee and cold barley tea.',why:'Supports the coffee urn, jug and cups at working height instead of leaving them in mid-air.',where:'At the east end of the ramen kitchen beside the serving pass.'},tags:['Sato Ramen','kitchen','support','drinks']},
  {id:'vending-machine',name:'Drinks machine (Johansson Vending JV-16C)',kind:'fixture',size:[1.042,1.83,.826],
-  source:'world/vending.js createVendingMachine',load:()=>import('../world/vending.js'),build:m=>m.createVendingMachine({pad:false}),
+  source:'world/vending.js createVendingMachine',load:()=>import('../world/vending.js'),build:m=>m.createVendingMachine({pad:false,stock:'sakura'}),
   purpose:{for:'The quay crew before and after a shift, the ferry’s crew off the last boat, the men on the bench outside Sakura of an evening, and the children after school.',
    why:'Sixteen columns of the island’s own drinks: Sakura’s beer in the top row (Kame, Jugon and Tako, dark from eleven at night to five in the morning), J-Coffee, the sodas and hot corn soup below. Minato Drinks fills it from its van every morning, the beer from Sakura Trading’s depot under Sakura’s licence.',
    where:'Against Sakura Shōten’s wall on Sakura Street, on its own concrete pad beside its own outdoor socket (okinawa/old-town.js SAKURA_VENDING).'},

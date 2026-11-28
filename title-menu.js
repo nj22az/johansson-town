@@ -15,6 +15,8 @@ function savedState(id){
  }
  return null;
 }
+/** The loading badge is usable before the game restores this player's saved sound setting. */
+export function titleSoundEnabled(){return savedState(readPlayers(storage).active)?.sound!==false;}
 const when=ms=>ms?new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 /** "¥3,400 · 4 friends · last played 6 Oct, 21:14", or null for a slot nobody has played yet. */
 export function describeSave(state,lastPlayed){

@@ -4,6 +4,17 @@
 
 > Current asset inventory: `assets/models/` and [resident provenance](characters/residents/PROVENANCE.md). Older cast descriptions below are historical; unused prototype binaries have been retired.
 
+## Current interface and studio cue · 27 November 2026
+
+- `fonts/figtree-*-wght-normal.woff2`: unmodified Figtree Variable from `@fontsource-variable/figtree@5.3.0`, SIL OFL 1.1.
+  Full licence: `fonts/OFL-Figtree.txt`; hashes, character coverage and provenance: `fonts/README.md` and generated
+  `fonts/figtree-coverage.json`.
+- `audio/studio/johansson-ident.mp3`: original melody, arrangement and synthesis, dedicated CC0-1.0 with its generator
+  and master. No borrowed recording or sample. Terms and reproducible source: `audio/studio/README.md` and
+  `../tools/render-studio-jingle.py`. This dedication does not relicense the logo or other game assets.
+- `graphics/brand/johansson-animation-studios.svg`: owner's approved sailor logo, copied unchanged from the Office's
+  `animation-studio/johansson-logo.svg`; shown on the loading/title screens and outside the existing workshop.
+
 # Asset licence ledger
 
 All runtime files are served from this game's directory. No remote model, map, texture or audio service is required while playing. This ledger identifies included files; proposed sources are not credited as if their assets shipped.

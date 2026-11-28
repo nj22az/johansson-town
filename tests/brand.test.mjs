@@ -1,7 +1,7 @@
 // Johansson World's brand (brand/brand.json) and the title that shows it say the same thing.
 //
-// The title is drawn by title-screen.css and line-ui.css. brand/ is the written record of what they draw: the ink,
-// the green, the cream, the typeface and the wordmark's setting, for people and for other projects (Pocket Camera's
+// The title is drawn by title-screen.css and line-ui.css (legacy filename). brand/ is the written record of the ink,
+// sea teal, warm cream, typeface and wordmark's setting, for people and other projects (Pocket Camera's
 // title card). On 9 November 2026 that look was copied from older, overridden rules instead and came out wrong; this
 // test keeps the record and the drawn title together, and keeps those older rules from coming back.
 import test from 'node:test';
@@ -16,17 +16,18 @@ const rule=(css,selector)=>{const at=css.indexOf(`${selector}{`);assert.ok(at>=0
 const value=(declarations,property)=>{const found=declarations.split(';').map(d=>d.trim()).find(d=>d.startsWith(`${property}:`));assert.ok(found,`${property} is declared`);return found.slice(property.length+1).trim();};
 const em=n=>String(n).replace(/^0\./,'.')+'em';
 
-test('the title\'s colours are the brand\'s: ink, green and cream on #start, the interface green in line-ui.css', () => {
+test('the title and hand-drawn interface use the recorded ink, sea teal, paper, coral and honey', () => {
  const start=rule(title,'#start');
  for(const name of ['ink','green','cream'])assert.equal(value(start,brand.colours[name].token),brand.colours[name].hex,name);
- assert.equal(value(line.slice(line.indexOf(':root{')+6),brand.colours.interfaceGreen.token),brand.colours.interfaceGreen.hex);
+ for(const name of ['interfaceGreen','coral'])assert.equal(value(line.slice(line.indexOf(':root{')+6),brand.colours[name].token),brand.colours[name].hex);
+ assert.equal(value(line.slice(line.indexOf(':root{')+6),'--world-honey'),brand.colours.honey.hex);
  for(const colour of Object.values(brand.colours))assert.match(colour.hex,/^#[0-9a-f]{6}$/);
 });
 
 test('the wordmark is set as the brand says: ExtraBold, its sizes, tracking and line heights, ink over green', () => {
  for(const [part,selector,token] of [['main','#start .logo-main','--title-text'],['town','#start .logo-town','--title-green']]){
   const mark=brand.wordmark[part],declarations=rule(title,selector),font=value(declarations,'font');
-  const [,weight,smallest,largest,lineHeight]=font.match(/^(\d+) clamp\((\d+)px,[\d.]+vw,(\d+)px\)\/([\d.]+) var\(--line-font\)$/)||[];
+  const [,weight,smallest,largest,lineHeight]=font.match(/^(\d+) clamp\((\d+)px,[\d.]+vw,(\d+)px\)\/([\d.]+) var\(--world-font\)$/)||[];
   assert.ok(weight,`${selector}: font is "${font}"`);
   assert.deepEqual([+weight,[+smallest,+largest],+lineHeight],[mark.weight,mark.size,mark.line],part);
   assert.equal(value(declarations,'letter-spacing'),em(mark.spacing),`${part} tracking`);
@@ -37,14 +38,15 @@ test('the wordmark is set as the brand says: ExtraBold, its sizes, tracking and 
  assert.equal(value(rule(title,'#start .title-logo'),'gap'),`${brand.wordmark.gap}px`);
 });
 
-test('the typeface is the brand\'s: LINE Seed JP after Figtree\'s ten long vowels, and Figtree declares nothing else', () => {
- assert.equal(value(line.slice(line.indexOf(':root{')+6),'--line-font'),brand.typeface.stack);
- assert.ok(brand.typeface.stack.startsWith(`Figtree,"${brand.typeface.family}"`));
- const face=line.slice(line.indexOf('@font-face{'),line.indexOf('}',line.indexOf('@font-face{')));
- assert.match(face,/font-family:"Figtree"/);
- assert.equal(value(face.slice(face.indexOf('{')+1),'unicode-range'),'U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B');
- const weights=page.match(/family=LINE\+Seed\+JP:wght@([\d;]+)/);
- assert.ok(weights,'the page loads LINE Seed JP');assert.deepEqual(weights[1].split(';').map(Number),brand.typeface.weights);
+test('the complete local Figtree face is the brand typeface, without a LINE font dependency', () => {
+ assert.equal(brand.typeface.family,'Figtree');
+ assert.equal(value(line.slice(line.indexOf(':root{')+6),'--world-font'),brand.typeface.stack);
+ assert.equal(value(line.slice(line.indexOf(':root{')+6),'--line-font'),'var(--world-font)');
+ const faces=[...line.matchAll(/@font-face\{([^}]+)\}/g)].map(m=>m[1]);assert.equal(faces.length,2);
+ for(const face of faces){assert.equal(value(face,'font-family'),'"Figtree"');assert.equal(value(face,'font-weight'),'300 900');assert.match(value(face,'src'),/^url\("\.\/assets\/fonts\/figtree-latin(?:-ext)?-wght-normal\.woff2"\)/);}
+ for(const weight of brand.typeface.weights)assert.ok(weight>=300&&weight<=900);
+ assert.doesNotMatch(page,/family=LINE|fonts\.googleapis/);assert.doesNotMatch(line,/LINE Seed JP/);
+ assert.match(page,/rel="preload" href="\.\/assets\/fonts\/figtree-latin-wght-normal\.woff2"/);
 });
 
 test('the outlines are the wordmark in the brand\'s two colours', () => {

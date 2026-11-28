@@ -1,0 +1,296 @@
+{
+ "viewport": [
+  390,
+  664
+ ],
+ "physicalDevice": false,
+ "requiresGameBoot": false,
+ "network": {
+  "externalBlocked": [],
+  "fonts": [
+   "/johansson-town/assets/fonts/figtree-latin-wght-normal.woff2",
+   "/johansson-town/assets/fonts/figtree-latin-ext-wght-normal.woff2"
+  ],
+  "bootHeld": true
+ },
+ "elements": {
+  "wordmark": {
+   "text": "JOHANSSON",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "800",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 9
+    }
+   ]
+  },
+  "world": {
+   "text": "WORLD",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "800",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 5
+    }
+   ]
+  },
+  "tag": {
+   "text": "A little island life · the 1990s",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "500",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 32
+    }
+   ]
+  },
+  "stamp": {
+   "text": "WORK IN PROGRESS",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "800",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 16
+    }
+   ]
+  },
+  "player": {
+   "text": "Visitor",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "700",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 7
+    }
+   ]
+  },
+  "load": {
+   "text": "Load",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "700",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 4
+    }
+   ]
+  },
+  "long": {
+   "text": "āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "700",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 10
+    }
+   ]
+  },
+  "weight300": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "300",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  },
+  "weight400": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "400",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  },
+  "weight500": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "500",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  },
+  "weight600": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "600",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  },
+  "weight700": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "700",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  },
+  "weight800": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "800",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  },
+  "weight900": {
+   "text": "JOHANSSON WORLD Sakura Shōten Kōji Ōshiro Aa Ee Ii Oo Uu āēīōūĀĒĪŌŪ",
+   "fontFamily": "Figtree, \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", system-ui, sans-serif",
+   "weight": "900",
+   "faces": [
+    {
+     "family": "Figtree Light",
+     "web": true,
+     "glyphs": 79
+    }
+   ]
+  }
+ },
+ "failures": [],
+ "loaded": [
+  {
+   "weight": 300,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  },
+  {
+   "weight": 400,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  },
+  {
+   "weight": 500,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  },
+  {
+   "weight": 600,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  },
+  {
+   "weight": 700,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  },
+  {
+   "weight": 800,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  },
+  {
+   "weight": 900,
+   "faces": [
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    },
+    {
+     "family": "Figtree",
+     "weight": "300 900",
+     "status": "loaded"
+    }
+   ]
+  }
+ ],
+ "gameRunning": false,
+ "passed": true
+}
