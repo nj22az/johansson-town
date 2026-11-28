@@ -192,6 +192,36 @@ its office, the izakaya, the ramen shop and the ferry's indoor floors had it. `?
 
 **Published to `main` at `056584e`** on the owner's "Proceed", after a green guard (1,043 of 1,046, none failing).
 
+## 3f. Look shows the thing itself, and Johansson's shorter neck (28 Nov)
+
+- **The Look viewer** (`src/ui/look-viewer.js`). The owner: "When looking at something it should show an enlarged view like
+  the item viewer in Sakura ... I want to be able to enjoy the graphics".
+  - **What it does:** every "Look at …" that has something to show opens it big, on its own stage, framed above its words.
+    Drag to turn it; pinch or scroll to come closer.
+  - **How it finds the thing:** the meshes at the prompt and the rest of their thing-sized group. In a room merged after it
+    is built (the workshop's wall), it cuts out the part at the prompt (`nearPart`).
+  - **Tested:** `tests/look-viewer.test.mjs`. Seen in the game on the workshop's Jonsson poster:
+    `docs/qa/look-viewer/workshop-poster-2026-11-28.jpg`.
+  - **Not yet looked at, one by one:** every other Look in the town and the rooms. Some may show too much or too little
+    (tune `LOOK_PICK`, or give a prompt its thing explicitly), and the drawing pins on a merged wall are not cut out with
+    the print.
+- **Johansson's neck: NOT DONE, reverted.** The owner, with two pictures: "Johansson's neck is too long can you make him
+  look more as the second picture". In the second picture his head sits down on the shirt's collar.
+  - **What was tried** (commit `c419467`): `src/avatars/build.js`, the sturdy frame's neck from 1.9 to 1.2 times standard,
+    with 28 mm of neck between collar and jaw. The guard then failed in four places, and it was reverted to publish the
+    Look viewer:
+    - `tests/animation-principles.test.mjs`. New failures: DrinkCan and DrinkCanOpened ease on Johansson (the Blender-baked
+      can drink, `tools/blender/drink-can.py`, needs re-baking for the new proportions), Huff arcs and CarriedPlank twins.
+      New passes, to take off the baseline: HideFace twins, Salute overlap.
+    - `tests/pair-poses.test.mjs`: Fight, his chest 7 mm into Thuan; BackToBack, the backs 42 mm apart.
+    - `tests/rugged-head.test.mjs`: "a neck". It enforces the 26 Nov ruling "he should have a neck"; update it to the new
+      ruling (a short neck, about 15 to 45 mm showing).
+    - `tests/avatar-polish.test.mjs`: the collar test's "at least 60 mm" becomes 15 to 45 mm (as in `c419467`).
+  - **To do:** apply `c419467` again, then re-bake the can drink and re-pose Fight and BackToBack for his new height. Shrink
+    the animation baseline, run the guard, show the owner, publish on the owner's word.
+
+The Look viewer is **published to `main` at `298b027`** on the owner's "Push", after a green guard (1,046 of 1,049, none failing); the neck is not.
+
 ## 4. Seen and not fixed (smaller)
 
 - Clothes still laid on the generic neck radius:
@@ -667,3 +697,20 @@ the newest exact continuation `artifacts/continuation-2026-11-28-gulls.md`. Root
 Blender nest outputs; camera4/4, nest2/2 and actual stock/display adapter5/5 focused checks pass. Full gull/raid geometry,
 real game input/moving review, ferry foot solve, remaining four can audit additions, runtime and full guard are pending.
 No source-only or frozen view is final gameplay acceptance. No local publication, WIP beer merge, koi or opengame audit.
+
+### Newer Look viewer integrated locally · 28 November, unpublished
+
+Fresh fetch found `main` at **298b027** and the work branch at **ef9e80d**. Root preserved the current authored changes
+in local WIP checkpoint **5bb7e1b**, then integrated the newer work branch. The Look viewer/activities integration, test,
+poster screenshot and one-repository plan are preserved. The seagull mode and viewer both retain their pause/input guards.
+The shorter-neck experiment remains reverted; no repository consolidation was started.
+
+Generated runtime conflicts were resolved using the **complete 298b027 runtime tree** as the retained published input,
+then `npm run -s build:runtime` regenerated the merged runtime, page references and service-worker version. No generated
+file was hand-edited. This is an unpublished integration build; it is not a publication guard pass. Before the eventual
+final build, restore the then-current complete `origin/main runtime/` retention input again so cached live pages keep
+their graph. Never restore main's page over the authored seagull/UI changes.
+
+The source Look-viewer/camera/shop-occupancy focused files pass3/3. Runtime package, Look viewer, camera, exact stock and
+shop-occupancy files also pass5/5 on the merged build. Ferry-foot body acceptance and three can-audit regressions, actual rendered shop pickup/removal/motion,
+the full guard and later ordered handover tasks remain pending. Main is unchanged.

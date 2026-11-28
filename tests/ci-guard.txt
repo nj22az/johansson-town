@@ -283,3 +283,5 @@ sakura-gull-occupancy.test.mjs
 gull-nest.test.mjs
 pixel-sprite-parent.test.mjs
 seagull-camera.test.mjs
+# A Look holds the thing itself up big: the meshes at the prompt and the rest of their group, not the room (about 1 s).
+look-viewer.test.mjs
