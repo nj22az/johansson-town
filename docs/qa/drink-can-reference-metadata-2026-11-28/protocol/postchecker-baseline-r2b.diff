@@ -1,0 +1,12 @@
+--- /tmp/can-reference-metadata-bake-postcheck-r2.py
++++ /tmp/can-reference-metadata-bake-postcheck-r2b.py
+@@ -319,6 +319,9 @@
+         pf = load(BASE / 'preflight.json', PREFLIGHT_SHA)
+         coverage = load(BASE / 'receipt-coverage.json', COVERAGE_SHA)
+         town, closed, selected = (Path(pf[k]) for k in ['town', 'closedNativeRoot', 'closedSelectedBaseRoot'])
++        # Pin the actual three baseline files, separately from preflight's claimed hash.
++        for baseline_root in [town, closed, selected]:
++            pin(baseline_root / 'tests/animation-principles.baseline.json', BASELINE_SHA)
+         check('coverage binds exact preflight', coverage['preflightSha256'] == PREFLIGHT_SHA)
+         check('fixed baseline unchanged', pf['fixedBaselineSha256'] == BASELINE_SHA)
+         check('setup declares1022 source/verify records', pf['sourceAndVerifyRecords'] == len(pf['expectedSourceHashes']) == 1022)

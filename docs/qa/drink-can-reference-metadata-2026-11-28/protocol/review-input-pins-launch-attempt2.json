@@ -1,0 +1,56 @@
+{
+  "status": "FRESH_MINIMAL_LAUNCH_CONTEXT_CORRECTION_PREPARED_UNRUN",
+  "files": {
+    "/tmp/run-can-reference-metadata-export-r2.py": {
+      "bytes": 5433,
+      "sha256": "d7d81a50efcad4883ad94d44165b5a8110e4888dca835be598cdac2d5a63096c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.status.json": {
+      "bytes": 2035,
+      "sha256": "1472e2391a3acd48eab68dfcadde0c7fc50fa07ef43e6d7ccfcbed32be7d8dd6"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.txt": {
+      "bytes": 204,
+      "sha256": "cb3911508d7e881fa9f5232d7dd155a08856ed8e5272b3bc92cb5d859e7b73a8"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/first-native-failure-closure.json": {
+      "bytes": 1291,
+      "sha256": "bb63065f92979c7dd311b1e3cdc9488d7f355605c013268c0c0b752d81198aba"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/preflight.json": {
+      "bytes": 446899,
+      "sha256": "949e7e9a3a571c030fd7fdace9f37ee5a88dd0577f6caf7d1111fbbdc3374e3c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/receipt-coverage.json": {
+      "bytes": 3020,
+      "sha256": "7b80b06f3f61a955b689f23d7c05f5d8dec7af747f00687924771875239226f9"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/PROTOCOL.md": {
+      "bytes": 8575,
+      "sha256": "85e2afa88e0ec144808742bc23cce6aaaa5cdeb64bfd9ce1367699c2840772cc"
+    },
+    "/tmp/can-reference-metadata-bake-postcheck-r2b.py": {
+      "bytes": 27462,
+      "sha256": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772"
+    },
+    "/tmp/run-can-reference-metadata-export-r2-attempt2.py": {
+      "bytes": 6236,
+      "sha256": "e118311d6fd7379104a536f62e2e433e6f6aff53c49cefc1efa4946cc6e572d6"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/launch-context-attempt2.diff": {
+      "bytes": 3805,
+      "sha256": "3aae70701138c462954161c86e39b643c4482d0542d1002f90853883e98ea13d"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/LAUNCH-CONTEXT-ATTEMPT2.md": {
+      "bytes": 2431,
+      "sha256": "0482f13ca6cf7d9fd971742d839d26b5531c5922d69afbe97d20d3c105088b81"
+    }
+  },
+  "concreteToolWorkingDirectory": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+  "launchCommand": "PYTHONDONTWRITEBYTECODE=1 python /tmp/run-can-reference-metadata-export-r2-attempt2.py",
+  "nativeArgvUnchanged": true,
+  "preservedAttempt1": true,
+  "PWDHypothesisNotProven": true,
+  "freshAttempt2LogStatusAndNativeOutputPaths": true,
+  "noBlenderProbeCheckerRuntimeTestOrLaunchExecuted": true
+}

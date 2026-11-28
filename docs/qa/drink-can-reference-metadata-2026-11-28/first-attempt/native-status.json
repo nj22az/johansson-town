@@ -1,0 +1,56 @@
+{
+  "exit_code": 1,
+  "cwd": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+  "argv": [
+    "/usr/bin/blender",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/blender/drink-can.py",
+    "--",
+    "--root",
+    ".",
+    "--name",
+    "Johansson",
+    "--out",
+    "output/drink-can-native"
+  ],
+  "environment": {
+    "PATH": "/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "BLENDER_USER_CONFIG": null,
+    "BLENDER_SYSTEM_SCRIPTS": null,
+    "PYTHONPATH": null,
+    "NODE_OPTIONS": null,
+    "UV_THREADPOOL_SIZE": null,
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOWN_CHROMIUM_PATH": "/usr/bin/chromium"
+  },
+  "pid": 110764,
+  "startedUTC": "2026-11-28T14:51:11.894290+00:00",
+  "closedUTC": "2026-11-28T14:51:14.481146+00:00",
+  "log": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.txt",
+  "logSha256": "cb3911508d7e881fa9f5232d7dd155a08856ed8e5272b3bc92cb5d859e7b73a8",
+  "loggerSha256": "d7d81a50efcad4883ad94d44165b5a8110e4888dca835be598cdac2d5a63096c",
+  "inputPinsBefore": {
+    "checked": 3480,
+    "mismatches": [],
+    "allStable": true,
+    "generatedMAndVerifyExcludedAfter": false
+  },
+  "nonOutputPinsAfter": {
+    "checked": 3478,
+    "mismatches": [],
+    "allStable": true,
+    "generatedMAndVerifyExcludedAfter": true,
+    "loggerSourceStable": true
+  },
+  "normalCommandOnlyNoSourceTransformCacheOrSheet": true
+}

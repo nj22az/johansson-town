@@ -1,0 +1,61 @@
+{
+  "status": "LARGE_NATIVE_FILES_RETAINED_EXTERNALLY_NOT_COPIED",
+  "files": [
+    {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "5d00500a1fe87e0cc228dc55c53c574c22e9761bbee8bdcb90c8627f823f9c50"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "525b9b408d46ce61b9f1fe6a8032db6a5a0cc3078d36ee818b7e53f0a40a53ec"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388468,
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388686,
+      "sha256": "5d8c49185270c030924c9ac94e199a6f54341ac5fe9a15318c840d225be86f5d"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/projected-motion.js",
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    },
+    {
+      "path": "/tmp/can-reference-metadata-bake-postcheck-r2.py",
+      "bytes": 27228,
+      "sha256": "0c00e1f7654422ba9684feb3843c13e801c54fdf8f6eb4c224c55847cbb16f30"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    }
+  ],
+  "limits": "Hashes retain exact external bytes; no blend/GLB file was imported or rendered by this curation."
+}

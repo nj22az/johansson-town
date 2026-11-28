@@ -1406,3 +1406,33 @@ Stationary pass archive `docs/qa/ferry-stationary-preparation-2026-11-28/` is37f
 verified36SHA256SUMS entries and compared ALL33 stored/decoded artifacts directly to their original files:zero
 mismatch. Manifest51bbfb5d3c6c50831b2967004b17f1de37bb295bce0433c6f6a7cbbf589d341d. Full313inputtree stays external;
 archive/README state exact reproduction limits and stationary-only acceptance. No new runtime build for docs.
+
+Metadata QA now `docs/qa/drink-can-reference-metadata-2026-11-28/`:46files/898KB,41exactartifacts/10gzip/4siblingrefs.
+Root readREADME, verified45checksums, directly compared41stored/decoded artifacts with original bytes and4sibling
+stored/decoded identities, independently restoreded4 using only recordedmember byte span:zero mismatch. Manifest
+c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba. Peer independently rehashed3484completionpins and
+26historicalsealentries; no checker/replay/import rerun. Firstfailure/secondlaunch/historicalpendingdocs remain distinct.
+
+GenuineVy saved analysis complete `/tmp/can-vy-sealed-pocket-causal-r1/REVIEW.md`493e6c0c…66c4, report97d5417f…37c5,
+contacts-r2 911a6795…da6e, artifactpinsdbc15866…b001. Root read fullscripts/REVIEW/summary; rehashed6artifacts+11saved
+inputrecords and independently recomputed five28point arcshares:raw.492297580→hook.496446539→ring.511211638→pocket
+.613434948; final actual officialmiddle.622784571. Fixedstrokeplay116–143,actual1.9333333333333313–2.3833333333333298;
+no resegmentation. Actualhandmiddle before reach already.532234153; main.644198170/steady.658115415/terminal.622784571.
+Mainwristtargetresidual1.58e-8m. Earlyringstartanchor8.429mm matters althougheffectivelygoneatpeak; ownpocketenddelta
+62.579mm compresseschord206.466→181.002mm. Distinct size-ring remainspositive3.13984949e-16 atplay128, firstexactzero
+play129; mainnearzeroalready128. Actualtabringhookgap1.26e-10m; pocketfullcuegap.147651mm. Marker/clearance scopes
+explicit; oldmarker3.7926µm mismatchpreserved. contacts-r1 affine-distance expectation INVALID/superseded by r2, actual
+distancesunchanged. Root assigned ONE Blender-first SOURCE proposal+exactcompactQA, no variant/bake/replay.
+
+Root+peer read `READY-TO-FIRST-SWING-BRIDGE-V01.md` db0e2a16fe80914b27d9a45e4baadfe8831ea03853996a4d19c9524a442bcfec
+androotread installationaddendumf7953e4225374c558a4283445680dc86ec78c2b74af616cca4105209d2382344. Newv08 external
+SOURCE implementation/harness ONLY authorized: retain real route FIRST, choose exact route-derivedD/fixedP (newfamily
+mustearnprep again), deterministicconsume AFTER42realprep/before43, transferactual3row/body/privatehistories and
+verifiedLterminalmaterial(savedONCE,notprojectedinitialworld), sameclosureinstallfullowner/contacts/blend1 BEFOREack.
+FirstLfreeflight→actualLsupport→Rflight→actualqueueRlanding/stoppedtail, actualselfDistance/continuousphase/noendpoint
+phantomLlaunch. Forecast MUST decrementwalkticIn exactly, plus fade/size/filter. Initialfullscheduleadmission then
+actualRheld3rowhistoryconfirmation/reverifyfrozenremainingRpath atlaunch; predictionsnevercalledactualhistory.
+No time/curveparametersearch, fittedrepair/reachprojection/solveclamp0/alloldguards, no genericfallback. Source-only,
+no new physicalimport/trial/movingprefix/turn/Townpromotion. Ownerpreparing; noGPUactive. NewFK format/mathfixtures
+also source-onlypending rootreview:prospectivegamma256 FP residual budget+independentnormpropagation, absolute1e-10m
+sanityceiling, exactsampledcomponents/nonmutation. These are arithmeticidentity gates, not relaxed contact limits.

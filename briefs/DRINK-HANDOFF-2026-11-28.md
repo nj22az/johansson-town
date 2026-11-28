@@ -583,3 +583,25 @@ byte-identical (`b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237d
 The real tab tears at play frame 100, pockets at 151, and the can naturally detaches at 605, leaving 116 ordinary
 disposed-tail frames. This is the player body/factory path, not resident AI or a whole inventory transaction. Source
 FK remains inactive on its selected `ed4f/7936` base; saved-record causal analysis is the next gate, with no new replay.
+
+The native identity archive is now `docs/qa/drink-can-reference-metadata-2026-11-28/`: 46 files, 41 exact artifacts,
+45 verified checksums and four verified sibling references. Root directly compared every stored/decoded artifact
+with its original and independently recovered whole `ed4f` bytes from the added-member span. Large GLB/blend files
+stay external and pinned. This preserves the failed first launch as well as the corrected export and postcheck.
+
+The genuine saved Vy analysis now individually measures the three size additions on the same inherited 28-frame
+stroke (play 116–143, actual 1.9333333333333313–2.3833333333333298). Wrist-guide arc share is .492297580 raw,
+.496446539 after hook, .511211638 after retained ring and .613434948 after own-pocket. The ring tail already moves
+the start by 8.429 mm; the own-pocket endpoint correction later shortens the guide chord from 206.466 to 181.002 mm.
+Main wrist follows that target within 1.58e−8 m. The physical official hand-middle share is .532234153 before reach,
+.644198170 after main, .658115415 after steady and .622784571 after the terminal pocket correction. These are saved
+source stages, not counterfactual solves with earlier passes removed or a new canonical audit verdict. Root recomputed
+the five guide/final shares from all 28 saved points and rechecked all six artifacts plus eleven original input pins.
+
+The actual official marker differs by 3.7926 µm from the old archived marker constant; use the new fixture's frozen
+definition. At play 128, actual size-ring remains strictly positive (3.13984949e−16), while main-near is already zero;
+the first skipped size-ring add is play 129. Do not snap those distinct sampling paths together. Physical tab-ring
+stays on the recovered hook within 1.26e−10 m; full pocket cue leaves .147651 mm hook-to-pocket distance. These marker
+distances prove neither mesh clearance nor grasp quality. `/tmp/can-vy-sealed-pocket-causal-r1/contacts-r2.json` is
+authoritative; its retained first version's inappropriate affine-distance expectation is superseded. No replay or
+replacement curve was run. A single Blender-first source repair proposal and compact exact QA archive are pending.

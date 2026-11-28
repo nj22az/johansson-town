@@ -1,0 +1,6 @@
+OSError: Python file "/workspace/tools/blender/drink-can.py" could not be opened: No such file or directory
+
+Error: script failed, file: 'tools/blender/drink-can.py', exiting.
+Blender 4.3.2
+
+Blender quit

@@ -1,0 +1,20 @@
+{
+  "status": "FIRST_NORMAL_EXPORT_EXIT1_BEFORE_GENERATOR_OPEN_RETAINED_NO_RETRY",
+  "loggerToolSession": 53391,
+  "blenderPID": 110764,
+  "actualNativeExitCode": 1,
+  "requestedSubprocessCwd": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+  "loggerToolCwd": "/workspace",
+  "error": "Blender could not open /workspace/tools/blender/drink-can.py; exited before generator import.",
+  "actualChildCwdDirectlyMeasured": false,
+  "workingDirectoryHypothesis": "Logger inherited PWD from its /workspace launching shell while passing a different Popen cwd. This is not an observed child getenv/getcwd capture; no probe or retry was run.",
+  "motionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+  "verifySha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "nativeOutputDirectoryExists": false,
+  "revisedPostcheckOutputExists": false,
+  "allNonOutputPinsStable": true,
+  "statusFileSha256": "1472e2391a3acd48eab68dfcadde0c7fc50fa07ef43e6d7ccfcbed32be7d8dd6",
+  "logSha256": "cb3911508d7e881fa9f5232d7dd155a08856ed8e5272b3bc92cb5d859e7b73a8",
+  "loggerSha256": "d7d81a50efcad4883ad94d44165b5a8110e4888dca835be598cdac2d5a63096c",
+  "noPostcheckerRuntimeTestsBakeRetryRenderOrPromotion": true
+}

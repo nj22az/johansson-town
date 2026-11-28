@@ -1,0 +1,66 @@
+--- /tmp/run-can-reference-metadata-export-r2.py
++++ /tmp/run-can-reference-metadata-export-r2-attempt2.py
+@@ -1,4 +1,4 @@
+-"""One process logger for the normal official command; no source/cache wrapper."""
++"""UNRUN attempt2 logger: require actual Town launch cwd; preserve attempt1."""
+ from pathlib import Path
+ import hashlib
+ import json
+@@ -10,8 +10,8 @@
+ from datetime import datetime, timezone
+ 
+ BASE = Path('/workspace/johansson-checks/can-reference-metadata-bake-r2')
+-STATUS = BASE / 'logs/candidate-native.status.json'
+-LOG = BASE / 'logs/candidate-native.txt'
++STATUS = BASE / 'logs/candidate-native-attempt2.status.json'
++LOG = BASE / 'logs/candidate-native-attempt2.txt'
+ assert not STATUS.exists() and not LOG.exists(), 'Fresh actual status/log required; no retry'
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ logger_before = sha(Path(__file__))
+@@ -22,6 +22,9 @@
+ pf = json.loads((BASE/'preflight.json').read_text())
+ coverage = json.loads((BASE/'receipt-coverage.json').read_text())
+ town = Path(pf['town'])
++logger_cwd = Path.cwd()
++logger_pwd = os.environ.get('PWD')
++assert logger_cwd.resolve() == town.resolve(), 'The logger itself must be launched in the reviewed Town cwd'
+ argv = shlex.split(pf['futureNormalCommand'])
+ explicit = {}
+ while argv and '=' in argv[0] and not argv[0].startswith('/'):
+@@ -32,8 +35,12 @@
+ for key,want in coverage['relevantInheritedEnvironment'].items():
+     assert env.get(key) == want, ('inherited environment changed',key)
+ env.update(explicit)
++# Preserve the measured parent context, then make the child's logical PWD agree
++# with its actual requested cwd. This is a launch correction, not proof of the
++# first failure's cause or a change to the native argv/source/export behavior.
++env['PWD'] = str(logger_cwd)
+ assert Path(shutil.which('node',path=env['PATH'])).resolve() == Path(pf['nodePathResolution']).resolve()
+-whitelist = {key:env.get(key) for key in ['PATH',*coverage['relevantInheritedEnvironment'],*explicit]}
++whitelist = {key:env.get(key) for key in ['PATH','PWD',*coverage['relevantInheritedEnvironment'],*explicit]}
+ 
+ def pins(after=False):
+     mismatch = []
+@@ -68,8 +75,8 @@
+ assert not (town/'output/drink-can-native').exists(), 'Fresh normal output directory required'
+ started = datetime.now(timezone.utc).isoformat()
+ with LOG.open('xb') as stream:
+-    child = subprocess.Popen(argv,cwd=town,env=env,stdout=stream,stderr=subprocess.STDOUT)
+-    print(json.dumps({'event':'normal-native-command-started','pid':child.pid,'cwd':str(town),'argv':argv,'log':str(LOG)}),flush=True)
++    child = subprocess.Popen(argv,cwd=logger_cwd,env=env,stdout=stream,stderr=subprocess.STDOUT)
++    print(json.dumps({'event':'normal-native-command-started','pid':child.pid,'cwd':str(logger_cwd),'loggerPWD':logger_pwd,'childPWD':env['PWD'],'argv':argv,'log':str(LOG)}),flush=True)
+     code = child.wait()
+ try:
+     after = pins(after=True)
+@@ -78,7 +85,10 @@
+ logger_stable = sha(Path(__file__)) == logger_before
+ after['loggerSourceStable'] = logger_stable
+ after['allStable'] = after['allStable'] and logger_stable
+-record = {'exit_code':code,'cwd':str(town),'argv':argv,'environment':whitelist,
++record = {'exit_code':code,'cwd':str(logger_cwd),'argv':argv,'environment':whitelist,
++          'launchContext':{'loggerActualCwd':str(logger_cwd),'loggerInheritedPWD':logger_pwd,
++                           'requestedTownCwd':str(town),'childRequestedCwd':str(logger_cwd),
++                           'childPWD':env['PWD'],'childPWDSynchronized':logger_pwd!=env['PWD']},
+           'pid':child.pid,'startedUTC':started,'closedUTC':datetime.now(timezone.utc).isoformat(),
+           'log':str(LOG),'logSha256':sha(LOG),'loggerSha256':logger_before,
+           'inputPinsBefore':before,'nonOutputPinsAfter':after,

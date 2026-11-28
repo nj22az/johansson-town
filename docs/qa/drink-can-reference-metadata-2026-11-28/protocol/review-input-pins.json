@@ -1,0 +1,42 @@
+{
+  "status": "FROZEN_NORMAL_METADATA_EXPORT_SETUP_AND_CHECKER_PREPARED_NOT_LAUNCHED",
+  "files": {
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/preflight.json": {
+      "bytes": 446899,
+      "sha256": "949e7e9a3a571c030fd7fdace9f37ee5a88dd0577f6caf7d1111fbbdc3374e3c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/receipt-coverage.json": {
+      "bytes": 3020,
+      "sha256": "7b80b06f3f61a955b689f23d7c05f5d8dec7af747f00687924771875239226f9"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/PROTOCOL.md": {
+      "bytes": 8575,
+      "sha256": "85e2afa88e0ec144808742bc23cce6aaaa5cdeb64bfd9ce1367699c2840772cc"
+    },
+    "/tmp/can-reference-metadata-bake-postcheck-r2.py": {
+      "bytes": 27228,
+      "sha256": "0c00e1f7654422ba9684feb3843c13e801c54fdf8f6eb4c224c55847cbb16f30"
+    },
+    "/tmp/CAN-REFERENCE-METADATA-IDENTITY-PLAN.md": {
+      "bytes": 13138,
+      "sha256": "ba8f913426886067973a8a35f78042b8f2e96122c318083348116beafe9bc107"
+    },
+    "/tmp/prepare-can-reference-metadata-bake-r2.py": {
+      "bytes": 8922,
+      "sha256": "6520a17988fbadaa7871e31b146216ca1bfc40a064eabc337ec6c28866dd89a1"
+    },
+    "/tmp/check-can-reference-metadata-receipt-r2.py": {
+      "bytes": 3194,
+      "sha256": "d455fa03896c984bad0e6169b9877ec617d3b2144cc47ecc3b93c40d5265f682"
+    }
+  },
+  "setup": {
+    "session": 64250,
+    "exitCode": 0,
+    "onlyCopyHashGit": true
+  },
+  "sourceProposalPinsSha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f",
+  "firstRestGateClosureSha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c",
+  "noCandidateParseImportNativeExportRuntimeOrTest": true,
+  "noClosedCloneGeneratedOrProductWrites": true
+}

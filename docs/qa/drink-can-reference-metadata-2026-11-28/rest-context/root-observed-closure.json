@@ -1,0 +1,68 @@
+{
+  "status": "ROOT_OBSERVED_THREE_REST_ONLY_COMMANDS_CLOSED_ZERO_NOT_REFERENCE_ACTIVATION",
+  "commands": [
+    {
+      "kind": "authored saved Blender rest read",
+      "execChunk": "549993",
+      "exitCode": 0,
+      "toolWallSeconds": 1.28313512
+    },
+    {
+      "kind": "frozen actual runtime rest build",
+      "execChunk": "54fcfb",
+      "exitCode": 0,
+      "toolWallSeconds": 0.654470567
+    },
+    {
+      "kind": "saved rest JSON comparison",
+      "execChunk": "a19ca0",
+      "exitCode": 0
+    }
+  ],
+  "sourcePinsSha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f",
+  "all25ReviewPinsStableAfter": true,
+  "pinsAfter": {
+    "/tmp/can-reference-fk-source-r2/originals/drink-can.py": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+    "/tmp/can-reference-fk-source-r2/originals/drink-can.js": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+    "/tmp/can-reference-fk-source-r2/originals/motion.js": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+    "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1",
+    "/tmp/can-reference-fk-source-r2/generator.diff": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87",
+    "/tmp/can-reference-fk-source-r2/runtime.diff": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189",
+    "/tmp/can-reference-fk-source-r2/schema.diff": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490",
+    "/tmp/can-reference-fk-source-r2/README.md": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac",
+    "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1",
+    "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0",
+    "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408",
+    "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036",
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e",
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/kit.json": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+    "/tmp/can-terminal-bias-owner-r1/manifest.json": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c",
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/README.md.diff": "3dc6801779ef5b69e4510a0463c3722eff8f8951e3fbd22907728465497045ea",
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__src__avatars__drink-can.js.diff": "cd783c561eccfa75aef671ea459a23ce167ff98a5fb782ac7b74775dcce1cac1",
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__tools__blender__drink-can.py.diff": "70fcca8c995731ecd1f84811f9d9b931100a8814330b43798951394267dd654a",
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__PROTOCOL.md.diff": "85b4b422524ada3a0c872747ec0b4bab8727bba9f59cc820d90708bea4e06908",
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__compare-rest.py.diff": "f8b2fd9cacce213a729cf1b10eba2bfe737b2dc3c5a4331f4d17c456905d8868",
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__read-authored-rest.py.diff": "537e019b4c9eeb6b574fef554ef51e1f4a9bb418a91a3ff652e8b3ae58cd4437"
+  },
+  "results": {
+    "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json": "8271f88eac2a09f1dca1283f1c188856ca258646bbe4891c3d01a263d6677db7",
+    "/tmp/can-reference-fk-source-r2/measurement/results/rest-comparison.json": "cb4abc18082690cb3256ef5fc37ad0e31c31c17c88a5268a04adcc9768110759",
+    "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json": "7ab2cf08dcbc349b9a462fa56b11075551d9cc2dcfad588559a9a4a623b057b0"
+  },
+  "logs": {
+    "/tmp/can-reference-fk-source-r2/measurement/authored-rest-console.log": "24d51ae886c23f682b9c54204d95b7fa6ade4621653d75742317724aecdb391d",
+    "/tmp/can-reference-fk-source-r2/measurement/comparison-console.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/can-reference-fk-source-r2/measurement/runtime-rest-console.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidateCodeLoaded": false,
+  "animatorReplayBakeExportSaveRender": false,
+  "limits": [
+    "Rest representations differ; no invented equality tolerance.",
+    "Root/hips source defaults and stored RNA/channel data remain distinct.",
+    "No candidate activation, sampled-FK, contacts, motion, full guard or publication acceptance."
+  ]
+}

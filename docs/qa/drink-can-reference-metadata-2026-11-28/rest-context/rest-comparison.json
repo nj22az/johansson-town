@@ -1,0 +1,744 @@
+{
+  "status": "REST_OFFSETS_MEASURED_NOT_REFERENCE_FK_OR_MOTION_ACCEPTANCE",
+  "rows": [
+    {
+      "bone": "root",
+      "authoredParent": null,
+      "runtimeParent": null,
+      "parentEqual": true,
+      "positionDeltaM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positionDistanceM": 0.0,
+      "authoredPosition": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "runtimePosition": [
+        0,
+        0,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "hips",
+      "authoredParent": "root",
+      "runtimeParent": "root",
+      "parentEqual": true,
+      "positionDeltaM": [
+        0.0,
+        1.4353203114936264e-07,
+        1.787663883590085e-08
+      ],
+      "positionDistanceM": 1.4464099758343361e-07,
+      "authoredPosition": [
+        0.0,
+        0.5222728252410889,
+        -1.787663883590085e-08
+      ],
+      "runtimePosition": [
+        0,
+        0.52227296877312,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "spine",
+      "authoredParent": "hips",
+      "runtimeParent": "hips",
+      "parentEqual": true,
+      "positionDeltaM": [
+        7.483860298959321e-25,
+        2.418299338557972e-09,
+        5.039691330921414e-09
+      ],
+      "positionDistanceM": 5.589871233028037e-09,
+      "authoredPosition": [
+        -7.483860298959321e-25,
+        0.14723652601242065,
+        -5.039691330921414e-09
+      ],
+      "runtimePosition": [
+        0,
+        0.14723652843072,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "chest",
+      "authoredParent": "spine",
+      "runtimeParent": "spine",
+      "parentEqual": true,
+      "positionDeltaM": [
+        1.9934925282605683e-24,
+        2.418299338557972e-09,
+        5.039691330921414e-09
+      ],
+      "positionDistanceM": 5.589871233028037e-09,
+      "authoredPosition": [
+        -1.9934925282605683e-24,
+        0.14723652601242065,
+        -5.039691330921414e-09
+      ],
+      "runtimePosition": [
+        0,
+        0.14723652843072,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "neck",
+      "authoredParent": "chest",
+      "runtimeParent": "chest",
+      "parentEqual": true,
+      "positionDeltaM": [
+        1.4731628728482288e-23,
+        4.836598677115944e-09,
+        1.0079384438199668e-08
+      ],
+      "positionDistanceM": 1.1179744067576025e-08,
+      "authoredPosition": [
+        -1.4731628728482288e-23,
+        0.2944730520248413,
+        -1.0079384438199668e-08
+      ],
+      "runtimePosition": [
+        0,
+        0.29447305686144,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "head",
+      "authoredParent": "neck",
+      "runtimeParent": "neck",
+      "parentEqual": true,
+      "positionDeltaM": [
+        7.444406209645598e-24,
+        -2.4589538627495244e-08,
+        3.7485747839127725e-09
+      ],
+      "positionDistanceM": 2.4873625043882674e-08,
+      "authoredPosition": [
+        -7.444406209645598e-24,
+        0.10951602458953857,
+        -3.7485747839127725e-09
+      ],
+      "runtimePosition": [
+        0,
+        0.10951599999999995,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "shoulderR",
+      "authoredParent": "chest",
+      "runtimeParent": "chest",
+      "parentEqual": true,
+      "positionDeltaM": [
+        -2.77641637458359e-09,
+        -6.53538310135815e-08,
+        7.3890209506544124e-09
+      ],
+      "positionDistanceM": 6.582878812986027e-08,
+      "authoredPosition": [
+        -0.22228209674358368,
+        0.215873122215271,
+        -7.3890209506544124e-09
+      ],
+      "runtimePosition": [
+        -0.22228209952000005,
+        0.21587305686143998,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "elbowR",
+      "authoredParent": "shoulderR",
+      "runtimeParent": "shoulderR",
+      "parentEqual": true,
+      "positionDeltaM": [
+        5.364418020903372e-09,
+        6.43157959112628e-08,
+        -7.891735265275202e-09
+      ],
+      "positionDistanceM": 6.50198282826046e-08,
+      "authoredPosition": [
+        -0.01000000536441803,
+        -0.2305600643157959,
+        7.891735265275202e-09
+      ],
+      "runtimePosition": [
+        -0.010000000000000009,
+        -0.23056,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "handR",
+      "authoredParent": "elbowR",
+      "runtimeParent": "elbowR",
+      "parentEqual": true,
+      "positionDeltaM": [
+        -4.768371586472142e-09,
+        -2.8228759774151513e-08,
+        -7.174300264978228e-09
+      ],
+      "positionDistanceM": 2.9513909098347106e-08,
+      "authoredPosition": [
+        -0.004999995231628418,
+        -0.20959997177124023,
+        7.174300264978228e-09
+      ],
+      "runtimePosition": [
+        -0.0050000000000000044,
+        -0.2096,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "shoulderL",
+      "authoredParent": "chest",
+      "runtimeParent": "chest",
+      "parentEqual": true,
+      "positionDeltaM": [
+        2.77641637458359e-09,
+        -6.53538310135815e-08,
+        7.3890209506544124e-09
+      ],
+      "positionDistanceM": 6.582878812986027e-08,
+      "authoredPosition": [
+        0.22228209674358368,
+        0.215873122215271,
+        -7.3890209506544124e-09
+      ],
+      "runtimePosition": [
+        0.22228209952000005,
+        0.21587305686143998,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "elbowL",
+      "authoredParent": "shoulderL",
+      "runtimeParent": "shoulderL",
+      "parentEqual": true,
+      "positionDeltaM": [
+        -5.364418020903372e-09,
+        6.43157959112628e-08,
+        -7.891733488918362e-09
+      ],
+      "positionDistanceM": 6.501982806700058e-08,
+      "authoredPosition": [
+        0.01000000536441803,
+        -0.2305600643157959,
+        7.891733488918362e-09
+      ],
+      "runtimePosition": [
+        0.010000000000000009,
+        -0.23056,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bone": "handL",
+      "authoredParent": "elbowL",
+      "runtimeParent": "elbowL",
+      "parentEqual": true,
+      "positionDeltaM": [
+        4.768371586472142e-09,
+        -2.8228759774151513e-08,
+        -7.174300264978228e-09
+      ],
+      "positionDistanceM": 2.9513909098347106e-08,
+      "authoredPosition": [
+        0.004999995231628418,
+        -0.20959997177124023,
+        7.174300264978228e-09
+      ],
+      "runtimePosition": [
+        0.0050000000000000044,
+        -0.2096,
+        0
+      ],
+      "runtimeRestQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "runtimeRestScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "worstOffset": {
+    "bone": "hips",
+    "authoredParent": "root",
+    "runtimeParent": "root",
+    "parentEqual": true,
+    "positionDeltaM": [
+      0.0,
+      1.4353203114936264e-07,
+      1.787663883590085e-08
+    ],
+    "positionDistanceM": 1.4464099758343361e-07,
+    "authoredPosition": [
+      0.0,
+      0.5222728252410889,
+      -1.787663883590085e-08
+    ],
+    "runtimePosition": [
+      0,
+      0.52227296877312,
+      0
+    ],
+    "runtimeRestQuaternion": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "runtimeRestScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "kAuthored": 1.048,
+  "kRuntime": 1.048,
+  "kExactlyEqual": true,
+  "lowerLipDeltaM": [
+    -1.0982912569852433e-17,
+    -2.03444256009766e-06,
+    -1.908339990447372e-06
+  ],
+  "lowerLipDistanceM": 2.7893938498314284e-06,
+  "authoredRigWorldScale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "requiredBoneLocationScale": {
+    "actionFCurves": [],
+    "drivers": []
+  },
+  "authoredRigWorldOrthogonal": true,
+  "rigAncestorScale": {
+    "actionFCurves": [],
+    "drivers": []
+  },
+  "sourceFixedDefaults": {
+    "declaredSourceAssumptions": {
+      "root": {
+        "declaredGameQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourceCodeBasis": "Pinned1f440 resets every pose-bone quaternion/location at98\u2013102; root has no exported UPPER rotation track."
+      },
+      "hips": {
+        "declaredGameQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "sourceCodeBasis": "Pinned1f440 keys hips/legs Euler(0,0,0) at0 andduration near499; hips is omitted from exported UPPER."
+      }
+    },
+    "observedCurrentChannels": {
+      "root": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rotationMode": "QUATERNION",
+        "rotationQuaternionWXYZ": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotationAxisAngle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "hips": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rotationMode": "QUATERNION",
+        "rotationQuaternionWXYZ": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotationEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotationAxisAngle": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "storedActionRotationChannels": [
+      {
+        "path": "pose.bones[\"hips\"].rotation_quaternion",
+        "index": 0,
+        "mute": false,
+        "extrapolation": "CONSTANT",
+        "keyframes": [
+          {
+            "co": [
+              1.0,
+              1.0
+            ],
+            "left": [
+              -130.0,
+              1.0
+            ],
+            "right": [
+              132.0,
+              1.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          },
+          {
+            "co": [
+              394.0,
+              1.0
+            ],
+            "left": [
+              263.0,
+              1.0
+            ],
+            "right": [
+              525.0,
+              1.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          }
+        ],
+        "sampledPoints": [],
+        "modifierTypes": []
+      },
+      {
+        "path": "pose.bones[\"hips\"].rotation_quaternion",
+        "index": 1,
+        "mute": false,
+        "extrapolation": "CONSTANT",
+        "keyframes": [
+          {
+            "co": [
+              1.0,
+              0.0
+            ],
+            "left": [
+              -130.0,
+              0.0
+            ],
+            "right": [
+              132.0,
+              0.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          },
+          {
+            "co": [
+              394.0,
+              0.0
+            ],
+            "left": [
+              263.0,
+              0.0
+            ],
+            "right": [
+              525.0,
+              0.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          }
+        ],
+        "sampledPoints": [],
+        "modifierTypes": []
+      },
+      {
+        "path": "pose.bones[\"hips\"].rotation_quaternion",
+        "index": 2,
+        "mute": false,
+        "extrapolation": "CONSTANT",
+        "keyframes": [
+          {
+            "co": [
+              1.0,
+              0.0
+            ],
+            "left": [
+              -130.0,
+              0.0
+            ],
+            "right": [
+              132.0,
+              0.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          },
+          {
+            "co": [
+              394.0,
+              0.0
+            ],
+            "left": [
+              263.0,
+              0.0
+            ],
+            "right": [
+              525.0,
+              0.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          }
+        ],
+        "sampledPoints": [],
+        "modifierTypes": []
+      },
+      {
+        "path": "pose.bones[\"hips\"].rotation_quaternion",
+        "index": 3,
+        "mute": false,
+        "extrapolation": "CONSTANT",
+        "keyframes": [
+          {
+            "co": [
+              1.0,
+              0.0
+            ],
+            "left": [
+              -130.0,
+              0.0
+            ],
+            "right": [
+              132.0,
+              0.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          },
+          {
+            "co": [
+              394.0,
+              0.0
+            ],
+            "left": [
+              263.0,
+              0.0
+            ],
+            "right": [
+              525.0,
+              0.0
+            ],
+            "leftType": "AUTO_CLAMPED",
+            "rightType": "AUTO_CLAMPED",
+            "interpolation": "BEZIER",
+            "easing": "AUTO"
+          }
+        ],
+        "sampledPoints": [],
+        "modifierTypes": []
+      }
+    ],
+    "storedRotationDrivers": [],
+    "savedSceneFrameReadOnly": 394,
+    "notEvaluatedPoseOrWholeClipProof": true,
+    "scope": "Declared game defaults are source-code assumptions; current RNA channel values and stored FCurves/drivers are separate observations. No game_world/game_local/frame_set/evaluate call was made."
+  },
+  "actionAPI": "Required/encountered non-null actions expose fcurves; unsupported API raises, never interpreted as empty.",
+  "sourcePins": {
+    "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json": "8271f88eac2a09f1dca1283f1c188856ca258646bbe4891c3d01a263d6677db7",
+    "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json": "7ab2cf08dcbc349b9a462fa56b11075551d9cc2dcfad588559a9a4a623b057b0",
+    "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036"
+  },
+  "inputsStable": true,
+  "limits": [
+    "No numerical tolerance or pass was invented for unequal authored/runtime representations.",
+    "Nonzero rest/lip differences must be reviewed before an exact same-made-body FK claim.",
+    "Source fixed root/hips game-default assumptions remain separate from stored channel/driver and current RNA readouts; no pose evaluation was performed.",
+    "Later exact Float32 sampled-Q/source references, native contacts and actual motion still need proof."
+  ]
+}

@@ -1,0 +1,816 @@
+{
+  "schema": 1,
+  "status": "CURATED_METADATA_NATIVE_IDENTITY_NOT_RUNTIME_ACCEPTANCE",
+  "rootReportedSessionAttribution": {
+    "failedNativeLogger": 53391,
+    "correctedNativeLogger": 31679,
+    "postchecker": 74141
+  },
+  "checkerStoredPassCount": 12537,
+  "independentlyRehashedCompletionPins": 3484,
+  "selectedMotionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+  "newMetadataMotionSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+  "unchangedVerifySha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "artifacts": [
+    {
+      "path": "protocol/ORIGINAL-PROTOCOL.md",
+      "encoding": "exact copy",
+      "storedBytes": 8575,
+      "storedSha256": "85e2afa88e0ec144808742bc23cce6aaaa5cdeb64bfd9ce1367699c2840772cc",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/PROTOCOL.md",
+        "bytes": 8575,
+        "sha256": "85e2afa88e0ec144808742bc23cce6aaaa5cdeb64bfd9ce1367699c2840772cc"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/BASELINE-CHECKER-ADDENDUM.md",
+      "encoding": "exact copy",
+      "storedBytes": 1349,
+      "storedSha256": "e2ca058e5e084ec95fc40549595ec0f6e922a2b019502cc263df18bcd6d733c1",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/BASELINE-CHECKER-ADDENDUM.md",
+        "bytes": 1349,
+        "sha256": "e2ca058e5e084ec95fc40549595ec0f6e922a2b019502cc263df18bcd6d733c1"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/LAUNCH-CONTEXT-ATTEMPT2.md",
+      "encoding": "exact copy",
+      "storedBytes": 2431,
+      "storedSha256": "0482f13ca6cf7d9fd971742d839d26b5531c5922d69afbe97d20d3c105088b81",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/LAUNCH-CONTEXT-ATTEMPT2.md",
+        "bytes": 2431,
+        "sha256": "0482f13ca6cf7d9fd971742d839d26b5531c5922d69afbe97d20d3c105088b81"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/postchecker-baseline-r2b.diff",
+      "encoding": "exact copy",
+      "storedBytes": 919,
+      "storedSha256": "b535354a3bc1c13b6bc03e5e66f20548bbe569273ce530fa9273efca1ef93bf3",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/postchecker-baseline-r2b.diff",
+        "bytes": 919,
+        "sha256": "b535354a3bc1c13b6bc03e5e66f20548bbe569273ce530fa9273efca1ef93bf3"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/launch-context-attempt2.diff",
+      "encoding": "exact copy",
+      "storedBytes": 3805,
+      "storedSha256": "3aae70701138c462954161c86e39b643c4482d0542d1002f90853883e98ea13d",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/launch-context-attempt2.diff",
+        "bytes": 3805,
+        "sha256": "3aae70701138c462954161c86e39b643c4482d0542d1002f90853883e98ea13d"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/review-input-pins.json",
+      "encoding": "exact copy",
+      "storedBytes": 1757,
+      "storedSha256": "d38ad02a9c41cf0676592925bc03c895f69f3059373249dc0be041d368e8acb3",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins.json",
+        "bytes": 1757,
+        "sha256": "d38ad02a9c41cf0676592925bc03c895f69f3059373249dc0be041d368e8acb3"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/review-input-pins-baseline-r2b.json",
+      "encoding": "exact copy",
+      "storedBytes": 2560,
+      "storedSha256": "bf2cb5858647561546aab0f2c0236f2f1b8dd094db00dda30b546836181f011b",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins-baseline-r2b.json",
+        "bytes": 2560,
+        "sha256": "bf2cb5858647561546aab0f2c0236f2f1b8dd094db00dda30b546836181f011b"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "protocol/review-input-pins-launch-attempt2.json",
+      "encoding": "exact copy",
+      "storedBytes": 2677,
+      "storedSha256": "40e76b65744a78a2c4215a629ca1c6408d739937b128bdbb86c27d0939acfdf1",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins-launch-attempt2.json",
+        "bytes": 2677,
+        "sha256": "40e76b65744a78a2c4215a629ca1c6408d739937b128bdbb86c27d0939acfdf1"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "first-attempt/logger.py",
+      "encoding": "exact copy",
+      "storedBytes": 5433,
+      "storedSha256": "d7d81a50efcad4883ad94d44165b5a8110e4888dca835be598cdac2d5a63096c",
+      "original": {
+        "source": "/tmp/run-can-reference-metadata-export-r2.py",
+        "bytes": 5433,
+        "sha256": "d7d81a50efcad4883ad94d44165b5a8110e4888dca835be598cdac2d5a63096c"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "first-attempt/native-status.json",
+      "encoding": "exact copy",
+      "storedBytes": 2035,
+      "storedSha256": "1472e2391a3acd48eab68dfcadde0c7fc50fa07ef43e6d7ccfcbed32be7d8dd6",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.status.json",
+        "bytes": 2035,
+        "sha256": "1472e2391a3acd48eab68dfcadde0c7fc50fa07ef43e6d7ccfcbed32be7d8dd6"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "first-attempt/native.txt",
+      "encoding": "exact copy",
+      "storedBytes": 204,
+      "storedSha256": "cb3911508d7e881fa9f5232d7dd155a08856ed8e5272b3bc92cb5d859e7b73a8",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.txt",
+        "bytes": 204,
+        "sha256": "cb3911508d7e881fa9f5232d7dd155a08856ed8e5272b3bc92cb5d859e7b73a8"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "first-attempt/closure.json",
+      "encoding": "exact copy",
+      "storedBytes": 1291,
+      "storedSha256": "bb63065f92979c7dd311b1e3cdc9488d7f355605c013268c0c0b752d81198aba",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/first-native-failure-closure.json",
+        "bytes": 1291,
+        "sha256": "bb63065f92979c7dd311b1e3cdc9488d7f355605c013268c0c0b752d81198aba"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "corrected-export/logger.py",
+      "encoding": "exact copy",
+      "storedBytes": 6236,
+      "storedSha256": "e118311d6fd7379104a536f62e2e433e6f6aff53c49cefc1efa4946cc6e572d6",
+      "original": {
+        "source": "/tmp/run-can-reference-metadata-export-r2-attempt2.py",
+        "bytes": 6236,
+        "sha256": "e118311d6fd7379104a536f62e2e433e6f6aff53c49cefc1efa4946cc6e572d6"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "corrected-export/native-status.json",
+      "encoding": "exact copy",
+      "storedBytes": 2793,
+      "storedSha256": "c429afbf36433289ec345fc9c28f69c328425950060b3a22159e1436532f3d2f",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.status.json",
+        "bytes": 2793,
+        "sha256": "c429afbf36433289ec345fc9c28f69c328425950060b3a22159e1436532f3d2f"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "corrected-export/native.txt",
+      "encoding": "exact copy",
+      "storedBytes": 821,
+      "storedSha256": "541d80fdbc4e3d46c1783fada569a00a2cd341305221b91af951ca6aea2df437",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.txt",
+        "bytes": 821,
+        "sha256": "541d80fdbc4e3d46c1783fada569a00a2cd341305221b91af951ca6aea2df437"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "postcheck/checker-r2b.py",
+      "encoding": "exact copy",
+      "storedBytes": 27462,
+      "storedSha256": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/postcheck-source.py",
+        "bytes": 27462,
+        "sha256": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "postcheck/completion.json.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 291869,
+      "storedSha256": "fad7b5357486270eb61255c88bbd4fc0e4c2b4f9e053eea3afead1271ec60753",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/completion.json",
+        "bytes": 3311066,
+        "sha256": "ff582c1137802585d0fdeec7862e97936e119b77f7f1976cbb60c0f5160f644b"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "postcheck/metadata-inspection.json",
+      "encoding": "exact copy",
+      "storedBytes": 4589,
+      "storedSha256": "d38aae324774d28c52fa8ab2329fe18a7235f128faa5e657cc514c6ad41d67d2",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/metadata-inspection.json",
+        "bytes": 4589,
+        "sha256": "d38aae324774d28c52fa8ab2329fe18a7235f128faa5e657cc514c6ad41d67d2"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "postcheck/referenceFK.raw.json",
+      "encoding": "exact copy",
+      "storedBytes": 2045,
+      "storedSha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/referenceFK.raw.json",
+        "bytes": 2045,
+        "sha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "generated/metadata-motion-26609cea.js.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 39242,
+      "storedSha256": "629121ca10d3e3f566f8a7aeadcdc9b4951a924af03a8af5b3caea794a603f55",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+        "bytes": 163450,
+        "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "generated/kit-15aec183.json.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 97891,
+      "storedSha256": "8e7370b278f97856a46dc379e306eeb092db616015dfa8569f737a35b627a668",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/kit.json",
+        "bytes": 426849,
+        "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/preflight.json.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 162136,
+      "storedSha256": "46835daada85deac4c2430cec02b090d02ecb475acf4143e86fb4110d8c936dd",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/preflight.json",
+        "bytes": 446899,
+        "sha256": "949e7e9a3a571c030fd7fdace9f37ee5a88dd0577f6caf7d1111fbbdc3374e3c"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/receipt-coverage.json",
+      "encoding": "exact copy",
+      "storedBytes": 3020,
+      "storedSha256": "7b80b06f3f61a955b689f23d7c05f5d8dec7af747f00687924771875239226f9",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/receipt-coverage.json",
+        "bytes": 3020,
+        "sha256": "7b80b06f3f61a955b689f23d7c05f5d8dec7af747f00687924771875239226f9"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/dependency-manifest.json.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 9096,
+      "storedSha256": "2ac2dab8b56cf9044e8a16f7704b3938b397c16ffe0d7305913b53452296fcae",
+      "original": {
+        "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/dependencies/manifest.json",
+        "bytes": 32685,
+        "sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/ORIGINAL-PREPARED-README.md",
+      "encoding": "exact copy",
+      "storedBytes": 8980,
+      "storedSha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/README.md",
+        "bytes": 8980,
+        "sha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/source-pins-r2.json",
+      "encoding": "exact copy",
+      "storedBytes": 5756,
+      "storedSha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/source-pins.json",
+        "bytes": 5756,
+        "sha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/generator-a80e157e.py.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 23971,
+      "storedSha256": "9a48f3d486e3e1401f25e9a03caafa0bb5f4afd4422951118831d9c7fc9ea8d5",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py",
+        "bytes": 74738,
+        "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/runtime-fdca2d7f.js.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 14303,
+      "storedSha256": "1a886187f20072df95aefc840d731f7ecf57aff38fe454316830ca04e6c424ba",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js",
+        "bytes": 40552,
+        "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/normalizer-89884868.js.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 5406,
+      "storedSha256": "8f290f995675c7c0ab89e21e153c7bab49396a3c4d962c302062188ecbeee2ba",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js",
+        "bytes": 14091,
+        "sha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/generator.diff",
+      "encoding": "exact copy",
+      "storedBytes": 5389,
+      "storedSha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/generator.diff",
+        "bytes": 5389,
+        "sha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/runtime.diff",
+      "encoding": "exact copy",
+      "storedBytes": 11067,
+      "storedSha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/runtime.diff",
+        "bytes": 11067,
+        "sha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/schema.diff",
+      "encoding": "exact copy",
+      "storedBytes": 6123,
+      "storedSha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/schema.diff",
+        "bytes": 6123,
+        "sha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/ORIGINAL-PROTOCOL.md",
+      "encoding": "exact copy",
+      "storedBytes": 5974,
+      "storedSha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md",
+        "bytes": 5974,
+        "sha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/read-authored-rest.py",
+      "encoding": "exact copy",
+      "storedBytes": 9253,
+      "storedSha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py",
+        "bytes": 9253,
+        "sha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/read-runtime-rest.mjs",
+      "encoding": "exact copy",
+      "storedBytes": 4365,
+      "storedSha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs",
+        "bytes": 4365,
+        "sha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/compare-rest.py",
+      "encoding": "exact copy",
+      "storedBytes": 2923,
+      "storedSha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py",
+        "bytes": 2923,
+        "sha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/root-observed-closure.json",
+      "encoding": "exact copy",
+      "storedBytes": 5548,
+      "storedSha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/root-observed-closure.json",
+        "bytes": 5548,
+        "sha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/authored-rest.json.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 3536,
+      "storedSha256": "b1c2eb1071a936c45477dc7acea9ee7acd0b02c8710c7cce4ea482cfcea6f408",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json",
+        "bytes": 20032,
+        "sha256": "8271f88eac2a09f1dca1283f1c188856ca258646bbe4891c3d01a263d6677db7"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/runtime-rest.json.gz",
+      "encoding": "gzip lossless mtime=0",
+      "storedBytes": 12993,
+      "storedSha256": "b3af1657341ee76656a94e23999702e220e86d54a5e7a3bc1246a2df26449b7e",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json",
+        "bytes": 51959,
+        "sha256": "7ab2cf08dcbc349b9a462fa56b11075551d9cc2dcfad588559a9a4a623b057b0"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "rest-context/rest-comparison.json",
+      "encoding": "exact copy",
+      "storedBytes": 16388,
+      "storedSha256": "cb4abc18082690cb3256ef5fc37ad0e31c31c17c88a5268a04adcc9768110759",
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/results/rest-comparison.json",
+        "bytes": 16388,
+        "sha256": "cb4abc18082690cb3256ef5fc37ad0e31c31c17c88a5268a04adcc9768110759"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "collect.py",
+      "encoding": "exact copy",
+      "storedBytes": 20864,
+      "storedSha256": "7474daa6050e89ea2c13e1254f25948a8658582dc0c7496062c62a0cee0cae51",
+      "original": {
+        "source": "/tmp/collect-can-reference-metadata-qa-r1.py",
+        "bytes": 20864,
+        "sha256": "7474daa6050e89ea2c13e1254f25948a8658582dc0c7496062c62a0cee0cae51"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    }
+  ],
+  "sharedReferences": [
+    {
+      "path": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "storedBytes": 38775,
+      "storedSha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "decodedBytes": 161390,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "verifiedStoredAndDecoded": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "storedBytes": 23684,
+      "storedSha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "decodedBytes": 85533,
+      "decodedSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "verifiedStoredAndDecoded": true
+    },
+    {
+      "path": "../drink-can-terminal-owner-selected-2026-11-28/source/runtime-7936-drink-can.js.gz",
+      "storedBytes": 13194,
+      "storedSha256": "3e6cd5538423958511ca68a9b5db9d10a6046b151ad44c254df098ed6f0cf02e",
+      "decodedBytes": 36856,
+      "decodedSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+      "verifiedStoredAndDecoded": true
+    },
+    {
+      "path": "../drink-can-terminal-owner-selected-2026-11-28/provenance/selection.json",
+      "storedBytes": 987,
+      "storedSha256": "5dc64cb51b4f523703c07fb8922701ec0854db25e2dde97ab19a4ddc37408161",
+      "decodedBytes": 987,
+      "decodedSha256": "5dc64cb51b4f523703c07fb8922701ec0854db25e2dde97ab19a4ddc37408161",
+      "verifiedStoredAndDecoded": true
+    }
+  ],
+  "authoredEvidenceFiles": [
+    "README.md",
+    "peer-audit.json",
+    "EXTERNALS.json"
+  ],
+  "inputPinsBeforeAndAfter": {
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/PROTOCOL.md": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/PROTOCOL.md",
+      "bytes": 8575,
+      "sha256": "85e2afa88e0ec144808742bc23cce6aaaa5cdeb64bfd9ce1367699c2840772cc"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/BASELINE-CHECKER-ADDENDUM.md": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/BASELINE-CHECKER-ADDENDUM.md",
+      "bytes": 1349,
+      "sha256": "e2ca058e5e084ec95fc40549595ec0f6e922a2b019502cc263df18bcd6d733c1"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/LAUNCH-CONTEXT-ATTEMPT2.md": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/LAUNCH-CONTEXT-ATTEMPT2.md",
+      "bytes": 2431,
+      "sha256": "0482f13ca6cf7d9fd971742d839d26b5531c5922d69afbe97d20d3c105088b81"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/postchecker-baseline-r2b.diff": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/postchecker-baseline-r2b.diff",
+      "bytes": 919,
+      "sha256": "b535354a3bc1c13b6bc03e5e66f20548bbe569273ce530fa9273efca1ef93bf3"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/launch-context-attempt2.diff": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/launch-context-attempt2.diff",
+      "bytes": 3805,
+      "sha256": "3aae70701138c462954161c86e39b643c4482d0542d1002f90853883e98ea13d"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins.json",
+      "bytes": 1757,
+      "sha256": "d38ad02a9c41cf0676592925bc03c895f69f3059373249dc0be041d368e8acb3"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins-baseline-r2b.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins-baseline-r2b.json",
+      "bytes": 2560,
+      "sha256": "bf2cb5858647561546aab0f2c0236f2f1b8dd094db00dda30b546836181f011b"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins-launch-attempt2.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins-launch-attempt2.json",
+      "bytes": 2677,
+      "sha256": "40e76b65744a78a2c4215a629ca1c6408d739937b128bdbb86c27d0939acfdf1"
+    },
+    "/tmp/run-can-reference-metadata-export-r2.py": {
+      "path": "/tmp/run-can-reference-metadata-export-r2.py",
+      "bytes": 5433,
+      "sha256": "d7d81a50efcad4883ad94d44165b5a8110e4888dca835be598cdac2d5a63096c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.status.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.status.json",
+      "bytes": 2035,
+      "sha256": "1472e2391a3acd48eab68dfcadde0c7fc50fa07ef43e6d7ccfcbed32be7d8dd6"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.txt": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native.txt",
+      "bytes": 204,
+      "sha256": "cb3911508d7e881fa9f5232d7dd155a08856ed8e5272b3bc92cb5d859e7b73a8"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/first-native-failure-closure.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/first-native-failure-closure.json",
+      "bytes": 1291,
+      "sha256": "bb63065f92979c7dd311b1e3cdc9488d7f355605c013268c0c0b752d81198aba"
+    },
+    "/tmp/run-can-reference-metadata-export-r2-attempt2.py": {
+      "path": "/tmp/run-can-reference-metadata-export-r2-attempt2.py",
+      "bytes": 6236,
+      "sha256": "e118311d6fd7379104a536f62e2e433e6f6aff53c49cefc1efa4946cc6e572d6"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.status.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.status.json",
+      "bytes": 2793,
+      "sha256": "c429afbf36433289ec345fc9c28f69c328425950060b3a22159e1436532f3d2f"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.txt": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.txt",
+      "bytes": 821,
+      "sha256": "541d80fdbc4e3d46c1783fada569a00a2cd341305221b91af951ca6aea2df437"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/postcheck-source.py": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/postcheck-source.py",
+      "bytes": 27462,
+      "sha256": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/completion.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/completion.json",
+      "bytes": 3311066,
+      "sha256": "ff582c1137802585d0fdeec7862e97936e119b77f7f1976cbb60c0f5160f644b"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/metadata-inspection.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/metadata-inspection.json",
+      "bytes": 4589,
+      "sha256": "d38aae324774d28c52fa8ab2329fe18a7235f128faa5e657cc514c6ad41d67d2"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/referenceFK.raw.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/referenceFK.raw.json",
+      "bytes": 2045,
+      "sha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 163450,
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/kit.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/preflight.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/preflight.json",
+      "bytes": 446899,
+      "sha256": "949e7e9a3a571c030fd7fdace9f37ee5a88dd0577f6caf7d1111fbbdc3374e3c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/receipt-coverage.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/receipt-coverage.json",
+      "bytes": 3020,
+      "sha256": "7b80b06f3f61a955b689f23d7c05f5d8dec7af747f00687924771875239226f9"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/dependencies/manifest.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/dependencies/manifest.json",
+      "bytes": 32685,
+      "sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e"
+    },
+    "/tmp/can-reference-fk-source-r2/README.md": {
+      "path": "/tmp/can-reference-fk-source-r2/README.md",
+      "bytes": 8980,
+      "sha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac"
+    },
+    "/tmp/can-reference-fk-source-r2/source-pins.json": {
+      "path": "/tmp/can-reference-fk-source-r2/source-pins.json",
+      "bytes": 5756,
+      "sha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f"
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py": {
+      "path": "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py",
+      "bytes": 74738,
+      "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9"
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js": {
+      "path": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js",
+      "bytes": 40552,
+      "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js": {
+      "path": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js",
+      "bytes": 14091,
+      "sha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1"
+    },
+    "/tmp/can-reference-fk-source-r2/generator.diff": {
+      "path": "/tmp/can-reference-fk-source-r2/generator.diff",
+      "bytes": 5389,
+      "sha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87"
+    },
+    "/tmp/can-reference-fk-source-r2/runtime.diff": {
+      "path": "/tmp/can-reference-fk-source-r2/runtime.diff",
+      "bytes": 11067,
+      "sha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189"
+    },
+    "/tmp/can-reference-fk-source-r2/schema.diff": {
+      "path": "/tmp/can-reference-fk-source-r2/schema.diff",
+      "bytes": 6123,
+      "sha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md",
+      "bytes": 5974,
+      "sha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py",
+      "bytes": 9253,
+      "sha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs",
+      "bytes": 4365,
+      "sha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py",
+      "bytes": 2923,
+      "sha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/root-observed-closure.json": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/root-observed-closure.json",
+      "bytes": 5548,
+      "sha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json",
+      "bytes": 20032,
+      "sha256": "8271f88eac2a09f1dca1283f1c188856ca258646bbe4891c3d01a263d6677db7"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json",
+      "bytes": 51959,
+      "sha256": "7ab2cf08dcbc349b9a462fa56b11075551d9cc2dcfad588559a9a4a623b057b0"
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/results/rest-comparison.json": {
+      "path": "/tmp/can-reference-fk-source-r2/measurement/results/rest-comparison.json",
+      "bytes": 16388,
+      "sha256": "cb4abc18082690cb3256ef5fc37ad0e31c31c17c88a5268a04adcc9768110759"
+    },
+    "/tmp/collect-can-reference-metadata-qa-r1.py": {
+      "path": "/tmp/collect-can-reference-metadata-qa-r1.py",
+      "bytes": 20864,
+      "sha256": "7474daa6050e89ea2c13e1254f25948a8658582dc0c7496062c62a0cee0cae51"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/body.glb": {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "5d00500a1fe87e0cc228dc55c53c574c22e9761bbee8bdcb90c8627f823f9c50"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/body.glb": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "525b9b408d46ce61b9f1fe6a8032db6a5a0cc3078d36ee818b7e53f0a40a53ec"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388468,
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388686,
+      "sha256": "5d8c49185270c030924c9ac94e199a6f54341ac5fe9a15318c840d225be86f5d"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/projected-motion.js": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/metadata-postcheck-r2/projected-motion.js",
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json": {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    },
+    "/tmp/can-reference-metadata-bake-postcheck-r2.py": {
+      "path": "/tmp/can-reference-metadata-bake-postcheck-r2.py",
+      "bytes": 27228,
+      "sha256": "0c00e1f7654422ba9684feb3843c13e801c54fdf8f6eb4c224c55847cbb16f30"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/animation-principles.baseline.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": {
+      "path": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    }
+  },
+  "allOriginalInputsStableThroughCuration": true,
+  "historicalUnrunDocsPreservedVerbatim": true,
+  "curationLimits": [
+    "No checker, Town/runtime/normalizer import, actor replay, Blender read/bake, tests, audit, renderer or publication was performed by this curation.",
+    "The first effective-child-cwd/PWD cause remains unproven; only its retained failure and corrected launch context are observed.",
+    "Metadata-only identity is not source-FK, legacy, invalid-schema, contacts, full motion or visual acceptance."
+  ]
+}

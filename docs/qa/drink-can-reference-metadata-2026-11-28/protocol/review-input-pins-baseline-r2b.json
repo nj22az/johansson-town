@@ -1,0 +1,46 @@
+{
+  "status": "NARROW_BASELINE_CHECKER_REVISION_PREPARED_UNRUN",
+  "onlyChange": "Directly pin the three actual baseline files before output identity checks; preserve original checker and all reviewed inputs.",
+  "files": {
+    "/tmp/can-reference-metadata-bake-postcheck-r2.py": {
+      "bytes": 27228,
+      "sha256": "0c00e1f7654422ba9684feb3843c13e801c54fdf8f6eb4c224c55847cbb16f30"
+    },
+    "/tmp/can-reference-metadata-bake-postcheck-r2b.py": {
+      "bytes": 27462,
+      "sha256": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/postchecker-baseline-r2b.diff": {
+      "bytes": 919,
+      "sha256": "b535354a3bc1c13b6bc03e5e66f20548bbe569273ce530fa9273efca1ef93bf3"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/BASELINE-CHECKER-ADDENDUM.md": {
+      "bytes": 1349,
+      "sha256": "e2ca058e5e084ec95fc40549595ec0f6e922a2b019502cc263df18bcd6d733c1"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/preflight.json": {
+      "bytes": 446899,
+      "sha256": "949e7e9a3a571c030fd7fdace9f37ee5a88dd0577f6caf7d1111fbbdc3374e3c"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/receipt-coverage.json": {
+      "bytes": 3020,
+      "sha256": "7b80b06f3f61a955b689f23d7c05f5d8dec7af747f00687924771875239226f9"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/PROTOCOL.md": {
+      "bytes": 8575,
+      "sha256": "85e2afa88e0ec144808742bc23cce6aaaa5cdeb64bfd9ce1367699c2840772cc"
+    },
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/review-input-pins.json": {
+      "bytes": 1757,
+      "sha256": "d38ad02a9c41cf0676592925bc03c895f69f3059373249dc0be041d368e8acb3"
+    }
+  },
+  "threeActualBaselinePins": {
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+  },
+  "oldCheckerPreserved": true,
+  "preflightAndCoverageUnchanged": true,
+  "noBakeCheckerExecutionCandidateParseImportRuntimeOrTest": true
+}

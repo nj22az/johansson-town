@@ -1,0 +1,56 @@
+{
+  "status": "ORIGINAL_1021_RECEIPT_PLUS_EXACT_NAMED_OVERLAYS_VERIFIED_NO_CANDIDATE_EXECUTION",
+  "receipt": "/tmp/can-fk-stage-identity-unmodified-r1/fk-source-identity.json",
+  "receiptSha256": "57192384b455680efc90713aa9b8a43f53a5404a010d5f9c96996575a56bc7e5",
+  "originalSnapshotRoot": "/tmp/can-fk-stage-identity-unmodified-r1/input-site/johansson-town",
+  "originalDeclaredFiles": 1021,
+  "allOriginalSnapshotBytesVerified": true,
+  "sourceInventoryExtraVerifyExplicit": "tests/drink-can.verify.json",
+  "overlays": {
+    "src/avatars/drink-can.js": {
+      "originalReceiptSha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159",
+      "selectedBaseSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+      "candidateInputSha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+    },
+    "src/avatars/motion.js": {
+      "originalReceiptSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "selectedBaseSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "candidateInputSha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1"
+    },
+    "src/avatars/motions/drink-can.js": {
+      "originalReceiptSha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "selectedBaseSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "candidateInputSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    "tools/blender/drink-can.py": {
+      "originalReceiptSha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+      "selectedBaseSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+      "candidateInputSha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9"
+    }
+  },
+  "verifyBaselineSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "additionalProtectedInputs": {
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+    "/tmp/can-fk-stage-identity-unmodified-r1/fk-source-identity.json": "57192384b455680efc90713aa9b8a43f53a5404a010d5f9c96996575a56bc7e5"
+  },
+  "preflightSha256": "949e7e9a3a571c030fd7fdace9f37ee5a88dd0577f6caf7d1111fbbdc3374e3c",
+  "relevantInheritedEnvironment": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "BLENDER_USER_CONFIG": null,
+    "BLENDER_SYSTEM_SCRIPTS": null,
+    "PYTHONPATH": null,
+    "NODE_OPTIONS": null,
+    "UV_THREADPOOL_SIZE": null
+  },
+  "explicitFutureEnvironment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOWN_CHROMIUM_PATH": "/usr/bin/chromium"
+  },
+  "noCandidateParseImportBakeRuntimeOrTest": true,
+  "checkerSha256": "d455fa03896c984bad0e6169b9877ec617d3b2144cc47ecc3b93c40d5265f682"
+}

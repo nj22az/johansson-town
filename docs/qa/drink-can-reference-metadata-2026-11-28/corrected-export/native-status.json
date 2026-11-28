@@ -1,0 +1,65 @@
+{
+  "exit_code": 0,
+  "cwd": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+  "argv": [
+    "/usr/bin/blender",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "tools/blender/drink-can.py",
+    "--",
+    "--root",
+    ".",
+    "--name",
+    "Johansson",
+    "--out",
+    "output/drink-can-native"
+  ],
+  "environment": {
+    "PATH": "/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "PWD": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "BLENDER_USER_CONFIG": null,
+    "BLENDER_SYSTEM_SCRIPTS": null,
+    "PYTHONPATH": null,
+    "NODE_OPTIONS": null,
+    "UV_THREADPOOL_SIZE": null,
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOWN_CHROMIUM_PATH": "/usr/bin/chromium"
+  },
+  "launchContext": {
+    "loggerActualCwd": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+    "loggerInheritedPWD": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+    "requestedTownCwd": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+    "childRequestedCwd": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+    "childPWD": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town",
+    "childPWDSynchronized": false
+  },
+  "pid": 111309,
+  "startedUTC": "2026-11-28T15:00:05.229160+00:00",
+  "closedUTC": "2026-11-28T15:00:29.965659+00:00",
+  "log": "/workspace/johansson-checks/can-reference-metadata-bake-r2/logs/candidate-native-attempt2.txt",
+  "logSha256": "541d80fdbc4e3d46c1783fada569a00a2cd341305221b91af951ca6aea2df437",
+  "loggerSha256": "e118311d6fd7379104a536f62e2e433e6f6aff53c49cefc1efa4946cc6e572d6",
+  "inputPinsBefore": {
+    "checked": 3480,
+    "mismatches": [],
+    "allStable": true,
+    "generatedMAndVerifyExcludedAfter": false
+  },
+  "nonOutputPinsAfter": {
+    "checked": 3478,
+    "mismatches": [],
+    "allStable": true,
+    "generatedMAndVerifyExcludedAfter": true,
+    "loggerSourceStable": true
+  },
+  "normalCommandOnlyNoSourceTransformCacheOrSheet": true
+}

@@ -1,0 +1,89 @@
+{
+  "status": "SAVED_DATA_IDENTITY_AUDIT_ONLY_NO_EXECUTION",
+  "storedCheckerStatus": "METADATA_NATIVE_IDENTITY_PASS_PENDING_RUNTIME_GATES",
+  "storedPassingChecks": 12537,
+  "independentlyRehashedCompletionPins": 3484,
+  "newMotion": {
+    "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+    "bytes": 163450,
+    "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+  },
+  "oldMotion": {
+    "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+    "bytes": 161390,
+    "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+  },
+  "independentWholeFileRemoval": {
+    "span": [
+      161349,
+      163409
+    ],
+    "removedBytes": 2060,
+    "exactAddedMemberBytes": true,
+    "wholeProjectedJSEqualsClosedSelected": true,
+    "newMetadataEqualsRawInspectionAndActualAuthoredRest": true
+  },
+  "verifyByteExact": {
+    "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/drink-can.verify.json",
+    "bytes": 85533,
+    "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+  },
+  "kitByteExact": {
+    "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/kit.json",
+    "bytes": 426849,
+    "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+  },
+  "independentGLBIdentity": {
+    "onlyTwoChangedJSONValues": [
+      {
+        "path": [
+          "materials",
+          0,
+          "extras",
+          "garment",
+          "texture",
+          "uuid"
+        ],
+        "before": "630dd322-4b36-4188-8905-a29f397862af",
+        "after": "9246c1bf-eeb1-4e16-a9c2-14a10116e994"
+      },
+      {
+        "path": [
+          "materials",
+          0,
+          "extras",
+          "garment",
+          "texture",
+          "image"
+        ],
+        "before": "2551b0ea-7def-4d28-a894-96a8fd3327bf",
+        "after": "8ffabad8-21cd-4245-87a4-e7b3197c2b06"
+      }
+    ],
+    "allOtherJSONLiteralBytesExact": true,
+    "allNonJSONChunksExact": true,
+    "binBytes": 12065420,
+    "binSha256": "eeda1f13b3d6a05cc28d68eb8669a40cfac29463fc3a1ada94f1850885cffecd",
+    "old": {
+      "path": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "5d00500a1fe87e0cc228dc55c53c574c22e9761bbee8bdcb90c8627f823f9c50"
+    },
+    "new": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "525b9b408d46ce61b9f1fe6a8032db6a5a0cc3078d36ee818b7e53f0a40a53ec"
+    }
+  },
+  "rootReportedSessions": {
+    "failedNativeLogger": 53391,
+    "correctedNativeLogger": 31679,
+    "postchecker": 74141
+  },
+  "sessionAttribution": "Coordinator-reported tool sessions, cross-checked against saved process/status/completion files; curator did not observe or rerun those processes.",
+  "limits": [
+    "No checker, Town/runtime/normalizer import, actor replay, Blender read/bake, tests, audit, renderer or publication was performed by this curation.",
+    "The first effective-child-cwd/PWD cause remains unproven; only its retained failure and corrected launch context are observed.",
+    "Metadata-only identity is not source-FK, legacy, invalid-schema, contacts, full motion or visual acceptance."
+  ]
+}
