@@ -1,0 +1,15 @@
+{
+  "surface-native-first-approach-v09-runtime.mjs": "8120dc3665c8a2e64edb697e480db44ca7cd376dce23f8a0b1cf2b00039c05f8",
+  "surface-preparation-transfer-v09-runtime.mjs": "434f6e1c45b186c71a2259e9ac17c2b906c0ef806856236dd695fc1f53ac4419",
+  "surface-foot-material-first-approach-v09-runtime.mjs": "846d2834eded1f6b3fc1a8abb4e42148b075ee701561629463645a81f9aa753c",
+  "animate-first-approach-v09-runtime.mjs": "86339beccadc6fa79536047a39926405db7f98f897cc031e6476a8a11e02200a",
+  "actors-first-approach-v09-runtime.mjs": "1f3343a50282ae105e34bd485eaa5060e3ca4acda36354c9a543aadd6662956e",
+  "ferry-player-first-approach-v09-runtime.mjs": "74465f0c8b686d9afd39749133217dc5348ae2f8ef7c6c027aa8140f24e9f326",
+  "surface-first-approach-clock-v09-runtime.mjs": "cdf0502f8f973073d60c0c2df235256fda735c9b0cf55584e1409d451f1c885c",
+  "surface-first-approach-v09-runtime.mjs": "9dbe403b3859e19426613253d133551039b9cae08528cf1f106edb665df61083",
+  "surface-first-approach-body-v09-runtime.mjs": "de63721f3d4c76376af5f5578010ae4cd7c41f5cc8b6d1f0abd053ad52fda4eb",
+  "checkpoint01-to-02.patch": "9564f5bfade0c7d0350b1dffb3e7bb698b993a11697d8f1e837158d06d1c7e91",
+  "v08-to-v09-core.patch": "00be767f5759d6a2487168ae28b2c451301b182296bbfc58fcbf0b64b3ea9c5f",
+  "source-provenance-and-links.json": "90ac758a276a1623acb78e71c30bfa31a7ec1b69c654d2e4116e98f20fc01ed7",
+  "SOURCE-NOTES.md": "678aabfc39abe48aaf519b64aa8863cacd0d4ad0df9ac481064a9bcfcf5e8a23"
+}

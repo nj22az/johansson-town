@@ -1,0 +1,24 @@
+{
+  "entry": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v09b.mjs",
+  "conservativeRegexStaticModules": 245,
+  "unresolved": [],
+  "queryImports": [
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/physics.js",
+      "specifier": "./src/world/layout.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/world/layout.js"
+    },
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/src/people/room-walk.js",
+      "specifier": "./navmesh.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js"
+    },
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js",
+      "specifier": "../world/layout.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/world/layout.js"
+    }
+  ],
+  "graphPhysicalInputs": 269,
+  "literalDynamicTargets": "V08 superset retained and literal import() recursively traversed"
+}

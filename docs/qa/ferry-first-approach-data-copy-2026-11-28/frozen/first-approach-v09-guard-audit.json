@@ -1,0 +1,39 @@
+{
+  "scope": "10 selected original guards unchanged and applied across real prep/moving; not all original full-ferry assertions",
+  "originalDriverSha256": "c0e00ef6378dc8115482a96c2e13d29560a57544a491df3c9c8e34a786319c4d",
+  "entrySha256": "db01d4471ea47c0a6d541d5dd0aca15ba9d3fbd7f0b4402cf8886f8704898e6c",
+  "selectedOriginalGuardCalls": [
+    "assert.ok(dv<=limit+1e-5,'unchanged world-hip velocity-step bound frame'+frame+' '+dv+' '+JSON.stringify(body.surfaceContact)+' previous '+JSON.stringify(lastContact))",
+    "assert.ok(gap.L>=-1e-4&&gap.R>=-1e-4,'actual skinned shoe/solid contact frame'+frame+' '+JSON.stringify(gap))",
+    "assert.ok(Math.min(gap.L,gap.R)<.004,'actual supporting shoe frame'+frame+' '+JSON.stringify(gap))",
+    "assert.ok(up.distanceTo(new THREE.Vector3(0,1,0))<1e-12,'capsule stays upright')",
+    "assert.ok(Math.abs(l-lengthsAtRest[side][i])<1e-8,'unchanged anatomical length')",
+    "assert.ok(upper.angleTo(lower)<Math.PI*.85,'anatomical knee')",
+    "assert.ok(bend.dot(fwd)>=-1e-7,'knee forward frame'+frame)",
+    "assert.ok(rad<.3,'no flip')",
+    "assert.ok(rad<=.12,'unchanged quiet .12 bound '+b.name+' frame'+frame+' rad'+rad+' '+JSON.stringify(diagnostic)+' previous '+JSON.stringify(lastContact))",
+    "assert.deepEqual(b.scale.toArray(),[1,1,1],'no bone stretch')"
+  ],
+  "missingOrChanged": [],
+  "additionalReadinessConditions": [
+    "actual42-row prep and atomic installation",
+    "single fixed e/A/B pre-min body action; full raw/native/body horizon audit; solved rows stop at first full-guard failure",
+    "independent actual staticframes and native/body/localQ/knee conformance",
+    "both complete first flights, zero raw repairs, actual contact lineage",
+    "actual-history R launch and actual-terminal stopped-tail admission",
+    "real retained queue plus42 actual stopped rows; whole ferry donefalse"
+  ],
+  "passive": "guard formulas are unchanged; failures accumulate with firstsnapshot and all bounded rows, finalassertfails. This doesnot replace or weaken originalprefix.",
+  "selectedOriginalGuardCallCounts": {
+    "assert.ok(dv<=limit+1e-5,'unchanged world-hip velocity-step bound frame'+frame+' '+dv+' '+JSON.stringify(body.surfaceContact)+' previous '+JSON.stringify(lastContact))": 2,
+    "assert.ok(gap.L>=-1e-4&&gap.R>=-1e-4,'actual skinned shoe/solid contact frame'+frame+' '+JSON.stringify(gap))": 2,
+    "assert.ok(Math.min(gap.L,gap.R)<.004,'actual supporting shoe frame'+frame+' '+JSON.stringify(gap))": 2,
+    "assert.ok(up.distanceTo(new THREE.Vector3(0,1,0))<1e-12,'capsule stays upright')": 2,
+    "assert.ok(Math.abs(l-lengthsAtRest[side][i])<1e-8,'unchanged anatomical length')": 2,
+    "assert.ok(upper.angleTo(lower)<Math.PI*.85,'anatomical knee')": 2,
+    "assert.ok(bend.dot(fwd)>=-1e-7,'knee forward frame'+frame)": 2,
+    "assert.ok(rad<.3,'no flip')": 2,
+    "assert.ok(rad<=.12,'unchanged quiet .12 bound '+b.name+' frame'+frame+' rad'+rad+' '+JSON.stringify(diagnostic)+' previous '+JSON.stringify(lastContact))": 2,
+    "assert.deepEqual(b.scale.toArray(),[1,1,1],'no bone stretch')": 2
+  }
+}

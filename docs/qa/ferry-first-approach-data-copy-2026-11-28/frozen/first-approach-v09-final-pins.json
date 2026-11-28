@@ -1,0 +1,21 @@
+{
+  "probe-stationary-to-first-approach-v09b.mjs": "db01d4471ea47c0a6d541d5dd0aca15ba9d3fbd7f0b4402cf8886f8704898e6c",
+  "run-first-approach-v09.py": "54c55db5ba96077c844f67a64faba9b77a876b1ef3d1d761f24c1ec70093816c",
+  "first-approach-v09-graph.json": "9b5e84d8bf3097cfad6408c5ae8d04a60fb47ea17b896c3892b858e1bae6e754",
+  "first-approach-v09-core-pins.json": "341106bf38f6fe508ab9d565156e7f6a5c1fef8324182de959df937f166a16a0",
+  "first-approach-v09-guard-audit.json": "cd0ba61a82517005dc8afa00099f2f62d500d49ea7669b7ef27b078e4c055fc7",
+  "first-approach-v09-source-provenance.json": "b86d82f03bc7f96c71364d5ccb0d8cc6853595a0d68e096887d9a0ab7ca34bb3",
+  "first-approach-v09-static-import-coverage.json": "41c18d46a89bc7e6aa3f174efd677b34ddedb51e57badb836c9422ee012871f3",
+  "FIRST-APPROACH-V09-PROTOCOL.md": "4d4a6c5f90b88e5ff4c9cd3414d29da107649cd1662e28a4bc68f17cff08a035",
+  "freeze-first-approach-v09.py": "bddc412d5cb24930823b45476c7cea0d0b3a5e78264790a91f9981af4b7708aa",
+  "first-approach-v09-harness.patch": "31900059781042c238b531e1fb1277faadf3ea8cd9c7efc9d7deee91a176f69c",
+  "first-approach-v09-harness-provenance.json": "d50ae8a7b5eda6cb2c0a486524cd3fbb0f1cb4f6f429744471acca77ec48b350",
+  "first-approach-v09-harness-pins.json": "ac377ce560d272b4b449bf876845573f4ebfd260b84ad1686290eaa52be2cb19",
+  "probe-stationary-to-first-approach-v09a.mjs": "b1588d80dd5980ac9daafbecdc9eed89cc0366c64e8e19765a09aeb2da3d10bc",
+  "first-approach-v09a-harness.patch": "2014be70f9a66107cd8b114a373d462f3f64d0af4b4ebb8fbbacf8a65957216c",
+  "first-approach-v09a-harness-provenance.json": "b20c52fb5192711e8cc1ae93b944564c0da167f69e9fa35cad944d13da7f2186",
+  "first-approach-v09a-harness-pins.json": "b139df3b7d6135d4c6080a8a418435a844d7f20b22470d3e6544c338b67bcac7",
+  "first-approach-v09b-harness.patch": "d4e62795ebb61af90e52cc07b5850563a8b51d43c3ffe68d1bd21c293a9ba118",
+  "first-approach-v09b-harness-provenance.json": "9599d1b6ea9822b6ba1fd757d6292f12a22bea852a648fb100e0dc286a6a2637",
+  "first-approach-v09b-harness-pins.json": "1a3ef77aea3dfcdb8af93e88664aac15e67737cc0fb772ba6775965d51571184"
+}

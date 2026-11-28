@@ -1,0 +1,7 @@
+# V09 core checkpoint02: narrow source amendment only
+
+Checkpoint01 stays immutable. Exactly two source files changed: the body module now uses the original `Math.hypot(dx,dz)` then square for loadedDrop/min calculations while preserving direct dx²+dz² for interval roots; admission also checks the cached avatar root matrixWorld up-column for the declared upright/unit scope, without a getter or transform update. Full patch from V08 and small exact checkpoint01→02 delta are both retained. No arc, peak, phase, clock, P/D, contact, native filter, amplitude, budget or numeric guard changed.
+
+The explicitly disclosed checkpoint01 actual-spacing/nonuniform three-point jet and passive stored ordinaryReady clone remain unchanged and root/peer source-cleared. The existing actual timestamp additions are validated, both subtracted spacings and measured derivative arithmetic are recorded, and no tiny residual is zeroed. All ten V08 source/provenance pins and every checkpoint01 file remain exact.
+
+FULL raw/native/body horizon evidence is retained even after a body-domain or strict arithmetic refusal. SOLVED joint rows still stop at original verifyRows' first full-guard failure. Do not describe later joint solves as performed after rejection. No preflight or physical result is claimed. Only node --check parsed the two amended files; no module import, model/forecast/trial, Town write, generator or runtime build occurred. Final harness/graph/runner/protocol review is required before root authorizes any execution.

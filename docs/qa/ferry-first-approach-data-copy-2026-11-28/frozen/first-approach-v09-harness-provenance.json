@@ -1,0 +1,82 @@
+{
+  "kind": "V09 harness SOURCE-ONLY freeze; no model import, fitter/forecast execution or physical trial",
+  "baseline": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v08.mjs",
+  "baselineSHA256": "c1ab16dc59ed937f43fa372caab3fe1c14809b41e131fba6b43b28c6e0af38d0",
+  "candidate": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v09.mjs",
+  "candidateSHA256": "2a4ec0dbc00a29d313879b6f2ce155322f47ea9df6db0ac586f5aebf137c2490",
+  "patch": "/workspace/johansson-onsen-clearance/first-approach-v09-harness.patch",
+  "patchSHA256": "31900059781042c238b531e1fb1277faadf3ea8cd9c7efc9d7deee91a176f69c",
+  "syntaxOnly": {
+    "command": "node --check probe-stationary-to-first-approach-v09.mjs",
+    "exitCode": 0
+  },
+  "originalPrefixCharacters": 6334,
+  "originalPrefixExact": true,
+  "baselineAssertCallOccurrences": 254,
+  "candidateAssertCallOccurrences": 289,
+  "allExistingAssertCallTextOccurrencesRetained": true,
+  "missingExistingAssertions": [],
+  "originalTenGuardCalls": [
+    {
+      "call": "assert.ok(dv<=limit+1e-5,'unchanged world-hip velocity-step bound frame'+frame+' '+dv+' '+JSON.stringify(body.surfaceContact)+' previous '+JSON.stringify(lastContact))",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(gap.L>=-1e-4&&gap.R>=-1e-4,'actual skinned shoe/solid contact frame'+frame+' '+JSON.stringify(gap))",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(Math.min(gap.L,gap.R)<.004,'actual supporting shoe frame'+frame+' '+JSON.stringify(gap))",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(up.distanceTo(new THREE.Vector3(0,1,0))<1e-12,'capsule stays upright')",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(Math.abs(l-lengthsAtRest[side][i])<1e-8,'unchanged anatomical length')",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(upper.angleTo(lower)<Math.PI*.85,'anatomical knee')",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(bend.dot(fwd)>=-1e-7,'knee forward frame'+frame)",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(rad<.3,'no flip')",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.ok(rad<=.12,'unchanged quiet .12 bound '+b.name+' frame'+frame+' rad'+rad+' '+JSON.stringify(diagnostic)+' previous '+JSON.stringify(lastContact))",
+      "v08": 2,
+      "v09": 2
+    },
+    {
+      "call": "assert.deepEqual(b.scale.toArray(),[1,1,1],'no bone stretch')",
+      "v08": 2,
+      "v09": 2
+    }
+  ],
+  "explicitReferenceDelta": "V08 local expected wanted was nominal. V09 local expected wanted is independent nominal + stored verified frozen e-A*B; the existing wanted/min/hip assertions are retained, with additive separate nominalWanted, identical fixed offset and predicted/actual pelvis===wanted checks. This changes that conformance reference, not the ten original physical guard formulas.",
+  "addedAudit": "Stored FULL raw/native/body horizon, side-specific native hips, both unchanged authoring budget bounds and both reach roots; measured unsnapped entry jet/e/B; one least common A only; K/N same A/entry/B/budget without refit; actual side hips and body offset/min conformance; explicit first preflight refusal even when moving rows0. Full solved joint rows intentionally stop at original verifyRows first refusal.",
+  "limits": [
+    "source preparation and syntax only",
+    "no feasibility or physical acceptance claim",
+    "all V08 and core source files untouched"
+  ],
+  "coreCheckpointPins": {
+    "path": "/workspace/johansson-onsen-clearance/first-approach-v09-core-checkpoint-02/pins.json",
+    "sha256": "c47f22f51f62aa5fe3c9430949aa95a87c4bde8735cc76bca4cdf2e6d7207c2c"
+  }
+}

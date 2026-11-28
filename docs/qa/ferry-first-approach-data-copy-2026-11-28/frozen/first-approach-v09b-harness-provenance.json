@@ -1,0 +1,73 @@
+{
+  "kind": "V09b SOURCE-ONLY combined harness01 -> barriers plus successful-contact report compaction",
+  "baseline": "/workspace/johansson-onsen-clearance/first-approach-v09-harness-checkpoint-01/probe-stationary-to-first-approach-v09.mjs",
+  "baselineSHA256": "2a4ec0dbc00a29d313879b6f2ce155322f47ea9df6db0ac586f5aebf137c2490",
+  "preservedV09a": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v09a.mjs",
+  "preservedV09aSHA256": "b1588d80dd5980ac9daafbecdc9eed89cc0366c64e8e19765a09aeb2da3d10bc",
+  "candidate": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v09b.mjs",
+  "candidateSHA256": "db01d4471ea47c0a6d541d5dd0aca15ba9d3fbd7f0b4402cf8886f8704898e6c",
+  "patch": "/workspace/johansson-onsen-clearance/first-approach-v09b-harness.patch",
+  "patchSHA256": "d4e62795ebb61af90e52cc07b5850563a8b51d43c3ffe68d1bd21c293a9ba118",
+  "combinedScope": "Retain v09a first-failing-actual-frame barriers. ONLY after all unchanged live guards/current-frame capture and the no-violations barrier, replace successful snapshot.contact serialization with shallow copies omitting exactly the five NEW heavy audit paths listed below. Live diagnostics, api, legacy fields, per-row nominalWanted/bodyOffset/e/A/B, assertions, failure contacts and actual update exception snapshots remain unchanged/full.",
+  "omittedSuccessfulContactPaths": [
+    {
+      "omittedPath": "snapshot.contact.bodyAction",
+      "event": "after-consume-before-first-actor-update",
+      "auditKeys": [
+        "initialBodyAction"
+      ]
+    },
+    {
+      "omittedPath": "snapshot.contact.RActualHistoryAttempt.frozenBodyAction",
+      "event": "after-ACTUAL-R-history-confirmation",
+      "auditKeys": [
+        "actualRHistoryAttempt",
+        "frozenBodyAction"
+      ]
+    },
+    {
+      "omittedPath": "snapshot.contact.RActualConfirmation.frozenBodyAction",
+      "event": "after-ACTUAL-R-history-confirmation",
+      "auditKeys": [
+        "actualRConfirmation",
+        "frozenBodyAction"
+      ]
+    },
+    {
+      "omittedPath": "snapshot.contact.terminalContactAttempt.frozenBodyAction",
+      "event": "after-ACTUAL-R-terminal-contact",
+      "auditKeys": [
+        "actualTerminalContactAttempt",
+        "frozenBodyAction"
+      ]
+    },
+    {
+      "omittedPath": "snapshot.contact.terminalContactConfirmation.frozenBodyAction",
+      "event": "after-ACTUAL-R-terminal-contact",
+      "auditKeys": [
+        "actualTerminalConfirmation",
+        "frozenBodyAction"
+      ]
+    }
+  ],
+  "referenceEncoding": "Each omission records an explicit JSON pointer /admissionEvents/<verified numeric event index>/audit/<auditKeys>, in snapshot.contact.v09BodyAuditReferences. The event and full non-null object target are asserted to exist before assignment. Full install/K/N body audits remain in those separate admission events.",
+  "mutationBoundary": "delete only on result={...contact} or nested={...contact[field]}; snapshot.contact is assigned only after success. No api/live diagnostic mutation. If any live guard fails, the existing barrier throws before compaction and keeps the full first failing contact/all same-frame evidence. If reference verification throws, assignment never happens, so that contact remains full.",
+  "originalPrefixCharacters": 6334,
+  "originalPrefixExact": true,
+  "allHarness01AndV09aAssertionCallTextOccurrencesRetained": true,
+  "baselineAssertionOccurrences": 289,
+  "candidateAssertionOccurrences": 291,
+  "originalTenGuardCallsEachRemainTwice": true,
+  "preservedHarness01FourFilesAndV09aArtifactsExact": true,
+  "syntaxOnly": {
+    "command": "node --check probe-stationary-to-first-approach-v09b.mjs",
+    "exitCode": 0
+  },
+  "notExecuted": [
+    "module/model imports",
+    "fitter/native forecast",
+    "physical trial",
+    "runner"
+  ],
+  "physicalBehaviorDelta": "None beyond the separately authorized v09a stop-first-actual-failure execution scope. This new step changes successful contact serialization only."
+}

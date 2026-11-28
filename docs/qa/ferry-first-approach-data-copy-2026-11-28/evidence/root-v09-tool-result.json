@@ -1,0 +1,25 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "63f43d",
+      "wall_time_seconds": 1.000383157,
+      "session_id": 88796,
+      "original_token_count": 51,
+      "output": "{\"started\": \"ONE cold preparation and retained first shore approach v09\", \"inputCount\": 434, \"protectedDeclaredInputs\": 361, \"output\": \"/workspace/johansson-onsen-clearance/first-approach-v09-run-01\"}\n"
+    },
+    {
+      "chunk_id": "34f73b",
+      "wall_time_seconds": 5.000801959,
+      "session_id": 88796,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "4e7d79",
+      "wall_time_seconds": 0.000031229,
+      "exit_code": 1,
+      "original_token_count": 231,
+      "output": "{\"accepted\": false, \"framesRecorded\": 63, \"expectedFrames\": 181, \"violations\": 1, \"firstFailure\": {\"category\": \"moving ordinary/raw/coupled conformance\", \"frame\": 62, \"name\": \"AssertionError\", \"message\": \"moving ordinary forecast uses actual private filters\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    baseNow: {\\n      footL: [\\n        0.09869404137134552,\\n        0,\\n...\\n        0.32898014783859253,\\n-       -0,\\n        0,\\n+       0\\n      ]\\n    },\\n    current: {\\n      footL: [\\n        0.06453111415205165,\\n\"}, \"finalReadiness\": null, \"wholeFerryDone\": null}\n{\"kind\": \"ONE bounded cold prep/whole-body first-approach preflight; movement only if fully admitted\", \"nodeExitCode\": 1, \"executionError\": null, \"elapsedSeconds\": 10.414289474487305, \"inputCount\": 434, \"protectedDeclaredInputs\": 361, \"changed\": [], \"originalFunctionsGuardsAndProtectedSourcesStable\": true, \"wholeFerryAcceptance\": false}\n"
+    }
+  ]
+}

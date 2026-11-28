@@ -1,0 +1,22 @@
+{
+  "kind": "External full input archive and prior immutable failure reference",
+  "fullRunDirectory": "/workspace/johansson-onsen-clearance/first-approach-v09-run-01",
+  "fullInputArchive": "/workspace/johansson-onsen-clearance/first-approach-v09-run-01/inputs",
+  "fullInputCount": 434,
+  "protectedPriorDeclaredInputs": 361,
+  "all434ArchivedCopiesIndependentlyRehashed": true,
+  "copiedFrozenV09Files": 63,
+  "copiedFrozenDesignFiles": 3,
+  "priorV08Archive": {
+    "relativePath": "../ferry-first-approach-2026-11-28/",
+    "copyManifestSha256": "53f08b06032c81f0c4870673b3585fb3edcb4134a11cc4b8bcbbe8462c106848"
+  },
+  "savedIndependentReceipt": {
+    "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v09-SAVED-ONLY-independent-audit-01.json",
+    "producerAvailability": "No separately retained original producer was located or supplied; this is a retained saved-only receipt."
+  },
+  "notIncluded": [
+    "The subsequent v10 plain-copy proposal/source preparation is separate and is not part of this failed take."
+  ],
+  "reproductionLimit": "Preserved sources retain absolute paths. Remaining protected source/vendor/prior receipts stay in the external434-input archive."
+}

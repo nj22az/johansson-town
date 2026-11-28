@@ -1,0 +1,204 @@
+{
+  "kind": "SAVED-ONLY independent v09 integrity/result audit",
+  "scope": "Saved JSON/log/archive bytes and direct arithmetic over recorded observations only. No live source read/mutation, model import, replay, candidate, forecast or trial.",
+  "integrity": {
+    "listedInputs": 434,
+    "declaredProtectedInputs": 361,
+    "beforeEqualsInputsBeforeEqualsAfter": true,
+    "archivedFiles": 434,
+    "exactArchivePathSet": true,
+    "allArchiveSHA256MatchBeforeAndAfter": true,
+    "changed": [],
+    "nodeExitCode": 1,
+    "executionError": null,
+    "elapsedSeconds": 10.414289474487305,
+    "originalFunctionsGuardsAndProtectedSourcesStableRecorded": true
+  },
+  "rawVsParsed": {
+    "rawJSONObjects": 1,
+    "exactStructuralEquality": true
+  },
+  "actualExecution": {
+    "accepted": false,
+    "actualTotal": 63,
+    "actualPreparation": 42,
+    "actualMoving": 21,
+    "actualStoppedQueueTail": 0,
+    "globalFrames": [
+      0,
+      62
+    ],
+    "preparationTicksExactly1To42": true,
+    "movingTicksExactly1To21": true,
+    "preparationReadiness": true,
+    "installationAccepted": true,
+    "lastMovingPhase": 0.6510537407109543,
+    "violations": [
+      {
+        "category": "moving ordinary/raw/coupled conformance",
+        "frame": 62,
+        "name": "AssertionError"
+      }
+    ],
+    "firstFailingFrameFullyRetained": true,
+    "noLaterActualTick": true,
+    "failedContactFullBodyAuditPresent": true,
+    "successfulMovingContactsCompact": true,
+    "lastWrapperScope": "At tick21 the moving ordinary/raw/coupled wrapper stopped at its first deepEqual assertion; later assertions in that wrapper are not claimed executed for tick21. Other same-frame guards/capture completed before barrier."
+  },
+  "actualMetrics": {
+    "preparation": {
+      "actualRows": 42,
+      "maximumAdjacentJointRadians": {
+        "value": 0.056720311268093696,
+        "frame": 5,
+        "tick": 6,
+        "joint": "kneeR"
+      },
+      "maximumHipVelocityStepM": {
+        "value": 0.00041593363480074697,
+        "frame": 4,
+        "tick": 5
+      },
+      "minimumActualFiniteShoeGapM": -1.1102230246251565e-16,
+      "maximumLowestSupportingShoeGapM": 8.326672684688674e-17,
+      "maximumAnatomicalLengthErrorM": 3.885780586188048e-16,
+      "maximumActualKneeFlexRadians": 0.7263186627885169,
+      "legScalesExactlyUnit": true,
+      "maximumOriginalRFullFrameError": 8.409939411535561e-15
+    },
+    "moving": {
+      "actualRows": 21,
+      "maximumAdjacentJointRadians": {
+        "value": 0.0535011455207312,
+        "frame": 49,
+        "tick": 8,
+        "joint": "kneeL"
+      },
+      "maximumHipVelocityStepM": {
+        "value": 0.00017159829606672172,
+        "frame": 54,
+        "tick": 13
+      },
+      "minimumActualFiniteShoeGapM": -7.521760991835436e-15,
+      "maximumLowestSupportingShoeGapM": 8.257283745649602e-15,
+      "maximumAnatomicalLengthErrorM": 4.579669976578771e-15,
+      "maximumActualKneeFlexRadians": 1.1205175667034992,
+      "legScalesExactlyUnit": true,
+      "maximumOriginalRFullFrameError": 1.4210854715202004e-14
+    },
+    "originalPhysicalGuardViolations": [],
+    "originalLimits": {
+      "quietJointRadians": 0.12,
+      "noFlipRadians": 0.3,
+      "hipVelocityStepM": 0.004626292183486113,
+      "preservedHipGuardAdditionM": 1e-05,
+      "shoePenetrationM": 0.0001,
+      "supportingShoeGapM": 0.004,
+      "anatomicalLengthM": 1e-08
+    }
+  },
+  "acceptedInitialPrediction": {
+    "initialWholeAdmission": true,
+    "A": 0.007850717510278493,
+    "interval": {
+      "lower": 0.007850717510278493,
+      "upper": 0.00950637562754613
+    },
+    "budget": {
+      "minimum": 0.026910790460764555,
+      "maximum": 0.050004045722148616,
+      "source": "unchanged planner P40 and P40+(L15-L40), authoring cap not anatomy",
+      "thigh": 0.22311357922909425,
+      "shin": 0.22311357922909425
+    },
+    "nominalPostureP": 0.040497670094602485,
+    "effectivePostureRange": [
+      0.04049767009459971,
+      0.04834838760488098
+    ],
+    "domainFailures": 0,
+    "strictFailures": 0,
+    "nativeHorizonRows": 140,
+    "clockRows": 140,
+    "unfittedBodyRows": 140,
+    "checkedBodyRows": 140,
+    "bodyTicksExactly0To139": true,
+    "wholeJointPredictionArrayLength": 140,
+    "acceptedPredictedSolvedRows": 139,
+    "allPredictedRowsAreNotActualHistory": true,
+    "measuredEntryJet": {
+      "times": [
+        5.683333333333331,
+        5.6999999999999975,
+        5.716666666666664
+      ],
+      "actualSpacing": {
+        "h": 0.016666666666666607,
+        "k": 0.016666666666666607
+      },
+      "actualVelocity": 2.842170943040401e-14,
+      "actualAcceleration": 0
+    },
+    "residual": {
+      "value": 2.7755575615628914e-15,
+      "velocity": 2.842170943040401e-14,
+      "acceleration": 0,
+      "normalizedCoefficients": [
+        2.7755575615628914e-15,
+        1.7053025658242404e-14,
+        0
+      ],
+      "bases": [
+        "1-10s^3+15s^4-6s^5",
+        "s-6s^3+8s^4-3s^5",
+        "s^2-3s^3+3s^4-s^5"
+      ]
+    }
+  },
+  "unexecutedEvents": {
+    "K": 36,
+    "N": 97,
+    "admittedMovingPlusTailTicks": 139,
+    "admittedStoppedTailTicks": 42,
+    "lastActualMovingTick": 21,
+    "firstApproachLActualLandingKReached": false,
+    "RActualHistoryConfirmationReached": false,
+    "actualRTerminalNReached": false,
+    "actualTerminalConfirmationReached": false,
+    "actualQueue": false,
+    "stoppedTail": 0,
+    "admissionEvents": [
+      {
+        "event": "after-consume-before-first-actor-update",
+        "tick": 0
+      }
+    ],
+    "controller": {
+      "tick": 21,
+      "consumed": true,
+      "done": false,
+      "approachCompleteReadyForNextAction": false
+    },
+    "wholeFerryDone": false
+  },
+  "signedZeroProvenance": {
+    "source": "RAW CONSOLE retained assertion-message TEXT, not numeric JSON values",
+    "rawUTF8ByteOffsetOfMessage": 5900295,
+    "rawEncodedExcerpt": "moving ordinary forecast uses actual private filters\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    baseNow: {\\n      footL: [\\n        0.09869404137134552,\\n        0,\\n...\\n        0.32898014783859253,\\n-       -0,\\n        0,\\n+       0\\n      ]\\n    },\\n    current: {\\n      footL: [\\n        0.06453111415205165,\\n\"}],\"firstFailure\":{\"cate",
+    "assertionMessageText": "moving ordinary forecast uses actual private filters\n+ actual - expected\n... Skipped lines\n\n  {\n    baseNow: {\n      footL: [\n        0.09869404137134552,\n        0,\n...\n        0.32898014783859253,\n-       -0,\n        0,\n+       0\n      ]\n    },\n    current: {\n      footL: [\n        0.06453111415205165,\n",
+    "nodeDiffBanner": "+ actual - expected",
+    "rawRemovedExpectedLine": "-       -0,",
+    "rawAddedActualLine": "+       0",
+    "archivedAssertionCall": "assert.deepEqual(diagnostic.nativeOrdinaryForecast.native,nativeReference,'moving ordinary forecast uses actual private filters')",
+    "nodeActualArgument": "diagnostic.nativeOrdinaryForecast.native",
+    "nodeExpectedArgument": "nativeReference",
+    "interpretationLimit": "The Node diff labels arguments: its actual is the first stored-forecast argument, expected is nativeReference. Numeric JSON fields cannot recover either zero sign; no sign orientation is inferred from their parsed numbers."
+  },
+  "savedOutputSHA256": {
+    "integrity.json": "c41c8d3d414161d557b7626cf3d0bb3aab2d7401488be699c1cb6caddf3f369a",
+    "inputs-before.json": "568ad3efce9f56ee3f22ade61166b914109d688e0e2bbfc7a7234efd585d24ee",
+    "first-approach.log": "be1206b253c12fbd0c5f3179b0e805165e4a1462aa048f8e33f361bad6150a21",
+    "first-approach-report.json": "fafac8cbea478ef0967a165410d63eca3307dc847f29e63d02338a4b6dc8d3c0"
+  }
+}

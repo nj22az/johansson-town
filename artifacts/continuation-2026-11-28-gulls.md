@@ -1659,3 +1659,47 @@ remain separate; b also avoids repeating new full body audits in every successfu
 diagnostics/guards, full failure context and full initial/K/N admission events. Final harness/protocol/graph/runner review
 is PENDING; placeholder runner hashes are NOT executable. No v09 module import, forecast, physical trial or moving proof.
 Town/main product945 unchanged; no WIP merge, new creature, stage5 implementation or opengame audit.
+
+### 17:10 UTC · v09 copy failure retained; lossless v10 ready for physical source review
+
+Commit1735053 preserves the canonical/causal receipts above. ONE v09 physical command ran under root (session88796,
+CLOSED1,10.414289474487305s). Initial whole139-row admission passed with ONE amplitude .007850717510278493m inside
+[.007850717510278493,.00950637562754613]m. Actual42 preparation and21 moving rows had no original physical-guard
+violation; the actual approach stopped at global frame62/moving tick21 BEFORE K36/N97. Exact diagnostic equality
+failed because the old JSON in-memory copier erased native -0. Actual and independent ordinary native histories agreed;
+later assertions within that failed callback were skipped. No K/N/tail/full-approach acceptance is claimed.
+All434 declared inputs and361 prior protected inputs remained unchanged. Root's actual chunks/exit are retained in
+`/workspace/johansson-onsen-clearance/root-v09-tool-result.json`. Saved result8fab617d… and independent saved-only
+receipt285b9e64… remain external; no separately retained independent producer was supplied. QA
+`docs/qa/ferry-first-approach-data-copy-2026-11-28/`:78 files/8,026,675B, manifest
+c4d9917aa23ab5ef390a2a7a6bf3354c357485cc87c268700bded75dba8e6dd2. Root read README/full collector and checked77 hashes,
+ALL73 exact raw/decoded originals and66 archived-source counterparts. The failed take stays separate and immutable.
+
+Blender Action-only inspection ran ONCE (session54553,CLOSED0) against selected metadata native5d8c4918…;
+no Scene/object/mesh/armature/Text load, frame evaluation, pose/solver, bake/export/save/render. All12 right-arm
+quaternion channels have394 stored BEZIER/AUTO_CLAMPED/CONT_ACCEL keys and no modifiers. Factory object counts unchanged.
+Inspection receipt09c82eb7… has22 input checks; additional root saved-file closure cbea8c00… has12 checks and is
+explicitly NOT a reconstruction of the initial transcript. QA `docs/qa/drink-can-baked-curves-2026-11-28/`:17 files/75,775B,
+manifest8324b06963be22fbee954c788b71a5a25628cd68a79ddfe9c372569877f8a1e9. Root read README/full collector and checked16
+hashes/ALL12 exact original copies/8 external pins plus metadata sibling manifest, no mismatch.
+
+ONE can dense-export SOURCE proposal19eecde5… preserves authoring30Hz, all controls/keys/integer bake/lag/filters,
+but exports the already-baked curves at60Hz,787 samples. Every even new sample must recover old266/cca bytes exactly;
+new half samples and widening weights are explicitly nonneutral. The fidelity test adds exact time-grid equality and
+indexes with motion.fps; thresholds are unchanged. Fresh isolated source candidate is prepared at
+`/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town`, generator eedee5b9…,
+testa232fad2…. Two source-only preparation process receipts preserve initial bookkeeping failure then completion;
+NO model export/import/suite/variant has run. Additive actual logger, lexical saved projection and global Action-only
+identity-reader source gate is pending. Selected external a80/fdca/656/266/cca still has six official failures, including
+two baseline additions; neither dense sampling nor Vy curve proposal is accepted yet.
+
+V10 lossless plain-copy core20913a77…/patch1811fc09… changes no native/controller/body/clock arithmetic. Root/peer
+read it and checked all434 prior inputs. ONE pure test (root chunkbca243,CLOSED0) passed8 cases with zero getter calls:
+signed zero/nonfinite/undefined primitives, sparse arrays versus own-undefined, independent repeated DAG copies,
+safe plain descriptors and zero-bit paths. Actual receipt0100e36b… is protected; this is NOT motion acceptance.
+Final physical-source packet b8d061f14f4375cf54d2d7cad99699989ff4fbe4e1af70ed1d1f7a3a03639cec is frozen:
+entry3967967d…, runner74ea7f30…, protocol904cf761…,276 graph files/246 reachable modules. Root checked all16 final pins,
+276 physical inputs,434 protected inputs and exact harness delta;291 original assertions and physical call counts remain.
+Only two harness JSON copies and passive cached native/history zero/topology witnesses change. Final peer review is
+pending before ONE root physical command; output first-approach-v10-run-01 does not yet exist. No automatic retry.
+Town/main product945 unchanged; no WIP merge/publication/new creature/opengame audit/full ferry claim.

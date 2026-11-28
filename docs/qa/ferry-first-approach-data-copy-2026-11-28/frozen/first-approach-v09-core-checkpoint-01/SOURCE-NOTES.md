@@ -1,0 +1,14 @@
+# V09 core checkpoint01: source only
+
+No physical/model/module import, forecast, trial, generator, runtime build or Town edit was performed. The nine new external runtime files are frozen byte-for-byte here. All ten V08 source/provenance pins remain exact. The patch is the complete V08→V09 delta plus the one new pure body-channel module. Static source links are recorded with physical query/hash-stripped identities; bare specifiers, if any, are declared rather than executed.
+
+Two explicit implementation choices require root/peer review before acceptance:
+
+1. Actual three-row timing: require the original sequential native-time additions `old.time+dt===previous.time` and `previous.time+dt===last.time`, with ticks40/41/42. Record nominal dt and both actual subtracted spacings h/k. The measured body jet uses the already-existing contact-history nonuniform three-point weights and arithmetic order. This is a SOURCE delta from the addendum's uniform nominal-dt formula, not silently accepted because numerically small. No timestamp, tiny velocity, acceleration or residual is snapped.
+2. Row0 ordinary lineage: the prep consume packet passively clones `a.ordinary.at(-1)`, the stored ordinary forecast already compared with actual pre-overlay geometry/private history during real prep42. It is explicitly labelled a forecast, distinct from actual solved contacts/history. It adds no FK/native/world update. Initial admission requires its private state to equal the packet's actual native snapshot exactly. This provides the row0 native side hips and ordinary center used by the source-arithmetic splice value and zero-envelope checks.
+
+Amplitude policy: the computed common lower endpoint is already a representable Number; test that single A once. Full strict arithmetic can conservatively reject it, with no nextUp loop, alternate amplitude or scan. Both authoring bounds and both outer reach roots remain, with side-specific actual forecast hips and numeric inner range.
+
+The single frozen offset is inserted before both forecast and actual wanted/min calculations. Every raw/native/body row is retained in the body admission audit even if the common domain or one strict check fails. Original first-flight .12/.30/body/length/contact/readiness/ownership/conformance rules are retained; the future harness must independently establish their unchanged calls and scope. Original R/L raw curves, source geometry, K/N/tail clock, D/P and material roles are untouched. Actual K/N remainder checks cannot refit A/e/B.
+
+Only the four changed behavioral modules were syntax-checked with `node --check`; this parsed source and imported/executed no module. The remaining copies only change forwarding import filenames. No model or preflight result is claimed. Core/harness/protocol/runner review is still required before any execution.

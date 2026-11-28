@@ -1,0 +1,27 @@
+{
+  "status": "SOURCE_PREPARED_READ_STORED_CURVES_ONLY",
+  "blend": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+  "inputs": {
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": "5d8c49185270c030924c9ac94e199a6f54341ac5fe9a15318c840d225be86f5d",
+    "/usr/bin/blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/drink-can.js": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motion.js": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+  },
+  "bones": [
+    "shoulderR",
+    "elbowR",
+    "handR"
+  ],
+  "rawSeconds": [
+    0.4,
+    1.15
+  ],
+  "noEvaluationSamplingOrWrites": true,
+  "sourceBakeFPS": 30,
+  "fpsScope": "Pinned source/provenance, not a native-scene read",
+  "loadOnlyActionDatablocks": true
+}

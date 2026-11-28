@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "57493a",
+      "wall_time_seconds": 1.001199825,
+      "session_id": 54553,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "45b39c",
+      "wall_time_seconds": 0.000023868,
+      "exit_code": 0,
+      "original_token_count": 44,
+      "output": "{\"status\": \"PASS_STORED_BAKED_CURVE_INSPECTION\", \"out\": \"/tmp/can-reference-baked-curve-inspection-r2/result.json\", \"checks\": 22, \"error\": null}\nBlender 4.3.2\n\nBlender quit\n"
+    }
+  ]
+}

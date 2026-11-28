@@ -1,0 +1,137 @@
+{
+  "kind": "Lossless saved-byte curation of one completed Action-only native data inspection",
+  "noBlenderInvocationOrInspectionRerunByCurator": true,
+  "executedR2SealSha256": "b821d23a291c2194eed549e1b1190d22bcfe2694075cabea79ecef9cce9b4113",
+  "copies": [
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/result.json",
+      "originalSha256": "09c82eb73f60155167f99c7b89eb5af821f607aba5ecfb6c9d575aed311ce474",
+      "originalBytes": 258247,
+      "storedPath": "evidence/result.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "f3f25a753ae65d53f3cda1679cc58a78d24e63936000237eb1ed2aa9ce849d16",
+      "storedBytes": 16227
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/root-postcheck.json",
+      "originalSha256": "cbea8c00b05cc1ff8d0eeaa60db6729d0970d27c02f669a4b837d9d8bda858c9",
+      "originalBytes": 4006,
+      "storedPath": "evidence/root-postcheck.json",
+      "encoding": "exact-copy",
+      "storedSha256": "cbea8c00b05cc1ff8d0eeaa60db6729d0970d27c02f669a4b837d9d8bda858c9",
+      "storedBytes": 4006
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/root-tool-result.json",
+      "originalSha256": "45cfbaf5ed8e137085baefb3c0016090b06d4027a62ed4bc77d509f53511238f",
+      "originalBytes": 537,
+      "storedPath": "evidence/root-tool-result.json",
+      "encoding": "exact-copy",
+      "storedSha256": "45cfbaf5ed8e137085baefb3c0016090b06d4027a62ed4bc77d509f53511238f",
+      "storedBytes": 537
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/PROTOCOL.md",
+      "originalSha256": "cd716ff7198bec5dae01b763722defa27da0ad88a7237e40abd5c9ad20ace04e",
+      "originalBytes": 2117,
+      "storedPath": "executed-r2/PROTOCOL.md",
+      "encoding": "exact-copy",
+      "storedSha256": "cd716ff7198bec5dae01b763722defa27da0ad88a7237e40abd5c9ad20ace04e",
+      "storedBytes": 2117
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/action-only.diff",
+      "originalSha256": "7faf8893a0411e41e86574ab21ae66b561fc068f825c5519156932b442ce7a61",
+      "originalBytes": 6595,
+      "storedPath": "executed-r2/action-only.diff",
+      "encoding": "exact-copy",
+      "storedSha256": "7faf8893a0411e41e86574ab21ae66b561fc068f825c5519156932b442ce7a61",
+      "storedBytes": 6595
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/preflight.json",
+      "originalSha256": "ab49058f293f1e4f9ff3006bac3a75d5f27e630a85fd7c6e8762193d4d79d14b",
+      "originalBytes": 1923,
+      "storedPath": "executed-r2/preflight.json",
+      "encoding": "exact-copy",
+      "storedSha256": "ab49058f293f1e4f9ff3006bac3a75d5f27e630a85fd7c6e8762193d4d79d14b",
+      "storedBytes": 1923
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/read-baked-curves.py",
+      "originalSha256": "c821fb3a6ff7e5d985c98d6286cc0f77341801f72a318b3d8ff0a18890402cea",
+      "originalBytes": 6964,
+      "storedPath": "executed-r2/read-baked-curves.py",
+      "encoding": "exact-copy",
+      "storedSha256": "c821fb3a6ff7e5d985c98d6286cc0f77341801f72a318b3d8ff0a18890402cea",
+      "storedBytes": 6964
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r2/review-seal.json",
+      "originalSha256": "b821d23a291c2194eed549e1b1190d22bcfe2694075cabea79ecef9cce9b4113",
+      "originalBytes": 2300,
+      "storedPath": "executed-r2/review-seal.json",
+      "encoding": "exact-copy",
+      "storedSha256": "b821d23a291c2194eed549e1b1190d22bcfe2694075cabea79ecef9cce9b4113",
+      "storedBytes": 2300
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r1/PROTOCOL.md",
+      "originalSha256": "043a1d97c09ffe853748ac2b2c57acf7f2c59fb799039c948759c2b980512069",
+      "originalBytes": 2080,
+      "storedPath": "unrun-r1/PROTOCOL.md",
+      "encoding": "exact-copy",
+      "storedSha256": "043a1d97c09ffe853748ac2b2c57acf7f2c59fb799039c948759c2b980512069",
+      "storedBytes": 2080
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r1/preflight.json",
+      "originalSha256": "7c6c8a1801be0257fe49d7aa9b90327612973f923e5c5de834f474c580bb2057",
+      "originalBytes": 1797,
+      "storedPath": "unrun-r1/preflight.json",
+      "encoding": "exact-copy",
+      "storedSha256": "7c6c8a1801be0257fe49d7aa9b90327612973f923e5c5de834f474c580bb2057",
+      "storedBytes": 1797
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r1/read-baked-curves.py",
+      "originalSha256": "c107319ba2949d47dfb96237ce5303bf3a10942329c99e18c4cccf0f04f36ccd",
+      "originalBytes": 6183,
+      "storedPath": "unrun-r1/read-baked-curves.py",
+      "encoding": "exact-copy",
+      "storedSha256": "c107319ba2949d47dfb96237ce5303bf3a10942329c99e18c4cccf0f04f36ccd",
+      "storedBytes": 6183
+    },
+    {
+      "originalPath": "/tmp/can-reference-baked-curve-inspection-r1/review-seal.json",
+      "originalSha256": "1832a7f34d18e364ddca59c242e52c78d7800e34734a2c4dff58d224a27a0840",
+      "originalBytes": 1959,
+      "storedPath": "unrun-r1/review-seal.json",
+      "encoding": "exact-copy",
+      "storedSha256": "1832a7f34d18e364ddca59c242e52c78d7800e34734a2c4dff58d224a27a0840",
+      "storedBytes": 1959
+    }
+  ],
+  "savedChecks": {
+    "originalInspectionChecks": 22,
+    "additionalRootClosureChecks": 12,
+    "modelDatablockCountsBeforeAndAfter": {
+      "objects": 3,
+      "meshes": 1,
+      "scenes": 1,
+      "armatures": 0
+    },
+    "selectedActionCurves": 104,
+    "selectedActionStoredKeys": 17406,
+    "targetQuaternionChannels": 12,
+    "storedKeysPerTargetChannel": 394,
+    "retainedWindowAndBracketingKeysPerChannel": 25,
+    "nativeSceneFPSRead": false
+  },
+  "limits": [
+    "Only native Action datablocks were loaded during the original inspection.",
+    "FPS30 is pinned source/provenance evidence, not a native-scene observation.",
+    "No pose/subframe/contact/velocity/FCurve evaluation, bake, save, export, render or repair proof.",
+    "The earlier open-mainfile r1 was source preparation only and remains unrun."
+  ]
+}
