@@ -720,7 +720,7 @@ The local merge is **a0c065a**, with parents **5bb7e1b** and **ef9e80d**. The of
 Chin, while the vessel records name Sverker. That generated refresh is preserved as its own follow-up commit; it was
 already included in the verified runtime source hash.
 
-### Current continuation · 28 November, 16:20 UTC · unpublished
+### Current continuation · 28 November, 17:25 UTC · unpublished
 
 The exact ongoing cursor is [artifacts/continuation-2026-11-28-gulls.md](../artifacts/continuation-2026-11-28-gulls.md),
 newest entries first by timestamp near its end. Sakura sandwich theft, physical shelf removal, actual package transfer
@@ -729,13 +729,25 @@ Blender nest and warehouse move are also local; none of these later changes has 
 product remains945b3c4a; work continues on `claude/dreamy-ritchie-cxufpl`. Publication needs the owner's new word and the
 mandatory full guard.
 
-Ferry v08 earned42 actual preparation rows with no violations, then refused its proposed first moving action at raw
-R reach during initial admission. Zero moving rows executed. Its immutable [QA record](../docs/qa/ferry-first-approach-2026-11-28/README.md)
-preserves the failure and exact inputs. A separately reviewed body-channel correction is being prepared externally;
-the real Town caller integration and full ferry walking are still unfinished.
+Ferry V11 passed ONE bounded cold Thuan/static-Minato case:181/181 actual rows, including42 preparation and42 stopped
+tail rows, both first foot flights and separate actual K36/N97 readmission, zero violations and final readiness true.
+Whole-ferry completion is explicitly false. Its actual receipt is external at
+`/workspace/johansson-onsen-clearance/root-v11-tool-result.json`; saved-only audit/compact QA are being prepared.
+The new policy chooses one strict common-interval midpoint before consume, keeping A/e/B frozen through K/N and all
+original physical guards unchanged. Earlier failures remain immutable in [V08 QA](../docs/qa/ferry-first-approach-2026-11-28/README.md),
+[V09 data-copy QA](../docs/qa/ferry-first-approach-data-copy-2026-11-28/README.md) and
+[V10 handoff QA](../docs/qa/ferry-first-approach-handoff-2026-11-28/README.md). Genuine supported foot-shuffle turning,
+gangway traversal, moving support, other bodies/ports/manual speeds and the real Town one-owned-tick/all-caller bridge
+remain unfinished. Next source proposals are being prepared; do not treat this bounded pass as the ferry fix.
 
 The selected external can base passes strict reference math, exact absent-metadata real-caller compatibility and all24
-focused contact tests. Six principle failures remain, including two additions that still block promotion. New passive
-canonical traces reproduce every original recording byte and all42 report payloads; saved analysis is locating the early
-elbow cause. These external candidates are not in the product. WIP beer, remaining Tama polish and animation stage5
+focused contact tests. Six principle failures remain, including two additions that still block promotion. Passive
+canonical traces reproduce every original recording byte and all42 payloads; saved analysis attributes the early corner
+to native30Hz output and retargeting. An Action-only inspection confirms394 Bezier keys on each of12 right-arm channels.
+ONE dense60Hz export ran externally: exact recovery of all old motion bytes passed, but verification recovery failed
+solely on318 inactive hidden-ring rows whose cached matrix depends on the last visited visible half frame.
+[Failed export QA](../docs/qa/drink-can-dense-export-2026-11-28/README.md) preserves the original failed gate; no actor
+test/official audit/Action identity reader followed it. A fresh EXTERNAL SOURCE-ONLY r2 readout correction is being
+prepared; it must retain the same strict every-even motion+verification checker and add full-dense identity against r1.
+No second native export has run. These candidates are not in the product. WIP147baae, remaining Tama polish and stage5
 remain queued in order. Ask before new creatures or the opengame audit.
