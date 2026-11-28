@@ -1077,3 +1077,50 @@ dependencies/408938manifest and reused CLOSED0dd9 control5outputs stable. Blende
 command/no flag/cache/wrapper/sheet. Root authorized ONE candidate bake as sole GPU/heavy job, waiting for processID;
 no tests/audit until native/choreography/input review. Closed0dd9 control is not rerun. Foot stays source/cheap offline
 only during bake. No live generator/motion/solver/baseline, main or runtime945/DRf changed; all original queue gates persist.
+
+### 13:06 UTC · new key bake/native checks closed; candidate tests active; fixed-foot05b proof preparing
+
+Root committed genuine-actor QA/continuation locally at b8b724e; no product change. ONE exact normal1f440 candidate
+bake session14702 CLOSED exit0; completion at `/workspace/johansson-checks/can-release-key-bake-r1/completion.json`.
+Motioned4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c, verifycca730ea…a29780f; all other1021 source
+inputs, original1f440generator,168deps, reused control5outputs and live0dd9/73945/14d/47fd unchanged. Fresh kit15aec exact;
+fresh GLB only2garment UUID extras differ, all other JSON and12,065,420 BIN bytes exact. A metadata reader's initial wrong
+assumption that verify belonged to the source inventory was corrected as a separate pin check, no generation retry.
+
+Read-only three-way native report `native-numeric-ab-r1/report.json` keeps original73945 versus fresh0dd9 separate.
+Choreography/cues/contact/events/duration/fps/sample counts exact; ONLY native right arm changes, measured8.2–9.1667.
+Head/neck/body/left arm exact. Native handR vector-step at8.5667 .289915→.148183rad/s; shoulder release max1.436→.818987;
+elbow8.6 1.025592→.549273. Tradeoffs retained: elbow native260 .394159→.536709 and wrist9.1333 .5200017→.5200281.
+No new whole-clip joint maxima; native full-contact/anatomy unchanged, not a runtime2mm/C2/art claim.
+
+Root reviewed5,381B static saved-curve reader0e4a02ff…3b68b6 and4pins. ONE read-only Blender14749 CLOSED exit0; no
+frame_set/save/export/render/Town import; both blend/executable/script hashes stable. `native-pole-curves-r1/report.json`
+retains20channels. Lpole/LIK exact; all3 Rpole curves change despite183keys each, sampledchanges Blender245–284/raw
+8.133–9.433. Peak local-axis deltas6.249/9.081/7.388mm at8.733. IK.R76→77keys. New target and duplicate-normal-frame
+history are coupled; final curve records do not isolate their contributions. No counterfactual bake authorized.
+
+Root authorized FOUR unchanged candidate validation commands sequentially with fixed47fd, unchanged tests/tools/deps/
+native/source pins: drink-can, handoff, grip, official2move report. Closed control is reused. Candidate can27950 CLOSED0:
+9/9 in163.1s including seated/custom/whole-cycle bounds. Rounded standing diagnostics0.0mm over174contacts are not exact
+zero claims. Candidate handoff42867 ACTIVE; grip/report NOT STARTED yet. One heavy CPU slot, no GPU/browser job. Parent
+beer owns polling; do not duplicate. Stop on a real nonzero; audit exit0 is report completion only. No full guard/render.
+
+Ferry fixed-stance proposal is approved ONLY as an external prototype: derive common posture for actual fixed L/R flat+
+tilted support at native-preferredD.340483106, not a magic Thuan height/short-step patch. Finite convex lower-root fit on
+actual horizontal-reach offset domains, followed by BOTH-root/full original squared-distance verification. Explicit
+prototype authoring budget[p40,p40+(L15−L40)] yields Thuan26.910790–50.004046mm; selected40.497670 fits. This is not a new
+anatomy limit. Exact same posture/span propagate through local plans and all future/rest/turn/body references; invalid
+owned local normal throws, no ||prepared fallback. Shared planner stance quaternion supplies root-aware neutral poses.
+
+Frozen new05 was source reviewed, but its inherited default span clamp could silently shorten approvedD; preserved05a
+uses exacttargetSpan and strict rejection. Inherited normal.toFixed12 cache could alias a distinct plane at zero margin;
+preserved05b uses lossless canonical component key and import forwarding. All7 frozen05b pins checked by independent
+reviewer; direct05→05b diff is only those2corrections+3forwarding lines, basis unchanged. Native template/basep40 remains
+immutable. Durable `FIXED-STANCE-V05-SOURCE-MATH-REVIEW.md` in external ferry workspace. Root/scale/in-place geometry
+mutation invalidation is outside this first fixed-construction Thuan scope. No planner05/05a/05b import/run yet.
+
+Parent/child drawn_test_geometry are preparing ONE actual L/R sole/basis +121sample planner conformance harness/graph/
+integrity runner; drafted runner is explicitly UNPINNED_DO_NOT_EXECUTE until final review. No new physical prefix.
+All original54/62 guards, old failures, moving-support/variable-dt/other-body/port/manual/cancellation/anatomy/art gates
+remain. The107degree fixed-foot candidate is still anatomical UNREVIEWED, regardless numeric reach. Original queue,
+source945/DRf, main hold and owner-gated creatures/opengame remain unchanged.
