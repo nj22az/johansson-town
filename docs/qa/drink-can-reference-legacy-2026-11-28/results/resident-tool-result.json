@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "699833",
+      "wall_time_seconds": 1.000306482,
+      "session_id": 29065,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "40141b",
+      "wall_time_seconds": 0.000023869,
+      "exit_code": 0,
+      "original_token_count": 47,
+      "output": "{\"status\":\"ACTUAL_ACTOR_AB_RUN_FINISHED_NOT_YET_COMPARED\",\"variant\":\"candidate\",\"frames\":570,\"coreSha256\":\"9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1\",\"error\":null}\n"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- /tmp/can-vy-sealed-pocket-protocol-r1/record-player-pocket.mjs	2026-11-28 14:46:46.457652255 +0000
++++ /tmp/can-reference-legacy-vy-r1/record-player-pocket.mjs	2026-11-28 15:27:22.110623415 +0000
+@@ -7,7 +7,7 @@
+ import {dirname,resolve,relative,extname,sep} from 'node:path';
+ 
+ const BASE=dirname(fileURLToPath(import.meta.url)),SELF=fileURLToPath(import.meta.url),
+- MANIFEST=resolve(BASE,'manifest.json'),MANIFEST_SHA='4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b';
++ MANIFEST=resolve(BASE,'manifest.json'),MANIFEST_SHA='4694a4387d25cfe501e6ec86b4032afda4ed1793a65804a9d93e2f68fcb29a7f';
+ const mode=process.argv[2];if(!['control','observe'].includes(mode)||process.argv.length!==3)throw Error('One exact mode required: control or observe');
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex'),
+  manifestBytes=readFileSync(MANIFEST),REVIEW=resolve(BASE,'review-input-pins.json'),reviewBytes=readFileSync(REVIEW);

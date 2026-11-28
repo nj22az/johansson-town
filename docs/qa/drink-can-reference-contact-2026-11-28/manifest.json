@@ -1,0 +1,145 @@
+{
+  "status": "SAVED_CONTACT_QA_CURATED_NOT_ACCEPTED_OR_PUBLISHED",
+  "entries": [
+    {
+      "path": "summary.json",
+      "source": "/tmp/can-reference-contact-analysis-r1/summary.json",
+      "sourceSha256": "b45532d2e39d02c66f7fbdd997fc7d46a3cefb46502f62ad0de75297800d0ea3",
+      "storedSha256": "b45532d2e39d02c66f7fbdd997fc7d46a3cefb46502f62ad0de75297800d0ea3",
+      "sourceBytes": 17034,
+      "storedBytes": 17034,
+      "losslessGzip": false
+    },
+    {
+      "path": "comparison/all-42-payload-comparison.json.gz",
+      "source": "/tmp/can-reference-contact-analysis-r1/all-42-payload-comparison.json",
+      "sourceSha256": "cac658e7d57b2192486e119e33a3c80b771ec27011d140095526f0c0012c857d",
+      "storedSha256": "70db4089d6016bf76ceb1fb5124ef5de42312bbdb2737d7470c4bf51ff409c28",
+      "sourceBytes": 117045,
+      "storedBytes": 7771,
+      "losslessGzip": true
+    },
+    {
+      "path": "comparison/analyse-saved.py",
+      "source": "/tmp/analyse-can-reference-contact-saved-r1.py",
+      "sourceSha256": "7223a19342a7d57ed02bff2192e89d900c3617fe99bc0c3d6d6d00aefc026f16",
+      "storedSha256": "7223a19342a7d57ed02bff2192e89d900c3617fe99bc0c3d6d6d00aefc026f16",
+      "sourceBytes": 7148,
+      "storedBytes": 7148,
+      "losslessGzip": false
+    },
+    {
+      "path": "comparison/independent-overlap.json",
+      "source": "/tmp/can-reference-opened-overlap-independent-r1.json",
+      "sourceSha256": "2772598c6230fbf166d223cf6f2e3b184cb8546ca97df0e640bd79563cce084e",
+      "storedSha256": "2772598c6230fbf166d223cf6f2e3b184cb8546ca97df0e640bd79563cce084e",
+      "sourceBytes": 17550,
+      "storedBytes": 17550,
+      "losslessGzip": false
+    },
+    {
+      "path": "comparison/independent-overlap.py",
+      "source": "/tmp/check-reference-opened-overlap-independent.py",
+      "sourceSha256": "3e94d1f94bfcdabed4ffb8ab7171e8bc10d4802bda1e08fe9ac214a8b6040dfd",
+      "storedSha256": "3e94d1f94bfcdabed4ffb8ab7171e8bc10d4802bda1e08fe9ac214a8b6040dfd",
+      "sourceBytes": 3873,
+      "storedBytes": 3873,
+      "losslessGzip": false
+    },
+    {
+      "path": "official/reference-animation-audit.json.gz",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/output/reference-contact-audit/animation-audit.json",
+      "sourceSha256": "037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615",
+      "storedSha256": "a22f561df3f5bc96e275e884be535578aa524f48f923c5920530cc101a8fcc32",
+      "sourceBytes": 21177,
+      "storedBytes": 2883,
+      "losslessGzip": true
+    },
+    {
+      "path": "commands/root-drink-can-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-drink-can-tool-result.json",
+      "sourceSha256": "7467d8f64f75d1049a68d44a2877cc6269aea873d740db8422644d1b0669d7d5",
+      "storedSha256": "7467d8f64f75d1049a68d44a2877cc6269aea873d740db8422644d1b0669d7d5",
+      "sourceBytes": 2627,
+      "storedBytes": 2627,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-after-can-guard-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-after-can-guard-tool-result.json",
+      "sourceSha256": "1ebd1c73f98bc03d7adf8d0f38a7804ceed7f5bab9079516af5116357ede7e32",
+      "storedSha256": "1ebd1c73f98bc03d7adf8d0f38a7804ceed7f5bab9079516af5116357ede7e32",
+      "sourceBytes": 578,
+      "storedBytes": 578,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-drink-handoff-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-drink-handoff-tool-result.json",
+      "sourceSha256": "467c062b3c38000c8b2c61fd0150aeb352b6a00e2e1ff44576bdde9553c598ba",
+      "storedSha256": "467c062b3c38000c8b2c61fd0150aeb352b6a00e2e1ff44576bdde9553c598ba",
+      "sourceBytes": 2620,
+      "storedBytes": 2620,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-after-handoff-guard-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-after-handoff-guard-tool-result.json",
+      "sourceSha256": "e120ea1fa06ddb6e59e93390c9a01ee85a6a5cb36d96f8e9a95ff8a649f07d0b",
+      "storedSha256": "e120ea1fa06ddb6e59e93390c9a01ee85a6a5cb36d96f8e9a95ff8a649f07d0b",
+      "sourceBytes": 578,
+      "storedBytes": 578,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-drink-grip-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-drink-grip-tool-result.json",
+      "sourceSha256": "1ac8e47dc7716b097378a97a70d33595b5af28bbbc02b8b4d34bcc8107188ce2",
+      "storedSha256": "1ac8e47dc7716b097378a97a70d33595b5af28bbbc02b8b4d34bcc8107188ce2",
+      "sourceBytes": 894,
+      "storedBytes": 894,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-after-grip-guard-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-after-grip-guard-tool-result.json",
+      "sourceSha256": "591a62ed0bd8f1ba97e60ec79c4417fb2df179e6bbe08a0c6ddc1f02380d0eae",
+      "storedSha256": "591a62ed0bd8f1ba97e60ec79c4417fb2df179e6bbe08a0c6ddc1f02380d0eae",
+      "sourceBytes": 578,
+      "storedBytes": 578,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-audit-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-audit-tool-result.json",
+      "sourceSha256": "42d58a454ff9e3b713099dd12a8ad0ca937a7a6140aabf3aab2aa12c3229cce5",
+      "storedSha256": "42d58a454ff9e3b713099dd12a8ad0ca937a7a6140aabf3aab2aa12c3229cce5",
+      "sourceBytes": 962,
+      "storedBytes": 962,
+      "losslessGzip": false
+    },
+    {
+      "path": "commands/root-after-audit-guard-tool-result.json",
+      "source": "/workspace/johansson-checks/can-reference-contact-r1/root-after-audit-guard-tool-result.json",
+      "sourceSha256": "7c6fd1d8f32c07cc876629efce4d48d411cdbc89f4010fc2766f8218c03f929f",
+      "storedSha256": "7c6fd1d8f32c07cc876629efce4d48d411cdbc89f4010fc2766f8218c03f929f",
+      "sourceBytes": 578,
+      "storedBytes": 578,
+      "losslessGzip": false
+    },
+    {
+      "path": "collect.py",
+      "source": "/tmp/curate-can-reference-contact-r1.py",
+      "sourceSha256": "a259b3f0ce476ca884079730fe86e04f55726247021badbace53331eefc5029c",
+      "storedSha256": "a259b3f0ce476ca884079730fe86e04f55726247021badbace53331eefc5029c",
+      "sourceBytes": 13253,
+      "storedBytes": 13253,
+      "losslessGzip": false
+    }
+  ],
+  "sourceChecksPerBeforeAfter": 2226,
+  "noReplayOrImport": true,
+  "analysisReportSha256": "cac658e7d57b2192486e119e33a3c80b771ec27011d140095526f0c0012c857d",
+  "oldReportSha256": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba",
+  "newReportSha256": "037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615"
+}

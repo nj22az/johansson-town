@@ -1,0 +1,60 @@
+{
+  "scope": "Saved bytes/source inspection only; no replay, comparator or guard was rerun.",
+  "reviewSealSha256": "e1b69d4b28bdfefe1102f08b175a4acdd3e02f35a7f26248510c2d2bce1e73cb",
+  "receiptSha256": "00cb803a41a5560c10c1c0851d809bb61ec9109a420eddda15da8a19ebf308ec",
+  "savedStatus": "PASS_EXACT_ABSENT_METADATA_ACTUAL_CALLERS",
+  "savedError": null,
+  "savedCheckCount": 4967,
+  "savedFailedChecks": [],
+  "profiles": {
+    "resident": {
+      "coreBytesExact": true,
+      "coreSha256": "9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1",
+      "coreBytes": 10290135,
+      "siblingCore": "../drink-can-terminal-owner-selected-2026-11-28/actual-actor/candidate/core.json.gz",
+      "frames": 570,
+      "loadedSources": 193,
+      "random": {
+        "generator": "Park-Miller seed7; natural lively constructor and initial clock unchanged",
+        "draws": 785,
+        "sequenceSha256": "65c5cf6914550e5bfbc4bca1a5277fb9e4ccd61360ae6fd74fffbaa160974783"
+      },
+      "naturalExpiryPlayFrame": null,
+      "onlySourceDeltas": [
+        "src/avatars/drink-can.js",
+        "src/avatars/motion.js"
+      ],
+      "recorderOnlyManifestLiteralChanged": true,
+      "manifestSha256": "9c49ebcff1fe1adb7f952ad92f532e11cd5a135af424c9e538117d076e68a7b0",
+      "recorderSha256": "95510fcb967a855f0479b434949b4cae9d09f181c74c6c6963c9291752a85acc"
+    },
+    "vy": {
+      "coreBytesExact": true,
+      "coreSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc",
+      "coreBytes": 20469616,
+      "siblingCore": "../drink-can-vy-pocket-2026-11-28/results/core-b3105e2b.json.gz",
+      "frames": 810,
+      "loadedSources": 202,
+      "random": {
+        "generator": "Park-Miller host seed7 before imports; normal player constructor/random initial clock untouched",
+        "draws": 806,
+        "sha256": "1e913ec2d4cdb7ecbe02cb47f721f963d7cdc7519781c4af75df5bf868578991"
+      },
+      "naturalExpiryPlayFrame": 605,
+      "onlySourceDeltas": [
+        "src/avatars/drink-can.js",
+        "src/avatars/motion.js"
+      ],
+      "recorderOnlyManifestLiteralChanged": true,
+      "manifestSha256": "4694a4387d25cfe501e6ec86b4032afda4ed1793a65804a9d93e2f68fcb29a7f",
+      "recorderSha256": "6059ce75f2a52b41c726fb9834580e3b0dd987b1853124185a43bcf9917b2357"
+    }
+  },
+  "contactContextOnly": true,
+  "limits": [
+    "Absent-metadata legacy equality for these two exact actual caller fixtures only.",
+    "No metadata activation/contact/anatomy/principles/whole-game/render acceptance.",
+    "Reuses both closed raw controls; neither control is rerun."
+  ],
+  "sequenceAttribution": "Root reports sequential sessions29065,86924,22418; tool-result files retain each running response and CLOSED0 completion."
+}

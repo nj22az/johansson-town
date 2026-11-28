@@ -1,0 +1,114 @@
+{
+  "status": "SOURCE_GRAPHS_AND_MATCHED_CORES_RETAINED_BY_EXACT_REFERENCE",
+  "guardFileCount": 1666,
+  "sourceClosurePins": "protocol/input-pins.json.gz",
+  "matchedCoreAndOriginalEvidence": [
+    {
+      "path": "/tmp/can-terminal-bias-owner-r1/results/candidate/core.json",
+      "bytes": 10290135,
+      "sha256": "9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1"
+    },
+    {
+      "path": "/tmp/can-reference-legacy-resident-r1/results/candidate/core.json",
+      "bytes": 10290135,
+      "sha256": "9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1"
+    },
+    {
+      "path": "/tmp/can-terminal-bias-owner-r1/manifest.json",
+      "bytes": 156013,
+      "sha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c"
+    },
+    {
+      "path": "/tmp/can-terminal-bias-owner-r1/record-actual-actor.mjs",
+      "bytes": 9525,
+      "sha256": "9338e2bb41ab943827164dcf19780779dced146126ca7431db319e8a4a0abed2"
+    },
+    {
+      "path": "/tmp/can-terminal-bias-owner-r1/results/candidate/result.json",
+      "bytes": 66224,
+      "sha256": "a5f0c262b72ec0014188b87c3755382de455ddbe9b577f346ab2113a36d11e70"
+    },
+    {
+      "path": "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/core.json",
+      "bytes": 20469616,
+      "sha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    },
+    {
+      "path": "/tmp/can-reference-legacy-vy-r1/results/control/core.json",
+      "bytes": 20469616,
+      "sha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    },
+    {
+      "path": "/tmp/can-vy-sealed-pocket-protocol-r1/manifest.json",
+      "bytes": 198824,
+      "sha256": "4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b"
+    },
+    {
+      "path": "/tmp/can-vy-sealed-pocket-protocol-r1/record-player-pocket.mjs",
+      "bytes": 15348,
+      "sha256": "adbd325af5a6c1cefceeb4ca364abd0b9ddf72f1c57efb68fc34681a1e8fd595"
+    },
+    {
+      "path": "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/result.json",
+      "bytes": 68783,
+      "sha256": "633082da033a40eada15fb0670d321378cd3aa04b3ce233be13a0ad1e36ad687"
+    }
+  ],
+  "siblingReferences": [
+    {
+      "file": "../drink-can-terminal-owner-selected-2026-11-28/actual-actor/candidate/core.json.gz",
+      "bytes": 2023619,
+      "sha256": "e70a4550a2d07b836090549b6467d4a25471033033e5708557e197b0757e7f95",
+      "decodedBytes": 10290135,
+      "decodedSha256": "9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1"
+    },
+    {
+      "file": "../drink-can-vy-pocket-2026-11-28/results/core-b3105e2b.json.gz",
+      "bytes": 3112933,
+      "sha256": "0c5dc6a4a6f9bd1e74010b658a11d1f9bb092e8c7efe91d80e80be0932ab04f0",
+      "decodedBytes": 20469616,
+      "decodedSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    },
+    {
+      "file": "../drink-can-terminal-owner-selected-2026-11-28/manifest.json",
+      "bytes": 46026,
+      "sha256": "c2a20d9ae9f7e0e896d8697bc99ad46061f8196b72726dba960dcbfa7f930ca6"
+    },
+    {
+      "file": "../drink-can-vy-pocket-2026-11-28/manifest.json",
+      "bytes": 187682,
+      "sha256": "82044bd096cd10a6c8f0b56876cad7e545e62f1dcdcf688c7f73a54030579fdb"
+    },
+    {
+      "file": "../drink-can-reference-math-2026-11-28/manifest.json",
+      "bytes": 12736,
+      "sha256": "4d5a23ae7ca35aa499b19105aacfe0676e1831da08e3683d7718cc27f58eebd6"
+    },
+    {
+      "file": "../drink-can-reference-math-2026-11-28/source/normalizer-65695918.js",
+      "bytes": 14466,
+      "sha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/manifest.json",
+      "bytes": 39453,
+      "sha256": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/runtime-fdca2d7f.js.gz",
+      "bytes": 14303,
+      "sha256": "1a886187f20072df95aefc840d731f7ecf57aff38fe454316830ca04e6c424ba",
+      "decodedBytes": 40552,
+      "decodedSha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "bytes": 38775,
+      "sha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "decodedBytes": 161390,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    }
+  ],
+  "noDuplicateCoreBlobs": true,
+  "noContactPassClaim": true
+}

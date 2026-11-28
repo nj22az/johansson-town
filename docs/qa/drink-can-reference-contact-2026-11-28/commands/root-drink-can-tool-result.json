@@ -1,0 +1,25 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "baea5d",
+      "wall_time_seconds": 1.00079748,
+      "session_id": 52040,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "6f3101",
+      "wall_time_seconds": 5.000857822,
+      "session_id": 52040,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "bed909",
+      "wall_time_seconds": 0.000020884,
+      "exit_code": 0,
+      "original_token_count": 523,
+      "output": "Nils Johansson: rim 0.0 mm off over 174 frames, put right by 6.5 (lip) and 11.1 mm (ring)\nVy: rim 0.0 mm off over 174 frames, put right by 4.7 (lip) and 8.1 mm (ring)\nSverker: rim 0.0 mm off over 174 frames, put right by 6.2 (lip) and 10.8 mm (ring)\nThao: rim 0.0 mm off over 174 frames, put right by 6.1 (lip) and 10.5 mm (ring)\nThuan: rim 0.0 mm off over 174 frames, put right by 6.3 (lip) and 10.6 mm (ring)\nMr Fujita: rim 0.0 mm off over 174 frames, put right by 6.0 (lip) and 10.2 mm (ring)\nTetsuo: rim 0.0 mm off over 174 frames, put right by 6.3 (lip) and 10.7 mm (ring)\nNhung: rim 0.0 mm off over 174 frames, put right by 6.0 (lip) and 10.2 mm (ring)\nMiss Higa: rim 0.0 mm off over 174 frames, put right by 5.8 (lip) and 9.9 mm (ring)\nNils Johansson: rim 0.0 mm off over 174 frames, put right by 6.5 (lip) and 11.1 mm (ring)\nVy: rim 0.0 mm off over 174 frames, put right by 4.7 (lip) and 8.1 mm (ring)\nSverker: rim 0.0 mm off over 174 frames, put right by 6.2 (lip) and 10.8 mm (ring)\n✔ the motion is the one made in Blender: version 2, and on the body it was made on its contacts land where they did there (11835.627415ms)\n✔ every body drinks it: the rim on the lower lip at every frame it is to be, put right by little (99641.628345ms)\n✔ every body, seated, drinks it: the rim on the lower lip at every frame it is to be, put right by little (52737.708742ms)\n✔ the can in the hand: the palm and every finger on it, none of it in the can (1.741336ms)\n✔ the can never goes into the face (1.176224ms)\n✔ the wrists stay within what a wrist does, on every body (6.004918ms)\n✔ nothing pops: no joint turns over between two frames, the can is never snatched, from the blend in to the blend out (24.785432ms)\n✔ the can goes further over as it empties, and the eyes shut for the deep swallows, a breath out after (1.068344ms)\n✔ a resident drinking a can that is open sips it as animated: the rim on the lip, the eyes shut for the swallow (220.485945ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 165622.509452\n"
+    }
+  ]
+}

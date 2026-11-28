@@ -1,0 +1,80 @@
+--- selected7936/src/avatars/drink-can.js
++++ observe/src/avatars/drink-can.js
+@@ -243,6 +243,7 @@
+  const lastT=played.get(avatar);if(lastT===undefined||Math.abs(t-lastT)>.1)chosen.delete(avatar);played.set(avatar,t);
+  // (blended level by level where the move says how far in and out it is; the hands' level is the contacts' weight)
+  const lw=blend?levelWeights(blend):null;if(lw)w=lw[2];
++ globalThis.__vyPocketObserve?.(avatar,'play-begin',{t,w,blend,lw,cues});
+  // The actual-source layer owns entry and exit only. At full keyed ownership keep the original retarget, including
+  // its off-lip wrist/world-turn relaxation; the procedural stable pole search must not replace the authored core.
+  if(lw?.every(weight=>weight===1))under=null;
+@@ -262,7 +263,9 @@
+    goals[side]=goal.sub(avatar.bones['hand'+side].getWorldPosition(_v));}
+   // (the paths are the motion's body's in this body's size; what is not of this body's size put right: the can in the hand
+   // and the hooked finger, near where they make a contact (the rim at the lip, the ring, the pocket))
+-  if(prop)sizeContacts(avatar,prop,t,mouth,goals);}
++  globalThis.__vyPocketObserve?.(avatar,'raw-left-guide',{t,w,lw,mouth,goals,leftWrist:_v});
++  if(prop)sizeContacts(avatar,prop,t,mouth,goals);
++  globalThis.__vyPocketObserve?.(avatar,'sized-left-guide',{t,w,lw,mouth,goals});}
+  // A can already displayed in its socket supplies the physical under-pose as well as its joint rotations. Let the
+  // existing hand-level weight move that held object, rather than a leading upper-arm turn swinging a bent forearm
+  // before the hand's level has begun. At full weight this is the same authored/retargeted target as the normal path.
+@@ -307,10 +310,13 @@
+    avatar.bones.handR.quaternion.copy(avatar.bones.handR.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(turn));avatar.bones.handR.updateWorldMatrix(false,true);
+   }
+   const polePoint=side==='R'&&heldTarget?underFrame.localToWorld(under.elbow.clone().lerp(heldTarget.elbow,heldWeight)):null;
++  if(side==='L')globalThis.__vyPocketObserve?.(avatar,'main-left-before',{t,w,near,firm,much,goal,before});
+   fix[side]=bring(avatar,side,null,goal,much,side==='R'?1:near,firm,side,underArm??(side==='L'?w:1),underArm!==null?{authority:underArm,polePoint}:false);
++  if(side==='L')globalThis.__vyPocketObserve?.(avatar,'main-left-after',{t,w,near,firm,much,goal,fix:fix[side]});
+   // (the left, hanging or easy at his side, steadied where no contact holds it; by as much as the move is in, so it ends on the
+   // animator's own arm)
+   if(side==='L')steady(avatar,side,before,t,w*(1-Math.max(near,prop?.userData?.sealed?sampleTrack(M,POCKET_NEAR,t):0)));
++  if(side==='L')globalThis.__vyPocketObserve?.(avatar,'main-left-after-steady',{t,w,near,fix:fix[side]});
+   // (off the lip, the right wrist kept within what a wrist does, softly: the can a little less tipped on a body whose arm
+   // will not turn it so, rather than the wrist bent past its end)
+   const off=1-Math.max(cues.lip,sampleTrack(M,LIP_NEAR,t));   // (let go of over 0.3 s each side of the lip, as the rim is)
+@@ -348,7 +354,9 @@
+   // (the hand turning with the arm as it is moved, its turn at the wrist kept, and held to what a wrist does: a hand putting
+   // a thing in a pocket is not held to a turn in the world, and the elbow, sought round for one, would go from one side to
+   // the other between frames as the hand lets go)
++  globalThis.__vyPocketObserve?.(avatar,'pocket-before',{t,w,cues,pocket,hook});
+   fix.pocket=bring(avatar,'L',hookLocal(avatar),avatar.bones.chest.localToWorld(pocket.clone()),cues.pocket*w,false);
++  globalThis.__vyPocketObserve?.(avatar,'pocket-after',{t,w,cues,pocket,hook,fix:fix.pocket});
+   // (eased into its ends, by as much as the pocket holds the hand: a hard stop at them stopped the hand dead in a frame)
+   {const q=avatar.bones.handL.quaternion,soft=q.clone();softWrist(soft,'L');q.slerp(soft,Math.min(1,cues.pocket*w));}avatar.bones.handL.updateWorldMatrix(false,true);
+  }else if(S?.lastFix&&t>S.lastFixAt&&t<S.lastFixAt+.25){
+@@ -356,6 +364,7 @@
+   const f=1-smooth((t-S.lastFixAt)/.25),hand=avatar.bones.handL.getWorldPosition(new THREE.Vector3());
+   fix.ring=bring(avatar,'L',null,hand.clone().add(S.lastFix),f,true,.4,'ring');   // (the elbow on the way the ring had it, the hand held as firmly)
+  }
++ globalThis.__vyPocketObserve?.(avatar,'play-end',{t,w,cues,fix});
+  return {...cues,fix};
+ }
+ 
+@@ -375,17 +384,24 @@
+  const own=canSocket(m,prop,'R'),theirs=canSocket(m0,prop,'R'),handR=avatar.bones.handR.getWorldQuaternion(new THREE.Quaternion());
+  // (a point of the can, from the wrist: in this body's socket, less the motion's body's in this body's size)
+  const held=p=>p.clone().applyQuaternion(own.quaternion).add(own.position).sub(p.clone().applyQuaternion(theirs.quaternion).add(theirs.position).multiplyScalar(f)).applyQuaternion(handR);
++ globalThis.__vyPocketObserve?.(avatar,'size-begin',{t,mouth,ring,pocket,f,x,i,j,u,goalL:goals.L,handR,off:S?.off??null,done:S?.done??null});
+  if(mouth>0)goals.R.addScaledVector(held(canRim(prop)),-mouth);
+  if(ring>0||pocket>0){
+   const handL=avatar.bones.handL.getWorldQuaternion(new THREE.Quaternion()),hook=hookLocal(avatar).sub(new THREE.Vector3(...handPoint(m0,'L',HAND.hookAt)).multiplyScalar(f)).applyQuaternion(handL);
++  globalThis.__vyPocketObserve?.(avatar,'hook-before',{t,ring,pocket,f,goalL:goals.L,handL,hook});
+   goals.L.addScaledVector(hook,-Math.max(ring,pocket));
++  globalThis.__vyPocketObserve?.(avatar,'hook-after',{t,ring,pocket,f,goalL:goals.L,handL,hook});
+   if(ring>0){
+    // (the ring's place on the can, in this body's socket against the motion's body's; from the tear, as it last was there)
+    const rings=ringsHeld.get(prop)||{};if(!S.off){rings.v=held(S.ring.clone().applyMatrix4(S.tab.matrix)).applyQuaternion(handR.clone().invert());ringsHeld.set(prop,rings);}
+-   if(rings.v)goals.L.addScaledVector(rings.v.clone().applyQuaternion(handR),ring);}
++   globalThis.__vyPocketObserve?.(avatar,'ring-before',{t,ring,pocket,f,goalL:goals.L,ringLocal:rings.v,handR,addPresent:!!rings.v,off:S.off});
++   if(rings.v)goals.L.addScaledVector(rings.v.clone().applyQuaternion(handR),ring);
++   globalThis.__vyPocketObserve?.(avatar,'ring-after',{t,ring,pocket,f,goalL:goals.L,ringLocal:rings.v,handR,addPresent:!!rings.v,off:S.off});}
+   if(pocket>0){const chest=avatar.bones.chest.getWorldQuaternion(new THREE.Quaternion()),own=pockets.get(avatar)||pockets.set(avatar,pocketMouth(avatar)).get(avatar);
+    madePocket??=pocketMouth({measure:m0,recipe:recipeFor(M.props?.can?.made?.name||'Nils Johansson')});
+-   goals.L.addScaledVector(own.clone().sub(madePocket.clone().multiplyScalar(f)).applyQuaternion(chest),pocket);}
++   globalThis.__vyPocketObserve?.(avatar,'own-pocket-before',{t,ring,pocket,f,goalL:goals.L,own,madePocket,chest});
++   goals.L.addScaledVector(own.clone().sub(madePocket.clone().multiplyScalar(f)).applyQuaternion(chest),pocket);
++   globalThis.__vyPocketObserve?.(avatar,'own-pocket-after',{t,ring,pocket,f,goalL:goals.L,own,madePocket,chest});}
+  }
+ }
+ 

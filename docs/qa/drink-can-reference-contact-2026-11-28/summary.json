@@ -1,0 +1,726 @@
+{
+  "status": "SAVED_OFFICIAL_PAYLOAD_COMPARISON_COMPLETE_NOT_MOTION_ACCEPTANCE",
+  "inputs": {
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/output/reference-contact-audit/animation-audit.json": "037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/tmp/can-reference-opened-overlap-independent-r1.json": "2772598c6230fbf166d223cf6f2e3b184cb8546ca97df0e640bd79563cce084e"
+  },
+  "scriptSha256": "7223a19342a7d57ed02bff2192e89d900c3617fe99bc0c3d6d6d00aefc026f16",
+  "sameBodiesFpsThresholdsExclusions": true,
+  "rowCount": 42,
+  "oldStatusCounts": {
+    "pass": 29,
+    "fail": 7,
+    "n/a": 6
+  },
+  "newStatusCounts": {
+    "pass": 30,
+    "fail": 6,
+    "n/a": 6
+  },
+  "statusChanges": [
+    {
+      "move": "DrinkCanOpened",
+      "body": "Johansson",
+      "check": "ease",
+      "oldStatus": "fail",
+      "newStatus": "pass"
+    }
+  ],
+  "newFailTuples": [],
+  "removedFailTuples": [
+    [
+      "DrinkCanOpened",
+      "ease",
+      "Johansson"
+    ]
+  ],
+  "fixedBaselineScope": {
+    "baselineTupleCount": 10,
+    "old": {
+      "additions": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ]
+      ],
+      "removals": [
+        [
+          "DrinkCan",
+          "ease",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Vy"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Vy"
+        ]
+      ],
+      "present": [
+        [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Vy"
+        ]
+      ]
+    },
+    "new": {
+      "additions": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ]
+      ],
+      "removals": [
+        [
+          "DrinkCan",
+          "ease",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Vy"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Vy"
+        ]
+      ],
+      "present": [
+        [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Vy"
+        ]
+      ]
+    }
+  },
+  "criterionIdentityRule": "For ease compare joint/kind/reported at or terminal to/from; retain complete payloads when stroke starts/metrics change. Arcs compare reported from/to, overlap compare hierarchy pair. This classifies saved criteria only; no raw unrounded metric is invented.",
+  "criterionChanges": [
+    {
+      "move": "DrinkCan",
+      "body": "Sverker",
+      "check": "ease",
+      "cleared": [
+        {
+          "id": [
+            "elbowR",
+            "ends",
+            0.783
+          ],
+          "payload": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.087,
+            "endSpeed": 0.524,
+            "peak": 1.94
+          }
+        }
+      ],
+      "added": []
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Johansson",
+      "check": "ease",
+      "cleared": [
+        {
+          "id": [
+            "handR",
+            "steps",
+            3.967
+          ],
+          "payload": {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 3.967,
+            "step": 0.5,
+            "by": 0.4
+          }
+        }
+      ],
+      "added": []
+    }
+  ],
+  "precisionLimits": [
+    "Official payload is rounded; matching a displayed number does not establish equality of hidden raw samples.",
+    "A passing worstStep summary can exceed the nominal ratio threshold where the actual analyser uses other stroke criteria; failures[] remains authoritative.",
+    "No actor/player active-metadata replay, source curve causality, full audit/guard, visual or publication acceptance follows."
+  ],
+  "changedPayloadRows": 18,
+  "changedNumericLeaves": 52,
+  "changedLeaves": 76,
+  "remainingFailures": [
+    {
+      "move": "DrinkCan",
+      "body": "Vy",
+      "check": "arcs",
+      "payload": {
+        "result": "fail",
+        "effector": "handL",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 3,
+        "failing": 1,
+        "main": {
+          "chord": 0.412,
+          "deviation": 0.27
+        },
+        "worst": {
+          "from": 1.933,
+          "to": 2.367,
+          "chord": 0.2,
+          "deviation": 0.624,
+          "path": 0.342,
+          "ok": false
+        },
+        "why": "1 of 3 strokes of the handL outside 10-50%: the worst 62.4% off a 20 cm chord (1.933-2.367 s)",
+        "list": [
+          {
+            "from": 0.317,
+            "to": 1.083,
+            "chord": 0.412,
+            "deviation": 0.27,
+            "path": 0.581,
+            "ok": true
+          },
+          {
+            "from": 1.933,
+            "to": 2.367,
+            "chord": 0.2,
+            "deviation": 0.624,
+            "path": 0.342,
+            "ok": false
+          },
+          {
+            "from": 2.567,
+            "to": 3.117,
+            "chord": 0.306,
+            "deviation": 0.15,
+            "path": 0.374,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "body": "Johansson",
+      "check": "ease",
+      "payload": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "why": "elbowR ends at 59% of its top speed (0.567-0.783 s)",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "body": "Sverker",
+      "check": "ease",
+      "payload": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR steps by 53% of its top speed in a frame at 0.8 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Vy",
+      "check": "overlap",
+      "payload": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -49 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 460,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Johansson",
+      "check": "overlap",
+      "payload": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 7 frames, stops -53 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 464,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Sverker",
+      "check": "overlap",
+      "payload": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -50 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 461,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "allSixEaseRows": [
+    {
+      "move": "DrinkCan",
+      "body": "Vy",
+      "old": {
+        "result": "pass",
+        "segments": 40,
+        "failing": 0,
+        "worstEdge": 0.478,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 9.017,
+        "worstStep": 0.473,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 8.733,
+        "why": "",
+        "failures": []
+      },
+      "new": {
+        "result": "pass",
+        "segments": 40,
+        "failing": 0,
+        "worstEdge": 0.444,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 9.017,
+        "worstStep": 0.465,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 6.833,
+        "why": "",
+        "failures": []
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "body": "Johansson",
+      "old": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.653,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "why": "elbowR ends at 65% of its top speed (0.583-0.783 s)",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783,
+            "startSpeed": 0.002,
+            "endSpeed": 0.653,
+            "peak": 1.82
+          }
+        ]
+      },
+      "new": {
+        "result": "fail",
+        "segments": 44,
+        "failing": 1,
+        "worstEdge": 0.594,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.499,
+        "worstStepJoint": "shoulderL",
+        "worstStepAt": 2.867,
+        "why": "elbowR ends at 59% of its top speed (0.567-0.783 s)",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.01,
+            "endSpeed": 0.594,
+            "peak": 1.78
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "body": "Sverker",
+      "old": {
+        "result": "fail",
+        "segments": 47,
+        "failing": 2,
+        "worstEdge": 0.524,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.708,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR ends at 52% of its top speed (0.567-0.783 s); elbowR steps by 68% of its top speed in a frame at 0.8 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.087,
+            "endSpeed": 0.524,
+            "peak": 1.94
+          },
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.682,
+            "by": 1.32
+          }
+        ]
+      },
+      "new": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 1,
+        "worstEdge": 0.454,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR steps by 53% of its top speed in a frame at 0.8 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.531,
+            "by": 1.02
+          }
+        ]
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Vy",
+      "old": {
+        "result": "pass",
+        "segments": 29,
+        "failing": 0,
+        "worstEdge": 0.483,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 5.817,
+        "worstStep": 0.47,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 5.533,
+        "why": "",
+        "failures": []
+      },
+      "new": {
+        "result": "pass",
+        "segments": 29,
+        "failing": 0,
+        "worstEdge": 0.448,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 5.817,
+        "worstStep": 0.463,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 3.633,
+        "why": "",
+        "failures": []
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Johansson",
+      "old": {
+        "result": "fail",
+        "segments": 32,
+        "failing": 1,
+        "worstEdge": 0.368,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 5.333,
+        "worstStep": 0.5,
+        "worstStepJoint": "handR",
+        "worstStepAt": 3.967,
+        "why": "handR steps by 50% of its top speed in a frame at 3.967 s",
+        "failures": [
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 3.967,
+            "step": 0.5,
+            "by": 0.4
+          }
+        ]
+      },
+      "new": {
+        "result": "pass",
+        "segments": 31,
+        "failing": 0,
+        "worstEdge": 0.373,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 5.333,
+        "worstStep": 0.499,
+        "worstStepJoint": "handR",
+        "worstStepAt": 3.967,
+        "why": "",
+        "failures": []
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "body": "Sverker",
+      "old": {
+        "result": "pass",
+        "segments": 35,
+        "failing": 0,
+        "worstEdge": 0.38,
+        "worstEdgeJoint": "handR",
+        "worstEdgeAt": 3.033,
+        "worstStep": 0.708,
+        "worstStepJoint": "handR",
+        "worstStepAt": 1.283,
+        "why": "",
+        "failures": []
+      },
+      "new": {
+        "result": "pass",
+        "segments": 34,
+        "failing": 0,
+        "worstEdge": 0.426,
+        "worstEdgeJoint": "handR",
+        "worstEdgeAt": 3.033,
+        "worstStep": 0.707,
+        "worstStepJoint": "handR",
+        "worstStepAt": 1.283,
+        "why": "",
+        "failures": []
+      }
+    }
+  ]
+}

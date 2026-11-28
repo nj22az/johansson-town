@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "8e4732",
+      "wall_time_seconds": 1.001030552,
+      "session_id": 86924,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "3abb8f",
+      "wall_time_seconds": 0.000024739,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{\"status\":\"GENUINE_PLAYER_FACTORY_TAKE_FINISHED_NOT_YET_COMPARED\",\"mode\":\"control\",\"frames\":810,\"observerEvents\":0,\"coreSha256\":\"b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc\",\"error\":null,\"integrityErrors\":[]}\n"
+    }
+  ]
+}

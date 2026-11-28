@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_COPY_PREPARED_ONLY_UNRUN_LEGACY_ABSENT_METADATA",
+  "files": {
+    "manifest.json": "4694a4387d25cfe501e6ec86b4032afda4ed1793a65804a9d93e2f68fcb29a7f",
+    "observer.diff": "6dabc1dc084dd8b2c4fd70ae53ddbc16721dbaf08aaeb761b49878e0b91aca2d",
+    "record-player-pocket.mjs": "6059ce75f2a52b41c726fb9834580e3b0dd987b1853124185a43bcf9917b2357",
+    "compare-neutrality.py": "9b191aa47006905af09f5807ba73c9b2a8504f66c0252357a3417ae110dcc4ec",
+    "PROTOCOL.md": "df0a392662bbae8366ef52afebdb56836642b693abde683a6da28f584209cd9e",
+    "README.md": "d2ba84661f37a42f330abd8de776ec81bf80ba3f879af44b0a4d7cde6a92ab66",
+    "HANDOFF.md": "3371c8491ec1f6f9e0c3583c0cabeb3bcd042e252a056b44d797b488c0d373e6",
+    "context-source-pins.json": "0d6c7a9fd52193c65a6f95afa94249d429309840fc1855bfd550c7af0cf23773",
+    "source-preparation-script.py": "35a2917ef9e3d203cbe998d04c4f95d2a8012a75b067b9f96de021d8db8ff4af",
+    "context-sources/src/game.js": "f6833e112fb9ad2860840770d90026d182a7b9f7277835dbd8e9fd3cfc23c7d5",
+    "context-sources/tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+  },
+  "noSelfHash": "Preserve this file SHA externally before any take; recorder/comparator protect its exact initial bytes before/after.",
+  "sourceVerification": "Standard copy/hash/text preparation only. No source parse/import, replay, test, audit, bake, render or comparator. Historical copied protocol/README describe the closed source fixture; PREPARATION.md describes this isolated control-mode candidate graph."
+}

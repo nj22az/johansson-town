@@ -1,0 +1,11 @@
+--- closed-recorder9338
++++ legacy-replay-recorder
+@@ -7,7 +7,7 @@
+ import {dirname,resolve,relative,extname,sep} from 'node:path';
+ 
+ const BASE=dirname(fileURLToPath(import.meta.url)),SELF=fileURLToPath(import.meta.url);
+-const MANIFEST=resolve(BASE,'manifest.json'),MANIFEST_SHA='6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c';
++const MANIFEST=resolve(BASE,'manifest.json'),MANIFEST_SHA='9c49ebcff1fe1adb7f952ad92f532e11cd5a135af424c9e538117d076e68a7b0';
+ const variant=process.argv[2];if(!['control','candidate'].includes(variant)||process.argv.length!==3)throw Error('Expected one exact variant: control or candidate');
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const SELF_SHA=hash(readFileSync(SELF));

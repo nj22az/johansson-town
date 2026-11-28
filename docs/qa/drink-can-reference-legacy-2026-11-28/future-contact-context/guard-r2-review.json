@@ -1,0 +1,13 @@
+{
+  "status": "NARROW_DEPENDENCY_ROUTING_GUARD_SOURCE_PREPARED_UNRUN",
+  "files": {
+    "/workspace/johansson-checks/can-reference-contact-r1/verify-contact-inputs.py": "79ff9406393585e1bf755822995facfe4b5c0643db60ed49c152954132e5b270",
+    "/workspace/johansson-checks/can-reference-contact-r1/verify-contact-inputs-r2.py": "059cd6a9f744087ffc49ecf89451af55ae0a50981a5445d27581da4f484e2859",
+    "/workspace/johansson-checks/can-reference-contact-r1/guard-r2.diff": "687eeb5bf4ef23a6b6db2856502364a1b57c8c856945104fe8b55c34f6d5b38d",
+    "/workspace/johansson-checks/can-reference-contact-r1/GUARD-R2-ADDENDUM.md": "57dce4ec27d54030c9c03a96e806ab5aed5dbf3fa8236288a428512ccea8d432",
+    "/workspace/johansson-checks/can-reference-contact-r1/preflight.json": "ce44e781892c2fe082d8e019e93f07c52748747629c7ecc6bf23396aa60900d2",
+    "/tmp/can-reference-legacy-validation-r1/review-seal.json": "e1b69d4b28bdfefe1102f08b175a4acdd3e02f35a7f26248510c2d2bce1e73cb"
+  },
+  "onlyChange": "Candidate node_modules must be a symlink strictly resolving to the pinned private dependency directory; all original guards retained.",
+  "noGuardTestReplayOrImportExecuted": true
+}

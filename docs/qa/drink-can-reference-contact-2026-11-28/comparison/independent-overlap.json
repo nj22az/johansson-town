@@ -1,0 +1,946 @@
+{
+  "status": "INDEPENDENT_SAVED_REPORT_OPENED_OVERLAP_AND_FIXED_SCOPE_CHECK",
+  "inputs": {
+    "old": {
+      "path": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+      "sha256": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba",
+      "bytes": 21625
+    },
+    "new": {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/output/reference-contact-audit/animation-audit.json",
+      "sha256": "037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615",
+      "bytes": 21177
+    },
+    "baseline": {
+      "path": "/workspace/nj22az.github.io/johansson-town/tests/animation-principles.baseline.json",
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+      "bytes": 18019
+    }
+  },
+  "thresholdsAndExclusionsExactlyEqual": true,
+  "statusRows": 42,
+  "openedOverlap": [
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "overlap",
+        "Vy"
+      ],
+      "baselineFail": true,
+      "old": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -49 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 460,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "new": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -49 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 460,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "payloadExactlyEqual": true,
+      "oldFailedCriteria": [
+        {
+          "from": "primary",
+          "to": "secondary",
+          "start": 6,
+          "stop": -49,
+          "need": [
+            5,
+            10
+          ],
+          "ok": false
+        }
+      ],
+      "newFailedCriteria": [
+        {
+          "from": "primary",
+          "to": "secondary",
+          "start": 6,
+          "stop": -49,
+          "need": [
+            5,
+            10
+          ],
+          "ok": false
+        }
+      ]
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "overlap",
+        "Johansson"
+      ],
+      "baselineFail": true,
+      "old": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 7 frames, stops -53 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 464,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "new": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 7 frames, stops -53 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 464,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "payloadExactlyEqual": true,
+      "oldFailedCriteria": [
+        {
+          "from": "primary",
+          "to": "secondary",
+          "start": 7,
+          "stop": -53,
+          "need": [
+            5,
+            10
+          ],
+          "ok": false
+        }
+      ],
+      "newFailedCriteria": [
+        {
+          "from": "primary",
+          "to": "secondary",
+          "start": 7,
+          "stop": -53,
+          "need": [
+            5,
+            10
+          ],
+          "ok": false
+        }
+      ]
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "overlap",
+        "Sverker"
+      ],
+      "baselineFail": true,
+      "old": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -50 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 461,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "new": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -50 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 461,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "payloadExactlyEqual": true,
+      "oldFailedCriteria": [
+        {
+          "from": "primary",
+          "to": "secondary",
+          "start": 6,
+          "stop": -50,
+          "need": [
+            5,
+            10
+          ],
+          "ok": false
+        }
+      ],
+      "newFailedCriteria": [
+        {
+          "from": "primary",
+          "to": "secondary",
+          "start": 6,
+          "stop": -50,
+          "need": [
+            5,
+            10
+          ],
+          "ok": false
+        }
+      ]
+    }
+  ],
+  "fixedBaselineGlobalTuples": 1009,
+  "fixedBaselineTuplesInScope": 10,
+  "roles": {
+    "old": {
+      "fails": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Vy"
+        ]
+      ],
+      "failCount": 7,
+      "fixedAdditions": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ]
+      ],
+      "scopedFixedRemovals": [
+        [
+          "DrinkCan",
+          "ease",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Vy"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Vy"
+        ]
+      ]
+    },
+    "new": {
+      "fails": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Vy"
+        ]
+      ],
+      "failCount": 6,
+      "fixedAdditions": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ]
+      ],
+      "scopedFixedRemovals": [
+        [
+          "DrinkCan",
+          "ease",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Vy"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Vy"
+        ]
+      ]
+    }
+  },
+  "newFailTuples": [],
+  "clearedFailTuples": [
+    [
+      "DrinkCanOpened",
+      "ease",
+      "Johansson"
+    ]
+  ],
+  "all42Statuses": [
+    {
+      "tuple": [
+        "DrinkCan",
+        "anticipation",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "anticipation",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "anticipation",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "arcs",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "arcs",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "arcs",
+        "Vy"
+      ],
+      "old": "fail",
+      "new": "fail"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "ease",
+        "Johansson"
+      ],
+      "old": "fail",
+      "new": "fail"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "ease",
+        "Sverker"
+      ],
+      "old": "fail",
+      "new": "fail"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "ease",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "overlap",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "overlap",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "overlap",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "squash",
+        "Johansson"
+      ],
+      "old": "n/a",
+      "new": "n/a"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "squash",
+        "Sverker"
+      ],
+      "old": "n/a",
+      "new": "n/a"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "squash",
+        "Vy"
+      ],
+      "old": "n/a",
+      "new": "n/a"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "twins",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "twins",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "twins",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "volume",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "volume",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCan",
+        "volume",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "anticipation",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "anticipation",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "anticipation",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "arcs",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "arcs",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "arcs",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "ease",
+        "Johansson"
+      ],
+      "old": "fail",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "ease",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "ease",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "overlap",
+        "Johansson"
+      ],
+      "old": "fail",
+      "new": "fail"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "overlap",
+        "Sverker"
+      ],
+      "old": "fail",
+      "new": "fail"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "overlap",
+        "Vy"
+      ],
+      "old": "fail",
+      "new": "fail"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "squash",
+        "Johansson"
+      ],
+      "old": "n/a",
+      "new": "n/a"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "squash",
+        "Sverker"
+      ],
+      "old": "n/a",
+      "new": "n/a"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "squash",
+        "Vy"
+      ],
+      "old": "n/a",
+      "new": "n/a"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "twins",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "twins",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "twins",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "volume",
+        "Johansson"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "volume",
+        "Sverker"
+      ],
+      "old": "pass",
+      "new": "pass"
+    },
+    {
+      "tuple": [
+        "DrinkCanOpened",
+        "volume",
+        "Vy"
+      ],
+      "old": "pass",
+      "new": "pass"
+    }
+  ],
+  "limits": [
+    "No report generation, actor replay, test, product import or source/baseline modification.",
+    "This independently checks saved overlap payloads and tuple counts; parent owns the full42 numeric comparison."
+  ],
+  "inputsStable": true
+}

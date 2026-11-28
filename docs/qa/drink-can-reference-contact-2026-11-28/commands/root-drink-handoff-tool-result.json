@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "71f441",
+      "wall_time_seconds": 1.00014967,
+      "session_id": 61517,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "f35c9a",
+      "wall_time_seconds": 0.000026587,
+      "exit_code": 0,
+      "original_token_count": 558,
+      "output": "Measured drink handoff maxima: {\"wristStep\":0.02744193327434053,\"jointTurn\":0.2283599420581606,\"angularStepChange\":0.05538696650826541,\"wristExcess\":0.03943244399466317,\"headTranslation\":0,\"clavicleStep\":0}\n✔ the first authored coffee and hot-sake sip after a can reaches the lips on the same animator (1413.16246ms)\nℹ Maximum first-sip rim error: 0.000mm\n✔ the real rendered can pose eases into coffee without a wrist snap after the adapter fits it (458.989119ms)\nℹ Maximum entry wrist step: 26.329mm\n✔ interrupting the handoff returns from its current rendered pose, with no frozen or jumping wrist (249.552015ms)\nℹ Maximum interrupted-release wrist step: 7.946mm\n✔ a bought-can gesture transfers ownership even when generic consumption is null (157.047109ms)\n✔ the ordinary coffee cycle keeps its authored arc and exact contact without the former elbow velocity step (701.304305ms)\nℹ Maximum coffee-only angular step change: 0.0404030rad (former Sverker fault0.0611427rad)\n✔ interrupting a keyed can at the lips eases the actual wrist back to rest (358.359295ms)\nℹ Maximum keyed-can release wrist step: 25.651mm\n✔ a second vessel after one Sit frame keeps the displayed pose and closes the extreme-body contact continuously (311.042239ms)\nℹ Second-vessel maximum wrist step 13.064mm; final rim error 0.000mm\n✔ a displayed idle can keeps its actual source through keyed entry, the whole performance, fade-out and expiry (4565.210585ms)\nℹ Whole keyed can maximum step 27.424mm; first displayed-source join 0.100mm; lip error 0.000mm\n✔ interrupting and restarting the same displayed can preserves the real intermediate pose (2180.050029ms)\nℹ Interrupted/restarted can maximum step 29.485mm; source join 0.216mm\n✔ idle sealed and opened cans own only the right arm and leave ordinary acting and tab state alone (4029.643048ms)\n✔ full keyed can ownership preserves the original retarget independently of its actual cached source (9943.923116ms)\nℹ 24 measured paired full-ownership poses and rim/lip comparisons; 24 strict2mm actual sources; 8 actual finger/ring comparisons\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 25562.700217\n"
+    }
+  ]
+}

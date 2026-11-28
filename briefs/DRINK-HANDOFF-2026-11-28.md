@@ -634,3 +634,35 @@ The compact exact pure-gate archive is `docs/qa/drink-can-reference-math-2026-11
 31 checksums, directly compared all 23 retained artifacts with their original bytes, and verified eleven sibling
 references. The 22,595,579-byte grid is lossless gzip; the full 194-file raw/exposed closure remains external and pinned.
 The original unrun `898` draft and its source corrections are preserved separately from the passing `656` results.
+
+Both real absent-metadata compatibility runs then passed without replaying their closed controls: resident session
+29065 matches all 570 captured frames/core `9dd5`, Vy player session 86924 matches all 810/core `b310`. Saved comparator
+22418 closes zero with **4,967 checks**, receipt `00cb803a41a5560c10c1c0851d809bb61ec9109a420eddda15da8a19ebf308ec`.
+Exact source URL/order, full core bytes, random sequences, public clocks and tab/expiry/disposal remain unchanged.
+`docs/qa/drink-can-reference-legacy-2026-11-28/` retains the exact evidence, linking both existing core archives.
+Root verified 32 checksums, 27 direct original copies and nine sibling references. This proves the two legacy fixtures,
+not every active-metadata caller. The new dependency-routing guard also verifies the actual candidate node_modules
+symlink points to the pinned private directory; original guard and seals stay unchanged.
+
+Active metadata then passes all unchanged focused commands in the fresh proper Office/Town isolate: can **9/9**
+(session 52040, 165.623 s), handoff **11/11** (61517, 25.563 s), grip **4/4** (38142, 60.248 s). After each command,
+all **2,234** guard checks pass with the same actual legacy receipt, 1,022 source/verify records, 168 dependencies and
+unchanged `47fd` baseline. Targeted original audit 9161 closes zero; its actual output is `animation-audit.json`, SHA
+`037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615`. Exit zero is not a passing principles verdict.
+
+Across the full 42 official payloads, failures improve **7→6**, with no new failure tuple. Johansson opened ease clears;
+Sverker sealed elbow-end clears while its separate early step remains (.682/by1.32 → .531/by1.02). All three opened
+overlap payloads are exactly unchanged and inherited. Fixed-baseline scope improves **+3/−6 → +2/−6**; the remaining
+additions are sealed Johansson ease and sealed Vy arcs. No baseline file was edited. Numeric tradeoffs include Vy arc
+.623→.624, opened Johansson worstEdge .368→.373 and opened Sverker .380→.426; all original segmentation changes and
+76 changed leaves/52 numeric leaves are retained. Handoff angularStepChange improves to .05538696650826541 under .06,
+wristExcess .03943244399466317 under .05; jointTurn rises slightly to .2283599420581606, wristStep .02744193327434053.
+
+The lead selects **a80/fdca/656/266/cca** as the next EXTERNAL repair base, based on exact compatibility, independent
+reference math, all 24 strict focused cases and the retained criterion improvements. This selects no unmeasured Vy
+curve and promotes no Town/live source. Full active-metadata actual-caller, visual and full guard acceptance remain
+pending; the two new principle failures still block completion. `docs/qa/drink-can-reference-contact-2026-11-28/`
+retains all results and comparisons. Root verified 19 checksums/15 direct original copies and independently compared
+the actual old/new 42 rows and three inherited overlap payloads. Next preparation is a passive canonical early-elbow
+trace using unchanged public audit recorder/clock functions; a new raw-record control must match the saved `037cb`
+payloads before an observed run may be compared. It is not a genuine-player fixture, and no new trace has run.

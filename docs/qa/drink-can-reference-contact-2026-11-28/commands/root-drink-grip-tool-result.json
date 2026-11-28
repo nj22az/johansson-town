@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "bed144",
+      "wall_time_seconds": 1.001295756,
+      "session_id": 38142,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "e3ce54",
+      "wall_time_seconds": 0.000028259,
+      "exit_code": 0,
+      "original_token_count": 134,
+      "output": "✔ every named character grips every drink with the visible hand throughout seated and standing sips (39586.195067ms)\n✔ Fujita and every actor receive the correct vessel on the first frame and keep gripping during idle holds (6769.762982ms)\n✔ creator proportions keep the grip at minimum and maximum sizes (4226.757411ms)\n✔ resting arms stay low beside the body and lift the drink only to sip (8063.595877ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 60248.385898\n"
+    }
+  ]
+}

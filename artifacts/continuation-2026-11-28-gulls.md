@@ -1484,3 +1484,59 @@ Peerrehashed1011protectedinputs; no rerun. This archives originalunrun898draft v
 Nextsource-checkpoint: `/workspace/johansson-onsen-clearance/first-approach-v08-core-checkpoint-01/`, eightmodules,
 patch66bb43c5ff357026d9957fcd5e4a9c2e12c84676a4985a693f2cd913341be060/pins749cf3a480fb0d0ffbe98fa88f924df16306382976
 aea03153322f72f7bb09e3. SOURCE syntaxonly, livebytesheld forroot/peerread whileharnessfinishes. No physicalimport/trial.
+
+### 15:58 UTC · legacy exact and all24 active-metadata focused cases passed; v08 final source gate
+
+Root read final legacy protocol/seale1b69d4b/comparator90600ebb and both recorder-onlymanifestliteral diffs; root
+directly checked11sealentries+1666inputguards. Newresident29065 CLOSED0 ->570frames/core9dd5a22bdd31b25d879f95b75ddf9105
+03a6edf1e47e21729f5dc43de9e0dcd1/785RNG/193URLs; rootrechecked1666pins thenVy86924 CLOSED0 ->810/coreb310/806RNG/
+202URLs/expiry605. Onlyfdca/656 overlays vsselected7936/85cc; exacted4 withoutmetadata. Newrecorders ONLY manifestSHA
+literal changed, no observation hooks/privateexports. Root savedcomparator22418 CLOSED0 4967checks0fail:
+`/tmp/can-reference-legacy-validation-r1/comparison.json` SHA00cb803a41a5560c10c1c0851d809bb61ec9109a420eddda15da8a19ebf308ec.
+Exactwholecorebytes/resultfields/RNG/lifecycle/URLorder andonly2declaredsourcehashchanges; no oldcontrolreplay.
+Legacy QA33files/458KB rootread/verified32checksums/ALL27directoriginalcopies/9siblingrefs; manifest387d8147f37d412e
+3612af05c820f24a7c8133a2d942bca89223d17dd8b6ad92. No coreblobduplication. No activecontactclaim inthat archive.
+
+Freshcontactisolate `/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town` preserves
+1022selectedsource/verify records withEXACT4overlays(a80/fdca/656/266),1018others exact,verifycca/baseline47fd/deps168.
+Peer caught dependency-routing guardgap: original79 hashedprivate168files butnot actualTownnode_modules target.
+Root+peer read NEW059cd6a9f744087ffc49ecf89451af55ae0a50981a5445d27581da4f484e2859 guard3lineassertion, old79/seale1/
+preflightce44 unchanged; r2review94eb51a4…17e0. Actualsymlinkcorrect. Rootranr2 guardwithactual00cb beforetests, then
+afterEACH command:2234checksPASS everytime. Exactafterguards/toolreceiptssavedinBASE. Rootcan52040 CLOSED0 9/9
+165.6225s; handoff61517 CLOSED0 11/11 25.5627s; grip38142 CLOSED0 4/4 60.2484s. No threshold/source/generated/baseline
+edit. Officialtwo-move report9161 CLOSED0 2s, candidateTown/output/reference-contact-audit/animation-audit.json
+SHA037cb40ff441feeeb94d660f628bc0bba5b5a04c1938df9d52e3568d756b0615. It has42statuses/6FAIL, NOT allPASS.
+
+Root+savedanalysis fullold/new42comparison:7→6FAIL/no newFAILtuple, JohOpenedEaseclears. Sverkersealedendcriterion
+clears(.524→.454 worstedge) butstepstillfails(.682/by1.32→.531/by1.02). ThreeOPENEDoverlapfailures ENTIREPAYLOADS
+EXACTLYINHERITED (stops−49/−53/−50), no regression. Fixedbaseline two-move scope+3/−6→+2/−6; remainingADDITIONS
+sealedJohEase(.594end .567–.783) andsealedVyArc(.624), NOTSverkersealedEase(whichwasalreadybaseline). Passingmetric
+tradeoffs:Johopenededge.368→.373,Sverkeropened.380→.426,Vyarc.623→.624; 18payloadrows/76leaves/52numericleaveschanged.
+Handoff .05538696650826541angularstep(<.06), .03943244399466317wristexcess(<.05), .2283599420581606jointturn(slight↑),
+.02744193327434053wriststep, head/clavicletranslation0. Allclaims officialroundedprecision, no hiddenrawmetricinvented.
+ContactQA20files~102KB rootreadfullsummary/README, verified19checksums/ALL15directoriginalartifacts; independently
+checkedactual42rows andoverlapidentity. Manifest3190469472c239fea6ac8f732d0d43d447b16d75cfacfc728f6a81e3ad4e31d9.
+Summaryb45532d2…0d0ea3/fullcomparisoncac658e7…857d. No sourcevariant/test/baseline/parserreplay in savedanalysis.
+
+LEADSELECTS a80/fdca/656/M266/cca as next EXTERNAL repairbaseONLY: mathematicallycoherent+exactlegacy+24contacts+
+criteriabenefit. Retainalltradeoffs/+2newblockers/sixFAIL. NOTTown/mainpromotion/visual/fullguard/wholeactivecaller
+acceptance. BeerSOURCEpreparingcanonicalearlyelbowtrace .55–1.0 sealedJoh/Sverker: unchanged createBody/recordMove/
+analyse/combine andbody/move/resetorder; existingrecarrays insufficientforrawQ/goals/pole/stages. Newactive266raw
+recordcontrol mustmatch037cbpayloads, thenpassivecallbackobservation mustmatchwholeNEWrawrecords. No old7936controls
+rerun. Canonicalfalse-lively/seed7/initialTime0 differsfromgenuineplayer; firstcanonicaltime0sampleisactual+1/60.
+No sourcekeys/bake/curve/solvervariant/trial authorizedyet. Vyproposal remains unselected/unmeasured.
+
+Ferry checkpoint02 aa919f7e4b2f6237e92da5ba61879a1ca529eeef049b34ad0bc63f08795a65cf/deltaa9ef6d27dcfe72c5d2a7604ce50e
+3fe865174d5779c5a9f552598559327da809 preserves01 andaddsONLY reviewedfixes: actualRterminalmatrix/material owns42tail
+withactualN3row/native remainderreadmission; actualq±/knees(+supportY)equalstoredsolve; completefirstfailure/audit
+context anddistinctinitial/actualR/terminalpredictions; staticframeseverytick. Nativeclock/height/peak/limitsunchanged.
+Rootreadfull01patch448lines, full02delta(inchunks), actualsolve/nativeprojection andpeer02clear. FINALcurrentcore
+differs02 ONLY passivegetter retainingactualR/terminalattempts andinitialdiagnostics (rootreadexactdiff).
+Finalpins `first-approach-v08-final-pins.json` SHA6c42353fd681d2467e1e78ab0e74f94a158460eb0699f078d9bc795f0a0a3026;
+entryprobe-stationary-to-first-approach-v08.mjsc1ab16dc59ed937f43fa372caab3fe1c14809b41e131fba6b43b28c6e0af38d0;
+runner74bb8f83ff0eca037e50c8445b3547875dcb48de834d5508f819784352a9f9af; graph1e9adb5b18d68f16cef3e340b130e4ce91518301476
+b3c855c52dc076f2d090c; protocola28a8ae05201cf5426c2209249a1f2f6c60f78b1bda809765f68ac1bbdef7389.259graph/244modules,
+361runnerdeclaredinputs incl313protectedv07 +bothcheckpoints. Rootreadprotocol/fullrunner/fullharness312lines in
+chunks, checkedall9finalpins/freshoutput/coreonlygetterdelta. Peerfinalharness/graph/runnerreview RUNNING.
+NOTEXECUTED; exactfutureONEcommand python3 /workspace/johansson-onsen-clearance/run-first-approach-v08.py afterclear.
+NoGPU/heavyCPUactive now. Main/product945unchanged; no newcreature/opengame; continuedauthorizedwork, notdone.

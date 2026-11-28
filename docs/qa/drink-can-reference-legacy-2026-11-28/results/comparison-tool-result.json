@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "9fa11e",
+      "wall_time_seconds": 1.001333722,
+      "session_id": 22418,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "7ae897",
+      "wall_time_seconds": 0.00001983,
+      "exit_code": 0,
+      "original_token_count": 262,
+      "output": "{\"status\": \"PASS_EXACT_ABSENT_METADATA_ACTUAL_CALLERS\", \"checks\": 4967, \"results\": {\"resident\": {\"frames\": 570, \"coreSha256\": \"9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1\", \"loadedSources\": 193, \"changedLoadedModules\": [\"src/avatars/drink-can.js\", \"src/avatars/motion.js\"], \"random\": {\"generator\": \"Park-Miller seed7; natural lively constructor and initial clock unchanged\", \"draws\": 785, \"sequenceSha256\": \"65c5cf6914550e5bfbc4bca1a5277fb9e4ccd61360ae6fd74fffbaa160974783\"}, \"naturalExpiryPlayFrame\": null, \"coreBytesExact\": true}, \"vy\": {\"frames\": 810, \"coreSha256\": \"b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc\", \"loadedSources\": 202, \"changedLoadedModules\": [\"src/avatars/drink-can.js\", \"src/avatars/motion.js\"], \"random\": {\"generator\": \"Park-Miller host seed7 before imports; normal player constructor/random initial clock untouched\", \"draws\": 806, \"sha256\": \"1e913ec2d4cdb7ecbe02cb47f721f963d7cdc7519781c4af75df5bf868578991\"}, \"naturalExpiryPlayFrame\": 605, \"coreBytesExact\": true}}, \"error\": null}\n"
+    }
+  ]
+}

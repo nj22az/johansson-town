@@ -1,0 +1,125 @@
+{
+  "activeSourceOverlays": {
+    "tools/blender/drink-can.py": {
+      "source": "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py",
+      "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "selectedPriorSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f"
+    },
+    "src/avatars/drink-can.js": {
+      "source": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js",
+      "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+      "selectedPriorSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308"
+    },
+    "src/avatars/motion.js": {
+      "source": "/tmp/can-reference-validation-source-r1/normalizer-signed-zero-r1/motion.js",
+      "sha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+      "selectedPriorSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    "src/avatars/motions/drink-can.js": {
+      "source": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "selectedPriorSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    }
+  },
+  "activeMotionReferenceFKSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+  "verifySha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "fixedBaselineSha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+  "dependenciesSha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+  "activeSourceAndVerifyCount": 1022,
+  "unchangedOtherSourceRecords": 1018,
+  "closedSelectedSourceRecords": 1022,
+  "dependencies": 168,
+  "preflightExternal": "/workspace/johansson-checks/can-reference-contact-r1/preflight.json",
+  "preflightSha256": "ce44e781892c2fe082d8e019e93f07c52748747629c7ecc6bf23396aa60900d2",
+  "legacyReceiptExternal": "/tmp/can-reference-legacy-validation-r1/comparison.json",
+  "legacyReceiptSha256": "00cb803a41a5560c10c1c0851d809bb61ec9109a420eddda15da8a19ebf308ec",
+  "siblingEvidence": [
+    {
+      "label": "selectedOfficial",
+      "siblingPath": "drink-can-terminal-owner-selected-2026-11-28/focused-validation/candidate-animation-audit.json.gz",
+      "storedSha256": "0e760770c9ae2f5282391d1601fad15ed1858c8303e06623fd1a1319fd4c7904",
+      "decodedSha256": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba",
+      "decodedBytes": 21625
+    },
+    {
+      "label": "metadataMotion",
+      "siblingPath": "drink-can-reference-metadata-2026-11-28/generated/metadata-motion-26609cea.js.gz",
+      "storedSha256": "629121ca10d3e3f566f8a7aeadcdc9b4951a924af03a8af5b3caea794a603f55",
+      "decodedSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "decodedBytes": 163450
+    },
+    {
+      "label": "metadata",
+      "siblingPath": "drink-can-reference-metadata-2026-11-28/README.md",
+      "storedSha256": "7868cfccd8fdc6d9d18ab5983766d7dddbd15b4998ca66cedcef7fa407ee312d"
+    },
+    {
+      "label": "metadata",
+      "siblingPath": "drink-can-reference-metadata-2026-11-28/manifest.json",
+      "storedSha256": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba"
+    },
+    {
+      "label": "metadata",
+      "siblingPath": "drink-can-reference-metadata-2026-11-28/SHA256SUMS",
+      "storedSha256": "ce13e3abaec061f7b1c21c85ccc2640ac2a68f9a06b4db6b8f76e5ff43b702ef"
+    },
+    {
+      "label": "math",
+      "siblingPath": "drink-can-reference-math-2026-11-28/README.md",
+      "storedSha256": "86eb499b2e53deea1b0e11a1138ca213f504f766897b070f126ed4a219b81b8d"
+    },
+    {
+      "label": "math",
+      "siblingPath": "drink-can-reference-math-2026-11-28/manifest.json",
+      "storedSha256": "4d5a23ae7ca35aa499b19105aacfe0676e1831da08e3683d7718cc27f58eebd6"
+    },
+    {
+      "label": "math",
+      "siblingPath": "drink-can-reference-math-2026-11-28/SHA256SUMS",
+      "storedSha256": "20c6558b46a868765496d946c0da46f0ffea61f31bbb431b4f3c271261754553"
+    },
+    {
+      "label": "legacy",
+      "siblingPath": "drink-can-reference-legacy-2026-11-28/README.md",
+      "storedSha256": "c34ced65d9cb3c0685e1e8332262fa652f74c3e617824879109d691c387a003f"
+    },
+    {
+      "label": "legacy",
+      "siblingPath": "drink-can-reference-legacy-2026-11-28/manifest.json",
+      "storedSha256": "387d8147f37d412e3612af05c820f24a7c8133a2d942bca89223d17dd8b6ad92"
+    },
+    {
+      "label": "legacy",
+      "siblingPath": "drink-can-reference-legacy-2026-11-28/SHA256SUMS",
+      "storedSha256": "4f262b090641c5628acfad2a2f23d71a7426709c57149cdf1bc061a5a7888c20"
+    }
+  ],
+  "largeExternalOutputs": {
+    "src/avatars/motions/drink-can.js": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 163450,
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+    },
+    "tests/drink-can.verify.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    },
+    "output/drink-can-native/kit.json": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    "output/drink-can-native/body.glb": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "525b9b408d46ce61b9f1fe6a8032db6a5a0cc3078d36ee818b7e53f0a40a53ec"
+    },
+    "output/drink-can-native/drink-can.blend": {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388686,
+      "sha256": "5d8c49185270c030924c9ac94e199a6f54341ac5fe9a15318c840d225be86f5d"
+    }
+  },
+  "preparationAndGuardContext": "Exact preflight/protocol/guard revisions are in sibling legacy archive future-contact-context; metadata generator/runtime source and signed-zero normalizer are in sibling rest/math archives."
+}

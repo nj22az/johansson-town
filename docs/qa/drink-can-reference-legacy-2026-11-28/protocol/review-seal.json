@@ -1,0 +1,53 @@
+{
+  "status": "FINAL_SOURCE_PREPARED_UNRUN_PENDING_ROOT_REVIEW",
+  "files": {
+    "/tmp/can-reference-legacy-validation-r1/compare-saved-legacy.py": "90600ebb7c5c7fee3ba32c1e4c9946f85faef19d1c9d99eb113c395a41185009",
+    "/tmp/can-reference-legacy-validation-r1/input-pins.json": "ed02297db9ee8542e086e30dbd36a538fa9d89f8804b11528fc39748abce97f6",
+    "/tmp/can-reference-legacy-validation-r1/PROTOCOL.md": "0e3501970c6c05e7595d138e8d03a12efc2cd0a494218d85890323913729a3db",
+    "/tmp/can-reference-legacy-resident-r1/manifest.json": "9c49ebcff1fe1adb7f952ad92f532e11cd5a135af424c9e538117d076e68a7b0",
+    "/tmp/can-reference-legacy-resident-r1/record-actual-actor.mjs": "95510fcb967a855f0479b434949b4cae9d09f181c74c6c6963c9291752a85acc",
+    "/tmp/can-reference-legacy-vy-r1/manifest.json": "4694a4387d25cfe501e6ec86b4032afda4ed1793a65804a9d93e2f68fcb29a7f",
+    "/tmp/can-reference-legacy-vy-r1/record-player-pocket.mjs": "6059ce75f2a52b41c726fb9834580e3b0dd987b1853124185a43bcf9917b2357",
+    "/tmp/can-reference-legacy-vy-r1/review-input-pins.json": "759a982c3919bd568083d4c4ea4f36b2c1d5c2b50c6ceb477ad2d32924667bd6",
+    "/workspace/johansson-checks/can-reference-contact-r1/preflight.json": "ce44e781892c2fe082d8e019e93f07c52748747629c7ecc6bf23396aa60900d2",
+    "/workspace/johansson-checks/can-reference-contact-r1/verify-contact-inputs.py": "79ff9406393585e1bf755822995facfe4b5c0643db60ed49c152954132e5b270",
+    "/workspace/johansson-checks/can-reference-contact-r1/PROTOCOL.md": "c88918a8e8f5374c20313c86bc81071f9e9838007e414848db24776ec1b0cdfc"
+  },
+  "comparatorSourceReview": "handoff_source_review found no concrete blocker, read-only, no execution",
+  "contactSetup": {
+    "session": 40027,
+    "finalChunk": "3a2e85",
+    "exitCode": 0,
+    "scope": "Git checkout/copy/hash only; no runtime import/test/bake"
+  },
+  "commands": [
+    {
+      "cwd": "/workspace/nj22az.github.io/johansson-town",
+      "argv": [
+        "node",
+        "/tmp/can-reference-legacy-resident-r1/record-actual-actor.mjs",
+        "candidate"
+      ]
+    },
+    {
+      "cwd": "/workspace/nj22az.github.io/johansson-town",
+      "argv": [
+        "node",
+        "/tmp/can-reference-legacy-vy-r1/record-player-pocket.mjs",
+        "control"
+      ]
+    },
+    {
+      "argv": [
+        "python",
+        "/tmp/can-reference-legacy-validation-r1/compare-saved-legacy.py"
+      ]
+    }
+  ],
+  "contactCommandsPendingExactLegacyReceiptAndSeparateReview": true,
+  "noBakeNewRuntimeImportReplayComparatorOrTestsExecuted": true,
+  "limits": [
+    "Core equality is absent-metadata legacy only, not active referenceFK acceptance.",
+    "Focused unchanged contact tests/official target report remain unrun; full principles/render/guard/promotion remain later."
+  ]
+}

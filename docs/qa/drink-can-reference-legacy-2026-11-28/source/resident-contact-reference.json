@@ -1,0 +1,15 @@
+{
+  "source": "/tmp/can-production-actor-causal-r1/results/observe/observations.json",
+  "sourceSha256": "78acce179f9eec5ca850045b106e1dfb5a9a6fa18f783529956c543dcbc75992",
+  "sourceManifestSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+  "fullContactRows": 14,
+  "sourceOn": 1,
+  "headLocalPhysicalLip": [
+    -1.3891340334970526e-17,
+    0.07325796555743992,
+    0.19530809166000965
+  ],
+  "recoveredPointMaxSpreadM": 1.962646273609315e-16,
+  "method": "Offline inverse of saved head.matrixWorld applied to pre-contact physical lip at on=1; no live lowerLip call or new simulation.",
+  "limits": "Only the same canonical Johansson body, unchanged head geometry/rest layout. Reconstruct candidate physical FK off-object; never infer lip from corrected rim."
+}

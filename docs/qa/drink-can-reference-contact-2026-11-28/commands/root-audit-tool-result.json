@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "ff83d3",
+      "wall_time_seconds": 1.000860033,
+      "session_id": 9161,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "1f365e",
+      "wall_time_seconds": 0.000034167,
+      "exit_code": 0,
+      "original_token_count": 151,
+      "output": "\nAnimation principles audit: 2 moves on Vy, Johansson, Sverker (60 fps)\n\nmove            register  ease  anticipation  arcs  overlap  twins  squash  volume\n--------------  --------  ----  ------------  ----  -------  -----  ------  ------\nDrinkCan        everyday  FAIL  ok            FAIL  ok       ok     -       ok    \nDrinkCanOpened  everyday  ok    ok            ok    FAIL     ok     -       ok    \n\nPassing (of the moves each check applies to): ease 1/2, anticipation 2/2, arcs 1/2, overlap 1/2, twins 2/2, squash 0/0, volume 2/2; every check: 0/2\n\n2 s; written to output/reference-contact-audit\n"
+    }
+  ]
+}

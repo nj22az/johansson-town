@@ -1,0 +1,103 @@
+{
+  "status": "FOUR_ROOT_OBSERVED_COMMANDS_CLOSED0_FOCUSED_ONLY",
+  "closures": [
+    {
+      "label": "drink-can",
+      "session": 52040,
+      "exitCode": 0,
+      "argvFromPreparedPreflight": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-can.test.mjs"
+      ],
+      "cwdFromPreparedPreflight": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town",
+      "toolReceiptContainsArgvCwd": false,
+      "cases": 9,
+      "testDurationMs": 165622.509452,
+      "afterGuardChecks": 2234,
+      "afterGuardExitCode": 0
+    },
+    {
+      "label": "drink-handoff",
+      "session": 61517,
+      "exitCode": 0,
+      "argvFromPreparedPreflight": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-handoff.test.mjs"
+      ],
+      "cwdFromPreparedPreflight": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town",
+      "toolReceiptContainsArgvCwd": false,
+      "cases": 11,
+      "testDurationMs": 25562.700217,
+      "afterGuardChecks": 2234,
+      "afterGuardExitCode": 0
+    },
+    {
+      "label": "drink-grip",
+      "session": 38142,
+      "exitCode": 0,
+      "argvFromPreparedPreflight": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-grip.test.mjs"
+      ],
+      "cwdFromPreparedPreflight": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town",
+      "toolReceiptContainsArgvCwd": false,
+      "cases": 4,
+      "testDurationMs": 60248.385898,
+      "afterGuardChecks": 2234,
+      "afterGuardExitCode": 0
+    },
+    {
+      "label": "audit",
+      "session": 9161,
+      "exitCode": 0,
+      "argvFromPreparedPreflight": [
+        "node",
+        "tools/animation-audit.mjs",
+        "--moves",
+        "DrinkCan,DrinkCanOpened",
+        "--out",
+        "output/reference-contact-audit",
+        "--quiet"
+      ],
+      "cwdFromPreparedPreflight": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town",
+      "toolReceiptContainsArgvCwd": false,
+      "cases": null,
+      "afterGuardChecks": 2234,
+      "afterGuardExitCode": 0
+    }
+  ],
+  "oldSelectedHandoffMaxima": {
+    "wristStep": 0.02744227448031495,
+    "jointTurn": 0.2283298164166466,
+    "angularStepChange": 0.05694597678857519,
+    "wristExcess": 0.03957352467809705,
+    "headTranslation": 0,
+    "clavicleStep": 0
+  },
+  "newReferenceHandoffMaxima": {
+    "wristStep": 0.02744193327434053,
+    "jointTurn": 0.2283599420581606,
+    "angularStepChange": 0.05538696650826541,
+    "wristExcess": 0.03943244399466317,
+    "headTranslation": 0,
+    "clavicleStep": 0
+  },
+  "handoffMaximaDelta": {
+    "wristStep": -3.41205974419001e-07,
+    "jointTurn": 3.0125641514000545e-05,
+    "angularStepChange": -0.001559010280309775,
+    "wristExcess": -0.0001410806834338807,
+    "headTranslation": 0,
+    "clavicleStep": 0
+  },
+  "guardSourceSha256": "059cd6a9f744087ffc49ecf89451af55ae0a50981a5445d27581da4f484e2859",
+  "preflightSha256": "ce44e781892c2fe082d8e019e93f07c52748747629c7ecc6bf23396aa60900d2",
+  "curationHashChecksBeforeAndAfter": 2226,
+  "noReexecutionByCurator": true
+}

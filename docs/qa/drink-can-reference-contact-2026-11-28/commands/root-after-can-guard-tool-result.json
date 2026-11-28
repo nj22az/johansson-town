@@ -1,0 +1,7 @@
+{
+  "chunk_id": "a43928",
+  "wall_time_seconds": 0.142694621,
+  "exit_code": 0,
+  "original_token_count": 107,
+  "output": "{\"status\": \"CONTACT_INPUTS_AND_LEGACY_GATE_EXACT\", \"checks\": 2234, \"preflightSha256\": \"ce44e781892c2fe082d8e019e93f07c52748747629c7ecc6bf23396aa60900d2\", \"legacyReceiptSha256\": \"00cb803a41a5560c10c1c0851d809bb61ec9109a420eddda15da8a19ebf308ec\", \"sourceAndVerifyRecords\": 1022, \"dependencyRecords\": 168, \"fixedBaselineSha256\": \"47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96\", \"noRuntimeImportOrTest\": true}\n"
+}
