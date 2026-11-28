@@ -488,12 +488,15 @@
     "zuisen": "An awamori distillery, and the Zuisen gate of Shuri Castle: allowed only as the gate.",
     "zanpa": "An awamori, and Cape Zanpa: allowed only as the cape.",
     "puma": "A maker of sports shoes, and the animal: allowed only in lower case, as the animal.",
+    "caterpillar": "A maker of diesels and heavy machinery, and an insect: allowed only with an explicit insect/larva or leaf-feeding context; the island's engine maker is Johansson Marine.",
+    "caterpillars": "The diesel maker used as a plural for its engines, and the insects: allowed only with an explicit insect/larva or leaf-feeding context, never as a machinery name.",
     "sprite": "A soda, and a fairy and a graphics term (three.js Sprite): allowed only in lower case or as THREE.Sprite.",
     "excel": "Spreadsheet software, and a verb: allowed only as the verb, in lower case.",
     "tulip": "Okinawa's favourite luncheon meat, and a flower: allowed only as the flower.",
     "aeon": "A supermarket chain, and a word: allowed only as the word, in lower case."
   },
   "added": {
+    "caterpillar": "28 November 2026: Erik's cast and ferry biographies still named the real diesel maker in singular and plural. Both now name Johansson Marine; the World guard checks both forms while retaining narrow insect senses.",
     "orion": "jojo's list has only \"orion beer\", so \"Orion lager\", \"Orion draught\" and \"Orion, a bottle\" slipped through. Orion is a real Okinawan beer.",
     "kana": "Shelf labels are written in Japanese as often as in English, so the same brands are checked in katakana (and the few written in kanji). Words that are also ordinary words or names here stay out, as in jojo's list: マツダ (also the surname Matsuda) and 日立 (also a city).",
     "ruling": "27 November 2026: the owner's ruling made the list cover the whole World. Found and replaced then: Orion on Minato's and Sato Ramen's beer, the bar, the house fridge and the labels (now Umineko, Johansson Brewery's town lager); Zuisen and Kumesen on the bottle keep (Shimakaze); Spam (luncheon meat); A&W (the Shisa Drive-In); Tamagotchi (the Pocket Piyo); NHK (JHK Okinawa); Okinawa TV (Shima TV); the Ryūkyū Shimpō (the Minato Shimbun); the Hawks (the Habus); Purikura (photo-sticker); the Super Cub (the postman's red motorbike); a Washlet (a Johansson bidet seat); thermos (flask); Risograph (Stencil print); Excel (the spreadsheet); IKEA on the furniture's scene names."

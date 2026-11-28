@@ -166,9 +166,9 @@ export const ARTICLES={
  },
  Erik:{
   headline:'Erik Turner came with the diesels and stayed',
-  standfirst:'The Minato Maru’s relief engineer is an American who arrived with the Caterpillar engines in the seventies, married the island’s weather and never left.',
+  standfirst:'The Minato Maru’s relief engineer is an American who arrived with the Johansson Marine engines in the seventies, married the island’s weather and never left.',
   body:[
-   'Erik Turner is sixty-one and came to the island from Oregon with the Caterpillar diesels, to commission them and go home. He is still here. He is the ferry’s relief engineer: whenever the chief is ashore Erik takes the working watch, and the engine room runs to his standards, which are high and loudly held. He guards his switchboard from Tetsuo, the contract electrician, like a hawk.',
+   'Erik Turner is sixty-one and came to the island from Oregon with the Johansson Marine diesels, to commission them and go home. He is still here. He is the ferry’s relief engineer: whenever the chief is ashore Erik takes the working watch, and the engine room runs to his standards, which are high and loudly held. He guards his switchboard from Tetsuo, the contract electrician, like a hawk.',
    'He lives in Kitahama Heights A on Fukugi Lane, the north house of the pair, with Ms Ganaha through the party wall, who hears his generator stories whether she wants them or not. He keeps a duty berth aboard in the crew cabin for the nights the ship needs him, and he and Ms Uezu, the bosun, have the ferry’s oldest argument, deck against engine room, every day.',
    'At half past seven he has his one beer at Minato. Officer Mori, passing on the night patrol, counts it. Erik says the timetable runs the engines too hard. The master says the timetable runs everything.',
   ],

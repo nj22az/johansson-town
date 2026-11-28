@@ -15,6 +15,12 @@
     "src/people/resident-personalities.js",
     "src/render/cel.js"
   ],
-  "sha256": "b0c8eb07082f5677caaee3946369ce736ceb94f6ec49b3ea4833aa83949a3e8c",
-  "count": 23
+  "sha256": "61f65624de1b74edb401ed455ba333d11f505d09dad7f46365cd4b9086d318df",
+  "count": 23,
+  "retainedPortraits": {
+    "previousSha256": "b0c8eb07082f5677caaee3946369ce736ceb94f6ec49b3ea4833aa83949a3e8c",
+    "previousCount": 23,
+    "count": 23,
+    "rendered": 0
+  }
 }

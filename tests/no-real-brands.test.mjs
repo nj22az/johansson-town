@@ -13,7 +13,7 @@ import {installDOM} from './fixtures.mjs';
  * not read: they are for us, and they quote the owner, the research and the sources), the JSON of src/, data/ and guide/,
  * and the root content files (the game's scripts, index.html, the manifest). Each is searched, with word boundaries, for
  * the real brands in data/studio/brand-rules.json: `brands` and `kana` everywhere, and `contextual` (brands that are also
- * a street, a city, a god, an era or a surname here) everywhere their ordinary sense below does not explain them.
+ * a street, a city, a god, an era, an animal or a surname here) everywhere their ordinary sense below does not explain them.
  *
  * A use that is not a brand is let through only by a reason written here: SENSES for the ordinary meanings of a word,
  * ALLOWED for a particular place in a particular file. A new hit fails with the file and the words around it: give the
@@ -26,6 +26,8 @@ const RULES=JSON.parse(await readFile(resolve(town,'data/studio/brand-rules.json
  * The ordinary senses of a listed word: an occurrence these explain is not a brand (each is blanked out and the word looked
  * for again). Every contextual word has some; a word the Studio refuses outright may have them too (the night sky's Orion).
  */
+// Positive insect contexts only: lower-case maker text such as "caterpillar diesels" must still be refused.
+const CATERPILLAR_INSECT=/\bcaterpillars? (?:(?:on|under|among) (?:a |the )?(?:leaf|leaves|hibiscus|cabbage)|(?:eats?|eating|chews?|chewing) (?:a |the )?(?:leaf|leaves|hibiscus|cabbage)|insects?|larvae?)\b/gi;
 const SENSES=Object.freeze({
  orion:[/\bOrion(?:’s|'s)? (?:belt|Belt|the [Hh]unter|constellation|rising|rises|overhead|in the (?:east|south|west))\b/,/\b(?:constellation|stars|belt) of Orion\b/],
  asahi:[/\bAsahi[- ](?:dōri|dori|Street|street|Lane|lane|Road|road)\b/,/\bAsahi-dōri\b/],
@@ -46,6 +48,7 @@ const SENSES=Object.freeze({
  zuisen:[/\bZuisen(?:-mon| [Gg]ate)\b/],
  zanpa:[/\bCape Zanpa\b/,/\bZanpa[- ]misaki\b/],
  puma:[/\bpumas?\b/],                                                     // the animal, in small letters
+ caterpillar:[CATERPILLAR_INSECT],caterpillars:[CATERPILLAR_INSECT],          // the insect, with its ordinary sense explicit
  sprite:[/\bsprites?\b/,/\bTHREE\.Sprite\b/,/\bSpriteMaterial\b/],          // a fairy, or the graphics term
  excel:[/\bexcel(?:s|led|ling)?\b/],                                     // the verb, in small letters
  tulip:[/\btulips?\b(?! (?:pork|luncheon))/],                            // the flower
@@ -187,6 +190,29 @@ test('the matcher finds brands by whole words and lets their ordinary senses thr
 test('a string\'s text is read, its comments and regular expressions are not',()=>{
  assert.deepEqual(jsStrings("const a='Orion'; // Asahi beer\n/* Kirin lager */ const b=`x ${'Spam'} y`,c=/Pepsi/i.test(z),d=1/2/3;"),['Orion','x ','Spam',' y']);
  assert.deepEqual(jsStrings('return /a\\/b/.test(s)?"one":\'two\''),['one','two']);
+});
+
+test('Erik names Johansson Marine, while singular and plural diesel-maker names stay forbidden',async()=>{
+ const terms=s=>brandsIn(s).map(h=>h.term);
+ for(const [text,want] of [
+  ['the Caterpillar diesels he brought in the seventies','caterpillar'],
+  ['Caterpillars for the Naha fishing boats','caterpillars'],
+  ['a caterpillar diesel engine','caterpillar'],
+  ['CATERPILLARS in the engine room','caterpillars'],
+  ['A caterpillar on a leaf beside a Caterpillar engine.','caterpillar'],
+  ['Caterpillars eating cabbage beside the Caterpillars he installed.','caterpillars'],
+ ])assert.ok(terms(text).includes(want),`${JSON.stringify(text)} names the diesel maker`);
+ for(const text of ['A caterpillar on a hibiscus leaf.','Caterpillars eating cabbage.','The caterpillar larva becomes a moth.','Johansson Marine diesels for the Naha fishing boats'])
+  assert.deepEqual(terms(text),[],JSON.stringify(text));
+ const {castMember}=await import('../src/people/cast.js'),{FERRY_SHORE}=await import('../src/people/ferry-crew.js'),{ARTICLES}=await import('../guide/articles.mjs');
+ const erik=castMember('Erik'),relief=FERRY_SHORE.find(p=>p.post==='relief-engineer');
+ assert.equal(erik.age,61);assert.equal(erik.home,'kitahama-flat-3');assert.ok(erik.alsoAt.includes('ferry-engineer-duty-berth'));
+ for(const text of [erik.purpose,relief.why]){
+  assert.match(text,/Johansson Marine/);assert.match(text,/American/);assert.match(text,/seventies/);assert.match(text,/duty berth aboard/);
+  assert.deepEqual(terms(text),[],text);
+ }
+ assert.match(relief.why,/Naha fishing boats/);
+ for(const text of [ARTICLES.Erik.standfirst,ARTICLES.Erik.body[0]]){assert.match(text,/Johansson Marine/);assert.deepEqual(terms(text),[],text);}
 });
 
 test('no real brand in the World: not on products, signs, menus, posters, machines, in dialogue, the storyteller or the guide',async()=>{
