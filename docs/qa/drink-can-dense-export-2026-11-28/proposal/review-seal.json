@@ -1,0 +1,11 @@
+{
+  "status": "ONE_SOURCE_ONLY_DENSE_EXPORT_PROPOSAL_NOT_APPLIED_OR_RUN",
+  "files": {
+    "/tmp/can-reference-dense-export-proposal-r1/PROPOSAL.md": "19eecde5740a1360b0abe35ae7463548d32c741734680981fdd1620f529546c8",
+    "/tmp/can-reference-dense-export-proposal-r1/generator.diff": "262a142976686aea81a5f7dbd419c92835e819510ac01609b1d2107e21768ce3",
+    "/tmp/can-reference-dense-export-proposal-r1/verification-index.diff": "ca1171c6f58c411ceddc3c8bd66384617b38b18c094b1dc42dea96d63fbdce86",
+    "/tmp/can-reference-dense-export-proposal-r1/input-pins.json": "f9bb2c1c05b24312b9689e98f10e4f09b69d768fbe39a47607c93dd9adff304e"
+  },
+  "selectedBaseUnchanged": true,
+  "noNewModelSamplingOrNumericVariant": true
+}

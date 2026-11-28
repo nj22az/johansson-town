@@ -1660,7 +1660,7 @@ diagnostics/guards, full failure context and full initial/K/N admission events. 
 is PENDING; placeholder runner hashes are NOT executable. No v09 module import, forecast, physical trial or moving proof.
 Town/main product945 unchanged; no WIP merge, new creature, stage5 implementation or opengame audit.
 
-### 17:10 UTC · v09 copy failure retained; lossless v10 ready for physical source review
+### 17:08 UTC · v09 copy failure retained; lossless v10 ready for physical source review
 
 Commit1735053 preserves the canonical/causal receipts above. ONE v09 physical command ran under root (session88796,
 CLOSED1,10.414289474487305s). Initial whole139-row admission passed with ONE amplitude .007850717510278493m inside
@@ -1703,3 +1703,84 @@ entry3967967d…, runner74ea7f30…, protocol904cf761…,276 graph files/246 rea
 Only two harness JSON copies and passive cached native/history zero/topology witnesses change. Final peer review is
 pending before ONE root physical command; output first-approach-v10-run-01 does not yet exist. No automatic retry.
 Town/main product945 unchanged; no WIP merge/publication/new creature/opengame audit/full ferry claim.
+
+### 17:16 UTC · v10 reaches actual K36 then refuses; dense can export retains a hidden-ring difference
+
+Root/peer cleared final V10 source. ONE exact physical command ran, session91973/chunksdad87b,b2b074,027be1,
+CLOSED1 after12.889431953430176s. All476 inputs/434 prior identities stable.42 preparation and35 moving rows completed;
+the K36 update threw before its normal render-equivalent/harness guards, leaving78 report rows versus181 expected,
+zero harness violations. Exact actual/reference/forecast native and signed-zero comparisons passed on completed rows.
+K internals captured actual L landing/history then refused frozen future R46 radial distance .4424096232596038m versus
+unchanged .4424096232588088m reserve. A/e/B/clock/native/hip/wanted are unchanged; honest measured held-R derivatives
+shift the future target by[-2.7756e-16,-3.6063e-13,+1.2790e-12]m. V10 chose A exactly at the initial lower bound; the
+7.950307079e-13m excess is a valid refusal, never grounds for snapping history, moving targets or widening tolerances.
+No completed harness K/R launch/N/tail, safe abort, turn/gangway/other caller or full ferry acceptance. Actual root tool
+receipt is `root-v10-tool-result.json`; saved note bf8cbc13… and exact comparison50a454bd… are external. Comparison's
+original producer ran inline; exact body later retained unexecuted as de827e61… with separate provenance, not mislabeled
+as the original file invocation. Compact failure QA curation is pending, separate from V11.
+
+NEW V11 source policy proposal e95d4728… chooses ONE finite strict-interior interval midpoint, lo+(hi-lo)/2, or refuses.
+This maximizes amplitude-space margin only. All original physical guards, actual histories/derivative arithmetic and
+frozen K/N readmissions remain. Old V10 least-A assertion is immutable; NEW harness must assert exact midpoint plus
+finite strict interior/full domain/budget. Root/peer read and verified core01 cd803479…/71-line patch46f0d738…:
+8 pinned artifacts/five exact live/frozen lineages/476 protected inputs/513 static links. Four forwarding imports and
+body selection/refusal/audit text only; remaining numerical code unchanged. Final harness/protocol/graph/runner pending;
+NO V11 model/forecast/physical case has run.
+
+Can additive execution sources f1b18692… were fully read by root/peer;13 sealed members, copied unchanged lexical
+parser span,1,023 candidate records/2,056 protected originals/168 dependencies/four actual baseline files/executable
+pins and literal+strict private dependency route independently exact. Root launched ONE normal native export via logger
+from the actual reviewed Town cwd: session35662/chunks857cfc,7aab52,20411a,CLOSED0; nativePID126994,
+17:11:02.572679→17:11:26.313033UTC. Actual launch/cwd/PWD/PATH/argv/stdout/exit retained, before3,447/after3,445 checks
+PASS and seal/reservation stable. Status0a495cd8…; new M63b51f6e… (323,618B), verify6b854d15… (170,958B), blend eadbe25b…,
+GLB33cb94bc…, kit exact15aec183…. Actual tool receipt is execution package/root-native-tool-result.json.
+
+Separate saved projection session66647/chunks414d86,360d7d CLOSED1, receipt7f0aea72…:154 checks, immutable before/after
+PASS, exact266 reconstruction PASS, exactcca reconstruction FAIL. No Action reader, actor test or official audit ran.
+Root independently confirms ONLY verification ringAt differs:318 even rows starting old index76/time2.53333, all with
+ringWeight0. Old hidden values freeze at original last-visible integer75; new hidden values freeze at extra visible
+half151. Max difference1.862739917mm; all motion/every old scalar/joint/reach metadata/header bytes recover exactly after
+only declared fps/generator-SHA restoration. The hidden object cache depends on sampling order. Failed receipt/raw new
+outputs remain immutable; saved causal token analysis and a narrow explicit readout-policy proposal are pending, with
+no second native run or test weakening. Candidate remains external/unaccepted. Town/main product945 unchanged;
+WIP147baae still unmerged; no publication, new creature, stage5 implementation or opengame audit.
+
+### 17:21 UTC · bounded V11 first approach passed; dense readout source repair still pending
+
+Root read full final V11 protocol/runner/harness delta/provenance and verified13 final pins/282 graph files/476 protected
+inputs, exact6334 prefix and unchanged physical calls. Peer independently verified246 reachable modules/zero missing or
+bare imports/3 query imports,516-input union and73 checkpoint paths. New executed policy helper checks exact midpoint;
+three additional assertions strengthen finite domain/interior/budget (291→294 literal assert calls). Old V10 remains
+immutable; no obsolete least-A assertion is executed in the new family.
+
+ONE root command `python /workspace/johansson-onsen-clearance/run-first-approach-v11.py` ran, session72229,
+chunksa8aaca,9bbc28,c2bece,6b573c,CLOSED0 after44.45605278015137s. Actual root receipt `root-v11-tool-result.json` saved.
+All516 inputs/476 prior identities stable.181/181 complete rows:42 real preparation,139 approach/tail including42 stopped.
+Zero violations/firstFailure null/final readiness true; wholeFerryDone false. Initial A=.008678546568912312m is exactly
+the interval midpoint. Actual K36 and N97 separately regenerate/readmit with SAME A/e/B,140 body rows each and zero
+failures. Both actual flights/R launch confirmed. Root independently re-read full116,044,255B report, checked counts,
+events0/36/97 and sparse topology, and recomputed max adjacent joint .07923990037017291rad, max hip velocity-step
+.0022884682121376843m, minimum shoe gap−1.3503087537003466e-14m. Saved-only independent metric/zero/history audit and
+compact QA curation pending; no physical replay is authorized. This passes ONLY cold Thuan/static-Minato first L/R
+approach plus stopped tail. Genuine supported turn, gangway, other bodies/ports/manual/moving supports/real Town tick
+and caller bridge, visual/anatomy/global C2/full ferry remain open. Next source recommendation is genuine alternating
+small foot shuffles for the queue turn, not rotating both planted feet or twisting one held leg through107°.
+
+V10 QA `docs/qa/ferry-first-approach-handoff-2026-11-28/`:51files/10,206,758B, manifest
+eb9a4eaccef6ccb7a28c88c0f054f0fcf18b33b140f7cfd5ac1b89ac9e6371a0. Root read full README/collector and verified50
+checksums/ALL46 exact raw/decoded originals/36 archive counterparts/6 prior aliases plus V09 manifest, no mismatch.
+Failed dense-r1 QA `docs/qa/drink-can-dense-export-2026-11-28/`:51files/1,279,311B, manifest
+1e9026292b1e59029f0b01b9eb8d91f5d92a75b212caf15bfae50dd277a90476. Root read full README/collector and verified50
+checksums/ALL46 exact raw/decoded artifacts/56 watched originals/9 external pins, no mismatch. Large native files remain
+externally pinned; failed exactcca receipt and stopped-before-Action/tests/audit scope are explicit.
+
+Dense saved diagnosis a982cc77… retains actual standalone producer0e628c98… (agent toolchunk7a087f,CLOSED0),954 changed
+tokens/318 inactive ringAt rows only, no representation-only difference. Narrow readout policy ddb645e1…/seal726453dc…
+was read by root: retain existing visible tab/held integer/half points; cache rounded held point ONLY on visible original
+integers; hidden held ring requires actual raw ring weight exactly0 and existing cache, otherwise raises. Explicitly emit
+that original integer placeholder once absent. Strict postchecker/parser/every-even266+cca gate remain unchanged; no
+inactive-row exclusion or waiver. Root authorized ONE new EXTERNAL SOURCE-ONLY r2 isolate/patch, with a separate stronger
+saved gate full dense motion equal to failed-r1 after ONLY generator-SHA restoration and verification differences limited
+to the declared inactive hidden hold. Source/execution gates are pending; no second native run, Action read, actor test
+or official audit. No can motion is promoted. Town/main product945 unchanged; WIP147baae unmerged, no publication/new
+creature/stage5 implementation/opengame audit.

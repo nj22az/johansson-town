@@ -1,0 +1,575 @@
+{
+  "kind": "SAVED ONLY V10 K36 actual-history versus initial prediction; no model/replay",
+  "inputs": {
+    "first-approach-report.json": "adab12f117621c5debde92966143167e0ef0dbd7a7525a32158b8682e4c78240",
+    "first-approach.log": "72040e904626feca706d00c2ac53e0e58ef2cc539855ba2cebd1ecbd46c3aec1",
+    "integrity.json": "acbf4674588b6210bf9b5579c47fccd1ccca5cca727a3796ca377b49fdb8df47"
+  },
+  "receipt": {
+    "nodeExitCode": 1,
+    "elapsedSeconds": 12.889431953430176,
+    "inputCount": 476,
+    "protectedDeclaredInputs": 434,
+    "changed": []
+  },
+  "actualScope": {
+    "prepRows": 42,
+    "completedMovingRows": 35,
+    "partialGlobalFrame": 77,
+    "partialTick": 36,
+    "allReportRows": 78,
+    "harnessViolations": [],
+    "publicLastCommittedTick": 35,
+    "uncommittedTick": 36,
+    "coreActualConformanceTick": 36,
+    "controllerTick": 36
+  },
+  "frozenBodyFailures": [
+    {
+      "tick": 46,
+      "side": "R",
+      "reason": "strict single-candidate full radial arithmetic refused",
+      "distance": 0.4424096232596038,
+      "reserve": 0.4424096232588088,
+      "inner": 1.0000000004385382e-05,
+      "numericCeiling": 0.44621715845818927
+    }
+  ],
+  "initialRow46": {
+    "tick": 46,
+    "time": 0.7666666666666666,
+    "phase": 2.2011816947849114,
+    "ordinaryHipCenter": [
+      0.3,
+      0.648653148523419,
+      -72.86348684210526
+    ],
+    "wanted": -0.045037786082899996,
+    "B": 1,
+    "e": 0,
+    "constraints": [
+      {
+        "kind": "both outer15degree roots",
+        "side": "L",
+        "low": -0.00919617671128009,
+        "high": 0.8668909046267304
+      },
+      {
+        "kind": "positive vertical branch and numeric inner reach",
+        "side": "L",
+        "low": "-Infinity",
+        "high": 0.42884736395772516
+      },
+      {
+        "kind": "scheduled wanted owns original min branch",
+        "side": "L",
+        "low": -0.009196176711280153,
+        "high": "Infinity"
+      },
+      {
+        "kind": "both outer15degree roots",
+        "side": "R",
+        "low": 0.007850717510278493,
+        "high": 0.8338722384982049
+      },
+      {
+        "kind": "positive vertical branch and numeric inner reach",
+        "side": "R",
+        "low": "-Infinity",
+        "high": 0.4208614780042417
+      },
+      {
+        "kind": "both existing authoring bounds",
+        "side": null,
+        "low": -0.01358687963383793,
+        "high": 0.00950637562754613
+      }
+    ],
+    "sides": {
+      "L": {
+        "hip": [
+          0.219877953748725,
+          0.6515300652358129,
+          -72.85344948440141
+        ],
+        "knee": [
+          0.1992042082515817,
+          0.45832728450021376,
+          -72.96310782197575
+        ],
+        "nativeAnkle": [
+          0.20640968569078855,
+          0.2658871328933779,
+          -72.85043777990232
+        ],
+        "target": [
+          0.18949909282737748,
+          0.1776449151951878,
+          -72.9074981295212
+        ],
+        "rawMatrix": [
+          -0.9999999999999996,
+          0,
+          -2.2204460492503128e-16,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2.2204460492503128e-16,
+          0,
+          -0.9999999999999996,
+          0,
+          0.18949909282737748,
+          0.1776449151951878,
+          -72.9074981295212,
+          1
+        ],
+        "rawGap": 0,
+        "free": false,
+        "A": 0.223113579229095,
+        "B": 0.22311357922909555,
+        "reserve": 0.44240962325881006,
+        "inner": 1.0000000000555112e-05,
+        "numericCeiling": 0.44621715845819054,
+        "horizontalSquared": 0.0038441312301638053,
+        "verticalBeforeAmplitude": 0.42884736395772516,
+        "radicand": 0.19188214352183844,
+        "loadedHorizontal": 0.0620010582987404,
+        "loadedRadicand": 0.19188214352183844,
+        "loadedDrop": -0.03584160937161984,
+        "verticalReachRoots": [
+          -0.00919617671128009,
+          0.8668909046267304
+        ],
+        "positiveBranchMaximumDrop": 0.42884736395772516,
+        "finalShiftedHip": [
+          0.219877953748725,
+          0.5986415616426344,
+          -72.85344948440141
+        ],
+        "finalDistance": 0.42553766877934573,
+        "finalVertical": 0.4209966464474466,
+        "numericClamp": 0.42553766877934573
+      },
+      "R": {
+        "hip": [
+          0.380122046251275,
+          0.6457762318110252,
+          -72.87352419980911
+        ],
+        "knee": [
+          0.38713773444264715,
+          0.452573451075426,
+          -72.7621548374528
+        ],
+        "nativeAnkle": [
+          0.3960150375182366,
+          0.2672788871913495,
+          -72.6381919909159
+        ],
+        "target": [
+          0.3814598310470902,
+          0.1798769677238835,
+          -72.71494741462276
+        ],
+        "rawMatrix": [
+          -0.9999996978289383,
+          0.0007773943866863196,
+          -1.2584372532875062e-16,
+          0,
+          0.0007773943866863196,
+          0.9999996978289382,
+          9.651679478395013e-20,
+          0,
+          1.25843762334033e-16,
+          -1.3134400508979922e-21,
+          -1,
+          0,
+          0.3814598310470902,
+          0.1798769677238835,
+          -72.71494741462276,
+          1
+        ],
+        "rawGap": 0.002232076596258764,
+        "free": true,
+        "A": 0.22311357922909683,
+        "B": 0.22311357922909245,
+        "reserve": 0.4424096232588088,
+        "inner": 1.0000000004385382e-05,
+        "numericCeiling": 0.44621715845818927,
+        "horizontalSquared": 0.025148386468199325,
+        "verticalBeforeAmplitude": 0.4208614780042417,
+        "radicand": 0.1705778882838018,
+        "loadedHorizontal": 0.15858242799313968,
+        "loadedRadicand": 0.1705778882838018,
+        "loadedDrop": -0.05288850359317854,
+        "verticalReachRoots": [
+          0.007850717510278493,
+          0.8338722384982049
+        ],
+        "positiveBranchMaximumDrop": 0.4208614780042417,
+        "finalShiftedHip": [
+          0.380122046251275,
+          0.5928877282178466,
+          -72.87352419980911
+        ],
+        "finalDistance": 0.4424096232588088,
+        "finalVertical": 0.4130107604939631,
+        "numericClamp": 0.4424096232588088
+      }
+    },
+    "rawFree": {
+      "L": false,
+      "R": true
+    },
+    "plannedSupportY": 0,
+    "offset": -0.007850717510278493,
+    "effectivePosture": 0.04834838760488098,
+    "scheduledWanted": -0.05288850359317849,
+    "loadedLimit": -0.03584160937161984,
+    "pelvis": -0.05288850359317849,
+    "expectedHipY": 0.5957646449302405
+  },
+  "actualHistoryRow46": {
+    "tick": 46,
+    "time": 0.7666666666666666,
+    "phase": 2.2011816947849114,
+    "ordinaryHipCenter": [
+      0.3,
+      0.648653148523419,
+      -72.86348684210526
+    ],
+    "wanted": -0.045037786082899996,
+    "B": 1,
+    "e": 0,
+    "constraints": [
+      {
+        "kind": "both outer15degree roots",
+        "side": "L",
+        "low": -0.00919617671128542,
+        "high": 0.866890904626725
+      },
+      {
+        "kind": "positive vertical branch and numeric inner reach",
+        "side": "L",
+        "low": "-Infinity",
+        "high": 0.42884736395771983
+      },
+      {
+        "kind": "scheduled wanted owns original min branch",
+        "side": "L",
+        "low": -0.009196176711285482,
+        "high": "Infinity"
+      },
+      {
+        "kind": "both outer15degree roots",
+        "side": "R",
+        "low": 0.007850717511130145,
+        "high": 0.8338722384980743
+      },
+      {
+        "kind": "positive vertical branch and numeric inner reach",
+        "side": "R",
+        "low": "-Infinity",
+        "high": 0.4208614780046023
+      },
+      {
+        "kind": "both existing authoring bounds",
+        "side": null,
+        "low": -0.01358687963383793,
+        "high": 0.00950637562754613
+      }
+    ],
+    "sides": {
+      "L": {
+        "hip": [
+          0.219877953748725,
+          0.6515300652358129,
+          -72.85344948440141
+        ],
+        "knee": [
+          0.1992042082515817,
+          0.45832728450021376,
+          -72.96310782197575
+        ],
+        "nativeAnkle": [
+          0.20640968569078855,
+          0.2658871328933779,
+          -72.85043777990232
+        ],
+        "target": [
+          0.1894990928273779,
+          0.17764491519519313,
+          -72.9074981295212
+        ],
+        "rawMatrix": [
+          -1,
+          -1.0408340855860843e-17,
+          -1.942890293094024e-16,
+          0,
+          -3.8163916471489756e-17,
+          1,
+          0,
+          0,
+          2.636779683484747e-16,
+          0,
+          -1,
+          0,
+          0.1894990928273779,
+          0.17764491519519313,
+          -72.9074981295212,
+          1
+        ],
+        "rawGap": 5.329070518200751e-15,
+        "free": false,
+        "A": 0.223113579229095,
+        "B": 0.22311357922909555,
+        "reserve": 0.44240962325881006,
+        "inner": 1.0000000000555112e-05,
+        "numericCeiling": 0.44621715845819054,
+        "horizontalSquared": 0.00384413123016378,
+        "verticalBeforeAmplitude": 0.42884736395771983,
+        "radicand": 0.19188214352183847,
+        "loadedHorizontal": 0.0620010582987402,
+        "loadedRadicand": 0.19188214352183847,
+        "loadedDrop": -0.03584160937161451,
+        "verticalReachRoots": [
+          -0.00919617671128542,
+          0.866890904626725
+        ],
+        "positiveBranchMaximumDrop": 0.42884736395771983,
+        "finalShiftedHip": [
+          0.219877953748725,
+          0.5986415616426344,
+          -72.85344948440141
+        ],
+        "finalDistance": 0.4255376687793404,
+        "finalVertical": 0.4209966464474413,
+        "numericClamp": 0.4255376687793404
+      },
+      "R": {
+        "hip": [
+          0.380122046251275,
+          0.6457762318110252,
+          -72.87352419980911
+        ],
+        "knee": [
+          0.38713773444264715,
+          0.452573451075426,
+          -72.7621548374528
+        ],
+        "nativeAnkle": [
+          0.3960150375182366,
+          0.2672788871913495,
+          -72.6381919909159
+        ],
+        "target": [
+          0.3814598310470899,
+          0.17987696772352288,
+          -72.71494741462148
+        ],
+        "rawMatrix": [
+          -0.9999996978289374,
+          0.0007773943866860146,
+          9.779897575755583e-16,
+          0,
+          0.000777394386686015,
+          0.9999996978289382,
+          1.6059066421997144e-14,
+          0,
+          -9.65505233963476e-16,
+          1.605982185315976e-14,
+          -0.9999999999999993,
+          0,
+          0.3814598310470899,
+          0.17987696772352288,
+          -72.71494741462148,
+          1
+        ],
+        "rawGap": 0.002232076595898691,
+        "free": true,
+        "A": 0.22311357922909683,
+        "B": 0.22311357922909245,
+        "reserve": 0.4424096232588088,
+        "inner": 1.0000000004385382e-05,
+        "numericCeiling": 0.44621715845818927,
+        "horizontalSquared": 0.025148386468604955,
+        "verticalBeforeAmplitude": 0.4208614780046023,
+        "radicand": 0.17057788828339618,
+        "loadedHorizontal": 0.1585824279944186,
+        "loadedRadicand": 0.17057788828339618,
+        "loadedDrop": -0.05288850359403019,
+        "verticalReachRoots": [
+          0.007850717511130145,
+          0.8338722384980743
+        ],
+        "positiveBranchMaximumDrop": 0.4208614780046023,
+        "finalShiftedHip": [
+          0.380122046251275,
+          0.5928877282178466,
+          -72.87352419980911
+        ],
+        "finalDistance": 0.4424096232596038,
+        "finalVertical": 0.4130107604943237,
+        "numericClamp": 0.4424096232596038
+      }
+    },
+    "rawFree": {
+      "L": false,
+      "R": true
+    },
+    "plannedSupportY": -5.329070518200751e-15,
+    "offset": -0.007850717510278493,
+    "effectivePosture": 0.04834838760488098,
+    "scheduledWanted": -0.05288850359317849,
+    "loadedLimit": -0.03584160937161451,
+    "pelvis": -0.05288850359317849,
+    "expectedHipY": 0.5957646449302352
+  },
+  "exactJSONComparisons": {
+    "allClockRowsEqual": true,
+    "amplitudeEqual": true,
+    "entryEqual": true,
+    "row46NativeStateJSONEqual": true,
+    "actualKNativeJSONEqualsUncommittedForecast": true,
+    "actualKZeroBitPathsEqualUncommitted": true,
+    "actualKZeroBitPathCount": 44,
+    "future46ZeroSignsNotSeparatelyRecorded": true
+  },
+  "deltaRTarget": [
+    -2.7755575615628914e-16,
+    -3.6062819397386647e-13,
+    1.2789769243681803e-12
+  ],
+  "deltaRNativeHip": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "deltaRShiftedHip": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "distanceExcessM": 7.950307079340746e-13,
+  "actualHeldRRows": [
+    {
+      "tick": 34,
+      "time": 6.283333333333329,
+      "matrix": [
+        -0.9999996762284319,
+        0.0008047005849368821,
+        -6.938893903907228e-17,
+        0,
+        0.0008047005849368266,
+        0.9999996762284318,
+        -1.6653345369377348e-16,
+        0,
+        8.326672684688674e-17,
+        -1.6653345369377348e-16,
+        -1,
+        0,
+        0.3804391902074268,
+        0.177644889407218,
+        -72.7,
+        1
+      ]
+    },
+    {
+      "tick": 35,
+      "time": 6.299999999999995,
+      "matrix": [
+        -0.9999996762284318,
+        0.0008047005849368544,
+        -1.249000902703301e-16,
+        0,
+        0.0008047005849368544,
+        0.9999996762284318,
+        -1.1102230246251565e-16,
+        0,
+        5.551115123125783e-17,
+        -3.3306690738754696e-16,
+        -1,
+        0,
+        0.3804391902074268,
+        0.1776448894072191,
+        -72.70000000000002,
+        1
+      ]
+    },
+    {
+      "tick": 36,
+      "time": 6.316666666666662,
+      "matrix": [
+        -0.9999996762284319,
+        0.0008047005849368405,
+        -2.7755575615628914e-17,
+        0,
+        0.0008047005849368544,
+        0.9999996762284322,
+        1.6653345369377348e-16,
+        0,
+        1.249000902703301e-16,
+        5.551115123125783e-17,
+        -0.9999999999999999,
+        0,
+        0.3804391902074268,
+        0.17764488940721146,
+        -72.7,
+        1
+      ]
+    }
+  ],
+  "actualHeldMaximumFrameError": 1.4210854715202004e-14,
+  "actualCurveInitial": {
+    "position": [
+      0.3804391902074268,
+      0.17764488940721146,
+      -72.7
+    ],
+    "velocity": [
+      -1.7763568394002505e-15,
+      -7.185363415374013e-13,
+      2.2737367544323206e-12
+    ],
+    "acceleration": [
+      0,
+      -3.1377567211166024e-11,
+      1.1641532182693481e-10
+    ],
+    "rotationResidual": [
+      -1.1093297472309767e-16,
+      1.4571675176250096e-16,
+      0.0008047006717832486
+    ],
+    "rotationVelocity": [
+      -3.164135961667468e-14,
+      1.6653347166670908e-15,
+      -6.38378239159465e-16
+    ],
+    "rotationAcceleration": [
+      -1.3988811620003591e-12,
+      9.992008300002558e-14,
+      -2.5757174171303632e-14
+    ]
+  },
+  "actualCurve": {
+    "height": 0.0327311903112357,
+    "nativeHeight": 0.0327311903112357,
+    "preflightClearanceLiftAddedM": 0,
+    "peak": 0.7704918032786885,
+    "fromTick": 36,
+    "toTick": 97
+  },
+  "oldCurve": {
+    "height": 0.0327311903112357,
+    "nativeHeight": 0.0327311903112357,
+    "preflightClearanceLiftAddedM": 0,
+    "peak": 0.7704918032786885,
+    "fromTick": 36,
+    "toTick": 97,
+    "derivativeSource": "PREDICTION from a fixed held-frame constraint; actual R history confirmation is mandatory"
+  },
+  "readmissionSourceStage": "rejected-frozen-body-remainder"
+}

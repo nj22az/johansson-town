@@ -1,0 +1,11 @@
+{
+  "surface-first-approach-v10-runtime.mjs": "f9481f877457e16a0d10d91a7c79846d1ba579c8eeca4fb9c2c08cea5b1b4f65",
+  "surface-preparation-transfer-v10-runtime.mjs": "a04a96dd26eff5684b87ef3c78564294823118ecfe1f975a587892c402e725e9",
+  "surface-foot-material-first-approach-v10-runtime.mjs": "5e2ed7de71e305b011dc93267a81bc1a8c9c336cbd8bc4cc599bd2fd8872e7f1",
+  "animate-first-approach-v10-runtime.mjs": "64c4fa4637ef1b1eb01687579c75aaa32e09c982cb4fa9f78195060991bb349b",
+  "actors-first-approach-v10-runtime.mjs": "df475472640aa538df15ab20aca311adef260b414d3318334e154aaa9bb54c75",
+  "surface-native-plain-copy-v10-runtime.mjs": "836f3fbb739ac9080e7d8154cd177367bfe2343a528ad2fb8c239ea3a6a1d52c",
+  "v09-to-v10-core.patch": "1811fc0939ff05e91381701a80c0bc963f97cea3264b4f0a6a34b88d91c23d87",
+  "source-provenance-and-links.json": "5041d7ae180a33d468c9878b22342021ea9c1fc1969b493c0c281b7c88ec073f",
+  "SOURCE-NOTES.md": "7ca9189a010bc40604f783ded4f169559a189560edc3af6f167085c734a4dc9f"
+}

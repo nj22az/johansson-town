@@ -1,0 +1,408 @@
+{
+  "kind": "SAVED-ONLY independent v10 integrity/partial-K/frozen-remainder audit",
+  "scope": "Saved run JSON/log/archive bytes and direct arithmetic on stored values only; no live sources, model imports, forecast, replay, variant or trial. Original inputs/results untouched.",
+  "integrity": {
+    "listedInputs": 476,
+    "declaredProtectedInputs": 434,
+    "beforeEqualsInputsBeforeEqualsAfter": true,
+    "archiveFiles": 476,
+    "archivePathsExact": true,
+    "allArchiveSHA256MatchBeforeAndAfter": true,
+    "changed": [],
+    "nodeExitCode": 1,
+    "executionError": null,
+    "elapsedSeconds": 12.889431953430176,
+    "originalFunctionsGuardsAndProtectedSourcesStableRecorded": true
+  },
+  "rawVsParsed": {
+    "rawJSONObjectCount": 1,
+    "exactStructuralEquality": true
+  },
+  "executionScope": {
+    "actualRecordedRows": 78,
+    "completedPreparationRows": 42,
+    "completedMovingGuardRows": 35,
+    "partialActualUpdateSnapshots": 1,
+    "completedHorizon": 77,
+    "partialK": {
+      "globalFrame": 77,
+      "tick": 36,
+      "stage": "actual first-approach update threw; partial/current caches",
+      "exception": "Actual contacts/native history refused frozen body action",
+      "publishedLastCompletedModelTick": 35,
+      "actualConformanceAttemptTick": 36
+    },
+    "harnessViolations": 0,
+    "firstFailure": {
+      "category": "approach update exception",
+      "frame": 77,
+      "name": "Error",
+      "message": "Actual contacts/native history refused frozen body action"
+    },
+    "skippedAtPartialK": [
+      "normal post-return render-equivalent matrix stage",
+      "independent skinned vertex/edge oracle",
+      "all outer harness K-frame guards and history recording",
+      "outer K admission-event snapshot"
+    ],
+    "RFreeFlightLaunched": false,
+    "NQueueTailExecuted": false,
+    "admissionEvents": [
+      {
+        "event": "after-consume-before-first-actor-update",
+        "tick": 0
+      }
+    ],
+    "K": 36,
+    "N": 97,
+    "totalAdmittedMovingAndTail": 139,
+    "controllerTick": 36,
+    "done": false,
+    "approachCompleteReadyForNextAction": false
+  },
+  "completedActualMetrics": {
+    "preparation": {
+      "completedRows": 42,
+      "maximumAdjacentJointRadians": {
+        "value": 0.056720311268093696,
+        "frame": 5,
+        "tick": 6,
+        "joint": "kneeR"
+      },
+      "maximumHipVelocityStepM": {
+        "value": 0.00041593363480074697,
+        "frame": 4,
+        "tick": 5
+      },
+      "minimumActualFiniteShoeGapM": -1.1102230246251565e-16,
+      "maximumLowestSupportingShoeGapM": 8.326672684688674e-17,
+      "maximumAnatomicalLengthErrorM": 3.885780586188048e-16,
+      "legScalesExactlyUnit": true,
+      "maximumOriginalRFrameError": 8.409939411535561e-15
+    },
+    "moving": {
+      "completedRows": 35,
+      "maximumAdjacentJointRadians": {
+        "value": 0.0535011455207312,
+        "frame": 49,
+        "tick": 8,
+        "joint": "kneeL"
+      },
+      "maximumHipVelocityStepM": {
+        "value": 0.0008831559290498614,
+        "frame": 76,
+        "tick": 35
+      },
+      "minimumActualFiniteShoeGapM": -7.521760991835436e-15,
+      "maximumLowestSupportingShoeGapM": 8.257283745649602e-15,
+      "maximumAnatomicalLengthErrorM": 4.6629367034256575e-15,
+      "legScalesExactlyUnit": true,
+      "maximumOriginalRFrameError": 1.4210854715202004e-14
+    }
+  },
+  "zeroWitnessEvidence": {
+    "completedRows": 77,
+    "actualReferenceStoredForecastZeroPathBitsEqualEveryCompletedRow": true,
+    "completedWitnessUnavailable": 0,
+    "actualNegativeZeroPathsInCompletedMovingRows": 15,
+    "partialKAvailability": {
+      "actual": true,
+      "independentReference": false,
+      "reportedForecast": true,
+      "uncommittedForecast": true
+    },
+    "note": "Bit-string witness data, not numeric JSON zero signs. No independent-reference K getter was added after update threw."
+  },
+  "partialKCachedModelComparison": {
+    "scope": "Direct comparison of already-saved actualConformanceAttempt arrays, not independent outer K guard execution",
+    "actualTick": 36,
+    "maximumLocalQuaternionComponentErrorUpToSign": 1.9081958235744878e-14,
+    "maximumWorldKneeDistanceAfterRecordedSupportY": 1.5281127012793602e-14,
+    "maximumFootRawMatrixError": 5.329070518200751e-15,
+    "hipDistanceToStoredPrediction": 0.0
+  },
+  "frozenRRecheck": {
+    "stage": "rejected-frozen-body-remainder",
+    "fromTick": 36,
+    "accepted": false,
+    "actualHeldTicks": [
+      34,
+      35,
+      36
+    ],
+    "actualHeldTimes": [
+      6.283333333333329,
+      6.299999999999995,
+      6.316666666666662
+    ],
+    "maximumOriginalRFrameError": 1.4210854715202004e-14,
+    "routePhaseTimingUnchanged": true,
+    "amplitude": 0.007850717510278493,
+    "sameInitialAmplitude": true,
+    "sameEntryJSONValues": true,
+    "sameBudget": true,
+    "sameClockRows": true,
+    "sameAll140E_B_Offsets": true,
+    "nativeRows": 140,
+    "bodyRows": 140,
+    "failures": [
+      {
+        "tick": 46,
+        "side": "R",
+        "reason": "strict single-candidate full radial arithmetic refused",
+        "distance": 0.4424096232596038,
+        "reserve": 0.4424096232588088,
+        "inner": 1.0000000004385382e-05,
+        "numericCeiling": 0.44621715845818927
+      }
+    ],
+    "historicalRowsNotReadmitted": [],
+    "actualCurveInitial": {
+      "position": [
+        0.3804391902074268,
+        0.17764488940721146,
+        -72.7
+      ],
+      "velocity": [
+        -1.7763568394002505e-15,
+        -7.185363415374013e-13,
+        2.2737367544323206e-12
+      ],
+      "acceleration": [
+        0,
+        -3.1377567211166024e-11,
+        1.1641532182693481e-10
+      ],
+      "rotationResidual": [
+        -1.1093297472309767e-16,
+        1.4571675176250096e-16,
+        0.0008047006717832486
+      ],
+      "rotationVelocity": [
+        -3.164135961667468e-14,
+        1.6653347166670908e-15,
+        -6.38378239159465e-16
+      ],
+      "rotationAcceleration": [
+        -1.3988811620003591e-12,
+        9.992008300002558e-14,
+        -2.5757174171303632e-14
+      ]
+    },
+    "actualCurve": {
+      "height": 0.0327311903112357,
+      "nativeHeight": 0.0327311903112357,
+      "preflightClearanceLiftAddedM": 0,
+      "peak": 0.7704918032786885,
+      "fromTick": 36,
+      "toTick": 97
+    },
+    "initialRPredictionCurve": {
+      "height": 0.0327311903112357,
+      "nativeHeight": 0.0327311903112357,
+      "preflightClearanceLiftAddedM": 0,
+      "peak": 0.7704918032786885,
+      "fromTick": 36,
+      "toTick": 97,
+      "derivativeSource": "PREDICTION from a fixed held-frame constraint; actual R history confirmation is mandatory"
+    },
+    "actualHeldRTranslations": [
+      [
+        0.3804391902074268,
+        0.177644889407218,
+        -72.7
+      ],
+      [
+        0.3804391902074268,
+        0.1776448894072191,
+        -72.70000000000002
+      ],
+      [
+        0.3804391902074268,
+        0.17764488940721146,
+        -72.7
+      ]
+    ]
+  },
+  "sameFutureTickComparison": {
+    "tick": 46,
+    "initialBody": {
+      "tick": 46,
+      "time": 0.7666666666666666,
+      "phase": 2.2011816947849114,
+      "wanted": -0.045037786082899996,
+      "B": 1,
+      "e": 0,
+      "plannedSupportY": 0,
+      "offset": -0.007850717510278493,
+      "effectivePosture": 0.04834838760488098,
+      "scheduledWanted": -0.05288850359317849,
+      "loadedLimit": -0.03584160937161984,
+      "pelvis": -0.05288850359317849,
+      "expectedHipY": 0.5957646449302405
+    },
+    "regeneratedBody": {
+      "tick": 46,
+      "time": 0.7666666666666666,
+      "phase": 2.2011816947849114,
+      "wanted": -0.045037786082899996,
+      "B": 1,
+      "e": 0,
+      "plannedSupportY": -5.329070518200751e-15,
+      "offset": -0.007850717510278493,
+      "effectivePosture": 0.04834838760488098,
+      "scheduledWanted": -0.05288850359317849,
+      "loadedLimit": -0.03584160937161451,
+      "pelvis": -0.05288850359317849,
+      "expectedHipY": 0.5957646449302352
+    },
+    "initialR": {
+      "hip": [
+        0.380122046251275,
+        0.6457762318110252,
+        -72.87352419980911
+      ],
+      "knee": [
+        0.38713773444264715,
+        0.452573451075426,
+        -72.7621548374528
+      ],
+      "nativeAnkle": [
+        0.3960150375182366,
+        0.2672788871913495,
+        -72.6381919909159
+      ],
+      "target": [
+        0.3814598310470902,
+        0.1798769677238835,
+        -72.71494741462276
+      ],
+      "rawGap": 0.002232076596258764,
+      "A": 0.22311357922909683,
+      "B": 0.22311357922909245,
+      "reserve": 0.4424096232588088,
+      "inner": 1.0000000004385382e-05,
+      "numericCeiling": 0.44621715845818927,
+      "horizontalSquared": 0.025148386468199325,
+      "verticalBeforeAmplitude": 0.4208614780042417,
+      "radicand": 0.1705778882838018,
+      "loadedDrop": -0.05288850359317854,
+      "loadedHorizontal": 0.15858242799313968,
+      "loadedRadicand": 0.1705778882838018,
+      "verticalReachRoots": [
+        0.007850717510278493,
+        0.8338722384982049
+      ],
+      "finalShiftedHip": [
+        0.380122046251275,
+        0.5928877282178466,
+        -72.87352419980911
+      ],
+      "finalDistance": 0.4424096232588088,
+      "finalVertical": 0.4130107604939631,
+      "numericClamp": 0.4424096232588088
+    },
+    "regeneratedR": {
+      "hip": [
+        0.380122046251275,
+        0.6457762318110252,
+        -72.87352419980911
+      ],
+      "knee": [
+        0.38713773444264715,
+        0.452573451075426,
+        -72.7621548374528
+      ],
+      "nativeAnkle": [
+        0.3960150375182366,
+        0.2672788871913495,
+        -72.6381919909159
+      ],
+      "target": [
+        0.3814598310470899,
+        0.17987696772352288,
+        -72.71494741462148
+      ],
+      "rawGap": 0.002232076595898691,
+      "A": 0.22311357922909683,
+      "B": 0.22311357922909245,
+      "reserve": 0.4424096232588088,
+      "inner": 1.0000000004385382e-05,
+      "numericCeiling": 0.44621715845818927,
+      "horizontalSquared": 0.025148386468604955,
+      "verticalBeforeAmplitude": 0.4208614780046023,
+      "radicand": 0.17057788828339618,
+      "loadedDrop": -0.05288850359403019,
+      "loadedHorizontal": 0.1585824279944186,
+      "loadedRadicand": 0.17057788828339618,
+      "verticalReachRoots": [
+        0.007850717511130145,
+        0.8338722384980743
+      ],
+      "finalShiftedHip": [
+        0.380122046251275,
+        0.5928877282178466,
+        -72.87352419980911
+      ],
+      "finalDistance": 0.4424096232596038,
+      "finalVertical": 0.4130107604943237,
+      "numericClamp": 0.4424096232596038
+    },
+    "initialRawRMatrix": [
+      -0.9999996978289383,
+      0.0007773943866863196,
+      -1.2584372532875062e-16,
+      0,
+      0.0007773943866863196,
+      0.9999996978289382,
+      9.651679478395013e-20,
+      0,
+      1.25843762334033e-16,
+      -1.3134400508979922e-21,
+      -1,
+      0,
+      0.3814598310470902,
+      0.1798769677238835,
+      -72.71494741462276,
+      1
+    ],
+    "regeneratedRawRMatrix": [
+      -0.9999996978289374,
+      0.0007773943866860146,
+      9.779897575755583e-16,
+      0,
+      0.000777394386686015,
+      0.9999996978289382,
+      1.6059066421997144e-14,
+      0,
+      -9.65505233963476e-16,
+      1.605982185315976e-14,
+      -0.9999999999999993,
+      0,
+      0.3814598310470899,
+      0.17987696772352288,
+      -72.71494741462148,
+      1
+    ],
+    "nativeRSideInputsExactlyEqualJSONValues": true,
+    "targetDeltaRegeneratedMinusInitialM": [
+      -2.7755575615628914e-16,
+      -3.6062819397386647e-13,
+      1.2789769243681803e-12
+    ],
+    "maximumRawMatrixDelta": 1.2789769243681803e-12,
+    "initialReserveSlackM": 0.0,
+    "regeneratedReserveSlackM": -7.950307079340746e-13,
+    "distanceExcessM": 7.950307079340746e-13,
+    "outerLowerRootDelta": 8.516520821899576e-13,
+    "noScheduledMinSwitchInEitherRow": true,
+    "numericClampEqualsDistanceInBothRows": true,
+    "note": "Initial strict boundary distance equals reserve. Actual-history regenerated target differs while native side inputs and frozen A/e/B remain same at this stored future tick. This is a refusal of future tick46 at actual K36, not an actual R tick46 failure or permission to alter bounds."
+  },
+  "savedOutputSHA256": {
+    "integrity.json": "acbf4674588b6210bf9b5579c47fccd1ccca5cca727a3796ca377b49fdb8df47",
+    "inputs-before.json": "ab609c81c052fbc27e259b27755ca819582a9fc1afc4d8d838b8257d781ea1f3",
+    "first-approach.log": "72040e904626feca706d00c2ac53e0e58ef2cc539855ba2cebd1ecbd46c3aec1",
+    "first-approach-report.json": "adab12f117621c5debde92966143167e0ef0dbd7a7525a32158b8682e4c78240"
+  }
+}

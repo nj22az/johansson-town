@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python /tmp/can-reference-dense-execution-r1/postcheck.py",
+  "cwd": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town",
+  "results": [
+    {
+      "chunk_id": "414d86",
+      "wall_time_seconds": 1.002172561,
+      "session_id": 66647,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "360d7d",
+      "wall_time_seconds": 0.00002423,
+      "exit_code": 1,
+      "original_token_count": 245,
+      "output": "{\"status\": \"FAILED_RETAINED\", \"receipt\": \"/tmp/can-reference-dense-execution-r1/postcheck/completion.json\", \"sha256\": \"7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453\", \"checks\": 154, \"error\": {\"name\": \"AssertionError\", \"message\": \"EXACTcca reconstruction incl ringWeight/negative-zero lexemes\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/tmp/can-reference-dense-execution-r1/postcheck.py\\\", line 85, in <module>\\n    projected_v=substitute(new_v_raw,nvp,vr);check('EXACTcca reconstruction incl ringWeight/negative-zero lexemes',projected_v==old_v_raw)\\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/can-reference-dense-execution-r1/postcheck.py\\\", line 12, in check\\n    if not ok:raise AssertionError(name)\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: EXACTcca reconstruction incl ringWeight/negative-zero lexemes\\n\"}}\n"
+    }
+  ]
+}

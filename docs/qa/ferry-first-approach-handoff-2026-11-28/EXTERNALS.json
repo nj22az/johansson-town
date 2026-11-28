@@ -1,0 +1,62 @@
+{
+  "kind": "Full476-input archive and exact prior-V09 aliases; no prior raw data duplicated",
+  "fullRunDirectory": "/workspace/johansson-onsen-clearance/first-approach-v10-run-01",
+  "fullInputArchive": "/workspace/johansson-onsen-clearance/first-approach-v10-run-01/inputs",
+  "fullInputCount": 476,
+  "protectedPriorInputs": 434,
+  "all476ArchiveCopiesIndependentlyRehashed": true,
+  "copiedFrozenV10Files": 36,
+  "priorV09Archive": {
+    "relativePath": "../ferry-first-approach-data-copy-2026-11-28/",
+    "copyManifestSha256": "c4d9917aa23ab5ef390a2a7a6bf3354c357485cc87c268700bded75dba8e6dd2"
+  },
+  "priorAliases": [
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/FIRST-APPROACH-V09-SAVED-RESULT.md",
+      "originalSha256": "8fab617df5ee3ca330b434d9d314e54145ab1f67b62d6453906f48923bc2385a",
+      "losslessPriorLocation": "../ferry-first-approach-data-copy-2026-11-28/analysis/FIRST-APPROACH-V09-SAVED-RESULT.md",
+      "encoding": "exact-copy",
+      "storedSha256": "8fab617df5ee3ca330b434d9d314e54145ab1f67b62d6453906f48923bc2385a"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v09-run-01/first-approach-report.json",
+      "originalSha256": "fafac8cbea478ef0967a165410d63eca3307dc847f29e63d02338a4b6dc8d3c0",
+      "losslessPriorLocation": "../ferry-first-approach-data-copy-2026-11-28/evidence/first-approach-report.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "f87c2de1c8e0ab7565730547567cf6d679169409c74038a3d53f05d6c0446bf0"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v09-run-01/first-approach.log",
+      "originalSha256": "be1206b253c12fbd0c5f3179b0e805165e4a1462aa048f8e33f361bad6150a21",
+      "losslessPriorLocation": "../ferry-first-approach-data-copy-2026-11-28/evidence/first-approach.log.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "8341b35f65d2cdc692392805baf58c94aaacf493de5de9f147e6288bb1492d9a"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v09-run-01/inputs-before.json",
+      "originalSha256": "568ad3efce9f56ee3f22ade61166b914109d688e0e2bbfc7a7234efd585d24ee",
+      "losslessPriorLocation": "../ferry-first-approach-data-copy-2026-11-28/evidence/inputs-before.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "70f1c8ac387ffec7cc2a9725a58f0b4a7c84fb43d972a4bb92d149cedbaa0f39"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v09-run-01/integrity.json",
+      "originalSha256": "c41c8d3d414161d557b7626cf3d0bb3aab2d7401488be699c1cb6caddf3f369a",
+      "losslessPriorLocation": "../ferry-first-approach-data-copy-2026-11-28/evidence/integrity.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "94447e83a0f4c2b613b779ffa2f2b8cfc601f9cce66cde7ba4dd0848d82197a2"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/root-v09-tool-result.json",
+      "originalSha256": "9e3ef02062bd61631f84fba25ee47f39dfac61ec7234b3fcfb9f0ebf06f47079",
+      "losslessPriorLocation": "../ferry-first-approach-data-copy-2026-11-28/evidence/root-v09-tool-result.json",
+      "encoding": "exact-copy",
+      "storedSha256": "9e3ef02062bd61631f84fba25ee47f39dfac61ec7234b3fcfb9f0ebf06f47079"
+    }
+  ],
+  "analysisProducerProvenance": {
+    "comparisonOriginalExecution": "Inline Python in toolchunk78440b; retained source file was written later and not executed standalone.",
+    "independentAuditProducer": "No separate original producer file was supplied; retained JSON is a saved-only receipt."
+  },
+  "reproductionLimit": "Absolute paths and remaining protected source/vendor dependencies stay external."
+}

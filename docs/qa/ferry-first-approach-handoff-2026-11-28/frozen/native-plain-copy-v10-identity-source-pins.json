@@ -1,0 +1,17 @@
+{
+  "scope": "pure copier/witness identity SOURCE only; no execution authorized by this record",
+  "command": "node /workspace/johansson-onsen-clearance/test-native-plain-copy-v10-identity.mjs",
+  "physicalJavaScriptInputs": [
+    "test-native-plain-copy-v10-identity.mjs",
+    "surface-native-plain-copy-v10-runtime.mjs"
+  ],
+  "sha256": {
+    "/workspace/johansson-onsen-clearance/test-native-plain-copy-v10-identity.mjs": "860a00aa56bae0df8fc338250af6725dce1abe974de118956ace5e01e345d5d3",
+    "/workspace/johansson-onsen-clearance/surface-native-plain-copy-v10-runtime.mjs": "836f3fbb739ac9080e7d8154cd177367bfe2343a528ad2fb8c239ea3a6a1d52c",
+    "/workspace/johansson-onsen-clearance/native-plain-copy-v10-core-checkpoint-01/pins.json": "20913a77df5fbb781509811a6e2cc74907c0a0b63cdc09111fce8b190d43f323",
+    "/workspace/johansson-onsen-clearance/NATIVE-PLAIN-COPY-SPARSE-ADDENDUM-V10.md": "fb1e791932d267f71973fdabc3f0a33386b7417a6f5b7d218081dca0b7c45d0c"
+  },
+  "noModelImport": true,
+  "syntaxOnlyCheck": true,
+  "executed": false
+}

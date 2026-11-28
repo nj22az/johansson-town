@@ -1,0 +1,31 @@
+{
+  "status": "FINAL_SOURCE_ONLY_ISOLATE_PROTOCOL_READY_NOT_NATIVE_AUTHORIZATION",
+  "files": {
+    "/workspace/johansson-checks/can-reference-dense-export-r1/preflight.json": "0268f5ba05ad44e3b9028031e855665328324831b4acbb009fd19cb1223051f2",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/PROTOCOL.md": "49e7e0a459e584623ad84b578a2ceaefb564e700e30a6631aa1bb73ef41debe3",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/POSTCHECK-PLAN.md": "584dbc2253dd18d6d4acc37e8459c2ba6b8d68eb44c0b76b35ee1e60238af496",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/baseline-pins.json": "457e1b220315d7e9769aa41e51db0f30526111228e394ba490d690d61bf607d8",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/setup-failure.json": "e1e7e550ba72c8028ba9b989d9200e5bc16d1039fa6eb7bd14dfd5d5c286b7e8",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/review-seal.json": "a1319bb02be0b01914b5e50131cd301e236bc823c7d55a2aa32996be360fe76b",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/PROTOCOL.original.md": "9da0e6105ed7c554c6285edbc183fab2888c5c140a24f28e02137ea5d5276d67",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/POSTCHECK-PLAN.original.md": "a8436a1d183f934b156da999b8df63dfb51f62c6d6e677c7a83ba6e2fedd5054",
+    "/tmp/prepare-can-reference-dense-export-r1.py": "cdaa5a5180561cafd0dd3377c8e2a66e3f0497722295ac9ed24d003cb63cd6ab",
+    "/tmp/complete-can-reference-dense-export-r1.py": "72839e9a17e98bd767e3984be2fd474974a7e1e2777bbb5b8c676a71b8e2eb32"
+  },
+  "finalAmendment": "Direct actual4baseline pin coverage; explicit ringWeight every-other verification path. No source or preflight data changed.",
+  "candidateSources": {
+    "tools/blender/drink-can.py": {
+      "baseSha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "candidateSha256": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172"
+    },
+    "tests/drink-can.test.mjs": {
+      "baseSha256": "50229f3838c67d18278ea2c38f87fd30362e28e5255059f6821fbafe1176dac6",
+      "candidateSha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206"
+    }
+  },
+  "originalSourceRecords": 1022,
+  "explicitTestRecords": 1,
+  "totalCandidateRecords": 1023,
+  "protectedOriginals": 2056,
+  "noNativeModelTestImportOrVariantRun": true
+}

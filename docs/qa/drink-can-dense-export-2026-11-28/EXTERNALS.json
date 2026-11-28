@@ -1,0 +1,59 @@
+{
+  "scope": "External large/native/control and sibling-QA identities; no missing graph copied or new run inferred",
+  "files": [
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "33cb94bc0bdbb4aedfd487f570c82a430a16d798ca57f89f9ab02d0d60be048a",
+      "role": "Large actual r1 GLB; external only; failed postcheck did not reach GLB classification"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "role": "Actual r1 kit; external only"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5390464,
+      "sha256": "eadbe25b8a8db2865cc6e32716c0fbfb4d8c9abc90b035b99b0624e32d7e9829",
+      "role": "Large actual r1 performance; Action reader NOT RUN"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 163450,
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "role": "Closed selected metadata motion projection target"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "role": "Closed selected verification projection target"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/blender/drink-can.py",
+      "bytes": 74738,
+      "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "role": "Selected A80 generator base; unchanged source controls"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-metadata-2026-11-28/manifest.json",
+      "bytes": 39453,
+      "sha256": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba",
+      "role": "Reuse sibling QA; source graphs/native artifacts are not duplicated"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-contact-2026-11-28/manifest.json",
+      "bytes": 6819,
+      "sha256": "3190469472c239fea6ac8f732d0d43d447b16d75cfacfc728f6a81e3ad4e31d9",
+      "role": "Reuse sibling QA; source graphs/native artifacts are not duplicated"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-release-selected-2026-11-28/manifest.json",
+      "bytes": 38869,
+      "sha256": "11e489faffa7a2302b3f85552f2b6bfd1d048e0773d90c555ce3ddeb83b1e121",
+      "role": "Reuse sibling QA; source graphs/native artifacts are not duplicated"
+    }
+  ]
+}

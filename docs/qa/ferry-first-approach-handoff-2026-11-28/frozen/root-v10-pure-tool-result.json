@@ -1,0 +1,11 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "bca243",
+      "wall_time_seconds": 0.000103298,
+      "exit_code": 0,
+      "original_token_count": 168,
+      "output": "{\"kind\":\"pure native plain-copy/witness v10 identity only\",\"accepted\":true,\"cases\":[\"all declared primitive Number identities\",\"nested native-shaped state and independent copies\",\"sparse zero slot stays absent, explicit undefined stays own\",\"shared plain DAG aliases clone independently without cycle rejection\",\"object and array accessors reject without invocation\",\"custom prototypes and other nonplain values reject\",\"escaped zero paths and exact float64 sign bits\",\"old JSON roundtrip is a failing signed-zero identity control\"],\"caseCount\":8,\"getterCalls\":0,\"legacyJSONMinusZeroIdentity\":false,\"noActorModelForecastOrPhysicalImports\":true,\"motionAcceptance\":false}\n"
+    }
+  ]
+}

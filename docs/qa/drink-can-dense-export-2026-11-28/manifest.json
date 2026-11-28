@@ -1,0 +1,593 @@
+{
+  "status": "FAILED_DENSE_EXPORT_R1_EVIDENCE_ONLY_NOT_ACCEPTED",
+  "collectorSha256": "100b94cdde6c97c5b04c42d4d8dde64a389b2b15788251922690642e756fb66e",
+  "nativeStatusSha256": "0a495cd8d7e15345515d136e38e4d407b104bf35e506c79d1bacbfbef40ce772",
+  "failedPostcheckSha256": "7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453",
+  "artifacts": [
+    {
+      "path": "proposal/PROPOSAL.md",
+      "source": "/tmp/can-reference-dense-export-proposal-r1/PROPOSAL.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 8111,
+      "sourceSha256": "19eecde5740a1360b0abe35ae7463548d32c741734680981fdd1620f529546c8",
+      "bytes": 8111,
+      "sha256": "19eecde5740a1360b0abe35ae7463548d32c741734680981fdd1620f529546c8",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "proposal/input-pins.json",
+      "source": "/tmp/can-reference-dense-export-proposal-r1/input-pins.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 2532,
+      "sourceSha256": "f9bb2c1c05b24312b9689e98f10e4f09b69d768fbe39a47607c93dd9adff304e",
+      "bytes": 2532,
+      "sha256": "f9bb2c1c05b24312b9689e98f10e4f09b69d768fbe39a47607c93dd9adff304e",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "proposal/review-seal.json",
+      "source": "/tmp/can-reference-dense-export-proposal-r1/review-seal.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 714,
+      "sourceSha256": "e8f2cd6bd69c8070eb9b8742a92e27515679dc7d58c819d5185169455ac5e767",
+      "bytes": 714,
+      "sha256": "e8f2cd6bd69c8070eb9b8742a92e27515679dc7d58c819d5185169455ac5e767",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "proposal/generator.diff.gz",
+      "source": "/tmp/can-reference-dense-export-proposal-r1/generator.diff",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 1646,
+      "sourceSha256": "262a142976686aea81a5f7dbd419c92835e819510ac01609b1d2107e21768ce3",
+      "bytes": 810,
+      "sha256": "9e0e4cafa1f6c0af1a9c48b8642c25eef3d0f324855600665afcdb162f925281",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "proposal/verification-index.diff.gz",
+      "source": "/tmp/can-reference-dense-export-proposal-r1/verification-index.diff",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 1473,
+      "sourceSha256": "ca1171c6f58c411ceddc3c8bd66384617b38b18c094b1dc42dea96d63fbdce86",
+      "bytes": 753,
+      "sha256": "a158c0cd454de6b079007d13fd44696d7a51afaa47456a9d03b482e1c24f4329",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/PROTOCOL.md",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/PROTOCOL.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 4314,
+      "sourceSha256": "49e7e0a459e584623ad84b578a2ceaefb564e700e30a6631aa1bb73ef41debe3",
+      "bytes": 4314,
+      "sha256": "49e7e0a459e584623ad84b578a2ceaefb564e700e30a6631aa1bb73ef41debe3",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/POSTCHECK-PLAN.md",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/POSTCHECK-PLAN.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 6464,
+      "sourceSha256": "584dbc2253dd18d6d4acc37e8459c2ba6b8d68eb44c0b76b35ee1e60238af496",
+      "bytes": 6464,
+      "sha256": "584dbc2253dd18d6d4acc37e8459c2ba6b8d68eb44c0b76b35ee1e60238af496",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/PROTOCOL.original.md",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/PROTOCOL.original.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 4104,
+      "sourceSha256": "9da0e6105ed7c554c6285edbc183fab2888c5c140a24f28e02137ea5d5276d67",
+      "bytes": 4104,
+      "sha256": "9da0e6105ed7c554c6285edbc183fab2888c5c140a24f28e02137ea5d5276d67",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/POSTCHECK-PLAN.original.md",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/POSTCHECK-PLAN.original.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 6453,
+      "sourceSha256": "a8436a1d183f934b156da999b8df63dfb51f62c6d6e677c7a83ba6e2fedd5054",
+      "bytes": 6453,
+      "sha256": "a8436a1d183f934b156da999b8df63dfb51f62c6d6e677c7a83ba6e2fedd5054",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/review-seal.json",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/review-seal.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 1574,
+      "sourceSha256": "a1319bb02be0b01914b5e50131cd301e236bc823c7d55a2aa32996be360fe76b",
+      "bytes": 1574,
+      "sha256": "a1319bb02be0b01914b5e50131cd301e236bc823c7d55a2aa32996be360fe76b",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/review-seal-r2.json",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/review-seal-r2.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 2347,
+      "sourceSha256": "405c2b4623f6ccee3fa7cbec12caba47d44c593eb5b8f6c2595bb32286c3f622",
+      "bytes": 2347,
+      "sha256": "405c2b4623f6ccee3fa7cbec12caba47d44c593eb5b8f6c2595bb32286c3f622",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/baseline-pins.json",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/baseline-pins.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 970,
+      "sourceSha256": "457e1b220315d7e9769aa41e51db0f30526111228e394ba490d690d61bf607d8",
+      "bytes": 970,
+      "sha256": "457e1b220315d7e9769aa41e51db0f30526111228e394ba490d690d61bf607d8",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/setup-failure.json",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/setup-failure.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 647,
+      "sourceSha256": "e1e7e550ba72c8028ba9b989d9200e5bc16d1039fa6eb7bd14dfd5d5c286b7e8",
+      "bytes": 647,
+      "sha256": "e1e7e550ba72c8028ba9b989d9200e5bc16d1039fa6eb7bd14dfd5d5c286b7e8",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/preflight.json.gz",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/preflight.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 608552,
+      "sourceSha256": "0268f5ba05ad44e3b9028031e855665328324831b4acbb009fd19cb1223051f2",
+      "bytes": 201543,
+      "sha256": "a4a34c607a57a3da6bcd78ed1ee19e3bd61e446b4a6f67f1ae7b03f4a3b1be20",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/dependency-manifest.json.gz",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/dependencies/manifest.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 32685,
+      "sourceSha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+      "bytes": 9096,
+      "sha256": "2ac2dab8b56cf9044e8a16f7704b3938b397c16ffe0d7305913b53452296fcae",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/prepare-can-reference-dense-export-r1.py",
+      "source": "/tmp/prepare-can-reference-dense-export-r1.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 6365,
+      "sourceSha256": "cdaa5a5180561cafd0dd3377c8e2a66e3f0497722295ac9ed24d003cb63cd6ab",
+      "bytes": 6365,
+      "sha256": "cdaa5a5180561cafd0dd3377c8e2a66e3f0497722295ac9ed24d003cb63cd6ab",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/complete-can-reference-dense-export-r1.py",
+      "source": "/tmp/complete-can-reference-dense-export-r1.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 6797,
+      "sourceSha256": "72839e9a17e98bd767e3984be2fd474974a7e1e2777bbb5b8c676a71b8e2eb32",
+      "bytes": 6797,
+      "sha256": "72839e9a17e98bd767e3984be2fd474974a7e1e2777bbb5b8c676a71b8e2eb32",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/setup-logs/office-checkout.txt",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/office-checkout.txt",
+      "encoding": "exact-copy",
+      "sourceBytes": 2891,
+      "sourceSha256": "41a4b71410dbdc8e8b9fbc451a43288a216278a57920a0450dc2db622ecb17a1",
+      "bytes": 2891,
+      "sha256": "41a4b71410dbdc8e8b9fbc451a43288a216278a57920a0450dc2db622ecb17a1",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/setup-logs/town-checkout.txt",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/town-checkout.txt",
+      "encoding": "exact-copy",
+      "sourceBytes": 3382,
+      "sourceSha256": "aa83e2b802fa13e594a1cb433b66ef9906b90423a1a87ce9ae5da303afcdd2af",
+      "bytes": 3382,
+      "sha256": "aa83e2b802fa13e594a1cb433b66ef9906b90423a1a87ce9ae5da303afcdd2af",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/setup-logs/apply-generator.diff.txt",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/apply-generator.diff.txt",
+      "encoding": "exact-copy",
+      "sourceBytes": 0,
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "isolate/setup-logs/apply-verification-index.diff.txt",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/apply-verification-index.diff.txt",
+      "encoding": "exact-copy",
+      "sourceBytes": 0,
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/shared.py",
+      "source": "/tmp/can-reference-dense-execution-r1/shared.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 4813,
+      "sourceSha256": "9f92a073143eec1fedb407c33f52cb4bd9eaf193ab5cd0d34243d04b8b92b9df",
+      "bytes": 4813,
+      "sha256": "9f92a073143eec1fedb407c33f52cb4bd9eaf193ab5cd0d34243d04b8b92b9df",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/launch.py",
+      "source": "/tmp/can-reference-dense-execution-r1/launch.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 4579,
+      "sourceSha256": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+      "bytes": 4579,
+      "sha256": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/postcheck.py",
+      "source": "/tmp/can-reference-dense-execution-r1/postcheck.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 8923,
+      "sourceSha256": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+      "bytes": 8923,
+      "sha256": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/read-stored-curves.py",
+      "source": "/tmp/can-reference-dense-execution-r1/read-stored-curves.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 6446,
+      "sourceSha256": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+      "bytes": 6446,
+      "sha256": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/lexical.py",
+      "source": "/tmp/can-reference-dense-execution-r1/lexical.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 9180,
+      "sourceSha256": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+      "bytes": 9180,
+      "sha256": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/lexical-provenance.json",
+      "source": "/tmp/can-reference-dense-execution-r1/lexical-provenance.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 459,
+      "sourceSha256": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+      "bytes": 459,
+      "sha256": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/PROTOCOL.md",
+      "source": "/tmp/can-reference-dense-execution-r1/PROTOCOL.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 5596,
+      "sourceSha256": "8b57fe070fc221feaf00f1b0f5d73726c6632e9d5c1375a8812dbe2e4fa451d1",
+      "bytes": 5596,
+      "sha256": "8b57fe070fc221feaf00f1b0f5d73726c6632e9d5c1375a8812dbe2e4fa451d1",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/execution-seal.json",
+      "source": "/tmp/can-reference-dense-execution-r1/execution-seal.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 2776,
+      "sourceSha256": "f1b18692beb94e8e3fc2b9b2e6ac823d0da5d9680e0782b702b27af765bf2b79",
+      "bytes": 2776,
+      "sha256": "f1b18692beb94e8e3fc2b9b2e6ac823d0da5d9680e0782b702b27af765bf2b79",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/root-native-tool-result.json",
+      "source": "/tmp/can-reference-dense-execution-r1/root-native-tool-result.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 1373,
+      "sourceSha256": "2de16ca1e7e57781e61d561287609e3a5dcc6430f43378dc00b636998fa384b8",
+      "bytes": 1373,
+      "sha256": "2de16ca1e7e57781e61d561287609e3a5dcc6430f43378dc00b636998fa384b8",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "execution/root-postcheck-tool-result.json",
+      "source": "/tmp/can-reference-dense-execution-r1/root-postcheck-tool-result.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 1562,
+      "sourceSha256": "3fdb48fbfd091f5ccd770ca0bfc32fe79ce2903b147c7e6952a7988621b92a73",
+      "bytes": 1562,
+      "sha256": "3fdb48fbfd091f5ccd770ca0bfc32fe79ce2903b147c7e6952a7988621b92a73",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "native/native-export.status.json.gz",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.status.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 2325202,
+      "sourceSha256": "0a495cd8d7e15345515d136e38e4d407b104bf35e506c79d1bacbfbef40ce772",
+      "bytes": 361642,
+      "sha256": "d380fc10a79f6139391e288d3348d1a3e8bf1ecd414b31d62810f4302d2ebd13",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "native/native-export.log",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.log",
+      "encoding": "exact-copy",
+      "sourceBytes": 822,
+      "sourceSha256": "12582959e96d2003fd338adfbb491afadb5ad7aeb6303b21f69ab2fe801554d0",
+      "bytes": 822,
+      "sha256": "12582959e96d2003fd338adfbb491afadb5ad7aeb6303b21f69ab2fe801554d0",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "native/native-export.reserve.json",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.reserve.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 405,
+      "sourceSha256": "a60948e61fa14ab7b7436c53b2277156579eb39507b47f10d4e44ef14c4f7bcd",
+      "bytes": 405,
+      "sha256": "a60948e61fa14ab7b7436c53b2277156579eb39507b47f10d4e44ef14c4f7bcd",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "failed-postcheck/completion.json.gz",
+      "source": "/tmp/can-reference-dense-execution-r1/postcheck/completion.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 2342994,
+      "sourceSha256": "7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453",
+      "bytes": 362325,
+      "sha256": "617fac7eda63b660b020dcd26bfc916cc19ed98446b1a4860111dfde5d06c0e9",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "saved-diagnosis/receipt.json",
+      "source": "/tmp/can-reference-dense-verify-diagnosis-r1/receipt.json",
+      "encoding": "exact-copy",
+      "sourceBytes": 3478,
+      "sourceSha256": "a982cc77498adf7fe8010c7d55addee44e8e93e03086289b74ee91329df7619f",
+      "bytes": 3478,
+      "sha256": "a982cc77498adf7fe8010c7d55addee44e8e93e03086289b74ee91329df7619f",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "saved-diagnosis/token-differences.json.gz",
+      "source": "/tmp/can-reference-dense-verify-diagnosis-r1/token-differences.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 260691,
+      "sourceSha256": "a07271c0d4bd68ba7269ad09ede43a3bb29c95b9f623217ee7c3d6b429c63333",
+      "bytes": 3344,
+      "sha256": "a43bd0ce5a01067fb6f9edf9b0d0113b18a7a14a1b1d6081f31c658f78685248",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "saved-diagnosis/analysis-source.py",
+      "source": "/tmp/diagnose-dense-verify-even-r1.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 5596,
+      "sourceSha256": "0e628c98f70e5a8459f906f7a76ec3528bb140b3038ee65abc51fe4847c8d2a2",
+      "bytes": 5596,
+      "sha256": "0e628c98f70e5a8459f906f7a76ec3528bb140b3038ee65abc51fe4847c8d2a2",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "independent/receipt.json.gz",
+      "source": "/tmp/can-dense-even-verify-independent-r1/receipt.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 385481,
+      "sourceSha256": "4e7b6df0d3d0b59082cbd9dd7d7580a7912bd179cdd8425b7e2e0676b0b8f14e",
+      "bytes": 5697,
+      "sha256": "d5842b96a95ede8b4b4d25c21e872a1a2647d4dd74c8c704551104ab21482655",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "independent/README.md",
+      "source": "/tmp/can-dense-even-verify-independent-r1/README.md",
+      "encoding": "exact-copy",
+      "sourceBytes": 1498,
+      "sourceSha256": "021409b516c7814895cb4d278e2ed38d02b6b4ab3ee0504275af4cf1800d169a",
+      "bytes": 1498,
+      "sha256": "021409b516c7814895cb4d278e2ed38d02b6b4ab3ee0504275af4cf1800d169a",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "independent/analysis-source.py",
+      "source": "/tmp/can-dense-even-verify-independent-r1/analysis-source.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 6452,
+      "sourceSha256": "fb8a861980afeedf746fe00f48828f9ba0c066a944d986bf62f36580fafee9e2",
+      "bytes": 6452,
+      "sha256": "fb8a861980afeedf746fe00f48828f9ba0c066a944d986bf62f36580fafee9e2",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "source/generator-eedee5b9.py.gz",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tools/blender/drink-can.py",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 75095,
+      "sourceSha256": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172",
+      "bytes": 24146,
+      "sha256": "8ec72aaecdb9ed8c9f34210c72f86df1814fe2a028dc5bfce984285115c0611a",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "source/fidelity-test-a232fad2.mjs",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/drink-can.test.mjs",
+      "encoding": "exact-copy",
+      "sourceBytes": 13392,
+      "sourceSha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+      "bytes": 13392,
+      "sha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "generated/FAILED-r1-motion-63b51f6e.js.gz",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 323618,
+      "sourceSha256": "63b51f6e6f86886923bdb149ce2d2c3ced0a7e5c33fddfd9f73058cfc7f7b34a",
+      "bytes": 71596,
+      "sha256": "ae69bbe89f4a022b3e1494915b2231e009ba6fd2a1714ac9fb24d83d4fb04d57",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "generated/FAILED-r1-verify-6b854d15.json.gz",
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "encoding": "gzip-lossless",
+      "sourceBytes": 170958,
+      "sourceSha256": "6b854d151c0dd68a33088c9eb4808ddea331950828188b9870b8092760e05b5e",
+      "bytes": 44447,
+      "sha256": "cc953806582fb7013624f423d0d6db0c7c707fd118e73138588a0fef2e803cfe",
+      "copyAndDecompressionVerified": true
+    },
+    {
+      "path": "collect.py",
+      "source": "/tmp/collect-can-dense-export-failed-r1.py",
+      "encoding": "exact-copy",
+      "sourceBytes": 13690,
+      "sourceSha256": "100b94cdde6c97c5b04c42d4d8dde64a389b2b15788251922690642e756fb66e",
+      "bytes": 13690,
+      "sha256": "100b94cdde6c97c5b04c42d4d8dde64a389b2b15788251922690642e756fb66e",
+      "copyAndDecompressionVerified": true
+    }
+  ],
+  "externalFiles": [
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "33cb94bc0bdbb4aedfd487f570c82a430a16d798ca57f89f9ab02d0d60be048a",
+      "role": "Large actual r1 GLB; external only; failed postcheck did not reach GLB classification"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "role": "Actual r1 kit; external only"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5390464,
+      "sha256": "eadbe25b8a8db2865cc6e32716c0fbfb4d8c9abc90b035b99b0624e32d7e9829",
+      "role": "Large actual r1 performance; Action reader NOT RUN"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 163450,
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "role": "Closed selected metadata motion projection target"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "role": "Closed selected verification projection target"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/blender/drink-can.py",
+      "bytes": 74738,
+      "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "role": "Selected A80 generator base; unchanged source controls"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-metadata-2026-11-28/manifest.json",
+      "bytes": 39453,
+      "sha256": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba",
+      "role": "Reuse sibling QA; source graphs/native artifacts are not duplicated"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-contact-2026-11-28/manifest.json",
+      "bytes": 6819,
+      "sha256": "3190469472c239fea6ac8f732d0d43d447b16d75cfacfc728f6a81e3ad4e31d9",
+      "role": "Reuse sibling QA; source graphs/native artifacts are not duplicated"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-release-selected-2026-11-28/manifest.json",
+      "bytes": 38869,
+      "sha256": "11e489faffa7a2302b3f85552f2b6bfd1d048e0773d90c555ce3ddeb83b1e121",
+      "role": "Reuse sibling QA; source graphs/native artifacts are not duplicated"
+    }
+  ],
+  "sourceStability": {
+    "pass": true,
+    "watchedFiles": {
+      "/tmp/can-reference-dense-export-proposal-r1/review-seal.json": "e8f2cd6bd69c8070eb9b8742a92e27515679dc7d58c819d5185169455ac5e767",
+      "/tmp/can-reference-dense-export-proposal-r1/PROPOSAL.md": "19eecde5740a1360b0abe35ae7463548d32c741734680981fdd1620f529546c8",
+      "/tmp/can-reference-dense-export-proposal-r1/generator.diff": "262a142976686aea81a5f7dbd419c92835e819510ac01609b1d2107e21768ce3",
+      "/tmp/can-reference-dense-export-proposal-r1/verification-index.diff": "ca1171c6f58c411ceddc3c8bd66384617b38b18c094b1dc42dea96d63fbdce86",
+      "/tmp/can-reference-dense-export-proposal-r1/input-pins.json": "f9bb2c1c05b24312b9689e98f10e4f09b69d768fbe39a47607c93dd9adff304e",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/review-seal-r2.json": "405c2b4623f6ccee3fa7cbec12caba47d44c593eb5b8f6c2595bb32286c3f622",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/preflight.json": "0268f5ba05ad44e3b9028031e855665328324831b4acbb009fd19cb1223051f2",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/PROTOCOL.md": "49e7e0a459e584623ad84b578a2ceaefb564e700e30a6631aa1bb73ef41debe3",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/POSTCHECK-PLAN.md": "584dbc2253dd18d6d4acc37e8459c2ba6b8d68eb44c0b76b35ee1e60238af496",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/baseline-pins.json": "457e1b220315d7e9769aa41e51db0f30526111228e394ba490d690d61bf607d8",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/setup-failure.json": "e1e7e550ba72c8028ba9b989d9200e5bc16d1039fa6eb7bd14dfd5d5c286b7e8",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/review-seal.json": "a1319bb02be0b01914b5e50131cd301e236bc823c7d55a2aa32996be360fe76b",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/PROTOCOL.original.md": "9da0e6105ed7c554c6285edbc183fab2888c5c140a24f28e02137ea5d5276d67",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/POSTCHECK-PLAN.original.md": "a8436a1d183f934b156da999b8df63dfb51f62c6d6e677c7a83ba6e2fedd5054",
+      "/tmp/prepare-can-reference-dense-export-r1.py": "cdaa5a5180561cafd0dd3377c8e2a66e3f0497722295ac9ed24d003cb63cd6ab",
+      "/tmp/complete-can-reference-dense-export-r1.py": "72839e9a17e98bd767e3984be2fd474974a7e1e2777bbb5b8c676a71b8e2eb32",
+      "/tmp/can-reference-dense-execution-r1/execution-seal.json": "f1b18692beb94e8e3fc2b9b2e6ac823d0da5d9680e0782b702b27af765bf2b79",
+      "/tmp/can-reference-dense-execution-r1/shared.py": "9f92a073143eec1fedb407c33f52cb4bd9eaf193ab5cd0d34243d04b8b92b9df",
+      "/tmp/can-reference-dense-execution-r1/launch.py": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+      "/tmp/can-reference-dense-execution-r1/postcheck.py": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+      "/tmp/can-reference-dense-execution-r1/read-stored-curves.py": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+      "/tmp/can-reference-dense-execution-r1/lexical.py": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+      "/tmp/can-reference-dense-execution-r1/lexical-provenance.json": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+      "/tmp/can-reference-dense-execution-r1/PROTOCOL.md": "8b57fe070fc221feaf00f1b0f5d73726c6632e9d5c1375a8812dbe2e4fa451d1",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/drink-can.test.mjs": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+      "/tmp/can-reference-metadata-bake-postcheck-r2b.py": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/body.glb": "33cb94bc0bdbb4aedfd487f570c82a430a16d798ca57f89f9ab02d0d60be048a",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/kit.json": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": "eadbe25b8a8db2865cc6e32716c0fbfb4d8c9abc90b035b99b0624e32d7e9829",
+      "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-metadata-2026-11-28/manifest.json": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba",
+      "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-reference-contact-2026-11-28/manifest.json": "3190469472c239fea6ac8f732d0d43d447b16d75cfacfc728f6a81e3ad4e31d9",
+      "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-release-selected-2026-11-28/manifest.json": "11e489faffa7a2302b3f85552f2b6bfd1d048e0773d90c555ce3ddeb83b1e121",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/dependencies/manifest.json": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/office-checkout.txt": "41a4b71410dbdc8e8b9fbc451a43288a216278a57920a0450dc2db622ecb17a1",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/town-checkout.txt": "aa83e2b802fa13e594a1cb433b66ef9906b90423a1a87ce9ae5da303afcdd2af",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/apply-generator.diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/apply-verification-index.diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/tmp/can-reference-dense-execution-r1/root-native-tool-result.json": "2de16ca1e7e57781e61d561287609e3a5dcc6430f43378dc00b636998fa384b8",
+      "/tmp/can-reference-dense-execution-r1/root-postcheck-tool-result.json": "3fdb48fbfd091f5ccd770ca0bfc32fe79ce2903b147c7e6952a7988621b92a73",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.status.json": "0a495cd8d7e15345515d136e38e4d407b104bf35e506c79d1bacbfbef40ce772",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.log": "12582959e96d2003fd338adfbb491afadb5ad7aeb6303b21f69ab2fe801554d0",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.reserve.json": "a60948e61fa14ab7b7436c53b2277156579eb39507b47f10d4e44ef14c4f7bcd",
+      "/tmp/can-reference-dense-execution-r1/postcheck/completion.json": "7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453",
+      "/tmp/can-reference-dense-verify-diagnosis-r1/receipt.json": "a982cc77498adf7fe8010c7d55addee44e8e93e03086289b74ee91329df7619f",
+      "/tmp/can-reference-dense-verify-diagnosis-r1/token-differences.json": "a07271c0d4bd68ba7269ad09ede43a3bb29c95b9f623217ee7c3d6b429c63333",
+      "/tmp/diagnose-dense-verify-even-r1.py": "0e628c98f70e5a8459f906f7a76ec3528bb140b3038ee65abc51fe4847c8d2a2",
+      "/tmp/can-dense-even-verify-independent-r1/receipt.json": "4e7b6df0d3d0b59082cbd9dd7d7580a7912bd179cdd8425b7e2e0676b0b8f14e",
+      "/tmp/can-dense-even-verify-independent-r1/README.md": "021409b516c7814895cb4d278e2ed38d02b6b4ab3ee0504275af4cf1800d169a",
+      "/tmp/can-dense-even-verify-independent-r1/analysis-source.py": "fb8a861980afeedf746fe00f48828f9ba0c066a944d986bf62f36580fafee9e2",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": "63b51f6e6f86886923bdb149ce2d2c3ced0a7e5c33fddfd9f73058cfc7f7b34a",
+      "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "6b854d151c0dd68a33088c9eb4808ddea331950828188b9870b8092760e05b5e",
+      "/tmp/collect-can-dense-export-failed-r1.py": "100b94cdde6c97c5b04c42d4d8dde64a389b2b15788251922690642e756fb66e"
+    }
+  },
+  "limits": [
+    "No future readout proposal included",
+    "Action reader/tests/audit never run",
+    "No motion acceptance or publication"
+  ],
+  "readmeSha256": "0ce17f5524383369c07091930b82927cdbbbe55ed701646c7035a2065a25d3ea",
+  "externalsSha256": "0a923306d2a8b959871dc252b9652e4217db2b1dc191b319fbeae6c3a4ea4276",
+  "savedProducerRunContextSha256": "769518d87637c53a575b269da2ef96a94a9d6a097d53ea8d3255effbd056656d"
+}

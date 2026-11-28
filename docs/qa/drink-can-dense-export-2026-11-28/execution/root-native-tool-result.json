@@ -1,0 +1,27 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 TOWN_CHROMIUM_PATH=/usr/bin/chromium python /tmp/can-reference-dense-execution-r1/launch.py",
+  "cwd": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town",
+  "results": [
+    {
+      "chunk_id": "857cfc",
+      "wall_time_seconds": 1.001562503,
+      "session_id": 35662,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "7aab52",
+      "wall_time_seconds": 5.001195358,
+      "session_id": 35662,
+      "original_token_count": 63,
+      "output": "{\"status\": \"NORMAL_NATIVE_EXPORT_STARTED\", \"pid\": 126994, \"cwd\": \"/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town\", \"log\": \"/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.log\"}\n"
+    },
+    {
+      "chunk_id": "20411a",
+      "wall_time_seconds": 0.000027975,
+      "exit_code": 0,
+      "original_token_count": 88,
+      "output": "{\"status\": \"NORMAL_NATIVE_EXPORT_CLOSED_NOT_NUMERIC_ACCEPTANCE\", \"nativePID\": 126994, \"nativeExitCode\": 0, \"statusFile\": \"/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.status.json\", \"statusSha256\": \"0a495cd8d7e15345515d136e38e4d407b104bf35e506c79d1bacbfbef40ce772\", \"beforePass\": true, \"afterPass\": true, \"error\": null}\n"
+    }
+  ]
+}

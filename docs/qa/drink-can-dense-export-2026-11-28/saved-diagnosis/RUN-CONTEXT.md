@@ -1,0 +1,3 @@
+# Saved diagnosis producer provenance
+
+Root confirmed the copied `analysis-source.py` is the exact standalone saved file `/tmp/diagnose-dense-verify-even-r1.py`, SHA256 `0e628c98f70e5a8459f906f7a76ec3528bb140b3038ee65abc51fe4847c8d2a2`, that actually ran as `PYTHONDONTWRITEBYTECODE=1 python /tmp/diagnose-dense-verify-even-r1.py`; tool chunk `7a087f`, exit0. It is not a reconstructed inline producer. The exact receipt records its producer hash and eight input hashes. This context records root's execution handoff; it is not a fabricated tool-output transcript and curation did not rerun the producer.

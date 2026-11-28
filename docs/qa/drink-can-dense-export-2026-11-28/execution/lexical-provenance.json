@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/can-reference-metadata-bake-postcheck-r2b.py",
+  "sourceSha256": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772",
+  "byteStart": 1521,
+  "byteEnd": 10562,
+  "copiedSpanSha256": "eb3da3100226fe40148e4cfae5b8198fee5d62639825e82ad1b4da09c69dc4dd",
+  "scope": "Pure functions only, no original main/constants/process/model execution.",
+  "newFileSha256": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1"
+}

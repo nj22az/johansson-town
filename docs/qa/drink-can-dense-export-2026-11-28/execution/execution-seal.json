@@ -1,0 +1,31 @@
+{
+  "status": "ADDITIVE_EXECUTION_SOURCES_FROZEN_UNRUN_PENDING_ROOT_REVIEW",
+  "files": {
+    "/tmp/can-reference-dense-execution-r1/shared.py": "9f92a073143eec1fedb407c33f52cb4bd9eaf193ab5cd0d34243d04b8b92b9df",
+    "/tmp/can-reference-dense-execution-r1/launch.py": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+    "/tmp/can-reference-dense-execution-r1/postcheck.py": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+    "/tmp/can-reference-dense-execution-r1/read-stored-curves.py": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+    "/tmp/can-reference-dense-execution-r1/lexical.py": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+    "/tmp/can-reference-dense-execution-r1/lexical-provenance.json": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+    "/tmp/can-reference-dense-execution-r1/PROTOCOL.md": "8b57fe070fc221feaf00f1b0f5d73726c6632e9d5c1375a8812dbe2e4fa451d1",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/preflight.json": "0268f5ba05ad44e3b9028031e855665328324831b4acbb009fd19cb1223051f2",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/baseline-pins.json": "457e1b220315d7e9769aa41e51db0f30526111228e394ba490d690d61bf607d8",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/review-seal-r2.json": "405c2b4623f6ccee3fa7cbec12caba47d44c593eb5b8f6c2595bb32286c3f622",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/drink-can.test.mjs": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+    "/tmp/can-reference-metadata-bake-postcheck-r2b.py": "46eb25a0ec6c1dd381d0229f871ae506c7edb80f43cd05d5570e7db42fca4772"
+  },
+  "originalIsolateFinalSealSha256": "405c2b4623f6ccee3fa7cbec12caba47d44c593eb5b8f6c2595bb32286c3f622",
+  "candidateGeneratorSha256": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172",
+  "candidateFidelityTestSha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+  "originalNativeProjectionTargets": {
+    "motion": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+    "verify": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+  },
+  "sourceReviewFixes": [
+    "Exact literal private dependency target checked as well as strict resolution.",
+    "All five native outputs bound before/after Action-only read.",
+    "Atomic one-attempt reservation; execution seal retained across every helper."
+  ],
+  "noHelperModelTestSampleOrNativeExecution": true
+}

@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_SETUP_BOOKKEEPING_FAILURE_RETAINED_NO_MODEL_RUN",
+  "actualSession": 10280,
+  "finalChunk": "79ee33",
+  "exitCode": 1,
+  "setupHelper": "/tmp/prepare-can-reference-dense-export-r1.py",
+  "setupHelperSha256": "cdaa5a5180561cafd0dd3377c8e2a66e3f0497722295ac9ed24d003cb63cd6ab",
+  "error": "KeyError tests/drink-can.test.mjs: inherited1022 source inventory excludes the separately pinned fidelity test",
+  "completedSteps": [
+    "office-checkout",
+    "town-checkout",
+    "apply-generator.diff",
+    "apply-verification-index.diff"
+  ],
+  "stoppedBefore": "dependency copy",
+  "noImportsGenerationSamplingTestsOrBake": true
+}

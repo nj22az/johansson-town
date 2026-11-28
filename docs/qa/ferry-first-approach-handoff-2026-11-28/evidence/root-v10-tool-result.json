@@ -1,0 +1,26 @@
+{
+  "command": "python /workspace/johansson-onsen-clearance/run-first-approach-v10.py",
+  "results": [
+    {
+      "chunk_id": "dad87b",
+      "wall_time_seconds": 1.00110839,
+      "session_id": 91973,
+      "original_token_count": 51,
+      "output": "{\"started\": \"ONE cold preparation and retained first shore approach v10\", \"inputCount\": 476, \"protectedDeclaredInputs\": 434, \"output\": \"/workspace/johansson-onsen-clearance/first-approach-v10-run-01\"}\n"
+    },
+    {
+      "chunk_id": "b2b074",
+      "wall_time_seconds": 5.001082773,
+      "session_id": 91973,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "027be1",
+      "wall_time_seconds": 0.000024453,
+      "exit_code": 1,
+      "original_token_count": 158,
+      "output": "{\"accepted\": false, \"framesRecorded\": 78, \"expectedFrames\": 181, \"violations\": 0, \"firstFailure\": {\"category\": \"approach update exception\", \"frame\": 77, \"name\": \"Error\", \"message\": \"Actual contacts/native history refused frozen body action\"}, \"finalReadiness\": false, \"wholeFerryDone\": false}\n{\"kind\": \"ONE bounded cold prep/whole-body first-approach preflight; movement only if fully admitted\", \"nodeExitCode\": 1, \"executionError\": null, \"elapsedSeconds\": 12.889431953430176, \"inputCount\": 476, \"protectedDeclaredInputs\": 434, \"changed\": [], \"originalFunctionsGuardsAndProtectedSourcesStable\": true, \"wholeFerryAcceptance\": false}\n"
+    }
+  ]
+}

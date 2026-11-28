@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_PROPOSAL_ONLY_NO_CANDIDATE_APPLIED_OR_EVALUATED",
+  "inputs": {
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/drink-can.js": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motion.js": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.test.mjs": "50229f3838c67d18278ea2c38f87fd30362e28e5255059f6821fbafe1176dac6",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/tmp/can-reference-baked-curve-inspection-r2/result.json": "09c82eb73f60155167f99c7b89eb5af821f607aba5ecfb6c9d575aed311ce474",
+    "/tmp/can-reference-baked-curve-inspection-r2/review-seal.json": "b821d23a291c2194eed549e1b1190d22bcfe2694075cabea79ecef9cce9b4113",
+    "/tmp/can-reference-early-causal-r1/causal-receipt.json": "e41cc3209ea3fc292e071c81ae69dbf17583edcb7b9e2bf0fe4df7fa801f5f1f",
+    "/tmp/can-reference-early-causal-r1/analysis-seal.json": "9e90f1be14546a453742bffd465fc79873a6125b6ecc7d873f5b7f0c849eb7a7",
+    "/tmp/can-reference-early-causal-r1/PRECISION-ADDENDUM.md": "0d3680d5c78a8c0eb7371d1657bb1fcb36dc1d4328874e4dde3cb80779634f07",
+    "/workspace/johansson-checks/can-release-key-bake-r1/native-pole-curves-r1/candidate-curves.json": "2f28520592e20d5f9852f6d90ddb913c373266cdbe41f552ac5ecf94c79828fd"
+  },
+  "proposal": "Uniform60Hz export of existing30Hz baked Blender curves; one verification data-index alignment, all tolerances unchanged.",
+  "normalizerCap": 901,
+  "plannedSamples": 787,
+  "originalNativeSamples": 394,
+  "noSourcePoseControlKeyFilterOrRuntimeInterpolationVariant": true
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "V10 harness SOURCE-ONLY lossless plain-copy forwarding and passive wire witnesses",
+  "baseline": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v09b.mjs",
+  "baselineSHA256": "db01d4471ea47c0a6d541d5dd0aca15ba9d3fbd7f0b4402cf8886f8704898e6c",
+  "candidate": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v10.mjs",
+  "candidateSHA256": "3967967dfa84b726689fcdf47b358d7a19f80a41cf9dd8a5f26fb55c1207b19a",
+  "patch": "/workspace/johansson-onsen-clearance/first-approach-v10-harness.patch",
+  "patchSHA256": "0d4294aa6ff471a2cd98ebf38b403d502453fc9209512108b6d5a05dc99d5937",
+  "forwarding": "Actor import only changes to actors-first-approach-v10-runtime.mjs; controller/native/clock/body remain v09. New copy/witness helper is imported without execution during this task.",
+  "copyDelta": "Exactly two in-memory JSON parse/stringify copies replaced: admission event audit and frozen entry clone. copyNativePlain preserves Number -0 and plain sparse/undefined topology; no harness equality assertion or native object is normalized/rewritten. Final JSON output format stays unchanged.",
+  "copyHelper": {
+    "path": "/workspace/johansson-onsen-clearance/surface-native-plain-copy-v10-runtime.mjs",
+    "SHA256": "836f3fbb739ac9080e7d8154cd177367bfe2343a528ad2fb8c239ea3a6a1d52c"
+  },
+  "wireEvidence": "Separate nativeZeroWitness fields read ALREADY-computed actual/nativeReference/reported+uncommitted forecast states in prep/moving/catch/last-observed snapshots. compareActualHistory records stored versus independently observed native bit paths before its existing assertions. Admission events/failure getters record existing native predictions and actual packet/R/terminal histories only; geometry arrays are not zero-scanned or modified.",
+  "topologyEvidence": "Descriptor-only initialWholePrediction length, own0 and slot0Kind (hole vs own-undefined vs own-null/value), plus own-undefined top audit keys. Metadata is outside copied native objects and survives final JSON as explicit strings/booleans.",
+  "failureScope": "Existing full-failure preservation, stop-first-frame barriers, success-only compaction and all physical guards unchanged. Witness unavailable errors are passive metadata; no extra snapshot/getWorld/FK/sampler/forecast evaluation is added.",
+  "originalPrefixCharacters": 6334,
+  "originalPrefixExact": true,
+  "allAssertCallTextAndCountsExact": true,
+  "assertCallOccurrences": 291,
+  "originalTenGuardCallsEachRemainTwice": true,
+  "physicalCallTextCountsUnchanged": {
+    "nativeSnapshot(": {
+      "v09b": 14,
+      "v10": 14
+    },
+    "getWorldPosition(": {
+      "v09b": 16,
+      "v10": 16
+    },
+    "getWorldQuaternion(": {
+      "v09b": 2,
+      "v10": 2
+    },
+    "getWorldScale(": {
+      "v09b": 0,
+      "v10": 0
+    },
+    "updateWorldMatrix(": {
+      "v09b": 0,
+      "v10": 0
+    },
+    "updateMatrixWorld(": {
+      "v09b": 6,
+      "v10": 6
+    },
+    ".prepare(": {
+      "v09b": 0,
+      "v10": 0
+    },
+    ".update(": {
+      "v09b": 9,
+      "v10": 9
+    },
+    ".step(": {
+      "v09b": 2,
+      "v10": 2
+    }
+  },
+  "inMemoryJSONCopyCounts": {
+    "v09b": 2,
+    "v10": 0,
+    "copyNativePlainCalls": 2
+  },
+  "syntaxOnly": {
+    "command": "node --check probe-stationary-to-first-approach-v10.mjs",
+    "exitCode": 0
+  },
+  "notExecutedByHarnessAuthor": [
+    "copier or identity tests",
+    "module/model imports",
+    "fitter/native forecast",
+    "replay",
+    "physical trial",
+    "runner"
+  ],
+  "preservedInputs": "All writes are NEW v10 harness/metadata files only; V09b, existing artifacts and saved results unchanged."
+}

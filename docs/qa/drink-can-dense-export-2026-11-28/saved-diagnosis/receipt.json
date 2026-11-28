@@ -1,0 +1,72 @@
+{
+  "status": "SAVED_VERIFY_CAUSE_CONFIRMED_NO_REPAIR_APPLIED",
+  "inputPins": {
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/drink-can.verify.json": "6b854d151c0dd68a33088c9eb4808ddea331950828188b9870b8092760e05b5e",
+    "/tmp/can-reference-dense-execution-r1/postcheck/completion.json": "7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453",
+    "/tmp/can-reference-dense-execution-r1/lexical.py": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+    "/tmp/can-reference-dense-execution-r1/postcheck.py": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+    "/tmp/can-reference-dense-execution-r1/execution-seal.json": "f1b18692beb94e8e3fc2b9b2e6ac823d0da5d9680e0782b702b27af765bf2b79",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/logs/native-export.status.json": "0a495cd8d7e15345515d136e38e4d407b104bf35e506c79d1bacbfbef40ce772",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172"
+  },
+  "producerSha256": "0e628c98f70e5a8459f906f7a76ec3528bb140b3038ee65abc51fe4847c8d2a2",
+  "failedPostcheckRetained": true,
+  "sourceMotionProjectionPassed": true,
+  "projectedVerifySha256": "b6a0cd1626549952666dae98b4ac2bae1f77ac207b4c07cba8d2f9daf3dd1fc7",
+  "firstGlobalByteMismatch": {
+    "offset": 48006,
+    "oldPath": [
+      "ringAt",
+      76,
+      0
+    ],
+    "oldByte": 56,
+    "newProjectedByte": 52,
+    "oldContext": "16,0.13892],[0.12568,0.93237,0.13634],[0.12489,0.93278,0.13661],[0.12489,0.93278,0.13661],[0.12489,0.93278,0.13661],[0.12489,0.93278,0.13661],[0.12489,0.93278,0.13661],[0",
+    "newProjectedContext": "16,0.13892],[0.12568,0.93237,0.13634],[0.12489,0.93278,0.13661],[0.12442,0.93433,0.13753],[0.12442,0.93433,0.13753],[0.12442,0.93433,0.13753],[0.12442,0.93433,0.13753],[0"
+  },
+  "oldBytes": 85533,
+  "projectedBytes": 85533,
+  "changedLeafTokens": 954,
+  "changedEvenRows": 318,
+  "firstChangedOldSample": 76,
+  "firstChangedTime": 2.53333,
+  "onlyChangedField": "ringAt",
+  "representationOnlyDifferences": 0,
+  "allChangedRingWeightsExactlyZero": true,
+  "oldLastVisibleInteger": {
+    "oldSample": 75,
+    "nativeFrame": 76,
+    "t": 2.5,
+    "point": [
+      0.12489,
+      0.93278,
+      0.13661
+    ]
+  },
+  "newSameInteger": {
+    "newSample": 150,
+    "point": [
+      0.12489,
+      0.93278,
+      0.13661
+    ]
+  },
+  "newLastVisibleHalf": {
+    "newSample": 151,
+    "nativeFrame": 76.5,
+    "t": 2.51667,
+    "point": [
+      0.12442,
+      0.93433,
+      0.13753
+    ]
+  },
+  "hiddenOldRowsConstantAtLastVisibleInteger": true,
+  "hiddenNewRowsConstantAtLastVisibleHalf": true,
+  "maxPointDifferenceM": 0.0018627399174334083,
+  "otherAllProjectedFieldsExact": true,
+  "cause": "Hidden held-object cached matrix readout depends on which visible frame was visited last. Export interleaving visits76.5; old30Hz export last visits76. This affects only inactive ringAt verification, not exported motion/scalar/other verification fields.",
+  "scopeLimit": "This is saved-byte/source attribution. No native pose, subframe, parser/postchecker rerun, source repair, test or projection waiver."
+}

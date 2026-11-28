@@ -1,0 +1,18 @@
+{
+  "probe-stationary-to-first-approach-v10.mjs": "3967967dfa84b726689fcdf47b358d7a19f80a41cf9dd8a5f26fb55c1207b19a",
+  "run-first-approach-v10.py": "74ea7f30f72cea396e224804dd72ea392082bf49bd3f5193d5d1104ae3418d02",
+  "first-approach-v10-graph.json": "7c0d2fb20d8c9aa82f3dcda470f30c71be303839f613ffcb9a17417e207ef496",
+  "first-approach-v10-core-pins.json": "fac917ac34c9c3853b9617ce61f2623d3b1f43cb2fa925407aedfd93f362e3b9",
+  "first-approach-v10-guard-audit.json": "2e427d535d77fc07df6c48e2c1fbbdb9594fc67d231e81e8e8bca0b15f8ae2e5",
+  "first-approach-v10-source-provenance.json": "f5fe876d6eb76ce3599ab77be39199be17d8cdad1b2675feccc9891c30c8818b",
+  "first-approach-v10-static-import-coverage.json": "a5f12cfd377c4061061f948c32812100964f112bfd9c4baee2089a0689309b47",
+  "FIRST-APPROACH-V10-PROTOCOL.md": "904cf761c260f49558bdec58784ef50a527a4525bdc025c46400bfebd7bc1024",
+  "freeze-first-approach-v10.py": "22ef4a3b2ade2a9f0333e9dfab559fdb6f5705ce1206d8d818b7dd4017ebc818",
+  "first-approach-v10-harness.patch": "0d4294aa6ff471a2cd98ebf38b403d502453fc9209512108b6d5a05dc99d5937",
+  "first-approach-v10-harness-provenance.json": "0e1e91486bd2e54b1547a3dd6f98a6c395b6e9fe5e32c816a1dc35be3afb6075",
+  "first-approach-v10-harness-pins.json": "6062f0eea5fcb1269dbd68dbd5a730be746a3d616119d180b08f0a56aeed3355",
+  "test-native-plain-copy-v10-identity.mjs": "860a00aa56bae0df8fc338250af6725dce1abe974de118956ace5e01e345d5d3",
+  "native-plain-copy-v10-identity-source-pins.json": "eadbd1fdadd0c4f70aa3b94ef1892665c7f4dfec65c1b63de60078c39b481c4a",
+  "root-v10-pure-tool-result.json": "0100e36be2e968d463f5d21abaa9b4519e90acbaf5caf4a6d51f55e136ec2b00",
+  "NATIVE-PLAIN-COPY-SPARSE-ADDENDUM-V10.md": "fb1e791932d267f71973fdabc3f0a33386b7417a6f5b7d218081dca0b7c45d0c"
+}
