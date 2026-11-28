@@ -12,6 +12,14 @@ is pinned in [.agents/skills](.agents/skills/THREEJS-GAME-SKILLS.md). Start broa
 references for the phase. Preserve the owner's decisions and the binding animation standard below. This adds game
 development and verification guidance; publication still requires the owner's word and the full guard.
 
+## Owner's decision — 28 November 2026: the Kikkou line on the whole World
+
+The owner: "How about the blahaj kikkou outlines you made in Sakura I want it one the whole world, it's in the izikaya too".
+The Kikkou ink (`src/render/kikkou-ids.js`, `ink-pipeline.js`: every object's own ID, a bold even line wherever it changes)
+is on everywhere: the street, the islands, every room, the ferry's decks (`kikkouWanted` returns true; `?kikkou=0` turns it
+off to compare). `tests/kikkou-ink.test.mjs` holds it. To watch: its cost on the owner's iPad outdoors (an ID pass of the
+whole town each frame), and flicker where two faces share a plane (`tools/near-coplanar.mjs` cleared the first rooms).
+
 ## Owner's decision — 27 November 2026: original hand-drawn cartoon interface
 
 The owner: "Oh the screens are too ugly Line is not what we should use for the UI", then chose **"Hand-drawn cartoon:
