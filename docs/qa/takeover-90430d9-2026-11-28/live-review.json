@@ -1,0 +1,98 @@
+{
+  "url": "https://nj22az.github.io/johansson-town/",
+  "expectedMain": "90430d9",
+  "physicalDevice": false,
+  "engine": "Chromium / SwiftShader",
+  "errors": [],
+  "steps": [
+    "live 90430d9 entered gameplay",
+    "Tama pixel card and four gull pixel cards are live at the east quay"
+  ],
+  "animals": {
+    "tama": {
+      "state": {
+        "spot": "counter",
+        "route": null,
+        "leg": 0,
+        "along": 0,
+        "mode": "settled",
+        "since": 0.15,
+        "yaw": -1.9477874452256718,
+        "x": 24.4,
+        "z": -39.85,
+        "stride": 0,
+        "pose": {
+          "height": 0.107,
+          "pitch": -0.45,
+          "front": 0.08,
+          "hind": 0.75,
+          "head": 0,
+          "tail": 0.6,
+          "tailCurl": 0.35,
+          "lie": 0
+        },
+        "from": null,
+        "to": "sit",
+        "blend": 1,
+        "tailSwing": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "y": 0.05999999865889549,
+        "minutes": 480.0008333333334,
+        "walkW": 0,
+        "tailPhase": 0.16500000000000004
+      },
+      "position": [
+        24.4,
+        0.05999999865889549,
+        -39.85
+      ],
+      "card": "Tama, drawn"
+    },
+    "gulls": [
+      {
+        "position": [
+          30.999966312508597,
+          8.00159249960171,
+          -38.98250000893229
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      },
+      {
+        "position": [
+          3.964068455969004,
+          8.104365516171216,
+          -29.265514637883783
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      },
+      {
+        "position": [
+          -10.711617921438929,
+          7.790370881610383,
+          -43.440890921131704
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      },
+      {
+        "position": [
+          22.99297330711245,
+          8.31349791793207,
+          -46.716525922946936
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      }
+    ]
+  },
+  "passed": true
+}

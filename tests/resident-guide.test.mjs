@@ -35,7 +35,10 @@ test('published photo articles retain their real model portraits and canonical h
 });
 test('title opens first and keeps game launch and separate guide navigation',async()=>{
  const html=(await read('index.html')).toString();
- assert.match(html,/<section id="start">/);assert.doesNotMatch(html,/class="logo-jp"/);
+ assert.match(html,/<section id="start" class="loading-island">/);assert.doesNotMatch(html,/class="logo-jp"/);
+ const start=html.indexOf('<section id="start"'),title=html.indexOf('<section id="title"'),enter=html.indexOf('<button id="enter"'),guide=html.indexOf('id="board"');
+ assert.ok(start<title&&title<enter&&enter<guide,'the initial title and Start precede the separately opened guide');
+ assert.match(html,/<button id="enter"[^>]*\bdisabled>/,'Start waits for genuine loading readiness');
  assert.match(html,/data-town-enter/);assert.match(html,/data-guide-close/);
  assert.ok(html.indexOf('resident-guide.js')<html.indexOf('landing.js'));
  assert.doesNotMatch(html,/fictional|playable demo|still being built/i);

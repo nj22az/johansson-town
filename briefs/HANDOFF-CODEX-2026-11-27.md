@@ -9,8 +9,8 @@ do next.
 
 | | Commit | State |
 |---|---|---|
-| `main` (live at nj22az.github.io/johansson-town/) | `f429ab8` | Tama published on the owner's "Push it" after a green guard (1,041 of 1,044); before it `0643dfc`, `00e0c0c` |
-| `claude/dreamy-ritchie-cxufpl` (the work branch) | its head | the gulls (`5daf24f`, runtime `8d86c51`): guard green at `8d86c51` (1,043 of 1,046, none failing); **not on `main`**, waiting for the owner's word |
+| `main` (live at nj22az.github.io/johansson-town/) | `90430d9`: the gulls too, on the owner's "Push to main" (guard green at `8d86c51`) | before it `f429ab8` (Tama) | Tama published on the owner's "Push it" after a green guard (1,041 of 1,044); before it `0643dfc`, `00e0c0c` |
+| `claude/dreamy-ritchie-cxufpl` (the work branch) | its head | the gulls (`5daf24f`, runtime `8d86c51`): guard green at `8d86c51` (1,043 of 1,046, none failing); published |
 | `wip/beer-booth` | `147baae` | the beer drink's unfinished work (section 5); not merged |
 
 **The owner said "Yes" to publishing the branch to `main`** once the full guard passes (27 Nov, night, to "Do you want this
@@ -155,6 +155,25 @@ The World already took this look: AGENTS.md, "25 November 2026: cartoon cast onl
   - a gull standing on the harbour office roof, or on the pier being fed (the feed's stories);
   - their call;
   - the owner has not seen them in the game.
+
+## 3d. Next creatures in the same look (the owner, 28 Nov: "Is there anything else that would look good in this style? Maybe fish?", then "Hand over to codex")
+
+**The rule** (proposed by Claude, not yet ruled by the owner): animals are pixel sprites (`src/render/pixel-sprite.js`);
+people, buildings and props stay in the town's cartoon style, so the fish on the auction's ice stay as they are.
+
+For a crowd (a shoal, the crabs), draw a few poses into one shared picture rather than one picture per animal, so it costs
+little on a phone. Each animal needs its reason in its data, a test and software-render sheets shown to the owner. In this
+order:
+1. **Koi in the Harbour Park pond.** Their keeper and why are already data: `HARBOUR_POND_KEEPER` in
+   `src/world/harbour-park-garden.js`. Christina feeds them fu at 10:00, on her way to open the bath, and leaves the tin out
+   for the children. They crowd to her side and break the surface. Seen from above, through the water: white with red, and
+   orange with black.
+2. **A shoal of small fish off the pier**, where residents fish and someone feeds a gull (`src/feed/places.js` line 115).
+   It scatters when a line goes in; a gull from `src/world/gulls.js` can dive at it.
+3. **Hermit crabs (yadokari) on the beach**, between their shells at low tide.
+4. **Geckos (yamori) on the walls by the lamps at night**, waiting for moths.
+
+Ask the owner before starting, and confirm the rule above.
 
 ## 4. Seen and not fixed (smaller)
 
@@ -422,3 +441,35 @@ thumb zone still owned the view. `resetFerryInput()` now synchronously updates t
 walking behaviour, CSS hit-test rule or test tolerance is relaxed. The existing between-frame regression now exercises
 the real explorer/UI and asserts both class transitions inside the panel throttle; its focused run passed. The complete
 rendered helper and full guard are being rerun on this fix before publication.
+
+## 11. Updated handover and gangway priority · 28 November 2026
+
+The owner supplied the newer self-contained handover and reported: **"I saw Thuan doesn’t walk properly onto the ferry,
+how about the other characters? Everyone needs to walk on the ferry properly via the gangway."** Publication is held
+while this is investigated and fixed for passengers and crew, with boarding/alighting continuity and proper walking
+surfaces checked. Nothing from the local studio/UI branch has been pushed to `main`.
+
+- Fetched and merged the remote work-branch notes through `2088d3b`, preserving sections 3b–3d and the local work.
+  The new-creature rule in section 3d remains proposed: ask before starting koi and confirm animals as pixel sprites,
+  with people, buildings and props staying cartoon. No new creature or opengame audit has been started.
+- **Published `90430d9` verified:** Pages [run 46063569467](https://github.com/nj22az/johansson-town/actions/runs/46063569467)
+  succeeded. A fresh live Chromium/SwiftShader context loaded that exact boot entry, entered gameplay, found Tama's
+  pixel card at `[24.4, 0.06, -39.85]` on the east quay and four visible gull cards above it. No page errors. Looked at
+  the live Tama and gull screenshots. This is software rendering, not a physical device. Evidence:
+  `/workspace/johansson-checks/live-90430d9/`.
+- The full guard on `d42a53d` was stopped for the new boarding priority. It had exposed one actual test failure: the
+  resident-guide title check required the old literal `<section id="start">`. The replacement requires the exact new
+  initial `loading-island` state, disabled Start and title-before-guide order, preserving the launch and guide checks.
+  Its focused suite passes 2/2. Do not call this interrupted guard green; complete it again after the new fixes.
+  Preserved log: `/workspace/johansson-publication-guard-pre-boarding-2026-11-28.log`.
+- **Office workbooks repaired:** the existing builder regenerated all three XLSX files and the catalogue. It now writes
+  native Excel date serials so the current artifact-tool exporter preserves the strict cached-cell contract. The
+  service log's SV-005 cache says Sverker; source-canonical Chin assignments also refresh. Unchanged tests pass 3/3,
+  all three rendered sheets were inspected and formula-error inspection found none. Added `office-workbooks.test.mjs`
+  to the guard. Evidence: `/workspace/johansson-checks/office-workbooks-2026-11-28/`. Regenerate runtime after the source
+  repairs settle, since the builder is included in its source hash.
+
+Work continues on gangway routing first, then the outstanding strict pose/chair tests, beer branch, Tama/gull polish,
+and the approved next item in the owner's new ordering. Each motion change still requires its rendered sheets and
+the animation standard; generated data is only rewritten by its tool. The latest instruction does not authorise
+merging failing beer work or starting the proposed new creatures without asking.
