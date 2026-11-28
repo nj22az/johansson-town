@@ -24,7 +24,7 @@ jobs:
         run: |
           set -eu
           site="$RUNNER_TEMP/site"
-          rsync -a --exclude .git --exclude .github --exclude docs/ --exclude tests/ --exclude output/ --exclude node_modules/ ./ "$site/"
+          rsync -a --exclude .git --exclude .github --exclude .agents/ --exclude artifacts/ --exclude docs/ --exclude tests/ --exclude output/ --exclude node_modules/ ./ "$site/"
           bytes=$(du -sb "$site" | cut -f1)
           echo "Town site: $bytes bytes"
           # GitHub Pages refuses a site over 1 GB: stop well before it.

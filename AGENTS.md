@@ -4,6 +4,14 @@
 
 Read the repository's [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md). Their working discipline applies here.
 
+## Owner's decision — 28 November 2026: Three.js Game Skills
+
+The owner: "https://github.com/majidmanzarpour/threejs-game-skills use these skills". The unchanged, MIT-licensed pack
+is pinned in [.agents/skills](.agents/skills/THREEJS-GAME-SKILLS.md). Start broad work with
+[threejs-game-director](.agents/skills/threejs-game-director/SKILL.md), then read the relevant specialist skills and
+references for the phase. Preserve the owner's decisions and the binding animation standard below. This adds game
+development and verification guidance; publication still requires the owner's word and the full guard.
+
 ## Owner's decision — 27 November 2026: original hand-drawn cartoon interface
 
 The owner: "Oh the screens are too ugly Line is not what we should use for the UI", then chose **"Hand-drawn cartoon:
