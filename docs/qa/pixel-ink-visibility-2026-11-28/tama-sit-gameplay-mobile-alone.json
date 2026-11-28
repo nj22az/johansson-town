@@ -1,0 +1,236 @@
+{
+  "runId": "2026-11-28T03-45-38-695Z-34189c43",
+  "sourceHash": "5be2ebf14857c60a4ac02108b3a01de81d9f103eea8d1406ca8081a034707002",
+  "scope": "SOURCE MODULE SCENE RENDER",
+  "limitations": "Source modules in an isolated fixture scene. Not published, full-World, physical-device, or aesthetic verification.",
+  "id": "tama-sit-gameplay-mobile-alone",
+  "caseId": "tama-sit",
+  "view": "gameplay",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "context": "alone",
+  "status": "passed-source-module-render-checks",
+  "errors": [],
+  "checks": [
+    {
+      "name": "actual colour sprite visible with Kikkou off",
+      "ok": true,
+      "changedPixels": 9283,
+      "meanRgbDifference": 2.0060112609875644
+    },
+    {
+      "name": "actual colour sprite visible with Kikkou on",
+      "ok": true,
+      "changedPixels": 9283,
+      "meanRgbDifference": 2.0060112609875644
+    },
+    {
+      "name": "native body render target is populated",
+      "ok": true,
+      "opaquePixels": 662
+    },
+    {
+      "name": "actual card shader retains PIXEL_INK pixels",
+      "ok": true,
+      "inkColourPixels": 1701
+    },
+    {
+      "name": "card contributes no ID rectangle",
+      "ok": true,
+      "idBytesChanged": 0
+    },
+    {
+      "name": "main view uses the game perspective defaults",
+      "ok": true
+    },
+    {
+      "name": "WebGL completed without an error or context loss",
+      "ok": true,
+      "glError": 0
+    }
+  ],
+  "files": {
+    "off": "tama-sit-gameplay-mobile-alone-off.png",
+    "on": "tama-sit-gameplay-mobile-alone-on.png",
+    "raw": "tama-sit-gameplay-mobile-alone-raw.png",
+    "native": "tama-sit-gameplay-mobile-alone-native.png",
+    "strip": "tama-sit-gameplay-mobile-alone-strip.png",
+    "metadata": "tama-sit-gameplay-mobile-alone.json"
+  },
+  "startedAt": "2026-11-28T03:45:44.871Z",
+  "metrics": {
+    "offVisible": {
+      "changedPixels": 9283,
+      "meanRgbDifference": 2.0060112609875644
+    },
+    "onVisible": {
+      "changedPixels": 9283,
+      "meanRgbDifference": 2.0060112609875644
+    },
+    "idBytesChanged": 0,
+    "raw": {
+      "opaquePixels": 8914,
+      "inkColourPixels": 1701,
+      "bounds": {
+        "minX": 106,
+        "minY": 386,
+        "maxX": 240,
+        "maxY": 513
+      },
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "opaquePixels": 662,
+      "inkColourPixels": 0,
+      "bounds": {
+        "minX": 10,
+        "minY": 9,
+        "maxX": 48,
+        "maxY": 45
+      },
+      "width": 72,
+      "height": 72
+    },
+    "offCalls": 22,
+    "onCalls": 22,
+    "offTriangles": 4426,
+    "onTriangles": 4426,
+    "cel": {
+      "converted": 20,
+      "skipped": 2,
+      "visited": 22
+    },
+    "renderer": {
+      "softwareExpected": true,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareObserved": true,
+      "dpr": 1,
+      "superScale": 1,
+      "samples": 0,
+      "fxaa": true,
+      "shadowMaps": false,
+      "outputColorSpace": "srgb",
+      "toneMapping": 0
+    }
+  },
+  "camera": {
+    "type": "PerspectiveCamera",
+    "fov": 65,
+    "near": 0.15,
+    "far": 640,
+    "aspect": 0.46208530805687204,
+    "position": [
+      22.74804167376883,
+      1.7,
+      -39.135133796857396
+    ],
+    "quaternion": [
+      -0.2845299414405076,
+      -0.5162305512631313,
+      -0.1869012376234393,
+      0.7858859063129021
+    ],
+    "anchor": [
+      24.4,
+      0.2,
+      -39.85
+    ],
+    "description": "Standing-eye source-scene view using the actual game perspective settings.",
+    "spriteLens": {
+      "type": "OrthographicCamera",
+      "position": [
+        22.28488410130192,
+        2.120553198993439,
+        -38.93470761780145
+      ],
+      "projection": [
+        2.380952380952381,
+        0,
+        0,
+        0,
+        0,
+        2.380952380952381,
+        0,
+        0,
+        0,
+        0,
+        -0.25157232704402516,
+        0,
+        0,
+        0,
+        -1.0125786163522013,
+        1
+      ]
+    }
+  },
+  "subject": {
+    "caseId": "tama-sit",
+    "kind": "Tama",
+    "state": {
+      "spot": "counter",
+      "mode": "settled",
+      "minutes": 420
+    },
+    "rootPosition": [
+      24.4,
+      0,
+      -39.85
+    ],
+    "native": {
+      "dots": 72,
+      "span": 0.84,
+      "fps": 24,
+      "layer": 30
+    },
+    "posing": "Actual buildTama tick/day/route. No animal placement or rig override.",
+    "isolation": "Actual source builder, no full town. Neutral ground is a diagnostic plane at actual layout height. Other gulls are hidden only in this isolated fixture.",
+    "nativeImage": "Native body render-target readback before the card adds its own pixel ink; raw linear target colours, not a final screenshot.",
+    "context": "alone",
+    "groundHeight": 0,
+    "shadowHasHullFlag": true,
+    "cardHasHullFlag": false,
+    "cardNoInk": true
+  },
+  "fixtureScope": "SOURCE MODULE SCENE RENDER — not published-site or full-world verification",
+  "images": {
+    "off": {
+      "path": "tama-sit-gameplay-mobile-alone-off.png",
+      "bytes": 68358,
+      "sha256": "87f69df2a1d293e354ebd2ce0033369b80f75a5e2e13fd0ce6a2a1cde621cf56",
+      "width": 390,
+      "height": 844
+    },
+    "on": {
+      "path": "tama-sit-gameplay-mobile-alone-on.png",
+      "bytes": 68358,
+      "sha256": "87f69df2a1d293e354ebd2ce0033369b80f75a5e2e13fd0ce6a2a1cde621cf56",
+      "width": 390,
+      "height": 844
+    },
+    "raw": {
+      "path": "tama-sit-gameplay-mobile-alone-raw.png",
+      "bytes": 13439,
+      "sha256": "71587971d19f28cb1387c96a3f40830b95bfb9a8e6fce678fa25cd2c56bab7f1",
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "path": "tama-sit-gameplay-mobile-alone-native.png",
+      "bytes": 2310,
+      "sha256": "e1d7cf938f4c2407f41d0d23181d002e77dca4a8da065cb5d7128efc4e2eb453",
+      "width": 72,
+      "height": 72
+    }
+  },
+  "completedAt": "2026-11-28T03:45:45.841Z",
+  "stripSaved": true,
+  "strip": {
+    "path": "tama-sit-gameplay-mobile-alone-strip.png",
+    "bytes": 84075,
+    "sha256": "be86624ebd3f0d6f408bc54087a076756e36818098f2c0e4617736e1b2414119"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "runId": "2026-11-28T03-45-38-695Z-34189c43",
+  "sourceHash": "5be2ebf14857c60a4ac02108b3a01de81d9f103eea8d1406ca8081a034707002",
+  "scope": "SOURCE MODULE SCENE RENDER",
+  "limitations": "Source modules in an isolated fixture scene. Not published, full-World, physical-device, or aesthetic verification.",
+  "id": "gull-flap-gameplay-mobile-ground",
+  "caseId": "gull-flap",
+  "view": "gameplay",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "context": "ground",
+  "status": "passed-source-module-render-checks",
+  "errors": [],
+  "checks": [
+    {
+      "name": "actual colour sprite visible with Kikkou off",
+      "ok": true,
+      "changedPixels": 389,
+      "meanRgbDifference": 0.0992334021954875
+    },
+    {
+      "name": "actual colour sprite visible with Kikkou on",
+      "ok": true,
+      "changedPixels": 389,
+      "meanRgbDifference": 0.0992334021954875
+    },
+    {
+      "name": "native body render target is populated",
+      "ok": true,
+      "opaquePixels": 175
+    },
+    {
+      "name": "actual card shader retains PIXEL_INK pixels",
+      "ok": true,
+      "inkColourPixels": 103
+    },
+    {
+      "name": "card contributes no ID rectangle",
+      "ok": true,
+      "idBytesChanged": 0
+    },
+    {
+      "name": "main view uses the game perspective defaults",
+      "ok": true
+    },
+    {
+      "name": "WebGL completed without an error or context loss",
+      "ok": true,
+      "glError": 0
+    }
+  ],
+  "files": {
+    "off": "gull-flap-gameplay-mobile-ground-off.png",
+    "on": "gull-flap-gameplay-mobile-ground-on.png",
+    "raw": "gull-flap-gameplay-mobile-ground-raw.png",
+    "native": "gull-flap-gameplay-mobile-ground-native.png",
+    "strip": "gull-flap-gameplay-mobile-ground-strip.png",
+    "metadata": "gull-flap-gameplay-mobile-ground.json"
+  },
+  "startedAt": "2026-11-28T03:45:50.990Z",
+  "metrics": {
+    "offVisible": {
+      "changedPixels": 389,
+      "meanRgbDifference": 0.0992334021954875
+    },
+    "onVisible": {
+      "changedPixels": 389,
+      "meanRgbDifference": 0.0992334021954875
+    },
+    "idBytesChanged": 0,
+    "raw": {
+      "opaquePixels": 299,
+      "inkColourPixels": 103,
+      "bounds": {
+        "minX": 181,
+        "minY": 406,
+        "maxX": 215,
+        "maxY": 427
+      },
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "opaquePixels": 175,
+      "inkColourPixels": 0,
+      "bounds": {
+        "minX": 16,
+        "minY": 23,
+        "maxX": 46,
+        "maxY": 41
+      },
+      "width": 56,
+      "height": 56
+    },
+    "offCalls": 14,
+    "onCalls": 15,
+    "offTriangles": 784,
+    "onTriangles": 786,
+    "cel": {
+      "converted": 41,
+      "skipped": 4,
+      "visited": 45
+    },
+    "renderer": {
+      "softwareExpected": true,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareObserved": true,
+      "dpr": 1,
+      "superScale": 1,
+      "samples": 0,
+      "fxaa": true,
+      "shadowMaps": false,
+      "outputColorSpace": "srgb",
+      "toneMapping": 0
+    }
+  },
+  "camera": {
+    "type": "PerspectiveCamera",
+    "fov": 65,
+    "near": 0.15,
+    "far": 640,
+    "aspect": 0.46208530805687204,
+    "position": [
+      39.9796097460175,
+      1.2999999999999998,
+      -27.920465147515436
+    ],
+    "quaternion": [
+      0.20885139102118241,
+      0.3332136633032613,
+      -0.07595017681334199,
+      0.916286702783883
+    ],
+    "anchor": [
+      30.98652637551675,
+      8.031846813768546,
+      -38.650071453956635
+    ],
+    "description": "Standing-eye source-scene view using the actual game perspective settings.",
+    "spriteLens": {
+      "type": "OrthographicCamera",
+      "position": [
+        32.72326806828623,
+        6.731794479197761,
+        -36.577972947617404
+      ],
+      "projection": [
+        1.4285714285714286,
+        0,
+        0,
+        0,
+        0,
+        1.4285714285714286,
+        0,
+        0,
+        0,
+        0,
+        -0.25157232704402516,
+        0,
+        0,
+        0,
+        -1.0125786163522013,
+        1
+      ]
+    }
+  },
+  "subject": {
+    "caseId": "gull-flap",
+    "kind": "Harbour gull (umineko)",
+    "state": {
+      "bird": 0,
+      "time": 1,
+      "flapCycle": 1
+    },
+    "rootPosition": [
+      30.98652637551675,
+      8.031846813768546,
+      -38.650071453956635
+    ],
+    "native": {
+      "dots": 56,
+      "span": 1.4,
+      "fps": 24,
+      "layer": 26
+    },
+    "posing": "Actual buildGulls/update orbit. Other three birds are isolated out of this source-scene diagnostic, not moved.",
+    "isolation": "Actual source builder, no full town. Neutral ground is a diagnostic plane at actual layout height. Other gulls are hidden only in this isolated fixture.",
+    "nativeImage": "Native body render-target readback before the card adds its own pixel ink; raw linear target colours, not a final screenshot.",
+    "context": "ground",
+    "groundHeight": -0.4,
+    "shadowHasHullFlag": false,
+    "cardHasHullFlag": false,
+    "cardNoInk": true
+  },
+  "fixtureScope": "SOURCE MODULE SCENE RENDER — not published-site or full-world verification",
+  "images": {
+    "off": {
+      "path": "gull-flap-gameplay-mobile-ground-off.png",
+      "bytes": 59187,
+      "sha256": "56ce386a2b1238127f6a79fe3cafaf5395b5c68f95c4ce39174d0819d976e1a3",
+      "width": 390,
+      "height": 844
+    },
+    "on": {
+      "path": "gull-flap-gameplay-mobile-ground-on.png",
+      "bytes": 58566,
+      "sha256": "c6381f224d0030407ee4b835f3fded3a9086eddc37caaee14f6ed36df11316e6",
+      "width": 390,
+      "height": 844
+    },
+    "raw": {
+      "path": "gull-flap-gameplay-mobile-ground-raw.png",
+      "bytes": 10983,
+      "sha256": "608bb857a89a7ac69e1fff6ef59f89ed7c1ddeb8627d9e5012dd4cb3825844ab",
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "path": "gull-flap-gameplay-mobile-ground-native.png",
+      "bytes": 991,
+      "sha256": "40ff44e0f61c1cd0ee9fabc73d9fce0793194b283f500d878cbc6ea0dc7a0f73",
+      "width": 56,
+      "height": 56
+    }
+  },
+  "completedAt": "2026-11-28T03:45:51.800Z",
+  "stripSaved": true,
+  "strip": {
+    "path": "gull-flap-gameplay-mobile-ground-strip.png",
+    "bytes": 75578,
+    "sha256": "32c989281c7f229e978cfa121a29ba808de7bc102cf92b7f2dd555bb2931f0ed"
+  }
+}

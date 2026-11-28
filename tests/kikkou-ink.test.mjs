@@ -74,3 +74,20 @@ test('a decal keeps its polygon offset in the IDs, so its ID never fights its ba
  assert.equal(decal.material.isMeshStandardMaterial,true,'the picture’s own materials are put back');
  ids.dispose();
 });
+
+test('pixel animals stay in the Kikkou picture while their own one-dot ink is excluded from object IDs',async()=>{
+ const THREE=await import('../vendor/three.module.js'),{pixelSprite}=await import('../src/render/pixel-sprite.js');
+ const {createKikkouIds,drawWithoutHulls}=await import('../src/render/kikkou-ids.js');
+ const scene=new THREE.Scene(),sprite=pixelSprite(new THREE.Group(),{name:'Actual shared pixel-creature card'}),material=sprite.card.material;
+ const hull=new THREE.Mesh(new THREE.PlaneGeometry(),new THREE.MeshBasicMaterial());hull.userData.outline=true;scene.add(sprite.card,hull);
+ let picture=null,idMaterial=null;
+ const renderer={getRenderTarget:()=>null,setRenderTarget(){},getClearColor:c=>c,getClearAlpha:()=>1,setClearColor(){},clear(){},
+  autoClear:true,shadowMap:{autoUpdate:true,needsUpdate:false},render(){picture={animal:sprite.card.visible,hull:hull.visible};idMaterial=sprite.card.material;}};
+ drawWithoutHulls(renderer,r=>r.render(scene,new THREE.PerspectiveCamera()));
+ assert.deepEqual(picture,{animal:true,hull:false},'the animal is drawn; only the replaceable extruded hull is hidden');
+ assert.equal(hull.visible,true,'temporary hull hiding is restored');
+ const ids=createKikkouIds(renderer);ids.render(r=>r.render(scene,new THREE.PerspectiveCamera()),8,8);
+ assert.equal(idMaterial.name,'Kikkou ID');assert.equal(idMaterial.visible,false,'the sprite shader already draws the pixel contour, never a rectangular ID outline');
+ assert.equal(sprite.card.material,material,'the actual sprite material is restored');
+ assert.equal(sprite.card.visible,true);ids.dispose();sprite.target.dispose();sprite.card.geometry.dispose();sprite.card.material.dispose();hull.geometry.dispose();hull.material.dispose();
+});

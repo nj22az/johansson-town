@@ -23,8 +23,9 @@ export function pixelSprite(root,{name='Drawn creature',dots=72,span=.84,fps=24,
     #include <colorspace_fragment>
    }`});
  const card=new THREE.Mesh(new THREE.PlaneGeometry(span,span),material);card.name=name;card.frustumCulled=false;
- // (its own ink: the town's line is not drawn round the card)
- card.userData.outline=true;card.userData.dynamicProp=true;
+ // Its shader draws its own one-dot ink. This is the creature's picture, not an extruded hull: tagging it `outline`
+ // makes the whole-World Kikkou beauty pass hide the animal. Skip only the ID material, preserving the visible card.
+ material.userData.noInk=true;card.userData.pixelSprite=true;card.userData.dynamicProp=true;
  const at=new THREE.Vector3(),look=new THREE.Vector3(),offset=new THREE.Vector3(...centre);let drawn=-1,lit=null;
  card.onBeforeRender=(renderer,scene,camera)=>{
   root.updateMatrixWorld(true);at.copy(offset).applyMatrix4(root.matrixWorld);camera.getWorldDirection(look);
