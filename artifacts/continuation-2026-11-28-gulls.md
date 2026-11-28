@@ -1230,3 +1230,29 @@ chosen-history effects must be measured. Proposed next gate is genuine selectedM
 patched actor A/B (new raw control needed; old40fc uses73945), then unchanged candidate24/official2moves if review clears.
 No live source/asset/baseline change or publication. Root also suggested source-only FK-reference rest-layout metadata
 from the official generator to solve the separate early linear-path/SLERP mismatch, no implementation authorized.
+
+### 13:54 UTC · first-pull diagnostic archived; selected runtime bias A/B passes
+
+Root read `docs/qa/drink-can-first-release-diagnostic-2026-11-28/README.md` and independently verified all23 SHA256SUMS
+entries. This24file evidence archive preserves the unchanged-product first-pull diagnosis, corrected independent
+geometry and historical NOT RUN preparation documents. It is not a new replay or an accepted product repair.
+
+After source/peer review and frozen pins, root authorized exactly one unobserved selected-ed4 control/candidate pair
+and the saved comparator. The terminal-only runtime candidate7936 weights ONLY the existing discretionary3mm pole
+bias by its existing contact. Recorder9338, manifest6457, protocol144d and comparatorae878 were frozen before execution.
+Beer owner reports control34110 and candidate70552 both CLOSED0,570frames each through natural expiry413 and tail;
+comparator94667 CLOSED0, all110,498 input/RNG/source/clock/strict-physical gates pass,785 RNG draws identical. No GPU.
+The measured first-pull hand deltaomega improves at6.633333 from.594992 to.013274rad/s and at6.65 from.702055 to.195607.
+All173 actual full-contact chronological joint/prop poses are bit-exact. The larger342 full-owned set includes intended
+partial-contact arm changes(max.015815rad), with can-position difference at most1.72e-11m. Whole-clip hand/elbow maxima
+stay unchanged; the selected late8.55 hand deltaomega worsens slightly.461890→.469721rad/s. Do not omit this tradeoff.
+These results are parent-reported here; root has not yet inspected the new report bytes. Fresh isolated selected
+1f440/ed4+7936 unchanged9can/11handoff/4grip/official2move commands are conditionally authorized, not a control rerun.
+Setup32146 CLOSED0; can suite35086 is running. No live product, generated asset, baseline or publication change.
+
+Root read `ORDINARY-SWING-START-PROPOSAL-V01.md`: retain the real collision route before gait selection; genuinely
+prepare both feet while stationary; derive an explicit route/footfall span at existing P; admit complete sampled
+start/flight/landing/queue braking and stopped native fade. Illustrative .35m/phase0 produces D.233333 and a97tick
+schedule, not hardcoded accepted numbers. Root authorized NEW EXTERNAL implementation/harness SOURCE PREPARATION
+ONLY, pending concrete source/API and independent review. No physical replay, source promotion or variant tuning.
+Actual ready native/contact history, raw targets, zero hidden lift/reach projection and every old guard remain required.

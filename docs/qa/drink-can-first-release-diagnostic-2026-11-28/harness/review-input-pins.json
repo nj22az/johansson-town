@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_ONLY_NO_REPLAY",
+  "pins": {
+    "/tmp/can-production-actor-first-release-r1/observe-actual-actor.mjs": {
+      "sha256": "44a6a47df2896bae95f441837d0d54beeb765f67f752201fdb8db69cd9de28d3",
+      "bytes": 10714
+    },
+    "/tmp/can-production-actor-first-release-r1/manifest.json": {
+      "sha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+      "bytes": 143774
+    },
+    "/tmp/can-production-actor-first-release-r1/window-only.diff": {
+      "sha256": "d32a633c191e9113525d37e60c60e0d20cb64a41bc70a023cd34281a9ce0fe47",
+      "bytes": 2155
+    },
+    "/tmp/can-production-actor-first-release-r1/reference-control.json": {
+      "sha256": "365c458457dde935f032561a7b77a4de02cc95c6df09333cbf2afd6ccd7bc12c",
+      "bytes": 1044
+    },
+    "/tmp/can-production-actor-first-release-r1/PROTOCOL.md": {
+      "sha256": "181bdd0d3a3ee8501c7407c1f76b67dcb6eac3784be943e72198095329befb1e",
+      "bytes": 4433
+    },
+    "/tmp/compare-first-release-actor-neutrality.py": {
+      "sha256": "4496457b12d6049bac70b35d610db4be2505f5941f15a487030b56a746f8e0c4",
+      "bytes": 6278
+    }
+  }
+}

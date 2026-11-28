@@ -1,0 +1,14 @@
+{
+  "controlRoot": "/tmp/can-production-actor-causal-r1/results/control",
+  "controlCoreSha256": "40fc68832cde10611c4caad0514a371ce059ef7fd4abab10d24fc36ef69fc270",
+  "controlResultSha256": "c39c34c5b5bdb331e22b744ed6d29678159e1c148255af409fb96f35b2bcaa2d",
+  "controlScriptSha256": "fec8aff45f7207b3211557ac2a3f28abece62f2a47413cf92f917e36736ce0e7",
+  "manifestSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+  "rngSha256": "c8d5025ea511958b3b887770d5478b522b0a73eb2785588ee099284a90e3ed70",
+  "rngDraws": 782,
+  "newScriptSha256": "44a6a47df2896bae95f441837d0d54beeb765f67f752201fdb8db69cd9de28d3",
+  "windowDiffSha256": "d32a633c191e9113525d37e60c60e0d20cb64a41bc70a023cd34281a9ce0fe47",
+  "newExecutionStatus": "PREPARED_ONLY_NO_REPLAY",
+  "replayCommand": "node /tmp/can-production-actor-first-release-r1/observe-actual-actor.mjs observe",
+  "scope": "Only callback selection window/metadata changed6.25..6.95; same438frame actualpublicfixture, unchanged73945, reuse closedrawcontrol; no newrawcontrol run."
+}

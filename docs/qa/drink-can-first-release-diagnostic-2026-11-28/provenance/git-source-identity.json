@@ -1,0 +1,8 @@
+{
+  "kind": "Readonly Git blob/actual actor raw graph identity",
+  "gitCommit": "011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17",
+  "manifestSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+  "files": 194,
+  "gitExitCode": 0,
+  "mismatches": []
+}

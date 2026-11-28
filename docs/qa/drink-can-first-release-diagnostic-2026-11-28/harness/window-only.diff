@@ -1,0 +1,28 @@
+--- r1/observe-actual-actor.mjs
++++ first-release/observe-actual-actor.mjs
+@@ -65,14 +65,14 @@
+ }
+ function canTrace(avatar,tag,event,data){
+  if(tag==='play'&&event==='begin')rawClipTime=data.t;
+- if(!current||avatar!==actor?.avatar||rawClipTime<8.25-1e-9||rawClipTime>8.95+1e-9)return;
++ if(!current||avatar!==actor?.avatar||rawClipTime<6.25-1e-9||rawClipTime>6.95+1e-9)return;
+  if(!['play','goals','main-R','R','wrist','lip'].includes(tag))return;
+  traces.push({order:traces.length,frame:{...current},rawClipTime,tag,event,data:clone(data),...stageState(avatar)});
+ }
+ function adapterTrace(value,event,data){
+  if(value!==actor||!current)return;
+  const boundary=current.phase==='warm'&&current.index===89||current.phase==='play'&&current.index===1;
+- if(!boundary&&!(rawClipTime>=8.25-1e-9&&rawClipTime<=8.95+1e-9))return;
++ if(!boundary&&!(rawClipTime>=6.25-1e-9&&rawClipTime<=6.95+1e-9))return;
+  traces.push({order:traces.length,frame:{...current},rawClipTime,tag:'actual-adapter',event,data:clone(data),canCue:clone(actor.animator.canCue),...stageState(actor.avatar)});
+ }
+ if(mode==='observe'){
+@@ -129,7 +129,7 @@
+  scope:'ONE normal Johansson opened resident fixture; bounded endpoint, not whole-cycle/game/render/audit acceptance',
+  manifestSha256:MANIFEST_SHA,scriptSha256:SELF_SHA,loadedSources:loaded,
+  constructorObservations:constructors,hostRandom:{generator:'Park-Miller seed7; original constructor and lively option untouched',draws:randomValues.length,sequenceSha256:hash(Buffer.from(JSON.stringify(randomValues)))},
+- schedule:{warmFrames:90,playFrames:348,dt:1/60,explicitActorNow:'tick*1000/60',gesture:'DrinkCanOpened',captureRawClipWindow:[8.25,8.95],heldPortion:1},
++ schedule:{warmFrames:90,playFrames:348,dt:1/60,explicitActorNow:'tick*1000/60',gesture:'DrinkCanOpened',captureRawClipWindow:[6.25,6.95],heldPortion:1},
+  frames:frames.length,coreSha256:hash(coreBytes),traceEvents:traces.length,error:productError,
+  limits:['No causal claim until uninstrumented real-actor core and RNG identity pass.',
+          'Cached matrices are not refreshed by observers; derive physical FK offline with cache-age/order labels.',

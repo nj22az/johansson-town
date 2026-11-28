@@ -1,0 +1,429 @@
+{
+  "schema": "johansson-qa-bundle-v1",
+  "status": "DIAGNOSTIC_ONLY_UNCHANGED_73945_NOT_MOTION_ACCEPTANCE",
+  "scope": "One genuine Johansson standing opened resident; first-pull source window 6.25..6.95; no replay during curation",
+  "process": {
+    "observeSessionId": 47425,
+    "exitCode": 0,
+    "attribution": "Coordinating parent reported actual observed session closure; exact process console/result retained, not a newly executed command"
+  },
+  "neutrality": {
+    "checks": 992,
+    "allPassed": true,
+    "coreFrames": 438,
+    "rngDraws": 782,
+    "loadedUrls": 193,
+    "graphFiles": 194,
+    "traceEvents": 1733,
+    "eligibleWindowEvents": 1727,
+    "eligibleSourceFrames": 43,
+    "boundaryEvents": 6,
+    "controlReplayedForNewWindow": false
+  },
+  "sourcePins": {
+    "observationsSha256": "9781fe077b83cfb63ad5b9cda61b43d2b5f6bdec9860704407c7d9092cd5e4eb",
+    "rawEvaluatedGraphManifestSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+    "coreSha256": "40fc68832cde10611c4caad0514a371ce059ef7fd4abab10d24fc36ef69fc270",
+    "productionMotionSha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+    "productionGeneratorSha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+    "productionRetargetSha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159",
+    "fixedBaselineSha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "selectedFutureSourceSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+    "selectedFutureMotionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+    "preparedOnlyRuntimeCandidateSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+    "runtimeCandidateExecuted": false
+  },
+  "sharedReferences": [
+    {
+      "path": "../drink-can-actor-diagnostic-2026-11-28/results/shared-core.json.gz",
+      "storedSha256": "7ca0d13af5cec2bad02900654da6db2e58a55254eebbac040c4553815bc6e535",
+      "decodedSha256": "40fc68832cde10611c4caad0514a371ce059ef7fd4abab10d24fc36ef69fc270",
+      "decodedBytes": 7896625,
+      "decodedEqualsThisWindowCore": true
+    },
+    {
+      "path": "../drink-can-actor-diagnostic-2026-11-28/provenance/source-graph-manifest.json",
+      "sha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+      "files": 194,
+      "exactlyMatchesWindowManifest": true,
+      "sourceStorageLimit": "Sibling stores six changed module archives; full194 raw/evaluated graphs remain external at the original hash-pinned paths."
+    },
+    {
+      "path": "../drink-can-actor-diagnostic-2026-11-28/manifest.json",
+      "sha256": "da1d6fcd681b3816c9c35301e9e5b26aa9f87f30cf486db48f89da14e00b1a88"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "harness/PROTOCOL.md",
+      "category": "frozen preparation; historical NOT RUN wording retained",
+      "encoding": "exact copy",
+      "storedBytes": 4433,
+      "storedSha256": "181bdd0d3a3ee8501c7407c1f76b67dcb6eac3784be943e72198095329befb1e",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/PROTOCOL.md",
+        "bytes": 4433,
+        "sha256": "181bdd0d3a3ee8501c7407c1f76b67dcb6eac3784be943e72198095329befb1e"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/observe-actual-actor.mjs",
+      "category": "exact passive window harness",
+      "encoding": "exact copy",
+      "storedBytes": 10714,
+      "storedSha256": "44a6a47df2896bae95f441837d0d54beeb765f67f752201fdb8db69cd9de28d3",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/observe-actual-actor.mjs",
+        "bytes": 10714,
+        "sha256": "44a6a47df2896bae95f441837d0d54beeb765f67f752201fdb8db69cd9de28d3"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/window-only.diff",
+      "category": "exact three-pair window/metadata change",
+      "encoding": "exact copy",
+      "storedBytes": 2155,
+      "storedSha256": "d32a633c191e9113525d37e60c60e0d20cb64a41bc70a023cd34281a9ce0fe47",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/window-only.diff",
+        "bytes": 2155,
+        "sha256": "d32a633c191e9113525d37e60c60e0d20cb64a41bc70a023cd34281a9ce0fe47"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/reference-control.json",
+      "category": "retained raw control and window pins",
+      "encoding": "exact copy",
+      "storedBytes": 1044,
+      "storedSha256": "365c458457dde935f032561a7b77a4de02cc95c6df09333cbf2afd6ccd7bc12c",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/reference-control.json",
+        "bytes": 1044,
+        "sha256": "365c458457dde935f032561a7b77a4de02cc95c6df09333cbf2afd6ccd7bc12c"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/review-input-pins.json",
+      "category": "frozen pre-execution pins",
+      "encoding": "exact copy",
+      "storedBytes": 1134,
+      "storedSha256": "31858c8825ff11099eb117cfdd90554b50d2115fbb129c4a43fe7a096aab0b76",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/review-input-pins.json",
+        "bytes": 1134,
+        "sha256": "31858c8825ff11099eb117cfdd90554b50d2115fbb129c4a43fe7a096aab0b76"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "neutrality/comparison.json",
+      "category": "992 exact neutrality gates",
+      "encoding": "exact copy",
+      "storedBytes": 84887,
+      "storedSha256": "d275ba57c5a594c87b701d04e74499f61a46f86e4b90dc62ea2018a9aa1cb3ca",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/neutrality-comparison.json",
+        "bytes": 84887,
+        "sha256": "d275ba57c5a594c87b701d04e74499f61a46f86e4b90dc62ea2018a9aa1cb3ca"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "neutrality/comparator.py",
+      "category": "original comparator; not rerun during curation",
+      "encoding": "exact copy",
+      "storedBytes": 6278,
+      "storedSha256": "4496457b12d6049bac70b35d610db4be2505f5941f15a487030b56a746f8e0c4",
+      "original": {
+        "source": "/tmp/compare-first-release-actor-neutrality.py",
+        "bytes": 6278,
+        "sha256": "4496457b12d6049bac70b35d610db4be2505f5941f15a487030b56a746f8e0c4"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "neutrality/trace-eligibility.json",
+      "category": "1733-event eligibility and source clock",
+      "encoding": "exact copy",
+      "storedBytes": 2878,
+      "storedSha256": "63559f1729faea20b887630ca3accd7d3702a3a55e6b2804688067d28a8ac955",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/trace-eligibility.json",
+        "bytes": 2878,
+        "sha256": "63559f1729faea20b887630ca3accd7d3702a3a55e6b2804688067d28a8ac955"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/git-source-identity.json",
+      "category": "retained 194-file Git identity receipt",
+      "encoding": "exact copy",
+      "storedBytes": 269,
+      "storedSha256": "3428e3b8b6a5355564fff44620f46f78ad4fb68fd8e6bd2cad4a9316900368c6",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/git-source-identity.json",
+        "bytes": 269,
+        "sha256": "3428e3b8b6a5355564fff44620f46f78ad4fb68fd8e6bd2cad4a9316900368c6"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "results/observations-1733.json.gz",
+      "category": "complete genuine actor observations",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 859521,
+      "storedSha256": "38b9c48d08108976adddd553ee24c066cc43b4824fcd42bc448310c0000d56e9",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/results/observe/observations.json",
+        "bytes": 26240353,
+        "sha256": "9781fe077b83cfb63ad5b9cda61b43d2b5f6bdec9860704407c7d9092cd5e4eb"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "results/observe-result.json",
+      "category": "original result; later gate establishes neutrality",
+      "encoding": "exact copy",
+      "storedBytes": 65523,
+      "storedSha256": "c4152768232040f5b33c25df05717cf2af7bde68e2f79f431f5a6da858844a0e",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/results/observe/result.json",
+        "bytes": 65523,
+        "sha256": "c4152768232040f5b33c25df05717cf2af7bde68e2f79f431f5a6da858844a0e"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "results/observe-console.log",
+      "category": "exact console output; exit/session reported separately",
+      "encoding": "exact copy",
+      "storedBytes": 193,
+      "storedSha256": "cb9c6992fd3e686b5597a05320f86afc6b9725755cba1084ad309cde4039244f",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/observe-console.log",
+        "bytes": 193,
+        "sha256": "cb9c6992fd3e686b5597a05320f86afc6b9725755cba1084ad309cde4039244f"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-first-pull/stage-decomposition.json.gz",
+      "category": "parent offline stage decomposition",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 102678,
+      "storedSha256": "b516b19000670f16bd2439853d397fa0e7f045e0c2fac66e20f73d937f74e321",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/offline-causal/stage-decomposition.json",
+        "bytes": 733183,
+        "sha256": "b0e285433942c1aa5e3caada578255d09182b8c0f9cc62c556ad75bb1bf52c33"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-first-pull/REVIEW.md",
+      "category": "parent REVIEW preserved verbatim including spacing",
+      "encoding": "exact copy",
+      "storedBytes": 5871,
+      "storedSha256": "657f0a6c7e94de214d31a50e3bd637b092f3736a04c6c106d120bdf99ff18dbd",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/offline-causal/REVIEW.md",
+        "bytes": 5871,
+        "sha256": "657f0a6c7e94de214d31a50e3bd637b092f3736a04c6c106d120bdf99ff18dbd"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-first-pull/analysis.py",
+      "category": "parent offline analysis source; not rerun during curation",
+      "encoding": "exact copy",
+      "storedBytes": 6885,
+      "storedSha256": "135d3c42d2455a6dbebf9eedeb0e80e0962814ba998f95c29764928fa2c24484",
+      "original": {
+        "source": "/tmp/analyse-first-release-actor-stages.py",
+        "bytes": 6885,
+        "sha256": "135d3c42d2455a6dbebf9eedeb0e80e0962814ba998f95c29764928fa2c24484"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "context/existing-first-pull-core.json.gz",
+      "category": "retained earlier raw-control scan",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 8686,
+      "storedSha256": "15bc896ce34003e6057f1f68f5f13de8f01967b1f4d2c91d4d283d2a4f56d4d5",
+      "original": {
+        "source": "/tmp/can-production-actor-first-release-r1/existing-first-pull-core.json",
+        "bytes": 50036,
+        "sha256": "c00d6516f5716cd018ed67755a9170e543a01c7c78b2e2014724c6a094dfc2f6"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "independent/report.json.gz",
+      "category": "independent stage-local quaternion analysis",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 310509,
+      "storedSha256": "c20ffcd5001d5e6e7c5c618754443d0bdc8dcda18e3be6d63118759bcd5adde9",
+      "original": {
+        "source": "/tmp/can-first-pull-local-stage-review-r1/report.json",
+        "bytes": 2982316,
+        "sha256": "8f33c1cad0cf43c23fe3d6808ebeb676c69f541d4efb83600ce5a6f7fef2c372"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "independent/analysis.py",
+      "category": "independent saved-data analysis; not rerun during curation",
+      "encoding": "exact copy",
+      "storedBytes": 10483,
+      "storedSha256": "9eae07d4c18d23b92b6715d59f9a57ec96da9a4204e21e6944e2fb1663c4332b",
+      "original": {
+        "source": "/tmp/can-first-pull-local-stage-review-r1/analysis.py",
+        "bytes": 10483,
+        "sha256": "9eae07d4c18d23b92b6715d59f9a57ec96da9a4204e21e6944e2fb1663c4332b"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "independent/contact-boundary-geometry-corrected.json.gz",
+      "category": "corrected pre-normalization pole-bias calculation only",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 5150,
+      "storedSha256": "55b89f5b3941d106e4996427fd0601f6e51265cad3c6de4ff303095980511aef",
+      "original": {
+        "source": "/tmp/can-first-pull-local-stage-review-r1/contact-boundary-geometry-corrected.json",
+        "bytes": 30589,
+        "sha256": "5cbbf754cc6c442a0d2ea4c5f38c279db867c199083fb4df61fa0b554789ddd8"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "independent/contact-boundary-analysis-corrected.py",
+      "category": "exact corrected analysis source; not rerun during curation",
+      "encoding": "exact copy",
+      "storedBytes": 6272,
+      "storedSha256": "ea009d580a479af34017b02960046c098b6c0fca43f844cf1cedba952a71ebc3",
+      "original": {
+        "source": "/tmp/can-first-pull-local-stage-review-r1/contact-boundary-analysis-corrected.py",
+        "bytes": 6272,
+        "sha256": "ea009d580a479af34017b02960046c098b6c0fca43f844cf1cedba952a71ebc3"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "independent/REVIEW.md",
+      "category": "independent finding and explicit superseded-alias correction",
+      "encoding": "exact copy",
+      "storedBytes": 3659,
+      "storedSha256": "72e6b8d84c431f829a45ce63f3e05d147a34268a14716d8478b9dc235dc3639b",
+      "original": {
+        "source": "/tmp/can-first-pull-local-stage-review-r1/REVIEW.md",
+        "bytes": 3659,
+        "sha256": "72e6b8d84c431f829a45ce63f3e05d147a34268a14716d8478b9dc235dc3639b"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    }
+  ],
+  "correction": {
+    "omittedSupersededOriginal": "/tmp/can-first-pull-local-stage-review-r1/contact-boundary-geometry.json",
+    "invalidField": "pole.bias_vector_mm from normalized-out alias subtraction",
+    "retainedCorrection": "independent/contact-boundary-geometry-corrected.json.gz"
+  },
+  "verification": {
+    "allCopiedOrDecodedBytesExact": true,
+    "allOriginalInputsStable": true,
+    "sharedReferencesStable": true,
+    "analysisScriptsExecutedDuringCuration": false,
+    "replayImportsTestsAuditBakeRenderPerformed": false
+  },
+  "inputPinsBeforeAndAfter": {
+    "/tmp/can-production-actor-first-release-r1/PROTOCOL.md": {
+      "sha256": "181bdd0d3a3ee8501c7407c1f76b67dcb6eac3784be943e72198095329befb1e",
+      "bytes": 4433
+    },
+    "/tmp/can-production-actor-first-release-r1/observe-actual-actor.mjs": {
+      "sha256": "44a6a47df2896bae95f441837d0d54beeb765f67f752201fdb8db69cd9de28d3",
+      "bytes": 10714
+    },
+    "/tmp/can-production-actor-first-release-r1/window-only.diff": {
+      "sha256": "d32a633c191e9113525d37e60c60e0d20cb64a41bc70a023cd34281a9ce0fe47",
+      "bytes": 2155
+    },
+    "/tmp/can-production-actor-first-release-r1/reference-control.json": {
+      "sha256": "365c458457dde935f032561a7b77a4de02cc95c6df09333cbf2afd6ccd7bc12c",
+      "bytes": 1044
+    },
+    "/tmp/can-production-actor-first-release-r1/review-input-pins.json": {
+      "sha256": "31858c8825ff11099eb117cfdd90554b50d2115fbb129c4a43fe7a096aab0b76",
+      "bytes": 1134
+    },
+    "/tmp/can-production-actor-first-release-r1/neutrality-comparison.json": {
+      "sha256": "d275ba57c5a594c87b701d04e74499f61a46f86e4b90dc62ea2018a9aa1cb3ca",
+      "bytes": 84887
+    },
+    "/tmp/compare-first-release-actor-neutrality.py": {
+      "sha256": "4496457b12d6049bac70b35d610db4be2505f5941f15a487030b56a746f8e0c4",
+      "bytes": 6278
+    },
+    "/tmp/can-production-actor-first-release-r1/trace-eligibility.json": {
+      "sha256": "63559f1729faea20b887630ca3accd7d3702a3a55e6b2804688067d28a8ac955",
+      "bytes": 2878
+    },
+    "/tmp/can-production-actor-first-release-r1/git-source-identity.json": {
+      "sha256": "3428e3b8b6a5355564fff44620f46f78ad4fb68fd8e6bd2cad4a9316900368c6",
+      "bytes": 269
+    },
+    "/tmp/can-production-actor-first-release-r1/results/observe/observations.json": {
+      "sha256": "9781fe077b83cfb63ad5b9cda61b43d2b5f6bdec9860704407c7d9092cd5e4eb",
+      "bytes": 26240353
+    },
+    "/tmp/can-production-actor-first-release-r1/results/observe/result.json": {
+      "sha256": "c4152768232040f5b33c25df05717cf2af7bde68e2f79f431f5a6da858844a0e",
+      "bytes": 65523
+    },
+    "/tmp/can-production-actor-first-release-r1/observe-console.log": {
+      "sha256": "cb9c6992fd3e686b5597a05320f86afc6b9725755cba1084ad309cde4039244f",
+      "bytes": 193
+    },
+    "/tmp/can-production-actor-first-release-r1/offline-causal/stage-decomposition.json": {
+      "sha256": "b0e285433942c1aa5e3caada578255d09182b8c0f9cc62c556ad75bb1bf52c33",
+      "bytes": 733183
+    },
+    "/tmp/can-production-actor-first-release-r1/offline-causal/REVIEW.md": {
+      "sha256": "657f0a6c7e94de214d31a50e3bd637b092f3736a04c6c106d120bdf99ff18dbd",
+      "bytes": 5871
+    },
+    "/tmp/analyse-first-release-actor-stages.py": {
+      "sha256": "135d3c42d2455a6dbebf9eedeb0e80e0962814ba998f95c29764928fa2c24484",
+      "bytes": 6885
+    },
+    "/tmp/can-production-actor-first-release-r1/existing-first-pull-core.json": {
+      "sha256": "c00d6516f5716cd018ed67755a9170e543a01c7c78b2e2014724c6a094dfc2f6",
+      "bytes": 50036
+    },
+    "/tmp/can-first-pull-local-stage-review-r1/report.json": {
+      "sha256": "8f33c1cad0cf43c23fe3d6808ebeb676c69f541d4efb83600ce5a6f7fef2c372",
+      "bytes": 2982316
+    },
+    "/tmp/can-first-pull-local-stage-review-r1/analysis.py": {
+      "sha256": "9eae07d4c18d23b92b6715d59f9a57ec96da9a4204e21e6944e2fb1663c4332b",
+      "bytes": 10483
+    },
+    "/tmp/can-first-pull-local-stage-review-r1/contact-boundary-geometry-corrected.json": {
+      "sha256": "5cbbf754cc6c442a0d2ea4c5f38c279db867c199083fb4df61fa0b554789ddd8",
+      "bytes": 30589
+    },
+    "/tmp/can-first-pull-local-stage-review-r1/contact-boundary-analysis-corrected.py": {
+      "sha256": "ea009d580a479af34017b02960046c098b6c0fca43f844cf1cedba952a71ebc3",
+      "bytes": 6272
+    },
+    "/tmp/can-first-pull-local-stage-review-r1/REVIEW.md": {
+      "sha256": "72e6b8d84c431f829a45ce63f3e05d147a34268a14716d8478b9dc235dc3639b",
+      "bytes": 3659
+    }
+  }
+}
