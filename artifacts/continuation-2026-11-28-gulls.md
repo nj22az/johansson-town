@@ -1256,3 +1256,54 @@ start/flight/landing/queue braking and stopped native fade. Illustrative .35m/ph
 schedule, not hardcoded accepted numbers. Root authorized NEW EXTERNAL implementation/harness SOURCE PREPARATION
 ONLY, pending concrete source/API and independent review. No physical replay, source promotion or variant tuning.
 Actual ready native/contact history, raw targets, zero hidden lift/reach projection and every old guard remain required.
+
+### 14:13 UTC · terminal owner selected; stationary preparation fails actual material pin
+
+All FOUR unchanged selected1f440/ed4+7936 candidate commands CLOSED0: can35086 9/9(187.39s), handoff67232 11/11
+(25.39s), grip88923 4/4(59.90s), official two-move73549 report. Reused closed selected control was NOT rerun. Root read
+`/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/report.json` SHA5060cd2c…fdf0f2 and
+verified all27 used inputs. Every42 payload retained:21 changed numeric fields across9rows, FAILtuples8→7/no newtuple,
+SverkerOpened/ease clears, scoped fixedbaseline remains+3/−6. Four old hand-step criteria clear, but NEW JohanssonOpened
+handR step remains authoritative at printed elapsed3.967/ratio.500/by.40. That label is frame238, raw≈7.183333 because
+the first played sample already advances1/60. Its different real seeded actor stroke7.083333–7.366667 has same peak
+.799817544rad/s, Δomega.384625673→.399870800, ratio.480891768→.499952523. Do NOT substitute that just-under-.5 actor
+ratio for the rounded official FAIL; official exact ratio/bounds were not serialized. No threshold/epsilon waiver.
+Additional tradeoffs: handoff wristExcess.038773839544→.039573524678(<unchanged.05); selected late8.55 handΔomega
+.461889923→.469720953; Sverker passingOpened edge.358→.380. Angularstep remains.056945976789(<.06). All arc,
+anticipation/overlap/squash/volume payloads unchanged. Root SELECTS7936 incremental correction on1f440/ed4, not broad
+acceptance/promotion. Root independently rehashed795 A/B input records, all110498 stored gates pass/0failure.
+
+New QA `docs/qa/drink-can-terminal-owner-selected-2026-11-28/`:44files/8.64MB,41exact artifacts/13gzip +14siblingrefs.
+Root read README, verified all43SHA256SUMS entries, directly compared all41 stored/decoded artifacts to ORIGINAL bytes
+and all14 sibling stored/decoded identities,0mismatch. Manifestc2a20d9a…930ca6. Contains both actual570cores/fullraw
+gates/details,7936+diff, allfourclosures, full42criterioncomparison/newD95report and separate selection receipt; old
+pending statuses retained verbatim. Owned brief current status updated. Original product0dd/73945/d31/baseline47fd
+unchanged. New `/tmp/can-reference-fk-source-r1/` is frozen SOURCE PREPARATION ONLY, manifest/sourcepins8e950ad1…052083:
+generatorc48bec09/runtime2d221d4a/normalizer89884868. Root has NOT reviewed it; actual authored-vs-runtime rest-only
+measurement sources/protocol separately proposed and UNRUN. No parse/import/bake/numeric trial authorized by this note.
+
+Root/peer reviewed NEW unchanged05b stationary baseline: runnerabcc1ea8…0458df, entryb8b509ec…1a400f, graph24468eb5646…
+418cc;7finalpins/all244hashes stable, peer272protected declaredinputs/query-stripped closure231/no missing. Exact6334char
+original oracle prefix+10selected guard bodies remain. Additional original-material/fullframe invariant and fullblend
+15degree reach reserve add readiness checks. Both rigs get explicitly documented normal render-cache stage; original
+fullprefix stays frozen. One root command `python3 /workspace/johansson-onsen-clearance/run-stationary-baseline-v06.py`
+CLOSED1 (synchronous execchunk7382a3),4.92078s,283inputs stable/272protected,0movingactions. Output
+`stationary-baseline-v06-run-01/{stationary-report.json,stationary-baseline.log,integrity.json}` retains42rows+firstsnapshot.
+
+ALL42 violations are original actual R supporting material/frame invariant. Original Rgap4.16e-17m; original Lgap
+.9102675mm is ungrounded, explicitly not assigned loaded status. Rdrift FIRSTf0 .3351804mm, maximum1.0498289mmf5,
+and fullblendf20 still.2208484mm away from original. Helper actualOwned then becomingtrue does not erase the slip.
+All original quiet/contact/length/body/upright/scale and added fullblend15degree guards pass; private native histories
+exact, phase0 allrows. Maximum hipvelocitystep.4159282mm under4.626292mm. Independent ordinary hipY exactly equals
+reported native reference here; real hip equals reported native+pelvis+supportY, with wanted governing. This new result
+proves stationary wait+blend1 is NOT genuine preparation readiness. No retry/variant/moving/fullprefix run follows.
+Parent+peer are SAVEDDATA/source diagnosing and preparing ONE minimal genuine supported body/pole/foot transfer proposal
+only: retain original loadedR frame BEFORE next native update, and let initially ungroundedL earn an actual landing.
+No metadata recapture, relabel, pose teleport, extra guard slack or new physical trial is authorized.
+
+Source-only allcaller inventory is durable in `briefs/FERRY-CALLER-INTEGRATION-PREPARATION-2026-11-28.md`, linked from
+FERRY brief. Real Town fixed simulation vs once-per-render damped avatar updates is an unimplemented integration
+boundary; every scheduled/crew/menu/manual caller needs exact once-per-owned-tick/selfDistance/deferred ownership.
+It is not solved by this fixed60Hz onebody fixture. Stage5 bounded source review adds impact/contact coverage gaps to
+its existing preparation brief (Stomp hip-only detectorN/A, HoldOn held-only/fist-envelope mismatch, Vy omitted from
+toe-contact loop/ankle-only cap). No stage5 implementation/audit, new creature or opengame work. No publication.

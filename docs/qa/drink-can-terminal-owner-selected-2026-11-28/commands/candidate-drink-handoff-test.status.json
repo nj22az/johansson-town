@@ -1,0 +1,20 @@
+{
+  "label": "drink-handoff-test",
+  "session": 67232,
+  "exitCode": 0,
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/drink-handoff.test.mjs"
+  ],
+  "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+  "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.txt",
+  "logSha256": "b4a6f1937e20dfa3db2624ebe1bc8e64c935fdff903950611dbf786bc0bb0b24",
+  "allInputsStable": true,
+  "integrityFailures": [],
+  "all1022CandidateSourceAndVerifyPinsChecked": true,
+  "all168DependencyPinsChecked": true,
+  "closedSelectedNativeAndActualActorGraphsChecked": true,
+  "notFullAuditGuardRenderOrPublication": true
+}

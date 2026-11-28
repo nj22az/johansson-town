@@ -1,0 +1,102 @@
+{
+  "status": "FOUR_UNCHANGED_COMMANDS_CLOSED_STABLE_PENDING_INCREMENTAL_SELECTION",
+  "statuses": {
+    "drink-can-test": {
+      "label": "drink-can-test",
+      "session": 35086,
+      "exitCode": 0,
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-can.test.mjs"
+      ],
+      "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+      "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.txt",
+      "logSha256": "aca7af9434cc7ac225cc9ac97a622fb0da42762f6e6c56410188c675b728069f",
+      "allInputsStable": true,
+      "integrityFailures": [],
+      "all1022CandidateSourceAndVerifyPinsChecked": true,
+      "all168DependencyPinsChecked": true,
+      "closedSelectedNativeAndActualActorGraphsChecked": true,
+      "notFullAuditGuardRenderOrPublication": true
+    },
+    "drink-handoff-test": {
+      "label": "drink-handoff-test",
+      "session": 67232,
+      "exitCode": 0,
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-handoff.test.mjs"
+      ],
+      "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+      "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.txt",
+      "logSha256": "b4a6f1937e20dfa3db2624ebe1bc8e64c935fdff903950611dbf786bc0bb0b24",
+      "allInputsStable": true,
+      "integrityFailures": [],
+      "all1022CandidateSourceAndVerifyPinsChecked": true,
+      "all168DependencyPinsChecked": true,
+      "closedSelectedNativeAndActualActorGraphsChecked": true,
+      "notFullAuditGuardRenderOrPublication": true
+    },
+    "drink-grip-test": {
+      "label": "drink-grip-test",
+      "session": 88923,
+      "exitCode": 0,
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-grip.test.mjs"
+      ],
+      "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+      "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.txt",
+      "logSha256": "8ad26412bbbfdc74b345809c53291a26e213c9e0b567b3f565db73f64eab599d",
+      "allInputsStable": true,
+      "integrityFailures": [],
+      "all1022CandidateSourceAndVerifyPinsChecked": true,
+      "all168DependencyPinsChecked": true,
+      "closedSelectedNativeAndActualActorGraphsChecked": true,
+      "notFullAuditGuardRenderOrPublication": true
+    },
+    "native-can-official-audit": {
+      "label": "native-can-official-audit",
+      "session": 73549,
+      "exitCode": 0,
+      "argv": [
+        "node",
+        "tools/animation-audit.mjs",
+        "--moves",
+        "DrinkCan,DrinkCanOpened",
+        "--out",
+        "output/native-can-official-audit",
+        "--quiet"
+      ],
+      "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+      "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.txt",
+      "logSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "allInputsStable": true,
+      "integrityFailures": [],
+      "all1022CandidateSourceAndVerifyPinsChecked": true,
+      "all168DependencyPinsChecked": true,
+      "closedSelectedNativeAndActualActorGraphsChecked": true,
+      "notFullAuditGuardRenderOrPublication": true
+    }
+  },
+  "candidateSourceAndVerifyPins": 1022,
+  "dependencyRecords": 168,
+  "fixedBaselineSha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+  "runtimeCandidateSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+  "selectedGeneratorSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+  "selectedMotionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+  "selectedVerifySha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "allSourceNativeProtectedPinsStable": true,
+  "closedSelectedControlReusedNotRerun": true,
+  "candidateOfficialReportSha256": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba",
+  "criterionComparisonSha256": "5060cd2c9a5bf7660b951425c5973202fb6ccd9a874c6bbc8506c71de5fdf0f2",
+  "savedHistorySha256": "3a7f080836b1d15ec691c4ec30b21bee067375e63a49c1e31119fbf5155a3234",
+  "actualStrokeSha256": "4c22c9e0f4c7a248c97656b5b60c894ca9e9b161db7da3435bbc83e6484f75b3",
+  "noFullPrinciplesGuardRenderBaselineChangeOrLivePromotion": true
+}

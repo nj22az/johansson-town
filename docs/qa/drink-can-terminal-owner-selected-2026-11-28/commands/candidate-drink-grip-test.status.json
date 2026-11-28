@@ -1,0 +1,20 @@
+{
+  "label": "drink-grip-test",
+  "session": 88923,
+  "exitCode": 0,
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/drink-grip.test.mjs"
+  ],
+  "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+  "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.txt",
+  "logSha256": "8ad26412bbbfdc74b345809c53291a26e213c9e0b567b3f565db73f64eab599d",
+  "allInputsStable": true,
+  "integrityFailures": [],
+  "all1022CandidateSourceAndVerifyPinsChecked": true,
+  "all168DependencyPinsChecked": true,
+  "closedSelectedNativeAndActualActorGraphsChecked": true,
+  "notFullAuditGuardRenderOrPublication": true
+}

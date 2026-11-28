@@ -1,0 +1,30 @@
+--- selected-control/src/avatars/drink-can.js
++++ terminal-bias-candidate/src/avatars/drink-can.js
+@@ -124,7 +124,7 @@
+ /** The arm `side` moved so the point `at` of its hand (world, moving with the hand) goes to `goal`, by `w`; the hand's own
+  *  turn in the world kept (what it holds is where it is to be), or (`keepWorld` false) its turn at the wrist; `twist` of the
+  *  hand's twist then moved into the forearm (twistIntoForearm). How far it was off (metres). */
+-export function bring(avatar,side,pt,goal,w,keepWorld=true,firm=1,tag=side,twist=1,stable=false){
++export function bring(avatar,side,pt,goal,w,keepWorld=true,firm=1,tag=side,twist=1,stable=false,biasWeight=1){
+  const context=stable&&typeof stable==='object'?stable:null,authority=context?.authority??1;
+  const hand=avatar.bones['hand'+side],point=()=>pt?hand.localToWorld(pt.clone()):hand.getWorldPosition(new THREE.Vector3());
+  const at=point(),off=_v.copy(goal).sub(at),d=off.length();if(w<=0)return d;   // (posed even when it is on its goal: the arm keeps the way it has, not another for a frame)
+@@ -136,7 +136,7 @@
+  // (where the arm hangs nearly straight that way is all but nothing, and turns over from one frame to the next: steadied by the
+  // way an elbow goes when the arm bends, back and out, as much as the arm is straight)
+  const bend=new THREE.Vector3(side==='R'?-.4:.4,0,-1).normalize().transformDirection(avatar.root.matrixWorld);bend.addScaledVector(line,-bend.dot(line));
+- let pole=out.addScaledVector(bend,.003*avatar.measure.k*authority).normalize();const inv=avatar.root.matrixWorld.clone().invert();
++ let pole=out.addScaledVector(bend,.003*avatar.measure.k*authority*biasWeight).normalize();const inv=avatar.root.matrixWorld.clone().invert();
+  // Correcting a contact may need several numerical passes within one frame. They share one physical elbow reference
+  // and one tracker step, rather than rotating a new reference and advancing the performance clock on every iteration.
+  if(context?.pole){pole=context.pole.clone();pole.addScaledVector(line,-pole.dot(line)).normalize();}else if(context)context.pole=pole.clone();
+@@ -330,7 +330,8 @@
+   const contact=on*w;
+   // The approaching/leaving contact owns only this fraction of the arm. A full twist decomposition on its last tiny
+   // positional correction left a visible forearm/wrist roll when that correction disappeared on the next frame.
+-  fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,contact,true,1,'lip',contact);placeCan(avatar,prop);
++  // Its discretionary elbow bias has that same ownership, so a vanishing contact cannot retain a finite pole pose.
++  fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,contact,true,1,'lip',contact,false,contact);placeCan(avatar,prop);
+  }
+  const S=prop?.userData?.sealed;
+  if(S&&!S.off)liftTab(prop,cues.tab);

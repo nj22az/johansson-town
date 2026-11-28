@@ -162,3 +162,14 @@ The optional shoe overlay also receives private authored walk timing from the no
 speed and step size are observed without changing the ordinary gait. A minimum over drawn shoe vertices changes owner
 at geometric cusps, so it cannot safely stand in for the smooth authored landing clock. The standalone geometry audit
 reads the same metadata as the production hook.
+
+## All-caller integration boundary, source review only
+
+The later [caller inventory](FERRY-CALLER-INTEGRATION-PREPARATION-2026-11-28.md) maps the actual three shared crossing
+factories, separate resident/crew/player shore movers, manual input and deferred retirement gaps. The external
+fixed60Hz Thuan prototype has not been integrated into those real callers. Town simulation moves/carries bodies at
+fixed ticks, while current avatars animate once per render from damped net displacement; that cannot stand in for
+accepted self-distance/native-history rows. A future optional bridge must consume each owned tick exactly once,
+exclude passive support carry and preserve ordinary no-hook math. One static straight action cannot accept manual
+interruptions, moving supports, other bodies or the whole ferry. No source implementation or new run came from this
+inventory. The current first-swing failure and stationary preparation gate remain recorded in the continuation.

@@ -1,0 +1,15 @@
+{
+  "session": 34110,
+  "exitCode": 0,
+  "variant": "control",
+  "inputPinsStable": true,
+  "frames": 570,
+  "coreSha256": "8f7cdf21b2ef8f4381fb2e6cd9590346f2735d58f33a90451cf6eb46ea8b770a",
+  "rng": {
+    "generator": "Park-Miller seed7; natural lively constructor and initial clock unchanged",
+    "draws": 785,
+    "sequenceSha256": "65c5cf6914550e5bfbc4bca1a5277fb9e4ccd61360ae6fd74fffbaa160974783"
+  },
+  "loadedURLs": 193,
+  "console": "/tmp/can-terminal-bias-owner-r1/control-console.log"
+}

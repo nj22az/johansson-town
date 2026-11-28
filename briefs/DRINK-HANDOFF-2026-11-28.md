@@ -9,8 +9,22 @@ unchanged **9/9** keyed-can, **11/11** handoff and **4/4** grip suites, but the 
 official report clears no tuple and worsens the actual release edge. Final shared-source compatibility, full audit
 and actual moving review remain required.
 Here and in the historical records below, “actual-caller” names that emulated post-animator fitting order. Those audit
-recordings do not execute `createAvatarActor`/`updateAvatarActor`; the genuine normal actor-module oracle is still
-pending source/observer review and execution. Its results must not be inferred from the emulation's matching hashes.
+recordings do not execute `createAvatarActor`/`updateAvatarActor`. A separate genuine normal actor oracle has now run
+on one unchanged-product Johansson opened-can action; its exact observer-neutrality result is described below and in
+`docs/qa/drink-can-actor-diagnostic-2026-11-28/`. It does not turn the earlier emulation into an executed actor oracle.
+
+The newer **selected incremental release fix** is explicit `CANKEYS` source `1f440a2a…fe45d6f`, with isolated native
+motion `ed4f734f…afe534c`. It passes the unchanged **9/9 can, 11/11 handoff and 4/4 grip** suites. Its official two-move
+report removes Johansson's reported late hand-start criterion in both can actions, while the eight body/check FAIL
+tuples and three fixed-baseline additions remain. The lead selected this measured improvement for further full
+principles, current-actor and visual review; it is **not promoted to the live/shared product**. The unrelated head-pitch
+pilot remains rejected. Product generator/motion stay `0dd9d2db…cb59da2` / `73945f0b…ecf1e59` and the baseline is unchanged.
+The subsequent exact-neutral actual-actor window identifies the common first-pull hand step: terminal contact tends
+to zero, but its unweighted discretionary elbow bias leaves a finite arm/wrist pose until the exact-zero branch skips
+it. Runtime `7936aa29…5f308` now makes only that terminal bias contact-owned. The lead selected it as incremental work
+on `1f440/ed4f` after an actual actor A/B and 24 unchanged focused cases. All 173 chronological full-contact poses
+are measured bit-identical; the target impulse clears. A different Johansson opened hand-step criterion remains,
+and the scoped fixed audit is still **+3/−6**. Product source/native data remain unchanged; this is not live promotion.
 The latest complete eight-case diagnostic passes every post-warm keyed-can entry, replay, contact and expiry frame,
 while retaining Vy's inherited startup-seat failure. Earlier results do not sign off subsequent source changes.
 
@@ -418,3 +432,110 @@ The next step is bounded source/data diagnosis of the unmodified actual actor at
 plus Vy's pocket arc. Existing four-way/retained stage data comes first. Any new actual-actor observer/replay requires
 an exact small source-pinned protocol reviewed by the lead before execution. Head FK choreography, native keys,
 solver/filter behavior, thresholds and baseline stay unchanged; no further candidate bake is authorized by this record.
+
+The subsequent genuine actor diagnostic executes the normal `createAvatarActor`/`updateAvatarActor` on Johansson's
+opened can, with its original lively constructor and default random initial time **1.2221629038556305**. The raw and
+passively observed runs match their entire **438-frame, 7,896,625-byte core JSON** and all **782 RNG values**, with
+**1,390 exact neutrality gates** and 193 loaded source URLs. All 194 raw source files also match Git
+`011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17`. The immutable diagnostic is retained at
+`docs/qa/drink-can-actor-diagnostic-2026-11-28/`. Observers copy existing locals/cached matrices without updating them;
+offline FK respects the manually composed can socket. This is the unchanged `73945` product, not the selected new asset.
+
+That actual caller excludes an adapter/fitter cause for the measured late release: full keyed ownership is active,
+the cached-source layer is bypassed, both pole choices remain zero/ease one, no reach clamp occurs, and the real fitter
+does not run in the keyed window. The first terminal reach changes the parent arm; restoring the original physical can
+orientation then introduces the main local wrist counter-rotation before twist. The current target contract is
+**final rim departure ≈ (1 − on²) × authored departure**, independently validated in 3D. It is retained, not treated as a
+weight bug. The official can-release source compresses a large lateral/tilt breakdown into four game frames while
+contact remains high; this identifies the next authored source owner. The head/body FK choreography is preserved.
+
+The lead then authorized one normal isolated bake of the explicit `CANKEYS` proposal: the existing nominal **8.62 s**
+pose becomes **76°, away .025k, side −.025k**, and a new **8.70 s** pass-through is **64°, away .035k, side −.035k**.
+The 8.57/8.82/8.96 poses, head/body/FK, cues, events and duration remain literal. The new nominal 8.7 value also adds a
+near-duplicate same-frame right-pole settling visit beside 8.700000000000001. That dependency is retained explicitly;
+the native pair cannot isolate target editing from this extra history entry. Direct saved-curve extraction confirms
+the right-pole channels change through raw **8.133–9.433 s**, despite unchanged key counts, while left-pole/left-IK
+channels are exact. Native joint changes are measured only in the right arm and extend **8.2–9.167 s**; no claim of
+interval containment or parameter-only native equivalence is made. Head, neck, torso and left-arm native tracks are exact.
+
+The selected candidate passes all 24 unchanged focused cases. Its official report keeps the same **42 statuses / eight
+FAIL tuples / scoped +3/−5**, but Johansson's sealed ease criteria fall **3 → 2** and opened **2 → 1**: the old late
+hand-start failures (**.523 / .574**, peak .94 rad/s) disappear. Passing hand-start ratios/peaks are not serialized by
+that report, so no new exact number is invented. Segment counts change **45 → 44 / 33 → 32**; spatial release/lowering
+strokes also merge. The remaining Johansson faults are the sealed early elbow end **.653** and the common first-pull
+hand step (**sealed 6.633 s, .651; opened 3.433 s, .666**). Vy's sealed pocket arc **.623** remains; her passing ease
+edge/step metrics worsen slightly. Sverker gains no failure criterion; the changed opened final arc remains within
+the original band at **.438**, with Johansson's at **.432**. Handoff angular-step maximum rises
+**.0560891 → .0569460 rad**, still under the unchanged .06 bound.
+
+Exact source/native/dependency/test/tool/baseline pins close successfully at
+`/workspace/johansson-checks/can-release-key-bake-r1/validation-completion.json`. The full criterion comparison and
+tradeoffs are in that directory's `native-runtime-validation/REVIEW.md`; all native ranges/stencils and direct pole
+channels are retained beside it. Source `1f440` / native `ed4f` are **selected incremental work pending full principles,
+current-actor and moving visual review**, with no live promotion, full guard or baseline change. Do not reject the
+measured release improvement merely because other failures keep the same body/check tuple. Do not claim complete
+compliance from the removed criterion or changed segmentation.
+
+The next narrow target is the common first-pull hand step. One passive **6.25–6.95 s** window on unchanged `73945`
+now reuses the closed raw control and passes all **992 exact-neutrality gates**: the full 438-frame core, all 782 RNG
+values, actual loaded URLs/order and 194 raw/evaluated identities. Its 1,733 events contain 1,727 eligible events on
+43 source frames plus six declared last-warm/first-play boundary events. The immutable diagnostic is
+`/tmp/can-production-actor-first-release-r1/`, with source SHA/window eligibility checked before causal reading.
+The compact durable copy is `docs/qa/drink-can-first-release-diagnostic-2026-11-28/`: 21 exact artifacts in 24 files,
+with all 23 checksums verified. It references the existing actor archive's exact core/source graph, preserves the
+corrected independent geometry, and explicitly supersedes the invalid normalized-vector alias subtraction.
+
+At actual raw **6.616667 s**, contact is **7.22e−32** and its geometric point demand is **2.82e−40 m**: stored aim and
+wrist target are exactly unchanged. Nonetheless the terminal pass adds the full 3.144 mm discretionary bend bias,
+**1.625528 mm** after projection, to a healthy **124.018 mm** elbow plane with **76.768 mm** reach slack. It moves the
+elbow **1.622437 mm**; retaining the physical can orientation introduces **.0101405 rad** local wrist rotation.
+At raw 6.633333 contact becomes exactly zero and that solver branch is skipped. The finite prior pose disappears:
+actual hand velocity-vector change is **.594992 rad/s**, followed by **.702055** at 6.65, while the main/soft prefix is
+only **.013274 / .195607**. The real adapter adds no right-arm pose change in all 43 frames. An inactive stage's saved
+fallback can carry this derivative; it is not a newly executed reach/restoration at 6.65. Independent saved-local
+analysis corroborates the mechanism and corrects an earlier normalized-vector alias subtraction.
+
+The lead authorized preparation of one external source candidate: an optional final `biasWeight=1` argument to
+`bring`, multiplying only its existing 3 mm term; only the terminal can call passes its existing `contact`. Target,
+point/contact weight, on² departure, world orientation, twist, search, limits and all selected generator/native data
+stay literal. This is continuous discretionary pose ownership, not an epsilon skip or global no-bias operation.
+The prepared selected-ed4 control/candidate genuine-actor A/B uses the normal seed-7 Johansson opened fixture,
+90 warm plus 480 public update frames, through expiry and a held-can tail, with no observer callbacks or matrix
+refresh. Source/protocol review precedes execution; whole-clip and full-contact history effects remain unmeasured.
+No runtime test, new bake or live promotion is claimed from this diagnosis. Early SLERP-versus-linear reach
+consistency and Vy's authored/adapted pocket flight remain independent source/data work, preserving authored
+contacts and the actual pocket endpoint.
+
+That prepared terminal-owner A/B subsequently ran once per variant on selected `ed4f`, through the real resident
+adapter, with 90 warm plus 480 ordinary updates. Both 570-frame takes close normally and all **110,498** saved-data
+gates pass: identical 785 RNG draws, 193 loaded URLs/order, source/native/protected pins, actual clocks, expiry on
+play tick 413 and strict physical bounds. At raw 6.633/6.65 the right-hand velocity-vector changes fall
+**.594992/.702055 → .013274/.195607 rad/s**. Every one of **173 exact-full-contact poses** retains bit-identical
+keyed joint rotations and physical prop matrices through history. The 342 fully keyed-owned frames include partial
+contacts and intended arm changes up to .015815 rad; these are not called identical full-contact poses.
+
+The unchanged can/handoff/grip suites then pass **9/9, 11/11, 4/4**, including twenty-four independent ownership
+pairs and strict actual-source contacts. Handoff wrist excess rises **.03877384 → .03957352 rad**, below the original
+.05 limit; angular step change remains .05694598 rad under .06. Whole/replay can steps and source joins are unchanged.
+The official unchanged two-move report has **42 statuses, eight → seven FAIL tuples, zero new tuples**: Sverker opened
+ease becomes PASS, and four discrete hand-step criteria clear across Johansson/Sverker's sealed/opened actions.
+
+One different criterion is **new**: Johansson opened handR step at reported elapsed **3.967 s**, ratio **.500** and
+change **.40 rad/s**, at the official payload's rounded precision. The report does not serialize its exact ratio or
+stroke bounds. Because the first recorded post-play pose has already advanced by 1/60, frame 238's normal raw clock
+is **7.183333 s**, not simply 3.967 + 3.2. The separate saved genuine actor stroke spans raw 7.083333–7.366667;
+its peak is unchanged .799817544 rad/s, while the corresponding velocity change rises .384625673 → .399870800.
+Its actual ratio .480891768 → .499952523 is not relabelled the official failing ratio; the official failure remains
+authoritative. Johansson opened ease is not repaired completely, and the fixed baseline remains **scoped +3/−6**.
+
+All 42 full check payloads and 21 changed numeric fields are retained in
+`/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/report.json`; the saved actor
+history/stroke precision distinction is beside it. Tradeoffs include selected-release raw 8.55 hand change
+**.461890 → .469721 rad/s** and Sverker's passing opened edge **.358 → .380**. Actual whole-clip hand/elbow maxima
+stay unchanged. The lead selects runtime `7936` on `1f440/ed4f` as incremental work, preserving every failure and
+tradeoff; no baseline update, full principles/guard, moving review or live promotion follows from these scoped passes.
+The compact exact A/B, four-command and complete criterion archive is
+`docs/qa/drink-can-terminal-owner-selected-2026-11-28/`: 41 exact artifacts in 44 files, with 43 verified checksums
+and 14 verified sibling references. Original pending statuses are preserved beside the separate root-selection receipt.
+The next external source-only preparation is same-sampled-quaternion reference FK with actual authored-rest/lip
+metadata, exact legacy/invalid-data behavior and a separate authored-versus-runtime rest-offset measurement gate.

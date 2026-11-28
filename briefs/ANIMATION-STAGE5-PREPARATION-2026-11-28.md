@@ -99,3 +99,19 @@ moving-sequence review. Preserve the existing character system, cartoon directio
 
 No opengame audit or new creatures were started. The owner must be asked before the queued opengame audit, which remains
 after animation is “truly spotless”. This preparation does not claim animation stage 5 is started or complete.
+
+## Later source review: impact and contact coverage
+
+A read-only review at `489eb48` adds three concrete gaps; it ran no audit, pose, test or renderer. Stomp's foot-only
+strike has no impact/compression owner: both current squash detectors watch falling hips, so its saved squash N/A
+does not establish compliance. HoldOn's face test measures the held pose after70 frames, not the recorded entry/exit
+jaw crossings. It also lacks both a `FISTS` entry and the matching `REACH` fist envelope despite its clutching intent;
+decide and validate the real grasp with the swept jaw path, rather than closing the fingers independently. Vy's
+KneelHug ankle-only calibration reaches its existing .35rad cap while the recorded toes remain16.6mm high. The
+multi-body penetration loop omits Vy and does not require toe contact. Prepare a coupled actual knee/ankle endpoint
+fit and real separate knee/toe support checks, preserving lengths, contact/clearance limits and eased transitions.
+
+The same saved03:05 evidence confirms HeelRock anticipation already passes Sverker, CollarTug passes Vy/Sverker,
+and Shrug fails only Sverker's timing; preserve those distinctions. Kachashi anticipation/arcs/overlap still fail all
+three bodies. Talk has left the historical thirteen-action group, leaving twelve. Current animator/audit hashes
+differ from that saved report, so these numbers remain inventory, not a fresh acceptance of integrated source.

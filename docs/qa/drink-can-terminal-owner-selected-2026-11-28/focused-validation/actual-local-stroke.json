@@ -1,0 +1,49 @@
+{
+  "status": "OFFLINE_SAVED_ACTOR_STROKE_CONTEXT_NOT_OFFICIAL_UNROUNDED_PAYLOAD",
+  "sourceSha256": "2f4a700e5c8070c2f8e1b912ad0b405273c6ead78d478abfa673c140194128f3",
+  "limits": "Pure saved velocity arrays, source movingRuns/rest/easeFrames rules; real seededactor differs from official phase0 recorder, so these ratios are not relabelled official precision. No replay/import.",
+  "rows": {
+    "control": {
+      "joint": "handR",
+      "atIndex": 328,
+      "actualRawTime": 7.183333333333325,
+      "actualGestureTime": 3.983333333333324,
+      "globalPeakSpeedRadS": 2.3478964269955176,
+      "restSpeedRadS": 0.23478964269955177,
+      "strokeIndices": [
+        322,
+        339
+      ],
+      "strokeRawTimes": [
+        7.083333333333325,
+        7.366666666666657
+      ],
+      "strokeFrames": 18,
+      "strokePeakRadS": 0.7998175444928274,
+      "deltaOmegaRadS": 0.38462567297805433,
+      "actualSavedActorStepOverStrokePeak": 0.4808917679118298,
+      "allowFromUnchangedAuditRule": 0.5
+    },
+    "candidate": {
+      "joint": "handR",
+      "atIndex": 328,
+      "actualRawTime": 7.183333333333325,
+      "actualGestureTime": 3.983333333333324,
+      "globalPeakSpeedRadS": 2.3478964269955176,
+      "restSpeedRadS": 0.23478964269955177,
+      "strokeIndices": [
+        322,
+        339
+      ],
+      "strokeRawTimes": [
+        7.083333333333325,
+        7.366666666666657
+      ],
+      "strokeFrames": 18,
+      "strokePeakRadS": 0.7998175444928274,
+      "deltaOmegaRadS": 0.39987079952328525,
+      "actualSavedActorStepOverStrokePeak": 0.49995252326810047,
+      "allowFromUnchangedAuditRule": 0.5
+    }
+  }
+}

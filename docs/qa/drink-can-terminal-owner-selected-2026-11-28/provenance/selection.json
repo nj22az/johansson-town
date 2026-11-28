@@ -1,0 +1,17 @@
+{
+  "status": "ROOT_SELECTED_INCREMENTAL_TERMINAL_OWNER_NOT_BROAD_ACCEPTANCE_OR_LIVE_PROMOTION",
+  "runtimeCandidateSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+  "generatorSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+  "motionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+  "reviewedComparisonSha256": "5060cd2c9a5bf7660b951425c5973202fb6ccd9a874c6bbc8506c71de5fdf0f2",
+  "authority": "Root task message selecting7936 after independently verifying all27usedInputs and full criterion/actualactor results.",
+  "historicalPendingStatusFilesPreserved": true,
+  "fourRemovedCriteria": true,
+  "oneNewOfficialJohanssonOpenedHandStepRetained": true,
+  "officialFailTuplesControl": 8,
+  "officialFailTuplesCandidate": 7,
+  "scopedFixedBaselineAdditions": 3,
+  "scopedFixedBaselineRemovals": 6,
+  "fullPrinciplesGuardMovingReviewStillRequired": true,
+  "liveSourceNativeAndBaselineUnchanged": true
+}

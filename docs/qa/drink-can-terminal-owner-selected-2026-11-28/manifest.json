@@ -1,0 +1,990 @@
+{
+  "schema": "johansson-qa-bundle-v1",
+  "status": "ROOT_SELECTED_INCREMENTAL_TERMINAL_OWNER_NOT_BROAD_ACCEPTANCE_OR_LIVE_PROMOTION",
+  "selectedRuntimeSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+  "selectedGeneratorSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+  "selectedNativeMotionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+  "selectedVerifySha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "fixedBaselineSha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+  "actualActor": {
+    "controlSession": 34110,
+    "candidateSession": 70552,
+    "comparatorSession": 94667,
+    "exitCodesAllZero": true,
+    "framesPerTake": 570,
+    "rngDrawsPerTake": 785,
+    "loadedUrlsPerTake": 193,
+    "passedGates": 110498,
+    "exactFullContactFrames": 173,
+    "fullKeyedOwnershipFramesIncludingPartialContact": 342,
+    "expiryPlayTick": 413,
+    "wholeClipActorScope": "Johansson standing natural opened resident only"
+  },
+  "focusedValidation": {
+    "closures": {
+      "drink-can-test": {
+        "label": "drink-can-test",
+        "session": 35086,
+        "exitCode": 0,
+        "argv": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/drink-can.test.mjs"
+        ],
+        "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+        "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.txt",
+        "logSha256": "aca7af9434cc7ac225cc9ac97a622fb0da42762f6e6c56410188c675b728069f",
+        "allInputsStable": true,
+        "integrityFailures": [],
+        "all1022CandidateSourceAndVerifyPinsChecked": true,
+        "all168DependencyPinsChecked": true,
+        "closedSelectedNativeAndActualActorGraphsChecked": true,
+        "notFullAuditGuardRenderOrPublication": true
+      },
+      "drink-handoff-test": {
+        "label": "drink-handoff-test",
+        "session": 67232,
+        "exitCode": 0,
+        "argv": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/drink-handoff.test.mjs"
+        ],
+        "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+        "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.txt",
+        "logSha256": "b4a6f1937e20dfa3db2624ebe1bc8e64c935fdff903950611dbf786bc0bb0b24",
+        "allInputsStable": true,
+        "integrityFailures": [],
+        "all1022CandidateSourceAndVerifyPinsChecked": true,
+        "all168DependencyPinsChecked": true,
+        "closedSelectedNativeAndActualActorGraphsChecked": true,
+        "notFullAuditGuardRenderOrPublication": true
+      },
+      "drink-grip-test": {
+        "label": "drink-grip-test",
+        "session": 88923,
+        "exitCode": 0,
+        "argv": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/drink-grip.test.mjs"
+        ],
+        "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+        "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.txt",
+        "logSha256": "8ad26412bbbfdc74b345809c53291a26e213c9e0b567b3f565db73f64eab599d",
+        "allInputsStable": true,
+        "integrityFailures": [],
+        "all1022CandidateSourceAndVerifyPinsChecked": true,
+        "all168DependencyPinsChecked": true,
+        "closedSelectedNativeAndActualActorGraphsChecked": true,
+        "notFullAuditGuardRenderOrPublication": true
+      },
+      "native-can-official-audit": {
+        "label": "native-can-official-audit",
+        "session": 73549,
+        "exitCode": 0,
+        "argv": [
+          "node",
+          "tools/animation-audit.mjs",
+          "--moves",
+          "DrinkCan,DrinkCanOpened",
+          "--out",
+          "output/native-can-official-audit",
+          "--quiet"
+        ],
+        "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+        "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.txt",
+        "logSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+        "allInputsStable": true,
+        "integrityFailures": [],
+        "all1022CandidateSourceAndVerifyPinsChecked": true,
+        "all168DependencyPinsChecked": true,
+        "closedSelectedNativeAndActualActorGraphsChecked": true,
+        "notFullAuditGuardRenderOrPublication": true
+      }
+    },
+    "all42PayloadPairsRetained": true,
+    "candidateTestsPass": {
+      "can": 9,
+      "handoff": 11,
+      "grip": 4
+    },
+    "closedSelectedControlReusedNotRerun": true,
+    "officialFailTuplesControl": 8,
+    "officialFailTuplesCandidate": 7,
+    "newFailTuples": [],
+    "removedCriteria": 4,
+    "newCriteria": 1,
+    "fixedScopedAdditions": 3,
+    "fixedScopedRemovals": 6,
+    "newOfficialCriterionAuthoritative": {
+      "body": "Johansson",
+      "move": "DrinkCanOpened",
+      "joint": "handR",
+      "reportedAt": 3.967,
+      "step": 0.5,
+      "by": 0.4,
+      "status": "FAIL"
+    },
+    "differentActualActorStrokeRatio": 0.499952523
+  },
+  "artifacts": [
+    {
+      "path": "provenance/actor-ab-manifest.json.gz",
+      "category": "original exact 194-file selected control/candidate graph; no duplicate graph assets",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 18557,
+      "storedSha256": "e41fb44a709e09bacd96e434d2f9d70e09dddc1714b33669345d91bb05e57d41",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/manifest.json",
+        "bytes": 156013,
+        "sha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/record-actual-actor.mjs",
+      "category": "frozen reviewed A/B harness, protocol or input pins",
+      "encoding": "exact copy",
+      "storedBytes": 9525,
+      "storedSha256": "9338e2bb41ab943827164dcf19780779dced146126ca7431db319e8a4a0abed2",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/record-actual-actor.mjs",
+        "bytes": 9525,
+        "sha256": "9338e2bb41ab943827164dcf19780779dced146126ca7431db319e8a4a0abed2"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/compare-actual-ab.py",
+      "category": "frozen reviewed A/B harness, protocol or input pins",
+      "encoding": "exact copy",
+      "storedBytes": 33787,
+      "storedSha256": "ae878a4b4b78fff40b0d37c5ccead021a1c2478644d08264c6081d78892f2582",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/compare-actual-ab.py",
+        "bytes": 33787,
+        "sha256": "ae878a4b4b78fff40b0d37c5ccead021a1c2478644d08264c6081d78892f2582"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/PROTOCOL.md",
+      "category": "frozen reviewed A/B harness, protocol or input pins",
+      "encoding": "exact copy",
+      "storedBytes": 8476,
+      "storedSha256": "144d5d2b8bd330d7cd2807923369e2879c7bb9fb41d12d5ae12ee701aff0b88f",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/PROTOCOL.md",
+        "bytes": 8476,
+        "sha256": "144d5d2b8bd330d7cd2807923369e2879c7bb9fb41d12d5ae12ee701aff0b88f"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/contact-reference.json",
+      "category": "frozen reviewed A/B harness, protocol or input pins",
+      "encoding": "exact copy",
+      "storedBytes": 791,
+      "storedSha256": "6b806a0c8177df11c716a3e584eb00769a063f649033172332f6996f48367222",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/contact-reference.json",
+        "bytes": 791,
+        "sha256": "6b806a0c8177df11c716a3e584eb00769a063f649033172332f6996f48367222"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/review-input-pins.json",
+      "category": "frozen reviewed A/B harness, protocol or input pins",
+      "encoding": "exact copy",
+      "storedBytes": 1229,
+      "storedSha256": "9150dd5dfb027eafc0bfd79ead8c92039ffb7ed1e9b079f2bcfbe202b24803ab",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/review-input-pins.json",
+        "bytes": 1229,
+        "sha256": "9150dd5dfb027eafc0bfd79ead8c92039ffb7ed1e9b079f2bcfbe202b24803ab"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "harness/review-input-pins-r2.json",
+      "category": "frozen reviewed A/B harness, protocol or input pins",
+      "encoding": "exact copy",
+      "storedBytes": 1539,
+      "storedSha256": "b82a0a189b042ed38ebd8a83b698eb3de124115c639eec0e9cb9fc5145f32c29",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/review-input-pins-r2.json",
+        "bytes": 1539,
+        "sha256": "b82a0a189b042ed38ebd8a83b698eb3de124115c639eec0e9cb9fc5145f32c29"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/runtime-7936-drink-can.js.gz",
+      "category": "exact selected runtime source; archived only, not installed by curation",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 13194,
+      "storedSha256": "3e6cd5538423958511ca68a9b5db9d10a6046b151ad44c254df098ed6f0cf02e",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/drink-can.js",
+        "bytes": 36856,
+        "sha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source/runtime-candidate.diff",
+      "category": "exact three executable changes and comment",
+      "encoding": "exact copy",
+      "storedBytes": 2871,
+      "storedSha256": "1d94a5329c18e4f0e908063dd86c369fa4d52d3f333cb7d53b1a6bdf046f6504",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/candidate.diff",
+        "bytes": 2871,
+        "sha256": "1d94a5329c18e4f0e908063dd86c369fa4d52d3f333cb7d53b1a6bdf046f6504"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/control/core.json.gz",
+      "category": "complete original 570-frame actor core and RNG",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 2023506,
+      "storedSha256": "11667d7eaa1cf9ad50d37a7eb5d5e574aaf75704e1c59c6830913afc1e130ba3",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/results/control/core.json",
+        "bytes": 10290119,
+        "sha256": "8f7cdf21b2ef8f4381fb2e6cd9590346f2735d58f33a90451cf6eb46ea8b770a"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/control/result.json.gz",
+      "category": "original actual loaded sources and result status",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 12763,
+      "storedSha256": "c20180b6d89bdb60ce2d27599c2b52da1cbad4b65102c6f9a5afc996cd5c4826",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/results/control/result.json",
+        "bytes": 66222,
+        "sha256": "6dc6ac1e5daf9451fa585ba3d7d0267bd55b021ccd2cc253a8a707bad8ef1b95"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/control/closure.json",
+      "category": "actual process session/exit/closure",
+      "encoding": "exact copy",
+      "storedBytes": 498,
+      "storedSha256": "79c3f081268654a9b15e745d436c14b9f6f90425493fd00173147abf74c5fb3f",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/control-closure.json",
+        "bytes": 498,
+        "sha256": "79c3f081268654a9b15e745d436c14b9f6f90425493fd00173147abf74c5fb3f"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/control/console.log",
+      "category": "original process console",
+      "encoding": "exact copy",
+      "storedBytes": 185,
+      "storedSha256": "c331782d6c351482680488f40c651cf2f915bb42565508db6038e2023dfec7c0",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/control-console.log",
+        "bytes": 185,
+        "sha256": "c331782d6c351482680488f40c651cf2f915bb42565508db6038e2023dfec7c0"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/candidate/core.json.gz",
+      "category": "complete original 570-frame actor core and RNG",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 2023619,
+      "storedSha256": "e70a4550a2d07b836090549b6467d4a25471033033e5708557e197b0757e7f95",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/results/candidate/core.json",
+        "bytes": 10290135,
+        "sha256": "9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/candidate/result.json.gz",
+      "category": "original actual loaded sources and result status",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 12799,
+      "storedSha256": "3454eded92b3d4d078754e776d3a8d60320e81aacc65ef89bbc130343e5ea8bf",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/results/candidate/result.json",
+        "bytes": 66224,
+        "sha256": "a5f0c262b72ec0014188b87c3755382de455ddbe9b577f346ab2113a36d11e70"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/candidate/closure.json",
+      "category": "actual process session/exit/closure",
+      "encoding": "exact copy",
+      "storedBytes": 502,
+      "storedSha256": "d1ca39e770a8ca1a2251dac71ac80122dc0ef82eeefdb37f378df377c28ce800",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/candidate-closure.json",
+        "bytes": 502,
+        "sha256": "d1ca39e770a8ca1a2251dac71ac80122dc0ef82eeefdb37f378df377c28ce800"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/candidate/console.log",
+      "category": "original process console",
+      "encoding": "exact copy",
+      "storedBytes": 187,
+      "storedSha256": "415e5763c814f43a65ef02bd52eb32a8adace2193a16735b45baca904875d989",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/candidate-console.log",
+        "bytes": 187,
+        "sha256": "415e5763c814f43a65ef02bd52eb32a8adace2193a16735b45baca904875d989"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-actor/comparison-console.log",
+      "category": "exact original evidence",
+      "encoding": "exact copy",
+      "storedBytes": 276,
+      "storedSha256": "83844129e50eae147f114be037e51c00f98530b4ab5f594eae751b13f85c4abc",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/comparison-console.log",
+        "bytes": 276,
+        "sha256": "83844129e50eae147f114be037e51c00f98530b4ab5f594eae751b13f85c4abc"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-ab/report.json.gz",
+      "category": "original saved-data A/B comparison; historical status wording retained",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 834042,
+      "storedSha256": "fe7cea8f485bfe7afbca050efa7f7a171a0c6dce6dc3318a0c3dd2703c57f304",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/offline-comparison/report.json",
+        "bytes": 13885781,
+        "sha256": "128c473c706282d7ef2b9935a82095c75b2e67f33f30cf27755669fdb85d2e9d"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-ab/details.json.gz",
+      "category": "original saved-data A/B comparison; historical status wording retained",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 3403451,
+      "storedSha256": "23b6c33aa2de9a91bd70e64f5e72205490dca46833db7b649c7f80fe8e066ed5",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/offline-comparison/details.json",
+        "bytes": 19876500,
+        "sha256": "2f4a700e5c8070c2f8e1b912ad0b405273c6ead78d478abfa673c140194128f3"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-ab/analysis-source.py",
+      "category": "original saved-data A/B comparison; historical status wording retained",
+      "encoding": "exact copy",
+      "storedBytes": 33787,
+      "storedSha256": "ae878a4b4b78fff40b0d37c5ccead021a1c2478644d08264c6081d78892f2582",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/offline-comparison/analysis-source.py",
+        "bytes": 33787,
+        "sha256": "ae878a4b4b78fff40b0d37c5ccead021a1c2478644d08264c6081d78892f2582"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "actual-ab/REVIEW.md",
+      "category": "original saved-data A/B comparison; historical status wording retained",
+      "encoding": "exact copy",
+      "storedBytes": 4015,
+      "storedSha256": "657b4e68dcc69566d2bf29fd613512a6306bfb25b8c96a79b10374480f2a4d85",
+      "original": {
+        "source": "/tmp/can-terminal-bias-owner-r1/offline-comparison/REVIEW.md",
+        "bytes": 4015,
+        "sha256": "657b4e68dcc69566d2bf29fd613512a6306bfb25b8c96a79b10374480f2a4d85"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "focused-validation/report.json.gz",
+      "category": "original full42 payload comparison or independent scope-labelled saved actor history",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 6744,
+      "storedSha256": "f41fbf7d278ccad68b72d55dfa5eba54a9d31371d5dfb45a72c500bff6e1291e",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/report.json",
+        "bytes": 81136,
+        "sha256": "5060cd2c9a5bf7660b951425c5973202fb6ccd9a874c6bbc8506c71de5fdf0f2"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "focused-validation/analysis-source.py",
+      "category": "original full42 payload comparison or independent scope-labelled saved actor history",
+      "encoding": "exact copy",
+      "storedBytes": 8793,
+      "storedSha256": "4623e501f86798a407a36c4465741db52e0cd0c0ba21f58ec3c7d43043287e11",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/analysis-source.py",
+        "bytes": 8793,
+        "sha256": "4623e501f86798a407a36c4465741db52e0cd0c0ba21f58ec3c7d43043287e11"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "focused-validation/REVIEW.md",
+      "category": "original full42 payload comparison or independent scope-labelled saved actor history",
+      "encoding": "exact copy",
+      "storedBytes": 5096,
+      "storedSha256": "f5aa81df507b6ea29c8e97fa97fd2a36bfd9adcc9395b429ca1ae6b791dbf393",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/REVIEW.md",
+        "bytes": 5096,
+        "sha256": "f5aa81df507b6ea29c8e97fa97fd2a36bfd9adcc9395b429ca1ae6b791dbf393"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "focused-validation/new-hand-step-saved-actor-history.json.gz",
+      "category": "original full42 payload comparison or independent scope-labelled saved actor history",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 32070,
+      "storedSha256": "bfe4809d8032b0aa776897feb5c8b2bbff5760c511147e0ff456a49e168100fa",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/new-hand-step-saved-actor-history.json",
+        "bytes": 170847,
+        "sha256": "3a7f080836b1d15ec691c4ec30b21bee067375e63a49c1e31119fbf5155a3234"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "focused-validation/actual-local-stroke.json",
+      "category": "original full42 payload comparison or independent scope-labelled saved actor history",
+      "encoding": "exact copy",
+      "storedBytes": 1638,
+      "storedSha256": "4c22c9e0f4c7a248c97656b5b60c894ca9e9b161db7da3435bbc83e6484f75b3",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/actual-local-stroke.json",
+        "bytes": 1638,
+        "sha256": "4c22c9e0f4c7a248c97656b5b60c894ca9e9b161db7da3435bbc83e6484f75b3"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "focused-validation/candidate-animation-audit.json.gz",
+      "category": "complete new official two-move report; no regeneration",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 3116,
+      "storedSha256": "0e760770c9ae2f5282391d1601fad15ed1858c8303e06623fd1a1319fd4c7904",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+        "bytes": 21625,
+        "sha256": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/validation-preflight.json.gz",
+      "category": "original isolated source/native/dependency input inventory",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 51136,
+      "storedSha256": "c9123ef176dc6209f199f10134387b95658c168c377be71276a40fd0dfab64fb",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/preflight.json",
+        "bytes": 110128,
+        "sha256": "fc8c10fb39000b941fee4fadf7ed37f1dda8d938c9ba7c55008aa06d7b8cf6b6"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/validation-completion.json",
+      "category": "original four-command closure; historical pending status retained",
+      "encoding": "exact copy",
+      "storedBytes": 4561,
+      "storedSha256": "95bdac3afa8a27b741366550f49860ccb683262c34d9bb7d8e9acf22bbd772f2",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/validation-completion.json",
+        "bytes": 4561,
+        "sha256": "95bdac3afa8a27b741366550f49860ccb683262c34d9bb7d8e9acf22bbd772f2"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/selection.json",
+      "category": "later root incremental-selection receipt",
+      "encoding": "exact copy",
+      "storedBytes": 987,
+      "storedSha256": "5dc64cb51b4f523703c07fb8922701ec0854db25e2dde97ab19a4ddc37408161",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/selection.json",
+        "bytes": 987,
+        "sha256": "5dc64cb51b4f523703c07fb8922701ec0854db25e2dde97ab19a4ddc37408161"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "provenance/dependency-manifest.json.gz",
+      "category": "original168-dependency inventory; packages not duplicated",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedBytes": 9249,
+      "storedSha256": "760f3e2698ddd979ed06f22bf094cb0e6e0a85a28a40e483612b71523bc04230",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/dependencies/manifest.json",
+        "bytes": 32685,
+        "sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-drink-can-test.txt",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 2091,
+      "storedSha256": "aca7af9434cc7ac225cc9ac97a622fb0da42762f6e6c56410188c675b728069f",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.txt",
+        "bytes": 2091,
+        "sha256": "aca7af9434cc7ac225cc9ac97a622fb0da42762f6e6c56410188c675b728069f"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-drink-can-test.status.json",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 708,
+      "storedSha256": "7c360584cc2c28437ba49925f6014eea8ec985d58d46030b61f28fbc508b0681",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.status.json",
+        "bytes": 708,
+        "sha256": "7c360584cc2c28437ba49925f6014eea8ec985d58d46030b61f28fbc508b0681"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-drink-handoff-test.txt",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 2232,
+      "storedSha256": "b4a6f1937e20dfa3db2624ebe1bc8e64c935fdff903950611dbf786bc0bb0b24",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.txt",
+        "bytes": 2232,
+        "sha256": "b4a6f1937e20dfa3db2624ebe1bc8e64c935fdff903950611dbf786bc0bb0b24"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-drink-handoff-test.status.json",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 720,
+      "storedSha256": "528e85a98cdbb68c1442ab09bd0c98b45c0454b18cef981a040e1f8cb3b2bbd2",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.status.json",
+        "bytes": 720,
+        "sha256": "528e85a98cdbb68c1442ab09bd0c98b45c0454b18cef981a040e1f8cb3b2bbd2"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-drink-grip-test.txt",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 532,
+      "storedSha256": "8ad26412bbbfdc74b345809c53291a26e213c9e0b567b3f565db73f64eab599d",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.txt",
+        "bytes": 532,
+        "sha256": "8ad26412bbbfdc74b345809c53291a26e213c9e0b567b3f565db73f64eab599d"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-drink-grip-test.status.json",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 711,
+      "storedSha256": "a870c4199ac6f451b374f01c8e4fdb0ec79ba56d3cffb5878d6c558c6d3c8adf",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.status.json",
+        "bytes": 711,
+        "sha256": "a870c4199ac6f451b374f01c8e4fdb0ec79ba56d3cffb5878d6c558c6d3c8adf"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-native-can-official-audit.txt",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 605,
+      "storedSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.txt",
+        "bytes": 605,
+        "sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/candidate-native-can-official-audit.status.json",
+      "category": "exact unchanged command console/status with actual session and exit",
+      "encoding": "exact copy",
+      "storedBytes": 803,
+      "storedSha256": "1ac394ffeb7baf47075c72b7f1fa338b94040d68cfbb1c5c0b05550f99aba1c4",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.status.json",
+        "bytes": 803,
+        "sha256": "1ac394ffeb7baf47075c72b7f1fa338b94040d68cfbb1c5c0b05550f99aba1c4"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "commands/validation-comparison.txt",
+      "category": "original read-only report extraction console",
+      "encoding": "exact copy",
+      "storedBytes": 12189,
+      "storedSha256": "aa236b300f0a6ccc6fba8658380bf3c4f7ec341b10618837ed7609ed9ee901c5",
+      "original": {
+        "source": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/validation-comparison.txt",
+        "bytes": 12189,
+        "sha256": "aa236b300f0a6ccc6fba8658380bf3c4f7ec341b10618837ed7609ed9ee901c5"
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    }
+  ],
+  "sharedReferences": [
+    {
+      "path": "../drink-can-actor-diagnostic-2026-11-28/provenance/source-graph-manifest.json",
+      "category": "old raw/evaluated194-file source graph; external full graph paths and six module archives in sibling",
+      "storedSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+      "storedBytes": 143774,
+      "decodedSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+      "decodedBytes": 143774,
+      "originalSource": null,
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-actor-diagnostic-2026-11-28/sources/raw/src/avatars/drink-can.js.gz",
+      "category": "unchanged control runtime source",
+      "storedSha256": "29df5acedf01caabc639c80bf11df9f1900f1fe80cddc1090261fabf59d51891",
+      "storedBytes": 13108,
+      "decodedSha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159",
+      "decodedBytes": 36702,
+      "originalSource": "/tmp/can-terminal-bias-owner-r1/sources/control/src/avatars/drink-can.js",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/source/selected-1f440-drink-can.py.gz",
+      "category": "selected authored generator reused unchanged",
+      "storedSha256": "cc34cd073fde1c45afaa707e2a3f490aac7c0cbefb2ec9d5339afd35b2aa0661",
+      "storedBytes": 22919,
+      "decodedSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+      "decodedBytes": 71096,
+      "originalSource": null,
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "category": "selected native motion reused unchanged",
+      "storedSha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "storedBytes": 38775,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "decodedBytes": 161390,
+      "originalSource": "/tmp/can-terminal-bias-owner-r1/sources/control/src/avatars/motions/drink-can.js",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "category": "selected verify data reused unchanged",
+      "storedSha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "storedBytes": 23684,
+      "decodedSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "decodedBytes": 85533,
+      "originalSource": null,
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/focused-validation/selected-candidate-animation-audit.json",
+      "category": "exact reused selected-control official report",
+      "storedSha256": "b2b652ce6e1b964d6abe0f7daccbc389218d33a74518329ca8bdba9123b9f88d",
+      "storedBytes": 22227,
+      "decodedSha256": "b2b652ce6e1b964d6abe0f7daccbc389218d33a74518329ca8bdba9123b9f88d",
+      "decodedBytes": 22227,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-drink-can-test.txt",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "c324c37a1bc733bb5fa537bfb071d394c1f2fd87dd55075a432b69bab594ee45",
+      "storedBytes": 2089,
+      "decodedSha256": "c324c37a1bc733bb5fa537bfb071d394c1f2fd87dd55075a432b69bab594ee45",
+      "decodedBytes": 2089,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-can-test.txt",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-drink-can-test.status.json",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "ce94e4f71b18606d684aa42179237f8f092b3da1352129230f6b912f501fb34b",
+      "storedBytes": 317,
+      "decodedSha256": "ce94e4f71b18606d684aa42179237f8f092b3da1352129230f6b912f501fb34b",
+      "decodedBytes": 317,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-can-test.status.json",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-drink-handoff-test.txt",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "a24a10f8d62cb91b6d7c8893607a05c2e6c2779340edb8ded057977667457b20",
+      "storedBytes": 2232,
+      "decodedSha256": "a24a10f8d62cb91b6d7c8893607a05c2e6c2779340edb8ded057977667457b20",
+      "decodedBytes": 2232,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-handoff-test.txt",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-drink-handoff-test.status.json",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "c3c1863bb85fe64cea5acba1341f008a06a9da83a33b1c40aace49280ad6a3bc",
+      "storedBytes": 325,
+      "decodedSha256": "c3c1863bb85fe64cea5acba1341f008a06a9da83a33b1c40aace49280ad6a3bc",
+      "decodedBytes": 325,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-handoff-test.status.json",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-drink-grip-test.txt",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "6a4850752d050affe357ab334af766148e38d40898c100a0d854b90266ae5f1b",
+      "storedBytes": 533,
+      "decodedSha256": "6a4850752d050affe357ab334af766148e38d40898c100a0d854b90266ae5f1b",
+      "decodedBytes": 533,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-grip-test.txt",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-drink-grip-test.status.json",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "9cef55c901182dfb158aa9f08db16ccf99f7d19adf4edfca48e67851a906be05",
+      "storedBytes": 319,
+      "decodedSha256": "9cef55c901182dfb158aa9f08db16ccf99f7d19adf4edfca48e67851a906be05",
+      "decodedBytes": 319,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-grip-test.status.json",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-native-can-official-audit.txt",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "storedBytes": 605,
+      "decodedSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "decodedBytes": 605,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-native-can-official-audit.txt",
+      "verifiedStoredOrDecodedIdentity": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/commands/candidate-native-can-official-audit.status.json",
+      "category": "exact reused selected-control command evidence",
+      "storedSha256": "45191c755a9dd1a12867b5b3a67248d429f329f08310674ecbc95b270ec35d3f",
+      "storedBytes": 401,
+      "decodedSha256": "45191c755a9dd1a12867b5b3a67248d429f329f08310674ecbc95b270ec35d3f",
+      "decodedBytes": 401,
+      "originalSource": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-native-can-official-audit.status.json",
+      "verifiedStoredOrDecodedIdentity": true
+    }
+  ],
+  "historicalStatusesPreservedUnmodified": true,
+  "verification": {
+    "allCopiedOrDecodedBytesExact": true,
+    "allOriginalInputsStable": true,
+    "sharedReferencesStable": true,
+    "analysisOrProductScriptsExecutedDuringCuration": false,
+    "noReplayTestAuditBakeRenderBuildSourceBaselineOrStaging": true
+  },
+  "inputPinsBeforeAndAfter": {
+    "/tmp/can-terminal-bias-owner-r1/manifest.json": {
+      "sha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c",
+      "bytes": 156013
+    },
+    "/tmp/can-terminal-bias-owner-r1/record-actual-actor.mjs": {
+      "sha256": "9338e2bb41ab943827164dcf19780779dced146126ca7431db319e8a4a0abed2",
+      "bytes": 9525
+    },
+    "/tmp/can-terminal-bias-owner-r1/compare-actual-ab.py": {
+      "sha256": "ae878a4b4b78fff40b0d37c5ccead021a1c2478644d08264c6081d78892f2582",
+      "bytes": 33787
+    },
+    "/tmp/can-terminal-bias-owner-r1/PROTOCOL.md": {
+      "sha256": "144d5d2b8bd330d7cd2807923369e2879c7bb9fb41d12d5ae12ee701aff0b88f",
+      "bytes": 8476
+    },
+    "/tmp/can-terminal-bias-owner-r1/contact-reference.json": {
+      "sha256": "6b806a0c8177df11c716a3e584eb00769a063f649033172332f6996f48367222",
+      "bytes": 791
+    },
+    "/tmp/can-terminal-bias-owner-r1/review-input-pins.json": {
+      "sha256": "9150dd5dfb027eafc0bfd79ead8c92039ffb7ed1e9b079f2bcfbe202b24803ab",
+      "bytes": 1229
+    },
+    "/tmp/can-terminal-bias-owner-r1/review-input-pins-r2.json": {
+      "sha256": "b82a0a189b042ed38ebd8a83b698eb3de124115c639eec0e9cb9fc5145f32c29",
+      "bytes": 1539
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/drink-can.js": {
+      "sha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+      "bytes": 36856
+    },
+    "/tmp/can-terminal-bias-owner-r1/candidate.diff": {
+      "sha256": "1d94a5329c18e4f0e908063dd86c369fa4d52d3f333cb7d53b1a6bdf046f6504",
+      "bytes": 2871
+    },
+    "/tmp/can-terminal-bias-owner-r1/results/control/core.json": {
+      "sha256": "8f7cdf21b2ef8f4381fb2e6cd9590346f2735d58f33a90451cf6eb46ea8b770a",
+      "bytes": 10290119
+    },
+    "/tmp/can-terminal-bias-owner-r1/results/control/result.json": {
+      "sha256": "6dc6ac1e5daf9451fa585ba3d7d0267bd55b021ccd2cc253a8a707bad8ef1b95",
+      "bytes": 66222
+    },
+    "/tmp/can-terminal-bias-owner-r1/control-closure.json": {
+      "sha256": "79c3f081268654a9b15e745d436c14b9f6f90425493fd00173147abf74c5fb3f",
+      "bytes": 498
+    },
+    "/tmp/can-terminal-bias-owner-r1/control-console.log": {
+      "sha256": "c331782d6c351482680488f40c651cf2f915bb42565508db6038e2023dfec7c0",
+      "bytes": 185
+    },
+    "/tmp/can-terminal-bias-owner-r1/results/candidate/core.json": {
+      "sha256": "9dd5a22bdd31b25d879f95b75ddf910503a6edf1e47e21729f5dc43de9e0dcd1",
+      "bytes": 10290135
+    },
+    "/tmp/can-terminal-bias-owner-r1/results/candidate/result.json": {
+      "sha256": "a5f0c262b72ec0014188b87c3755382de455ddbe9b577f346ab2113a36d11e70",
+      "bytes": 66224
+    },
+    "/tmp/can-terminal-bias-owner-r1/candidate-closure.json": {
+      "sha256": "d1ca39e770a8ca1a2251dac71ac80122dc0ef82eeefdb37f378df377c28ce800",
+      "bytes": 502
+    },
+    "/tmp/can-terminal-bias-owner-r1/candidate-console.log": {
+      "sha256": "415e5763c814f43a65ef02bd52eb32a8adace2193a16735b45baca904875d989",
+      "bytes": 187
+    },
+    "/tmp/can-terminal-bias-owner-r1/comparison-console.log": {
+      "sha256": "83844129e50eae147f114be037e51c00f98530b4ab5f594eae751b13f85c4abc",
+      "bytes": 276
+    },
+    "/tmp/can-terminal-bias-owner-r1/offline-comparison/report.json": {
+      "sha256": "128c473c706282d7ef2b9935a82095c75b2e67f33f30cf27755669fdb85d2e9d",
+      "bytes": 13885781
+    },
+    "/tmp/can-terminal-bias-owner-r1/offline-comparison/details.json": {
+      "sha256": "2f4a700e5c8070c2f8e1b912ad0b405273c6ead78d478abfa673c140194128f3",
+      "bytes": 19876500
+    },
+    "/tmp/can-terminal-bias-owner-r1/offline-comparison/analysis-source.py": {
+      "sha256": "ae878a4b4b78fff40b0d37c5ccead021a1c2478644d08264c6081d78892f2582",
+      "bytes": 33787
+    },
+    "/tmp/can-terminal-bias-owner-r1/offline-comparison/REVIEW.md": {
+      "sha256": "657b4e68dcc69566d2bf29fd613512a6306bfb25b8c96a79b10374480f2a4d85",
+      "bytes": 4015
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/report.json": {
+      "sha256": "5060cd2c9a5bf7660b951425c5973202fb6ccd9a874c6bbc8506c71de5fdf0f2",
+      "bytes": 81136
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/analysis-source.py": {
+      "sha256": "4623e501f86798a407a36c4465741db52e0cd0c0ba21f58ec3c7d43043287e11",
+      "bytes": 8793
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/REVIEW.md": {
+      "sha256": "f5aa81df507b6ea29c8e97fa97fd2a36bfd9adcc9395b429ca1ae6b791dbf393",
+      "bytes": 5096
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/new-hand-step-saved-actor-history.json": {
+      "sha256": "3a7f080836b1d15ec691c4ec30b21bee067375e63a49c1e31119fbf5155a3234",
+      "bytes": 170847
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/actual-local-stroke.json": {
+      "sha256": "4c22c9e0f4c7a248c97656b5b60c894ca9e9b161db7da3435bbc83e6484f75b3",
+      "bytes": 1638
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json": {
+      "sha256": "d95fd75646db89379d508af45aafef3329ea9707a604171523f7b61b8d2f35ba",
+      "bytes": 21625
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/preflight.json": {
+      "sha256": "fc8c10fb39000b941fee4fadf7ed37f1dda8d938c9ba7c55008aa06d7b8cf6b6",
+      "bytes": 110128
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/validation-completion.json": {
+      "sha256": "95bdac3afa8a27b741366550f49860ccb683262c34d9bb7d8e9acf22bbd772f2",
+      "bytes": 4561
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/selection.json": {
+      "sha256": "5dc64cb51b4f523703c07fb8922701ec0854db25e2dde97ab19a4ddc37408161",
+      "bytes": 987
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/dependencies/manifest.json": {
+      "sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+      "bytes": 32685
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.txt": {
+      "sha256": "aca7af9434cc7ac225cc9ac97a622fb0da42762f6e6c56410188c675b728069f",
+      "bytes": 2091
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.status.json": {
+      "sha256": "7c360584cc2c28437ba49925f6014eea8ec985d58d46030b61f28fbc508b0681",
+      "bytes": 708
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.txt": {
+      "sha256": "b4a6f1937e20dfa3db2624ebe1bc8e64c935fdff903950611dbf786bc0bb0b24",
+      "bytes": 2232
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-handoff-test.status.json": {
+      "sha256": "528e85a98cdbb68c1442ab09bd0c98b45c0454b18cef981a040e1f8cb3b2bbd2",
+      "bytes": 720
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.txt": {
+      "sha256": "8ad26412bbbfdc74b345809c53291a26e213c9e0b567b3f565db73f64eab599d",
+      "bytes": 532
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-grip-test.status.json": {
+      "sha256": "a870c4199ac6f451b374f01c8e4fdb0ec79ba56d3cffb5878d6c558c6d3c8adf",
+      "bytes": 711
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.txt": {
+      "sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "bytes": 605
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.status.json": {
+      "sha256": "1ac394ffeb7baf47075c72b7f1fa338b94040d68cfbb1c5c0b05550f99aba1c4",
+      "bytes": 803
+    },
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/validation-comparison.txt": {
+      "sha256": "aa236b300f0a6ccc6fba8658380bf3c4f7ec341b10618837ed7609ed9ee901c5",
+      "bytes": 12189
+    }
+  },
+  "limits": [
+    "Incremental selection is not whole-motion, full-audit, rendered or live acceptance.",
+    "Official rounded new failing criterion is not replaced by a distinct actor ratio.",
+    "Old raw graph and selected native assets are referenced, not duplicated."
+  ]
+}

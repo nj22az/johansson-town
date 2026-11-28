@@ -1,0 +1,23 @@
+{
+  "label": "native-can-official-audit",
+  "session": 73549,
+  "exitCode": 0,
+  "argv": [
+    "node",
+    "tools/animation-audit.mjs",
+    "--moves",
+    "DrinkCan,DrinkCanOpened",
+    "--out",
+    "output/native-can-official-audit",
+    "--quiet"
+  ],
+  "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+  "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-native-can-official-audit.txt",
+  "logSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+  "allInputsStable": true,
+  "integrityFailures": [],
+  "all1022CandidateSourceAndVerifyPinsChecked": true,
+  "all168DependencyPinsChecked": true,
+  "closedSelectedNativeAndActualActorGraphsChecked": true,
+  "notFullAuditGuardRenderOrPublication": true
+}

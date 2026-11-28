@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_SOURCE_SYNTAX_AND_IDENTITY_PASS_NO_REPLAY",
+  "files": {
+    "manifest.json": {
+      "bytes": 156013,
+      "sha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c"
+    },
+    "candidate.diff": {
+      "bytes": 2871,
+      "sha256": "1d94a5329c18e4f0e908063dd86c369fa4d52d3f333cb7d53b1a6bdf046f6504"
+    },
+    "record-actual-actor.mjs": {
+      "bytes": 9525,
+      "sha256": "9338e2bb41ab943827164dcf19780779dced146126ca7431db319e8a4a0abed2"
+    },
+    "compare-actual-ab.py": {
+      "bytes": 32455,
+      "sha256": "52dfda02f594fb9f5ee359e9fb27fabde22a1bd937c54d9cda5e8141ee625db4"
+    },
+    "contact-reference.json": {
+      "bytes": 791,
+      "sha256": "6b806a0c8177df11c716a3e584eb00769a063f649033172332f6996f48367222"
+    },
+    "PROTOCOL.md": {
+      "bytes": 8476,
+      "sha256": "144d5d2b8bd330d7cd2807923369e2879c7bb9fb41d12d5ae12ee701aff0b88f"
+    }
+  },
+  "graphFilesPerVariant": 194,
+  "literalImportEdges": 487,
+  "candidateRuntimeSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+  "selectedMotionSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+  "noActorReplayTestAuditBlenderOrProductSourceChange": true
+}

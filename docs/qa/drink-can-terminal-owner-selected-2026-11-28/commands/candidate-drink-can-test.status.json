@@ -1,0 +1,20 @@
+{
+  "label": "drink-can-test",
+  "session": 35086,
+  "exitCode": 0,
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/drink-can.test.mjs"
+  ],
+  "cwd": "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town",
+  "log": "/workspace/johansson-checks/can-terminal-bias-owner-r1/logs/candidate-drink-can-test.txt",
+  "logSha256": "aca7af9434cc7ac225cc9ac97a622fb0da42762f6e6c56410188c675b728069f",
+  "allInputsStable": true,
+  "integrityFailures": [],
+  "all1022CandidateSourceAndVerifyPinsChecked": true,
+  "all168DependencyPinsChecked": true,
+  "closedSelectedNativeAndActualActorGraphsChecked": true,
+  "notFullAuditGuardRenderOrPublication": true
+}

@@ -1,0 +1,614 @@
+{
+  "report": "/workspace/johansson-checks/can-terminal-bias-owner-r1/native-runtime-validation/report.json",
+  "sourceStable": true,
+  "roles": {
+    "control": {
+      "fails": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Vy"
+        ]
+      ],
+      "failCount": 8,
+      "fixedAdditions": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ]
+      ],
+      "scopedRemovals": [
+        [
+          "DrinkCan",
+          "ease",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Vy"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Vy"
+        ]
+      ]
+    },
+    "candidate": {
+      "fails": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "overlap",
+          "Vy"
+        ]
+      ],
+      "failCount": 7,
+      "fixedAdditions": [
+        [
+          "DrinkCan",
+          "arcs",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ]
+      ],
+      "scopedRemovals": [
+        [
+          "DrinkCan",
+          "ease",
+          "Vy"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Johansson"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Sverker"
+        ],
+        [
+          "DrinkCan",
+          "overlap",
+          "Vy"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        [
+          "DrinkCanOpened",
+          "ease",
+          "Vy"
+        ]
+      ]
+    }
+  },
+  "tupleChanges": {
+    "newFailTuples": [],
+    "removedFailTuples": [
+      [
+        "DrinkCanOpened",
+        "ease",
+        "Sverker"
+      ]
+    ]
+  },
+  "criterionChanges": {
+    "removed": [
+      {
+        "tuple": [
+          "DrinkCan",
+          "ease",
+          "Johansson"
+        ],
+        "identity": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 6.633
+        },
+        "payload": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 6.633,
+          "step": 0.651,
+          "by": 0.69
+        }
+      },
+      {
+        "tuple": [
+          "DrinkCan",
+          "ease",
+          "Sverker"
+        ],
+        "identity": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 4.483
+        },
+        "payload": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 4.483,
+          "step": 0.73,
+          "by": 0.74
+        }
+      },
+      {
+        "tuple": [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ],
+        "identity": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 3.433
+        },
+        "payload": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 3.433,
+          "step": 0.666,
+          "by": 0.71
+        }
+      },
+      {
+        "tuple": [
+          "DrinkCanOpened",
+          "ease",
+          "Sverker"
+        ],
+        "identity": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 1.283
+        },
+        "payload": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 1.283,
+          "step": 0.73,
+          "by": 0.74
+        }
+      }
+    ],
+    "new": [
+      {
+        "tuple": [
+          "DrinkCanOpened",
+          "ease",
+          "Johansson"
+        ],
+        "identity": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 3.967
+        },
+        "payload": {
+          "joint": "handR",
+          "kind": "steps",
+          "at": 3.967,
+          "step": 0.5,
+          "by": 0.4
+        }
+      }
+    ],
+    "retained": [
+      {
+        "control": {
+          "tuple": [
+            "DrinkCan",
+            "arcs",
+            "Vy"
+          ],
+          "identity": {
+            "from": 1.933,
+            "to": 2.367
+          },
+          "payload": {
+            "from": 1.933,
+            "to": 2.367,
+            "chord": 0.2,
+            "deviation": 0.623,
+            "path": 0.341,
+            "ok": false
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCan",
+            "arcs",
+            "Vy"
+          ],
+          "identity": {
+            "from": 1.933,
+            "to": 2.367
+          },
+          "payload": {
+            "from": 1.933,
+            "to": 2.367,
+            "chord": 0.2,
+            "deviation": 0.623,
+            "path": 0.341,
+            "ok": false
+          }
+        },
+        "metricsChanged": false
+      },
+      {
+        "control": {
+          "tuple": [
+            "DrinkCan",
+            "ease",
+            "Johansson"
+          ],
+          "identity": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783
+          },
+          "payload": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783,
+            "startSpeed": 0.002,
+            "endSpeed": 0.653,
+            "peak": 1.82
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCan",
+            "ease",
+            "Johansson"
+          ],
+          "identity": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783
+          },
+          "payload": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783,
+            "startSpeed": 0.002,
+            "endSpeed": 0.653,
+            "peak": 1.82
+          }
+        },
+        "metricsChanged": false
+      },
+      {
+        "control": {
+          "tuple": [
+            "DrinkCan",
+            "ease",
+            "Sverker"
+          ],
+          "identity": {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8
+          },
+          "payload": {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.682,
+            "by": 1.32
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCan",
+            "ease",
+            "Sverker"
+          ],
+          "identity": {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8
+          },
+          "payload": {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.682,
+            "by": 1.32
+          }
+        },
+        "metricsChanged": false
+      },
+      {
+        "control": {
+          "tuple": [
+            "DrinkCan",
+            "ease",
+            "Sverker"
+          ],
+          "identity": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783
+          },
+          "payload": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.087,
+            "endSpeed": 0.524,
+            "peak": 1.94
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCan",
+            "ease",
+            "Sverker"
+          ],
+          "identity": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783
+          },
+          "payload": {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.087,
+            "endSpeed": 0.524,
+            "peak": 1.94
+          }
+        },
+        "metricsChanged": false
+      },
+      {
+        "control": {
+          "tuple": [
+            "DrinkCanOpened",
+            "overlap",
+            "Johansson"
+          ],
+          "identity": {
+            "from": "primary",
+            "to": "secondary"
+          },
+          "payload": {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCanOpened",
+            "overlap",
+            "Johansson"
+          ],
+          "identity": {
+            "from": "primary",
+            "to": "secondary"
+          },
+          "payload": {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        },
+        "metricsChanged": false
+      },
+      {
+        "control": {
+          "tuple": [
+            "DrinkCanOpened",
+            "overlap",
+            "Sverker"
+          ],
+          "identity": {
+            "from": "primary",
+            "to": "secondary"
+          },
+          "payload": {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCanOpened",
+            "overlap",
+            "Sverker"
+          ],
+          "identity": {
+            "from": "primary",
+            "to": "secondary"
+          },
+          "payload": {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        },
+        "metricsChanged": false
+      },
+      {
+        "control": {
+          "tuple": [
+            "DrinkCanOpened",
+            "overlap",
+            "Vy"
+          ],
+          "identity": {
+            "from": "primary",
+            "to": "secondary"
+          },
+          "payload": {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        },
+        "candidate": {
+          "tuple": [
+            "DrinkCanOpened",
+            "overlap",
+            "Vy"
+          ],
+          "identity": {
+            "from": "primary",
+            "to": "secondary"
+          },
+          "payload": {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        },
+        "metricsChanged": false
+      }
+    ]
+  }
+}

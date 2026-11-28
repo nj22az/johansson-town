@@ -1,0 +1,29 @@
+Nils Johansson: rim 0.0 mm off over 174 frames, put right by 6.5 (lip) and 11.1 mm (ring)
+Vy: rim 0.0 mm off over 174 frames, put right by 4.6 (lip) and 8.1 mm (ring)
+Sverker: rim 0.0 mm off over 174 frames, put right by 6.2 (lip) and 10.8 mm (ring)
+Thao: rim 0.0 mm off over 174 frames, put right by 6.1 (lip) and 10.5 mm (ring)
+Thuan: rim 0.0 mm off over 174 frames, put right by 6.2 (lip) and 10.6 mm (ring)
+Mr Fujita: rim 0.0 mm off over 174 frames, put right by 6.0 (lip) and 10.2 mm (ring)
+Tetsuo: rim 0.0 mm off over 174 frames, put right by 6.3 (lip) and 10.7 mm (ring)
+Nhung: rim 0.0 mm off over 174 frames, put right by 6.0 (lip) and 10.2 mm (ring)
+Miss Higa: rim 0.0 mm off over 174 frames, put right by 5.8 (lip) and 9.9 mm (ring)
+Nils Johansson: rim 0.0 mm off over 174 frames, put right by 6.5 (lip) and 11.1 mm (ring)
+Vy: rim 0.0 mm off over 174 frames, put right by 4.6 (lip) and 8.1 mm (ring)
+Sverker: rim 0.0 mm off over 174 frames, put right by 6.2 (lip) and 10.8 mm (ring)
+✔ the motion is the one made in Blender: version 2, and on the body it was made on its contacts land where they did there (12214.527962ms)
+✔ every body drinks it: the rim on the lower lip at every frame it is to be, put right by little (110799.500682ms)
+✔ every body, seated, drinks it: the rim on the lower lip at every frame it is to be, put right by little (63008.037333ms)
+✔ the can in the hand: the palm and every finger on it, none of it in the can (4.623705ms)
+✔ the can never goes into the face (2.142028ms)
+✔ the wrists stay within what a wrist does, on every body (9.398914ms)
+✔ nothing pops: no joint turns over between two frames, the can is never snatched, from the blend in to the blend out (17.007699ms)
+✔ the can goes further over as it empties, and the eyes shut for the deep swallows, a breath out after (1.696211ms)
+✔ a resident drinking a can that is open sips it as animated: the rim on the lip, the eyes shut for the swallow (206.674854ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187388.415283
