@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {isDeepStrictEqual} from 'node:util';
 import * as THREE from '../vendor/three.module.js';
 import {installDOM} from './fixtures.mjs';
 import {CAST_RECIPES,recipeFor} from '../src/avatars/cast.js';
+import {CAST_NAMES} from '../src/people/cast.js';
 import {createAvatarJohansson} from '../src/avatars/actors.js';
 import {buildAvatar} from '../src/avatars/build.js';
 import {createAvatarAnimator} from '../src/avatars/animate.js';
@@ -14,11 +16,17 @@ import {provideCatalog} from './catalog-fixture.mjs';
 installDOM();
 await provideCatalog('massage-chair');
 
+const chairPeople=()=>{
+ const people={...CAST_RECIPES,'Mr Fujita':recipeFor('Mr Fujita')};
+ for(const name of CAST_NAMES){const recipe=recipeFor(name);people[people[name]&&!isDeepStrictEqual(people[name],recipe)?`${name} (resident)`:name]=recipe;}
+ return people;
+};
+
 // The creator: "Fujita's legs blended together with the onsen ... correct collision". A sitter faces -x; the lower legs
 // hang below the knees and must stay in front of the seat's front face, never inside the seat block.
 test('Umi-no-yu massage chair: every sitter\'s lower legs hang in front of the seat, not inside it',()=>{
  const actor=createAvatarJohansson({scene:new THREE.Scene()}),S=ONSEN_SEATS.massage;
- const people={...CAST_RECIPES,'Mr Fujita':recipeFor('Mr Fujita'),child:{...CAST_RECIPES.Johansson,age:'child'}};
+ const people={...chairPeople(),child:{...CAST_RECIPES.Johansson,age:'child'}};
  for(const [name,recipe] of Object.entries(people)){
   actor.setRecipe(recipe);actor.seat('Sit');actor.root.position.set(...S.position);actor.root.rotation.y=S.yaw;
   for(let i=0;i<90;i++)actor.update(1/60,{seated:true,seatHeight:S.surfaceY,visible:true});
@@ -72,10 +80,12 @@ test('the chair\'s sitters stay in the room Studio left them (keepClear), and th
    a.dispose?.();
   }finally{Math.random=orig;}
  };
- const people={...CAST_RECIPES,'Mr Fujita':recipeFor('Mr Fujita')};
+ const people=chairPeople();
  for(const [who,recipe] of Object.entries(people))for(const outfit of ['clothes','afterbath'])sit(who,recipe,outfit);
  sit('a child',{...CAST_RECIPES.Johansson,age:'child'},'clothes');
- // (Studio measured Fujita's two with the cloud of hair, since retired: his hair as World draws it now is inside that.)
+ // Sverker asleep in his jacket sets the widest elbow reservation; the padding and coin box must leave it empty.
+ sit('Sverker',recipeFor('Sverker'),'clothes','Sleep');
+ // Studio measures Fujita's story poses with his current hair (the old cloud state is retired).
  for(const pose of ['ChairUncurl','FrozenAbsurd'])sit('Mr Fujita',recipeFor('Mr Fujita'),'afterbath',pose);
  layout.dispose();
 });

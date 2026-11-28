@@ -1,0 +1,12 @@
+✔ tests/onsen-chair.test.mjs (4619.988964ms)
+✔ tests/onsen-electrics.test.mjs (11411.645703ms)
+✔ tests/onsen-massage-coin.test.mjs (4835.13279ms)
+✔ tests/onsen-props.test.mjs (1851.627002ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22730.867287

@@ -291,7 +291,7 @@ export const CATALOG=freeze({
   "id": "massage-chair",
   "name": "Coin massage chair",
   "kind": "furniture",
-  "version": 1,
+  "version": 5,
   "purpose": {
    "for": "Bathers resting after the bath in Umi-no-yu's lobby: the regulars cooling down in their after-bath clothes, and Mr Fujita, whose back is always stiff from the boat.",
    "why": "Ten minutes of kneading for a ¥100 coin after a 42-degree soak; a sentō's lobby kept one so the regulars stayed for a coffee milk and the night game.",
@@ -315,7 +315,7 @@ export const CATALOG=freeze({
    "plug": "#f4f1ea"
   },
   "tags": ["onsen","lobby","1990s","coin-operated","seat","massage","Fujita's Back"],
-  "checked": "2026-10-10T20:55:37.389Z",
+  "checked": "2026-11-28T02:36:14.042Z",
   "colliders": [
    {
     "name": "body",
@@ -367,13 +367,13 @@ export const CATALOG=freeze({
    "minutes": 10
   },
   "anchors": {
+   "roller-track": [0,0.76,-0.125],
    "coin-slot": [-0.384,0.655,0.305],
    "timer-display": [-0.411,0.616,0.3005],
    "running-lamp": [-0.428,0.655,0.304],
    "cord": [-0.36,0.03,-0.288],
    "remote": [0.405,0.74,0.155],
-   "right-arm-top": [-0.405,0.71,0.05],
-   "roller-track": [0,0.76,-0.125]
+   "right-arm-top": [-0.405,0.71,0.05]
   },
   "parts": [
    {
@@ -418,7 +418,7 @@ export const CATALOG=freeze({
    }
   ],
   "model": "massage-chair/model.glb",
-  "modelSha": "b998a9186734",
+  "modelSha": "142a9a70c1a6",
   "hero": "massage-chair/hero.png",
   "measured": {
    "size": [0.9,1.14,0.73],
@@ -438,6 +438,6 @@ export const CATALOG=freeze({
    "triangles": 7000,
    "materials": 6
   },
-  "published": "2026-10-11"
+  "published": "2026-11-28"
  }
 });

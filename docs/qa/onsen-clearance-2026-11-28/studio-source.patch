@@ -1,0 +1,956 @@
+diff --git a/town-studio/assets/massage-chair/asset.json b/town-studio/assets/massage-chair/asset.json
+index ca987f8..4dae5c8 100644
+--- a/town-studio/assets/massage-chair/asset.json
++++ b/town-studio/assets/massage-chair/asset.json
+@@ -3,7 +3,7 @@
+  "id": "massage-chair",
+  "name": "Coin massage chair",
+  "kind": "furniture",
+- "version": 3,
++ "version": 5,
+  "purpose": {
+   "for": "Bathers resting after the bath in Umi-no-yu's lobby: the regulars cooling down in their after-bath clothes, and Mr Fujita, whose back is always stiff from the boat.",
+   "why": "Ten minutes of kneading for a ¥100 coin after a 42-degree soak; a sentō's lobby kept one so the regulars stayed for a coffee milk and the night game.",
+@@ -92,29 +92,22 @@
+   "minutes": 10
+  },
+  "anchors": {
+-  "roller-track": {
+-   "min": [
+-    -0.25,
+-    0.475,
+-    -0.16
+-   ],
+-   "max": [
+-    0.25,
+-    0.985,
+-    -0.13
+-   ]
+-  }
++  "roller-track": [
++   0,
++   0.76,
++   -0.125
++  ]
+  },
+  "keepClear": [
+   {
+    "name": "seat: sitters over the seat, y 0.52–0.57",
+    "min": [
+-    -0.326,
++    -0.298,
+     0.515,
+     0.091
+    ],
+    "max": [
+-    0.326,
++    0.298,
+     0.565,
+     0.305
+    ]
+@@ -122,12 +115,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.57–0.62",
+    "min": [
+-    -0.347,
++    -0.326,
+     0.565,
+-    0.093
++    0.077
+    ],
+    "max": [
+-    0.347,
++    0.326,
+     0.615,
+     0.305
+    ]
+@@ -135,12 +128,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.62–0.67",
+    "min": [
+-    -0.352,
++    -0.355,
+     0.615,
+-    0.1
++    0.056
+    ],
+    "max": [
+-    0.352,
++    0.355,
+     0.665,
+     0.305
+    ]
+@@ -148,12 +141,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.67–0.72",
+    "min": [
+-    -0.347,
++    -0.375,
+     0.665,
+-    0.043
++    0.049
+    ],
+    "max": [
+-    0.347,
++    0.375,
+     0.715,
+     0.305
+    ]
+@@ -161,12 +154,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.72–0.77",
+    "min": [
+-    -0.34,
++    -0.369,
+     0.715,
+-    0.02
++    0.039
+    ],
+    "max": [
+-    0.34,
++    0.369,
+     0.765,
+     0.305
+    ]
+@@ -174,12 +167,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.77–0.82",
+    "min": [
+-    -0.33,
++    -0.353,
+     0.765,
+-    -0.021
++    -0.001
+    ],
+    "max": [
+-    0.357,
++    0.353,
+     0.815,
+     0.305
+    ]
+@@ -187,9 +180,9 @@
+   {
+    "name": "seat: sitters over the seat, y 0.82–0.87",
+    "min": [
+-    -0.326,
++    -0.34,
+     0.815,
+-    -0.062
++    -0.048
+    ],
+    "max": [
+     0.393,
+@@ -200,12 +193,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.87–0.92",
+    "min": [
+-    -0.343,
++    -0.337,
+     0.865,
+-    -0.084
++    -0.069
+    ],
+    "max": [
+-    0.417,
++    0.427,
+     0.915,
+     0.305
+    ]
+@@ -213,12 +206,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.92–0.97",
+    "min": [
+-    -0.342,
++    -0.336,
+     0.915,
+-    -0.08
++    -0.063
+    ],
+    "max": [
+-    0.414,
++    0.424,
+     0.965,
+     0.305
+    ]
+@@ -226,12 +219,12 @@
+   {
+    "name": "seat: sitters over the seat, y 0.97–1.02",
+    "min": [
+-    -0.343,
++    -0.349,
+     0.965,
+-    -0.041
++    -0.033
+    ],
+    "max": [
+-    0.425,
++    0.434,
+     1.015,
+     0.305
+    ]
+@@ -239,12 +232,12 @@
+   {
+    "name": "seat: sitters over the seat, y 1.02–1.07",
+    "min": [
+-    -0.337,
++    -0.359,
+     1.015,
+-    0.06
++    -0.02
+    ],
+    "max": [
+-    0.395,
++    0.405,
+     1.065,
+     0.305
+    ]
+@@ -252,12 +245,12 @@
+   {
+    "name": "seat: sitters over the seat, y 1.07–1.12",
+    "min": [
+-    -0.323,
++    -0.346,
+     1.065,
+-    0.029
++    -0.045
+    ],
+    "max": [
+-    0.356,
++    0.38,
+     1.115,
+     0.305
+    ]
+@@ -265,9 +258,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.12–1.17",
+    "min": [
+-    -0.295,
++    -0.31,
+     1.115,
+-    -0.049
++    -0.056
+    ],
+    "max": [
+     0.372,
+@@ -278,9 +271,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.17–1.22",
+    "min": [
+-    -0.267,
++    -0.285,
+     1.165,
+-    -0.091
++    -0.074
+    ],
+    "max": [
+     0.424,
+@@ -291,9 +284,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.22–1.27",
+    "min": [
+-    -0.276,
++    -0.273,
+     1.215,
+-    -0.102
++    -0.089
+    ],
+    "max": [
+     0.453,
+@@ -304,9 +297,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.27–1.32",
+    "min": [
+-    -0.29,
++    -0.287,
+     1.265,
+-    -0.102
++    -0.095
+    ],
+    "max": [
+     0.473,
+@@ -317,9 +310,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.32–1.37",
+    "min": [
+-    -0.295,
++    -0.287,
+     1.315,
+-    -0.094
++    -0.092
+    ],
+    "max": [
+     0.482,
+@@ -330,9 +323,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.37–1.42",
+    "min": [
+-    -0.328,
++    -0.299,
+     1.365,
+-    -0.102
++    -0.091
+    ],
+    "max": [
+     0.484,
+@@ -343,9 +336,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.42–1.47",
+    "min": [
+-    -0.312,
++    -0.286,
+     1.415,
+-    -0.099
++    -0.087
+    ],
+    "max": [
+     0.481,
+@@ -356,9 +349,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.47–1.52",
+    "min": [
+-    -0.307,
++    -0.289,
+     1.465,
+-    -0.078
++    -0.086
+    ],
+    "max": [
+     0.468,
+@@ -369,9 +362,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.52–1.57",
+    "min": [
+-    -0.296,
++    -0.416,
+     1.515,
+-    -0.077
++    -0.294
+    ],
+    "max": [
+     0.446,
+@@ -382,12 +375,12 @@
+   {
+    "name": "seat: sitters over the seat, y 1.57–1.62",
+    "min": [
+-    -0.289,
++    -0.434,
+     1.565,
+-    -0.071
++    -0.278
+    ],
+    "max": [
+-    0.403,
++    0.434,
+     1.615,
+     0.305
+    ]
+@@ -395,9 +388,9 @@
+   {
+    "name": "seat: sitters over the seat, y 1.62–1.67",
+    "min": [
+-    -0.283,
++    -0.418,
+     1.615,
+-    -0.057
++    -0.051
+    ],
+    "max": [
+     0.296,
+@@ -408,12 +401,12 @@
+   {
+    "name": "seat: sitters over the seat, y 1.67–1.72",
+    "min": [
+-    -0.273,
++    -0.367,
+     1.665,
+-    -0.048
++    -0.07
+    ],
+    "max": [
+-    0.26,
++    0.278,
+     1.715,
+     0.305
+    ]
+@@ -421,12 +414,12 @@
+   {
+    "name": "seat: sitters over the seat, y 1.72–1.77",
+    "min": [
+-    -0.275,
++    -0.279,
+     1.715,
+-    -0.07
++    -0.093
+    ],
+    "max": [
+-    0.275,
++    0.28,
+     1.765,
+     0.305
+    ]
+@@ -436,7 +429,7 @@
+    "min": [
+     -0.295,
+     1.765,
+-    -0.066
++    -0.067
+    ],
+    "max": [
+     0.295,
+@@ -447,12 +440,12 @@
+   {
+    "name": "seat: sitters over the seat, y 1.82–1.87",
+    "min": [
+-    -0.077,
++    -0.142,
+     1.815,
+-    0.17
++    0.3
+    ],
+    "max": [
+-    0.077,
++    0.142,
+     1.839,
+     0.305
+    ]
+@@ -460,53 +453,53 @@
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.25–0.30",
+    "min": [
+-    -0.208,
++    -0.259,
+     0.25,
+-    0.34
++    0.338
+    ],
+    "max": [
+-    0.208,
++    0.259,
+     0.3,
+-    0.684
++    0.756
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.30–0.35",
+    "min": [
+-    -0.22,
++    -0.26,
+     0.3,
+-    0.339
++    0.338
+    ],
+    "max": [
+-    0.22,
++    0.26,
+     0.35,
+-    0.719
++    0.762
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.35–0.40",
+    "min": [
+-    -0.21,
++    -0.246,
+     0.35,
+-    0.307
++    0.313
+    ],
+    "max": [
+-    0.21,
++    0.246,
+     0.4,
+-    0.687
++    0.688
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.40–0.45",
+    "min": [
+-    -0.306,
++    -0.304,
+     0.4,
+-    0.305
++    0.306
+    ],
+    "max": [
+-    0.306,
++    0.304,
+     0.45,
+-    0.628
++    0.591
+    ]
+   },
+   {
+@@ -519,7 +512,7 @@
+    "max": [
+     0.337,
+     0.5,
+-    0.693
++    0.692
+    ]
+   },
+   {
+@@ -532,98 +525,98 @@
+    "max": [
+     0.321,
+     0.55,
+-    0.679
++    0.678
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.55–0.60",
+    "min": [
+-    -0.338,
++    -0.321,
+     0.55,
+     0.305
+    ],
+    "max": [
+-    0.338,
++    0.321,
+     0.6,
+-    0.664
++    0.663
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.60–0.65",
+    "min": [
+-    -0.352,
++    -0.331,
+     0.6,
+     0.305
+    ],
+    "max": [
+-    0.352,
++    0.331,
+     0.65,
+-    0.563
++    0.575
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.65–0.70",
+    "min": [
+-    -0.352,
++    -0.36,
+     0.65,
+     0.305
+    ],
+    "max": [
+-    0.352,
++    0.36,
+     0.7,
+-    0.512
++    0.52
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.70–0.75",
+    "min": [
+-    -0.34,
++    -0.375,
+     0.7,
+     0.305
+    ],
+    "max": [
+-    0.34,
++    0.375,
+     0.75,
+-    0.517
++    0.564
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.75–0.80",
+    "min": [
+-    -0.334,
++    -0.358,
+     0.75,
+     0.305
+    ],
+    "max": [
+-    0.334,
++    0.358,
+     0.8,
+-    0.519
++    0.565
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.80–0.85",
+    "min": [
+-    -0.35,
++    -0.348,
+     0.8,
+     0.305
+    ],
+    "max": [
+-    0.34,
++    0.345,
+     0.85,
+-    0.493
++    0.563
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.85–0.90",
+    "min": [
+-    -0.368,
++    -0.367,
+     0.85,
+     0.305
+    ],
+    "max": [
+-    0.336,
++    0.326,
+     0.9,
+-    0.477
++    0.548
+    ]
+   },
+   {
+@@ -634,7 +627,7 @@
+     0.305
+    ],
+    "max": [
+-    0.314,
++    0.32,
+     0.95,
+     0.496
+    ]
+@@ -642,124 +635,124 @@
+   {
+    "name": "seat: sitters' legs and laps in front, y 0.95–1.00",
+    "min": [
+-    -0.358,
++    -0.375,
+     0.95,
+     0.305
+    ],
+    "max": [
+-    0.302,
++    0.319,
+     1,
+-    0.599
++    0.533
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.00–1.05",
+    "min": [
+-    -0.344,
++    -0.358,
+     1,
+     0.305
+    ],
+    "max": [
+-    0.332,
++    0.34,
+     1.05,
+-    0.601
++    0.549
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.05–1.10",
+    "min": [
+-    -0.327,
++    -0.354,
+     1.05,
+     0.305
+    ],
+    "max": [
+-    0.316,
++    0.361,
+     1.1,
+-    0.487
++    0.564
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.10–1.15",
+    "min": [
+-    -0.293,
++    -0.311,
+     1.1,
+     0.305
+    ],
+    "max": [
+-    0.283,
++    0.31,
+     1.15,
+-    0.627
++    0.592
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.15–1.20",
+    "min": [
+-    -0.298,
++    -0.283,
+     1.15,
+     0.305
+    ],
+    "max": [
+-    0.259,
++    0.283,
+     1.2,
+-    0.776
++    0.778
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.20–1.25",
+    "min": [
+-    -0.309,
++    -0.325,
+     1.2,
+     0.305
+    ],
+    "max": [
+-    0.248,
++    0.241,
+     1.25,
+-    0.803
++    0.964
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.25–1.30",
+    "min": [
+-    -0.308,
++    -0.416,
+     1.25,
+     0.305
+    ],
+    "max": [
+-    0.265,
++    0.246,
+     1.3,
+-    0.77
++    0.945
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.30–1.35",
+    "min": [
+-    -0.334,
++    -0.459,
+     1.3,
+     0.305
+    ],
+    "max": [
+     0.415,
+     1.35,
+-    0.781
++    0.898
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.35–1.40",
+    "min": [
+-    -0.337,
++    -0.481,
+     1.35,
+     0.305
+    ],
+    "max": [
+-    0.269,
++    0.308,
+     1.4,
+-    0.777
++    0.827
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.40–1.45",
+    "min": [
+-    -0.349,
++    -0.491,
+     1.4,
+     0.305
+    ],
+@@ -772,7 +765,7 @@
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.45–1.50",
+    "min": [
+-    -0.348,
++    -0.489,
+     1.45,
+     0.305
+    ],
+@@ -785,7 +778,7 @@
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.50–1.55",
+    "min": [
+-    -0.349,
++    -0.481,
+     1.5,
+     0.305
+    ],
+@@ -798,12 +791,12 @@
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.55–1.60",
+    "min": [
+-    -0.354,
++    -0.459,
+     1.55,
+     0.305
+    ],
+    "max": [
+-    0.344,
++    0.43,
+     1.6,
+     0.886
+    ]
+@@ -816,7 +809,7 @@
+     0.305
+    ],
+    "max": [
+-    0.303,
++    0.373,
+     1.65,
+     0.821
+    ]
+@@ -829,9 +822,9 @@
+     0.305
+    ],
+    "max": [
+-    0.254,
++    0.335,
+     1.7,
+-    0.739
++    0.758
+    ]
+   },
+   {
+@@ -842,22 +835,22 @@
+     0.305
+    ],
+    "max": [
+-    0.268,
++    0.292,
+     1.75,
+-    0.678
++    0.682
+    ]
+   },
+   {
+    "name": "seat: sitters' legs and laps in front, y 1.75–1.80",
+    "min": [
+-    -0.288,
++    -0.272,
+     1.75,
+     0.305
+    ],
+    "max": [
+-    0.288,
++    0.268,
+     1.8,
+-    0.557
++    0.602
+    ]
+   },
+   {
+@@ -870,7 +863,7 @@
+    "max": [
+     0.263,
+     1.85,
+-    0.57
++    0.546
+    ]
+   }
+  ],
+@@ -899,5 +892,5 @@
+   "keep": "World draws what changes while the chair runs: the readout of the time left (on the chair's own display), the light of its running lamp (the part with the role lamp), the rollers' travel up and down the roller-track box (the part with the role motor), and its own cord to the 1994 socket (the chair's loose cord, role cord, is hidden). See johansson-town/src/world/studio-assets.js and onsen-electrics.js."
+  },
+  "notes": "A 1990s lobby massage chair, made up (no maker's name). Colours from World's palettes: the residents' cloth palette (src/avatars/recipe.js PALETTE.cloth); plate is the milk cooler's shelf grey (onsen-lobby.js) and lamp the onsen chair's running lamp (onsen-electrics.js). The sky-blue vinyl stands out from the lobby's brown wainscot, cream plaster and hinoki boards, from the red milk cooler beside it, and from the white and beige after-bath clothes of whoever sits in it. Its seat is 0.50 m (the onsen's seat and World's chair poses), not the 0.45 m of a real one.",
+- "keepClearFrom": "modeller/tools/keep-clear.mjs on 2026-10-19: World's residents (src/avatars, read only) seated in every seated pose, in their clothes and after-bath clothes, and Mr Fujita in ChairUncurl and FrozenAbsurd with the cloud of hair; 5 cm bands with 5 mm to spare. Cloth that sinks into a seat's top is World's seat contact and is not counted."
++ "keepClearFrom": "modeller/tools/keep-clear.mjs on 2026-11-28: World's residents (src/avatars, read only) seated in every seated pose, in their clothes and after-bath clothes, and Mr Fujita in ChairUncurl and FrozenAbsurd with his current hair (the old cloud state is retired); 5 cm bands with 5 mm to spare. Cloth that sinks into a seat's top is World's seat contact and is not counted."
+ }
+diff --git a/town-studio/assets/massage-chair/model.js b/town-studio/assets/massage-chair/model.js
+index abb8423..42e3478 100644
+--- a/town-studio/assets/massage-chair/model.js
++++ b/town-studio/assets/massage-chair/model.js
+@@ -7,8 +7,8 @@
+ //   the sitter's mark is 5 cm behind it (z 0.255);
+ // - the backrest's face is z -0.125, 0.38 m behind the mark, where World's kneading rollers run;
+ // - the arm tops are flat at 0.71 (Fujita's three coffee milks stand on the right one) and the right arm's front face is
+-//   z 0.255, where World's coin timer hangs; the arms start 0.36 from the middle, clear of every sitter's elbows, a
+-//   sleeper's dangling hand and Thuan's braid;
++//   z 0.255, where World's coin timer hangs; the shells start 0.365 from the middle and their slimmer pads at 0.38,
++//   leaving the measured elbow room for Sverker asleep, a sleeper's dangling hand and Thuan's braid;
+ // - nothing below the seat top comes past its front edge except the foot box, which stays under the dangling feet:
+ //   World's sitters' feet hang at 0.25 m and more, and the body never goes where they are (asset.json keepClear,
+ //   measured from World's own residents).
+@@ -25,7 +25,8 @@ export default function model(kit) {
+   for (const s of [-1, 1]) {
+     const x = s * 0.405;
+     kit.round(0.08, 0.60, 0.485, 0.025, x, 0.36, 0.0125, shell, {name: 'Arm side', segments: 1});
+-    kit.round(0.09, 0.07, 0.49, 0.015, x, 0.675, 0.0125, vinyl, {name: 'Arm pad'});
++    // A 5 cm strip of vinyl on the 8 cm shell: the wider old top entered Sverker's measured elbow reservation.
++    kit.round(0.05, 0.07, 0.49, 0.015, x, 0.675, 0.0125, vinyl, {name: 'Arm pad'});
+     kit.box(0.09, 0.012, 0.492, x, 0.642, 0.0125, piping, {name: 'Arm piping'});
+     // the arm's airbag vents: three blue stripes on its outer face
+     for (const y of [0.30, 0.38, 0.46]) kit.box(0.004, 0.014, 0.34, s * 0.4465, y, -0.02, piping, {name: 'Arm vent'});
+@@ -79,8 +80,9 @@ export default function model(kit) {
+   // ---- The coin box on the front of the right arm: the slot, the red running lamp, the time-left window, start and
+   // stop, and the price. Nothing of it comes past the seat's front edge (Fujita feeds it from in front, bent double).
+   kit.part('Massage chair coin box', () => {
+-    kit.round(0.08, 0.185, 0.041, 0.008, -0.405, 0.5925, 0.2755, C('steel'), {name: 'Coin box', segments: 1});
+-    kit.round(0.066, 0.168, 0.006, 0.004, -0.405, 0.5925, 0.297, C('plate'), {name: 'Coin box face', finish: 'metal', segments: 1});
++    // Keep the controls at their existing anchors, but recess the housing's inner edge to x -0.378 for elbows.
++    kit.round(0.072, 0.185, 0.041, 0.008, -0.414, 0.5925, 0.2755, C('steel'), {name: 'Coin box', segments: 1});
++    kit.round(0.068, 0.168, 0.006, 0.004, -0.412, 0.5925, 0.297, C('plate'), {name: 'Coin box face', finish: 'metal', segments: 1});
+     kit.box(0.016, 0.046, 0.003, -0.384, 0.655, 0.3015, C('plate'), {name: 'Coin slot surround', finish: 'metal'});
+     kit.box(0.005, 0.034, 0.002, -0.384, 0.655, 0.3035, C('slot'), {name: 'Coin slot'});
+     kit.label([['10:00', 0.8]], 0.046, 0.022, -0.411, 0.616, 0.3005, {bg: '#160806', fg: '#ff3b1f', name: 'Massage chair timer display',
+diff --git a/town-studio/modeller/tools/keep-clear.mjs b/town-studio/modeller/tools/keep-clear.mjs
+index c1f5002..a4416d8 100644
+--- a/town-studio/modeller/tools/keep-clear.mjs
++++ b/town-studio/modeller/tools/keep-clear.mjs
+@@ -12,6 +12,7 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import {pathToFileURL, fileURLToPath} from 'node:url';
++import {isDeepStrictEqual} from 'node:util';
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url)), STUDIO = path.resolve(HERE, '../..');
+ const TOWN = process.env.TOWN || path.resolve(STUDIO, '../../nj22az.github.io/johansson-town');
+@@ -23,6 +24,7 @@ const THREE = await load('vendor/three.module.js');
+ (await load('tests/fixtures.mjs')).installDOM();
+ const {buildAvatar, HAIR_STATES} = await load('src/avatars/build.js');
+ const {CAST_RECIPES, recipeFor} = await load('src/avatars/cast.js');
++const {CAST_NAMES} = await load('src/people/cast.js');
+ const {createAvatarAnimator} = await load('src/avatars/animate.js');
+ const seeded = (seed = 7) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
+ 
+@@ -47,7 +49,15 @@ function body({recipe, outfit, pose, cloud, seat}) {
+   } finally { Math.random = orig; }
+ }
+ 
+-const people = {...CAST_RECIPES, 'Mr Fujita': recipeFor('Mr Fujita'), child: {...CAST_RECIPES.Johansson, age: 'child'}};
++// Templates alone omit the neighbours and supporting crew. Keep those legacy looks too, but measure each actual
++// resident as World draws them (recipeFor includes their canonical age, redrawing and outfit).
++const people = {...CAST_RECIPES, 'Mr Fujita': recipeFor('Mr Fujita')};
++for (const name of CAST_NAMES) {
++  const recipe = recipeFor(name);
++  // Keep an old template as well if canonical age or appearance now differs (Mrs Sato is an elder).
++  people[people[name] && !isDeepStrictEqual(people[name], recipe) ? `${name} (resident)` : name] = recipe;
++}
++people.child = {...CAST_RECIPES.Johansson, age: 'child'};
+ const BAND = .05, MARGIN = .005, r3 = v => +v.toFixed(3);
+ /** [min, max] of one coordinate over many points (too many for Math.min(...)). */
+ const ext = (pts, i) => { let lo = Infinity, hi = -Infinity; for (const p of pts) { if (p[i] < lo) lo = p[i]; if (p[i] > hi) hi = p[i]; } return [lo, hi]; };
+@@ -81,6 +91,6 @@ for (const seat of card.seats || []) {
+   console.log(`${seat.id}: ${sitters.length} bodies, ${all.length} points; lowest ${low.toFixed(3)} m, highest ${top.toFixed(3)} m`);
+ }
+ card.keepClear = boxes;
+-card.keepClearFrom = `modeller/tools/keep-clear.mjs on ${new Date().toISOString().slice(0, 10)}: World's residents (src/avatars, read only) seated in every seated pose, in their clothes and after-bath clothes, and Mr Fujita in ChairUncurl and FrozenAbsurd with the cloud of hair; 5 cm bands with 5 mm to spare. Cloth that sinks into a seat's top is World's seat contact and is not counted.`;
++card.keepClearFrom = `modeller/tools/keep-clear.mjs on ${new Date().toISOString().slice(0, 10)}: World's residents (src/avatars, read only) seated in every seated pose, in their clothes and after-bath clothes, and Mr Fujita in ChairUncurl and FrozenAbsurd ${HAIR_STATES.includes('cloud') ? 'with the cloud of hair' : 'with his current hair (the old cloud state is retired)'}; 5 cm bands with 5 mm to spare. Cloth that sinks into a seat's top is World's seat contact and is not counted.`;
+ fs.writeFileSync(cardPath, JSON.stringify(card, null, 1) + '\n');
+ console.log(`${boxes.length} keep-clear boxes written into ${path.relative(STUDIO, cardPath)}`);

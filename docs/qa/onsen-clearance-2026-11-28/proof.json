@@ -1,0 +1,251 @@
+{
+  "date": "2026-11-28",
+  "scope": "Local working-tree repair; no commit or remote publication",
+  "baseline": {
+    "town_version": 1,
+    "studio_version": 3,
+    "failure": "Sverker in clothes: chair-local point [0.110,0.626,0.091] outside old Studio keepClear",
+    "lower_leg_test": "passed"
+  },
+  "result": {
+    "version": 5,
+    "keepClear_boxes": 59,
+    "strict_town_test_files_passed": 6,
+    "all_studio_checks_pass": true
+  },
+  "measurement": {
+    "bodies": 161,
+    "posed_vertices": 14117406,
+    "lowest_y_m": 0.252,
+    "highest_y_m": 1.839,
+    "band_m": 0.05,
+    "horizontal_spare_m": 0.005,
+    "cohort": "Every legacy CAST_RECIPES template retained; all canonical CAST_NAMES recipes added; child; clothes/afterbath; Sit, Sleep, SitDrinkHip; Fujita ChairUncurl/FrozenAbsurd",
+    "input_manifest": "measurement-inputs.json",
+    "before_sha256": "9811412e29ca32fd4fba77bc1a0527a17509b0b79a8503b63efefe3a8f467ebb",
+    "after_sha256": "9811412e29ca32fd4fba77bc1a0527a17509b0b79a8503b63efefe3a8f467ebb",
+    "before_after_identical": true,
+    "note": "Historical input fingerprints bracket the completed measurement, while measured source paths were frozen. Subsequent unrelated carry edits are owned by pose_repairs."
+  },
+  "geometry_fix": {
+    "arm_pad_width_m": {
+      "before": 0.09,
+      "after": 0.05
+    },
+    "coin_housing_width_m": {
+      "before": 0.08,
+      "after": 0.072
+    },
+    "coin_housing_center_x_m": {
+      "before": -0.405,
+      "after": -0.414
+    },
+    "coin_face_width_m": {
+      "before": 0.066,
+      "after": 0.068
+    },
+    "coin_face_center_x_m": {
+      "before": -0.405,
+      "after": -0.412
+    },
+    "coin_housing_inner_edge_x_m": -0.378,
+    "limiting_body": "Sverker clothes Sleep: [0.3699227,0.7149192,0.2958106]",
+    "generated_boxes_hand_edited": false,
+    "official_tolerances_changed": false
+  },
+  "checks": [
+    {
+      "id": "card",
+      "ok": true,
+      "detail": "Every field is there."
+    },
+    {
+      "id": "purpose",
+      "ok": true,
+      "detail": "Who it is for, why they want it and where it belongs are written down."
+    },
+    {
+      "id": "brands",
+      "ok": true,
+      "detail": "None found."
+    },
+    {
+      "id": "id",
+      "ok": true,
+      "detail": "massage-chair is used by nothing else in Studio or World."
+    },
+    {
+      "id": "build",
+      "ok": true,
+      "detail": "66 pieces in 8 part(s)."
+    },
+    {
+      "id": "roles",
+      "ok": true,
+      "detail": "8 part(s): body ×2, seat, motor, coin-slot, lamp, control, cord. World does not act on coin-slot, control yet: they are recorded for later and for the storyteller."
+    },
+    {
+      "id": "floor",
+      "ok": true,
+      "detail": "Lowest point at y = 0.000 m; all 66 pieces rest on the floor or on each other."
+    },
+    {
+      "id": "size",
+      "ok": true,
+      "detail": "0.90 × 1.14 × 0.73 m (w × h × d). Its top is up to the chest of a 1.6 m resident."
+    },
+    {
+      "id": "budget",
+      "ok": true,
+      "detail": "6574 of 7000 triangles, 6 of 6 materials, 13 draw calls."
+    },
+    {
+      "id": "collider",
+      "ok": true,
+      "detail": "2 boxes cover every solid piece: footprint 0.90 × 0.73 m."
+    },
+    {
+      "id": "seats",
+      "ok": true,
+      "detail": "\"seat\": surface 0.500 m, stand spot 68 cm clear; \"coin\" stand spot 36 cm clear."
+    },
+    {
+      "id": "room",
+      "ok": true,
+      "detail": "Nothing of it in the 59 spaces the residents' bodies use (keepClear)."
+    }
+  ],
+  "budget": {
+    "triangles": 6574,
+    "triangle_limit": 7000,
+    "materials": 6,
+    "material_limit": 6,
+    "draw_calls": 13
+  },
+  "compatibility": {
+    "runtime_point_anchors_unchanged": 7,
+    "anchor_values": {
+      "roller-track": [
+        0,
+        0.76,
+        -0.125
+      ],
+      "coin-slot": [
+        -0.384,
+        0.655,
+        0.305
+      ],
+      "timer-display": [
+        -0.411,
+        0.616,
+        0.3005
+      ],
+      "running-lamp": [
+        -0.428,
+        0.655,
+        0.304
+      ],
+      "cord": [
+        -0.36,
+        0.03,
+        -0.288
+      ],
+      "remote": [
+        0.405,
+        0.74,
+        0.155
+      ],
+      "right-arm-top": [
+        -0.405,
+        0.71,
+        0.05
+      ]
+    },
+    "seat_unchanged": true,
+    "colliders_unchanged": true,
+    "note": "Studio v3 used a roller-track box; restored the existing World point [0,0.76,-0.125] in authored source before final export."
+  },
+  "copy_provenance": {
+    "version": 5,
+    "runtime_anchors_identical": true,
+    "seat_identical": true,
+    "colliders_identical": true,
+    "all_checks_pass": true,
+    "check_count": 12,
+    "generated_clearance_boxes": 59,
+    "export_files_match": {
+      "asset.json": true,
+      "model.glb": true,
+      "hero.png": true
+    },
+    "input_fingerprint_identical": true
+  },
+  "independent_strict_diagnostic": {
+    "method": "Actual Studio kit/runChecks with a cloned rules object whose clearance tolerance is 1 micrometre; official rules untouched",
+    "room_check": "pass, all 59 spaces",
+    "zero_tolerance": "Inclusive SAT reports only exact seat-front boundary contact in the y0.45-0.50 band, with zero penetration depth."
+  },
+  "visual_review": {
+    "sheet": "onsen-clearance-sheet.png",
+    "renderer": "Actual Studio renderHero with World avatars, cel and ink; six600px panels",
+    "views": [
+      "Sverker clothes Sit",
+      "Sverker clothes Sleep front",
+      "Sverker clothes Sleep side",
+      "Sverker afterbath Sleep",
+      "Fujita afterbath FrozenAbsurd",
+      "Three measured elbow bands against chair"
+    ],
+    "finding": "Body room and narrower padding look sound; controls and Japanese price labels remain readable. Root also inspected the sheet."
+  },
+  "town_tests": [
+    {
+      "command": "NODE_OPTIONS=--max-old-space-size=6144 node --test --test-concurrency=1 tests/onsen-seats.test.mjs tests/catalog.test.mjs",
+      "passed_files": 2,
+      "failed_files": 0,
+      "duration_seconds": 32.359,
+      "log": "town-focused-tests.log"
+    },
+    {
+      "command": "NODE_OPTIONS=--max-old-space-size=6144 node --test --test-concurrency=1 tests/onsen-chair.test.mjs tests/onsen-props.test.mjs tests/onsen-electrics.test.mjs tests/onsen-massage-coin.test.mjs",
+      "passed_files": 4,
+      "failed_files": 0,
+      "duration_seconds": 22.731,
+      "log": "town-chair-integration-tests.log"
+    }
+  ],
+  "studio_source": {
+    "repository": "nj22az/jojo",
+    "base_commit": "3ebaaa664c4b74ec2dabb35bb9cce0b5f1f6a8d6",
+    "working_tree": "/workspace/jojo",
+    "authored_paths": [
+      "town-studio/assets/massage-chair/asset.json",
+      "town-studio/assets/massage-chair/model.js",
+      "town-studio/modeller/tools/keep-clear.mjs"
+    ],
+    "source_sha256": {
+      "assets/massage-chair/asset.json": "a08d1da6906625c76d9158376c74bc1e70a63798159f905572bae488ed745cf0",
+      "assets/massage-chair/model.js": "943ad8abe8a540b7690f4edad1319dd1ec6b30f5c33454c626e50db9b06c454a",
+      "modeller/tools/keep-clear.mjs": "d2d40f0b4f4c2ddc82a68bcd2729baef4adad0fdbc7914ac70d8c811e4cc3181"
+    },
+    "generated_paths": [
+      "town-studio/assets/massage-chair/export/asset.json",
+      "town-studio/assets/massage-chair/export/hero.png",
+      "town-studio/assets/massage-chair/export/model.glb"
+    ],
+    "local_source_patch": "/workspace/johansson-onsen-clearance/studio-source.patch",
+    "committed": false
+  },
+  "commands": {
+    "measurement_cwd": "/workspace/jojo/town-studio",
+    "measure": "TOWN=/workspace/nj22az.github.io/johansson-town NODE_OPTIONS=--max-old-space-size=6144 node modeller/tools/keep-clear.mjs massage-chair",
+    "export_executed": "python3 /workspace/johansson-onsen-clearance/official-browser.py export",
+    "export_equivalent": "TOWN_SITE=/workspace/nj22az.github.io CHROMIUM=/usr/bin/chromium python3 -m townstudio.assets export massage-chair",
+    "export_note": "The older CLI browser subprocess stalled without returning a report. Diagnostic wrapper ran the SAME official modeller/headless.html export page using Playwright and TownServer, collecting its checks and generated files. No check logic was replaced.",
+    "local_copy_dry_run": "python3 -m townstudio.assets publish massage-chair --site /workspace/nj22az.github.io --dry-run",
+    "local_copy": "python3 -m townstudio.assets publish massage-chair --site /workspace/nj22az.github.io",
+    "compile_cwd": "/workspace/nj22az.github.io/johansson-town",
+    "compile": "node tools/catalog/build-catalog.mjs"
+  },
+  "full_ci_guard": "Not run by this subagent; root owns final guard and publication."
+}

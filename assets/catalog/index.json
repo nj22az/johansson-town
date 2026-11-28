@@ -97,7 +97,7 @@
    "id": "massage-chair",
    "name": "Coin massage chair",
    "kind": "furniture",
-   "version": 1,
+   "version": 5,
    "model": "massage-chair/model.glb",
    "card": "massage-chair/asset.json",
    "hero": "massage-chair/hero.png",
@@ -111,7 +111,7 @@
     "Fujita's Back"
    ],
    "from": "johansson-studio",
-   "published": "2026-10-11"
+   "published": "2026-11-28"
   }
  ]
 }
