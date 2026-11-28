@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_PREPARED_ONLY_UNRUN_ROOT_REVIEW_REQUIRED",
+  "files": {
+    "manifest.json": "4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b",
+    "observer.diff": "6dabc1dc084dd8b2c4fd70ae53ddbc16721dbaf08aaeb761b49878e0b91aca2d",
+    "record-player-pocket.mjs": "adbd325af5a6c1cefceeb4ca364abd0b9ddf72f1c57efb68fc34681a1e8fd595",
+    "compare-neutrality.py": "9b191aa47006905af09f5807ba73c9b2a8504f66c0252357a3417ae110dcc4ec",
+    "PROTOCOL.md": "df0a392662bbae8366ef52afebdb56836642b693abde683a6da28f584209cd9e",
+    "README.md": "d2ba84661f37a42f330abd8de776ec81bf80ba3f879af44b0a4d7cde6a92ab66",
+    "HANDOFF.md": "3371c8491ec1f6f9e0c3583c0cabeb3bcd042e252a056b44d797b488c0d373e6",
+    "context-source-pins.json": "0d6c7a9fd52193c65a6f95afa94249d429309840fc1855bfd550c7af0cf23773",
+    "source-preparation-script.py": "35a2917ef9e3d203cbe998d04c4f95d2a8012a75b067b9f96de021d8db8ff4af",
+    "context-sources/src/game.js": "f6833e112fb9ad2860840770d90026d182a7b9f7277835dbd8e9fd3cfc23c7d5",
+    "context-sources/tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+  },
+  "noSelfHash": "Preserve this file SHA externally before any take; recorder/comparator protect its exact initial bytes before/after.",
+  "sourceVerification": "Source/text/hash preparation only; no JavaScript parse/import, take, comparator, numeric animation trial, bake, test or render."
+}

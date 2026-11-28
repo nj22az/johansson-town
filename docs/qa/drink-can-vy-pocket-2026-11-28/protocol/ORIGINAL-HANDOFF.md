@@ -1,0 +1,9 @@
+# Source-only handoff to root
+
+Prepared the missing **new** Vy sealed-can protocol using the normal player body and actual Shikuwasa soda bought-can factory. This is deliberately labelled a player-adapter fixture; the normal resident can is opened. The fixture reproduces game.js portion initialization, preserves default animator setup, allows actual tab tear/pocket events and natural public empty-can disposal, then records the ordinary detached tail. It does not inject a sealed prop state or extend held-can ownership.
+
+The external frozen graph includes 203 files/510 literal edges, with queried navmesh preserved and no unresolved/nonliteral imports. `manifest.json` pins the selected7936 graph, raw/evaluated copies, exact observer diff, closed origins/current counterparts, and selected/native/protected identities. Context copies pin the real caller and official hand-middle definition. Review pins additionally freeze this documentation, recorder and comparator.
+
+The optional observer records actual 1.9–2.45 source clocks, each of the three original size-contact left-goal additions before/after, existing vectors/orientations and local/cached states around the existing solves. No extra source getter/helper/cache refresh/RNG/solve is introduced. The comparator is source-prepared to require full declared core bytes and RNG/URL/input/source neutrality, actual normal lifecycle and source chronology before any later causal diagnosis.
+
+**Unrun:** no JavaScript parse/import, recorder/control/observe take, comparator, numeric animation trial, bake, test, renderer, full guard, Town edit or publication. Only source/text/hash inventory/preparation ran. No results directory exists. The old selected evidence and new reference-FK work are untouched. Root owns the next review and any decision to run a control; do not infer execution authorization from these prepared files.

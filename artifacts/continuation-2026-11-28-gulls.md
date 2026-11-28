@@ -2,8 +2,11 @@
 
 Read this after `artifacts/game-progress.md`; it supersedes its older in-progress counts. Do not stop the authorized work
 at a context turnover. Repository `/workspace/nj22az.github.io/johansson-town`, branch `claude/dreamy-ritchie-cxufpl`,
-HEAD **14ac821**. Origin main last verified **056584e**. No local push/publication. Earlier owner's “Push to main” remains
-one unused authorization, contingent on genuine completion and `node tools/ci-guard.mjs --test-concurrency=2`.
+latest local history is available with `git log -1`; origin main was last verified at **298b027**. No local push or
+publication. The owner's earlier “Push to main” applied to the earlier scope; the later takeover/publication hold
+requires another owner instruction before publishing these changes. Always run
+`node tools/ci-guard.mjs --test-concurrency=2` before publication. The sections below preserve chronological history;
+the newest timestamped continuation at the end controls current status and next steps.
 
 ## Completed warehouse steering
 
@@ -1436,3 +1439,40 @@ No time/curveparametersearch, fittedrepair/reachprojection/solveclamp0/alloldgua
 no new physicalimport/trial/movingprefix/turn/Townpromotion. Ownerpreparing; noGPUactive. NewFK format/mathfixtures
 also source-onlypending rootreview:prospectivegamma256 FP residual budget+independentnormpropagation, absolute1e-10m
 sanityceiling, exactsampledcomponents/nonmutation. These are arithmeticidentity gates, not relaxed contact limits.
+
+### 15:23 UTC · strict format and independent source-reference math passed
+
+Root+peer caught two source-only pre-freeze blockers BEFORE any test: original85cc normalizer's /tmp-relativevendor
+import needed exact parent/specifier→canonicalTownvendor mapping; real exportedmetadata root.position[2] is -0 and
+898's JSONclone lost sign. Strict deepStrictEqual not weakened/generatedM untouched. New separate normalizer65695918
+eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525, diff01a0f729…00b, explicit schemashaped copies ONLY validated
+referenceFK. Genericprops/metadataabsent/validation paths literalunchanged. Frozenr2a80/fdca/898/native266/completion
+unchanged; originalunrun898validationdraft archived. Rootreadentirediff, finaltest/fixture/oracle, peerreadall.
+
+Finalreview `/tmp/can-reference-validation-source-r1/review-input-pins.json`
+9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f; manifest8243755e,fixture9ed27c06,formatc24260dc,
+math8eab308c,oracle0449f585,protocolab98ba4b. Root directly checked12sealentries+582raw/served/disk hashes beforelaunch.
+Only runtime prefixfdca +pureprivate export suffix, no originalexpression change. Exact initialreviewfile bytes/hash
+retained/rechecked ineachtest's provenance. Format22/22 CLOSED0 (actualtoolresult root-format-tool-result.json,
+observedchunk a83e89 as retainedJSON,575.8ms). Rootchecked stableprovenance/3URLs BEFORE math. Math23989 CLOSED0 2/2,
+1.496s,1921cases coveringnative/Float32knots/halves/thirds/offgrid/clamps. 18955non-perfect-unit Q samples; EXACT
+sharedFloat32components/weight1copies/nonmutation. Independent row-major partialpivot4x4oracle plusactual12Object3D
+sourcehierarchy; maxerror8.534839501805891e-16m, maxforwardbound1.056060972863041e-12m,conditionmax6.3916663422527025.
+Fixedgamma256=5.684341886081125e-14+absolute1e-10m ceiling unchanged. Oldguide maxresidual.002852134237115639m explicitly
+context, notfailure/equalitytolerance. All6 PUBLIC restCan/playCanDrink invalidcases(sourcekreciprocal, sourceoffset
+squared-domain,targetksquared-domain) rejectbefore bone/propwrites with realmessages; no validrestCanmotionclaim.
+Mathprovenancestable75URLs. Sourceformat/FPidentitypass only, NOT actor/contact/legacyfullruntime/principles/visual.
+Canreview curatingexactnewQA, no rerun. Beerpreparing external legacyactualresident570 AND Vyplayer810 equality using
+existingselected7936/ed4 cores(no oldd31control), newfdca/656 metadataABSENT; thenfreshproperOfficeTown M266 realcontact
+isolate. No newbake/keys/variant/Townpromotion or actualcaller trial authorized yet. NoGPUactive.
+
+Vy archive `docs/qa/drink-can-vy-pocket-2026-11-28/`36files/4,534,063B rootreadREADME/fullproposal, verified35checksums,
+ALL28stored/decoded artifacts directlyagainst originals, bothcorealiases and5siblingrefs:0mismatch. Manifest82044bd096
+cd10a6c8f0b56876cad7e545e62f1dcdcf688c7f73a54030579fdb. Author's859source/context/sharedpin audit noted. Original
+contacts-r1badexpectationsretained labelled; r2authoritative. Proposal2615d6e9…116 UNIMPLEMENTED/UNEVALUATED/unselected.
+Actualmiddle point tracking vsoldwrist can changeboundarypose; guide-spaceC2/convexhull doesNOTprove physicalC2 or
+all-bodyarc/contact pass. No newcurve/coefficients/tuning/source edits. Defer selection until reference actualcases.
+
+Root corrected this file's obsolete openingpublicationclaim: earlier Push appliedolder scope; later takeoverhold
+requires newowner instruction for this work. Main untouched, currentworkbranchdocs commit227c201 before thisappend;
+product945runtime unchanged. V08 firstapproach/harness still SOURCE preparation only. No newcreatures/opengame.

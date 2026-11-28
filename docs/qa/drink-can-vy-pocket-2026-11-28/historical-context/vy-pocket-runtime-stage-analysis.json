@@ -1,0 +1,806 @@
+{
+  "scope": "Observed archived tracer stages only; each path uses the same chord frames115..142. For comparable world geometry, pre-grounding stage points receive that frame measured common final root translation. This is not a replay with stages removed; comparisons isolate where changes enter the observed pipeline. Same-frame stage deltas are directly measured.",
+  "provenance": {
+    "baseline": {
+      "reportSha256": "4b6b2be9632838299d5038310e3f2114faf1db86ade2b9c450d132ef60b27ba2",
+      "sourceStable": true,
+      "reproducesArchivedRecordings": true,
+      "controlledChange": null
+    },
+    "lip-owner": {
+      "reportSha256": "a1111d25de8527de8252a223722c6d97d7f610ebe68f571bf0814054a0c462e4",
+      "sourceStable": true,
+      "reproducesArchivedRecordings": false,
+      "controlledChange": {
+        "path": "src/avatars/drink-can.js",
+        "before": "const contact=Math.max(cues.lip,near)*w;",
+        "after": "const contact=on*w;",
+        "scope": "The sole controlled change lets the existing widened lip approach own the terminal lip pass; the authored mouth guide remains solely owned by mainR until on becomes positive. Existing keys, clocks, contact targets, full lip authority and thresholds are unchanged."
+      }
+    }
+  },
+  "stageArcs": {
+    "rawReachGoal/wristGoal": {
+      "chord": 0.20567941000341303,
+      "deviation": 0.10183659405697314,
+      "share": 0.4951229394098479,
+      "path": 0.30389914831960413,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.021551293650750786,
+        0.8385689101756033,
+        -0.25389074808569834
+      ],
+      "B": [
+        -0.12278507342337211,
+        0.7818432677448411,
+        -0.11878621696252156
+      ],
+      "peakPoint": [
+        -0.0779386123033874,
+        0.7599064336682,
+        -0.2740814776789676
+      ]
+    },
+    "sizeAdjustedGoal/wristGoal": {
+      "chord": 0.1803183580285091,
+      "deviation": 0.11087381121185942,
+      "share": 0.6148781101607513,
+      "path": 0.30514546816802796,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02087528666588078,
+        0.8466000722398118,
+        -0.252435380020288
+      ],
+      "B": [
+        -0.05778372556395234,
+        0.7797414994174605,
+        -0.10459289195517556
+      ],
+      "peakPoint": [
+        -0.06436428465839873,
+        0.7597341799905293,
+        -0.27156555664043097
+      ]
+    },
+    "bakedPose/wrist": {
+      "chord": 0.18586458578332726,
+      "deviation": 0.09446973533857757,
+      "share": 0.5082718417843527,
+      "path": 0.27888678192629013,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.06728601327806713,
+        0.7912428462125324,
+        -0.23105783291779636
+      ],
+      "B": [
+        -0.06551159384049046,
+        0.7392559892065743,
+        -0.11186132923318695
+      ],
+      "peakPoint": [
+        -0.02376861568503985,
+        0.7192034319887399,
+        -0.2531675965388779
+      ]
+    },
+    "bakedPose/handMiddle": {
+      "chord": 0.19199231260589508,
+      "deviation": 0.10265959517636213,
+      "share": 0.534706800407643,
+      "path": 0.29525726233512806,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.07977088044376272,
+        0.7968506987305054,
+        -0.2415678753128248
+      ],
+      "B": [
+        -0.05161910772819339,
+        0.7310627791244706,
+        -0.11799737421388586
+      ],
+      "peakPoint": [
+        -0.015283627775674893,
+        0.7156298239454169,
+        -0.2677626379370024
+      ]
+    },
+    "afterBring/wrist": {
+      "chord": 0.18031835251351858,
+      "deviation": 0.1108738154132952,
+      "share": 0.6148781522667413,
+      "path": 0.3051454678087112,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02087528835154656,
+        0.8466000748629418,
+        -0.2524353832125501
+      ],
+      "B": [
+        -0.05778371859046319,
+        0.7797415090118474,
+        -0.10459289590791468
+      ],
+      "peakPoint": [
+        -0.06436428388579837,
+        0.759734175582651,
+        -0.2715655553458003
+      ]
+    },
+    "afterBring/handMiddle": {
+      "chord": 0.1886682638698408,
+      "deviation": 0.1217048658367864,
+      "share": 0.6450733331640165,
+      "path": 0.32792868370181544,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.029602010617845995,
+        0.8548898209365545,
+        -0.2648008736470125
+      ],
+      "B": [
+        -0.0415264366281017,
+        0.7759040416237177,
+        -0.10892366411853725
+      ],
+      "peakPoint": [
+        -0.06095770617024397,
+        0.760033858260175,
+        -0.288479642357293
+      ]
+    },
+    "afterSteady/wrist": {
+      "chord": 0.17994595625092977,
+      "deviation": 0.1125629736179481,
+      "share": 0.6255376667702501,
+      "path": 0.3061488874114181,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02064310795216167,
+        0.8499068913004597,
+        -0.2506244965700157
+      ],
+      "B": [
+        -0.058320529449010866,
+        0.7795811715555326,
+        -0.10502372637357871
+      ],
+      "peakPoint": [
+        -0.06653267856730632,
+        0.7637637700601834,
+        -0.2733457597643839
+      ]
+    },
+    "afterSteady/handMiddle": {
+      "chord": 0.18818173680571013,
+      "deviation": 0.12401445047765762,
+      "share": 0.6590142730253225,
+      "path": 0.3298936413546229,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.030209451090431962,
+        0.85788679363313,
+        -0.26256548280961567
+      ],
+      "B": [
+        -0.04209592246752081,
+        0.7757431875854426,
+        -0.10947489848993651
+      ],
+      "peakPoint": [
+        -0.06332448653872606,
+        0.7639860971756248,
+        -0.29029978576501103
+      ]
+    },
+    "afterPocket/wrist": {
+      "chord": 0.19081093186335887,
+      "deviation": 0.11346977532970698,
+      "share": 0.594671249815831,
+      "path": 0.316811093380002,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02064310795216167,
+        0.8499068913004597,
+        -0.2506244965700157
+      ],
+      "B": [
+        -0.05621552806107377,
+        0.7721710041827219,
+        -0.09423174212542292
+      ],
+      "peakPoint": [
+        -0.06653267856730632,
+        0.7637637700601834,
+        -0.2733457597643839
+      ]
+    },
+    "afterPocket/handMiddle": {
+      "chord": 0.2003455277861263,
+      "deviation": 0.12482944649705001,
+      "share": 0.6230707911299546,
+      "path": 0.3413965670876787,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.030209451090431962,
+        0.85788679363313,
+        -0.26256548280961567
+      ],
+      "B": [
+        -0.04010394018563845,
+        0.767439048421007,
+        -0.098207450157717
+      ],
+      "peakPoint": [
+        -0.06332448653872606,
+        0.7639860971756248,
+        -0.29029978576501103
+      ]
+    },
+    "afterPocketSoft/wrist": {
+      "chord": 0.19081093186335887,
+      "deviation": 0.11346977532970698,
+      "share": 0.594671249815831,
+      "path": 0.316811093380002,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02064310795216167,
+        0.8499068913004597,
+        -0.2506244965700157
+      ],
+      "B": [
+        -0.05621552806107377,
+        0.7721710041827219,
+        -0.09423174212542292
+      ],
+      "peakPoint": [
+        -0.06653267856730632,
+        0.7637637700601834,
+        -0.2733457597643839
+      ]
+    },
+    "afterPocketSoft/handMiddle": {
+      "chord": 0.20034552777384407,
+      "deviation": 0.124829446497477,
+      "share": 0.6230707911702833,
+      "path": 0.341396566993469,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.030209451090431962,
+        0.85788679363313,
+        -0.26256548280961567
+      ],
+      "B": [
+        -0.04010394015051252,
+        0.7674390483986636,
+        -0.09820745016995715
+      ],
+      "peakPoint": [
+        -0.06332448653872606,
+        0.7639860971756248,
+        -0.29029978576501103
+      ]
+    },
+    "afterAllKeyed/wrist": {
+      "chord": 0.19081093186335887,
+      "deviation": 0.11346977532970698,
+      "share": 0.594671249815831,
+      "path": 0.316811093380002,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02064310795216167,
+        0.8499068913004597,
+        -0.2506244965700157
+      ],
+      "B": [
+        -0.05621552806107377,
+        0.7721710041827219,
+        -0.09423174212542292
+      ],
+      "peakPoint": [
+        -0.06653267856730632,
+        0.7637637700601834,
+        -0.2733457597643839
+      ]
+    },
+    "afterAllKeyed/handMiddle": {
+      "chord": 0.20034552777384407,
+      "deviation": 0.124829446497477,
+      "share": 0.6230707911702833,
+      "path": 0.341396566993469,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.030209451090431962,
+        0.85788679363313,
+        -0.26256548280961567
+      ],
+      "B": [
+        -0.04010394015051252,
+        0.7674390483986636,
+        -0.09820745016995715
+      ],
+      "peakPoint": [
+        -0.06332448653872606,
+        0.7639860971756248,
+        -0.29029978576501103
+      ]
+    },
+    "postAdapter/wrist": {
+      "chord": 0.19081093186335887,
+      "deviation": 0.11346977532970698,
+      "share": 0.594671249815831,
+      "path": 0.316811093380002,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.02064310795216167,
+        0.8499068913004597,
+        -0.2506244965700157
+      ],
+      "B": [
+        -0.05621552806107377,
+        0.7721710041827219,
+        -0.09423174212542292
+      ],
+      "peakPoint": [
+        -0.06653267856730632,
+        0.7637637700601834,
+        -0.2733457597643839
+      ]
+    },
+    "postAdapter/handMiddle": {
+      "chord": 0.20034552777384407,
+      "deviation": 0.124829446497477,
+      "share": 0.6230707911702833,
+      "path": 0.341396566993469,
+      "peakFrame": 127,
+      "peakClipTime": 2.1333333333333333,
+      "A": [
+        0.030209451090431962,
+        0.85788679363313,
+        -0.26256548280961567
+      ],
+      "B": [
+        -0.04010394015051252,
+        0.7674390483986636,
+        -0.09820745016995715
+      ],
+      "peakPoint": [
+        -0.06332448653872606,
+        0.7639860971756248,
+        -0.29029978576501103
+      ]
+    }
+  },
+  "rootTranslationChecks": [
+    {
+      "frame": 115,
+      "delta": [
+        0.0,
+        0.011428857495848321,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 116,
+      "delta": [
+        0.0,
+        0.011412539939490207,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 117,
+      "delta": [
+        0.0,
+        0.011393839633557779,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 118,
+      "delta": [
+        0.0,
+        0.011372767792665495,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 119,
+      "delta": [
+        0.0,
+        0.011349336954726286,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 120,
+      "delta": [
+        0.0,
+        0.011323560973637292,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 121,
+      "delta": [
+        0.0,
+        0.011295455011204436,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 122,
+      "delta": [
+        0.0,
+        0.011265035528307377,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 123,
+      "delta": [
+        0.0,
+        0.011232320275311292,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 124,
+      "delta": [
+        0.0,
+        0.0111973282817317,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 125,
+      "delta": [
+        0.0,
+        0.011160079845158988,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 126,
+      "delta": [
+        0.0,
+        0.01112059651944497,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 127,
+      "delta": [
+        0.0,
+        0.011078901102163918,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 128,
+      "delta": [
+        0.0,
+        0.01103501762135306,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 129,
+      "delta": [
+        0.0,
+        0.010988971321536756,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 130,
+      "delta": [
+        0.0,
+        0.01094078864904946,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 131,
+      "delta": [
+        0.0,
+        0.010890497236660135,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 132,
+      "delta": [
+        0.0,
+        0.010838125887509431,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 133,
+      "delta": [
+        0.0,
+        0.010783704558369855,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 134,
+      "delta": [
+        0.0,
+        0.010727264342235365,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 135,
+      "delta": [
+        0.0,
+        0.010668837450255042,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 136,
+      "delta": [
+        0.0,
+        0.010608457193018284,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 137,
+      "delta": [
+        0.0,
+        0.010546157961201619,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 138,
+      "delta": [
+        0.0,
+        0.010481975205592686,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 139,
+      "delta": [
+        0.0,
+        0.010415945416498262,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 140,
+      "delta": [
+        0.0,
+        0.010348106102549992,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 1.1102230246251565e-16
+    },
+    {
+      "frame": 141,
+      "delta": [
+        0.0,
+        0.010278495768923257,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    },
+    {
+      "frame": 142,
+      "delta": [
+        0.0,
+        0.010207153894975285,
+        0.0
+      ],
+      "commonRigidTranslationResidual": 0.0
+    }
+  ],
+  "keyFrameStageDeltas": [
+    {
+      "frame": 115,
+      "clipTime": 1.9333333333333333,
+      "ringNear": 0.36270987725310927,
+      "pocketNear": 0.0004880566652726593,
+      "pocketCue": 0,
+      "size": {
+        "wristGoalDelta": [
+          -0.0006760069848700048,
+          0.008031162064208508,
+          0.0014553680654103562
+        ],
+        "distance": 0.008189911217528012
+      },
+      "steady": {
+        "wristDelta": [
+          -0.0002321803993848917,
+          0.0033068164375179565,
+          0.001810886642534426
+        ],
+        "wristDistance": 0.003777334128907196,
+        "handMiddleDelta": [
+          0.0006074404725859676,
+          0.002996972696575506,
+          0.0022353908373968223
+        ],
+        "handMiddleDistance": 0.0037878491875564676
+      },
+      "pocket": null,
+      "pocketSoft": null
+    },
+    {
+      "frame": 127,
+      "clipTime": 2.1333333333333333,
+      "ringNear": 0,
+      "pocketNear": 0.19680247659045788,
+      "pocketCue": 0,
+      "size": {
+        "wristGoalDelta": [
+          0.01357432764498867,
+          -0.00017225367767070843,
+          0.0025159210385366504
+        ],
+        "distance": 0.01380658904346494
+      },
+      "steady": {
+        "wristDelta": [
+          -0.0021683946815079513,
+          0.004029594477532372,
+          -0.0017802044185836197
+        ],
+        "wristDistance": 0.004910060582120755,
+        "handMiddleDelta": [
+          -0.002366780368482091,
+          0.003952238915449824,
+          -0.0018201434077180223
+        ],
+        "handMiddleDistance": 0.00495325789577805
+      },
+      "pocket": null,
+      "pocketSoft": null
+    },
+    {
+      "frame": 142,
+      "clipTime": 2.3833333333333333,
+      "ringNear": 0,
+      "pocketNear": 0.9397551221470244,
+      "pocketCue": 0.8332907390738876,
+      "size": {
+        "wristGoalDelta": [
+          0.06500134785941977,
+          -0.0021017683273806265,
+          0.014193325007346005
+        ],
+        "distance": 0.06656608091518855
+      },
+      "steady": {
+        "wristDelta": [
+          -0.0005368108585476761,
+          -0.00016033745631471863,
+          -0.00043083046566402827
+        ],
+        "wristDistance": 0.0007067452779442186,
+        "handMiddleDelta": [
+          -0.0005694858394191052,
+          -0.00016085403827514888,
+          -0.0005512343713992562
+        ],
+        "handMiddleDistance": 0.0008087320168883133
+      },
+      "pocket": {
+        "wristDelta": [
+          0.0021050013879370943,
+          -0.00741016737281075,
+          0.010791984248155792
+        ],
+        "wristDistance": 0.013259281102259234,
+        "handMiddleDelta": [
+          0.001991982281882361,
+          -0.00830413916443562,
+          0.011267448332219515
+        ],
+        "handMiddleDistance": 0.014137967060114517
+      },
+      "pocketSoft": {
+        "wristDelta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wristDistance": 0.0,
+        "handMiddleDelta": [
+          3.5125929942481093e-11,
+          -2.2343349392883738e-11,
+          -1.224015333534112e-11
+        ],
+        "handMiddleDistance": 4.339213719199862e-11
+      }
+    }
+  ],
+  "preDrinkVariantIdentity": [
+    {
+      "array": "eff.handL",
+      "throughRecordIndex": 221,
+      "throughClipTime": 3.2,
+      "numericElements": 666,
+      "exactIdentity": true,
+      "maxDifference": 0.0
+    },
+    {
+      "array": "joints.shoulderL",
+      "throughRecordIndex": 221,
+      "throughClipTime": 3.2,
+      "numericElements": 888,
+      "exactIdentity": true,
+      "maxDifference": 0.0
+    },
+    {
+      "array": "joints.elbowL",
+      "throughRecordIndex": 221,
+      "throughClipTime": 3.2,
+      "numericElements": 888,
+      "exactIdentity": true,
+      "maxDifference": 0.0
+    },
+    {
+      "array": "joints.handL",
+      "throughRecordIndex": 221,
+      "throughClipTime": 3.2,
+      "numericElements": 888,
+      "exactIdentity": true,
+      "maxDifference": 0
+    }
+  ],
+  "pocketStageVariantIdentity": {
+    "comparisons": 264,
+    "allExact": true,
+    "failures": []
+  }
+}

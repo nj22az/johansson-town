@@ -1,0 +1,335 @@
+{
+  "status": "SAVED_NEUTRAL_DATA_DECOMPOSED_NOT_ANIMATION_ACCEPTANCE",
+  "scope": "Genuine standing Vy-recipe PLAYER/body bought-can Shikuwasa fixture. No new import/replay/model/source variant/tuning/render/test.",
+  "inputsStable": true,
+  "coreSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc",
+  "fixedStroke": {
+    "oldAuditFrames": [
+      115,
+      142
+    ],
+    "newPlayFrames": [
+      116,
+      143
+    ],
+    "frameCount": 28,
+    "fromActualTime": 1.9333333333333313,
+    "toActualTime": 2.3833333333333298,
+    "policy": "Same inherited start/end and all 28 samples; no resegmentation, no replacement three-sample audit."
+  },
+  "arcs": {
+    "sampled_middle": {
+      "point": "sampled_middle",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.1928620252409314,
+      "deviation": 0.10264775667257241,
+      "share": 0.5322341531171856,
+      "path": 0.2956867774604029,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.064598846779122,
+        0.7994328543800311,
+        -0.2415678753128248
+      ],
+      "B": [
+        -0.06459415496963372,
+        0.7270777554765205,
+        -0.11799737421388587
+      ],
+      "peakPoint": [
+        -0.026829787656218546,
+        0.7135893147738601,
+        -0.26776263793700233
+      ]
+    },
+    "guide_raw_wrist": {
+      "point": "guide_raw_wrist",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.20688698309931766,
+      "deviation": 0.10184996104122884,
+      "share": 0.4922975796516642,
+      "path": 0.30456836115577984,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.004345465017066792,
+        0.8381557085977015,
+        -0.25389074808569834
+      ],
+      "B": [
+        -0.138500081274689,
+        0.7737807184964691,
+        -0.11878621696252156
+      ],
+      "peakPoint": [
+        -0.0917560314519876,
+        0.7544628773942619,
+        -0.2740814776789676
+      ]
+    },
+    "guide_hook_wrist": {
+      "point": "guide_hook_wrist",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.20692850106656918,
+      "deviation": 0.10272893824812072,
+      "share": 0.4964465393535745,
+      "path": 0.3053516541463349,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.006098228029669868,
+        0.8384200260005682,
+        -0.2542423467351162
+      ],
+      "B": [
+        -0.13449794752969788,
+        0.7714963113059776,
+        -0.11795831838544635
+      ],
+      "peakPoint": [
+        -0.09093065673186612,
+        0.7541685734407463,
+        -0.27452126824951795
+      ]
+    },
+    "guide_ring_wrist": {
+      "point": "guide_ring_wrist",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.20646620008406996,
+      "deviation": 0.1055479243550181,
+      "share": 0.5112116380891427,
+      "path": 0.30985129312175846,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.00323346815732279,
+        0.8461403617203057,
+        -0.2524448033857897
+      ],
+      "B": [
+        -0.13449794752969788,
+        0.7714963113059776,
+        -0.11795831838544635
+      ],
+      "peakPoint": [
+        -0.09093065673186612,
+        0.7541685734407463,
+        -0.27452126824951795
+      ]
+    },
+    "guide_pocket_wrist": {
+      "point": "guide_pocket_wrist",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.1810015173616489,
+      "deviation": 0.11103265630914608,
+      "share": 0.6134349475496275,
+      "path": 0.3055215005873324,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.0032644767173461917,
+        0.846142448471574,
+        -0.25243538002220894
+      ],
+      "B": [
+        -0.07348329916297086,
+        0.775333360727111,
+        -0.10459289195656238
+      ],
+      "peakPoint": [
+        -0.07819182307622768,
+        0.7550145054156983,
+        -0.2715655566403657
+      ]
+    },
+    "main_wrist": {
+      "point": "main_wrist",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.18100151655258917,
+      "deviation": 0.11103266102303092,
+      "share": 0.6134349763349684,
+      "path": 0.30552150493219216,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.003264478138607522,
+        0.846142451140551,
+        -0.2524353831738794
+      ],
+      "B": [
+        -0.07348329230423606,
+        0.7753333683504839,
+        -0.10459289090315493
+      ],
+      "peakPoint": [
+        -0.07819182206844599,
+        0.7550145009921708,
+        -0.27156555545572636
+      ]
+    },
+    "main_middle": {
+      "point": "main_middle",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.18921186352536626,
+      "deviation": 0.12188993619264109,
+      "share": 0.6441981698272328,
+      "path": 0.3282564657990434,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.011561321278846159,
+        0.8548625644543356,
+        -0.2648007761236025
+      ],
+      "B": [
+        -0.05703705097501146,
+        0.7724118461325645,
+        -0.10892495480712322
+      ],
+      "peakPoint": [
+        -0.07480485533618957,
+        0.7554947065882701,
+        -0.28847941899572443
+      ]
+    },
+    "steady_middle": {
+      "point": "steady_middle",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.1887357409053166,
+      "deviation": 0.12420990050159428,
+      "share": 0.6581154152668247,
+      "path": 0.330246671911716,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.01201683623738626,
+        0.8578862331983146,
+        -0.26256536803437136
+      ],
+      "B": [
+        -0.05759659628552175,
+        0.7722192000754374,
+        -0.10947614782804463
+      ],
+      "peakPoint": [
+        -0.07737964835095186,
+        0.7593150243092588,
+        -0.29029939114964726
+      ]
+    },
+    "terminal_middle": {
+      "point": "terminal_middle",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.2008186266264721,
+      "deviation": 0.12506674231335801,
+      "share": 0.6227845714032565,
+      "path": 0.3417588256088573,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.01201683623738626,
+        0.8578862331983146,
+        -0.26256536803437136
+      ],
+      "B": [
+        -0.05513431509576784,
+        0.7640573377705955,
+        -0.09820301815585326
+      ],
+      "peakPoint": [
+        -0.07737964835095186,
+        0.7593150243092588,
+        -0.29029939114964726
+      ]
+    },
+    "final_middle": {
+      "point": "final_middle",
+      "fromPlayFrame": 116,
+      "toPlayFrame": 143,
+      "fromActualTime": 1.9333333333333313,
+      "toActualTime": 2.3833333333333298,
+      "chord": 0.20081862661380975,
+      "deviation": 0.12506674231384002,
+      "share": 0.6227845714449255,
+      "path": 0.34175882551591824,
+      "peakPlayFrame": 128,
+      "peakActualTime": 2.1333333333333306,
+      "A": [
+        0.01201683623738626,
+        0.8578862331983146,
+        -0.26256536803437136
+      ],
+      "B": [
+        -0.055134315059450184,
+        0.7640573377502508,
+        -0.09820301816810052
+      ],
+      "peakPoint": [
+        -0.07737964835095186,
+        0.7593150243092588,
+        -0.29029939114964726
+      ]
+    }
+  },
+  "boundary": {
+    "lastStrictlyPositiveSizeRing": 128,
+    "lastStrictlyPositiveSizeRingActualTime": 2.1333333333333306,
+    "lastStrictlyPositiveSizeRingValue": 3.139849491518021e-16,
+    "lastStrictlyPositiveRingTermNorm": 6.938893903907228e-18,
+    "firstExactlyZeroSizeRing": 129,
+    "firstExactlyZeroSizeRingActualTime": 2.1499999999999972,
+    "firstExactlyZeroMainRing": 128,
+    "firstExactlyZeroMainRingActualTime": 2.1333333333333306,
+    "firstTerminalPocket": 134,
+    "firstTerminalPocketActualTime": 2.2333333333333303
+  },
+  "residualMaxima": {
+    "end_to_final_common_translation": 1.734723475976807e-16,
+    "cached_final_wrist_to_physical": 2.2291027918243403e-16,
+    "cached_final_middle_to_physical": 2.237726045655905e-16,
+    "source_raw_wrist_to_physical": 1.1857187100668868e-16,
+    "hook_source_algebra": 4.17241792437887e-18,
+    "ring_source_algebra": 4.738348034991277e-18,
+    "sum_terms_to_original_sized_goal": 0.0,
+    "main_goal_to_sized_absolute": 0.0,
+    "main_solved_wrist_to_actual_goal": 1.576877263469199e-08,
+    "own-pocket_source_algebra": 1.5612511283791264e-17
+  },
+  "contactChecks": {
+    "hookLocalInverseSpread": 1.8926779167518858e-16,
+    "hookLocalInverseRoundtrip": 1.3877787807814457e-17,
+    "existingHookWorldReconstruction": 2.2898349882893854e-16,
+    "tabRingHookGapMin": 1.2502542653096376e-10,
+    "tabRingHookGapMax": 1.2502563634080055e-10
+  },
+  "authoritativeContacts": "contacts-r2.json",
+  "note": "REVIEW.md"
+}

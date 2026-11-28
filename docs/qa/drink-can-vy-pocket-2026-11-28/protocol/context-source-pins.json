@@ -1,0 +1,21 @@
+{
+  "status": "SOURCE_CONTEXT_ONLY_UNRUN",
+  "files": {
+    "src/game.js": {
+      "source": "/workspace/nj22az.github.io/johansson-town/src/game.js",
+      "sha256": "f6833e112fb9ad2860840770d90026d182a7b9f7277835dbd8e9fd3cfc23c7d5",
+      "bytes": 273054,
+      "scope": "source-only context, NOT imported/evaluated by the recorder"
+    },
+    "tools/animation-audit.mjs": {
+      "source": "/workspace/nj22az.github.io/johansson-town/tools/animation-audit.mjs",
+      "sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+      "bytes": 47836,
+      "scope": "source-only context, NOT imported/evaluated by the recorder"
+    }
+  },
+  "notes": [
+    "game.js onDrink actual caller inputs are reproduced; inventory and first-person timer are excluded.",
+    "Official hand-middle definition is read from animation-audit.mjs; the recorder selects the equivalent no-fist constant from frozen build.js without calling a geometry helper."
+  ]
+}

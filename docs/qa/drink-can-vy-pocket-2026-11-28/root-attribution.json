@@ -1,0 +1,32 @@
+{
+  "source": "Coordinator /root messages, not independently reconstructed terminal process logs",
+  "closedRootReportedSessions": {
+    "control": {
+      "session": 80717,
+      "exitCode": 0
+    },
+    "observe": {
+      "session": 20221,
+      "exitCode": 0
+    },
+    "comparator": {
+      "session": 14319,
+      "exitCode": 0
+    }
+  },
+  "analysisLocalToolReceipts": {
+    "savedFKAndTerms": {
+      "session": "fa2172",
+      "exitCode": 0
+    },
+    "contactR1": {
+      "session": "424484",
+      "exitCode": 0
+    },
+    "contactR2": {
+      "session": "452a02",
+      "exitCode": 0
+    }
+  },
+  "noNewRun": "Curation imports no game/model, invokes no recorder/comparator/analyzer/Blender/Node/test/audit/renderer."
+}

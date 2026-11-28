@@ -1,0 +1,30 @@
+{
+  "status": "OFFLINE_SAVED_DATA_COMPLETE_NO_PRODUCT_CHANGE",
+  "files": {
+    "analysis.py": {
+      "sha256": "e21b9dee3ba1510430229802558ec32571f59d0c08e14bde2031290daa17e83b",
+      "bytes": 13643
+    },
+    "report.json": {
+      "sha256": "97d5417f4baf15da63035e993b525b69e66824a10a2a9e87150b775b558937c5",
+      "bytes": 988322
+    },
+    "contacts-analysis-r2.py": {
+      "sha256": "3f061c85e1ea9c32cf9e963e5587eb121fcab8d3774399f365f86ef2c6aac9dc",
+      "bytes": 6971
+    },
+    "contacts-r2.json": {
+      "sha256": "911a6795669c396a8c188b6b117b2d209e937af7d048fcd2a7a53a42cd8fda6e",
+      "bytes": 117177
+    },
+    "REVIEW.md": {
+      "sha256": "493e6c0cf764aa6095b6049f1806b1ec095ef1e3db0a1631dfed0ceabd6066c4",
+      "bytes": 8493
+    },
+    "summary.json": {
+      "sha256": "109a6de58a52bf4bcb8c6c946c79fd031aa8b2996fd5315d76c3ebd9cb1a0586",
+      "bytes": 9703
+    }
+  },
+  "supersededRetained": "contacts.json / contacts-analysis.py: actual marker geometry valid; affine-distance reference fields not used."
+}

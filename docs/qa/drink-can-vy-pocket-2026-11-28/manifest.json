@@ -1,0 +1,3811 @@
+{
+  "schema": "johansson-qa-bundle-v1",
+  "status": "CLOSED_GENUINE_PLAYER_FACTORY_NEUTRALITY_AND_OFFLINE_CAUSAL_EVIDENCE_SOURCE_ONLY_REPAIR_PROPOSAL",
+  "coreSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc",
+  "reviewInputPinsSha256": "eda61ab6f717b8a6c4a4b39ed4024ef1a4cb55291fba5d4eb7461b80ff34cf77",
+  "sourceManifestSha256": "4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b",
+  "selectedBase": "generator1f440 / motioned4f / retarget7936; separate new reference-FK candidate inactive",
+  "results": {
+    "frames": 810,
+    "rngDraws": 806,
+    "loadedUrls": 202,
+    "actualClockWindowFrames": 34,
+    "observerEvents": 464,
+    "lifecycle": {
+      "tabOffPlayFrame": 100,
+      "tabPocketedPlayFrame": 151,
+      "naturalDisposalPlayFrame": 605,
+      "disposedTailFramesInclusive": 116
+    }
+  },
+  "scope": "Standing Vy-recipe player body + catalogue350ml Shikuwasa createBoughtCan/public drinkBought, not resident AI/inventory/whole game/render",
+  "coreAliases": [
+    {
+      "original": "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/core.json",
+      "archived": "results/core-b3105e2b.json.gz",
+      "decodedSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    },
+    {
+      "original": "/tmp/can-vy-sealed-pocket-protocol-r1/results/observe/core.json",
+      "archived": "results/core-b3105e2b.json.gz",
+      "decodedSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "protocol/ORIGINAL-PROTOCOL.md",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/PROTOCOL.md",
+      "sourceBytes": 11903,
+      "sourceSha256": "df0a392662bbae8366ef52afebdb56836642b693abde683a6da28f584209cd9e",
+      "storedBytes": 11903,
+      "storedSha256": "df0a392662bbae8366ef52afebdb56836642b693abde683a6da28f584209cd9e",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/ORIGINAL-README.md",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/README.md",
+      "sourceBytes": 1410,
+      "sourceSha256": "d2ba84661f37a42f330abd8de776ec81bf80ba3f879af44b0a4d7cde6a92ab66",
+      "storedBytes": 1410,
+      "storedSha256": "d2ba84661f37a42f330abd8de776ec81bf80ba3f879af44b0a4d7cde6a92ab66",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/ORIGINAL-HANDOFF.md",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/HANDOFF.md",
+      "sourceBytes": 1889,
+      "sourceSha256": "3371c8491ec1f6f9e0c3583c0cabeb3bcd042e252a056b44d797b488c0d373e6",
+      "storedBytes": 1889,
+      "storedSha256": "3371c8491ec1f6f9e0c3583c0cabeb3bcd042e252a056b44d797b488c0d373e6",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/record-player-pocket.mjs",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/record-player-pocket.mjs",
+      "sourceBytes": 15348,
+      "sourceSha256": "adbd325af5a6c1cefceeb4ca364abd0b9ddf72f1c57efb68fc34681a1e8fd595",
+      "storedBytes": 15348,
+      "storedSha256": "adbd325af5a6c1cefceeb4ca364abd0b9ddf72f1c57efb68fc34681a1e8fd595",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/compare-neutrality.py",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/compare-neutrality.py",
+      "sourceBytes": 13152,
+      "sourceSha256": "9b191aa47006905af09f5807ba73c9b2a8504f66c0252357a3417ae110dcc4ec",
+      "storedBytes": 13152,
+      "storedSha256": "9b191aa47006905af09f5807ba73c9b2a8504f66c0252357a3417ae110dcc4ec",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/observer.diff",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/observer.diff",
+      "sourceBytes": 7133,
+      "sourceSha256": "6dabc1dc084dd8b2c4fd70ae53ddbc16721dbaf08aaeb761b49878e0b91aca2d",
+      "storedBytes": 7133,
+      "storedSha256": "6dabc1dc084dd8b2c4fd70ae53ddbc16721dbaf08aaeb761b49878e0b91aca2d",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/review-input-pins.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/review-input-pins.json",
+      "sourceBytes": 1431,
+      "sourceSha256": "eda61ab6f717b8a6c4a4b39ed4024ef1a4cb55291fba5d4eb7461b80ff34cf77",
+      "storedBytes": 1431,
+      "storedSha256": "eda61ab6f717b8a6c4a4b39ed4024ef1a4cb55291fba5d4eb7461b80ff34cf77",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/context-source-pins.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/context-source-pins.json",
+      "sourceBytes": 966,
+      "sourceSha256": "0d6c7a9fd52193c65a6f95afa94249d429309840fc1855bfd550c7af0cf23773",
+      "storedBytes": 966,
+      "storedSha256": "0d6c7a9fd52193c65a6f95afa94249d429309840fc1855bfd550c7af0cf23773",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/source-preparation-script.py",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/source-preparation-script.py",
+      "sourceBytes": 9782,
+      "sourceSha256": "35a2917ef9e3d203cbe998d04c4f95d2a8012a75b067b9f96de021d8db8ff4af",
+      "storedBytes": 9782,
+      "storedSha256": "35a2917ef9e3d203cbe998d04c4f95d2a8012a75b067b9f96de021d8db8ff4af",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "protocol/source-manifest.json.gz",
+      "encoding": "gzip lossless mtime0",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/manifest.json",
+      "sourceBytes": 198824,
+      "sourceSha256": "4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b",
+      "storedBytes": 22756,
+      "storedSha256": "c30983e504e7a4126ceb86ce9017b48d777a7cf834168f6c78bf1879dc43f1ad",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "results/core-b3105e2b.json.gz",
+      "encoding": "gzip lossless mtime0",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/core.json",
+      "sourceBytes": 20469616,
+      "sourceSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc",
+      "storedBytes": 3112933,
+      "storedSha256": "0c5dc6a4a6f9bd1e74010b658a11d1f9bb092e8c7efe91d80e80be0932ab04f0",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "results/control-result.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/result.json",
+      "sourceBytes": 68783,
+      "sourceSha256": "633082da033a40eada15fb0670d321378cd3aa04b3ce233be13a0ad1e36ad687",
+      "storedBytes": 68783,
+      "storedSha256": "633082da033a40eada15fb0670d321378cd3aa04b3ce233be13a0ad1e36ad687",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "results/observe-result.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/results/observe/result.json",
+      "sourceBytes": 68784,
+      "sourceSha256": "044ef632f5b221b1f22873cd563a93e5e964b6b9c722ddc4a07fd3bc8eb51b09",
+      "storedBytes": 68784,
+      "storedSha256": "044ef632f5b221b1f22873cd563a93e5e964b6b9c722ddc4a07fd3bc8eb51b09",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "results/observations.json.gz",
+      "encoding": "gzip lossless mtime0",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/results/observe/observations.json",
+      "sourceBytes": 11745845,
+      "sourceSha256": "7df92e92cd48874433c6f764a39798913b6fffcfddf55b4223ae6764fc4ed5b3",
+      "storedBytes": 414115,
+      "storedSha256": "6a1bb638853196dfb27e800e9a15de123596a36572190cdb9dbb4a7bd0698749",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "results/neutrality.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-protocol-r1/results/neutrality.json",
+      "sourceBytes": 1333,
+      "sourceSha256": "525ff25f9779d713a1908082a4fdd305086cfd849ddf35cbea9ecf1e91d4a970",
+      "storedBytes": 1333,
+      "storedSha256": "525ff25f9779d713a1908082a4fdd305086cfd849ddf35cbea9ecf1e91d4a970",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/analysis.py",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/analysis.py",
+      "sourceBytes": 13643,
+      "sourceSha256": "e21b9dee3ba1510430229802558ec32571f59d0c08e14bde2031290daa17e83b",
+      "storedBytes": 13643,
+      "storedSha256": "e21b9dee3ba1510430229802558ec32571f59d0c08e14bde2031290daa17e83b",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/summary.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/summary.json",
+      "sourceBytes": 9703,
+      "sourceSha256": "109a6de58a52bf4bcb8c6c946c79fd031aa8b2996fd5315d76c3ebd9cb1a0586",
+      "storedBytes": 9703,
+      "storedSha256": "109a6de58a52bf4bcb8c6c946c79fd031aa8b2996fd5315d76c3ebd9cb1a0586",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/contacts-analysis-r2.py",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/contacts-analysis-r2.py",
+      "sourceBytes": 6971,
+      "sourceSha256": "3f061c85e1ea9c32cf9e963e5587eb121fcab8d3774399f365f86ef2c6aac9dc",
+      "storedBytes": 6971,
+      "storedSha256": "3f061c85e1ea9c32cf9e963e5587eb121fcab8d3774399f365f86ef2c6aac9dc",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/contacts-r2.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/contacts-r2.json",
+      "sourceBytes": 117177,
+      "sourceSha256": "911a6795669c396a8c188b6b117b2d209e937af7d048fcd2a7a53a42cd8fda6e",
+      "storedBytes": 117177,
+      "storedSha256": "911a6795669c396a8c188b6b117b2d209e937af7d048fcd2a7a53a42cd8fda6e",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/artifact-pins.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/artifact-pins.json",
+      "sourceBytes": 1032,
+      "sourceSha256": "dbc15866654324621ab28c17a8c96ea90efeb528b29047eda2bbfd003f61b001",
+      "storedBytes": 1032,
+      "storedSha256": "dbc15866654324621ab28c17a8c96ea90efeb528b29047eda2bbfd003f61b001",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/report.json.gz",
+      "encoding": "gzip lossless mtime0",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/report.json",
+      "sourceBytes": 988322,
+      "sourceSha256": "97d5417f4baf15da63035e993b525b69e66824a10a2a9e87150b775b558937c5",
+      "storedBytes": 141583,
+      "storedSha256": "ea39f04af2f105d1c5dbe11811902419a73ed735cffd3c7de73109f4a7c25af8",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "analysis/ORIGINAL-REVIEW.md",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/REVIEW.md",
+      "sourceBytes": 8493,
+      "sourceSha256": "493e6c0cf764aa6095b6049f1806b1ec095ef1e3db0a1631dfed0ceabd6066c4",
+      "storedBytes": 8493,
+      "storedSha256": "493e6c0cf764aa6095b6049f1806b1ec095ef1e3db0a1631dfed0ceabd6066c4",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "superseded/contacts-r1.json.gz",
+      "encoding": "gzip lossless mtime0",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/contacts.json",
+      "sourceBytes": 118768,
+      "sourceSha256": "d0adb0614d7eab58a07676b3fb38e339c72104944837b6a026f0e098bf9e77c2",
+      "storedBytes": 14704,
+      "storedSha256": "c7fef99ab7d1739bbf692c036da506e57b15cd29c6fc05675cffb88c3bd7e86c",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "superseded/contacts-analysis-r1.py",
+      "encoding": "exact bytes",
+      "source": "/tmp/can-vy-sealed-pocket-causal-r1/contacts-analysis.py",
+      "sourceBytes": 7031,
+      "sourceSha256": "c0b0419705844787198c3058af1c81fd15581f7c02ecc138d78b27939f039d86",
+      "storedBytes": 7031,
+      "storedSha256": "c0b0419705844787198c3058af1c81fd15581f7c02ecc138d78b27939f039d86",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "historical-context/VY-SEALED-POCKET-DECOMPOSITION-2026-11-28.md",
+      "encoding": "exact bytes",
+      "source": "/tmp/VY-SEALED-POCKET-DECOMPOSITION-2026-11-28.md",
+      "sourceBytes": 12257,
+      "sourceSha256": "2a4aaeba6bb5c08ed1e789c4ec7a29cdff7cdc09ea9cef2a108881c230d8de44",
+      "storedBytes": 12257,
+      "storedSha256": "2a4aaeba6bb5c08ed1e789c4ec7a29cdff7cdc09ea9cef2a108881c230d8de44",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "historical-context/vy-pocket-frame-decomposition.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/vy-pocket-frame-decomposition.json",
+      "sourceBytes": 6625,
+      "sourceSha256": "800bbc3684909b3225c5aff07362534f8411863f7b2a1b496d004be2bac819ee",
+      "storedBytes": 6625,
+      "storedSha256": "800bbc3684909b3225c5aff07362534f8411863f7b2a1b496d004be2bac819ee",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "historical-context/vy-pocket-runtime-stage-analysis.json",
+      "encoding": "exact bytes",
+      "source": "/tmp/vy-pocket-runtime-stage-analysis.json",
+      "sourceBytes": 19206,
+      "sourceSha256": "a8c6b8eb0f396e5f46142ab3535a89150d727a8c0ac10316f8b2d7f105a760f8",
+      "storedBytes": 19206,
+      "storedSha256": "a8c6b8eb0f396e5f46142ab3535a89150d727a8c0ac10316f8b2d7f105a760f8",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "collect.py",
+      "encoding": "exact bytes",
+      "source": "/tmp/collect-vy-pocket-evidence-r1.py",
+      "sourceBytes": 9562,
+      "sourceSha256": "ad48b917e2ef000ffe6b003f98f205548e3485aad7508ebdeb610a69874c0c9b",
+      "storedBytes": 9562,
+      "storedSha256": "ad48b917e2ef000ffe6b003f98f205548e3485aad7508ebdeb610a69874c0c9b",
+      "decodedVerifiedExact": true
+    }
+  ],
+  "verifiedSiblingReferences": [
+    {
+      "path": "docs/qa/drink-can-release-selected-2026-11-28/source/selected-1f440-drink-can.py.gz",
+      "relativeFromBundle": "../drink-can-release-selected-2026-11-28/source/selected-1f440-drink-can.py.gz",
+      "encoding": "gzip lossless",
+      "storedBytes": 22919,
+      "storedSha256": "cc34cd073fde1c45afaa707e2a3f490aac7c0cbefb2ec9d5339afd35b2aa0661",
+      "decodedBytes": 71096,
+      "decodedSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "docs/qa/drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "relativeFromBundle": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "encoding": "gzip lossless",
+      "storedBytes": 38775,
+      "storedSha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "decodedBytes": 161390,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "docs/qa/drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "relativeFromBundle": "../drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "encoding": "gzip lossless",
+      "storedBytes": 23684,
+      "storedSha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "decodedBytes": 85533,
+      "decodedSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "docs/qa/drink-can-terminal-owner-selected-2026-11-28/source/runtime-7936-drink-can.js.gz",
+      "relativeFromBundle": "../drink-can-terminal-owner-selected-2026-11-28/source/runtime-7936-drink-can.js.gz",
+      "encoding": "gzip lossless",
+      "storedBytes": 13194,
+      "storedSha256": "3e6cd5538423958511ca68a9b5db9d10a6046b151ad44c254df098ed6f0cf02e",
+      "decodedBytes": 36856,
+      "decodedSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+      "decodedVerifiedExact": true
+    },
+    {
+      "path": "docs/qa/drink-can-terminal-owner-selected-2026-11-28/provenance/actor-ab-manifest.json.gz",
+      "relativeFromBundle": "../drink-can-terminal-owner-selected-2026-11-28/provenance/actor-ab-manifest.json.gz",
+      "encoding": "gzip lossless",
+      "storedBytes": 18557,
+      "storedSha256": "e41fb44a709e09bacd96e434d2f9d70e09dddc1714b33669345d91bb05e57d41",
+      "decodedBytes": 156013,
+      "decodedSha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c",
+      "decodedVerifiedExact": true
+    }
+  ],
+  "verifiedOriginalInputPins": {
+    "/tmp/can-vy-sealed-pocket-protocol-r1/manifest.json": {
+      "bytes": 198824,
+      "sha256": "4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/results/neutrality.json": {
+      "bytes": 1333,
+      "sha256": "525ff25f9779d713a1908082a4fdd305086cfd849ddf35cbea9ecf1e91d4a970"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/result.json": {
+      "bytes": 68783,
+      "sha256": "633082da033a40eada15fb0670d321378cd3aa04b3ce233be13a0ad1e36ad687"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/results/observe/result.json": {
+      "bytes": 68784,
+      "sha256": "044ef632f5b221b1f22873cd563a93e5e964b6b9c722ddc4a07fd3bc8eb51b09"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/results/control/core.json": {
+      "bytes": 20469616,
+      "sha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/results/observe/core.json": {
+      "bytes": 20469616,
+      "sha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/review-input-pins.json": {
+      "bytes": 1431,
+      "sha256": "eda61ab6f717b8a6c4a4b39ed4024ef1a4cb55291fba5d4eb7461b80ff34cf77"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/observer.diff": {
+      "bytes": 7133,
+      "sha256": "6dabc1dc084dd8b2c4fd70ae53ddbc16721dbaf08aaeb761b49878e0b91aca2d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/record-player-pocket.mjs": {
+      "bytes": 15348,
+      "sha256": "adbd325af5a6c1cefceeb4ca364abd0b9ddf72f1c57efb68fc34681a1e8fd595"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/compare-neutrality.py": {
+      "bytes": 13152,
+      "sha256": "9b191aa47006905af09f5807ba73c9b2a8504f66c0252357a3417ae110dcc4ec"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/PROTOCOL.md": {
+      "bytes": 11903,
+      "sha256": "df0a392662bbae8366ef52afebdb56836642b693abde683a6da28f584209cd9e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/README.md": {
+      "bytes": 1410,
+      "sha256": "d2ba84661f37a42f330abd8de776ec81bf80ba3f879af44b0a4d7cde6a92ab66"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/HANDOFF.md": {
+      "bytes": 1889,
+      "sha256": "3371c8491ec1f6f9e0c3583c0cabeb3bcd042e252a056b44d797b488c0d373e6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/context-source-pins.json": {
+      "bytes": 966,
+      "sha256": "0d6c7a9fd52193c65a6f95afa94249d429309840fc1855bfd550c7af0cf23773"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/source-preparation-script.py": {
+      "bytes": 9782,
+      "sha256": "35a2917ef9e3d203cbe998d04c4f95d2a8012a75b067b9f96de021d8db8ff4af"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/context-sources/src/game.js": {
+      "bytes": 273054,
+      "sha256": "f6833e112fb9ad2860840770d90026d182a7b9f7277835dbd8e9fd3cfc23c7d5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/context-sources/tools/animation-audit.mjs": {
+      "bytes": 47836,
+      "sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/assets.js": {
+      "bytes": 255,
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/assets.js": {
+      "bytes": 255,
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/assets.js": {
+      "bytes": 255,
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/assets.js": {
+      "bytes": 255,
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/actors.js": {
+      "bytes": 20030,
+      "sha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/actors.js": {
+      "bytes": 20030,
+      "sha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/actors.js": {
+      "bytes": 20030,
+      "sha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/actors.js": {
+      "bytes": 20030,
+      "sha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/animate.js": {
+      "bytes": 243924,
+      "sha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/animate.js": {
+      "bytes": 243924,
+      "sha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/animate.js": {
+      "bytes": 243924,
+      "sha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/animate.js": {
+      "bytes": 243924,
+      "sha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/authored-skirt-data.js": {
+      "bytes": 52240,
+      "sha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/authored-skirt-data.js": {
+      "bytes": 52240,
+      "sha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/authored-skirt-data.js": {
+      "bytes": 52240,
+      "sha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/authored-skirt-data.js": {
+      "bytes": 52240,
+      "sha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/authored-skirt.js": {
+      "bytes": 4113,
+      "sha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/authored-skirt.js": {
+      "bytes": 4113,
+      "sha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/authored-skirt.js": {
+      "bytes": 4113,
+      "sha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/authored-skirt.js": {
+      "bytes": 4113,
+      "sha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/beard-mesh.js": {
+      "bytes": 7208,
+      "sha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/beard-mesh.js": {
+      "bytes": 7208,
+      "sha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/beard-mesh.js": {
+      "bytes": 7208,
+      "sha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/beard-mesh.js": {
+      "bytes": 7208,
+      "sha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/beer-hold.js": {
+      "bytes": 4342,
+      "sha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/beer-hold.js": {
+      "bytes": 4342,
+      "sha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/beer-hold.js": {
+      "bytes": 4342,
+      "sha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/beer-hold.js": {
+      "bytes": 4342,
+      "sha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/bicycle-pose.js": {
+      "bytes": 4652,
+      "sha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/bicycle-pose.js": {
+      "bytes": 4652,
+      "sha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/bicycle-pose.js": {
+      "bytes": 4652,
+      "sha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/bicycle-pose.js": {
+      "bytes": 4652,
+      "sha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/body-language.js": {
+      "bytes": 6901,
+      "sha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/body-language.js": {
+      "bytes": 6901,
+      "sha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/body-language.js": {
+      "bytes": 6901,
+      "sha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/body-language.js": {
+      "bytes": 6901,
+      "sha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/braid-path.js": {
+      "bytes": 525,
+      "sha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/braid-path.js": {
+      "bytes": 525,
+      "sha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/braid-path.js": {
+      "bytes": 525,
+      "sha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/braid-path.js": {
+      "bytes": 525,
+      "sha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/build.js": {
+      "bytes": 226583,
+      "sha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/build.js": {
+      "bytes": 226583,
+      "sha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/build.js": {
+      "bytes": 226583,
+      "sha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/build.js": {
+      "bytes": 226583,
+      "sha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/cast.js": {
+      "bytes": 40106,
+      "sha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/cast.js": {
+      "bytes": 40106,
+      "sha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/cast.js": {
+      "bytes": 40106,
+      "sha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/cast.js": {
+      "bytes": 40106,
+      "sha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/consume.js": {
+      "bytes": 27322,
+      "sha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/consume.js": {
+      "bytes": 27322,
+      "sha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/consume.js": {
+      "bytes": 27322,
+      "sha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/consume.js": {
+      "bytes": 27322,
+      "sha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/contrast-polo-mesh.js": {
+      "bytes": 18484,
+      "sha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/contrast-polo-mesh.js": {
+      "bytes": 18484,
+      "sha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/contrast-polo-mesh.js": {
+      "bytes": 18484,
+      "sha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/contrast-polo-mesh.js": {
+      "bytes": 18484,
+      "sha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/drink-beer.js": {
+      "bytes": 34829,
+      "sha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/drink-beer.js": {
+      "bytes": 34829,
+      "sha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/drink-beer.js": {
+      "bytes": 34829,
+      "sha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/drink-beer.js": {
+      "bytes": 34829,
+      "sha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/drink-can.js": {
+      "bytes": 36856,
+      "sha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/drink-can.js": {
+      "bytes": 38533,
+      "sha256": "e32ff70224a7194deaee9eaac9d48eeb9168ae55f73718306e47da67dc73cc5a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/drink-can.js": {
+      "bytes": 36856,
+      "sha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/drink-can.js": {
+      "bytes": 36702,
+      "sha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/ear-defenders.js": {
+      "bytes": 2650,
+      "sha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/ear-defenders.js": {
+      "bytes": 2650,
+      "sha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/ear-defenders.js": {
+      "bytes": 2650,
+      "sha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/ear-defenders.js": {
+      "bytes": 2650,
+      "sha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/expressive-poses.js": {
+      "bytes": 2879,
+      "sha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/expressive-poses.js": {
+      "bytes": 2879,
+      "sha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/expressive-poses.js": {
+      "bytes": 2879,
+      "sha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/expressive-poses.js": {
+      "bytes": 2879,
+      "sha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/eyes3d.js": {
+      "bytes": 24731,
+      "sha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/eyes3d.js": {
+      "bytes": 24731,
+      "sha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/eyes3d.js": {
+      "bytes": 24731,
+      "sha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/eyes3d.js": {
+      "bytes": 24731,
+      "sha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/face-acting.js": {
+      "bytes": 20650,
+      "sha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/face-acting.js": {
+      "bytes": 20650,
+      "sha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/face-acting.js": {
+      "bytes": 20650,
+      "sha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/face-acting.js": {
+      "bytes": 20650,
+      "sha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/face-features.js": {
+      "bytes": 24295,
+      "sha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/face-features.js": {
+      "bytes": 24295,
+      "sha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/face-features.js": {
+      "bytes": 24295,
+      "sha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/face-features.js": {
+      "bytes": 24295,
+      "sha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/face-objects.js": {
+      "bytes": 7005,
+      "sha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/face-objects.js": {
+      "bytes": 7005,
+      "sha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/face-objects.js": {
+      "bytes": 7005,
+      "sha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/face-objects.js": {
+      "bytes": 7005,
+      "sha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/face.js": {
+      "bytes": 76365,
+      "sha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/face.js": {
+      "bytes": 76365,
+      "sha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/face.js": {
+      "bytes": 76365,
+      "sha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/face.js": {
+      "bytes": 76365,
+      "sha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/figure-light.js": {
+      "bytes": 2375,
+      "sha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/figure-light.js": {
+      "bytes": 2375,
+      "sha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/figure-light.js": {
+      "bytes": 2375,
+      "sha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/figure-light.js": {
+      "bytes": 2375,
+      "sha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/foot-ground.js": {
+      "bytes": 7326,
+      "sha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/foot-ground.js": {
+      "bytes": 7326,
+      "sha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/foot-ground.js": {
+      "bytes": 7326,
+      "sha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/foot-ground.js": {
+      "bytes": 7326,
+      "sha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/fun-poses.js": {
+      "bytes": 30049,
+      "sha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/fun-poses.js": {
+      "bytes": 30049,
+      "sha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/fun-poses.js": {
+      "bytes": 30049,
+      "sha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/fun-poses.js": {
+      "bytes": 30049,
+      "sha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/gait.js": {
+      "bytes": 6035,
+      "sha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/gait.js": {
+      "bytes": 6035,
+      "sha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/gait.js": {
+      "bytes": 6035,
+      "sha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/gait.js": {
+      "bytes": 6035,
+      "sha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/garment.js": {
+      "bytes": 65803,
+      "sha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/garment.js": {
+      "bytes": 65803,
+      "sha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/garment.js": {
+      "bytes": 65803,
+      "sha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/garment.js": {
+      "bytes": 65803,
+      "sha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/hat-assets.js": {
+      "bytes": 15473,
+      "sha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/hat-assets.js": {
+      "bytes": 15473,
+      "sha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/hat-assets.js": {
+      "bytes": 15473,
+      "sha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/hat-assets.js": {
+      "bytes": 15473,
+      "sha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/head-cover.js": {
+      "bytes": 3166,
+      "sha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/head-cover.js": {
+      "bytes": 3166,
+      "sha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/head-cover.js": {
+      "bytes": 3166,
+      "sha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/head-cover.js": {
+      "bytes": 3166,
+      "sha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/head-profile.js": {
+      "bytes": 5911,
+      "sha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/head-profile.js": {
+      "bytes": 5911,
+      "sha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/head-profile.js": {
+      "bytes": 5911,
+      "sha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/head-profile.js": {
+      "bytes": 5911,
+      "sha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/kerchief.js": {
+      "bytes": 12243,
+      "sha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/kerchief.js": {
+      "bytes": 12243,
+      "sha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/kerchief.js": {
+      "bytes": 12243,
+      "sha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/kerchief.js": {
+      "bytes": 12243,
+      "sha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/long-fringe.js": {
+      "bytes": 1762,
+      "sha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/long-fringe.js": {
+      "bytes": 1762,
+      "sha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/long-fringe.js": {
+      "bytes": 1762,
+      "sha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/long-fringe.js": {
+      "bytes": 1762,
+      "sha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/looks-data.js": {
+      "bytes": 693,
+      "sha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/looks-data.js": {
+      "bytes": 693,
+      "sha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/looks-data.js": {
+      "bytes": 693,
+      "sha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/looks-data.js": {
+      "bytes": 693,
+      "sha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/looks.js": {
+      "bytes": 4043,
+      "sha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/looks.js": {
+      "bytes": 4043,
+      "sha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/looks.js": {
+      "bytes": 4043,
+      "sha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/looks.js": {
+      "bytes": 4043,
+      "sha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/motion.js": {
+      "bytes": 11040,
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/motion.js": {
+      "bytes": 11040,
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/motion.js": {
+      "bytes": 11040,
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/motion.js": {
+      "bytes": 11040,
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/motions/drink-beer-glass.js": {
+      "bytes": 202506,
+      "sha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/motions/drink-beer-glass.js": {
+      "bytes": 202506,
+      "sha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/motions/drink-beer-glass.js": {
+      "bytes": 202506,
+      "sha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-beer-glass.js": {
+      "bytes": 202506,
+      "sha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/motions/drink-beer-mug.js": {
+      "bytes": 200821,
+      "sha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/motions/drink-beer-mug.js": {
+      "bytes": 200821,
+      "sha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/motions/drink-beer-mug.js": {
+      "bytes": 200821,
+      "sha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-beer-mug.js": {
+      "bytes": 200821,
+      "sha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/motions/drink-beer-pint.js": {
+      "bytes": 202763,
+      "sha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/motions/drink-beer-pint.js": {
+      "bytes": 202763,
+      "sha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/motions/drink-beer-pint.js": {
+      "bytes": 202763,
+      "sha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-beer-pint.js": {
+      "bytes": 202763,
+      "sha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/motions/drink-can.js": {
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/motions/drink-can.js": {
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/motions/drink-can.js": {
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-can.js": {
+      "bytes": 161369,
+      "sha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/music-moves.js": {
+      "bytes": 3549,
+      "sha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/music-moves.js": {
+      "bytes": 3549,
+      "sha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/music-moves.js": {
+      "bytes": 3549,
+      "sha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/music-moves.js": {
+      "bytes": 3549,
+      "sha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/open-can.js": {
+      "bytes": 2323,
+      "sha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/open-can.js": {
+      "bytes": 2323,
+      "sha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/open-can.js": {
+      "bytes": 2323,
+      "sha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/open-can.js": {
+      "bytes": 2323,
+      "sha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/outfit-constants.js": {
+      "bytes": 3085,
+      "sha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/outfit-constants.js": {
+      "bytes": 3085,
+      "sha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/outfit-constants.js": {
+      "bytes": 3085,
+      "sha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/outfit-constants.js": {
+      "bytes": 3085,
+      "sha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/outfits.js": {
+      "bytes": 17004,
+      "sha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/outfits.js": {
+      "bytes": 17004,
+      "sha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/outfits.js": {
+      "bytes": 17004,
+      "sha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/outfits.js": {
+      "bytes": 17004,
+      "sha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/pair-poses.js": {
+      "bytes": 45435,
+      "sha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/pair-poses.js": {
+      "bytes": 45435,
+      "sha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/pair-poses.js": {
+      "bytes": 45435,
+      "sha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pair-poses.js": {
+      "bytes": 45435,
+      "sha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/personality.js": {
+      "bytes": 9485,
+      "sha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/personality.js": {
+      "bytes": 9485,
+      "sha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/personality.js": {
+      "bytes": 9485,
+      "sha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/personality.js": {
+      "bytes": 9485,
+      "sha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/pixar-face.js": {
+      "bytes": 5663,
+      "sha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/pixar-face.js": {
+      "bytes": 5663,
+      "sha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/pixar-face.js": {
+      "bytes": 5663,
+      "sha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar-face.js": {
+      "bytes": 5663,
+      "sha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/pixar-skin.js": {
+      "bytes": 6169,
+      "sha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/pixar-skin.js": {
+      "bytes": 6169,
+      "sha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/pixar-skin.js": {
+      "bytes": 6169,
+      "sha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar-skin.js": {
+      "bytes": 6169,
+      "sha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/pixar.js": {
+      "bytes": 33971,
+      "sha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/pixar.js": {
+      "bytes": 33971,
+      "sha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/pixar.js": {
+      "bytes": 33971,
+      "sha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar.js": {
+      "bytes": 33971,
+      "sha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/pleated-skirt.js": {
+      "bytes": 1110,
+      "sha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/pleated-skirt.js": {
+      "bytes": 1110,
+      "sha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/pleated-skirt.js": {
+      "bytes": 1110,
+      "sha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pleated-skirt.js": {
+      "bytes": 1110,
+      "sha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/police-data.js": {
+      "bytes": 10020,
+      "sha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/police-data.js": {
+      "bytes": 10020,
+      "sha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/police-data.js": {
+      "bytes": 10020,
+      "sha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/police-data.js": {
+      "bytes": 10020,
+      "sha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/police-uniform.js": {
+      "bytes": 28065,
+      "sha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/police-uniform.js": {
+      "bytes": 28065,
+      "sha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/police-uniform.js": {
+      "bytes": 28065,
+      "sha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/police-uniform.js": {
+      "bytes": 28065,
+      "sha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/recipe.js": {
+      "bytes": 20049,
+      "sha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/recipe.js": {
+      "bytes": 20049,
+      "sha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/recipe.js": {
+      "bytes": 20049,
+      "sha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/recipe.js": {
+      "bytes": 20049,
+      "sha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/body-kit.js": {
+      "bytes": 283554,
+      "sha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/body-kit.js": {
+      "bytes": 283554,
+      "sha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/body-kit.js": {
+      "bytes": 283554,
+      "sha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/body-kit.js": {
+      "bytes": 283554,
+      "sha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/broad-head.js": {
+      "bytes": 78606,
+      "sha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/broad-head.js": {
+      "bytes": 78606,
+      "sha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/broad-head.js": {
+      "bytes": 78606,
+      "sha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/broad-head.js": {
+      "bytes": 78606,
+      "sha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/burly-head.js": {
+      "bytes": 78602,
+      "sha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/burly-head.js": {
+      "bytes": 78602,
+      "sha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/burly-head.js": {
+      "bytes": 78602,
+      "sha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/burly-head.js": {
+      "bytes": 78602,
+      "sha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/child-head.js": {
+      "bytes": 78239,
+      "sha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/child-head.js": {
+      "bytes": 78239,
+      "sha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/child-head.js": {
+      "bytes": 78239,
+      "sha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/child-head.js": {
+      "bytes": 78239,
+      "sha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/gentle-head.js": {
+      "bytes": 78243,
+      "sha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/gentle-head.js": {
+      "bytes": 78243,
+      "sha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/gentle-head.js": {
+      "bytes": 78243,
+      "sha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/gentle-head.js": {
+      "bytes": 78243,
+      "sha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/kindly-head.js": {
+      "bytes": 78613,
+      "sha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/kindly-head.js": {
+      "bytes": 78613,
+      "sha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/kindly-head.js": {
+      "bytes": 78613,
+      "sha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/kindly-head.js": {
+      "bytes": 78613,
+      "sha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/lean-head.js": {
+      "bytes": 78242,
+      "sha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/lean-head.js": {
+      "bytes": 78242,
+      "sha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/lean-head.js": {
+      "bytes": 78242,
+      "sha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/lean-head.js": {
+      "bytes": 78242,
+      "sha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/rugged-head.js": {
+      "bytes": 78244,
+      "sha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/rugged-head.js": {
+      "bytes": 78244,
+      "sha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/rugged-head.js": {
+      "bytes": 78244,
+      "sha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/rugged-head.js": {
+      "bytes": 78244,
+      "sha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/serene-head.js": {
+      "bytes": 78602,
+      "sha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/serene-head.js": {
+      "bytes": 78602,
+      "sha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/serene-head.js": {
+      "bytes": 78602,
+      "sha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/serene-head.js": {
+      "bytes": 78602,
+      "sha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/softbob-hair.js": {
+      "bytes": 88370,
+      "sha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/softbob-hair.js": {
+      "bytes": 88370,
+      "sha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/softbob-hair.js": {
+      "bytes": 88370,
+      "sha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/softbob-hair.js": {
+      "bytes": 88370,
+      "sha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/softwave-hair.js": {
+      "bytes": 88368,
+      "sha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/softwave-hair.js": {
+      "bytes": 88368,
+      "sha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/softwave-hair.js": {
+      "bytes": 88368,
+      "sha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/softwave-hair.js": {
+      "bytes": 88368,
+      "sha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/sweptmop-hair.js": {
+      "bytes": 88368,
+      "sha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/sweptmop-hair.js": {
+      "bytes": 88368,
+      "sha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/sweptmop-hair.js": {
+      "bytes": 88368,
+      "sha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/sweptmop-hair.js": {
+      "bytes": 88368,
+      "sha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/sculpts/tiedback-hair.js": {
+      "bytes": 88367,
+      "sha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/sculpts/tiedback-hair.js": {
+      "bytes": 88367,
+      "sha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/sculpts/tiedback-hair.js": {
+      "bytes": 88367,
+      "sha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/tiedback-hair.js": {
+      "bytes": 88367,
+      "sha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/seat-support.js": {
+      "bytes": 3346,
+      "sha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/seat-support.js": {
+      "bytes": 3346,
+      "sha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/seat-support.js": {
+      "bytes": 3346,
+      "sha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/seat-support.js": {
+      "bytes": 3346,
+      "sha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/skirt-shape.js": {
+      "bytes": 2737,
+      "sha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/skirt-shape.js": {
+      "bytes": 2737,
+      "sha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/skirt-shape.js": {
+      "bytes": 2737,
+      "sha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/skirt-shape.js": {
+      "bytes": 2737,
+      "sha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/springs.js": {
+      "bytes": 12159,
+      "sha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/springs.js": {
+      "bytes": 12159,
+      "sha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/springs.js": {
+      "bytes": 12159,
+      "sha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/springs.js": {
+      "bytes": 12159,
+      "sha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/story-props.js": {
+      "bytes": 59502,
+      "sha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/story-props.js": {
+      "bytes": 59502,
+      "sha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/story-props.js": {
+      "bytes": 59502,
+      "sha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/story-props.js": {
+      "bytes": 59502,
+      "sha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/surface-foot-ground.js": {
+      "bytes": 33622,
+      "sha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/surface-foot-ground.js": {
+      "bytes": 33622,
+      "sha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/surface-foot-ground.js": {
+      "bytes": 33622,
+      "sha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/surface-foot-ground.js": {
+      "bytes": 33622,
+      "sha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/surface-gait-plan.js": {
+      "bytes": 10678,
+      "sha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/surface-gait-plan.js": {
+      "bytes": 10678,
+      "sha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/surface-gait-plan.js": {
+      "bytes": 10678,
+      "sha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/surface-gait-plan.js": {
+      "bytes": 10678,
+      "sha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/swept-ponytail-mesh.js": {
+      "bytes": 259806,
+      "sha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/swept-ponytail-mesh.js": {
+      "bytes": 259806,
+      "sha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/swept-ponytail-mesh.js": {
+      "bytes": 259806,
+      "sha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/swept-ponytail-mesh.js": {
+      "bytes": 259806,
+      "sha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/table-drink.js": {
+      "bytes": 24836,
+      "sha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/table-drink.js": {
+      "bytes": 24836,
+      "sha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/table-drink.js": {
+      "bytes": 24836,
+      "sha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/table-drink.js": {
+      "bytes": 24836,
+      "sha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/thuan-studio-design.js": {
+      "bytes": 2293,
+      "sha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/thuan-studio-design.js": {
+      "bytes": 2293,
+      "sha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/thuan-studio-design.js": {
+      "bytes": 2293,
+      "sha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/thuan-studio-design.js": {
+      "bytes": 2293,
+      "sha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/tools.js": {
+      "bytes": 3119,
+      "sha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/tools.js": {
+      "bytes": 3119,
+      "sha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/tools.js": {
+      "bytes": 3119,
+      "sha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/tools.js": {
+      "bytes": 3119,
+      "sha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/towel-fit.js": {
+      "bytes": 10806,
+      "sha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/towel-fit.js": {
+      "bytes": 10806,
+      "sha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/towel-fit.js": {
+      "bytes": 10806,
+      "sha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/towel-fit.js": {
+      "bytes": 10806,
+      "sha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/umbrella.js": {
+      "bytes": 7629,
+      "sha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/umbrella.js": {
+      "bytes": 7629,
+      "sha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/umbrella.js": {
+      "bytes": 7629,
+      "sha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/umbrella.js": {
+      "bytes": 7629,
+      "sha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/wardrobe.js": {
+      "bytes": 2654,
+      "sha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/wardrobe.js": {
+      "bytes": 2654,
+      "sha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/wardrobe.js": {
+      "bytes": 2654,
+      "sha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/wardrobe.js": {
+      "bytes": 2654,
+      "sha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/avatars/work-hands.js": {
+      "bytes": 8638,
+      "sha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/avatars/work-hands.js": {
+      "bytes": 8638,
+      "sha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/avatars/work-hands.js": {
+      "bytes": 8638,
+      "sha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/work-hands.js": {
+      "bytes": 8638,
+      "sha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/bought-can.js": {
+      "bytes": 5747,
+      "sha256": "2d806b3e66883f00bd1ded961c3f6f05eece45a0302ba89f788ac6492a58ced3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/bought-can.js": {
+      "bytes": 5747,
+      "sha256": "2d806b3e66883f00bd1ded961c3f6f05eece45a0302ba89f788ac6492a58ced3"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/commerce/bought-can.js": {
+      "bytes": 5747,
+      "sha256": "2d806b3e66883f00bd1ded961c3f6f05eece45a0302ba89f788ac6492a58ced3"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/bought-can.js": {
+      "bytes": 5747,
+      "sha256": "2d806b3e66883f00bd1ded961c3f6f05eece45a0302ba89f788ac6492a58ced3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/brands.js": {
+      "bytes": 1346,
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/brands.js": {
+      "bytes": 1346,
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/commerce/brands.js": {
+      "bytes": 1346,
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/brands.js": {
+      "bytes": 1346,
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/catalogue.js": {
+      "bytes": 1039,
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/catalogue.js": {
+      "bytes": 1039,
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/commerce/catalogue.js": {
+      "bytes": 1039,
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/catalogue.js": {
+      "bytes": 1039,
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/fresh-labels.js": {
+      "bytes": 9589,
+      "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/fresh-labels.js": {
+      "bytes": 9589,
+      "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/commerce/fresh-labels.js": {
+      "bytes": 9589,
+      "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/fresh-labels.js": {
+      "bytes": 9894,
+      "sha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/products-data.js": {
+      "bytes": 48166,
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/products-data.js": {
+      "bytes": 48166,
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/commerce/products-data.js": {
+      "bytes": 48166,
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/products-data.js": {
+      "bytes": 48166,
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/shop-stock.js": {
+      "bytes": 8585,
+      "sha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/shop-stock.js": {
+      "bytes": 8585,
+      "sha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/commerce/shop-stock.js": {
+      "bytes": 8585,
+      "sha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/shop-stock.js": {
+      "bytes": 8585,
+      "sha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/commerce/vending-catalogue.js": {
+      "bytes": 15710,
+      "sha256": "6cd7673643d3a82a74858138a068e2b1b0cf76528c504cfedfd27eabcbec07dc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/commerce/vending-catalogue.js": {
+      "bytes": 15710,
+      "sha256": "6cd7673643d3a82a74858138a068e2b1b0cf76528c504cfedfd27eabcbec07dc"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/commerce/vending-catalogue.js": {
+      "bytes": 15710,
+      "sha256": "6cd7673643d3a82a74858138a068e2b1b0cf76528c504cfedfd27eabcbec07dc"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/commerce/vending-catalogue.js": {
+      "bytes": 15710,
+      "sha256": "6cd7673643d3a82a74858138a068e2b1b0cf76528c504cfedfd27eabcbec07dc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/drinking/cycle.js": {
+      "bytes": 3320,
+      "sha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/drinking/cycle.js": {
+      "bytes": 3320,
+      "sha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/drinking/cycle.js": {
+      "bytes": 3320,
+      "sha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/drinking/cycle.js": {
+      "bytes": 3320,
+      "sha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/drinking/liquid.js": {
+      "bytes": 7288,
+      "sha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/drinking/liquid.js": {
+      "bytes": 7288,
+      "sha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/drinking/liquid.js": {
+      "bytes": 7288,
+      "sha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/drinking/liquid.js": {
+      "bytes": 7288,
+      "sha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/drinking/profiles.js": {
+      "bytes": 3059,
+      "sha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/drinking/profiles.js": {
+      "bytes": 3059,
+      "sha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/drinking/profiles.js": {
+      "bytes": 3059,
+      "sha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/drinking/profiles.js": {
+      "bytes": 3059,
+      "sha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/drinking/vessel.js": {
+      "bytes": 8488,
+      "sha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/drinking/vessel.js": {
+      "bytes": 8488,
+      "sha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/drinking/vessel.js": {
+      "bytes": 8488,
+      "sha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/drinking/vessel.js": {
+      "bytes": 8488,
+      "sha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/edition.js": {
+      "bytes": 3900,
+      "sha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/edition.js": {
+      "bytes": 3900,
+      "sha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/edition.js": {
+      "bytes": 3900,
+      "sha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/edition.js": {
+      "bytes": 3900,
+      "sha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/birthdays-data.js": {
+      "bytes": 423,
+      "sha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/birthdays-data.js": {
+      "bytes": 423,
+      "sha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/birthdays-data.js": {
+      "bytes": 423,
+      "sha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/birthdays-data.js": {
+      "bytes": 423,
+      "sha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/cast.js": {
+      "bytes": 31375,
+      "sha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/cast.js": {
+      "bytes": 31375,
+      "sha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/cast.js": {
+      "bytes": 31375,
+      "sha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/cast.js": {
+      "bytes": 31375,
+      "sha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/drunk.js": {
+      "bytes": 1038,
+      "sha256": "f6f4abb2e1b6b65c52d93c0b7efffb0efddc03cbd857e7b08bcdba474d07e586"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/drunk.js": {
+      "bytes": 1038,
+      "sha256": "f6f4abb2e1b6b65c52d93c0b7efffb0efddc03cbd857e7b08bcdba474d07e586"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/people/drunk.js": {
+      "bytes": 1038,
+      "sha256": "f6f4abb2e1b6b65c52d93c0b7efffb0efddc03cbd857e7b08bcdba474d07e586"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/drunk.js": {
+      "bytes": 1038,
+      "sha256": "f6f4abb2e1b6b65c52d93c0b7efffb0efddc03cbd857e7b08bcdba474d07e586"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/facing.js": {
+      "bytes": 5387,
+      "sha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/facing.js": {
+      "bytes": 5387,
+      "sha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/facing.js": {
+      "bytes": 5387,
+      "sha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/facing.js": {
+      "bytes": 5387,
+      "sha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/households.js": {
+      "bytes": 2860,
+      "sha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/households.js": {
+      "bytes": 2860,
+      "sha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/households.js": {
+      "bytes": 2860,
+      "sha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/households.js": {
+      "bytes": 2860,
+      "sha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/island-households.js": {
+      "bytes": 10405,
+      "sha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/island-households.js": {
+      "bytes": 10405,
+      "sha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/island-households.js": {
+      "bytes": 10405,
+      "sha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/island-households.js": {
+      "bytes": 10405,
+      "sha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/izakaya-bar.js": {
+      "bytes": 14255,
+      "sha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/izakaya-bar.js": {
+      "bytes": 14255,
+      "sha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/izakaya-bar.js": {
+      "bytes": 14255,
+      "sha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/izakaya-bar.js": {
+      "bytes": 14255,
+      "sha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/izakaya-beer.js": {
+      "bytes": 28629,
+      "sha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/izakaya-beer.js": {
+      "bytes": 28629,
+      "sha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/izakaya-beer.js": {
+      "bytes": 28629,
+      "sha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/izakaya-beer.js": {
+      "bytes": 28629,
+      "sha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/izakaya-food.js": {
+      "bytes": 7845,
+      "sha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/izakaya-food.js": {
+      "bytes": 7845,
+      "sha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/izakaya-food.js": {
+      "bytes": 7845,
+      "sha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/izakaya-food.js": {
+      "bytes": 7845,
+      "sha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/izakaya-serving-visuals.js": {
+      "bytes": 24870,
+      "sha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/izakaya-serving-visuals.js": {
+      "bytes": 24870,
+      "sha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/izakaya-serving-visuals.js": {
+      "bytes": 24870,
+      "sha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/izakaya-serving-visuals.js": {
+      "bytes": 24870,
+      "sha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/navmesh.js": {
+      "bytes": 3365,
+      "sha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/navmesh.js": {
+      "bytes": 3365,
+      "sha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/navmesh.js": {
+      "bytes": 3365,
+      "sha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js": {
+      "bytes": 3365,
+      "sha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/profiles.js": {
+      "bytes": 16609,
+      "sha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/profiles.js": {
+      "bytes": 16609,
+      "sha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/profiles.js": {
+      "bytes": 16609,
+      "sha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/profiles.js": {
+      "bytes": 16609,
+      "sha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/renamed.js": {
+      "bytes": 1685,
+      "sha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/renamed.js": {
+      "bytes": 1685,
+      "sha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/renamed.js": {
+      "bytes": 1685,
+      "sha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/renamed.js": {
+      "bytes": 1685,
+      "sha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/resident-personalities.js": {
+      "bytes": 8464,
+      "sha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/resident-personalities.js": {
+      "bytes": 8464,
+      "sha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/resident-personalities.js": {
+      "bytes": 8464,
+      "sha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/resident-personalities.js": {
+      "bytes": 8464,
+      "sha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/room-walk.js": {
+      "bytes": 3573,
+      "sha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/room-walk.js": {
+      "bytes": 3573,
+      "sha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/room-walk.js": {
+      "bytes": 3573,
+      "sha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/room-walk.js": {
+      "bytes": 3573,
+      "sha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/people/roster.js": {
+      "bytes": 25085,
+      "sha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/people/roster.js": {
+      "bytes": 25085,
+      "sha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/people/roster.js": {
+      "bytes": 25085,
+      "sha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/people/roster.js": {
+      "bytes": 25085,
+      "sha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/render/canvas-release.js": {
+      "bytes": 2279,
+      "sha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/render/canvas-release.js": {
+      "bytes": 2279,
+      "sha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/render/canvas-release.js": {
+      "bytes": 2279,
+      "sha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/render/canvas-release.js": {
+      "bytes": 2279,
+      "sha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/render/cel.js": {
+      "bytes": 17624,
+      "sha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/render/cel.js": {
+      "bytes": 17624,
+      "sha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/render/cel.js": {
+      "bytes": 17624,
+      "sha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/render/cel.js": {
+      "bytes": 17624,
+      "sha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/render/ground-palette.js": {
+      "bytes": 380,
+      "sha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/render/ground-palette.js": {
+      "bytes": 380,
+      "sha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/render/ground-palette.js": {
+      "bytes": 380,
+      "sha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/render/ground-palette.js": {
+      "bytes": 380,
+      "sha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/render/toy-surfaces.js": {
+      "bytes": 7113,
+      "sha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/render/toy-surfaces.js": {
+      "bytes": 7113,
+      "sha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/render/toy-surfaces.js": {
+      "bytes": 7113,
+      "sha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/render/toy-surfaces.js": {
+      "bytes": 7113,
+      "sha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/render/window-interior.js": {
+      "bytes": 11142,
+      "sha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/render/window-interior.js": {
+      "bytes": 11142,
+      "sha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/render/window-interior.js": {
+      "bytes": 11142,
+      "sha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/render/window-interior.js": {
+      "bytes": 11142,
+      "sha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/render/world-uv.js": {
+      "bytes": 1822,
+      "sha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/render/world-uv.js": {
+      "bytes": 1822,
+      "sha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/render/world-uv.js": {
+      "bytes": 1822,
+      "sha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/render/world-uv.js": {
+      "bytes": 1822,
+      "sha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/save.js": {
+      "bytes": 16203,
+      "sha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/save.js": {
+      "bytes": 16203,
+      "sha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/save.js": {
+      "bytes": 16203,
+      "sha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/save.js": {
+      "bytes": 16203,
+      "sha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/airport-district-plan.js": {
+      "bytes": 983,
+      "sha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/airport-district-plan.js": {
+      "bytes": 983,
+      "sha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/airport-district-plan.js": {
+      "bytes": 983,
+      "sha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/airport-district-plan.js": {
+      "bytes": 983,
+      "sha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/airport-ground.js": {
+      "bytes": 5202,
+      "sha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/airport-ground.js": {
+      "bytes": 5202,
+      "sha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/airport-ground.js": {
+      "bytes": 5202,
+      "sha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/airport-ground.js": {
+      "bytes": 5202,
+      "sha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/airport-island.js": {
+      "bytes": 14994,
+      "sha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/airport-island.js": {
+      "bytes": 14994,
+      "sha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/airport-island.js": {
+      "bytes": 14994,
+      "sha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/airport-island.js": {
+      "bytes": 14994,
+      "sha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/architecture-ground.js": {
+      "bytes": 745,
+      "sha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/architecture-ground.js": {
+      "bytes": 745,
+      "sha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/architecture-ground.js": {
+      "bytes": 745,
+      "sha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/architecture-ground.js": {
+      "bytes": 745,
+      "sha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/architecture-plan.js": {
+      "bytes": 11608,
+      "sha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/architecture-plan.js": {
+      "bytes": 11608,
+      "sha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/architecture-plan.js": {
+      "bytes": 11608,
+      "sha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/architecture-plan.js": {
+      "bytes": 11608,
+      "sha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/beach-layout.js": {
+      "bytes": 8357,
+      "sha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/beach-layout.js": {
+      "bytes": 8357,
+      "sha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/beach-layout.js": {
+      "bytes": 8357,
+      "sha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/beach-layout.js": {
+      "bytes": 8357,
+      "sha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/bicycle-fit.js": {
+      "bytes": 672,
+      "sha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/bicycle-fit.js": {
+      "bytes": 672,
+      "sha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/bicycle-fit.js": {
+      "bytes": 672,
+      "sha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/bicycle-fit.js": {
+      "bytes": 672,
+      "sha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/bookshop-workshop-layout.js": {
+      "bytes": 1264,
+      "sha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/bookshop-workshop-layout.js": {
+      "bytes": 1264,
+      "sha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/bookshop-workshop-layout.js": {
+      "bytes": 1264,
+      "sha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/bookshop-workshop-layout.js": {
+      "bytes": 1264,
+      "sha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/bus-station.js": {
+      "bytes": 2276,
+      "sha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/bus-station.js": {
+      "bytes": 2276,
+      "sha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/bus-station.js": {
+      "bytes": 2276,
+      "sha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/bus-station.js": {
+      "bytes": 2276,
+      "sha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/businesses.js": {
+      "bytes": 2936,
+      "sha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/businesses.js": {
+      "bytes": 2936,
+      "sha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/businesses.js": {
+      "bytes": 2936,
+      "sha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/businesses.js": {
+      "bytes": 2936,
+      "sha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/coastal-ground.js": {
+      "bytes": 2852,
+      "sha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/coastal-ground.js": {
+      "bytes": 2852,
+      "sha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/coastal-ground.js": {
+      "bytes": 2852,
+      "sha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/coastal-ground.js": {
+      "bytes": 2852,
+      "sha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/coyote-tunnel.js": {
+      "bytes": 19755,
+      "sha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/coyote-tunnel.js": {
+      "bytes": 19755,
+      "sha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/coyote-tunnel.js": {
+      "bytes": 19755,
+      "sha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/coyote-tunnel.js": {
+      "bytes": 19755,
+      "sha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/dining-layout.js": {
+      "bytes": 3421,
+      "sha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/dining-layout.js": {
+      "bytes": 3421,
+      "sha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/dining-layout.js": {
+      "bytes": 3421,
+      "sha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/dining-layout.js": {
+      "bytes": 3421,
+      "sha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/dock-workshop-layout.js": {
+      "bytes": 1313,
+      "sha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/dock-workshop-layout.js": {
+      "bytes": 1313,
+      "sha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/dock-workshop-layout.js": {
+      "bytes": 1313,
+      "sha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/dock-workshop-layout.js": {
+      "bytes": 1313,
+      "sha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/docklands-layout.js": {
+      "bytes": 521,
+      "sha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/docklands-layout.js": {
+      "bytes": 521,
+      "sha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/docklands-layout.js": {
+      "bytes": 521,
+      "sha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/docklands-layout.js": {
+      "bytes": 521,
+      "sha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/east-lawn.js": {
+      "bytes": 16398,
+      "sha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/east-lawn.js": {
+      "bytes": 16398,
+      "sha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/east-lawn.js": {
+      "bytes": 16398,
+      "sha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/east-lawn.js": {
+      "bytes": 16398,
+      "sha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-boards.js": {
+      "bytes": 4808,
+      "sha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-boards.js": {
+      "bytes": 4808,
+      "sha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-boards.js": {
+      "bytes": 4808,
+      "sha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-boards.js": {
+      "bytes": 4808,
+      "sha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-bridge-lantern-plan.js": {
+      "bytes": 5847,
+      "sha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-bridge-lantern-plan.js": {
+      "bytes": 5847,
+      "sha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-bridge-lantern-plan.js": {
+      "bytes": 5847,
+      "sha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-lantern-plan.js": {
+      "bytes": 5847,
+      "sha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-bridge-lantern.js": {
+      "bytes": 5339,
+      "sha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-bridge-lantern.js": {
+      "bytes": 5339,
+      "sha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-bridge-lantern.js": {
+      "bytes": 5339,
+      "sha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-lantern.js": {
+      "bytes": 5339,
+      "sha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-bridge-wipers-geometry.js": {
+      "bytes": 233400,
+      "sha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-bridge-wipers-geometry.js": {
+      "bytes": 233400,
+      "sha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-bridge-wipers-geometry.js": {
+      "bytes": 233400,
+      "sha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-wipers-geometry.js": {
+      "bytes": 233400,
+      "sha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-bridge-wipers.js": {
+      "bytes": 4245,
+      "sha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-bridge-wipers.js": {
+      "bytes": 4245,
+      "sha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-bridge-wipers.js": {
+      "bytes": 4245,
+      "sha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-wipers.js": {
+      "bytes": 4245,
+      "sha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-bridge.js": {
+      "bytes": 8981,
+      "sha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-bridge.js": {
+      "bytes": 8981,
+      "sha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-bridge.js": {
+      "bytes": 8981,
+      "sha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge.js": {
+      "bytes": 8981,
+      "sha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-electrical.js": {
+      "bytes": 27270,
+      "sha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-electrical.js": {
+      "bytes": 27270,
+      "sha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-electrical.js": {
+      "bytes": 27270,
+      "sha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-electrical.js": {
+      "bytes": 27270,
+      "sha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-engine-room-asset.js": {
+      "bytes": 1247,
+      "sha256": "4032b1f113467a6b1df7d7dd6965fa9237a4023c09160baeeb7177234e3d9ca8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-engine-room-asset.js": {
+      "bytes": 1247,
+      "sha256": "4032b1f113467a6b1df7d7dd6965fa9237a4023c09160baeeb7177234e3d9ca8"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-engine-room-asset.js": {
+      "bytes": 1247,
+      "sha256": "4032b1f113467a6b1df7d7dd6965fa9237a4023c09160baeeb7177234e3d9ca8"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-engine-room-asset.js": {
+      "bytes": 1247,
+      "sha256": "4032b1f113467a6b1df7d7dd6965fa9237a4023c09160baeeb7177234e3d9ca8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-engine-room-plan.js": {
+      "bytes": 2717,
+      "sha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-engine-room-plan.js": {
+      "bytes": 2717,
+      "sha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-engine-room-plan.js": {
+      "bytes": 2717,
+      "sha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-engine-room-plan.js": {
+      "bytes": 2717,
+      "sha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-interior.js": {
+      "bytes": 161410,
+      "sha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-interior.js": {
+      "bytes": 161410,
+      "sha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-interior.js": {
+      "bytes": 161410,
+      "sha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-interior.js": {
+      "bytes": 161410,
+      "sha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-kks.js": {
+      "bytes": 12573,
+      "sha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-kks.js": {
+      "bytes": 12573,
+      "sha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-kks.js": {
+      "bytes": 12573,
+      "sha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-kks.js": {
+      "bytes": 12573,
+      "sha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-model.js": {
+      "bytes": 79343,
+      "sha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-model.js": {
+      "bytes": 79343,
+      "sha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-model.js": {
+      "bytes": 79343,
+      "sha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-model.js": {
+      "bytes": 79343,
+      "sha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-pipe-routes.js": {
+      "bytes": 11880,
+      "sha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-pipe-routes.js": {
+      "bytes": 11880,
+      "sha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-pipe-routes.js": {
+      "bytes": 11880,
+      "sha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-pipe-routes.js": {
+      "bytes": 11880,
+      "sha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-piping.js": {
+      "bytes": 28603,
+      "sha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-piping.js": {
+      "bytes": 28603,
+      "sha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-piping.js": {
+      "bytes": 28603,
+      "sha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-piping.js": {
+      "bytes": 28603,
+      "sha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-plant-controls.js": {
+      "bytes": 9405,
+      "sha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-plant-controls.js": {
+      "bytes": 9405,
+      "sha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-plant-controls.js": {
+      "bytes": 9405,
+      "sha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-plant-controls.js": {
+      "bytes": 9405,
+      "sha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-plant.js": {
+      "bytes": 19886,
+      "sha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-plant.js": {
+      "bytes": 19886,
+      "sha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-plant.js": {
+      "bytes": 19886,
+      "sha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-plant.js": {
+      "bytes": 19886,
+      "sha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-safety-plan.js": {
+      "bytes": 13642,
+      "sha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-safety-plan.js": {
+      "bytes": 13642,
+      "sha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-safety-plan.js": {
+      "bytes": 13642,
+      "sha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-safety-plan.js": {
+      "bytes": 13642,
+      "sha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ferry-ship.js": {
+      "bytes": 53591,
+      "sha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ferry-ship.js": {
+      "bytes": 53591,
+      "sha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ferry-ship.js": {
+      "bytes": 53591,
+      "sha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ferry-ship.js": {
+      "bytes": 53591,
+      "sha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/forest-edge.js": {
+      "bytes": 6115,
+      "sha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/forest-edge.js": {
+      "bytes": 6115,
+      "sha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/forest-edge.js": {
+      "bytes": 6115,
+      "sha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/forest-edge.js": {
+      "bytes": 6115,
+      "sha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/fujita-houseboat.js": {
+      "bytes": 16341,
+      "sha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/fujita-houseboat.js": {
+      "bytes": 16341,
+      "sha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/fujita-houseboat.js": {
+      "bytes": 16341,
+      "sha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/fujita-houseboat.js": {
+      "bytes": 16341,
+      "sha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/fujita-layout.js": {
+      "bytes": 4442,
+      "sha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/fujita-layout.js": {
+      "bytes": 4442,
+      "sha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/fujita-layout.js": {
+      "bytes": 4442,
+      "sha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/fujita-layout.js": {
+      "bytes": 4442,
+      "sha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/garden-layout.js": {
+      "bytes": 4386,
+      "sha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/garden-layout.js": {
+      "bytes": 4386,
+      "sha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/garden-layout.js": {
+      "bytes": 4386,
+      "sha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/garden-layout.js": {
+      "bytes": 4386,
+      "sha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ground-layers.js": {
+      "bytes": 669,
+      "sha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ground-layers.js": {
+      "bytes": 669,
+      "sha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ground-layers.js": {
+      "bytes": 669,
+      "sha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ground-layers.js": {
+      "bytes": 669,
+      "sha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ground-plan.js": {
+      "bytes": 22594,
+      "sha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ground-plan.js": {
+      "bytes": 22594,
+      "sha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ground-plan.js": {
+      "bytes": 22594,
+      "sha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ground-plan.js": {
+      "bytes": 22594,
+      "sha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ground-standard.js": {
+      "bytes": 20252,
+      "sha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ground-standard.js": {
+      "bytes": 20252,
+      "sha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ground-standard.js": {
+      "bytes": 20252,
+      "sha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ground-standard.js": {
+      "bytes": 20252,
+      "sha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/halloween-props.js": {
+      "bytes": 17043,
+      "sha256": "446b80cf2b90b511ba94aae76a01e05b99db2fdbd08cfbae51963dffa162e88d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/halloween-props.js": {
+      "bytes": 17043,
+      "sha256": "446b80cf2b90b511ba94aae76a01e05b99db2fdbd08cfbae51963dffa162e88d"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/world/halloween-props.js": {
+      "bytes": 17043,
+      "sha256": "446b80cf2b90b511ba94aae76a01e05b99db2fdbd08cfbae51963dffa162e88d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/halloween-props.js": {
+      "bytes": 17043,
+      "sha256": "446b80cf2b90b511ba94aae76a01e05b99db2fdbd08cfbae51963dffa162e88d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/harbour-bench-dimensions.js": {
+      "bytes": 449,
+      "sha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/harbour-bench-dimensions.js": {
+      "bytes": 449,
+      "sha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/harbour-bench-dimensions.js": {
+      "bytes": 449,
+      "sha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/harbour-bench-dimensions.js": {
+      "bytes": 449,
+      "sha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/harbour-park-plan.js": {
+      "bytes": 4551,
+      "sha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/harbour-park-plan.js": {
+      "bytes": 4551,
+      "sha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/harbour-park-plan.js": {
+      "bytes": 4551,
+      "sha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/harbour-park-plan.js": {
+      "bytes": 4551,
+      "sha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/interiors/minato-bar.js": {
+      "bytes": 23011,
+      "sha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/interiors/minato-bar.js": {
+      "bytes": 23011,
+      "sha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/interiors/minato-bar.js": {
+      "bytes": 23011,
+      "sha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/interiors/minato-bar.js": {
+      "bytes": 23011,
+      "sha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/interiors/minato-compact-plan.js": {
+      "bytes": 7012,
+      "sha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/interiors/minato-compact-plan.js": {
+      "bytes": 7012,
+      "sha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/interiors/minato-compact-plan.js": {
+      "bytes": 7012,
+      "sha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/interiors/minato-compact-plan.js": {
+      "bytes": 7012,
+      "sha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/interiors/sakura-print.js": {
+      "bytes": 813,
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/interiors/sakura-print.js": {
+      "bytes": 813,
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/world/interiors/sakura-print.js": {
+      "bytes": 813,
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/interiors/sakura-print.js": {
+      "bytes": 813,
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/interiors/shared-dining-layout.js": {
+      "bytes": 3313,
+      "sha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/interiors/shared-dining-layout.js": {
+      "bytes": 3313,
+      "sha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/interiors/shared-dining-layout.js": {
+      "bytes": 3313,
+      "sha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/interiors/shared-dining-layout.js": {
+      "bytes": 3313,
+      "sha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/interiors/store-advertising.js": {
+      "bytes": 15767,
+      "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/interiors/store-advertising.js": {
+      "bytes": 15767,
+      "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/world/interiors/store-advertising.js": {
+      "bytes": 15767,
+      "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/interiors/store-advertising.js": {
+      "bytes": 16149,
+      "sha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/island-coast.js": {
+      "bytes": 4451,
+      "sha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/island-coast.js": {
+      "bytes": 4451,
+      "sha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/island-coast.js": {
+      "bytes": 4451,
+      "sha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/island-coast.js": {
+      "bytes": 4451,
+      "sha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/island-plan.js": {
+      "bytes": 4808,
+      "sha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/island-plan.js": {
+      "bytes": 4808,
+      "sha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/island-plan.js": {
+      "bytes": 4808,
+      "sha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/island-plan.js": {
+      "bytes": 4808,
+      "sha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/johansson-house-cad.js": {
+      "bytes": 53710,
+      "sha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/johansson-house-cad.js": {
+      "bytes": 53710,
+      "sha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/johansson-house-cad.js": {
+      "bytes": 53710,
+      "sha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/johansson-house-cad.js": {
+      "bytes": 53710,
+      "sha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/johansson-house.js": {
+      "bytes": 20691,
+      "sha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/johansson-house.js": {
+      "bytes": 20691,
+      "sha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/johansson-house.js": {
+      "bytes": 20691,
+      "sha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/johansson-house.js": {
+      "bytes": 20691,
+      "sha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/johansson-marine.js": {
+      "bytes": 5321,
+      "sha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/johansson-marine.js": {
+      "bytes": 5321,
+      "sha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/johansson-marine.js": {
+      "bytes": 5321,
+      "sha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/johansson-marine.js": {
+      "bytes": 5321,
+      "sha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/kitahama-layout.js": {
+      "bytes": 7766,
+      "sha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/kitahama-layout.js": {
+      "bytes": 7766,
+      "sha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/kitahama-layout.js": {
+      "bytes": 7766,
+      "sha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/kitahama-layout.js": {
+      "bytes": 7766,
+      "sha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/kitano-hamlet-layout.js": {
+      "bytes": 6201,
+      "sha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/kitano-hamlet-layout.js": {
+      "bytes": 6201,
+      "sha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/kitano-hamlet-layout.js": {
+      "bytes": 6201,
+      "sha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/kitano-hamlet-layout.js": {
+      "bytes": 6201,
+      "sha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/kitano-link-plan.js": {
+      "bytes": 5196,
+      "sha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/kitano-link-plan.js": {
+      "bytes": 5196,
+      "sha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/kitano-link-plan.js": {
+      "bytes": 5196,
+      "sha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/kitano-link-plan.js": {
+      "bytes": 5196,
+      "sha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/layout.js": {
+      "bytes": 13093,
+      "sha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/layout.js": {
+      "bytes": 13093,
+      "sha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/layout.js": {
+      "bytes": 13093,
+      "sha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/layout.js": {
+      "bytes": 13093,
+      "sha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/light-pools.js": {
+      "bytes": 4441,
+      "sha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/light-pools.js": {
+      "bytes": 4441,
+      "sha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/light-pools.js": {
+      "bytes": 4441,
+      "sha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/light-pools.js": {
+      "bytes": 4441,
+      "sha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/main-road.js": {
+      "bytes": 1475,
+      "sha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/main-road.js": {
+      "bytes": 1475,
+      "sha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/main-road.js": {
+      "bytes": 1475,
+      "sha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/main-road.js": {
+      "bytes": 1475,
+      "sha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/neighbourhood-ground.js": {
+      "bytes": 4785,
+      "sha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/neighbourhood-ground.js": {
+      "bytes": 4785,
+      "sha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/neighbourhood-ground.js": {
+      "bytes": 4785,
+      "sha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/neighbourhood-ground.js": {
+      "bytes": 4785,
+      "sha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/ocean.js": {
+      "bytes": 21078,
+      "sha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/ocean.js": {
+      "bytes": 21078,
+      "sha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/ocean.js": {
+      "bytes": 21078,
+      "sha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/ocean.js": {
+      "bytes": 21078,
+      "sha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/oil-jetty-layout.js": {
+      "bytes": 1307,
+      "sha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/oil-jetty-layout.js": {
+      "bytes": 1307,
+      "sha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/oil-jetty-layout.js": {
+      "bytes": 1307,
+      "sha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/oil-jetty-layout.js": {
+      "bytes": 1307,
+      "sha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/okinawa/kit.js": {
+      "bytes": 15345,
+      "sha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/okinawa/kit.js": {
+      "bytes": 15345,
+      "sha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/okinawa/kit.js": {
+      "bytes": 15345,
+      "sha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/okinawa/kit.js": {
+      "bytes": 15345,
+      "sha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/okinawa/layout.js": {
+      "bytes": 8794,
+      "sha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/okinawa/layout.js": {
+      "bytes": 8794,
+      "sha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/okinawa/layout.js": {
+      "bytes": 8794,
+      "sha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/okinawa/layout.js": {
+      "bytes": 8794,
+      "sha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/okinawa/trees.js": {
+      "bytes": 8572,
+      "sha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/okinawa/trees.js": {
+      "bytes": 8572,
+      "sha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/okinawa/trees.js": {
+      "bytes": 8572,
+      "sha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/okinawa/trees.js": {
+      "bytes": 8572,
+      "sha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/park-layout.js": {
+      "bytes": 2412,
+      "sha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/park-layout.js": {
+      "bytes": 2412,
+      "sha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/park-layout.js": {
+      "bytes": 2412,
+      "sha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/park-layout.js": {
+      "bytes": 2412,
+      "sha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/plan-index.js": {
+      "bytes": 4737,
+      "sha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/plan-index.js": {
+      "bytes": 4737,
+      "sha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/plan-index.js": {
+      "bytes": 4737,
+      "sha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/plan-index.js": {
+      "bytes": 4737,
+      "sha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/police-station-layout.js": {
+      "bytes": 5848,
+      "sha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/police-station-layout.js": {
+      "bytes": 5848,
+      "sha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/police-station-layout.js": {
+      "bytes": 5848,
+      "sha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/police-station-layout.js": {
+      "bytes": 5848,
+      "sha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/school-layout.js": {
+      "bytes": 7661,
+      "sha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/school-layout.js": {
+      "bytes": 7661,
+      "sha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/school-layout.js": {
+      "bytes": 7661,
+      "sha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/school-layout.js": {
+      "bytes": 7661,
+      "sha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/shopping-lane-plan.js": {
+      "bytes": 1871,
+      "sha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/shopping-lane-plan.js": {
+      "bytes": 1871,
+      "sha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/shopping-lane-plan.js": {
+      "bytes": 1871,
+      "sha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/shopping-lane-plan.js": {
+      "bytes": 1871,
+      "sha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/sign-plate.js": {
+      "bytes": 1267,
+      "sha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/sign-plate.js": {
+      "bytes": 1267,
+      "sha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/sign-plate.js": {
+      "bytes": 1267,
+      "sha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/sign-plate.js": {
+      "bytes": 1267,
+      "sha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/staff-bench.js": {
+      "bytes": 4638,
+      "sha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/staff-bench.js": {
+      "bytes": 4638,
+      "sha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/staff-bench.js": {
+      "bytes": 4638,
+      "sha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/staff-bench.js": {
+      "bytes": 4638,
+      "sha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/street-plan.js": {
+      "bytes": 7004,
+      "sha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/street-plan.js": {
+      "bytes": 7004,
+      "sha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/street-plan.js": {
+      "bytes": 7004,
+      "sha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/street-plan.js": {
+      "bytes": 7004,
+      "sha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/terrain-surface.js": {
+      "bytes": 762,
+      "sha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/terrain-surface.js": {
+      "bytes": 762,
+      "sha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/terrain-surface.js": {
+      "bytes": 762,
+      "sha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/terrain-surface.js": {
+      "bytes": 762,
+      "sha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/tree-design-data.js": {
+      "bytes": 634772,
+      "sha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/tree-design-data.js": {
+      "bytes": 634772,
+      "sha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/tree-design-data.js": {
+      "bytes": 634772,
+      "sha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/tree-design-data.js": {
+      "bytes": 634772,
+      "sha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/tree-designs.js": {
+      "bytes": 4898,
+      "sha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/tree-designs.js": {
+      "bytes": 4898,
+      "sha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/tree-designs.js": {
+      "bytes": 4898,
+      "sha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/tree-designs.js": {
+      "bytes": 4898,
+      "sha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/tropical-island.js": {
+      "bytes": 27071,
+      "sha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/tropical-island.js": {
+      "bytes": 27071,
+      "sha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/tropical-island.js": {
+      "bytes": 27071,
+      "sha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/tropical-island.js": {
+      "bytes": 27071,
+      "sha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/vegetation-kit.js": {
+      "bytes": 17713,
+      "sha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/vegetation-kit.js": {
+      "bytes": 17713,
+      "sha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/vegetation-kit.js": {
+      "bytes": 17713,
+      "sha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/vegetation-kit.js": {
+      "bytes": 17713,
+      "sha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/vending.js": {
+      "bytes": 50319,
+      "sha256": "0bde825dd16a2b64fe6fc5f4b218d386d041db47b62c8f50b8c7f35a1de0684a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/vending.js": {
+      "bytes": 50319,
+      "sha256": "0bde825dd16a2b64fe6fc5f4b218d386d041db47b62c8f50b8c7f35a1de0684a"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/world/vending.js": {
+      "bytes": 50319,
+      "sha256": "0bde825dd16a2b64fe6fc5f4b218d386d041db47b62c8f50b8c7f35a1de0684a"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/vending.js": {
+      "bytes": 50319,
+      "sha256": "0bde825dd16a2b64fe6fc5f4b218d386d041db47b62c8f50b8c7f35a1de0684a"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/warehouse-layout.js": {
+      "bytes": 2581,
+      "sha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/warehouse-layout.js": {
+      "bytes": 2581,
+      "sha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/warehouse-layout.js": {
+      "bytes": 2581,
+      "sha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/warehouse-layout.js": {
+      "bytes": 2581,
+      "sha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/west-shore.js": {
+      "bytes": 10380,
+      "sha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/west-shore.js": {
+      "bytes": 10380,
+      "sha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/west-shore.js": {
+      "bytes": 10380,
+      "sha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/west-shore.js": {
+      "bytes": 10380,
+      "sha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/west-yard.js": {
+      "bytes": 4388,
+      "sha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/west-yard.js": {
+      "bytes": 4388,
+      "sha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/west-yard.js": {
+      "bytes": 4388,
+      "sha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/west-yard.js": {
+      "bytes": 4388,
+      "sha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/src/world/yard-homes-layout.js": {
+      "bytes": 1307,
+      "sha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/src/world/yard-homes-layout.js": {
+      "bytes": 1307,
+      "sha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/src/world/yard-homes-layout.js": {
+      "bytes": 1307,
+      "sha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/world/yard-homes-layout.js": {
+      "bytes": 1307,
+      "sha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/tests/fixtures.mjs": {
+      "bytes": 3692,
+      "sha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/tests/fixtures.mjs": {
+      "bytes": 3692,
+      "sha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/tests/fixtures.mjs": {
+      "bytes": 3692,
+      "sha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234"
+    },
+    "/workspace/nj22az.github.io/johansson-town/tests/fixtures.mjs": {
+      "bytes": 3692,
+      "sha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/vendor/BufferGeometryUtils.js": {
+      "bytes": 31780,
+      "sha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/vendor/BufferGeometryUtils.js": {
+      "bytes": 31780,
+      "sha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/vendor/BufferGeometryUtils.js": {
+      "bytes": 31780,
+      "sha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
+    },
+    "/workspace/nj22az.github.io/johansson-town/vendor/BufferGeometryUtils.js": {
+      "bytes": 31780,
+      "sha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/vendor/GLTFLoader.js": {
+      "bytes": 110278,
+      "sha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/vendor/GLTFLoader.js": {
+      "bytes": 110278,
+      "sha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/vendor/GLTFLoader.js": {
+      "bytes": 110278,
+      "sha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42"
+    },
+    "/workspace/nj22az.github.io/johansson-town/vendor/GLTFLoader.js": {
+      "bytes": 110278,
+      "sha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/raw/vendor/three.module.js": {
+      "bytes": 1314680,
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/sources/evaluated/vendor/three.module.js": {
+      "bytes": 1314680,
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    "/tmp/can-terminal-bias-owner-r1/sources/candidate/vendor/three.module.js": {
+      "bytes": 1314680,
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    "/workspace/nj22az.github.io/johansson-town/vendor/three.module.js": {
+      "bytes": 1314680,
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/selected-identity/tools/blender/drink-can.py": {
+      "bytes": 71096,
+      "sha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tools/blender/drink-can.py": {
+      "bytes": 71096,
+      "sha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/selected-identity/tests/drink-can.verify.json": {
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json": {
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/selected-identity/validation-completion.json": {
+      "bytes": 2769,
+      "sha256": "ff4295711b42a7cdd6d21e15fcb0e208f56438acd9d7d1a627a34104da4e5e21"
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/validation-completion.json": {
+      "bytes": 2769,
+      "sha256": "ff4295711b42a7cdd6d21e15fcb0e208f56438acd9d7d1a627a34104da4e5e21"
+    },
+    "/workspace/nj22az.github.io/johansson-town/tools/blender/drink-can.py": {
+      "bytes": 70894,
+      "sha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2"
+    },
+    "/workspace/nj22az.github.io/johansson-town/tests/drink-can.verify.json": {
+      "bytes": 85538,
+      "sha256": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9"
+    },
+    "/workspace/nj22az.github.io/johansson-town/tests/animation-principles.baseline.json": {
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    "/workspace/nj22az.github.io/johansson-town/src/game.js": {
+      "bytes": 273054,
+      "sha256": "f6833e112fb9ad2860840770d90026d182a7b9f7277835dbd8e9fd3cfc23c7d5"
+    },
+    "/workspace/nj22az.github.io/johansson-town/tools/animation-audit.mjs": {
+      "bytes": 47836,
+      "sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/report.json": {
+      "bytes": 988322,
+      "sha256": "97d5417f4baf15da63035e993b525b69e66824a10a2a9e87150b775b558937c5"
+    },
+    "/tmp/can-vy-sealed-pocket-protocol-r1/results/observe/observations.json": {
+      "bytes": 11745845,
+      "sha256": "7df92e92cd48874433c6f764a39798913b6fffcfddf55b4223ae6764fc4ed5b3"
+    },
+    "/tmp/vy-pocket-runtime-stage-analysis.json": {
+      "bytes": 19206,
+      "sha256": "a8c6b8eb0f396e5f46142ab3535a89150d727a8c0ac10316f8b2d7f105a760f8"
+    },
+    "/tmp/vy-pocket-frame-decomposition.json": {
+      "bytes": 6625,
+      "sha256": "800bbc3684909b3225c5aff07362534f8411863f7b2a1b496d004be2bac819ee"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/contacts-r2.json": {
+      "bytes": 117177,
+      "sha256": "911a6795669c396a8c188b6b117b2d209e937af7d048fcd2a7a53a42cd8fda6e"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/artifact-pins.json": {
+      "bytes": 1032,
+      "sha256": "dbc15866654324621ab28c17a8c96ea90efeb528b29047eda2bbfd003f61b001"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/analysis.py": {
+      "bytes": 13643,
+      "sha256": "e21b9dee3ba1510430229802558ec32571f59d0c08e14bde2031290daa17e83b"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/contacts-analysis-r2.py": {
+      "bytes": 6971,
+      "sha256": "3f061c85e1ea9c32cf9e963e5587eb121fcab8d3774399f365f86ef2c6aac9dc"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/REVIEW.md": {
+      "bytes": 8493,
+      "sha256": "493e6c0cf764aa6095b6049f1806b1ec095ef1e3db0a1631dfed0ceabd6066c4"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/summary.json": {
+      "bytes": 9703,
+      "sha256": "109a6de58a52bf4bcb8c6c946c79fd031aa8b2996fd5315d76c3ebd9cb1a0586"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/contacts.json": {
+      "bytes": 118768,
+      "sha256": "d0adb0614d7eab58a07676b3fb38e339c72104944837b6a026f0e098bf9e77c2"
+    },
+    "/tmp/can-vy-sealed-pocket-causal-r1/contacts-analysis.py": {
+      "bytes": 7031,
+      "sha256": "c0b0419705844787198c3058af1c81fd15581f7c02ecc138d78b27939f039d86"
+    },
+    "/tmp/VY-SEALED-POCKET-DECOMPOSITION-2026-11-28.md": {
+      "bytes": 12257,
+      "sha256": "2a4aaeba6bb5c08ed1e789c4ec7a29cdff7cdc09ea9cef2a108881c230d8de44"
+    },
+    "/tmp/collect-vy-pocket-evidence-r1.py": {
+      "bytes": 9562,
+      "sha256": "ad48b917e2ef000ffe6b003f98f205548e3485aad7508ebdeb610a69874c0c9b"
+    },
+    "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-release-selected-2026-11-28/source/selected-1f440-drink-can.py.gz": {
+      "bytes": 22919,
+      "sha256": "cc34cd073fde1c45afaa707e2a3f490aac7c0cbefb2ec9d5339afd35b2aa0661"
+    },
+    "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz": {
+      "bytes": 38775,
+      "sha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450"
+    },
+    "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz": {
+      "bytes": 23684,
+      "sha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17"
+    },
+    "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-terminal-owner-selected-2026-11-28/source/runtime-7936-drink-can.js.gz": {
+      "bytes": 13194,
+      "sha256": "3e6cd5538423958511ca68a9b5db9d10a6046b151ad44c254df098ed6f0cf02e"
+    },
+    "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-terminal-owner-selected-2026-11-28/provenance/actor-ab-manifest.json.gz": {
+      "bytes": 18557,
+      "sha256": "e41fb44a709e09bacd96e434d2f9d70e09dddc1714b33669345d91bb05e57d41"
+    }
+  },
+  "allOriginalsAndDecodedCopiesStable": true,
+  "proposal": "REPAIR-PROPOSAL.md: one unimplemented, unevaluated Blender-first point-flight/retarget proposal; no pass promise",
+  "reproductionLimits": "Original scripts retain absolute paths and historical UNRUN preparation text. Restore/hash saved bytes in a fresh external workspace and separately review any path-only adapter before a reproduction. Do not run archived scripts in place or imply curation reran them.",
+  "superseded": "Only contacts-r2.json is authoritative. r1 affine-distance expectation fields were inappropriate for quaternion-blended point IK and are retained labelled, not used.",
+  "notAcceptance": "No candidate source edit, bake, replay, numeric variant, generated edit, test/audit/full guard/render/device/live/publication or brief change."
+}

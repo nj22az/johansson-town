@@ -605,3 +605,27 @@ stays on the recovered hook within 1.26e−10 m; full pocket cue leaves .147651 
 distances prove neither mesh clearance nor grasp quality. `/tmp/can-vy-sealed-pocket-causal-r1/contacts-r2.json` is
 authoritative; its retained first version's inappropriate affine-distance expectation is superseded. No replay or
 replacement curve was run. A single Blender-first source repair proposal and compact exact QA archive are pending.
+
+The exact genuine Vy archive is now `docs/qa/drink-can-vy-pocket-2026-11-28/`: 36 files, 4.53 MB. Root read the README
+and complete proposal, verified all 35 checksums, directly compared 28 stored/decoded artifacts with their originals,
+both shared-core aliases and five sibling references. Manifest is `82044bd096cd10a6c8f0b56876cad7e545e62f1dcdcf688c7f73a54030579fdb`.
+The unimplemented proposal authors the material hand-middle flight and explicitly limits any guide-space equation:
+the pre-main middle offset differs from the solved one, changing the tracked point can change the physical pose,
+and subsequent steady/pocket owners still move it. Physical endpoint/C2/anatomy feasibility is a blocker, not a
+consequence of a Bézier bound. No curve, coefficients, variant, bake or implementation was selected.
+
+The first pure format/reference gate has also passed. Pre-execution review found a real signed-zero cloning defect
+in `898`: generated metadata has `bones.root.position[2] = -0`. Its JSON clone discarded the sign. The strict test
+was retained; a separate `65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525` normalizer changes only
+the validated reference subtree's copy to explicit object/array copies. Original `898`, native `26609cea`, all r2
+sources and the earlier unrun validation draft stay immutable. An isolated legacy-import path was corrected too.
+
+Frozen validation review `9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f` runs format first:
+**22/22 pass**, source-stable with three loaded URLs. Only afterward root ran math session 23989: **2/2 pass**,
+**1,921 cases**, exact shared raw Float32 samples and weight-one pose copies, independent homogeneous matrix solve,
+cloned consumers and unchanged samples. Maximum reference difference is **8.5348395e−16 m**, maximum propagated
+bound **1.056061e−12 m**, condition maximum 6.391667. The prospective gamma256 and 1e−10 m ceiling stayed fixed.
+Old linear guides differ by up to **2.852134 mm**; no old-guide equality was imposed. All six public-entry invalid
+source/target arithmetic cases reject before bone or prop mutation; actual messages identify the rejection sites.
+Math provenance is source-stable with 75 loaded URLs. These are pure numerical/format proofs, not actual actor,
+contact, valid restCan trajectory or whole legacy-runtime equality. Those next gates are being prepared externally.

@@ -1,0 +1,249 @@
+{
+  "assumptions": "Derived from retained exact local joint rotations using archived build.js arm dimensions and hierarchy, root group yaw pi, and the audit exact kit hand-middle at[0,-.4551*m.hand,0]. Chest-local results omit the CONSTANT left shoulder local translation, which cannot affect their arcs. World wrist subtracts the exact rotated hand-middle offset. No runtime re-evaluation or retarget stage has been executed.",
+  "measure": {
+    "k": 0.7525000000000001,
+    "upper": 0.152306,
+    "fore": 0.13846000000000003,
+    "hand": 0.037926,
+    "handMid": [
+      0,
+      -0.0172601226,
+      0
+    ]
+  },
+  "arcs": {
+    "worldActualHandMid": {
+      "chord": 0.20034552777384407,
+      "deviation": 0.124829446497477,
+      "share": 0.6230707911702833,
+      "path": 0.341396566993469,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        0.030209451090431962,
+        0.85788679363313,
+        -0.26256548280961567
+      ],
+      "B": [
+        -0.04010394015051252,
+        0.7674390483986636,
+        -0.09820745016995715
+      ],
+      "maxPoint": [
+        -0.06332448653872606,
+        0.7639860971756248,
+        -0.29029978576501103
+      ]
+    },
+    "worldActualWrist": {
+      "chord": 0.1908089379608623,
+      "deviation": 0.11346728270865017,
+      "share": 0.5946644005320336,
+      "path": 0.3168058192398291,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        0.020641005382108845,
+        0.8499051372910995,
+        -0.25062187218567494
+      ],
+      "B": [
+        -0.05621906853847644,
+        0.7721720440250641,
+        -0.09423086843556085
+      ],
+      "maxPoint": [
+        -0.06653338350697321,
+        0.7637637217020103,
+        -0.2733420343454551
+      ]
+    },
+    "chestActualWristFromRecordedQ": {
+      "chord": 0.18138959422602047,
+      "deviation": 0.10683250468207636,
+      "share": 0.5889671077215033,
+      "path": 0.30198530458369593,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        -0.09696242753181551,
+        0.095692359583855,
+        0.23696135248405825
+      ],
+      "B": [
+        -0.03522352720166608,
+        0.0032922671835024717,
+        0.09359916777724464
+      ],
+      "maxPoint": [
+        -0.030218325610262213,
+        0.00708520306600284,
+        0.26815787464652546
+      ]
+    },
+    "chestActualHandMidFromRecordedQ": {
+      "chord": 0.19262987431052506,
+      "deviation": 0.11743179025938752,
+      "share": 0.6096239780029342,
+      "path": 0.32651091520006353,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        -0.1058807188762132,
+        0.10472835705298957,
+        0.24865437086515219
+      ],
+      "B": [
+        -0.051671317488339835,
+        -0.000782970219065305,
+        0.09688161607910221
+      ],
+      "maxPoint": [
+        -0.03403216514928417,
+        0.008380893920876393,
+        0.28494142698408775
+      ]
+    },
+    "chestAuthoredWristFromBakedQ": {
+      "chord": 0.1747185454572275,
+      "deviation": 0.08832413788851448,
+      "share": 0.505522396934886,
+      "path": 0.26304351438512474,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        -0.14616033377072596,
+        0.03765687895396819,
+        0.22242400529501108
+      ],
+      "B": [
+        -0.027964907321442776,
+        -0.029375712275139975,
+        0.11259212009643746
+      ],
+      "maxPoint": [
+        -0.07378580985638832,
+        -0.037087713610710366,
+        0.2488660252505655
+      ]
+    },
+    "chestAuthoredHandMidFromBakedQ": {
+      "chord": 0.18204435983663791,
+      "deviation": 0.09615425015934341,
+      "share": 0.5281913169165463,
+      "path": 0.2795206202728562,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        -0.1581197306229674,
+        0.04434373184911662,
+        0.23292022639864038
+      ],
+      "B": [
+        -0.04242499347809238,
+        -0.03691912017704338,
+        0.11824143312855052
+      ],
+      "maxPoint": [
+        -0.0829206403253685,
+        -0.039537251496748665,
+        0.2633043931851655
+      ]
+    },
+    "chestRawReachLWrist": {
+      "chord": 0.19024426138828346,
+      "deviation": 0.09637589288432132,
+      "share": 0.5065902760011283,
+      "path": 0.28618840727546074,
+      "peakClipTime": 2.1333333333333333,
+      "peakIndex": 157,
+      "A": [
+        -0.0020316747650469904,
+        0.19188686802639474,
+        0.2409510793091382
+      ],
+      "B": [
+        0.1264576287628763,
+        0.11874460536053605,
+        0.1212281187618762
+      ],
+      "maxPoint": [
+        0.07713240109478106,
+        0.11016592476504702,
+        0.2695439576834634
+      ]
+    }
+  },
+  "weights": [
+    {
+      "recordIndex": 145,
+      "clipTime": 1.9333333333333333,
+      "ring": 0.0,
+      "pocket": 0.0,
+      "RING_NEAR": 0.36270989182949465,
+      "POCKET_NEAR": 0.00048805667655898495,
+      "steadyMuch": 0.6372901081705054,
+      "finalPocketCorrectionActive": false
+    },
+    {
+      "recordIndex": 146,
+      "clipTime": 1.95,
+      "ring": 0.0,
+      "pocket": 0.0,
+      "RING_NEAR": 0.31098974755880426,
+      "POCKET_NEAR": 0.0022961798874744296,
+      "steadyMuch": 0.6890102524411957,
+      "finalPocketCorrectionActive": false
+    },
+    {
+      "recordIndex": 157,
+      "clipTime": 2.1333333333333333,
+      "ring": 0.0,
+      "pocket": 0.0,
+      "RING_NEAR": 0.0,
+      "POCKET_NEAR": 0.19680247463626777,
+      "steadyMuch": 0.8031975253637322,
+      "finalPocketCorrectionActive": false
+    },
+    {
+      "recordIndex": 162,
+      "clipTime": 2.216666666666667,
+      "ring": 0.0,
+      "pocket": 0.0,
+      "RING_NEAR": 0.0,
+      "POCKET_NEAR": 0.4484409268066448,
+      "steadyMuch": 0.5515590731933552,
+      "finalPocketCorrectionActive": false
+    },
+    {
+      "recordIndex": 164,
+      "clipTime": 2.25,
+      "ring": 0.0,
+      "pocket": 0.03705,
+      "RING_NEAR": 0.0,
+      "POCKET_NEAR": 0.5626379695101427,
+      "steadyMuch": 0.43736203048985733,
+      "finalPocketCorrectionActive": true
+    },
+    {
+      "recordIndex": 170,
+      "clipTime": 2.35,
+      "ring": 0.0,
+      "pocket": 0.62035,
+      "RING_NEAR": 0.0,
+      "POCKET_NEAR": 0.8714531659040861,
+      "steadyMuch": 0.12854683409591394,
+      "finalPocketCorrectionActive": true
+    },
+    {
+      "recordIndex": 172,
+      "clipTime": 2.3833333333333333,
+      "ring": 0.0,
+      "pocket": 0.8332907390739073,
+      "RING_NEAR": 0.0,
+      "POCKET_NEAR": 0.9397551234769441,
+      "steadyMuch": 0.06024487652305588,
+      "finalPocketCorrectionActive": true
+    }
+  ]
+}

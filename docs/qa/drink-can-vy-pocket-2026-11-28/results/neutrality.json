@@ -1,0 +1,28 @@
+{
+  "status": "DECLARED_RECORD_NEUTRAL_NOT_ANIMATION_ACCEPTANCE",
+  "errors": [],
+  "limits": [
+    "Neutrality only for the declared full local/cached/API/can-lifecycle/RNG core.",
+    "This is the standing Vy-recipe PLAYER bought-can adapter, not resident AI or the whole game.",
+    "No FK, numerical animation trial, arc diagnosis, rendered inspection or acceptance is performed here."
+  ],
+  "manifestSha256": "4e5d733b6daa4c65eb0ea32897e51d49e3031b48c427b4db8b38e633f2f2e07b",
+  "reviewPinsSha256": "eda61ab6f717b8a6c4a4b39ed4024ef1a4cb55291fba5d4eb7461b80ff34cf77",
+  "coreSha256": "b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc",
+  "frames": 810,
+  "sourceWindowFrames": 34,
+  "observations": 464,
+  "loadedUrls": 202,
+  "rng": {
+    "generator": "Park-Miller host seed7 before imports; normal player constructor/random initial clock untouched",
+    "draws": 806,
+    "sha256": "1e913ec2d4cdb7ecbe02cb47f721f963d7cdc7519781c4af75df5bf868578991"
+  },
+  "publicLifecycle": {
+    "tabOffPlayFrame": 100,
+    "tabPocketedPlayFrame": 151,
+    "naturalDisposalPlayFrame": 605,
+    "disposedTailFramesInclusive": 116
+  },
+  "clocks": "Direct actual source t is verified only for the declared 1.9\u20132.45 window; event/disposal frame schedule is independently repeated dt and actual public state transitions."
+}
