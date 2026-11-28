@@ -60,8 +60,8 @@
       "_cast-B9JZMipe.js"
     ]
   },
-  "_halloween-d7wP6tFl.js": {
-    "file": "halloween-d7wP6tFl.js",
+  "_halloween-DvzCzl-s.js": {
+    "file": "halloween-DvzCzl-s.js",
     "name": "halloween",
     "isDynamicEntry": true,
     "imports": [
@@ -89,15 +89,15 @@
       "_animate-DKYPeFig.js"
     ]
   },
-  "_onsen-C1-8Ptbq.js": {
-    "file": "onsen-C1-8Ptbq.js",
+  "_onsen-D4MHZCNc.js": {
+    "file": "onsen-D4MHZCNc.js",
     "name": "onsen",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-DeQFpkdK.js",
       "_fish-BPFT6uUs.js",
       "_animate-DKYPeFig.js",
-      "_halloween-d7wP6tFl.js"
+      "_halloween-DvzCzl-s.js"
     ]
   },
   "_pixar-D7HuSfFj.js": {
@@ -112,12 +112,12 @@
     "file": "preload-helper-PPVm8Dsz.js",
     "name": "preload-helper"
   },
-  "_sakura-interior-DCRLbjPf.js": {
-    "file": "sakura-interior-DCRLbjPf.js",
+  "_sakura-interior-BDyLz3m6.js": {
+    "file": "sakura-interior-BDyLz3m6.js",
     "name": "sakura-interior",
     "isDynamicEntry": true,
     "imports": [
-      "_halloween-d7wP6tFl.js",
+      "_halloween-DvzCzl-s.js",
       "_compact-shops-DeQFpkdK.js",
       "_cast-B9JZMipe.js",
       "_fish-BPFT6uUs.js",
@@ -196,7 +196,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-v_STCNJY.js",
+    "file": "boot-Ct7bt3i_.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -213,7 +213,7 @@
     ]
   },
   "src/feed/mount.js": {
-    "file": "feed-CY0_CwoE.js",
+    "file": "feed-CiQ-S9oX.js",
     "name": "feed",
     "src": "src/feed/mount.js",
     "isEntry": true,
@@ -233,13 +233,13 @@
     ]
   },
   "src/game.js?snappy=1": {
-    "file": "game-BGoEjkxc.js",
+    "file": "game-XbkKailH.js",
     "name": "game",
     "src": "src/game.js?snappy=1",
     "isDynamicEntry": true,
     "imports": [
       "_preload-helper-PPVm8Dsz.js",
-      "_halloween-d7wP6tFl.js",
+      "_halloween-DvzCzl-s.js",
       "_ferry-ship-DRFqjhtp.js",
       "_compact-shops-DeQFpkdK.js",
       "_fish-BPFT6uUs.js",
@@ -249,8 +249,8 @@
       "_animate-DKYPeFig.js",
       "_actors-DjeLmWTF.js",
       "_pixar-D7HuSfFj.js",
-      "_onsen-C1-8Ptbq.js",
-      "_sakura-interior-DCRLbjPf.js",
+      "_onsen-D4MHZCNc.js",
+      "_sakura-interior-BDyLz3m6.js",
       "src/world/interiors/sato-ramen.js",
       "_friendship-TroLMuJR.js",
       "src/world/interiors/town-hall.js",
@@ -279,14 +279,14 @@
     ]
   },
   "src/scene/scene-world.js": {
-    "file": "scene-world-ajrfubPT.js",
+    "file": "scene-world-CaXReLyo.js",
     "name": "scene-world",
     "src": "src/scene/scene-world.js",
     "isDynamicEntry": true,
     "imports": [
       "_preload-helper-PPVm8Dsz.js",
       "_compact-shops-DeQFpkdK.js",
-      "_halloween-d7wP6tFl.js",
+      "_halloween-DvzCzl-s.js",
       "_staff-bench-Dc5qAllJ.js",
       "_fish-BPFT6uUs.js",
       "_actors-DjeLmWTF.js",
@@ -299,15 +299,15 @@
       "_hat-models-Drj3RIJD.js"
     ],
     "dynamicImports": [
-      "_sakura-interior-DCRLbjPf.js",
-      "_halloween-d7wP6tFl.js",
+      "_sakura-interior-BDyLz3m6.js",
+      "_halloween-DvzCzl-s.js",
       "src/world/interiors/sato-ramen.js",
       "_actors-DjeLmWTF.js",
       "_compact-shops-DeQFpkdK.js",
       "_compact-shops-DeQFpkdK.js",
       "_compact-shops-DeQFpkdK.js",
       "_compact-shops-DeQFpkdK.js",
-      "_onsen-C1-8Ptbq.js",
+      "_onsen-D4MHZCNc.js",
       "src/world/interiors/town-hall.js"
     ]
   },
@@ -321,13 +321,13 @@
     ]
   },
   "src/world/interiors/sato-ramen.js": {
-    "file": "sato-ramen-C9Y5mlPk.js",
+    "file": "sato-ramen-CvRtbIe2.js",
     "name": "sato-ramen",
     "src": "src/world/interiors/sato-ramen.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-DeQFpkdK.js",
-      "_halloween-d7wP6tFl.js",
+      "_halloween-DvzCzl-s.js",
       "_fish-BPFT6uUs.js",
       "_staff-bench-Dc5qAllJ.js",
       "_cast-B9JZMipe.js",
@@ -342,7 +342,7 @@
     ]
   },
   "src/world/interiors/town-hall.js": {
-    "file": "town-hall-00_dAJ-m.js",
+    "file": "town-hall-DH5BXSPd.js",
     "name": "town-hall",
     "src": "src/world/interiors/town-hall.js",
     "isDynamicEntry": true,
@@ -350,7 +350,7 @@
       "_compact-shops-DeQFpkdK.js",
       "_fish-BPFT6uUs.js",
       "_animate-DKYPeFig.js",
-      "_halloween-d7wP6tFl.js",
+      "_halloween-DvzCzl-s.js",
       "_staff-bench-Dc5qAllJ.js",
       "_ferry-ship-DRFqjhtp.js",
       "_preload-helper-PPVm8Dsz.js",

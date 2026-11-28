@@ -95,7 +95,9 @@ jobs:
           if-no-files-found: warn
   guard:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # The reliable two-worker guard took 1,447 s before Tama, gulls and the studio ident were added.
+    # Include installation time and keep the same concurrency used by the required local publication gate.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -122,4 +124,4 @@ jobs:
         # shop's packs gained their real joints (26 October 2026); the ferry integration uses the same limit.
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-        run: node tools/ci-guard.mjs
+        run: node tools/ci-guard.mjs --test-concurrency=2

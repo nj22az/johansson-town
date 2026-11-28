@@ -9,8 +9,8 @@ do next.
 
 | | Commit | State |
 |---|---|---|
-| `main` (live at nj22az.github.io/johansson-town/) | this file's commit | published 27 Nov, night, after the guard (section 2); before it `00e0c0c` |
-| `claude/dreamy-ritchie-cxufpl` (the work branch) | the same | pushed |
+| `main` (live at nj22az.github.io/johansson-town/) | `f429ab8` | Tama published on the owner's "Push it" after a green guard (1,041 of 1,044); before it `0643dfc`, `00e0c0c` |
+| `claude/dreamy-ritchie-cxufpl` (the work branch) | its head | the gulls (`5daf24f`, runtime `8d86c51`): guard green at `8d86c51` (1,043 of 1,046, none failing); **not on `main`**, waiting for the owner's word |
 | `wip/beer-booth` | `147baae` | the beer drink's unfinished work (section 5); not merged |
 
 **The owner said "Yes" to publishing the branch to `main`** once the full guard passes (27 Nov, night, to "Do you want this
@@ -85,6 +85,76 @@ first job of section 1 is done; check the Pages run and the live page.
    to buy". Not started.
 5. **Answered after takeover:** beer only in the machine by Sakura, its cabinet black so it is recognisable. Section 8
    records the local implementation; beer still stops 23:00 to 05:00.
+
+## 3a. New from the owner, at handover: the cat and the seagull in the Kikkou technique
+
+The owner (27 Nov, night): "can you make the cat and the seagull in the blahaj sprite stacked kikkou technique?
+https://kuraneko1.github.io/blahaj-kikkou-3d/". Not started.
+
+**Who they are:**
+- **The cat is Tama, the cat from the quay.** So far Tama lives only in the storyteller:
+  - `src/feed/evening-news.js` line 26: Tama left the market with a whole squid;
+  - `src/feed/places.js` lines 45-46: "Tama the cat" by the window seat, the town paper and the poetry shelf, and
+    "negotiating with Tama the cat".
+
+  There is no cat in the 3D town.
+- **The seagull is the harbour gull.** Four circle over the harbour in `src/world/quiet-life.js`, built from a sphere and
+  two flat planes, without the World's ink. The feed also has "a gull stood on the roof of the harbour office"
+  (`evening-news.js` line 28) and "feeding a gull" on the pier (`places.js` line 115).
+
+**What the technique is,** read from the page's source on 27 Nov. Its badge still says "2-pass sprite stack engine", but it
+no longer stacks pixel slices:
+- Pass 1 draws an articulated 3D mesh with real depth and three flat, camera-aligned cel steps. There is no inverted-hull
+  outline, so no false lines in creases.
+- Pass 2 lays it over the backdrop and draws one even ink line, from 16 directions in screen space, round the true
+  silhouette and where two objects meet. Each object's ID rides in alpha.
+
+The World already took this look: AGENTS.md, "25 November 2026: cartoon cast online, Kikkou ink for the World",
+`briefs/HANDOFF-CARTOON-CAST-KIKKOU-2026-11-25.md`, and `src/render/ink-pipeline.js`.
+
+**Ask the owner first:** the page's real-mesh look, or true sprite stacking (pixel slices drawn one above another). Then:
+- Build Tama and the gull as small articulated figures in that look.
+- Give each a place and a reason, as the town requires ("nothing random"):
+  - Tama: the quay and the fish market, and the window seat and print room the feed names;
+  - the gull: over the harbour, on the harbour office's roof, and at the pier where people feed it.
+- Make both usable by the storyteller (`src/feed/`), not only the game.
+- Animate them to `docs/ANIMATION-STANDARD.md`:
+  - the gull: a flap and glide with overlapping wingtips; a landing with anticipation and squash;
+  - Tama: walk, sit, wash, and the tail following through.
+- Keep them free of z-fighting, with tests, and show the owner software renders.
+
+## 3b. Tama, made by Claude at the very end (the owner: "I think you can make the cat Claude", "I want the same style as the shark")
+
+`src/world/tama.js`, built with the town (`town.js`, `world.tama`), ticked with its clock.
+- **Her day:** the fish counter 06:30, the sun on the quay 09:30, the boats by the bollard 15:30, under the auction roof
+  19:00 (`TAMA_SPOTS`, each with its reason; `TAMA_ROUTES` round the auction's tables and past the ice plant).
+- **Her look is the shark's:** her 3D body on layer 30 is drawn 24 times a second into a 72-dot picture (`pixelSprite`),
+  lit by the town's lights. A card facing the camera shows it, with square dots and a one-dot ink line. A soft oval
+  shadow lies under her.
+- **Her test:** `tests/tama.test.mjs` is in the guard. Her places and ways are clear of the quay's fittings, and her walk
+  has no jumps. Sheet: `docs/qa/tama/pixel-sprite-2026-11-27.jpg`. Software renders only.
+- **Left to do:**
+  - Her sitting pose: the hind legs read stiff; fold them under her as a cat does.
+  - The picture's camera is orthographic: from very close, her paws can sit a little off her shadow. Match the game
+    camera's perspective.
+  - ~~The harbour gull in the same look~~: done (`src/world/gulls.js`, branch `gull` then the work branch; see below).
+  - Give her to the storyteller: the feed's places, and the gull's.
+  - The owner has not seen her in the game.
+
+## 3c. The gulls, made by Claude at the very end (the owner: "Then make the seagull")
+
+`src/world/gulls.js`, built by `quiet-life.js` in place of the old sphere-and-plane gulls.
+- **What they are:** four umineko (black-tailed gulls) circling the east quay, with their reason recorded in `GULLS.why`.
+- **How they're drawn:** each is a small 3D bird drawn as a pixel sprite. The drawing is shared with Tama now, in
+  `src/render/pixel-sprite.js`. Each gull has its own picture layer (26 to 29; Tama has 30).
+- **How they move:** they flap in bursts and glide between them, the outer wing a beat behind the inner. They bank and
+  pitch with their way.
+- **Tests:** `tests/gulls.test.mjs` is in the guard. `tests/town-renewal.test.mjs` now finds the gull by its new name.
+- **Sheet:** `docs/qa/gulls/pixel-sprite-2026-11-27.jpg`.
+- **Not done:**
+  - a gull standing on the harbour office roof, or on the pier being fed (the feed's stories);
+  - their call;
+  - the owner has not seen them in the game.
 
 ## 4. Seen and not fixed (smaller)
 
@@ -322,3 +392,25 @@ timed brief is `briefs/LOADING-STUDIO-IDENT-2026-11-27.md`.
 
 No push, beer merge, animation stage 5 or opengame audit was performed. The original repair → beer → animation queue
 remains in section 3, and the full publication guard has not been run on this unpublished local work.
+
+## 10. Publication authorised · 28 November 2026
+
+The owner now said **"Push to main"**, authorising one publication of the studio/UI/Sakura changes after the required
+guard. The previous sections record the work before that authorisation.
+
+The fresh remote check found `origin/main` advanced from `0643dfc` to `90430d9`, including Tama and the harbour gulls.
+They are preserved by merging that actual remote head into the local studio/UI branch; section 1's older table and
+"gulls not on main" note describe the earlier Claude handover, not this verified remote state. Runtime conflicts are
+resolved by rebuilding from the merged sources, retaining the currently published manifest's chunks for cached pages;
+no generated chunk is merged or edited by hand. `wip/beer-booth` remains unmerged.
+
+The release review also corrects `tools/ferry-exploration-check.mjs`'s **exact** count, 80,376 → 84,864, to match the
+shipped H1-F2 GLB (2 primitives, 3,745,628 bytes), its Blender finish audit and generator detail commit `4397257`.
+No mesh/GPU/movement/camera assertion is relaxed. Browser checks must now continue past the formerly stale count.
+The Actions Node guard is aligned with the required local command: concurrency 2 and 45 minutes including setup;
+its old 15-minute budget could not accommodate the recorded 1,447-second run.
+
+The initial local guard was stopped after the newer remote head was discovered. A new complete
+`node tools/ci-guard.mjs --test-concurrency=2` will test the merged publication candidate (185 files, with Tama, gulls
+and the studio-audio regression). Do not call the interrupted run a pass. Publication and live deployment verification
+remain pending until that new run succeeds. Local log: `/workspace/johansson-publication-guard-2026-11-28.log`.
