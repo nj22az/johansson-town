@@ -891,3 +891,57 @@ contact0.0mm across nine standing bodies is not a replacement for the complete s
 candidate runtime or audit result yet. No new generator, render, source/key/baseline change or promotion. Full principles/
 guard remain separate. Foot revision02 source preparation/review continues, no physical run; quiet fixed-stance anatomy
 is not guaranteed by reach/per-frame continuity alone, so absolute local and tibia-axis twist data will be exposed.
+
+### 12:12 UTC · pitch pilot rejected; exact native foot forecast passes; physical03 still prepared
+
+Current local HEAD is e6874b3bddfed37f27c82ed237e26b24656aa7c0 (compiled gull food/shelf evidence); source/runtime945/DRf
+is unchanged. All GPU jobs are closed. Root found one tool regression from private perspective lenses: the authored
+flicker audit selected any far PerspectiveCamera and could retain a creature crop camera. Its capture selector now also
+requires main layer bit1; no product/runtime file changed. Syntax and existing flicker suite3/3 pass in
+`/workspace/gull-perspective-flicker-tool-r1.log`. Other in-repo scene camera selectors traverse actual scene cameras;
+private crop lenses are not scene children. Root checked runtimeSourceHash still945 after the new QA documentation.
+
+Both isolated native can graphs completed all8 authorized validation commands, with source/native/dependency/test/tool/
+live-output/fixed-baseline integrity stable: can9/9, handoff11/11, grip4/4 PER graph. Official reports have identical42
+statuses:8unchanged FAILs,0added/removed vs control, both fixed-baseline+3. Candidate worsens the actual Johansson handR
+release start edge sealed.523→.547, opened.574→.590, peak.94→1.04rad/s; handoff angular-step change.0560891→.0571012rad
+(both below unchanged.06). Root REJECTED clean pitch candidate2ff7 for promotion. No live generator, motion, solver,
+key, baseline or published asset changed. Completion `/workspace/johansson-checks/can-native-bake-r1/validation-completion.json`,
+comparison `native-runtime-validation/{REVIEW.md,official-audit-comparison.json}`. The CLI's actual report name is
+animation-audit.json; a metadata reader's initial wrong report.json path was corrected without rerunning validation.
+No full principles/full guard/rendering ran for this rejected pilot. Agent handoff_source_review is curating a compact
+explicitly REJECTED `docs/qa/drink-can-pitch-pilot-2026-11-28/` bundle; do not confuse those data with product keys.
+
+Beer is now lightweight saved-data/source diagnosis ONLY. Existing lip-owner traces cover Johansson.533–.883 and Vy
+pocket1.917–2.4; late8.55 stage traces are rejected no-bias/single-target experiments, not production. Production late
+quaternions exist but desired-target/subpass fields are absent. The old 'actual-caller' audit emulates actors.js fitter
+order; it did not load/execute actual createAvatarActor/updateAvatarActor. A minimal genuine opened-can actor oracle is
+being prepared with normal public API and194-file immutable import graph matching the receipt/current product. Raw
+motion remains original73945, not fresh native control435b. No new replay authorized yet. Passive stage readers must not
+refresh world matrices or change solver equations; an uninstrumented actual actor reference must prove observer neutrality.
+Random/lively constructor/time fixture inputs must be explicit. Early saved production data localizes extra elbow
+velocity-step amplification mainly to first geometric reach on top of native turnover; soft/terminal/caller is not its
+early cause. Stable a0/ease1 and inactive terminal matter; no global bias removal is authorized. Vy hand-middle audit
+metric is distinct from wrist and must not be mislabeled a wrist-position solver defect.
+
+Foot revision02 frozen at `/workspace/johansson-onsen-clearance/turn-source-review-02/`; core static review in
+`PHYSICAL-CORE-V02-STATIC-REVIEW.md`. Root/reviewer read exact bounded native-history test, observer-only source diff,
+forecast and99-file graph. Root executed ONE runner0614204580f4fd93d1deb051a833d8c27d8d1c0ba71c7ebf1096248ff1bd80a9:
+`python3 /workspace/johansson-onsen-clearance/run-native-conformance-v02.py`. Exit0 in.744s;150fixed60Hz Thuan stand/
+walk/start/stop/restart ticks, exact private state maximum0, relative FK1.36e-16m, q4.21e-8rad;104before/after digests
+unchanged, observer-only provenance stable. Results `native-conformance-v02-run-01/{integrity.json,native-conformance.log}`.
+Actual phase/moving/yaw were identical declared inputs: this DOES NOT prove phase clock, scalar floor height, contacts,
+route, anatomy, C2 landing or the ferry fix. All older physical failures remain authoritative.
+
+Physical02 review found time-indexed first-resume admission was missing (distance-index inversion accepts the wrong
+filter history), extra held completion frames/dt need counting, release blended down before a full-owner neutral return,
+shared finish ignored pending cancel(false), cached object identity could clobber a foreign prepared owner, and captured
+moving support frames were held static only in admission. Revision03 is being prepared separately with exact tick/time/
+selfDistance/private-state checks, neutral return before the existing.35 release, acknowledged cancellation and real
+owner-scoped restoration. Need explicit first static-support scope or correct moving-frame readmission; no anatomical
+twist bound exists to borrow from knee flex. No physical03 import/run or product patch authorized. Next execution
+priority is ONE reviewed bounded actual-shore Thuan proof after exact core/driver/graph review; all original guards,
+default references and whole-route coverage stay intact or explicitly separate from a new smaller diagnostic.
+
+Main/remote remain untouched; original beer-booth merge, all-body/manual/other-port ferry verification, Tama sitting,
+remaining animal polish, stage5, full publication guard and owner-gated new creatures/opengame remain open.

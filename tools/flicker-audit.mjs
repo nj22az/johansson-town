@@ -138,8 +138,9 @@ async function main(){
     shadow.updateMatrices=function(light){const s=window.__FLICKER_SHADOW_SHIFT__;if(!s)return update(light);
      const move=(k)=>{light.position.x+=k*s[0];light.position.z+=k*s[1];light.target.position.x+=k*s[0];light.target.position.z+=k*s[1];light.updateMatrixWorld();light.target.updateMatrixWorld();};
      move(1);try{return update(light);}finally{move(-1);}};}
-   // The game's camera, as the renderer is handed it (it is not otherwise exposed).
-   const render=r.render;r.render=function(scene,camera){if(camera?.isPerspectiveCamera&&camera.far>=600)window.__FLICKER_CAMERA__=camera;return render.apply(this,arguments);};
+   // The game's main-layer camera. Pixel creatures now crop that perspective
+   // through private lenses with the same near/far, which must not own this audit.
+   const render=r.render;r.render=function(scene,camera){if(camera?.isPerspectiveCamera&&camera.far>=600&&(camera.layers.mask&1))window.__FLICKER_CAMERA__=camera;return render.apply(this,arguments);};
    a.activities?.close?.();a.frozen=true;a.camera=null;a.setTime(minutes);a.world.ferry.parkAt('town');a.world.ferry.update(0,minutes,0);a.step(50);
    const sun=look.lights.sun;
    return {shadows:r.shadowMap.enabled,shadowType:r.shadowMap.type,shadowSize:sun.shadow.mapSize.toArray(),bias:sun.shadow.bias,normalBias:sun.shadow.normalBias,
