@@ -719,3 +719,23 @@ The local merge is **a0c065a**, with parents **5bb7e1b** and **ef9e80d**. The of
 `src/office/town-papers.js` from the already repaired workbooks: the launch, trolley and hand-pump service rows name
 Chin, while the vessel records name Sverker. That generated refresh is preserved as its own follow-up commit; it was
 already included in the verified runtime source hash.
+
+### Current continuation · 28 November, 16:20 UTC · unpublished
+
+The exact ongoing cursor is [artifacts/continuation-2026-11-28-gulls.md](../artifacts/continuation-2026-11-28-gulls.md),
+newest entries first by timestamp near its end. Sakura sandwich theft, physical shelf removal, actual package transfer
+and saved stock depletion are implemented and inspected in the compiled desktop/phone game. The gull camera, CAD-first
+Blender nest and warehouse move are also local; none of these later changes has been published. The current compiled
+product remains945b3c4a; work continues on `claude/dreamy-ritchie-cxufpl`. Publication needs the owner's new word and the
+mandatory full guard.
+
+Ferry v08 earned42 actual preparation rows with no violations, then refused its proposed first moving action at raw
+R reach during initial admission. Zero moving rows executed. Its immutable [QA record](../docs/qa/ferry-first-approach-2026-11-28/README.md)
+preserves the failure and exact inputs. A separately reviewed body-channel correction is being prepared externally;
+the real Town caller integration and full ferry walking are still unfinished.
+
+The selected external can base passes strict reference math, exact absent-metadata real-caller compatibility and all24
+focused contact tests. Six principle failures remain, including two additions that still block promotion. New passive
+canonical traces reproduce every original recording byte and all42 report payloads; saved analysis is locating the early
+elbow cause. These external candidates are not in the product. WIP beer, remaining Tama polish and animation stage5
+remain queued in order. Ask before new creatures or the opengame audit.

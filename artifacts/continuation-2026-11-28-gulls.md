@@ -1540,3 +1540,64 @@ b3c855c52dc076f2d090c; protocola28a8ae05201cf5426c2209249a1f2f6c60f78b1bda809765
 chunks, checkedall9finalpins/freshoutput/coreonlygetterdelta. Peerfinalharness/graph/runnerreview RUNNING.
 NOTEXECUTED; exactfutureONEcommand python3 /workspace/johansson-onsen-clearance/run-first-approach-v08.py afterclear.
 NoGPU/heavyCPUactive now. Main/product945unchanged; no newcreature/opengame; continuedauthorizedwork, notdone.
+
+### 16:16 UTC · first-approach v08 refused before movement; canonical diagnostic source reviewed
+
+The preceding v08 UNRUN status is superseded by ONE root run of the exact frozen runner after independent source clear.
+Session63045 CLOSED1, elapsed6.638279676s. All42 ACTUAL preparation rows passed, zero violations, readiness true;
+ZERO moving rows executed, initial whole-flight admission false, consume not acknowledged. Output retained at
+`/workspace/johansson-onsen-clearance/first-approach-v08-run-01/`; exact actual tool results are
+`root-v08-tool-result.json`. All361 archived inputs match before/after, including313 protected prior inputs. Independent
+saved-only audit confirms the raw log's report and actual packet ticks40–42 agree exactly with the stored actual rows.
+No retry, model replay, source variant or limit change followed the failure.
+
+First predicted refusal: moving tick42/.700s, R six ticks after proposed launchK36, raw distance.44408207130383537m
+versus unchanged15-degree guard.4424096232588085m, excess1.672448045mm. It is NOT the numeric solve ceiling. The raw
+foot rose.557222226mm/advanced3.597693539mm while its hip rose23.685554113mm/advanced27.761575751mm since launch.
+Wanted pelvis−.04537488661106804m remains below loadedL limit−.03403564581998175m; no loaded-limit switch. The
+single-row necessary extra vertical drop1.780779845mm is context only, not a correction or whole-flight proof. Earlier
+41 predictions passed; actual R solve/body checks at the failed row were never reached. Later native/raw rows were not
+exported, so saved data cannot prove a later worst case, C2, anatomy, rendered motion or ferry crossing.
+
+Saved audit `first-approach-v08-saved-audit.json` SHA4d284a36… and producer35e2e127… remain external; result note
+`FIRST-APPROACH-V08-SAVED-RESULT.md`734f86b7… records the exact seam. Compact QA curation is in progress, saved-only.
+ONE new source-only proposal c52a94c7b817a4f16645b0e35ce647941fd4cc408692735df75c9a74cac908ff keeps both raw foot
+curves/contacts/P/D/clock and derives one anticipatory vertical body channel from all two-foot radial intervals, actual
+ready history and the EXISTING authoring cap, followed by all original guard admission. Endpoint jet recipe and peer
+review are pending; no implementation, model evaluation, amplitude or motion acceptance yet.
+
+Beer owner froze `/tmp/can-reference-early-canonical-r1/`, seal1566818a361d1540903eb24f262c8fe20f02229df8677d7f08d6b6f06b711f4e.
+Root read full protocol/harness/diff/comparator and directly checked6 seal files+1420 guards+1412 raw/copied source
+checks, no mismatch. Peer independently confirms original a8a064a6 public audit tool/order/clocks,195-file superset
+covering187 reachable modules/459 literal imports, passive26 callbacks and exact token projection, all42 expected037cb
+payloads and lossless six-record Float64 byte equality. No product import/trace has run. Peer caught failure-path
+postcheck skip; original package stays immutable while a SEPARATE always-run outer verifier/addendum is prepared.
+It must save fresh stability receipts after EVERY process closure, including failures, before any dependent take.
+Canonical direct animator is not genuine active-metadata player/resident acceptance. Main/product945 unchanged.
+
+### 16:20 UTC · exact canonical neutrality passed; v09 body source preparation only
+
+Root read and sealed the separate outer verifier c7f15842/addendum2e661427/seald79a93db; original1566818a package
+remained exact. Root ran its six before/after closures around all three commands,3382 checks PASS each, including
+literal/strict dependency route and168 private dependency hashes. Every link record is identical. Newcontrol31674
+CLOSED0, observer53007 CLOSED0, then savedcomparator40692 CLOSED0. Exacttoolresults retained in the canonical package.
+Whole six-record byte SHA04dd8bc22ffa4e47cfcea664a7b1a0ed79a7e35f3597c96649a068c06b8b458a is identical; each take's
+entire42payload report equals closed037cb, excluding only generated timestamp/wall seconds. Neutrality receipt
+`/tmp/can-reference-early-canonical-r1/neutrality.json` SHAb7a9d749f2d9d7d4591b7046360c78154bb6ec003f8c0189330315b44280fceb,
+10273 checks PASS,186 actually loaded modules,2256 passive events/56 complete eligible calls, raw record indices62–89
+per target body. The195-file inventory is a declared superset, not the actual evaluated count. No source variant/new
+keys/tuning or oldcontrol replay. Saved-data-only causal analysis now authorized at `/tmp/can-reference-early-causal-r1`;
+independent saved stencil review and compact neutral-trace QA curation are in progress. No whole-active-caller claim.
+
+V08 QA `docs/qa/ferry-first-approach-2026-11-28/`:39files/1,797,166B, manifest53f08b06032c81f0c4870673b3585fb3edcb4134a11cc4b8bcbbe8462c106848.
+Root read README/fullcollector and independently verified38checksums/ALL35original raw/decoded copies and associated
+archived source bytes, no mismatch. V08 remains the one failed admission, not retried.
+
+Body proposal c52 received endpointjet addendumff7dfb9e and constraint addendum5cd33ee8, preserving all three immutable.
+Root/peer read exact text. Fixes: side-specific native thigh hips (central hip is wrong by±3.088647mm at failedrow42),
+BOTH existing P40/Pmax authoring bounds, K/N/M derived from frozen clock, analytic right-zero nominal jet from retained
+entry distance polynomial, and explicit actual3row finite-history residual/coefs with every tiny FP residue retained.
+Analytic ideal support0 is not written over computed supportY. ONE NEW EXTERNAL v09 SOURCE IMPLEMENTATION is authorized
+only, retaining original raw curves/P/D/clock/guards, actualR-history and terminal readmission and frozen e/A/B. No
+imports/forecast/model trial/moving retry yet. General safe abort, global C2 and full ferry remain unproved. Town/main
+source and compiled product945 stay unchanged; WIPbeer remains unmerged; no newcreature or opengame audit.

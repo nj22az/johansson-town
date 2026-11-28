@@ -1,0 +1,8 @@
+{
+  "entry": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v08.mjs",
+  "sourceFunctionsCopiedVerbatimFrom": "/workspace/johansson-onsen-clearance/probe-real-shore-entry-prefix-supported-v04.mjs",
+  "sourcePrefixSha256": "cfcb6045f5442bcd6610e32c799f3704fd0c10dbbc3b385af8dcc8888f025e12",
+  "sourcePrefixCharacters": 6334,
+  "entrySha256": "c1ab16dc59ed937f43fa372caab3fe1c14809b41e131fba6b43b28c6e0af38d0",
+  "scope": "New bounded first-approach conformance; no whole-prefix/gangway acceptance"
+}

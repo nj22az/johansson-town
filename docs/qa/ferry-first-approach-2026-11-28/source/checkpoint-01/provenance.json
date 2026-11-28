@@ -1,0 +1,51 @@
+{
+  "scope": "early SOURCE-ONLY checkpoint; not final gate; no imports/models/physical trial",
+  "pairs": [
+    {
+      "before": "surface-native-preparation-v07-runtime.mjs",
+      "beforeSha256": "f03c21102094c3b131c5964f8c35b9aec9e3a9b592fae97d3b0a9bbb3249addd",
+      "after": "surface-native-first-approach-v08-runtime.mjs",
+      "afterSha256": "8120dc3665c8a2e64edb697e480db44ca7cd376dce23f8a0b1cf2b00039c05f8"
+    },
+    {
+      "before": "surface-preparation-transfer-v07-runtime.mjs",
+      "beforeSha256": "ca6daeeba092704f52fa36309c20cc61ec1d2da217a90384a106df587e648c40",
+      "after": "surface-preparation-transfer-v08-runtime.mjs",
+      "afterSha256": "03d34f88c1d41d0eef076a7f77e41034e9e0c33cff7d280a23d68e858254df36"
+    },
+    {
+      "before": "surface-foot-material-preparation-v07-runtime.mjs",
+      "beforeSha256": "ea87203686e19a07dd3608a21c50c7231025bba5de2a5f8c199134b9208f01f9",
+      "after": "surface-foot-material-first-approach-v08-runtime.mjs",
+      "afterSha256": "504c4a2ef6e661f9a00994b559dfa7c19ee9ef44be7db75ceabfae4aa51f2881"
+    },
+    {
+      "before": "animate-preparation-v07-runtime.mjs",
+      "beforeSha256": "47d631f5b769844042217ac91d2fa02b565630b34da47d1ec7ad882699dcf04a",
+      "after": "animate-first-approach-v08-runtime.mjs",
+      "afterSha256": "61f835b052a661f158a769b187fb739ed896d6e7dce5bc82eafbf986ddea1e23"
+    },
+    {
+      "before": "actors-preparation-v07-runtime.mjs",
+      "beforeSha256": "6ef53fdd13e6fe59272a03608b6ae16443b289839b45614839ede9eb82a8f3f4",
+      "after": "actors-first-approach-v08-runtime.mjs",
+      "afterSha256": "ea4340312d386475d0528d0585d8016c3014b0e099308305438e735b38402342"
+    },
+    {
+      "before": "ferry-player-walk-supported-turn-v03-runtime.mjs",
+      "beforeSha256": "0fd7554de521bc106716157a38926225bdd2a1c3dcbb4a776f19bd24eb6711c7",
+      "after": "ferry-player-first-approach-v08-runtime.mjs",
+      "afterSha256": "419ccf3b09ea9f21bfab5d6f00065ba79b5659fd5438666df8c3d4b4e60631a4"
+    },
+    {
+      "before": null,
+      "after": "surface-first-approach-clock-v08-runtime.mjs",
+      "afterSha256": "cdf0502f8f973073d60c0c2df235256fda735c9b0cf55584e1409d451f1c885c"
+    },
+    {
+      "before": null,
+      "after": "surface-first-approach-v08-runtime.mjs",
+      "afterSha256": "a3a911cb2b50b27ebdfab8bbf150270f8bf7a5348eac4f836943669881131804"
+    }
+  ]
+}

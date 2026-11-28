@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "6a0e78",
+      "wall_time_seconds": 1.006417234,
+      "session_id": 63045,
+      "original_token_count": 51,
+      "output": "{\"started\": \"ONE cold preparation and retained first shore approach v08\", \"inputCount\": 361, \"protectedDeclaredInputs\": 313, \"output\": \"/workspace/johansson-onsen-clearance/first-approach-v08-run-01\"}\n"
+    },
+    {
+      "chunk_id": "a5fb31",
+      "wall_time_seconds": 0.000025519,
+      "exit_code": 1,
+      "original_token_count": 155,
+      "output": "{\"accepted\": false, \"framesRecorded\": 42, \"expectedFrames\": null, \"violations\": 0, \"firstFailure\": {\"category\": \"setup or diagnostic exception\", \"frame\": 42, \"name\": \"AssertionError\", \"message\": \"receiver installs before consume can acknowledge\\n\\nfalse !== true\\n\"}, \"finalReadiness\": null, \"wholeFerryDone\": null}\n{\"kind\": \"ONE bounded owned-preparation/first-shore-approach only\", \"nodeExitCode\": 1, \"executionError\": null, \"elapsedSeconds\": 6.638279676437378, \"inputCount\": 361, \"protectedDeclaredInputs\": 313, \"changed\": [], \"originalFunctionsGuardsAndProtectedSourcesStable\": true, \"wholeFerryAcceptance\": false}\n"
+    }
+  ]
+}

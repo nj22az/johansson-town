@@ -1,0 +1,210 @@
+{
+  "kind": "Saved-data-only audit of ONE v08 take; no imported model or replay",
+  "execution": {
+    "nodeExitCode": 1,
+    "elapsedSeconds": 6.638279676437378,
+    "inputCount": 361,
+    "protectedDeclaredInputs": 313,
+    "changed": []
+  },
+  "integrity": {
+    "beforeAfterInputsBeforeIdentical": true,
+    "archiveCopiesChecked": 361,
+    "archiveMismatches": [],
+    "rawConsoleReportJSONEqualsReport": true,
+    "rawConsoleFollowingDiagnosticsRetained": true,
+    "files": {
+      "first-approach-report.json": "8a101654ef55d317ebc7032a2d494335c02dd323c473510baaf0939e7bc55fbf",
+      "first-approach.log": "8252f86c5eac963b7bb690db57bc366327a240656b431a9b275ef9287fbffb44",
+      "integrity.json": "0478f20d1db8d614add3ed05ebe5d511bd01b8f23254cca7650099f25d643b60",
+      "inputs-before.json": "6fa5384b51ac033d78f1ebb739fe865a1dfa5b41523fa572c35ec986b17031e7"
+    },
+    "archivedCausalSources": {
+      "surface-first-approach-v08-runtime.mjs": "f7c65507070ea95fd01bbb90e5e9ce60e0f2dd1c2a2b63444991b861f165daa1",
+      "surface-native-turn-forecast-v02-runtime.mjs": "1133a73f590fe2b122ae4238db7e70a8bd9a9a8f24ad00087930ea4714f2c5cd",
+      "surface-foot-material-first-approach-v08-runtime.mjs": "e57e190e59183971d98f5323f6a8bc73c150d6b2e62e0d10ea180b0fa9bf0c19",
+      "surface-preparation-transfer-v08-runtime.mjs": "a4d47759bfaca0db1efb310a3ba08ecf645cb6e5b84ccf103c8ddf10ce533840"
+    }
+  },
+  "actualPreparation": {
+    "actualRows": 42,
+    "violations": 0,
+    "finalReadiness": true,
+    "maximumOriginalRMaterialDriftM": 8.410122614659677e-15,
+    "maximumOriginalRMatrixComponentError": 8.409939411535561e-15,
+    "maximumActualAdjacentJointRadians": 0.056720311268093696,
+    "maximumActualHipVelocityStepM": 0.00041593363480074697,
+    "maximumIndependentOrdinaryHipDifferenceM": 1.1102230246251565e-16,
+    "fullBlendMinimumActualFlexDegrees": 38.73818201186262,
+    "fullBlendMinimum15DegreeReachSlackM": 0.021438159113574273,
+    "finalActualLMaterialLanding": {
+      "frame": 20,
+      "tick": 21,
+      "nativeTime": 5.366666666666665,
+      "matrix": [
+        -0.9999999999999999,
+        -1.5856456772600502e-18,
+        -2.2189552712631455e-16,
+        0,
+        2.168404344971009e-18,
+        1,
+        5.551115123125783e-17,
+        0,
+        2.2258670601127406e-16,
+        5.551115123125783e-17,
+        -1,
+        0,
+        0.2188426512817212,
+        0.17764491519518785,
+        -72.7,
+        1
+      ],
+      "reference": {
+        "matrix": [
+          -0.9999999999999999,
+          -1.5856456772600502e-18,
+          -2.2189552712631455e-16,
+          0,
+          2.168404344971009e-18,
+          1,
+          5.551115123125783e-17,
+          0,
+          2.2258670601127406e-16,
+          5.551115123125783e-17,
+          -1,
+          0,
+          0.2188426512817212,
+          0.17764491519518785,
+          -72.7,
+          1
+        ],
+        "position": [
+          0.2188426512817212,
+          0.17764491519518785,
+          -72.7
+        ],
+        "localMaterial": [
+          -1.510767955181791e-09,
+          -0.07964491519518781,
+          0.03482329100370407
+        ],
+        "worldMaterial": [
+          0.21884265279248916,
+          0.09800000000000006,
+          -72.7348232910037
+        ],
+        "initialGap": 5.551115123125783e-17,
+        "initiallySupporting": true,
+        "mesh": "Shimanchu body",
+        "index": 46711,
+        "floor": "shore"
+      }
+    },
+    "finalActualStoppedFollowups": 21,
+    "maximumReportedFitRepairM": 0,
+    "actualPacketHistoryComparison": [
+      {
+        "tick": 40,
+        "maximumAbsoluteStoredFieldDifference": 0.0
+      },
+      {
+        "tick": 41,
+        "maximumAbsoluteStoredFieldDifference": 0.0
+      },
+      {
+        "tick": 42,
+        "maximumAbsoluteStoredFieldDifference": 0.0
+      }
+    ],
+    "privateNativeHistoryEqualsIndependentOrdinary": true
+  },
+  "scope": {
+    "movingRowsExecuted": 0,
+    "consumeAcknowledged": false,
+    "initialAdmissionAccepted": false,
+    "actualRHistoryConfirmationExecuted": false,
+    "turnExecuted": false,
+    "fullPredictedHorizon": 139,
+    "storedPredictionsThroughFirstFailure": 42,
+    "futureNativeFramesComputedButNotExportedAfterFailure": true,
+    "C2AnatomyVisualWholeFerryAcceptance": false
+  },
+  "firstRejection": {
+    "stage": "rejected-initial-whole-admission",
+    "reason": "first flight would require reach projection",
+    "tick": 42,
+    "plannedTimeAfterConsumeSeconds": 0.7,
+    "plannedPhase": 1.9531612221330554,
+    "nativeAbsoluteTime": 6.416666666666662,
+    "side": "R",
+    "launchTick": 36,
+    "ticksAfterLaunch": 6,
+    "distanceM": 0.44408207130383537,
+    "unchanged15DegreeGuardM": 0.4424096232588085,
+    "guardExcessM": 0.0016724480450268642,
+    "absoluteNumericSolverCeilingM": 0.4462171584581887,
+    "rawFlexDegreesIfSolved": 11.24051548146547,
+    "ordinaryNativeHip": [
+      0.38001912267386706,
+      0.6407488581364299,
+      -72.85583462245779
+    ],
+    "ownedHipBeforeFinalSupport": [
+      0.38001912267386706,
+      0.5953739715253619,
+      -72.85583462245779
+    ],
+    "rawAnkle": [
+      0.3806848482724926,
+      0.1782021120523748,
+      -72.70359769353848
+    ],
+    "ownedHipMinusAnkle": [
+      -0.0006657255986255439,
+      0.41717185947298707,
+      -0.15223692891930796
+    ],
+    "rawSoleGapM": 0.0005572222256492593,
+    "body": {
+      "wanted": -0.04537488661106804,
+      "loadedLimit": -0.03403564581998175,
+      "pelvis": -0.04537488661106804
+    },
+    "loadedLReachSlackM": 0.011150833166942875,
+    "launchReachSlackM": 0.028075014089088912,
+    "hipRiseSinceLaunchM": 0.023685554113338614,
+    "hipAdvanceSinceLaunchM": 0.02776157575119953,
+    "footRiseSinceLaunchM": 0.0005572226451617535,
+    "footAdvanceSinceLaunchM": 0.0035976935384809394,
+    "localNecessaryConditionsOnly": {
+      "additionalHipDropOrFootRiseM": 0.0017807798448301604,
+      "additionalFootAdvanceM": 0.00494989206514837,
+      "notAWholeFlightOrSelectedCorrection": true
+    },
+    "rightCurve": {
+      "height": 0.0327311903112357,
+      "nativeHeight": 0.0327311903112357,
+      "preflightClearanceLiftAddedM": 0,
+      "peak": 0.7704918032786885,
+      "fromTick": 36,
+      "toTick": 97,
+      "derivativeSource": "PREDICTION from a fixed held-frame constraint; actual R history confirmation is mandatory"
+    },
+    "earlierAcceptedPredictedRows": 41,
+    "earlierPredictedJointPeak": {
+      "radians": 0.10874829611558809,
+      "tick": 41,
+      "side": "R",
+      "joint": "knee"
+    },
+    "earlierPredictedBodyPeak": {
+      "velocityStepM": 0.0022866847419961145,
+      "tick": 37
+    },
+    "noRJointSolveOrFailedRowJointBodyCheckWasReached": true
+  },
+  "producer": {
+    "path": "/workspace/johansson-onsen-clearance/audit-first-approach-v08-saved.py",
+    "sha256": "35e2e1275e466d0215fd95cf8ce5fb46ca8a6b09d84a10b774f95bc90909c764"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "SAVED-ONLY independent v08 archive/output/actual-packet audit",
+  "scope": "Only saved run JSON/log/archive bytes read; no live source comparison, model import, replay or trial.",
+  "integrity": {
+    "inputCount": 361,
+    "beforeEqualsInputsBeforeEqualsAfter": true,
+    "archivedFileCount": 361,
+    "archivePathSetExactlyMatches": true,
+    "allArchiveSHA256MatchBeforeAndAfter": true,
+    "recordedChanged": [],
+    "declaredProtectedInputs": 313,
+    "nodeExitCode": 1,
+    "originalFunctionsGuardsAndProtectedSourcesStableRecorded": true
+  },
+  "rawVsParsed": {
+    "jsonObjectCountInLog": 1,
+    "exactStructuralEquality": true
+  },
+  "actualRows": {
+    "recorded": 42,
+    "frames": [
+      0,
+      41
+    ],
+    "preparationTicksAreExactly1Through42": true,
+    "allRowsAreActualPreparation": true,
+    "movingRows": 0,
+    "allRootPositionsEqual": true,
+    "allPhasesZero": true,
+    "violations": 0,
+    "preparationReadiness": true,
+    "preparationStillOwnsReadyTick": {
+      "stage": "ready",
+      "tick": 42
+    },
+    "controllerAfterRefusal": {
+      "tick": 0,
+      "consumed": false,
+      "done": false,
+      "approachCompleteReadyForNextAction": false
+    },
+    "admissionEvents": 0,
+    "installationAccepted": false
+  },
+  "actualThreeRowPacket": {
+    "rowCount": 3,
+    "consumedObservationsExactlyEqualFinalThreeReportObservations": true,
+    "rowChecks": [
+      {
+        "tick": 40,
+        "time": 5.683333333333331,
+        "phase": 0,
+        "tickMatches": true,
+        "timeMatchesActualNativeTime": true,
+        "phaseMatches": true,
+        "privateNativeExact": true
+      },
+      {
+        "tick": 41,
+        "time": 5.6999999999999975,
+        "phase": 0,
+        "tickMatches": true,
+        "timeMatchesActualNativeTime": true,
+        "phaseMatches": true,
+        "privateNativeExact": true
+      },
+      {
+        "tick": 42,
+        "time": 5.716666666666664,
+        "phase": 0,
+        "tickMatches": true,
+        "timeMatchesActualNativeTime": true,
+        "phaseMatches": true,
+        "privateNativeExact": true
+      }
+    ],
+    "maximumSavedPacketVersusActualErrors": {
+      "base": 0.0,
+      "parentMatrix": 0.0,
+      "hip": 0.0,
+      "feet": 0.0,
+      "localQuaternionsUpToSign": 0.0,
+      "staticFrames": 0.0
+    },
+    "allWithinExisting1e9Precision": true,
+    "LActualLanding": {
+      "earnedTick": 21,
+      "earnedNativeTime": 5.366666666666665,
+      "equalsActualTerminalNativeTime": true,
+      "maximumMatrixErrorAgainstActualTerminal": 0.0
+    },
+    "originalRMatrixMaximumError": 0.0,
+    "originalRAll42MaximumFrameError": 8.409939411535561e-15
+  },
+  "failureScope": {
+    "stage": "rejected-initial-whole-admission",
+    "scope": "initial WHOLE schedule prediction; no actual R-history claim",
+    "predictedTick": 42,
+    "predictedSide": "R",
+    "reason": "first flight would require reach projection",
+    "actualMovingExecution": false
+  },
+  "savedOutputSHA256": {
+    "integrity.json": "0478f20d1db8d614add3ed05ebe5d511bd01b8f23254cca7650099f25d643b60",
+    "inputs-before.json": "6fa5384b51ac033d78f1ebb739fe865a1dfa5b41523fa572c35ec986b17031e7",
+    "first-approach.log": "8252f86c5eac963b7bb690db57bc366327a240656b431a9b275ef9287fbffb44",
+    "first-approach-report.json": "8a101654ef55d317ebc7032a2d494335c02dd323c473510baaf0939e7bc55fbf"
+  }
+}

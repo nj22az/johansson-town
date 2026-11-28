@@ -1,0 +1,45 @@
+{
+  "scope": "node --check only; no imports/models/forecast/physical trial",
+  "results": [
+    {
+      "file": "surface-native-first-approach-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "surface-preparation-transfer-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "surface-foot-material-first-approach-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "animate-first-approach-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "actors-first-approach-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "ferry-player-first-approach-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "surface-first-approach-clock-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "surface-first-approach-v08-runtime.mjs",
+      "exitCode": 0,
+      "output": ""
+    }
+  ]
+}

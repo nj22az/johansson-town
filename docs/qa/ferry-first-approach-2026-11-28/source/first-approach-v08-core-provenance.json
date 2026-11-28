@@ -1,0 +1,63 @@
+{
+  "scope": "Source prepared only; no model import/forecast/trial",
+  "pairs": [
+    {
+      "before": "surface-native-preparation-v07-runtime.mjs",
+      "beforeSha256": "f03c21102094c3b131c5964f8c35b9aec9e3a9b592fae97d3b0a9bbb3249addd",
+      "after": "surface-native-first-approach-v08-runtime.mjs",
+      "afterSha256": "8120dc3665c8a2e64edb697e480db44ca7cd376dce23f8a0b1cf2b00039c05f8"
+    },
+    {
+      "before": "surface-preparation-transfer-v07-runtime.mjs",
+      "beforeSha256": "ca6daeeba092704f52fa36309c20cc61ec1d2da217a90384a106df587e648c40",
+      "after": "surface-preparation-transfer-v08-runtime.mjs",
+      "afterSha256": "a4d47759bfaca0db1efb310a3ba08ecf645cb6e5b84ccf103c8ddf10ce533840"
+    },
+    {
+      "before": "surface-foot-material-preparation-v07-runtime.mjs",
+      "beforeSha256": "ea87203686e19a07dd3608a21c50c7231025bba5de2a5f8c199134b9208f01f9",
+      "after": "surface-foot-material-first-approach-v08-runtime.mjs",
+      "afterSha256": "e57e190e59183971d98f5323f6a8bc73c150d6b2e62e0d10ea180b0fa9bf0c19"
+    },
+    {
+      "before": "animate-preparation-v07-runtime.mjs",
+      "beforeSha256": "47d631f5b769844042217ac91d2fa02b565630b34da47d1ec7ad882699dcf04a",
+      "after": "animate-first-approach-v08-runtime.mjs",
+      "afterSha256": "386ec2ba3443deb4e503522b83a450898eb40b5a81a33300c3b5d3b1bc29df0b"
+    },
+    {
+      "before": "actors-preparation-v07-runtime.mjs",
+      "beforeSha256": "6ef53fdd13e6fe59272a03608b6ae16443b289839b45614839ede9eb82a8f3f4",
+      "after": "actors-first-approach-v08-runtime.mjs",
+      "afterSha256": "dc3835186d5c9563cd3be7a44ccf5a78a1daa43f4077342feb32d660aa95bf4a"
+    },
+    {
+      "before": "ferry-player-walk-supported-turn-v03-runtime.mjs",
+      "beforeSha256": "0fd7554de521bc106716157a38926225bdd2a1c3dcbb4a776f19bd24eb6711c7",
+      "after": "ferry-player-first-approach-v08-runtime.mjs",
+      "afterSha256": "3001d9d829fca07b1f93541971b67b2345095e2cc7dd8441e17089fbd8dacd71"
+    },
+    {
+      "before": null,
+      "beforeSha256": null,
+      "after": "surface-first-approach-clock-v08-runtime.mjs",
+      "afterSha256": "cdf0502f8f973073d60c0c2df235256fda735c9b0cf55584e1409d451f1c885c"
+    },
+    {
+      "before": null,
+      "beforeSha256": null,
+      "after": "surface-first-approach-v08-runtime.mjs",
+      "afterSha256": "f7c65507070ea95fd01bbb90e5e9ce60e0f2dd1c2a2b63444991b861f165daa1"
+    }
+  ],
+  "preservedCheckpoints": [
+    {
+      "directory": "/workspace/johansson-onsen-clearance/first-approach-v08-core-checkpoint-01",
+      "pinsSha256": "749cf3a480fb0d0ffbe98fa88f924df16306382976aea03153322f72f7bb09e3"
+    },
+    {
+      "directory": "/workspace/johansson-onsen-clearance/first-approach-v08-core-checkpoint-02",
+      "pinsSha256": "aa919f7e4b2f6237e92da5ba61879a1ca529eeef049b34ad0bc63f08795a65cf"
+    }
+  ]
+}
