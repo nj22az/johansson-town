@@ -1,0 +1,592 @@
+{
+  "kind": "REJECTED drink-can pitch pilot evidence; read/copy/compress/hash only; no replay",
+  "date": "2026-11-28",
+  "decision": "REJECTED; no promotion, no product keys/test/baseline/publication change",
+  "files": [
+    {
+      "path": "native-runtime-validation/REVIEW.md",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-runtime-validation/REVIEW.md",
+      "encoding": "exact-copy",
+      "source_bytes": 4473,
+      "source_sha256": "e99e8b8e7261964d9e1b21180747d9027cb1f62dd319b6777a4c9918664fe7f0",
+      "stored_bytes": 4473,
+      "stored_sha256": "e99e8b8e7261964d9e1b21180747d9027cb1f62dd319b6777a4c9918664fe7f0",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-runtime-validation/official-audit-comparison.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-runtime-validation/official-audit-comparison.json",
+      "encoding": "exact-copy",
+      "source_bytes": 94823,
+      "source_sha256": "c2c2d32bddc1a1796a31b84f700a59b5385f6371700c97d864bdea0cd7a17ff2",
+      "stored_bytes": 94823,
+      "stored_sha256": "c2c2d32bddc1a1796a31b84f700a59b5385f6371700c97d864bdea0cd7a17ff2",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-runtime-validation/official-audit-comparison-source.py",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-runtime-validation/official-audit-comparison-source.py",
+      "encoding": "exact-copy",
+      "source_bytes": 10847,
+      "source_sha256": "132f7f9dbab0be5230048f694e17db16a5847a499ce1d235448c51c2b58b1b9d",
+      "stored_bytes": 10847,
+      "stored_sha256": "132f7f9dbab0be5230048f694e17db16a5847a499ce1d235448c51c2b58b1b9d",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-runtime-validation/official-audit-comparison.sha256",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-runtime-validation/official-audit-comparison.sha256",
+      "encoding": "exact-copy",
+      "source_bytes": 97,
+      "source_sha256": "6200b2cbc9f9113e90e725fea2b1a6dcade8cba8c786987741140e219a13cafe",
+      "stored_bytes": 97,
+      "stored_sha256": "6200b2cbc9f9113e90e725fea2b1a6dcade8cba8c786987741140e219a13cafe",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-runtime-validation/control-animation-audit.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+      "encoding": "exact-copy",
+      "source_bytes": 23058,
+      "source_sha256": "84a8d2a6a9cbbf297304ee52866d7896587c7d4280c79eaa6873f3a37eef7ccc",
+      "stored_bytes": 23058,
+      "stored_sha256": "84a8d2a6a9cbbf297304ee52866d7896587c7d4280c79eaa6873f3a37eef7ccc",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-runtime-validation/candidate-animation-audit.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+      "encoding": "exact-copy",
+      "source_bytes": 22730,
+      "source_sha256": "074db6dc686a30e77f6adef155d83af3e0950a6014cbc9228dc33fdb35dcee39",
+      "stored_bytes": 22730,
+      "stored_sha256": "074db6dc686a30e77f6adef155d83af3e0950a6014cbc9228dc33fdb35dcee39",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-runtime-validation/official-recorder-source.mjs.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tools/animation-audit.mjs",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 47836,
+      "source_sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810",
+      "stored_bytes": 17511,
+      "stored_sha256": "d37c4e9684b1956b2e71ae8def7682fb320db82d706866f79bca90893d1ef803",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-numeric-ab-r1/REVIEW.md",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/REVIEW.md",
+      "encoding": "exact-copy",
+      "source_bytes": 8409,
+      "source_sha256": "ae128e1986bc8654f222f6ff1282634d2420958326800a118f0dbd6ab100c365",
+      "stored_bytes": 8409,
+      "stored_sha256": "ae128e1986bc8654f222f6ff1282634d2420958326800a118f0dbd6ab100c365",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-numeric-ab-r1/analysis-source.py",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/analysis-source.py",
+      "encoding": "exact-copy",
+      "source_bytes": 19953,
+      "source_sha256": "c098fb8e0d865ef6efb99df8a3623a9e080f3561eec74adc9e2e08661b7ea052",
+      "stored_bytes": 19953,
+      "stored_sha256": "c098fb8e0d865ef6efb99df8a3623a9e080f3561eec74adc9e2e08661b7ea052",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-numeric-ab-r1/release-stencil.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/release-stencil.json",
+      "encoding": "exact-copy",
+      "source_bytes": 53954,
+      "source_sha256": "d1592d00a36d3c803371ed87cc324385c125196cfbecd87d104521633d1b5819",
+      "stored_bytes": 53954,
+      "stored_sha256": "d1592d00a36d3c803371ed87cc324385c125196cfbecd87d104521633d1b5819",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-numeric-ab-r1/release-stencil-analysis.py",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/release-stencil-analysis.py",
+      "encoding": "exact-copy",
+      "source_bytes": 4394,
+      "source_sha256": "3af06b3fb5ee68f544b34b49684eb2a2a57f37ecaebad8c2f5c3b9e3dd2bf1aa",
+      "stored_bytes": 4394,
+      "stored_sha256": "3af06b3fb5ee68f544b34b49684eb2a2a57f37ecaebad8c2f5c3b9e3dd2bf1aa",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-numeric-ab-r1/report.json.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/report.json",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 574682,
+      "source_sha256": "64c2bb346ba4d311e8413a70ba75ea949d2217a692ec2479d97bcdd8b38c9098",
+      "stored_bytes": 117960,
+      "stored_sha256": "6a0feb7b42423ad5de4180738ca6dd732f1fac272d51c0c5a4c5eb2214aef027",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "native-numeric-ab-r1/native-details.json.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/native-details.json",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 843958,
+      "source_sha256": "6108a5cbe1ce001faf58254c5e0ba3223aedb96968f69cb6203a8467bcb7ab65",
+      "stored_bytes": 116808,
+      "stored_sha256": "06e9a6c255896fd8398b3c18f7f126f5e1e84bbffeb04c50e5273a8aca2a3da2",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/preparation.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/preparation.json",
+      "encoding": "exact-copy",
+      "source_bytes": 4381,
+      "source_sha256": "97434cf4ec92dbeb6282f0d434e52cd143c23a6fcdf7c4e9fab646f83449ccf7",
+      "stored_bytes": 4381,
+      "stored_sha256": "97434cf4ec92dbeb6282f0d434e52cd143c23a6fcdf7c4e9fab646f83449ccf7",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/native-pair-preflight.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-pair-preflight.json",
+      "encoding": "exact-copy",
+      "source_bytes": 1444,
+      "source_sha256": "4a509a032ebbe36f5d74090131f8de9dffff3b582eedbb7b57c138a0a7b8bae7",
+      "stored_bytes": 1444,
+      "stored_sha256": "4a509a032ebbe36f5d74090131f8de9dffff3b582eedbb7b57c138a0a7b8bae7",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/control-native-completion.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-native-completion.json",
+      "encoding": "exact-copy",
+      "source_bytes": 958,
+      "source_sha256": "96677199ade004652a85e48513d36da6b0ec2f0a007ddc4afeda5e62ac33e18e",
+      "stored_bytes": 958,
+      "stored_sha256": "96677199ade004652a85e48513d36da6b0ec2f0a007ddc4afeda5e62ac33e18e",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/native-pair-completion.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/native-pair-completion.json",
+      "encoding": "exact-copy",
+      "source_bytes": 2717,
+      "source_sha256": "0d942cef2518ab683913a93ae3c0aa486ead3e5d959d5ca8b97b11fd43c22dd8",
+      "stored_bytes": 2717,
+      "stored_sha256": "0d942cef2518ab683913a93ae3c0aa486ead3e5d959d5ca8b97b11fd43c22dd8",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/glb-input-identity.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/glb-input-identity.json",
+      "encoding": "exact-copy",
+      "source_bytes": 1197,
+      "source_sha256": "e65f3f995254b069e8b7ef7b55a0ba041117ea7215421a66bd7b0442539725f7",
+      "stored_bytes": 1197,
+      "stored_sha256": "e65f3f995254b069e8b7ef7b55a0ba041117ea7215421a66bd7b0442539725f7",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/validation-completion.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/validation-completion.json",
+      "encoding": "exact-copy",
+      "source_bytes": 5393,
+      "source_sha256": "d689326c980703c6a2f7d1c85ee37fd4ad9673887ed9dadf4381ac48b61f417e",
+      "stored_bytes": 5393,
+      "stored_sha256": "d689326c980703c6a2f7d1c85ee37fd4ad9673887ed9dadf4381ac48b61f417e",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "provenance/validation-preflight.json.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/validation-preflight.json",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 221650,
+      "source_sha256": "d86d363d6625f3eb32ba8691d38307cc81eaeb36582381bf6b010867055cb30d",
+      "stored_bytes": 98924,
+      "stored_sha256": "676efd8f956030292127acf5ac76b0bd69281234ce830642872c0cf080a8a19c",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-drink-can-test.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 2091,
+      "source_sha256": "ddd4e956d55056b63d1e84f084d5b2597ee1a96fed5ccf0e523ac92718eba1e0",
+      "stored_bytes": 2091,
+      "stored_sha256": "ddd4e956d55056b63d1e84f084d5b2597ee1a96fed5ccf0e523ac92718eba1e0",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-drink-can-test.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 214,
+      "source_sha256": "f2b7b5dd742d6fac956fcfea0a2158f5e8f92ea8e754aae931d5eaf527a029d3",
+      "stored_bytes": 214,
+      "stored_sha256": "f2b7b5dd742d6fac956fcfea0a2158f5e8f92ea8e754aae931d5eaf527a029d3",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-drink-handoff-test.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 2231,
+      "source_sha256": "65f926fd1b0350c0d2968cbe6e7969b2d9a2d8e8ed9bcbfe901d861937fea2a7",
+      "stored_bytes": 2231,
+      "stored_sha256": "65f926fd1b0350c0d2968cbe6e7969b2d9a2d8e8ed9bcbfe901d861937fea2a7",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-drink-handoff-test.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 311,
+      "source_sha256": "7ba3cc6f7efe854d9e71e6036408df7a977d196da2c04550e7cbbd145d09f8a6",
+      "stored_bytes": 311,
+      "stored_sha256": "7ba3cc6f7efe854d9e71e6036408df7a977d196da2c04550e7cbbd145d09f8a6",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-drink-grip-test.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 532,
+      "source_sha256": "b43fd5d864692bcbe0612ecaa2bc412bae34b003536fdf0d00784f90cf11f96a",
+      "stored_bytes": 532,
+      "stored_sha256": "b43fd5d864692bcbe0612ecaa2bc412bae34b003536fdf0d00784f90cf11f96a",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-drink-grip-test.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 305,
+      "source_sha256": "d675b32528a56e1baef973438c49c5ee780c041b27f023f416d9e2611cc1e63e",
+      "stored_bytes": 305,
+      "stored_sha256": "d675b32528a56e1baef973438c49c5ee780c041b27f023f416d9e2611cc1e63e",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-native-can-official-audit.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native-can-official-audit.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 605,
+      "source_sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "stored_bytes": 605,
+      "stored_sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-native-can-official-audit.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native-can-official-audit.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 387,
+      "source_sha256": "f6a971ae55041771f6e445d02029f0cb253707bffd9b8a920ab6f05aa0f5b590",
+      "stored_bytes": 387,
+      "stored_sha256": "f6a971ae55041771f6e445d02029f0cb253707bffd9b8a920ab6f05aa0f5b590",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/control-native.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 808,
+      "source_sha256": "bcde0097f67c597015d38c710d4549f224d5ddccff654a43f6dfc127abf1d50f",
+      "stored_bytes": 808,
+      "stored_sha256": "bcde0097f67c597015d38c710d4549f224d5ddccff654a43f6dfc127abf1d50f",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-drink-can-test.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-can-test.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 2089,
+      "source_sha256": "78264de2a05e05643d1280f347275c229870ffc125e4916cab85d7051ea99b1d",
+      "stored_bytes": 2089,
+      "stored_sha256": "78264de2a05e05643d1280f347275c229870ffc125e4916cab85d7051ea99b1d",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-drink-can-test.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-can-test.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 307,
+      "source_sha256": "d433f7b2a870cd6d022036abaeb9b6c70ae84c54a1fb8f9597f5ee8bb006488e",
+      "stored_bytes": 307,
+      "stored_sha256": "d433f7b2a870cd6d022036abaeb9b6c70ae84c54a1fb8f9597f5ee8bb006488e",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-drink-handoff-test.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-handoff-test.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 2231,
+      "source_sha256": "bfeca44fc798a3ebc395f098ad9f40e5677e1155615eb15a75a166ebd6d79fc1",
+      "stored_bytes": 2231,
+      "stored_sha256": "bfeca44fc798a3ebc395f098ad9f40e5677e1155615eb15a75a166ebd6d79fc1",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-drink-handoff-test.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-handoff-test.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 315,
+      "source_sha256": "39b6a8ca2d0e48046a5a4b2a169b360b3453d3326d05cc73d09d24ea003d035c",
+      "stored_bytes": 315,
+      "stored_sha256": "39b6a8ca2d0e48046a5a4b2a169b360b3453d3326d05cc73d09d24ea003d035c",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-drink-grip-test.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-grip-test.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 530,
+      "source_sha256": "f40795f75fabe22ca0d0e6e85b3f0e64fed0f7fe8f3f1b424c7f53a4fab01f4b",
+      "stored_bytes": 530,
+      "stored_sha256": "f40795f75fabe22ca0d0e6e85b3f0e64fed0f7fe8f3f1b424c7f53a4fab01f4b",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-drink-grip-test.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-grip-test.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 309,
+      "source_sha256": "0ff3f6abad1cc66bcc917d633adfd8136c11b5b6d1aacb2394366195c9b544ee",
+      "stored_bytes": 309,
+      "stored_sha256": "0ff3f6abad1cc66bcc917d633adfd8136c11b5b6d1aacb2394366195c9b544ee",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-native-can-official-audit.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-native-can-official-audit.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 605,
+      "source_sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "stored_bytes": 605,
+      "stored_sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-native-can-official-audit.status.json",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-native-can-official-audit.status.json",
+      "encoding": "exact-copy",
+      "source_bytes": 391,
+      "source_sha256": "6368ff2ef5820e9cb36da71a89e9abae9ad15b3ee7bcc714167e6d4a29630c53",
+      "stored_bytes": 391,
+      "stored_sha256": "6368ff2ef5820e9cb36da71a89e9abae9ad15b3ee7bcc714167e6d4a29630c53",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "commands/candidate-native.txt",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-native.txt",
+      "encoding": "exact-copy",
+      "source_bytes": 810,
+      "source_sha256": "be4decda87a72c9696ec0098aecde31857f647bba14bbabb845b4f6a34ee1063",
+      "stored_bytes": 810,
+      "stored_sha256": "be4decda87a72c9696ec0098aecde31857f647bba14bbabb845b4f6a34ee1063",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "generators/original-0dd9-drink-can.py.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tools/blender/drink-can.py",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 70894,
+      "source_sha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+      "stored_bytes": 22766,
+      "stored_sha256": "191871068ca36d921a008a6693e7e73dd1db95fa751b0a231649c82388773614",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "generators/rejected-2ff7-drink-can.py.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/provenance/candidate-drink-can.py",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 86195,
+      "source_sha256": "2ff7d9c02f977a83838cc148b657d2967c1cd723644d701ee514b123d7f07d00",
+      "stored_bytes": 27951,
+      "stored_sha256": "78f495ca4082c4837d84c87d50456d288ac982875e29496d61854572ab793f37",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "generators/rejected-2ff7-drink-can.diff.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/provenance/candidate-drink-can.diff",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 18424,
+      "source_sha256": "388b2b6586d2369b4197f98c68727bfb5eefa52f9951155ed17cf0051ce1bb10",
+      "stored_bytes": 6603,
+      "stored_sha256": "9a040eb9d113534cbd09c4b6b298f86a6331fa7cb162f298c70c14c4a6bcd4f5",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "generators/rejected-candidate-REVIEW.md",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/provenance/candidate-REVIEW.md",
+      "encoding": "exact-copy",
+      "source_bytes": 5838,
+      "source_sha256": "61c4bc7bd1b8baedbc98289e02672e15e7f96461e8fc4f9350eae67fc74f7360",
+      "stored_bytes": 5838,
+      "stored_sha256": "61c4bc7bd1b8baedbc98289e02672e15e7f96461e8fc4f9350eae67fc74f7360",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "motions/retained-original-drink-can.js.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/provenance/control-before-drink-can.js",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 161369,
+      "source_sha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "stored_bytes": 38403,
+      "stored_sha256": "0b9bc251e029541545321ed342f4ad5955a9ae8b7bf6a23497c106c8ed92e1ba",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "motions/retained-original-drink-can.verify.json.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/provenance/control-before-drink-can.verify.json",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 85538,
+      "source_sha256": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9",
+      "stored_bytes": 23519,
+      "stored_sha256": "af92fc8eeb696b9107befd67d0569036084e77c02e621bec13beecb178801bb7",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "motions/fresh-control-0dd9-drink-can.js.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/src/avatars/motions/drink-can.js",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 161369,
+      "source_sha256": "435b133f2132cc775e229ad57a6bf5850e9e74f36cd4867bd4fde197bd32d117",
+      "stored_bytes": 38404,
+      "stored_sha256": "904affa5a5058c52c9e194b513ec7415d0f6cf36652cbffc47c0471b4ad37e0a",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "motions/fresh-control-0dd9-drink-can.verify.json.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tests/drink-can.verify.json",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 85540,
+      "source_sha256": "8b79481a0d2031b5b0747e6173fa370686fa526590bc155cc7ea492185829083",
+      "stored_bytes": 23518,
+      "stored_sha256": "d73aaaa957fc02315ece30037bc7570bb9559bfb5ed1f995561f971598877072",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "motions/rejected-candidate-2ff7-drink-can.js.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 161382,
+      "source_sha256": "33e0fa47c1811e4e2297492dddb8cda9150fd72cb4d780a97ffe84641a1a891b",
+      "stored_bytes": 38425,
+      "stored_sha256": "b2a14dd6300051cdceee21b60022207a46577161d26a3d2f2de540944cbfb16b",
+      "copy_or_decompressed_digest_verified": true
+    },
+    {
+      "path": "motions/rejected-candidate-2ff7-drink-can.verify.json.gz",
+      "source": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "encoding": "gzip(mtime=0,level=9)",
+      "source_bytes": 85539,
+      "source_sha256": "b55c9fc243439f27db72dbb3aae8503e7c1436b7c63c7e7618af6dd5d08d455c",
+      "stored_bytes": 23520,
+      "stored_sha256": "0541b0da27160ce1f77fa05a1d8946ea3dc6be88a85ec601a74cdc2805f3082e",
+      "copy_or_decompressed_digest_verified": true
+    }
+  ],
+  "external_pins": [
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/used-inputs.json",
+      "bytes": 451313,
+      "sha256": "e4b386bf813ccefed7d6980d375a2f00400efb6a9f52dc4d42c3a3accc0cee23",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/dependencies/manifest.json",
+      "bytes": 32685,
+      "sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/tmp/can-fk-stage-identity-unmodified-r1/fk-source-identity.json",
+      "bytes": 664738,
+      "sha256": "57192384b455680efc90713aa9b8a43f53a5404a010d5f9c96996575a56bc7e5",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/tmp/can-fk-stage-identity-unmodified-r1/input-site/snapshot.json",
+      "bytes": 599,
+      "sha256": "8e950415ff8977d89c20fda438ae86bf5a67433001b5b653b7b0a2823afc440f",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/tmp/can-fk-stage-identity-unmodified-r1/input-site/helper-read-coverage.json",
+      "bytes": 1074,
+      "sha256": "dbb3e81515d8ec2c99ac1c4029eb70b9bcd7dd38bf9b3cdc0aeb5ec1075dc9aa",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "86d329db30e5f3849ae6ec0ae81662418b44a98343fa35c1f27b7be6e8245234",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5386615,
+      "sha256": "f3c10e9f3f10d433d30e2b9f1d4d58717cdf29d6c4818ae601754d6f83097366",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "5e606e565a12ed2b8f2ae0e8870632120ad40ac884fe7ade3b1d6eaa6aff5098",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "copied_into_bundle": false
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5387831,
+      "sha256": "839676af95e965d3fe280e848992a6a82344b6ae21554dcaf9fae88a2c35fabd",
+      "copied_into_bundle": false
+    }
+  ],
+  "source_stability": {
+    "all_copied_sources_unchanged": true,
+    "all_external_pins_unchanged": true,
+    "closed_validation_inventory_verified_before": {
+      "control": 1026,
+      "candidate": 1026
+    },
+    "closed_validation_inventory_verified_after": {
+      "control": 1026,
+      "candidate": 1026
+    },
+    "protected_current_source_hashes": {
+      "tools/blender/drink-can.py": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+      "src/avatars/motions/drink-can.js": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "tests/drink-can.verify.json": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9",
+      "tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    "protected_current_sources_unchanged": true
+  },
+  "omitted_large_directories": [
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/control-office",
+      "pin": "preparation.json Office/Town pins and closed validation-preflight leaf hashes"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-native-bake-r1/candidate-office",
+      "pin": "preparation.json Office/Town pins and closed validation-preflight leaf hashes"
+    },
+    {
+      "path": "/tmp/can-fk-stage-identity-unmodified-r1/input-site/johansson-town",
+      "pin": "external receipt and snapshot manifest"
+    }
+  ],
+  "curation_runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "gzip": "stdlib, deterministic mtime=0; no source module imported/evaluated"
+  }
+}

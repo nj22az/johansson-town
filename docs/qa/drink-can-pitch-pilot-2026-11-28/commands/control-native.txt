@@ -1,0 +1,19 @@
+11:23:50 | INFO: Data are loaded, start creating Blender stuff
+11:23:50 | INFO: Blender create Mesh node 0
+11:23:50 | INFO: Blender create Mesh node 1
+11:23:50 | INFO: Blender create Mesh node 2
+11:23:50 | INFO: glTF import finished in 0.36s
+pole angle R: -0.0 deg, the elbow then 0.0 deg off its pole
+pole angle L: -180.0 deg, the elbow then 0.0 deg off its pole
+keyed 394 frames
+rim to lip at contact: max 6.9 mm, mean 2.1 mm over 107 frames
+hook to ring while hooked: max 6.5 mm
+hook to pocket while in it: max 7.8 mm (at 2.43 s)
+wrist R: furthest past its limits 0.000 rad
+wrist L: furthest past its limits 0.000 rad
+wrote /workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/src/avatars/motions/drink-can.js 394 samples
+Info: Saved "drink-can.blend"
+Blender 4.3.2
+
+Blender quit
+

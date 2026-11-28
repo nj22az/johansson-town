@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/drink-can.test.mjs"
+  ],
+  "exit_code": 0,
+  "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.txt"
+}

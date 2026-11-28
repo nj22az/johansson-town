@@ -1,0 +1,12 @@
+✔ every named character grips every drink with the visible hand throughout seated and standing sips (41588.225566ms)
+✔ Fujita and every actor receive the correct vessel on the first frame and keep gripping during idle holds (7069.340228ms)
+✔ creator proportions keep the grip at minimum and maximum sizes (4298.530625ms)
+✔ resting arms stay low beside the body and lift the drink only to sip (7790.89263ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62134.822163

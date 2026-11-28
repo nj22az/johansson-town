@@ -945,3 +945,42 @@ default references and whole-route coverage stay intact or explicitly separate f
 
 Main/remote remain untouched; original beer-booth merge, all-body/manual/other-port ferry verification, Tama sitting,
 remaining animal polish, stage5, full publication guard and owner-gated new creatures/opengame remain open.
+
+### 12:30 UTC · genuine can actor observer is exactly neutral; physical03 frozen for review
+
+Current HEAD de75f0516e22dccac2324e0bd6cd26d83eba29d8; authored/runtime source945/DRf is unchanged. The compact rejected
+pitch-pilot bundle at `docs/qa/drink-can-pitch-pilot-2026-11-28/` is complete:51files/913,096bytes,48 archived outputs
+(large motion/generator bytes gzip-only), original numerical/official reports and command logs. Root read README and
+verified every SHA256SUMS entry. It is evidence of rejection, never active game keys. No source/baseline promotion.
+
+Root reviewed the genuine actor protocol,141-line harness, three exact observer diffs and194-file/7,314,971-byte raw
+graph at `/tmp/can-production-actor-causal-r1/`; independent handoff_source_review cleared the same pins. Harness SHA
+fec8aff45f7207b3211557ac2a3f28abece62f2a47413cf92f917e36736ce0e7. ONE uninstrumented control session46985 and ONE
+observed session68014 both CLOSED exit0. This uses actual createAvatarActor/updateAvatarActor, original lively/default
+constructor, declared Park–Miller seed7 before imports,90 warm plus348 public opened-can ticks, fixed heldPortion1 and
+explicit60Hz time. It stops at elapsed5.8/raw~9; it is not full expiry or whole-move acceptance. The three modules only
+read precomputed scalars/locals/cached matrices: no matrix refresh/world getter, solver reentry or random draw.
+
+ONE read-only comparator77ad0a920d65ad309e1fda7fa55d13a3928003b3f3c4abb341f30f3510f66633 CLOSED exit0,1390 gates and
+0errors: exact whole7,896,625-byte core JSON/parsed438frames SHA40fc68832cde10611c4caad0514a371ce059ef7fd4abab10d24fc36ef69fc270,
+all782 RNG values/original JS-array bytes SHAc8d5025e…3ed70,193actual loaded module URLs/raw hashes/order,194raw/eval/current
+pins plus generator/fixed baseline unchanged. Only the3declared evaluated observer modules differ. Traces0/1870.
+Durable result `neutrality-comparison.json` there. Offline causal analysis is now authorized; no replay/bake/source edit.
+Stale cached matrices must stay stale in the observer; physical FK can be reconstructed offline from retained locals.
+
+Saved early production data locates extra elbow velocity-step amplification in the first geometric reach: at.816667,
+native.881588rad/s vector-step becomes1.151536 after first reach, then1.151546 after twist. Native turnover already exists;
+soft wrist/terminal/caller is not the early source. Near-extension is disproved in this window: target slack74–92mm,
+elbow bend67–76degrees and pole projection122–134mm, with no reach clamp. At raw.8 the2.700mm projected bias turns the
+bend plane.640degrees. No arbitrary bend guard/global bias removal is justified. Vy solved wrist.614878152m matches
+size-adjusted wrist arc.614878110m; audited HAND MIDDLE.645073333m is a different point. Steady and pocket positions are
+separate remaining decomposition, not proof that the wrist solver misses its target.
+
+Physical ferry03 is frozen and UNRUN at `/workspace/johansson-onsen-clearance/turn-source-review-03/manifest.json`,236
+input copies and7syntax passes. Start REVISION03-PHYSICAL-PROTOCOL.md; runner fac8d670a3228567cffe2567e9f9e4a2685e5ee73b4892821a44738bd00096d3.
+All54 original assertion calls retained verbatim, plus explicit accepted turn phase, zero actual-turn root travel,
+fixed drawn shoe/support-frame targets, support-relative C2 and absolute twist/worst-pose diagnostics. Root and
+turn_contract_review are reviewing the time-indexed resume/rest, full-owner return-before-release, cancellation/token
+ownership and explicit static-support scope. Parent spotted cumulative floating elapsed can add an endpoint tick;
+an unapplied integer tick amendment is being prepared separately. No physical run authorized, no product promotion,
+no anatomy/visual/all-body acceptance. All original failures remain retained. All GPU jobs remain closed.

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/drink-grip.test.mjs"
+  ],
+  "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+  "exit_code": 0,
+  "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.txt"
+}

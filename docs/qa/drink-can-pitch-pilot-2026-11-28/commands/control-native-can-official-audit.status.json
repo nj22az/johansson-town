@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "node",
+    "tools/animation-audit.mjs",
+    "--moves",
+    "DrinkCan,DrinkCanOpened",
+    "--out",
+    "output/native-can-official-audit",
+    "--quiet"
+  ],
+  "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+  "exit_code": 0,
+  "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native-can-official-audit.txt"
+}

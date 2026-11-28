@@ -1,0 +1,34 @@
+{
+  "kind": "exact normal-export GLB input comparison",
+  "control_sha256": "86d329db30e5f3849ae6ec0ae81662418b44a98343fa35c1f27b7be6e8245234",
+  "candidate_sha256": "5e606e565a12ed2b8f2ae0e8870632120ad40ac884fe7ade3b1d6eaa6aff5098",
+  "glb_byte_identical": false,
+  "json_semantic_identical": false,
+  "json_differences": [
+    {
+      "path": "$.materials[0].extras.garment.texture.image",
+      "control": "e2d7a067-d77d-454a-87aa-a9d493671096",
+      "candidate": "90e4870f-2f67-4a18-ad35-d1d12b9dd360"
+    },
+    {
+      "path": "$.materials[0].extras.garment.texture.uuid",
+      "control": "c9f134f6-db8a-40b7-80e1-e0659da8e18c",
+      "candidate": "0e5ecdb9-a402-4c84-bbf5-e3c1cc8e2a6f"
+    }
+  ],
+  "binary_chunk_count_equal": true,
+  "binary_chunks": [
+    {
+      "index": 0,
+      "control_sha256": "eeda1f13b3d6a05cc28d68eb8669a40cfac29463fc3a1ada94f1850885cffecd",
+      "candidate_sha256": "eeda1f13b3d6a05cc28d68eb8669a40cfac29463fc3a1ada94f1850885cffecd",
+      "identical": true,
+      "control_bytes": 12065420,
+      "candidate_bytes": 12065420,
+      "different_byte_count": 0,
+      "first_changed": null,
+      "last_changed": null
+    }
+  ],
+  "kit_byte_identical": true
+}

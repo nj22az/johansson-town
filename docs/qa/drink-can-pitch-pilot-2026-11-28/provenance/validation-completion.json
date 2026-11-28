@@ -1,0 +1,130 @@
+{
+  "status": "FOCUSED_VALIDATION_COMPLETED_INPUTS_STABLE_NOT_FULL_MOTION_ACCEPTANCE",
+  "completed_utc": "2026-11-28T11:57:04.457524+00:00",
+  "roles": {
+    "control": {
+      "all_input_hashes_stable": true,
+      "verified_hashes": 1026,
+      "unchanged_test_and_audit_tool": {
+        "tests/drink-can.test.mjs": "50229f3838c67d18278ea2c38f87fd30362e28e5255059f6821fbafe1176dac6",
+        "tests/drink-handoff.test.mjs": "e1001b896e5ddb17ec567c9e6a6a0d0c5c78d71d35003f31a0ec32e2194d870a",
+        "tests/drink-grip.test.mjs": "3aab00cbe3091c02c9e4125238010a7ae0d79a24f2c6027acc269dce4528588c",
+        "tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+      },
+      "statuses": {
+        "drink-can-test": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-can.test.mjs"
+          ],
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.txt"
+        },
+        "drink-handoff-test": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-handoff.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.txt"
+        },
+        "drink-grip-test": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-grip.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.txt"
+        },
+        "native-can-official-audit": {
+          "argv": [
+            "node",
+            "tools/animation-audit.mjs",
+            "--moves",
+            "DrinkCan,DrinkCanOpened",
+            "--out",
+            "output/native-can-official-audit",
+            "--quiet"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native-can-official-audit.txt"
+        }
+      },
+      "report_sha256": "84a8d2a6a9cbbf297304ee52866d7896587c7d4280c79eaa6873f3a37eef7ccc"
+    },
+    "candidate": {
+      "all_input_hashes_stable": true,
+      "verified_hashes": 1026,
+      "unchanged_test_and_audit_tool": {
+        "tests/drink-can.test.mjs": "50229f3838c67d18278ea2c38f87fd30362e28e5255059f6821fbafe1176dac6",
+        "tests/drink-handoff.test.mjs": "e1001b896e5ddb17ec567c9e6a6a0d0c5c78d71d35003f31a0ec32e2194d870a",
+        "tests/drink-grip.test.mjs": "3aab00cbe3091c02c9e4125238010a7ae0d79a24f2c6027acc269dce4528588c",
+        "tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+      },
+      "statuses": {
+        "drink-can-test": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-can.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-can-test.txt"
+        },
+        "drink-handoff-test": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-handoff.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-handoff-test.txt"
+        },
+        "drink-grip-test": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-grip.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-grip-test.txt"
+        },
+        "native-can-official-audit": {
+          "argv": [
+            "node",
+            "tools/animation-audit.mjs",
+            "--moves",
+            "DrinkCan,DrinkCanOpened",
+            "--out",
+            "output/native-can-official-audit",
+            "--quiet"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-native-can-official-audit.txt"
+        }
+      },
+      "report_sha256": "074db6dc686a30e77f6adef155d83af3e0950a6014cbc9228dc33fdb35dcee39"
+    }
+  },
+  "dependency_manifest_sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+  "live_drink_outputs_and_fixed_baseline_unchanged": true,
+  "baseline_write": false,
+  "full_principles_guard_or_render_executed": false,
+  "completion_reader_note": "First metadata-only completion reader used report.json; corrected to actual animation-audit.json without rerunning tests/audit."
+}

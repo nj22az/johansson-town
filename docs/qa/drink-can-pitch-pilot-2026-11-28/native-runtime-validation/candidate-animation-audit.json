@@ -1,0 +1,1107 @@
+{
+ "generated": "2026-11-28T11:56:11.305Z",
+ "bodies": [
+  "Vy",
+  "Johansson",
+  "Sverker"
+ ],
+ "fps": 60,
+ "thresholds": {
+  "restSpeed": 0.15,
+  "restFraction": 0.1,
+  "restLinear": 0.05,
+  "joinTravel": 0.1,
+  "joinPeak": 0.3,
+  "easeEdge": 0.5,
+  "easeStep": 0.5,
+  "easeFrames": 8,
+  "easeStepShort": 0.9,
+  "anticipationAbove": 0.2,
+  "anticipationRatio": [
+   0.3,
+   0.5
+  ],
+  "anticipationDepth": 0.05,
+  "anticipationDepthMin": 0.005,
+  "actionTravel": 0.03,
+  "arcTravel": 0.1,
+  "arcBands": {
+   "everyday": [
+    0.1,
+    0.5
+   ],
+   "comedy": [
+    0.3,
+    0.5
+   ]
+  },
+  "overlapGap": [
+   5,
+   10
+  ],
+  "overlapRest": 0.08,
+  "footLift": 0.03,
+  "twinLag": 5,
+  "twinDifference": 0.1,
+  "twinTravel": 0.15,
+  "twinSearch": 30,
+  "squashBands": {
+   "everyday": [
+    0.02,
+    0.05
+   ],
+   "comedy": [
+    0.1,
+    0.2
+   ]
+  },
+  "impactFall": 0.3,
+  "impactStop": 0.05,
+  "impactFrames": 6,
+  "squashWindow": 8,
+  "volume": 0.01,
+  "hold": 2,
+  "tail": 1
+ },
+ "excluded": {
+  "cycles": {
+   "moves": [
+    "Walk:loco",
+    "Run:loco",
+    "Idle"
+   ],
+   "checks": [
+    "anticipation",
+    "overlap"
+   ],
+   "why": "a cycle has no single action to prepare and no one start or stop to stagger: the walk and the run start and stop when the scene changes their speed, and the idle never stops"
+  },
+  "swings": {
+   "moves": [
+    "Nod",
+    "HeadShake",
+    "LookAround"
+   ],
+   "checks": [
+    "anticipation"
+   ],
+   "why": "the head swings back and forth through its rest: every swing is the counter-movement of the next, so which is the action cannot be told from the motion (a nod's own dip, the action, lasts 0.17 s, under the 200 ms anticipation is for)"
+  },
+  "windup": {
+   "moves": [
+    "WindUp"
+   ],
+   "checks": [
+    "anticipation"
+   ],
+   "why": "it is itself the anticipation, of the cartoon dash the scene plays after it"
+  },
+  "lying": {
+   "moves": [
+    "LieKnead",
+    "CarriedPlank"
+   ],
+   "checks": [
+    "anticipation",
+    "arcs",
+    "squash"
+   ],
+   "why": "the whole body is tipped onto its back about the hips (and, carried, lifted): every point travels with the tipping, so the hands' and head's paths and the hips' fall are the tipping's, not the move's"
+  }
+ },
+ "moves": {
+  "DrinkCan": {
+   "register": "everyday",
+   "checks": {
+    "ease": "fail",
+    "anticipation": "pass",
+    "arcs": "fail",
+    "overlap": "pass",
+    "twins": "pass",
+    "squash": "n/a",
+    "volume": "pass"
+   },
+   "bodies": {
+    "Vy": {
+     "primary": "handL",
+     "checks": {
+      "ease": {
+       "result": "pass",
+       "segments": 37,
+       "failing": 0,
+       "worstEdge": 0.463,
+       "worstEdgeJoint": "elbowR",
+       "worstEdgeAt": 9.017,
+       "worstStep": 0.465,
+       "worstStepJoint": "shoulderR",
+       "worstStepAt": 6.833,
+       "why": "",
+       "failures": []
+      },
+      "anticipation": {
+       "result": "pass",
+       "why": "",
+       "effector": "handL",
+       "from": 0.3,
+       "travel": 0.412,
+       "action": 0.533,
+       "depth": 0.0234,
+       "depthShare": 0.057,
+       "anticipation": 0.25,
+       "ratio": 0.469
+      },
+      "arcs": {
+       "result": "fail",
+       "effector": "handL",
+       "band": [
+        0.1,
+        0.5
+       ],
+       "strokes": 3,
+       "failing": 1,
+       "main": {
+        "chord": 0.412,
+        "deviation": 0.27
+       },
+       "worst": {
+        "from": 1.933,
+        "to": 2.367,
+        "chord": 0.2,
+        "deviation": 0.623,
+        "path": 0.341,
+        "ok": false
+       },
+       "why": "1 of 3 strokes of the handL outside 10-50%: the worst 62.3% off a 20 cm chord (1.933-2.367 s)",
+       "list": [
+        {
+         "from": 0.317,
+         "to": 1.083,
+         "chord": 0.412,
+         "deviation": 0.27,
+         "path": 0.581,
+         "ok": true
+        },
+        {
+         "from": 1.933,
+         "to": 2.367,
+         "chord": 0.2,
+         "deviation": 0.623,
+         "path": 0.341,
+         "ok": false
+        },
+        {
+         "from": 2.567,
+         "to": 3.117,
+         "chord": 0.305,
+         "deviation": 0.148,
+         "path": 0.373,
+         "ok": true
+        }
+       ]
+      },
+      "overlap": {
+       "result": "pass",
+       "why": "",
+       "gaps": [
+        {
+         "from": "primary",
+         "to": "secondary",
+         "start": 6,
+         "stop": null,
+         "need": [
+          5,
+          10
+         ],
+         "ok": true
+        }
+       ],
+       "levels": [
+        {
+         "level": "primary",
+         "start": 6,
+         "stop": null,
+         "joints": [
+          "chest",
+          "neck",
+          "head",
+          "shoulderL",
+          "shoulderR"
+         ]
+        },
+        {
+         "level": "secondary",
+         "start": 12,
+         "stop": null,
+         "joints": [
+          "elbowL",
+          "handL",
+          "elbowR",
+          "handR"
+         ]
+        }
+       ]
+      },
+      "twins": {
+       "result": "pass",
+       "lag": -8,
+       "difference": 1.243,
+       "atZero": 1.245,
+       "why": ""
+      },
+      "squash": {
+       "result": "n/a",
+       "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "volume": {
+       "result": "pass",
+       "worst": 0,
+       "bone": null,
+       "at": -0.5
+      }
+     }
+    },
+    "Johansson": {
+     "primary": "handR",
+     "checks": {
+      "ease": {
+       "result": "fail",
+       "segments": 43,
+       "failing": 3,
+       "worstEdge": 0.653,
+       "worstEdgeJoint": "elbowR",
+       "worstEdgeAt": 0.783,
+       "worstStep": 0.651,
+       "worstStepJoint": "handR",
+       "worstStepAt": 6.633,
+       "why": "elbowR ends at 65% of its top speed (0.583-0.783 s); handR starts at 55% of its top speed (8.533-8.717 s); handR steps by 65% of its top speed in a frame at 6.633 s",
+       "failures": [
+        {
+         "joint": "elbowR",
+         "kind": "ends",
+         "from": 0.583,
+         "to": 0.783,
+         "startSpeed": 0.002,
+         "endSpeed": 0.653,
+         "peak": 1.82
+        },
+        {
+         "joint": "handR",
+         "kind": "starts",
+         "from": 8.533,
+         "to": 8.717,
+         "startSpeed": 0.547,
+         "endSpeed": 0.237,
+         "peak": 1.04
+        },
+        {
+         "joint": "handR",
+         "kind": "steps",
+         "at": 6.633,
+         "step": 0.651,
+         "by": 0.69
+        }
+       ]
+      },
+      "anticipation": {
+       "result": "pass",
+       "why": "",
+       "effector": "handR",
+       "from": 3.617,
+       "travel": 0.473,
+       "action": 0.617,
+       "depth": 0.0407,
+       "depthShare": 0.086,
+       "anticipation": 0.267,
+       "ratio": 0.432
+      },
+      "arcs": {
+       "result": "pass",
+       "effector": "handR",
+       "band": [
+        0.1,
+        0.5
+       ],
+       "strokes": 7,
+       "failing": 0,
+       "main": {
+        "chord": 0.573,
+        "deviation": 0.188
+       },
+       "worst": null,
+       "why": "",
+       "list": [
+        {
+         "from": 0.567,
+         "to": 1.083,
+         "chord": 0.274,
+         "deviation": 0.233,
+         "path": 0.39,
+         "ok": true
+        },
+        {
+         "from": 1.733,
+         "to": 2.683,
+         "chord": 0.228,
+         "deviation": 0.255,
+         "path": 0.294,
+         "ok": true
+        },
+        {
+         "from": 3.633,
+         "to": 4.5,
+         "chord": 0.473,
+         "deviation": 0.256,
+         "path": 0.643,
+         "ok": true
+        },
+        {
+         "from": 6.033,
+         "to": 6.75,
+         "chord": 0.297,
+         "deviation": 0.115,
+         "path": 0.31,
+         "ok": true
+        },
+        {
+         "from": 6.833,
+         "to": 7.65,
+         "chord": 0.326,
+         "deviation": 0.149,
+         "path": 0.351,
+         "ok": true
+        },
+        {
+         "from": 8.467,
+         "to": 8.85,
+         "chord": 0.281,
+         "deviation": 0.166,
+         "path": 0.301,
+         "ok": true
+        },
+        {
+         "from": 8.933,
+         "to": 9.883,
+         "chord": 0.573,
+         "deviation": 0.188,
+         "path": 0.67,
+         "ok": true
+        }
+       ]
+      },
+      "overlap": {
+       "result": "pass",
+       "why": "",
+       "gaps": [
+        {
+         "from": "primary",
+         "to": "secondary",
+         "start": 7,
+         "stop": null,
+         "need": [
+          5,
+          10
+         ],
+         "ok": true
+        }
+       ],
+       "levels": [
+        {
+         "level": "primary",
+         "start": 6,
+         "stop": null,
+         "joints": [
+          "chest",
+          "neck",
+          "head",
+          "shoulderL",
+          "shoulderR"
+         ]
+        },
+        {
+         "level": "secondary",
+         "start": 13,
+         "stop": null,
+         "joints": [
+          "elbowL",
+          "handL",
+          "elbowR",
+          "handR"
+         ]
+        }
+       ]
+      },
+      "twins": {
+       "result": "pass",
+       "lag": -7,
+       "difference": 1.06,
+       "atZero": 1.061,
+       "why": ""
+      },
+      "squash": {
+       "result": "n/a",
+       "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "volume": {
+       "result": "pass",
+       "worst": 0,
+       "bone": null,
+       "at": -0.5
+      }
+     }
+    },
+    "Sverker": {
+     "primary": "handR",
+     "checks": {
+      "ease": {
+       "result": "fail",
+       "segments": 45,
+       "failing": 3,
+       "worstEdge": 0.524,
+       "worstEdgeJoint": "elbowR",
+       "worstEdgeAt": 0.783,
+       "worstStep": 0.73,
+       "worstStepJoint": "handR",
+       "worstStepAt": 4.483,
+       "why": "elbowR ends at 52% of its top speed (0.567-0.783 s); elbowR steps by 68% of its top speed in a frame at 0.8 s; handR steps by 73% of its top speed in a frame at 4.483 s",
+       "failures": [
+        {
+         "joint": "elbowR",
+         "kind": "ends",
+         "from": 0.567,
+         "to": 0.783,
+         "startSpeed": 0.087,
+         "endSpeed": 0.524,
+         "peak": 1.94
+        },
+        {
+         "joint": "elbowR",
+         "kind": "steps",
+         "at": 0.8,
+         "step": 0.682,
+         "by": 1.32
+        },
+        {
+         "joint": "handR",
+         "kind": "steps",
+         "at": 4.483,
+         "step": 0.73,
+         "by": 0.74
+        }
+       ]
+      },
+      "anticipation": {
+       "result": "pass",
+       "why": "",
+       "effector": "handR",
+       "from": 3.617,
+       "travel": 0.433,
+       "action": 0.617,
+       "depth": 0.0392,
+       "depthShare": 0.09,
+       "anticipation": 0.267,
+       "ratio": 0.432
+      },
+      "arcs": {
+       "result": "pass",
+       "effector": "handR",
+       "band": [
+        0.1,
+        0.5
+       ],
+       "strokes": 7,
+       "failing": 0,
+       "main": {
+        "chord": 0.531,
+        "deviation": 0.191
+       },
+       "worst": null,
+       "why": "",
+       "list": [
+        {
+         "from": 0.567,
+         "to": 1.083,
+         "chord": 0.263,
+         "deviation": 0.233,
+         "path": 0.374,
+         "ok": true
+        },
+        {
+         "from": 1.733,
+         "to": 2.683,
+         "chord": 0.218,
+         "deviation": 0.255,
+         "path": 0.281,
+         "ok": true
+        },
+        {
+         "from": 3.633,
+         "to": 4.5,
+         "chord": 0.433,
+         "deviation": 0.267,
+         "path": 0.598,
+         "ok": true
+        },
+        {
+         "from": 6.033,
+         "to": 6.75,
+         "chord": 0.282,
+         "deviation": 0.115,
+         "path": 0.295,
+         "ok": true
+        },
+        {
+         "from": 6.833,
+         "to": 7.65,
+         "chord": 0.308,
+         "deviation": 0.15,
+         "path": 0.331,
+         "ok": true
+        },
+        {
+         "from": 8.467,
+         "to": 8.85,
+         "chord": 0.266,
+         "deviation": 0.167,
+         "path": 0.285,
+         "ok": true
+        },
+        {
+         "from": 8.967,
+         "to": 9.883,
+         "chord": 0.531,
+         "deviation": 0.191,
+         "path": 0.62,
+         "ok": true
+        }
+       ]
+      },
+      "overlap": {
+       "result": "pass",
+       "why": "",
+       "gaps": [
+        {
+         "from": "primary",
+         "to": "secondary",
+         "start": 7,
+         "stop": null,
+         "need": [
+          5,
+          10
+         ],
+         "ok": true
+        }
+       ],
+       "levels": [
+        {
+         "level": "primary",
+         "start": 6,
+         "stop": null,
+         "joints": [
+          "chest",
+          "neck",
+          "head",
+          "shoulderL",
+          "shoulderR"
+         ]
+        },
+        {
+         "level": "secondary",
+         "start": 13,
+         "stop": null,
+         "joints": [
+          "elbowL",
+          "handL",
+          "elbowR",
+          "handR"
+         ]
+        }
+       ]
+      },
+      "twins": {
+       "result": "pass",
+       "lag": -21,
+       "difference": 0.998,
+       "atZero": 1.002,
+       "why": ""
+      },
+      "squash": {
+       "result": "n/a",
+       "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "volume": {
+       "result": "pass",
+       "worst": 0,
+       "bone": null,
+       "at": -0.5
+      }
+     }
+    }
+   }
+  },
+  "DrinkCanOpened": {
+   "register": "everyday",
+   "checks": {
+    "ease": "fail",
+    "anticipation": "pass",
+    "arcs": "pass",
+    "overlap": "fail",
+    "twins": "pass",
+    "squash": "n/a",
+    "volume": "pass"
+   },
+   "bodies": {
+    "Vy": {
+     "primary": "handR",
+     "checks": {
+      "ease": {
+       "result": "pass",
+       "segments": 28,
+       "failing": 0,
+       "worstEdge": 0.479,
+       "worstEdgeJoint": "elbowR",
+       "worstEdgeAt": 5.817,
+       "worstStep": 0.463,
+       "worstStepJoint": "shoulderR",
+       "worstStepAt": 3.633,
+       "why": "",
+       "failures": []
+      },
+      "anticipation": {
+       "result": "pass",
+       "why": "",
+       "effector": "handR",
+       "from": 0.383,
+       "travel": 0.254,
+       "action": 0.633,
+       "depth": 0.0332,
+       "depthShare": 0.131,
+       "anticipation": 0.3,
+       "ratio": 0.474
+      },
+      "arcs": {
+       "result": "pass",
+       "effector": "handR",
+       "band": [
+        0.1,
+        0.5
+       ],
+       "strokes": 5,
+       "failing": 0,
+       "main": {
+        "chord": 0.286,
+        "deviation": 0.269
+       },
+       "worst": null,
+       "why": "",
+       "list": [
+        {
+         "from": 0.4,
+         "to": 1.317,
+         "chord": 0.254,
+         "deviation": 0.334,
+         "path": 0.394,
+         "ok": true
+        },
+        {
+         "from": 2.833,
+         "to": 3.55,
+         "chord": 0.207,
+         "deviation": 0.118,
+         "path": 0.216,
+         "ok": true
+        },
+        {
+         "from": 3.633,
+         "to": 4.883,
+         "chord": 0.263,
+         "deviation": 0.144,
+         "path": 0.283,
+         "ok": true
+        },
+        {
+         "from": 5.233,
+         "to": 5.683,
+         "chord": 0.195,
+         "deviation": 0.173,
+         "path": 0.21,
+         "ok": true
+        },
+        {
+         "from": 5.733,
+         "to": 6.617,
+         "chord": 0.286,
+         "deviation": 0.269,
+         "path": 0.368,
+         "ok": true
+        }
+       ]
+      },
+      "overlap": {
+       "result": "fail",
+       "why": "primary→secondary starts 6 frames, stops -49 apart (5-10)",
+       "gaps": [
+        {
+         "from": "primary",
+         "to": "secondary",
+         "start": 6,
+         "stop": -49,
+         "need": [
+          5,
+          10
+         ],
+         "ok": false
+        }
+       ],
+       "levels": [
+        {
+         "level": "primary",
+         "start": 6,
+         "stop": 460,
+         "joints": [
+          "chest",
+          "neck",
+          "head",
+          "shoulderL",
+          "shoulderR"
+         ]
+        },
+        {
+         "level": "secondary",
+         "start": 12,
+         "stop": 411,
+         "joints": [
+          "elbowL",
+          "handL",
+          "elbowR",
+          "handR"
+         ]
+        }
+       ]
+      },
+      "twins": {
+       "result": "pass",
+       "lag": -30,
+       "difference": 1.231,
+       "atZero": 1.233,
+       "why": ""
+      },
+      "squash": {
+       "result": "n/a",
+       "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "volume": {
+       "result": "pass",
+       "worst": 0,
+       "bone": null,
+       "at": -0.5
+      }
+     }
+    },
+    "Johansson": {
+     "primary": "handR",
+     "checks": {
+      "ease": {
+       "result": "fail",
+       "segments": 33,
+       "failing": 2,
+       "worstEdge": 0.59,
+       "worstEdgeJoint": "handR",
+       "worstEdgeAt": 5.333,
+       "worstStep": 0.666,
+       "worstStepJoint": "handR",
+       "worstStepAt": 3.433,
+       "why": "handR starts at 59% of its top speed (5.333-5.55 s); handR steps by 67% of its top speed in a frame at 3.433 s",
+       "failures": [
+        {
+         "joint": "handR",
+         "kind": "starts",
+         "from": 5.333,
+         "to": 5.55,
+         "startSpeed": 0.59,
+         "endSpeed": 0.072,
+         "peak": 1.04
+        },
+        {
+         "joint": "handR",
+         "kind": "steps",
+         "at": 3.433,
+         "step": 0.666,
+         "by": 0.71
+        }
+       ]
+      },
+      "anticipation": {
+       "result": "pass",
+       "why": "",
+       "effector": "handR",
+       "from": 0.383,
+       "travel": 0.47,
+       "action": 0.633,
+       "depth": 0.0444,
+       "depthShare": 0.094,
+       "anticipation": 0.3,
+       "ratio": 0.474
+      },
+      "arcs": {
+       "result": "pass",
+       "effector": "handR",
+       "band": [
+        0.1,
+        0.5
+       ],
+       "strokes": 4,
+       "failing": 0,
+       "main": {
+        "chord": 0.634,
+        "deviation": 0.432
+       },
+       "worst": null,
+       "why": "",
+       "list": [
+        {
+         "from": 0.4,
+         "to": 1.317,
+         "chord": 0.47,
+         "deviation": 0.253,
+         "path": 0.65,
+         "ok": true
+        },
+        {
+         "from": 2.833,
+         "to": 3.55,
+         "chord": 0.298,
+         "deviation": 0.116,
+         "path": 0.311,
+         "ok": true
+        },
+        {
+         "from": 3.633,
+         "to": 4.55,
+         "chord": 0.339,
+         "deviation": 0.146,
+         "path": 0.364,
+         "ok": true
+        },
+        {
+         "from": 5.233,
+         "to": 6.617,
+         "chord": 0.634,
+         "deviation": 0.432,
+         "path": 0.937,
+         "ok": true
+        }
+       ]
+      },
+      "overlap": {
+       "result": "fail",
+       "why": "primary→secondary starts 7 frames, stops -53 apart (5-10)",
+       "gaps": [
+        {
+         "from": "primary",
+         "to": "secondary",
+         "start": 7,
+         "stop": -53,
+         "need": [
+          5,
+          10
+         ],
+         "ok": false
+        }
+       ],
+       "levels": [
+        {
+         "level": "primary",
+         "start": 6,
+         "stop": 464,
+         "joints": [
+          "chest",
+          "neck",
+          "head",
+          "shoulderL",
+          "shoulderR"
+         ]
+        },
+        {
+         "level": "secondary",
+         "start": 13,
+         "stop": 411,
+         "joints": [
+          "elbowL",
+          "handL",
+          "elbowR",
+          "handR"
+         ]
+        }
+       ]
+      },
+      "twins": {
+       "result": "pass",
+       "lag": 6,
+       "difference": 0.994,
+       "atZero": 0.994,
+       "why": ""
+      },
+      "squash": {
+       "result": "n/a",
+       "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "volume": {
+       "result": "pass",
+       "worst": 0,
+       "bone": null,
+       "at": -0.5
+      }
+     }
+    },
+    "Sverker": {
+     "primary": "handR",
+     "checks": {
+      "ease": {
+       "result": "fail",
+       "segments": 35,
+       "failing": 1,
+       "worstEdge": 0.358,
+       "worstEdgeJoint": "handR",
+       "worstEdgeAt": 3.033,
+       "worstStep": 0.73,
+       "worstStepJoint": "handR",
+       "worstStepAt": 1.283,
+       "why": "handR steps by 73% of its top speed in a frame at 1.283 s",
+       "failures": [
+        {
+         "joint": "handR",
+         "kind": "steps",
+         "at": 1.283,
+         "step": 0.73,
+         "by": 0.74
+        }
+       ]
+      },
+      "anticipation": {
+       "result": "pass",
+       "why": "",
+       "effector": "handR",
+       "from": 0.383,
+       "travel": 0.431,
+       "action": 0.633,
+       "depth": 0.0426,
+       "depthShare": 0.099,
+       "anticipation": 0.3,
+       "ratio": 0.474
+      },
+      "arcs": {
+       "result": "pass",
+       "effector": "handR",
+       "band": [
+        0.1,
+        0.5
+       ],
+       "strokes": 4,
+       "failing": 0,
+       "main": {
+        "chord": 0.587,
+        "deviation": 0.438
+       },
+       "worst": null,
+       "why": "",
+       "list": [
+        {
+         "from": 0.4,
+         "to": 1.317,
+         "chord": 0.431,
+         "deviation": 0.263,
+         "path": 0.605,
+         "ok": true
+        },
+        {
+         "from": 2.833,
+         "to": 3.55,
+         "chord": 0.283,
+         "deviation": 0.117,
+         "path": 0.296,
+         "ok": true
+        },
+        {
+         "from": 3.633,
+         "to": 4.55,
+         "chord": 0.32,
+         "deviation": 0.147,
+         "path": 0.343,
+         "ok": true
+        },
+        {
+         "from": 5.233,
+         "to": 6.617,
+         "chord": 0.587,
+         "deviation": 0.438,
+         "path": 0.876,
+         "ok": true
+        }
+       ]
+      },
+      "overlap": {
+       "result": "fail",
+       "why": "primary→secondary starts 6 frames, stops -50 apart (5-10)",
+       "gaps": [
+        {
+         "from": "primary",
+         "to": "secondary",
+         "start": 6,
+         "stop": -50,
+         "need": [
+          5,
+          10
+         ],
+         "ok": false
+        }
+       ],
+       "levels": [
+        {
+         "level": "primary",
+         "start": 6,
+         "stop": 461,
+         "joints": [
+          "chest",
+          "neck",
+          "head",
+          "shoulderL",
+          "shoulderR"
+         ]
+        },
+        {
+         "level": "secondary",
+         "start": 12,
+         "stop": 411,
+         "joints": [
+          "elbowL",
+          "handL",
+          "elbowR",
+          "handR"
+         ]
+        }
+       ]
+      },
+      "twins": {
+       "result": "pass",
+       "lag": 10,
+       "difference": 0.854,
+       "atZero": 0.855,
+       "why": ""
+      },
+      "squash": {
+       "result": "n/a",
+       "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "volume": {
+       "result": "pass",
+       "worst": 0,
+       "bone": null,
+       "at": -0.5
+      }
+     }
+    }
+   }
+  }
+ },
+ "seconds": 2
+}

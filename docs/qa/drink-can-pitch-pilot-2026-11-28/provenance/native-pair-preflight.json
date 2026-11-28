@@ -1,0 +1,28 @@
+{
+  "roles": {
+    "control": {
+      "town": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+      "office": "/workspace/johansson-checks/can-native-bake-r1/control-office",
+      "generator": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+      "declared_inputs_verified": 1021,
+      "fixed_baseline": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+      "fresh_output": true
+    },
+    "candidate": {
+      "town": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+      "office": "/workspace/johansson-checks/can-native-bake-r1/candidate-office",
+      "generator": "2ff7d9c02f977a83838cc148b657d2967c1cd723644d701ee514b123d7f07d00",
+      "declared_inputs_verified": 1021,
+      "fixed_baseline": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+      "fresh_output": true
+    }
+  },
+  "native_generation_started": false,
+  "live_outputs_before": {
+    "src/avatars/motions/drink-can.js": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+    "tests/drink-can.verify.json": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9",
+    "tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+  },
+  "dependency_manifest": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+  "status": "PASS_IDENTITY_PREFLIGHT"
+}

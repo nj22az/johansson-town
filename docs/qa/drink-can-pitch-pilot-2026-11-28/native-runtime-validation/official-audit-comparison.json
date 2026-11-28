@@ -1,0 +1,3764 @@
+{
+  "kind": "Read-only comparison of finished official targeted reports; not an audit execution",
+  "source_stable": true,
+  "moves": [
+    "DrinkCan",
+    "DrinkCanOpened"
+  ],
+  "bodies": [
+    "Vy",
+    "Johansson",
+    "Sverker"
+  ],
+  "checks": [
+    "ease",
+    "anticipation",
+    "arcs",
+    "overlap",
+    "twins",
+    "squash",
+    "volume"
+  ],
+  "status_rows": 42,
+  "fixed_baseline": {
+    "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "global_tuple_count": 1009,
+    "scoped_tuple_count": 10,
+    "scoped_tuples": [
+      {
+        "move": "DrinkCan",
+        "check": "ease",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCan",
+        "check": "ease",
+        "body": "Vy"
+      },
+      {
+        "move": "DrinkCan",
+        "check": "overlap",
+        "body": "Johansson"
+      },
+      {
+        "move": "DrinkCan",
+        "check": "overlap",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCan",
+        "check": "overlap",
+        "body": "Vy"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "ease",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "ease",
+        "body": "Vy"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "overlap",
+        "body": "Johansson"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "overlap",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "overlap",
+        "body": "Vy"
+      }
+    ]
+  },
+  "roles": {
+    "control": {
+      "observed_fail_count": 8,
+      "observed_fails": [
+        {
+          "move": "DrinkCan",
+          "check": "arcs",
+          "body": "Vy"
+        },
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Vy"
+        }
+      ],
+      "fixed_baseline_inherited_fails": [
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Vy"
+        }
+      ],
+      "fixed_baseline_additions": [
+        {
+          "move": "DrinkCan",
+          "check": "arcs",
+          "body": "Vy"
+        },
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Johansson"
+        }
+      ],
+      "fixed_baseline_no_longer_fail": [
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Vy",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "segments": 39,
+            "failing": 0,
+            "worstEdge": 0.466,
+            "worstEdgeJoint": "elbowR",
+            "worstEdgeAt": 9.017,
+            "worstStep": 0.465,
+            "worstStepJoint": "shoulderR",
+            "worstStepAt": 6.833,
+            "why": "",
+            "failures": []
+          }
+        },
+        {
+          "move": "DrinkCan",
+          "check": "overlap",
+          "body": "Johansson",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "why": "",
+            "gaps": [
+              {
+                "from": "primary",
+                "to": "secondary",
+                "start": 7,
+                "stop": null,
+                "need": [
+                  5,
+                  10
+                ],
+                "ok": true
+              }
+            ],
+            "levels": [
+              {
+                "level": "primary",
+                "start": 6,
+                "stop": null,
+                "joints": [
+                  "chest",
+                  "neck",
+                  "head",
+                  "shoulderL",
+                  "shoulderR"
+                ]
+              },
+              {
+                "level": "secondary",
+                "start": 13,
+                "stop": null,
+                "joints": [
+                  "elbowL",
+                  "handL",
+                  "elbowR",
+                  "handR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "move": "DrinkCan",
+          "check": "overlap",
+          "body": "Sverker",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "why": "",
+            "gaps": [
+              {
+                "from": "primary",
+                "to": "secondary",
+                "start": 7,
+                "stop": null,
+                "need": [
+                  5,
+                  10
+                ],
+                "ok": true
+              }
+            ],
+            "levels": [
+              {
+                "level": "primary",
+                "start": 6,
+                "stop": null,
+                "joints": [
+                  "chest",
+                  "neck",
+                  "head",
+                  "shoulderL",
+                  "shoulderR"
+                ]
+              },
+              {
+                "level": "secondary",
+                "start": 13,
+                "stop": null,
+                "joints": [
+                  "elbowL",
+                  "handL",
+                  "elbowR",
+                  "handR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "move": "DrinkCan",
+          "check": "overlap",
+          "body": "Vy",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "why": "",
+            "gaps": [
+              {
+                "from": "primary",
+                "to": "secondary",
+                "start": 6,
+                "stop": null,
+                "need": [
+                  5,
+                  10
+                ],
+                "ok": true
+              }
+            ],
+            "levels": [
+              {
+                "level": "primary",
+                "start": 6,
+                "stop": null,
+                "joints": [
+                  "chest",
+                  "neck",
+                  "head",
+                  "shoulderL",
+                  "shoulderR"
+                ]
+              },
+              {
+                "level": "secondary",
+                "start": 12,
+                "stop": null,
+                "joints": [
+                  "elbowL",
+                  "handL",
+                  "elbowR",
+                  "handR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Vy",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "segments": 28,
+            "failing": 0,
+            "worstEdge": 0.482,
+            "worstEdgeJoint": "elbowR",
+            "worstEdgeAt": 5.817,
+            "worstStep": 0.463,
+            "worstStepJoint": "shoulderR",
+            "worstStepAt": 3.633,
+            "why": "",
+            "failures": []
+          }
+        }
+      ],
+      "no_fixed_baseline_additions": false
+    },
+    "candidate": {
+      "observed_fail_count": 8,
+      "observed_fails": [
+        {
+          "move": "DrinkCan",
+          "check": "arcs",
+          "body": "Vy"
+        },
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Vy"
+        }
+      ],
+      "fixed_baseline_inherited_fails": [
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Sverker"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "overlap",
+          "body": "Vy"
+        }
+      ],
+      "fixed_baseline_additions": [
+        {
+          "move": "DrinkCan",
+          "check": "arcs",
+          "body": "Vy"
+        },
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Johansson"
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Johansson"
+        }
+      ],
+      "fixed_baseline_no_longer_fail": [
+        {
+          "move": "DrinkCan",
+          "check": "ease",
+          "body": "Vy",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "segments": 37,
+            "failing": 0,
+            "worstEdge": 0.463,
+            "worstEdgeJoint": "elbowR",
+            "worstEdgeAt": 9.017,
+            "worstStep": 0.465,
+            "worstStepJoint": "shoulderR",
+            "worstStepAt": 6.833,
+            "why": "",
+            "failures": []
+          }
+        },
+        {
+          "move": "DrinkCan",
+          "check": "overlap",
+          "body": "Johansson",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "why": "",
+            "gaps": [
+              {
+                "from": "primary",
+                "to": "secondary",
+                "start": 7,
+                "stop": null,
+                "need": [
+                  5,
+                  10
+                ],
+                "ok": true
+              }
+            ],
+            "levels": [
+              {
+                "level": "primary",
+                "start": 6,
+                "stop": null,
+                "joints": [
+                  "chest",
+                  "neck",
+                  "head",
+                  "shoulderL",
+                  "shoulderR"
+                ]
+              },
+              {
+                "level": "secondary",
+                "start": 13,
+                "stop": null,
+                "joints": [
+                  "elbowL",
+                  "handL",
+                  "elbowR",
+                  "handR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "move": "DrinkCan",
+          "check": "overlap",
+          "body": "Sverker",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "why": "",
+            "gaps": [
+              {
+                "from": "primary",
+                "to": "secondary",
+                "start": 7,
+                "stop": null,
+                "need": [
+                  5,
+                  10
+                ],
+                "ok": true
+              }
+            ],
+            "levels": [
+              {
+                "level": "primary",
+                "start": 6,
+                "stop": null,
+                "joints": [
+                  "chest",
+                  "neck",
+                  "head",
+                  "shoulderL",
+                  "shoulderR"
+                ]
+              },
+              {
+                "level": "secondary",
+                "start": 13,
+                "stop": null,
+                "joints": [
+                  "elbowL",
+                  "handL",
+                  "elbowR",
+                  "handR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "move": "DrinkCan",
+          "check": "overlap",
+          "body": "Vy",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "why": "",
+            "gaps": [
+              {
+                "from": "primary",
+                "to": "secondary",
+                "start": 6,
+                "stop": null,
+                "need": [
+                  5,
+                  10
+                ],
+                "ok": true
+              }
+            ],
+            "levels": [
+              {
+                "level": "primary",
+                "start": 6,
+                "stop": null,
+                "joints": [
+                  "chest",
+                  "neck",
+                  "head",
+                  "shoulderL",
+                  "shoulderR"
+                ]
+              },
+              {
+                "level": "secondary",
+                "start": 12,
+                "stop": null,
+                "joints": [
+                  "elbowL",
+                  "handL",
+                  "elbowR",
+                  "handR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "move": "DrinkCanOpened",
+          "check": "ease",
+          "body": "Vy",
+          "actual_status": "pass",
+          "diagnostics": {
+            "result": "pass",
+            "segments": 28,
+            "failing": 0,
+            "worstEdge": 0.479,
+            "worstEdgeJoint": "elbowR",
+            "worstEdgeAt": 5.817,
+            "worstStep": 0.463,
+            "worstStepJoint": "shoulderR",
+            "worstStepAt": 3.633,
+            "why": "",
+            "failures": []
+          }
+        }
+      ],
+      "no_fixed_baseline_additions": false
+    }
+  },
+  "candidate_vs_control": {
+    "new_failures": [],
+    "removed_failures": [],
+    "unchanged_failures": [
+      {
+        "move": "DrinkCan",
+        "check": "arcs",
+        "body": "Vy"
+      },
+      {
+        "move": "DrinkCan",
+        "check": "ease",
+        "body": "Johansson"
+      },
+      {
+        "move": "DrinkCan",
+        "check": "ease",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "ease",
+        "body": "Johansson"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "ease",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "overlap",
+        "body": "Johansson"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "overlap",
+        "body": "Sverker"
+      },
+      {
+        "move": "DrinkCanOpened",
+        "check": "overlap",
+        "body": "Vy"
+      }
+    ],
+    "all_status_transitions": []
+  },
+  "rows": [
+    {
+      "move": "DrinkCan",
+      "check": "anticipation",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 3.617,
+        "travel": 0.473,
+        "action": 0.617,
+        "depth": 0.0407,
+        "depthShare": 0.086,
+        "anticipation": 0.267,
+        "ratio": 0.432
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 3.617,
+        "travel": 0.473,
+        "action": 0.617,
+        "depth": 0.0407,
+        "depthShare": 0.086,
+        "anticipation": 0.267,
+        "ratio": 0.432
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "anticipation",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 3.617,
+        "travel": 0.433,
+        "action": 0.617,
+        "depth": 0.0392,
+        "depthShare": 0.09,
+        "anticipation": 0.267,
+        "ratio": 0.432
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 3.617,
+        "travel": 0.433,
+        "action": 0.617,
+        "depth": 0.0392,
+        "depthShare": 0.09,
+        "anticipation": 0.267,
+        "ratio": 0.432
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "anticipation",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "effector": "handL",
+        "from": 0.3,
+        "travel": 0.412,
+        "action": 0.533,
+        "depth": 0.0234,
+        "depthShare": 0.057,
+        "anticipation": 0.25,
+        "ratio": 0.469
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "effector": "handL",
+        "from": 0.3,
+        "travel": 0.412,
+        "action": 0.533,
+        "depth": 0.0234,
+        "depthShare": 0.057,
+        "anticipation": 0.25,
+        "ratio": 0.469
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "arcs",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 7,
+        "failing": 0,
+        "main": {
+          "chord": 0.573,
+          "deviation": 0.188
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.567,
+            "to": 1.083,
+            "chord": 0.274,
+            "deviation": 0.233,
+            "path": 0.39,
+            "ok": true
+          },
+          {
+            "from": 1.733,
+            "to": 2.683,
+            "chord": 0.228,
+            "deviation": 0.255,
+            "path": 0.294,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.5,
+            "chord": 0.473,
+            "deviation": 0.256,
+            "path": 0.643,
+            "ok": true
+          },
+          {
+            "from": 6.033,
+            "to": 6.75,
+            "chord": 0.297,
+            "deviation": 0.115,
+            "path": 0.31,
+            "ok": true
+          },
+          {
+            "from": 6.833,
+            "to": 7.65,
+            "chord": 0.326,
+            "deviation": 0.149,
+            "path": 0.351,
+            "ok": true
+          },
+          {
+            "from": 8.467,
+            "to": 8.85,
+            "chord": 0.281,
+            "deviation": 0.165,
+            "path": 0.301,
+            "ok": true
+          },
+          {
+            "from": 8.933,
+            "to": 9.883,
+            "chord": 0.573,
+            "deviation": 0.188,
+            "path": 0.67,
+            "ok": true
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 7,
+        "failing": 0,
+        "main": {
+          "chord": 0.573,
+          "deviation": 0.188
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.567,
+            "to": 1.083,
+            "chord": 0.274,
+            "deviation": 0.233,
+            "path": 0.39,
+            "ok": true
+          },
+          {
+            "from": 1.733,
+            "to": 2.683,
+            "chord": 0.228,
+            "deviation": 0.255,
+            "path": 0.294,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.5,
+            "chord": 0.473,
+            "deviation": 0.256,
+            "path": 0.643,
+            "ok": true
+          },
+          {
+            "from": 6.033,
+            "to": 6.75,
+            "chord": 0.297,
+            "deviation": 0.115,
+            "path": 0.31,
+            "ok": true
+          },
+          {
+            "from": 6.833,
+            "to": 7.65,
+            "chord": 0.326,
+            "deviation": 0.149,
+            "path": 0.351,
+            "ok": true
+          },
+          {
+            "from": 8.467,
+            "to": 8.85,
+            "chord": 0.281,
+            "deviation": 0.166,
+            "path": 0.301,
+            "ok": true
+          },
+          {
+            "from": 8.933,
+            "to": 9.883,
+            "chord": 0.573,
+            "deviation": 0.188,
+            "path": 0.67,
+            "ok": true
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "arcs",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 7,
+        "failing": 0,
+        "main": {
+          "chord": 0.531,
+          "deviation": 0.193
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.567,
+            "to": 1.083,
+            "chord": 0.263,
+            "deviation": 0.233,
+            "path": 0.374,
+            "ok": true
+          },
+          {
+            "from": 1.733,
+            "to": 2.683,
+            "chord": 0.218,
+            "deviation": 0.255,
+            "path": 0.281,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.5,
+            "chord": 0.433,
+            "deviation": 0.267,
+            "path": 0.598,
+            "ok": true
+          },
+          {
+            "from": 6.033,
+            "to": 6.75,
+            "chord": 0.282,
+            "deviation": 0.115,
+            "path": 0.295,
+            "ok": true
+          },
+          {
+            "from": 6.833,
+            "to": 7.65,
+            "chord": 0.308,
+            "deviation": 0.15,
+            "path": 0.331,
+            "ok": true
+          },
+          {
+            "from": 8.467,
+            "to": 8.85,
+            "chord": 0.266,
+            "deviation": 0.167,
+            "path": 0.285,
+            "ok": true
+          },
+          {
+            "from": 8.933,
+            "to": 9.883,
+            "chord": 0.531,
+            "deviation": 0.193,
+            "path": 0.625,
+            "ok": true
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 7,
+        "failing": 0,
+        "main": {
+          "chord": 0.531,
+          "deviation": 0.191
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.567,
+            "to": 1.083,
+            "chord": 0.263,
+            "deviation": 0.233,
+            "path": 0.374,
+            "ok": true
+          },
+          {
+            "from": 1.733,
+            "to": 2.683,
+            "chord": 0.218,
+            "deviation": 0.255,
+            "path": 0.281,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.5,
+            "chord": 0.433,
+            "deviation": 0.267,
+            "path": 0.598,
+            "ok": true
+          },
+          {
+            "from": 6.033,
+            "to": 6.75,
+            "chord": 0.282,
+            "deviation": 0.115,
+            "path": 0.295,
+            "ok": true
+          },
+          {
+            "from": 6.833,
+            "to": 7.65,
+            "chord": 0.308,
+            "deviation": 0.15,
+            "path": 0.331,
+            "ok": true
+          },
+          {
+            "from": 8.467,
+            "to": 8.85,
+            "chord": 0.266,
+            "deviation": 0.167,
+            "path": 0.285,
+            "ok": true
+          },
+          {
+            "from": 8.967,
+            "to": 9.883,
+            "chord": 0.531,
+            "deviation": 0.191,
+            "path": 0.62,
+            "ok": true
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "arcs",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "fail",
+        "effector": "handL",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 3,
+        "failing": 1,
+        "main": {
+          "chord": 0.412,
+          "deviation": 0.27
+        },
+        "worst": {
+          "from": 1.933,
+          "to": 2.367,
+          "chord": 0.2,
+          "deviation": 0.623,
+          "path": 0.341,
+          "ok": false
+        },
+        "why": "1 of 3 strokes of the handL outside 10-50%: the worst 62.3% off a 20 cm chord (1.933-2.367 s)",
+        "list": [
+          {
+            "from": 0.317,
+            "to": 1.083,
+            "chord": 0.412,
+            "deviation": 0.27,
+            "path": 0.581,
+            "ok": true
+          },
+          {
+            "from": 1.933,
+            "to": 2.367,
+            "chord": 0.2,
+            "deviation": 0.623,
+            "path": 0.341,
+            "ok": false
+          },
+          {
+            "from": 2.567,
+            "to": 3.117,
+            "chord": 0.305,
+            "deviation": 0.148,
+            "path": 0.373,
+            "ok": true
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "effector": "handL",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 3,
+        "failing": 1,
+        "main": {
+          "chord": 0.412,
+          "deviation": 0.27
+        },
+        "worst": {
+          "from": 1.933,
+          "to": 2.367,
+          "chord": 0.2,
+          "deviation": 0.623,
+          "path": 0.341,
+          "ok": false
+        },
+        "why": "1 of 3 strokes of the handL outside 10-50%: the worst 62.3% off a 20 cm chord (1.933-2.367 s)",
+        "list": [
+          {
+            "from": 0.317,
+            "to": 1.083,
+            "chord": 0.412,
+            "deviation": 0.27,
+            "path": 0.581,
+            "ok": true
+          },
+          {
+            "from": 1.933,
+            "to": 2.367,
+            "chord": 0.2,
+            "deviation": 0.623,
+            "path": 0.341,
+            "ok": false
+          },
+          {
+            "from": 2.567,
+            "to": 3.117,
+            "chord": 0.305,
+            "deviation": 0.148,
+            "path": 0.373,
+            "ok": true
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "ease",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 3,
+        "worstEdge": 0.653,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.651,
+        "worstStepJoint": "handR",
+        "worstStepAt": 6.633,
+        "why": "elbowR ends at 65% of its top speed (0.583-0.783 s); handR starts at 52% of its top speed (8.533-8.717 s); handR steps by 65% of its top speed in a frame at 6.633 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783,
+            "startSpeed": 0.002,
+            "endSpeed": 0.653,
+            "peak": 1.82
+          },
+          {
+            "joint": "handR",
+            "kind": "starts",
+            "from": 8.533,
+            "to": 8.717,
+            "startSpeed": 0.523,
+            "endSpeed": 0.245,
+            "peak": 0.94
+          },
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 6.633,
+            "step": 0.651,
+            "by": 0.69
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "segments": 43,
+        "failing": 3,
+        "worstEdge": 0.653,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.651,
+        "worstStepJoint": "handR",
+        "worstStepAt": 6.633,
+        "why": "elbowR ends at 65% of its top speed (0.583-0.783 s); handR starts at 55% of its top speed (8.533-8.717 s); handR steps by 65% of its top speed in a frame at 6.633 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.583,
+            "to": 0.783,
+            "startSpeed": 0.002,
+            "endSpeed": 0.653,
+            "peak": 1.82
+          },
+          {
+            "joint": "handR",
+            "kind": "starts",
+            "from": 8.533,
+            "to": 8.717,
+            "startSpeed": 0.547,
+            "endSpeed": 0.237,
+            "peak": 1.04
+          },
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 6.633,
+            "step": 0.651,
+            "by": 0.69
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "ease",
+      "body": "Sverker",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "fail",
+        "segments": 47,
+        "failing": 3,
+        "worstEdge": 0.524,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.73,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR ends at 52% of its top speed (0.567-0.783 s); elbowR steps by 68% of its top speed in a frame at 0.8 s; handR steps by 73% of its top speed in a frame at 4.483 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.087,
+            "endSpeed": 0.524,
+            "peak": 1.94
+          },
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.682,
+            "by": 1.32
+          },
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 4.483,
+            "step": 0.73,
+            "by": 0.74
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "segments": 45,
+        "failing": 3,
+        "worstEdge": 0.524,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 0.783,
+        "worstStep": 0.73,
+        "worstStepJoint": "handR",
+        "worstStepAt": 4.483,
+        "why": "elbowR ends at 52% of its top speed (0.567-0.783 s); elbowR steps by 68% of its top speed in a frame at 0.8 s; handR steps by 73% of its top speed in a frame at 4.483 s",
+        "failures": [
+          {
+            "joint": "elbowR",
+            "kind": "ends",
+            "from": 0.567,
+            "to": 0.783,
+            "startSpeed": 0.087,
+            "endSpeed": 0.524,
+            "peak": 1.94
+          },
+          {
+            "joint": "elbowR",
+            "kind": "steps",
+            "at": 0.8,
+            "step": 0.682,
+            "by": 1.32
+          },
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 4.483,
+            "step": 0.73,
+            "by": 0.74
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "ease",
+      "body": "Vy",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "pass",
+        "segments": 39,
+        "failing": 0,
+        "worstEdge": 0.466,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 9.017,
+        "worstStep": 0.465,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 6.833,
+        "why": "",
+        "failures": []
+      },
+      "candidate": {
+        "result": "pass",
+        "segments": 37,
+        "failing": 0,
+        "worstEdge": 0.463,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 9.017,
+        "worstStep": 0.465,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 6.833,
+        "why": "",
+        "failures": []
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "overlap",
+      "body": "Johansson",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": null,
+            "need": [
+              5,
+              10
+            ],
+            "ok": true
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": null,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": null,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": null,
+            "need": [
+              5,
+              10
+            ],
+            "ok": true
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": null,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": null,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "overlap",
+      "body": "Sverker",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": null,
+            "need": [
+              5,
+              10
+            ],
+            "ok": true
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": null,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": null,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": null,
+            "need": [
+              5,
+              10
+            ],
+            "ok": true
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": null,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": null,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "overlap",
+      "body": "Vy",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": null,
+            "need": [
+              5,
+              10
+            ],
+            "ok": true
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": null,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": null,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": null,
+            "need": [
+              5,
+              10
+            ],
+            "ok": true
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": null,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": null,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "squash",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "candidate": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "squash",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "candidate": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "squash",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "candidate": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "twins",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "lag": -7,
+        "difference": 1.06,
+        "atZero": 1.061,
+        "why": ""
+      },
+      "candidate": {
+        "result": "pass",
+        "lag": -7,
+        "difference": 1.06,
+        "atZero": 1.061,
+        "why": ""
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "twins",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "lag": -21,
+        "difference": 0.998,
+        "atZero": 1.003,
+        "why": ""
+      },
+      "candidate": {
+        "result": "pass",
+        "lag": -21,
+        "difference": 0.998,
+        "atZero": 1.002,
+        "why": ""
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "twins",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "lag": -8,
+        "difference": 1.243,
+        "atZero": 1.245,
+        "why": ""
+      },
+      "candidate": {
+        "result": "pass",
+        "lag": -8,
+        "difference": 1.243,
+        "atZero": 1.245,
+        "why": ""
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "volume",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "candidate": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "volume",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "candidate": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCan",
+      "check": "volume",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "candidate": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handL",
+        "candidate": "handL"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "anticipation",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 0.383,
+        "travel": 0.47,
+        "action": 0.633,
+        "depth": 0.0444,
+        "depthShare": 0.094,
+        "anticipation": 0.3,
+        "ratio": 0.474
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 0.383,
+        "travel": 0.47,
+        "action": 0.633,
+        "depth": 0.0444,
+        "depthShare": 0.094,
+        "anticipation": 0.3,
+        "ratio": 0.474
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "anticipation",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 0.383,
+        "travel": 0.431,
+        "action": 0.633,
+        "depth": 0.0426,
+        "depthShare": 0.099,
+        "anticipation": 0.3,
+        "ratio": 0.474
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 0.383,
+        "travel": 0.431,
+        "action": 0.633,
+        "depth": 0.0426,
+        "depthShare": 0.099,
+        "anticipation": 0.3,
+        "ratio": 0.474
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "anticipation",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 0.383,
+        "travel": 0.254,
+        "action": 0.633,
+        "depth": 0.0332,
+        "depthShare": 0.131,
+        "anticipation": 0.3,
+        "ratio": 0.474
+      },
+      "candidate": {
+        "result": "pass",
+        "why": "",
+        "effector": "handR",
+        "from": 0.383,
+        "travel": 0.254,
+        "action": 0.633,
+        "depth": 0.0332,
+        "depthShare": 0.131,
+        "anticipation": 0.3,
+        "ratio": 0.474
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "arcs",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 5,
+        "failing": 0,
+        "main": {
+          "chord": 0.51,
+          "deviation": 0.217
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.4,
+            "to": 1.317,
+            "chord": 0.47,
+            "deviation": 0.253,
+            "path": 0.65,
+            "ok": true
+          },
+          {
+            "from": 2.833,
+            "to": 3.55,
+            "chord": 0.298,
+            "deviation": 0.116,
+            "path": 0.311,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.55,
+            "chord": 0.339,
+            "deviation": 0.146,
+            "path": 0.364,
+            "ok": true
+          },
+          {
+            "from": 5.233,
+            "to": 5.683,
+            "chord": 0.29,
+            "deviation": 0.164,
+            "path": 0.312,
+            "ok": true
+          },
+          {
+            "from": 5.733,
+            "to": 6.617,
+            "chord": 0.51,
+            "deviation": 0.217,
+            "path": 0.621,
+            "ok": true
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 4,
+        "failing": 0,
+        "main": {
+          "chord": 0.634,
+          "deviation": 0.432
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.4,
+            "to": 1.317,
+            "chord": 0.47,
+            "deviation": 0.253,
+            "path": 0.65,
+            "ok": true
+          },
+          {
+            "from": 2.833,
+            "to": 3.55,
+            "chord": 0.298,
+            "deviation": 0.116,
+            "path": 0.311,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.55,
+            "chord": 0.339,
+            "deviation": 0.146,
+            "path": 0.364,
+            "ok": true
+          },
+          {
+            "from": 5.233,
+            "to": 6.617,
+            "chord": 0.634,
+            "deviation": 0.432,
+            "path": 0.937,
+            "ok": true
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "arcs",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 5,
+        "failing": 0,
+        "main": {
+          "chord": 0.47,
+          "deviation": 0.226
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.4,
+            "to": 1.317,
+            "chord": 0.431,
+            "deviation": 0.263,
+            "path": 0.605,
+            "ok": true
+          },
+          {
+            "from": 2.833,
+            "to": 3.55,
+            "chord": 0.283,
+            "deviation": 0.117,
+            "path": 0.296,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.55,
+            "chord": 0.32,
+            "deviation": 0.147,
+            "path": 0.343,
+            "ok": true
+          },
+          {
+            "from": 5.233,
+            "to": 5.683,
+            "chord": 0.274,
+            "deviation": 0.166,
+            "path": 0.295,
+            "ok": true
+          },
+          {
+            "from": 5.733,
+            "to": 6.617,
+            "chord": 0.47,
+            "deviation": 0.226,
+            "path": 0.578,
+            "ok": true
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 4,
+        "failing": 0,
+        "main": {
+          "chord": 0.587,
+          "deviation": 0.438
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.4,
+            "to": 1.317,
+            "chord": 0.431,
+            "deviation": 0.263,
+            "path": 0.605,
+            "ok": true
+          },
+          {
+            "from": 2.833,
+            "to": 3.55,
+            "chord": 0.283,
+            "deviation": 0.117,
+            "path": 0.296,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.55,
+            "chord": 0.32,
+            "deviation": 0.147,
+            "path": 0.343,
+            "ok": true
+          },
+          {
+            "from": 5.233,
+            "to": 6.617,
+            "chord": 0.587,
+            "deviation": 0.438,
+            "path": 0.876,
+            "ok": true
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "arcs",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 5,
+        "failing": 0,
+        "main": {
+          "chord": 0.286,
+          "deviation": 0.269
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.4,
+            "to": 1.317,
+            "chord": 0.254,
+            "deviation": 0.334,
+            "path": 0.394,
+            "ok": true
+          },
+          {
+            "from": 2.833,
+            "to": 3.55,
+            "chord": 0.207,
+            "deviation": 0.118,
+            "path": 0.216,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.883,
+            "chord": 0.263,
+            "deviation": 0.144,
+            "path": 0.283,
+            "ok": true
+          },
+          {
+            "from": 5.233,
+            "to": 5.683,
+            "chord": 0.195,
+            "deviation": 0.174,
+            "path": 0.21,
+            "ok": true
+          },
+          {
+            "from": 5.733,
+            "to": 6.617,
+            "chord": 0.286,
+            "deviation": 0.269,
+            "path": 0.369,
+            "ok": true
+          }
+        ]
+      },
+      "candidate": {
+        "result": "pass",
+        "effector": "handR",
+        "band": [
+          0.1,
+          0.5
+        ],
+        "strokes": 5,
+        "failing": 0,
+        "main": {
+          "chord": 0.286,
+          "deviation": 0.269
+        },
+        "worst": null,
+        "why": "",
+        "list": [
+          {
+            "from": 0.4,
+            "to": 1.317,
+            "chord": 0.254,
+            "deviation": 0.334,
+            "path": 0.394,
+            "ok": true
+          },
+          {
+            "from": 2.833,
+            "to": 3.55,
+            "chord": 0.207,
+            "deviation": 0.118,
+            "path": 0.216,
+            "ok": true
+          },
+          {
+            "from": 3.633,
+            "to": 4.883,
+            "chord": 0.263,
+            "deviation": 0.144,
+            "path": 0.283,
+            "ok": true
+          },
+          {
+            "from": 5.233,
+            "to": 5.683,
+            "chord": 0.195,
+            "deviation": 0.173,
+            "path": 0.21,
+            "ok": true
+          },
+          {
+            "from": 5.733,
+            "to": 6.617,
+            "chord": 0.286,
+            "deviation": 0.269,
+            "path": 0.368,
+            "ok": true
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "ease",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "fail",
+        "segments": 33,
+        "failing": 2,
+        "worstEdge": 0.574,
+        "worstEdgeJoint": "handR",
+        "worstEdgeAt": 5.333,
+        "worstStep": 0.666,
+        "worstStepJoint": "handR",
+        "worstStepAt": 3.433,
+        "why": "handR starts at 57% of its top speed (5.333-5.55 s); handR steps by 67% of its top speed in a frame at 3.433 s",
+        "failures": [
+          {
+            "joint": "handR",
+            "kind": "starts",
+            "from": 5.333,
+            "to": 5.55,
+            "startSpeed": 0.574,
+            "endSpeed": 0.143,
+            "peak": 0.94
+          },
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 3.433,
+            "step": 0.666,
+            "by": 0.71
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "segments": 33,
+        "failing": 2,
+        "worstEdge": 0.59,
+        "worstEdgeJoint": "handR",
+        "worstEdgeAt": 5.333,
+        "worstStep": 0.666,
+        "worstStepJoint": "handR",
+        "worstStepAt": 3.433,
+        "why": "handR starts at 59% of its top speed (5.333-5.55 s); handR steps by 67% of its top speed in a frame at 3.433 s",
+        "failures": [
+          {
+            "joint": "handR",
+            "kind": "starts",
+            "from": 5.333,
+            "to": 5.55,
+            "startSpeed": 0.59,
+            "endSpeed": 0.072,
+            "peak": 1.04
+          },
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 3.433,
+            "step": 0.666,
+            "by": 0.71
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "ease",
+      "body": "Sverker",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "fail",
+        "segments": 35,
+        "failing": 1,
+        "worstEdge": 0.358,
+        "worstEdgeJoint": "handR",
+        "worstEdgeAt": 3.033,
+        "worstStep": 0.73,
+        "worstStepJoint": "handR",
+        "worstStepAt": 1.283,
+        "why": "handR steps by 73% of its top speed in a frame at 1.283 s",
+        "failures": [
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 1.283,
+            "step": 0.73,
+            "by": 0.74
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "segments": 35,
+        "failing": 1,
+        "worstEdge": 0.358,
+        "worstEdgeJoint": "handR",
+        "worstEdgeAt": 3.033,
+        "worstStep": 0.73,
+        "worstStepJoint": "handR",
+        "worstStepAt": 1.283,
+        "why": "handR steps by 73% of its top speed in a frame at 1.283 s",
+        "failures": [
+          {
+            "joint": "handR",
+            "kind": "steps",
+            "at": 1.283,
+            "step": 0.73,
+            "by": 0.74
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "ease",
+      "body": "Vy",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "pass",
+        "segments": 28,
+        "failing": 0,
+        "worstEdge": 0.482,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 5.817,
+        "worstStep": 0.463,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 3.633,
+        "why": "",
+        "failures": []
+      },
+      "candidate": {
+        "result": "pass",
+        "segments": 28,
+        "failing": 0,
+        "worstEdge": 0.479,
+        "worstEdgeJoint": "elbowR",
+        "worstEdgeAt": 5.817,
+        "worstStep": 0.463,
+        "worstStepJoint": "shoulderR",
+        "worstStepAt": 3.633,
+        "why": "",
+        "failures": []
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": true,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "overlap",
+      "body": "Johansson",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 7 frames, stops -53 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 464,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 7 frames, stops -53 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 7,
+            "stop": -53,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 464,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 13,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "overlap",
+      "body": "Sverker",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -50 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 461,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -50 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -50,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 461,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "overlap",
+      "body": "Vy",
+      "fixed_baseline_fail": true,
+      "control": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -49 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 460,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "result": "fail",
+        "why": "primary\u2192secondary starts 6 frames, stops -49 apart (5-10)",
+        "gaps": [
+          {
+            "from": "primary",
+            "to": "secondary",
+            "start": 6,
+            "stop": -49,
+            "need": [
+              5,
+              10
+            ],
+            "ok": false
+          }
+        ],
+        "levels": [
+          {
+            "level": "primary",
+            "start": 6,
+            "stop": 460,
+            "joints": [
+              "chest",
+              "neck",
+              "head",
+              "shoulderL",
+              "shoulderR"
+            ]
+          },
+          {
+            "level": "secondary",
+            "start": 12,
+            "stop": 411,
+            "joints": [
+              "elbowL",
+              "handL",
+              "elbowR",
+              "handR"
+            ]
+          }
+        ]
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "squash",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "candidate": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "squash",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "candidate": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "squash",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "candidate": {
+        "result": "n/a",
+        "why": "no impact: the hips never fall as fast as 0.3 m/s and stop"
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "twins",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "lag": 6,
+        "difference": 0.994,
+        "atZero": 0.994,
+        "why": ""
+      },
+      "candidate": {
+        "result": "pass",
+        "lag": 6,
+        "difference": 0.994,
+        "atZero": 0.994,
+        "why": ""
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "twins",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "lag": 10,
+        "difference": 0.854,
+        "atZero": 0.855,
+        "why": ""
+      },
+      "candidate": {
+        "result": "pass",
+        "lag": 10,
+        "difference": 0.854,
+        "atZero": 0.855,
+        "why": ""
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "twins",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "lag": -30,
+        "difference": 1.231,
+        "atZero": 1.233,
+        "why": ""
+      },
+      "candidate": {
+        "result": "pass",
+        "lag": -30,
+        "difference": 1.231,
+        "atZero": 1.233,
+        "why": ""
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "volume",
+      "body": "Johansson",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "candidate": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "volume",
+      "body": "Sverker",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "candidate": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    },
+    {
+      "move": "DrinkCanOpened",
+      "check": "volume",
+      "body": "Vy",
+      "fixed_baseline_fail": false,
+      "control": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "candidate": {
+        "result": "pass",
+        "worst": 0,
+        "bone": null,
+        "at": -0.5
+      },
+      "status_changed": false,
+      "full_diagnostic_payload_changed": false,
+      "primary": {
+        "control": "handR",
+        "candidate": "handR"
+      },
+      "register": {
+        "control": "everyday",
+        "candidate": "everyday"
+      }
+    }
+  ],
+  "report_metadata": {
+    "control": {
+      "generated": "2026-11-28T11:51:00.686Z",
+      "seconds": 2,
+      "fps": 60,
+      "bodies": [
+        "Vy",
+        "Johansson",
+        "Sverker"
+      ],
+      "thresholds": {
+        "restSpeed": 0.15,
+        "restFraction": 0.1,
+        "restLinear": 0.05,
+        "joinTravel": 0.1,
+        "joinPeak": 0.3,
+        "easeEdge": 0.5,
+        "easeStep": 0.5,
+        "easeFrames": 8,
+        "easeStepShort": 0.9,
+        "anticipationAbove": 0.2,
+        "anticipationRatio": [
+          0.3,
+          0.5
+        ],
+        "anticipationDepth": 0.05,
+        "anticipationDepthMin": 0.005,
+        "actionTravel": 0.03,
+        "arcTravel": 0.1,
+        "arcBands": {
+          "everyday": [
+            0.1,
+            0.5
+          ],
+          "comedy": [
+            0.3,
+            0.5
+          ]
+        },
+        "overlapGap": [
+          5,
+          10
+        ],
+        "overlapRest": 0.08,
+        "footLift": 0.03,
+        "twinLag": 5,
+        "twinDifference": 0.1,
+        "twinTravel": 0.15,
+        "twinSearch": 30,
+        "squashBands": {
+          "everyday": [
+            0.02,
+            0.05
+          ],
+          "comedy": [
+            0.1,
+            0.2
+          ]
+        },
+        "impactFall": 0.3,
+        "impactStop": 0.05,
+        "impactFrames": 6,
+        "squashWindow": 8,
+        "volume": 0.01,
+        "hold": 2,
+        "tail": 1
+      },
+      "excluded": {
+        "cycles": {
+          "moves": [
+            "Walk:loco",
+            "Run:loco",
+            "Idle"
+          ],
+          "checks": [
+            "anticipation",
+            "overlap"
+          ],
+          "why": "a cycle has no single action to prepare and no one start or stop to stagger: the walk and the run start and stop when the scene changes their speed, and the idle never stops"
+        },
+        "swings": {
+          "moves": [
+            "Nod",
+            "HeadShake",
+            "LookAround"
+          ],
+          "checks": [
+            "anticipation"
+          ],
+          "why": "the head swings back and forth through its rest: every swing is the counter-movement of the next, so which is the action cannot be told from the motion (a nod's own dip, the action, lasts 0.17 s, under the 200 ms anticipation is for)"
+        },
+        "windup": {
+          "moves": [
+            "WindUp"
+          ],
+          "checks": [
+            "anticipation"
+          ],
+          "why": "it is itself the anticipation, of the cartoon dash the scene plays after it"
+        },
+        "lying": {
+          "moves": [
+            "LieKnead",
+            "CarriedPlank"
+          ],
+          "checks": [
+            "anticipation",
+            "arcs",
+            "squash"
+          ],
+          "why": "the whole body is tipped onto its back about the hips (and, carried, lifted): every point travels with the tipping, so the hands' and head's paths and the hips' fall are the tipping's, not the move's"
+        }
+      }
+    },
+    "candidate": {
+      "generated": "2026-11-28T11:56:11.305Z",
+      "seconds": 2,
+      "fps": 60,
+      "bodies": [
+        "Vy",
+        "Johansson",
+        "Sverker"
+      ],
+      "thresholds": {
+        "restSpeed": 0.15,
+        "restFraction": 0.1,
+        "restLinear": 0.05,
+        "joinTravel": 0.1,
+        "joinPeak": 0.3,
+        "easeEdge": 0.5,
+        "easeStep": 0.5,
+        "easeFrames": 8,
+        "easeStepShort": 0.9,
+        "anticipationAbove": 0.2,
+        "anticipationRatio": [
+          0.3,
+          0.5
+        ],
+        "anticipationDepth": 0.05,
+        "anticipationDepthMin": 0.005,
+        "actionTravel": 0.03,
+        "arcTravel": 0.1,
+        "arcBands": {
+          "everyday": [
+            0.1,
+            0.5
+          ],
+          "comedy": [
+            0.3,
+            0.5
+          ]
+        },
+        "overlapGap": [
+          5,
+          10
+        ],
+        "overlapRest": 0.08,
+        "footLift": 0.03,
+        "twinLag": 5,
+        "twinDifference": 0.1,
+        "twinTravel": 0.15,
+        "twinSearch": 30,
+        "squashBands": {
+          "everyday": [
+            0.02,
+            0.05
+          ],
+          "comedy": [
+            0.1,
+            0.2
+          ]
+        },
+        "impactFall": 0.3,
+        "impactStop": 0.05,
+        "impactFrames": 6,
+        "squashWindow": 8,
+        "volume": 0.01,
+        "hold": 2,
+        "tail": 1
+      },
+      "excluded": {
+        "cycles": {
+          "moves": [
+            "Walk:loco",
+            "Run:loco",
+            "Idle"
+          ],
+          "checks": [
+            "anticipation",
+            "overlap"
+          ],
+          "why": "a cycle has no single action to prepare and no one start or stop to stagger: the walk and the run start and stop when the scene changes their speed, and the idle never stops"
+        },
+        "swings": {
+          "moves": [
+            "Nod",
+            "HeadShake",
+            "LookAround"
+          ],
+          "checks": [
+            "anticipation"
+          ],
+          "why": "the head swings back and forth through its rest: every swing is the counter-movement of the next, so which is the action cannot be told from the motion (a nod's own dip, the action, lasts 0.17 s, under the 200 ms anticipation is for)"
+        },
+        "windup": {
+          "moves": [
+            "WindUp"
+          ],
+          "checks": [
+            "anticipation"
+          ],
+          "why": "it is itself the anticipation, of the cartoon dash the scene plays after it"
+        },
+        "lying": {
+          "moves": [
+            "LieKnead",
+            "CarriedPlank"
+          ],
+          "checks": [
+            "anticipation",
+            "arcs",
+            "squash"
+          ],
+          "why": "the whole body is tipped onto its back about the hips (and, carried, lifted): every point travels with the tipping, so the hands' and head's paths and the hips' fall are the tipping's, not the move's"
+        }
+      }
+    }
+  },
+  "focused_tests": {
+    "control": {
+      "drink-can": {
+        "status": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-can.test.mjs"
+          ],
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.txt"
+        },
+        "summary_counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "expected_tests": 9,
+        "all_pass": true,
+        "shared_motionCheck_observed_maxima_exact_JSON": null,
+        "printed_diagnostics_retained_as_rounded_strings": [],
+        "cwd_recorded_in_status": false,
+        "provenance_limit": "A missing status cwd is retained as missing, not filled from the expected graph. Printed decimal0.000mm is not literal zero error."
+      },
+      "drink-handoff": {
+        "status": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-handoff.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.txt"
+        },
+        "summary_counts": {
+          "tests": 11,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "expected_tests": 11,
+        "all_pass": true,
+        "shared_motionCheck_observed_maxima_exact_JSON": {
+          "wristStep": 0.02744227448031495,
+          "jointTurn": 0.2283298164166466,
+          "angularStepChange": 0.05608910462219844,
+          "wristExcess": 0.03877383954395763,
+          "headTranslation": 0,
+          "clavicleStep": 0
+        },
+        "printed_diagnostics_retained_as_rounded_strings": [
+          "\u2139 Maximum first-sip rim error: 0.000mm",
+          "\u2139 Maximum entry wrist step: 26.332mm",
+          "\u2139 Maximum interrupted-release wrist step: 7.945mm",
+          "\u2139 Maximum coffee-only angular step change: 0.0404030rad (former Sverker fault0.0611427rad)",
+          "\u2139 Maximum keyed-can release wrist step: 25.651mm",
+          "\u2139 Second-vessel maximum wrist step 13.064mm; final rim error 0.000mm",
+          "\u2139 Whole keyed can maximum step 27.406mm; first displayed-source join 0.100mm; lip error 0.000mm",
+          "\u2139 Interrupted/restarted can maximum step 29.488mm; source join 0.216mm",
+          "\u2139 24 measured paired full-ownership poses and rim/lip comparisons; 24 strict2mm actual sources; 8 actual finger/ring comparisons"
+        ],
+        "cwd_recorded_in_status": true,
+        "provenance_limit": "A missing status cwd is retained as missing, not filled from the expected graph. Printed decimal0.000mm is not literal zero error."
+      },
+      "drink-grip": {
+        "status": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-grip.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.txt"
+        },
+        "summary_counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "expected_tests": 4,
+        "all_pass": true,
+        "shared_motionCheck_observed_maxima_exact_JSON": null,
+        "printed_diagnostics_retained_as_rounded_strings": [],
+        "cwd_recorded_in_status": true,
+        "provenance_limit": "A missing status cwd is retained as missing, not filled from the expected graph. Printed decimal0.000mm is not literal zero error."
+      }
+    },
+    "candidate": {
+      "drink-can": {
+        "status": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-can.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-can-test.txt"
+        },
+        "summary_counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "expected_tests": 9,
+        "all_pass": true,
+        "shared_motionCheck_observed_maxima_exact_JSON": null,
+        "printed_diagnostics_retained_as_rounded_strings": [],
+        "cwd_recorded_in_status": true,
+        "provenance_limit": "A missing status cwd is retained as missing, not filled from the expected graph. Printed decimal0.000mm is not literal zero error."
+      },
+      "drink-handoff": {
+        "status": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-handoff.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-handoff-test.txt"
+        },
+        "summary_counts": {
+          "tests": 11,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "expected_tests": 11,
+        "all_pass": true,
+        "shared_motionCheck_observed_maxima_exact_JSON": {
+          "wristStep": 0.02744227448031495,
+          "jointTurn": 0.2283298164166466,
+          "angularStepChange": 0.0571011815846892,
+          "wristExcess": 0.03877383954395763,
+          "headTranslation": 0,
+          "clavicleStep": 0
+        },
+        "printed_diagnostics_retained_as_rounded_strings": [
+          "\u2139 Maximum first-sip rim error: 0.000mm",
+          "\u2139 Maximum entry wrist step: 26.332mm",
+          "\u2139 Maximum interrupted-release wrist step: 7.945mm",
+          "\u2139 Maximum coffee-only angular step change: 0.0404030rad (former Sverker fault0.0611427rad)",
+          "\u2139 Maximum keyed-can release wrist step: 25.651mm",
+          "\u2139 Second-vessel maximum wrist step 13.064mm; final rim error 0.000mm",
+          "\u2139 Whole keyed can maximum step 27.406mm; first displayed-source join 0.100mm; lip error 0.000mm",
+          "\u2139 Interrupted/restarted can maximum step 29.488mm; source join 0.216mm",
+          "\u2139 24 measured paired full-ownership poses and rim/lip comparisons; 24 strict2mm actual sources; 8 actual finger/ring comparisons"
+        ],
+        "cwd_recorded_in_status": true,
+        "provenance_limit": "A missing status cwd is retained as missing, not filled from the expected graph. Printed decimal0.000mm is not literal zero error."
+      },
+      "drink-grip": {
+        "status": {
+          "argv": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/drink-grip.test.mjs"
+          ],
+          "cwd": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+          "exit_code": 0,
+          "log": "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-grip-test.txt"
+        },
+        "summary_counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "expected_tests": 4,
+        "all_pass": true,
+        "shared_motionCheck_observed_maxima_exact_JSON": null,
+        "printed_diagnostics_retained_as_rounded_strings": [],
+        "cwd_recorded_in_status": true,
+        "provenance_limit": "A missing status cwd is retained as missing, not filled from the expected graph. Printed decimal0.000mm is not literal zero error."
+      }
+    }
+  },
+  "all_focused_tests_pass": true,
+  "used_inputs": {
+    "/workspace/johansson-checks/can-native-bake-r1/native-pair-preflight.json": {
+      "bytes": 1444,
+      "sha256": "4a509a032ebbe36f5d74090131f8de9dffff3b582eedbb7b57c138a0a7b8bae7"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/native-numeric-ab-r1/report.json": {
+      "bytes": 574682,
+      "sha256": "64c2bb346ba4d311e8413a70ba75ea949d2217a692ec2479d97bcdd8b38c9098"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/native-can-official-audit/animation-audit.json": {
+      "bytes": 23058,
+      "sha256": "84a8d2a6a9cbbf297304ee52866d7896587c7d4280c79eaa6873f3a37eef7ccc"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json": {
+      "bytes": 22730,
+      "sha256": "074db6dc686a30e77f6adef155d83af3e0950a6014cbc9228dc33fdb35dcee39"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tests/animation-principles.baseline.json": {
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": {
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tools/animation-audit.mjs": {
+      "bytes": 47836,
+      "sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/src/avatars/motions/drink-can.js": {
+      "bytes": 161369,
+      "sha256": "435b133f2132cc775e229ad57a6bf5850e9e74f36cd4867bd4fde197bd32d117"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/tools/animation-audit.mjs": {
+      "bytes": 47836,
+      "sha256": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": {
+      "bytes": 161382,
+      "sha256": "33e0fa47c1811e4e2297492dddb8cda9150fd72cb4d780a97ffe84641a1a891b"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.status.json": {
+      "bytes": 214,
+      "sha256": "f2b7b5dd742d6fac956fcfea0a2158f5e8f92ea8e754aae931d5eaf527a029d3"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.txt": {
+      "bytes": 2091,
+      "sha256": "ddd4e956d55056b63d1e84f084d5b2597ee1a96fed5ccf0e523ac92718eba1e0"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.status.json": {
+      "bytes": 311,
+      "sha256": "7ba3cc6f7efe854d9e71e6036408df7a977d196da2c04550e7cbbd145d09f8a6"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.txt": {
+      "bytes": 2231,
+      "sha256": "65f926fd1b0350c0d2968cbe6e7969b2d9a2d8e8ed9bcbfe901d861937fea2a7"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.status.json": {
+      "bytes": 305,
+      "sha256": "d675b32528a56e1baef973438c49c5ee780c041b27f023f416d9e2611cc1e63e"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.txt": {
+      "bytes": 532,
+      "sha256": "b43fd5d864692bcbe0612ecaa2bc412bae34b003536fdf0d00784f90cf11f96a"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-can-test.status.json": {
+      "bytes": 307,
+      "sha256": "d433f7b2a870cd6d022036abaeb9b6c70ae84c54a1fb8f9597f5ee8bb006488e"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-can-test.txt": {
+      "bytes": 2089,
+      "sha256": "78264de2a05e05643d1280f347275c229870ffc125e4916cab85d7051ea99b1d"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-handoff-test.status.json": {
+      "bytes": 315,
+      "sha256": "39b6a8ca2d0e48046a5a4b2a169b360b3453d3326d05cc73d09d24ea003d035c"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-handoff-test.txt": {
+      "bytes": 2231,
+      "sha256": "bfeca44fc798a3ebc395f098ad9f40e5677e1155615eb15a75a166ebd6d79fc1"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-grip-test.status.json": {
+      "bytes": 309,
+      "sha256": "0ff3f6abad1cc66bcc917d633adfd8136c11b5b6d1aacb2394366195c9b544ee"
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/logs/candidate-drink-grip-test.txt": {
+      "bytes": 530,
+      "sha256": "f40795f75fabe22ca0d0e6e85b3f0e64fed0f7fe8f3f1b424c7f53a4fab01f4b"
+    }
+  },
+  "analysis_source_sha256": "132f7f9dbab0be5230048f694e17db16a5847a499ce1d235448c51c2b58b1b9d",
+  "limitations": [
+    "Only two moves/three default bodies; no full-suite or whole-game acceptance.",
+    "Official recorder/caller order remains unchanged; no actor-fitter transform was substituted.",
+    "No pass is inferred from missing results: all42 result payloads are required.",
+    "A cleared baseline FAIL may now be pass/n-a/excluded; its actual status is retained.",
+    "Native control regeneration differences and actual held-boundary suites remain separate evidence.",
+    "No thresholds, exclusions, source graph, official report or baseline was edited."
+  ]
+}

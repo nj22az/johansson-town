@@ -1,0 +1,76 @@
+{
+  "status": "NORMAL_NATIVE_PAIR_EXIT0_INTEGRITY_PASS_NOT_MOTION_ACCEPTANCE",
+  "roles": {
+    "control": {
+      "outputs": {
+        "src/avatars/motions/drink-can.js": {
+          "bytes": 161369,
+          "sha256": "435b133f2132cc775e229ad57a6bf5850e9e74f36cd4867bd4fde197bd32d117"
+        },
+        "tests/drink-can.verify.json": {
+          "bytes": 85540,
+          "sha256": "8b79481a0d2031b5b0747e6173fa370686fa526590bc155cc7ea492185829083"
+        },
+        "output/drink-can-native/body.glb": {
+          "bytes": 12332708,
+          "sha256": "86d329db30e5f3849ae6ec0ae81662418b44a98343fa35c1f27b7be6e8245234"
+        },
+        "output/drink-can-native/kit.json": {
+          "bytes": 426849,
+          "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+        },
+        "output/drink-can-native/drink-can.blend": {
+          "bytes": 5386615,
+          "sha256": "f3c10e9f3f10d433d30e2b9f1d4d58717cdf29d6c4818ae601754d6f83097366"
+        }
+      },
+      "all_other_declared_source_inputs_unchanged": true
+    },
+    "candidate": {
+      "outputs": {
+        "src/avatars/motions/drink-can.js": {
+          "bytes": 161382,
+          "sha256": "33e0fa47c1811e4e2297492dddb8cda9150fd72cb4d780a97ffe84641a1a891b"
+        },
+        "tests/drink-can.verify.json": {
+          "bytes": 85539,
+          "sha256": "b55c9fc243439f27db72dbb3aae8503e7c1436b7c63c7e7618af6dd5d08d455c"
+        },
+        "output/drink-can-native/body.glb": {
+          "bytes": 12332708,
+          "sha256": "5e606e565a12ed2b8f2ae0e8870632120ad40ac884fe7ade3b1d6eaa6aff5098"
+        },
+        "output/drink-can-native/kit.json": {
+          "bytes": 426849,
+          "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+        },
+        "output/drink-can-native/drink-can.blend": {
+          "bytes": 5387831,
+          "sha256": "839676af95e965d3fe280e848992a6a82344b6ae21554dcaf9fae88a2c35fabd"
+        }
+      },
+      "all_other_declared_source_inputs_unchanged": true,
+      "inline_guide_report": {
+        "stage": "raw-bake-captured-guide-disabled",
+        "error": null,
+        "declared_inputs_changed": [],
+        "early_final_local_effects_identical": true,
+        "local_effects_compatible": true,
+        "runtime": {
+          "blender": "4.3.2",
+          "bpy_api": [
+            4,
+            3,
+            2
+          ],
+          "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+          "python_executable": "/usr/bin/python3.13",
+          "numpy": "2.2.4"
+        }
+      }
+    }
+  },
+  "live_outputs_and_fixed_baseline_unchanged": true,
+  "dependency_snapshot_unchanged": true,
+  "sheets_or_runtime_tests_executed": false
+}

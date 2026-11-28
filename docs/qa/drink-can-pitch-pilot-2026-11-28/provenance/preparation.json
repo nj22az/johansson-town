@@ -1,0 +1,116 @@
+{
+  "kind": "isolated checked-out Office/Town pairs; setup only, no native generation",
+  "office_pin": "e851a0d6cfa7e6dafbcbdfc42449542eb56b6cbb",
+  "town_pin": "48e44ec47316fb365bc1b5ede3e18b56d24e5f8c",
+  "receipt_sha256": "57192384b455680efc90713aa9b8a43f53a5404a010d5f9c96996575a56bc7e5",
+  "declared_source_files": 1021,
+  "source_overlay": "/tmp/can-fk-stage-identity-unmodified-r1/input-site/johansson-town",
+  "roles": {
+    "control": {
+      "office": "/workspace/johansson-checks/can-native-bake-r1/control-office",
+      "town": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+      "overlay_verified": true,
+      "generator_sha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+      "motion_before": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "verify_before": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9",
+      "candidate_source_pending": false,
+      "tracked_changes": [],
+      "declared_inputs_verified_after_setup": true
+    },
+    "candidate": {
+      "office": "/workspace/johansson-checks/can-native-bake-r1/candidate-office",
+      "town": "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+      "overlay_verified": true,
+      "generator_sha256": "2ff7d9c02f977a83838cc148b657d2967c1cd723644d701ee514b123d7f07d00",
+      "motion_before": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "verify_before": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9",
+      "candidate_source_pending": false,
+      "tracked_changes": [
+        "tools/blender/drink-can.py"
+      ],
+      "declared_inputs_verified_after_setup": true
+    }
+  },
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/nj22az.github.io",
+        "worktree",
+        "add",
+        "--detach",
+        "/workspace/johansson-checks/can-native-bake-r1/control-office",
+        "e851a0d6cfa7e6dafbcbdfc42449542eb56b6cbb"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/nj22az.github.io/johansson-town",
+        "worktree",
+        "add",
+        "--detach",
+        "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+        "48e44ec47316fb365bc1b5ede3e18b56d24e5f8c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/nj22az.github.io",
+        "worktree",
+        "add",
+        "--detach",
+        "/workspace/johansson-checks/can-native-bake-r1/candidate-office",
+        "e851a0d6cfa7e6dafbcbdfc42449542eb56b6cbb"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/nj22az.github.io/johansson-town",
+        "worktree",
+        "add",
+        "--detach",
+        "/workspace/johansson-checks/can-native-bake-r1/candidate-office/johansson-town",
+        "48e44ec47316fb365bc1b5ede3e18b56d24e5f8c"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "product_outputs_mutated": false,
+  "generator_executed": false,
+  "status": "ISOLATED_NORMAL_GENERATOR_INPUTS_READY_NO_BAKE",
+  "preparation_history": [
+    {
+      "retained_guard_stop": {
+        "type": "RuntimeError",
+        "message": "Dependency symlink escapes input tree: @oai/artifact-tool"
+      },
+      "resolution": "Pin only required native exporter dependency closure; unrelated external artifact-tool remains excluded."
+    }
+  ],
+  "dependencies": {
+    "root": "/workspace/johansson-checks/can-native-bake-r1/dependencies/node_modules",
+    "source": "/workspace/nj22az.github.io/johansson-town/node_modules",
+    "packages": {
+      "playwright": "1.61.0",
+      "playwright-core": "1.61.0"
+    },
+    "manifest": "/workspace/johansson-checks/can-native-bake-r1/dependencies/manifest.json",
+    "manifest_sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e",
+    "records": 168,
+    "source_stable": true,
+    "copied_bytes_and_targets_match": true,
+    "scope": "Native default exporters; playwright depends only on playwright-core. Optional fsevents is Darwin-only and unused on Linux. Other project tooling is not claimed installed."
+  },
+  "candidate_diff_sha256": "388b2b6586d2369b4197f98c68727bfb5eefa52f9951155ed17cf0051ce1bb10",
+  "candidate_syntax": "AST_PASS_ONLY_NOT_EXECUTED"
+}

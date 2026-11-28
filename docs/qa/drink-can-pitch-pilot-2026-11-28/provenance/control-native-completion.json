@@ -1,0 +1,27 @@
+{
+  "status": "CONTROL_NORMAL_NATIVE_EXIT0_INTEGRITY_PASS",
+  "source_inputs_unchanged_except_expected_motion_output": true,
+  "live_outputs_unchanged": true,
+  "outputs": {
+    "src/avatars/motions/drink-can.js": {
+      "bytes": 161369,
+      "sha256": "435b133f2132cc775e229ad57a6bf5850e9e74f36cd4867bd4fde197bd32d117"
+    },
+    "tests/drink-can.verify.json": {
+      "bytes": 85540,
+      "sha256": "8b79481a0d2031b5b0747e6173fa370686fa526590bc155cc7ea492185829083"
+    },
+    "output/drink-can-native/body.glb": {
+      "bytes": 12332708,
+      "sha256": "86d329db30e5f3849ae6ec0ae81662418b44a98343fa35c1f27b7be6e8245234"
+    },
+    "output/drink-can-native/kit.json": {
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    "output/drink-can-native/drink-can.blend": {
+      "bytes": 5386615,
+      "sha256": "f3c10e9f3f10d433d30e2b9f1d4d58717cdf29d6c4818ae601754d6f83097366"
+    }
+  }
+}

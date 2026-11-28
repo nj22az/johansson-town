@@ -1,16 +1,27 @@
 # A drink after a can · 28 November 2026
 
 This is a candidate repair on the current work branch, before the unfinished beer branch is merged. **Current validation
-is incomplete.** The latest source-stable eight-case diagnostic passes every post-warm keyed-can entry, replay, contact
-and expiry frame; its complete report retains Vy's inherited startup-seat failure. The latest source passes **11/11**
-handoff/ownership cases, including 24 independent full-owned pose comparisons. The preceding authored-rest source passed
-the unchanged **9/9** keyed-can and **4/4** grip suites, but review-2's complete actual-caller audit remains correctly
-blocked by **four additions**. Full-owned retargeting has since been restored and its next retained-record audit is
-pending. No baseline promotion or visual motion sign-off is implied.
-This is not a publication candidate. The original seven handoff cases, strict
-grip cases and targeted generic-drink audit passed an earlier candidate, as recorded below. Those results do not sign
-off the subsequent keyed-can boundary changes. No thresholds, authored keys/events/durations or audit baseline are
-changed by this repair.
+is incomplete and publication remains blocked.** The latest complete frozen source validation, review-4, passes **11/11**
+handoff/ownership cases, including twenty-four independent full-owned pose comparisons. Its audit with emulated actor fitter order has
+**three additions / fourteen removals** against the unchanged 1,009-tuple baseline: Vy's sealed-can arc and Johansson's
+ease on both can gestures remain blocking. Both isolated native control/pitch-pilot graphs subsequently pass the
+unchanged **9/9** keyed-can, **11/11** handoff and **4/4** grip suites, but the pitch pilot is rejected: its targeted
+official report clears no tuple and worsens the actual release edge. Final shared-source compatibility, full audit
+and actual moving review remain required.
+Here and in the historical records below, “actual-caller” names that emulated post-animator fitting order. Those audit
+recordings do not execute `createAvatarActor`/`updateAvatarActor`; the genuine normal actor-module oracle is still
+pending source/observer review and execution. Its results must not be inferred from the emulation's matching hashes.
+The latest complete eight-case diagnostic passes every post-warm keyed-can entry, replay, contact and expiry frame,
+while retaining Vy's inherited startup-seat failure. Earlier results do not sign off subsequent source changes.
+
+The runtime transport and single-target experiments described below were rejected and never promoted. A read-only
+current-source Blender reconstruction now proves exact early/final local head/neck source identity, with stable inputs
+and untouched motion/verify outputs. A monotone, pitch-only source guide over native frames **257–266** has now been
+reconstructed and baked only in isolated A/B checkouts. Its native wrist onset worsens despite better head onset;
+the completed focused runtime suites pass, but its unchanged official two-move diagnostic also worsens the target.
+The lead has rejected it for promotion. No visible review, full principles suite or full guard was run on the pilot. No thresholds,
+authored keys/events/durations or audit baseline have changed. The official motion and runtime drinking source remain
+at the last validated candidate, not the rejected experiments.
 
 The earlier generic-drink candidate passed **7/7** handoff cases and **4/4** existing grip cases (59.71 seconds), including
 the unchanged creator-proportion/head-rest contract and a new wrist-bounds assertion. Its targeted official audit added
@@ -333,3 +344,77 @@ and the candidate/control poses and velocity changes are exactly identical; the 
 old six-frame short run to a longer significant run. The same late values become subject to the significant-stroke
 rules, and remain failures. No product correction is accepted from algebra alone. Further runtime solver variants are
 paused in favour of read-only diagnosis of the official generator's hold/release curves and left-pocket arc.
+
+The subsequent current-source control inspection and unmodified early/final observer both pass their narrow identity
+gates. The observer receipt is `/tmp/can-fk-stage-identity-unmodified-r1/fk-source-identity.json`, SHA256
+`57192384b455680efc90713aa9b8a43f53a5404a010d5f9c96996575a56bc7e5`. Its 1,021 declared input files are copied and hash-verified
+under that directory's `input-site/johansson-town`; this is a limited source snapshot, not a complete system-library
+capture. Cached-prefix baseline/candidate queries then confirm the actual guide reaches both bones, keeps their raw
+source poses literal outside the open interval and leaves the later source yaw alone. Dependent IK/can motion is
+measured beyond the direct interval; no downstream containment is assumed.
+
+Two full, detached Office/Town pairs are prepared at
+`/workspace/johansson-checks/can-native-bake-r1/{control-office,candidate-office}/johansson-town`. Town is pinned at
+`48e44ec47316fb365bc1b5ede3e18b56d24e5f8c` plus the exact receipt inputs, Office at
+`e851a0d6cfa7e6dafbcbdfc42449542eb56b6cbb`. Control keeps official generator `0dd9d2db…cb59da2`; candidate has default-enabled
+pitch source `2ff7d9c0…7f07d00`, with inline early/final guards and no temporary receipt or enable flag. Both normal
+generator commands ran sequentially with fresh exporters, no cache substitutions, sheets or source wrappers:
+`--root . --name Johansson --out output/drink-can-native`. Both exited zero. Generated motion/verify/blend and body/kit
+are retained only in those isolated Towns; the shared product motion, verify data and original baseline remain unchanged.
+
+The native A/B motion inputs match. The kits are byte-identical; GLBs differ literally in only two serialized garment
+texture/image UUID strings in material extras. All other JSON and their entire 12,065,420-byte binary chunk, including
+geometry, skin/bind data and embedded images, are identical. No generator/toon motion code consumes those two extras.
+The exact mismatch remains recorded rather than relabelled as byte identity. Full source/dependency pins stayed stable.
+
+The immutable numerical report is `native-numeric-ab-r1/report.json` under the A/B directory. All choreography fields,
+times, cues, events, markers and prop metadata are exact. Only head/neck/right-arm joint tracks change; left arm, spine
+and chest are exact. Right-arm exported changes extend through native frames 248–276. Native full-contact peaks remain
+**6.909624 mm** rim/lip, **6.454061 mm** hook/ring and **7.795807 mm** pocket; both native wrist excesses remain zero.
+These are unretargeted baked values, not a pass or failure of the runtime's strict two-millimetre lip contract.
+
+The pilot has a real tradeoff, not blanket smoothing. Head onset vector-speed change improves at frame 258
+**0.274220 → 0.177653 rad/s**, but its later release maximum rises **0.382669 → 0.460650** and peak speed
+**1.346457 → 1.564437 rad/s**. The native right wrist at frame 258 worsens **0.289915 → 0.322314 rad/s**; the exact
+quaternion/vector stencil is retained in `release-stencil.json`. There is no native sample at 8.55 seconds, and no
+interpolated/runtime value is fabricated. After frame 269 the head/neck poses and local yaw are exact through the end.
+Sparse differences between the retained pre-bake asset and the fresh unmodified control are reported separately and
+are not guide effects. Rounded 30 Hz output does not prove C2. The unchanged runtime contact/anatomy/ownership tests,
+fixed principles audit and moving visual review still decide acceptance. The focused runtime follow-up below does not
+replace the full principles suite, full guard or moving review.
+
+The authorized isolated follow-up is now complete, with every exact command and exit code retained under
+`/workspace/johansson-checks/can-native-bake-r1/logs/`. In each graph the unchanged `drink-can`, `drink-handoff` and
+`drink-grip` suites pass **9/9**, **11/11** and **4/4**, with no skips or cancellations. The handoff cases include the
+twenty-four full-owned pairs and strict two-millimetre actual-source contacts. Their shared maximum angular-step
+change rises from **0.05608910462219844** to **0.0571011815846892 rad**, under the unchanged 0.06 bound; the other raw
+shared maxima are equal. The separate named whole-can and replay maxima remain **27.406/29.488 mm**, with source joins
+**0.100/0.216 mm**. Printed zero-contact errors are rounded console measurements, not a claim of mathematical zero.
+
+Both exact unchanged commands
+`node tools/animation-audit.mjs --moves DrinkCan,DrinkCanOpened --out output/native-can-official-audit --quiet`
+also finish normally. Their zero exits mean report generation, not acceptance. All **42** body/check statuses match:
+**eight unchanged FAIL tuples**, with **zero** candidate-versus-control removals or additions. Both graphs retain
+the original fixed baseline's three additions: Vy sealed-can arcs and Johansson ease on both can gestures. Five
+other failures are inherited and five fixed tuples clear within this two-move scope; this is **scoped +3/−5**, not
+a new complete audit of the 1,009-tuple ratchet.
+
+The target physical diagnostic worsens on the same significant stroke. Johansson's sealed right-hand start/peak
+ratio rises **0.523 → 0.547** over **8.533–8.717 seconds**; opened rises **0.574 → 0.590** over its mapped
+**5.333–5.550 seconds**, the same raw release. The stroke peak rises **0.94 → 1.04 rad/s**. His earlier elbow end
+**0.653** and hand-step faults remain, and Vy's sealed left-hand pocket deviation remains **0.623**. The lead therefore
+rejects source `2ff7d9c0…7f07d00` for promotion. Better source head onset/C2 guide mathematics did not repair the
+actual hand performance. No additional full suite, render or bake is justified as acceptance of that candidate.
+
+The exact comparison and complete payloads are
+`/workspace/johansson-checks/can-native-bake-r1/native-runtime-validation/official-audit-comparison.json`, with a
+readable `REVIEW.md` beside it. The final `validation-completion.json` verifies **1,026** source/native hashes per
+isolated graph, unchanged tests and recorder, copied dependencies, and the untouched live motion/verify/original
+baseline. Official control/candidate reports hash to `84a8d2a6…eef7ccc` / `074db6dc…5dcee39`. A metadata-only reader
+initially used the wrong report filename; it was corrected to `animation-audit.json` without rerunning a test or audit.
+
+The product keeps generator `0dd9d2db…cb59da2`, its retained generated motion and the proven `on * w` lip owner.
+The next step is bounded source/data diagnosis of the unmodified actual actor at Johansson's early elbow and release,
+plus Vy's pocket arc. Existing four-way/retained stage data comes first. Any new actual-actor observer/replay requires
+an exact small source-pinned protocol reviewed by the lead before execution. Head FK choreography, native keys,
+solver/filter behavior, thresholds and baseline stay unchanged; no further candidate bake is authorized by this record.

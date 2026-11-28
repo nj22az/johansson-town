@@ -1,0 +1,1846 @@
+{
+  "kind": "Native saved-array release stencil; no new bake/playback",
+  "clock": "30fps;8.55 lies between nativeframes257(8.533333) and258(8.566667), no interpolated8.55 sample was created.",
+  "local_spatial_vector_basis": "Parent-local coordinate chart; never summed over hierarchy or labelled world motion.",
+  "release_stencil_256_to260": {
+    "neck": {
+      "control": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.09780059267338741,
+            -0.0,
+            0.0,
+            0.9952060309668215
+          ],
+          "turn_radians": 0.0016119334895622328,
+          "omega_parent_local": [
+            0.04835800468686698,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.0008158419166299214,
+          "omega_vector_step_change": 0.02447525749889764,
+          "omega_vector_change_parent_local": [
+            0.02447525749889764,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.09660223878282599,
+            -0.0,
+            0.0,
+            0.9953230668793654
+          ],
+          "turn_radians": 0.002408110983319925,
+          "omega_parent_local": [
+            0.07224332949959775,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.000796177493757692,
+          "omega_vector_step_change": 0.023885324812730764,
+          "omega_vector_change_parent_local": [
+            0.023885324812730764,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.09250116829713342,
+            -0.0,
+            0.0,
+            0.9957125759292514
+          ],
+          "turn_radians": 0.008239058302604374,
+          "omega_parent_local": [
+            0.24717174907813122,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.005830947319284449,
+          "omega_vector_step_change": 0.17492841957853347,
+          "omega_vector_change_parent_local": [
+            0.17492841957853347,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.08489910983750001,
+            -0.0,
+            0.0,
+            0.9963895529103064
+          ],
+          "turn_radians": 0.015264320936090458,
+          "omega_parent_local": [
+            0.45792962808271376,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.007025262633486084,
+          "omega_vector_step_change": 0.21075787900458254,
+          "omega_vector_change_parent_local": [
+            0.21075787900458254,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.07420321010030492,
+            -0.0,
+            0.0,
+            0.9972431416714833
+          ],
+          "turn_radians": 0.02145991515096773,
+          "omega_parent_local": [
+            0.6437974545290319,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.006195594214877273,
+          "omega_vector_step_change": 0.18586782644631816,
+          "omega_vector_change_parent_local": [
+            0.18586782644631816,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        }
+      ],
+      "candidate": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.09780059267338741,
+            -0.0,
+            0.0,
+            0.9952060309668215
+          ],
+          "turn_radians": 0.0016119334895622328,
+          "omega_parent_local": [
+            0.04835800468686698,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.0008158419166299214,
+          "omega_vector_step_change": 0.02447525749889764,
+          "omega_vector_change_parent_local": [
+            0.02447525749889764,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.09699849217015874,
+            -0.0,
+            0.0,
+            0.9952845284222576
+          ],
+          "turn_radians": 0.0016118648863310606,
+          "omega_parent_local": [
+            0.048355946589931816,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 6.860323117224842e-08,
+          "omega_vector_step_change": 2.0580969351674527e-06,
+          "omega_vector_change_parent_local": [
+            -2.0580969351674527e-06,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.09440322817358203,
+            -0.0,
+            0.0,
+            0.9955340428686538
+          ],
+          "turn_radians": 0.005214463163764689,
+          "omega_parent_local": [
+            0.15643389491294069,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.0036025982774336284,
+          "omega_vector_step_change": 0.10807794832300888,
+          "omega_vector_change_parent_local": [
+            0.10807794832300888,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.0882002447560188,
+            0.0,
+            0.0,
+            0.996102764189006
+          ],
+          "turn_radians": 0.012458021139115465,
+          "omega_parent_local": [
+            0.373740634173464,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.007243557975350776,
+          "omega_vector_step_change": 0.2173067392605233,
+          "omega_vector_change_parent_local": [
+            0.2173067392605233,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.07749940906925876,
+            -0.0,
+            0.0,
+            0.9969923979619482
+          ],
+          "turn_radians": 0.021475608535269662,
+          "omega_parent_local": [
+            0.6442682560580899,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.009017587396154197,
+          "omega_vector_step_change": 0.2705276218846259,
+          "omega_vector_change_parent_local": [
+            0.2705276218846259,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        }
+      ]
+    },
+    "head": {
+      "control": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.1852001546421937,
+            0.0,
+            0.0,
+            0.9827008205555278
+          ],
+          "turn_radians": 0.002236006747978721,
+          "omega_parent_local": [
+            0.06708020243936164,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.0005894319267956412,
+          "omega_vector_step_change": 0.01768295780386924,
+          "omega_vector_change_parent_local": [
+            0.01768295780386924,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.182597717542796,
+            0.0,
+            0.0,
+            0.9831877102304326
+          ],
+          "turn_radians": 0.00529518441852946,
+          "omega_parent_local": [
+            0.1588555325558838,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.003059177670550739,
+          "omega_vector_step_change": 0.09177533011652217,
+          "omega_vector_change_parent_local": [
+            0.09177533011652217,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.17549644623294527,
+            0.0,
+            0.0,
+            0.9844800644805393
+          ],
+          "turn_radians": 0.014435852577654736,
+          "omega_parent_local": [
+            0.4330755773296421,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.009140668159125277,
+          "omega_vector_step_change": 0.2742200447737583,
+          "omega_vector_change_parent_local": [
+            0.2742200447737583,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.16209589497343904,
+            0.0,
+            0.0,
+            0.9867750102392946
+          ],
+          "turn_radians": 0.027191498477600894,
+          "omega_parent_local": [
+            0.8157449543280269,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.012755645899946159,
+          "omega_vector_step_change": 0.38266937699838477,
+          "omega_vector_change_parent_local": [
+            0.38266937699838477,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.14349294462536488,
+            -0.0,
+            0.0,
+            0.989651340039886
+          ],
+          "turn_radians": 0.03764855899063932,
+          "omega_parent_local": [
+            1.1294567697191795,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.010457060513038425,
+          "omega_vector_step_change": 0.31371181539115267,
+          "omega_vector_change_parent_local": [
+            0.31371181539115267,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        }
+      ],
+      "candidate": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.1852001546421937,
+            0.0,
+            0.0,
+            0.9827008205555278
+          ],
+          "turn_radians": 0.002236006747978721,
+          "omega_parent_local": [
+            0.06708020243936164,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.0005894319267956412,
+          "omega_vector_step_change": 0.01768295780386924,
+          "omega_vector_change_parent_local": [
+            0.01768295780386924,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.18340691823943645,
+            -0.0,
+            0.0,
+            0.9830370808580481
+          ],
+          "turn_radians": 0.0036489827133689558,
+          "omega_parent_local": [
+            0.10946948140106867,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.0014129759653902347,
+          "omega_vector_step_change": 0.042389278961707036,
+          "omega_vector_change_parent_local": [
+            0.042389278961707036,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.1787006343883781,
+            0.0,
+            0.0,
+            0.9839034928635995
+          ],
+          "turn_radians": 0.009570751517036376,
+          "omega_parent_local": [
+            0.2871225455110913,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.00592176880366742,
+          "omega_vector_step_change": 0.17765306411002263,
+          "omega_vector_change_parent_local": [
+            0.17765306411002263,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.16780348363648082,
+            0.0,
+            0.0,
+            0.9858204658453086
+          ],
+          "turn_radians": 0.02212906946848675,
+          "omega_parent_local": [
+            0.6638720840546025,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.012558317951450374,
+          "omega_vector_step_change": 0.37674953854351123,
+          "omega_vector_change_parent_local": [
+            0.37674953854351123,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.14929881083970747,
+            0.0,
+            0.0,
+            0.9887921243020948
+          ],
+          "turn_radians": 0.037484074024897715,
+          "omega_parent_local": [
+            1.1245222207469314,
+            0.0,
+            0.0
+          ],
+          "scalar_turn_step_change": 0.015355004556410964,
+          "omega_vector_step_change": 0.4606501366923289,
+          "omega_vector_change_parent_local": [
+            0.4606501366923289,
+            0.0,
+            0.0
+          ],
+          "native_30fps_increment_only": true
+        }
+      ]
+    },
+    "shoulderR": {
+      "control": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.7838129134241238,
+            0.2234036806059572,
+            -0.5388088769493722,
+            0.21310351090926358
+          ],
+          "turn_radians": 0.008116219231403292,
+          "omega_parent_local": [
+            -0.058400716788614124,
+            -0.22747389687659111,
+            -0.06427048832344945
+          ],
+          "scalar_turn_step_change": 0.0017226154370499841,
+          "omega_vector_step_change": 0.0779269152747144,
+          "omega_vector_change_parent_local": [
+            -0.011178500908383265,
+            -0.06941713789363163,
+            0.03359919951918977
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.7797984832934249,
+            0.22169956879475802,
+            -0.543998941923087,
+            0.21639957910322796
+          ],
+          "turn_radians": 0.015075908643835876,
+          "omega_parent_local": [
+            0.08167996032975108,
+            -0.439837556158991,
+            0.06652839669023633
+          ],
+          "scalar_turn_step_change": 0.006959689412432584,
+          "omega_vector_step_change": 0.28605815528765177,
+          "omega_vector_change_parent_local": [
+            0.1400806771183652,
+            -0.2123636592823999,
+            0.13079888501368578
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.7699797305503864,
+            0.2136943745696332,
+            -0.5539854165258624,
+            0.2335938507228185
+          ],
+          "turn_radians": 0.0471546155595909,
+          "omega_parent_local": [
+            0.537891428687195,
+            -1.1204905355912955,
+            0.6755558913300295
+          ],
+          "scalar_turn_step_change": 0.032078706915755026,
+          "omega_vector_step_change": 1.0209465566317129,
+          "omega_vector_change_parent_local": [
+            0.45621146835744386,
+            -0.6806529794323045,
+            0.6090274946397931
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.7517262281856602,
+            0.19930695394093664,
+            -0.5690198534490363,
+            0.26720932309592704
+          ],
+          "turn_radians": 0.08709815638655224,
+          "omega_parent_local": [
+            1.1381962826765017,
+            -1.9345696023625383,
+            1.3376956444045573
+          ],
+          "scalar_turn_step_change": 0.039943540826961346,
+          "omega_vector_step_change": 1.2089332890113735,
+          "omega_vector_change_parent_local": [
+            0.6003048539893068,
+            -0.8140790667712428,
+            0.6621397530745279
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.7294500346938784,
+            0.19411331468889742,
+            -0.5838400469622788,
+            0.29892050366054324
+          ],
+          "turn_radians": 0.08363479196165843,
+          "omega_parent_local": [
+            1.4333065755445895,
+            -1.8920137070784884,
+            0.8131524928023377
+          ],
+          "scalar_turn_step_change": 0.003463364424893811,
+          "omega_vector_step_change": 0.6033627491591644,
+          "omega_vector_change_parent_local": [
+            0.29511029286808776,
+            0.042555895284049905,
+            -0.5245431516022196
+          ],
+          "native_30fps_increment_only": true
+        }
+      ],
+      "candidate": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.7839023713082598,
+            0.223300675485565,
+            -0.5388016298773954,
+            0.21290064402542228
+          ],
+          "turn_radians": 0.008074698014010076,
+          "omega_parent_local": [
+            -0.08154074515223547,
+            -0.21956582210887512,
+            -0.06182741994766101
+          ],
+          "scalar_turn_step_change": 0.0016966961361928054,
+          "omega_vector_step_change": 0.07469738137210505,
+          "omega_vector_change_parent_local": [
+            -0.03110327530638262,
+            -0.060242169710319066,
+            0.031355478590801185
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.7803902568884638,
+            0.22109723961819494,
+            -0.5437932107841448,
+            0.21539731078136226
+          ],
+          "turn_radians": 0.013905322273641694,
+          "omega_parent_local": [
+            0.024182366066331295,
+            -0.40991522479049847,
+            0.07353169681736771
+          ],
+          "scalar_turn_step_change": 0.005830624259631618,
+          "omega_vector_step_change": 0.2563832323659114,
+          "omega_vector_change_parent_local": [
+            0.10572311121856677,
+            -0.19034940268162334,
+            0.1353591167650287
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.7715207966233631,
+            0.21220572008227825,
+            -0.5534149175001545,
+            0.23120623224798648
+          ],
+          "turn_radians": 0.044732383645585946,
+          "omega_parent_local": [
+            0.4371427708830836,
+            -1.064630165447467,
+            0.690185729089102
+          ],
+          "scalar_turn_step_change": 0.030827061371944253,
+          "omega_vector_step_change": 0.9896717359725208,
+          "omega_vector_change_parent_local": [
+            0.41296040481675234,
+            -0.6547149406569686,
+            0.6166540322717343
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.7544623004607455,
+            0.19659017663430425,
+            -0.5681716091740168,
+            0.26328684388510837
+          ],
+          "turn_radians": 0.08442813986302965,
+          "omega_parent_local": [
+            1.0155952456224309,
+            -1.875174146987247,
+            1.3665972106652096
+          ],
+          "scalar_turn_step_change": 0.0396957562174437,
+          "omega_vector_step_change": 1.2037945439112188,
+          "omega_vector_change_parent_local": [
+            0.5784524747393472,
+            -0.8105439815397799,
+            0.6764114815761075
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.7332558102236549,
+            0.1905145006104832,
+            -0.5827443543607799,
+            0.29402237889491895
+          ],
+          "turn_radians": 0.08108988267552471,
+          "omega_parent_local": [
+            1.347687641479704,
+            -1.8416322744174292,
+            0.8426984940797542
+          ],
+          "scalar_turn_step_change": 0.0033382571875049394,
+          "omega_vector_step_change": 0.6211926286117705,
+          "omega_vector_change_parent_local": [
+            0.33209239585727324,
+            0.03354187256981778,
+            -0.5238987165854554
+          ],
+          "native_30fps_increment_only": true
+        }
+      ]
+    },
+    "elbowR": {
+      "control": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.3264989878547065,
+            -0.4650985581967044,
+            0.17649945285254423,
+            0.8036975085415853
+          ],
+          "turn_radians": 0.007081698780264403,
+          "omega_parent_local": [
+            -0.0023965216019152936,
+            -0.1565983459572659,
+            0.14355008387534476
+          ],
+          "scalar_turn_step_change": 0.0015153955060359207,
+          "omega_vector_step_change": 0.0634349264662358,
+          "omega_vector_change_parent_local": [
+            -0.039466557996172456,
+            -0.03529404564355307,
+            0.03493867538734535
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.32639580747277935,
+            -0.4705939552594668,
+            0.17939769565139893,
+            0.7998897254824638
+          ],
+          "turn_radians": 0.014575224631464608,
+          "omega_parent_local": [
+            -0.09230154527874332,
+            -0.31339157702390463,
+            0.2906193385539123
+          ],
+          "scalar_turn_step_change": 0.007493525851200204,
+          "omega_vector_step_change": 0.23301587126708073,
+          "omega_vector_change_parent_local": [
+            -0.08990502367682802,
+            -0.15679323106663873,
+            0.14706925467856755
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.33251001701514615,
+            -0.48101449077980535,
+            0.1905057390718356,
+            0.788523754635918
+          ],
+          "turn_radians": 0.03992784882706959,
+          "omega_parent_local": [
+            -0.717555062825469,
+            -0.6693620288356882,
+            0.6869344997364004
+          ],
+          "scalar_turn_step_change": 0.02535262419560498,
+          "omega_vector_step_change": 0.8214150173637809,
+          "omega_vector_change_parent_local": [
+            -0.6252535175467256,
+            -0.35597045181178355,
+            0.3963151611824881
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.3465145920367124,
+            -0.4963209005131902,
+            0.21200892788393375,
+            0.7672323088328017
+          ],
+          "turn_radians": 0.07338332578703592,
+          "omega_parent_local": [
+            -1.5333407634922662,
+            -1.0699733363825477,
+            1.1621636785121878
+          ],
+          "scalar_turn_step_change": 0.033455476959966333,
+          "omega_vector_step_change": 1.0255917811228457,
+          "omega_vector_change_parent_local": [
+            -0.8157857006667972,
+            -0.4006113075468595,
+            0.4752291787757874
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.35578427824010916,
+            -0.5156772127274433,
+            0.23398966022536694,
+            0.7434671469126509
+          ],
+          "turn_radians": 0.07768446683274681,
+          "omega_parent_local": [
+            -1.3295001221040152,
+            -1.2599895890644872,
+            1.440917905070875
+          ],
+          "scalar_turn_step_change": 0.004301141045710888,
+          "omega_vector_step_change": 0.3941587271508676,
+          "omega_vector_change_parent_local": [
+            0.20384064138825098,
+            -0.19001625268193956,
+            0.2787542265586871
+          ],
+          "native_30fps_increment_only": true
+        }
+      ],
+      "candidate": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.32621621661120165,
+            -0.4651231218450947,
+            0.17630876452653235,
+            0.8038399598776329
+          ],
+          "turn_radians": 0.006896071612577986,
+          "omega_parent_local": [
+            0.004157047831759159,
+            -0.1527205047764387,
+            0.1394969164224707
+          ],
+          "scalar_turn_step_change": 0.0013612360244407108,
+          "omega_vector_step_change": 0.06378362526493477,
+          "omega_vector_change_parent_local": [
+            -0.04248069949426582,
+            -0.03325488895614587,
+            0.03402724471552046
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.3258096196710333,
+            -0.4707138980330122,
+            0.17910528816170063,
+            0.800123623998753
+          ],
+          "turn_radians": 0.014567639592230263,
+          "omega_parent_local": [
+            -0.07203154430922525,
+            -0.3143238846476197,
+            0.294968579893963
+          ],
+          "scalar_turn_step_change": 0.0076715679796522775,
+          "omega_vector_step_change": 0.2368370581239504,
+          "omega_vector_change_parent_local": [
+            -0.0761885921409844,
+            -0.16160337987118098,
+            0.15547166347149233
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.3316834494088014,
+            -0.48127598492751317,
+            0.18989052469922035,
+            0.7888606368363082
+          ],
+          "turn_radians": 0.039458757627448035,
+          "omega_parent_local": [
+            -0.6933098543299567,
+            -0.6774871501730266,
+            0.6794312366906049
+          ],
+          "scalar_turn_step_change": 0.02489111803521777,
+          "omega_vector_step_change": 0.8158957227491916,
+          "omega_vector_change_parent_local": [
+            -0.6212783100207315,
+            -0.36316326552540695,
+            0.3844626567966419
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.3451006367112621,
+            -0.49670091641403613,
+            0.21100038929607737,
+            0.7679014167794209
+          ],
+          "turn_radians": 0.07219435419608373,
+          "omega_parent_local": [
+            -1.486327153267504,
+            -1.0683096621938548,
+            1.1577427862585041
+          ],
+          "scalar_turn_step_change": 0.0327355965686357,
+          "omega_vector_step_change": 1.0051868536578255,
+          "omega_vector_change_parent_local": [
+            -0.7930172989375472,
+            -0.3908225120208282,
+            0.47831154956789923
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            -0.35399777690094153,
+            -0.5161967582945368,
+            0.2325985392857599,
+            0.7443953252120364
+          ],
+          "turn_radians": 0.07690111882294168,
+          "omega_parent_local": [
+            -1.29381584585714,
+            -1.2645203576527115,
+            1.431583979614541
+          ],
+          "scalar_turn_step_change": 0.004706764626857943,
+          "omega_vector_step_change": 0.3880054634563208,
+          "omega_vector_change_parent_local": [
+            0.19251130741036393,
+            -0.19621069545885672,
+            0.27384119335603696
+          ],
+          "native_30fps_increment_only": true
+        }
+      ]
+    },
+    "handR": {
+      "control": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.017899633240272318,
+            0.0003999918042518954,
+            -0.3924919579221724,
+            0.9195811579751075
+          ],
+          "turn_radians": 0.006430914276369884,
+          "omega_parent_local": [
+            -0.17644631741365513,
+            0.07567882098583917,
+            0.018984354410123132
+          ],
+          "scalar_turn_step_change": 0.00031596742496389253,
+          "omega_vector_step_change": 0.055212469512588166,
+          "omega_vector_change_parent_local": [
+            -0.013020891680378954,
+            -0.00010635053816046569,
+            0.05365502641029402
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.01939997070606635,
+            0.0004999992450017101,
+            -0.39049941034633556,
+            0.9203986101991479
+          ],
+          "turn_radians": 0.005253376798573276,
+          "omega_parent_local": [
+            -0.07950014243159738,
+            0.04297050407016135,
+            0.1291179079071574
+          ],
+          "scalar_turn_step_change": 0.001177537477796608,
+          "omega_vector_step_change": 0.1503256280379107,
+          "omega_vector_change_parent_local": [
+            0.09694617498205775,
+            -0.03270831691567782,
+            0.11013355349703427
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.016799410938982955,
+            0.00039998597473768943,
+            -0.3861864586092391,
+            0.9222676612514273
+          ],
+          "turn_radians": 0.010745768976695857,
+          "omega_parent_local": [
+            0.1435754396200012,
+            -0.061490246888153216,
+            0.2820096425408617
+          ],
+          "scalar_turn_step_change": 0.005492392178122581,
+          "omega_vector_step_change": 0.28991489495667094,
+          "omega_vector_change_parent_local": [
+            0.22307558205159855,
+            -0.10446075095831456,
+            0.15289173463370428
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.009300039153247253,
+            0.00020000084200531729,
+            -0.3813016052831374,
+            0.9244038917485765
+          ],
+          "turn_radians": 0.018407220530929365,
+          "omega_parent_local": [
+            0.4126280942097352,
+            -0.17996578807229874,
+            0.31983364722805385
+          ],
+          "scalar_turn_step_change": 0.007661451554233508,
+          "omega_vector_step_change": 0.296405870608589,
+          "omega_vector_change_parent_local": [
+            0.269052654589734,
+            -0.11847554118414552,
+            0.03782400468719216
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            0.0015999779524557215,
+            -0.0,
+            -0.3799947637082339,
+            0.924987253763464
+          ],
+          "turn_radians": 0.021990883332966046,
+          "omega_parent_local": [
+            0.6003387516975071,
+            -0.2597475481781737,
+            0.08581170790409573
+          ],
+          "scalar_turn_step_change": 0.0035836628020366815,
+          "omega_vector_step_change": 0.31042984435300247,
+          "omega_vector_change_parent_local": [
+            0.18771065748777188,
+            -0.07978176010587495,
+            -0.23402193932395812
+          ],
+          "native_30fps_increment_only": true
+        }
+      ],
+      "candidate": [
+        {
+          "index": 255,
+          "source_frame": 256,
+          "native_time": 8.5,
+          "normalized_q_xyzw": [
+            -0.017500215778990844,
+            0.00040000493209121923,
+            -0.3922048359154404,
+            0.9197113401107357
+          ],
+          "turn_radians": 0.005660263861139975,
+          "omega_parent_local": [
+            -0.15439593874777438,
+            0.06630760315901703,
+            0.024493348922805643
+          ],
+          "scalar_turn_step_change": 1.4191239006852707e-05,
+          "omega_vector_step_change": 0.05156337380995068,
+          "omega_vector_change_parent_local": [
+            -0.0020732769490765524,
+            -0.0048185455311293285,
+            0.051295854221579826
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 256,
+          "source_frame": 257,
+          "native_time": 8.533333333333333,
+          "normalized_q_xyzw": [
+            -0.018000643354490437,
+            0.0004000142967664542,
+            -0.39001393934729284,
+            0.9206329040079944
+          ],
+          "turn_radians": 0.004857875440163171,
+          "omega_parent_local": [
+            -0.026594504553960036,
+            0.01405508945155817,
+            0.14259819494286932
+          ],
+          "scalar_turn_step_change": 0.000802388420976804,
+          "omega_vector_step_change": 0.18169283536828576,
+          "omega_vector_change_parent_local": [
+            0.12780143419381434,
+            -0.052252513707458856,
+            0.11810484602006369
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 257,
+          "source_frame": 258,
+          "native_time": 8.566666666666666,
+          "normalized_q_xyzw": [
+            -0.013899828477174879,
+            0.0002999962980685226,
+            -0.38529524548600586,
+            0.9226886140927526
+          ],
+          "turn_radians": 0.013163412679686405,
+          "omega_parent_local": [
+            0.22651533607650032,
+            -0.09644095309730469,
+            0.3087682547251086
+          ],
+          "scalar_turn_step_change": 0.008305537239523235,
+          "omega_vector_step_change": 0.32231421875395155,
+          "omega_vector_change_parent_local": [
+            0.2531098406304604,
+            -0.11049604254886286,
+            0.16617005978223928
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 258,
+          "source_frame": 259,
+          "native_time": 8.6,
+          "normalized_q_xyzw": [
+            -0.004600144469805646,
+            0.00010000314064794884,
+            -0.3801119376028535,
+            0.9249290478528789
+          ],
+          "turn_radians": 0.021763410797106874,
+          "omega_parent_local": [
+            0.5121912733880243,
+            -0.22178120526951126,
+            0.33875454391878257
+          ],
+          "scalar_turn_step_change": 0.008599998117420469,
+          "omega_vector_step_change": 0.31340085754990643,
+          "omega_vector_change_parent_local": [
+            0.28567593731152396,
+            -0.12534025217220657,
+            0.029986289193673965
+          ],
+          "native_30fps_increment_only": true
+        },
+        {
+          "index": 259,
+          "source_frame": 260,
+          "native_time": 8.633333333333333,
+          "normalized_q_xyzw": [
+            0.007599917389346964,
+            -0.00019999782603544641,
+            -0.3786958835981178,
+            0.9254899399790283
+          ],
+          "turn_radians": 0.024597010006955543,
+          "omega_parent_local": [
+            0.6703896663425495,
+            -0.2945120721767708,
+            0.09138898050265075
+          ],
+          "scalar_turn_step_change": 0.002833599209848669,
+          "omega_vector_step_change": 0.3024999710721576,
+          "omega_vector_change_parent_local": [
+            0.1581983929545252,
+            -0.07273086690725952,
+            -0.2473655634161318
+          ],
+          "native_30fps_increment_only": true
+        }
+      ]
+    }
+  },
+  "later_local_yaw_and_end": {
+    "neck": {
+      "raw_normalized_quaternions_exact_frames270_to394": true,
+      "three_XYZ_yaw_exact_frames270_to394": true,
+      "later_three_XYZ_yaw_range_radians": [
+        0.0,
+        0.0
+      ],
+      "end": {
+        "control": {
+          "source_frame": 394,
+          "native_time": 13.1,
+          "normalized_q_xyzw": [
+            -0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "three_XYZ_radians": [
+            -0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        "candidate": {
+          "source_frame": 394,
+          "native_time": 13.1,
+          "normalized_q_xyzw": [
+            -0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "three_XYZ_radians": [
+            -0.0,
+            0.0,
+            -0.0
+          ]
+        }
+      },
+      "tail_native_poses": {
+        "control": [
+          {
+            "source_frame": 389,
+            "native_time": 12.933333333333334,
+            "normalized_q_xyzw": [
+              0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              0.0,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 390,
+            "native_time": 12.966666666666667,
+            "normalized_q_xyzw": [
+              0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              0.0,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 391,
+            "native_time": 13.0,
+            "normalized_q_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 392,
+            "native_time": 13.033333333333333,
+            "normalized_q_xyzw": [
+              -0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              -0.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "source_frame": 393,
+            "native_time": 13.066666666666666,
+            "normalized_q_xyzw": [
+              -0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              -0.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "source_frame": 394,
+            "native_time": 13.1,
+            "normalized_q_xyzw": [
+              -0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              -0.0,
+              0.0,
+              -0.0
+            ]
+          }
+        ],
+        "candidate": [
+          {
+            "source_frame": 389,
+            "native_time": 12.933333333333334,
+            "normalized_q_xyzw": [
+              0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              0.0,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 390,
+            "native_time": 12.966666666666667,
+            "normalized_q_xyzw": [
+              0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              0.0,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 391,
+            "native_time": 13.0,
+            "normalized_q_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 392,
+            "native_time": 13.033333333333333,
+            "normalized_q_xyzw": [
+              -0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              -0.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "source_frame": 393,
+            "native_time": 13.066666666666666,
+            "normalized_q_xyzw": [
+              -0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              -0.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "source_frame": 394,
+            "native_time": 13.1,
+            "normalized_q_xyzw": [
+              -0.0,
+              -0.0,
+              -0.0,
+              1.0
+            ],
+            "three_XYZ_radians": [
+              -0.0,
+              0.0,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "limitation": "Native local orientation/yaw only. No body/world or runtime-rest claim.",
+      "post_support_derivative_rows": [
+        {
+          "source_frame": 268,
+          "native_time": 8.9,
+          "control_turn": 0.00019996587974285696,
+          "candidate_turn": 0.00019996718743592153,
+          "control_omega_step": 0.05409467836587391,
+          "candidate_omega_step": 0.0419928136325951
+        },
+        {
+          "source_frame": 269,
+          "native_time": 8.933333333333334,
+          "control_turn": 0.0,
+          "candidate_turn": 0.00019996653558678108,
+          "control_omega_step": 0.005998976392285709,
+          "candidate_omega_step": 1.9555474213041324e-08
+        },
+        {
+          "source_frame": 270,
+          "native_time": 8.966666666666667,
+          "control_turn": 0.0003999337230227035,
+          "candidate_turn": 0.0003999337230227035,
+          "control_omega_step": 0.011998011690681105,
+          "candidate_omega_step": 0.017997007758284538
+        },
+        {
+          "source_frame": 271,
+          "native_time": 9.0,
+          "control_turn": 0.002799606830999347,
+          "candidate_turn": 0.002799606830999347,
+          "control_omega_step": 0.07199019323929931,
+          "candidate_omega_step": 0.07199019323929931
+        },
+        {
+          "source_frame": 272,
+          "native_time": 9.033333333333333,
+          "control_turn": 0.005199569313405567,
+          "candidate_turn": 0.005199569313405567,
+          "control_omega_step": 0.07199887447218661,
+          "candidate_omega_step": 0.07199887447218661
+        },
+        {
+          "source_frame": 273,
+          "native_time": 9.066666666666666,
+          "control_turn": 0.0072016534421169695,
+          "candidate_turn": 0.0072016534421169695,
+          "control_omega_step": 0.06006252386134206,
+          "candidate_omega_step": 0.06006252386134206
+        }
+      ]
+    },
+    "head": {
+      "raw_normalized_quaternions_exact_frames270_to394": true,
+      "three_XYZ_yaw_exact_frames270_to394": true,
+      "later_three_XYZ_yaw_range_radians": [
+        -0.027664753027070995,
+        0.01715744287046202
+      ],
+      "end": {
+        "control": {
+          "source_frame": 394,
+          "native_time": 13.1,
+          "normalized_q_xyzw": [
+            0.014999812428518363,
+            -0.0,
+            -0.0,
+            0.999887496485034
+          ],
+          "three_XYZ_radians": [
+            0.03000074992874805,
+            -0.0,
+            0.0
+          ]
+        },
+        "candidate": {
+          "source_frame": 394,
+          "native_time": 13.1,
+          "normalized_q_xyzw": [
+            0.014999812428518363,
+            -0.0,
+            -0.0,
+            0.999887496485034
+          ],
+          "three_XYZ_radians": [
+            0.03000074992874805,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "tail_native_poses": {
+        "control": [
+          {
+            "source_frame": 389,
+            "native_time": 12.933333333333334,
+            "normalized_q_xyzw": [
+              0.013100185892956742,
+              -0.0,
+              -0.0,
+              0.9999141888830111
+            ],
+            "three_XYZ_radians": [
+              0.02620112123936095,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 390,
+            "native_time": 12.966666666666667,
+            "normalized_q_xyzw": [
+              0.013600102205152108,
+              0.0,
+              -0.0,
+              0.9999075143332055
+            ],
+            "three_XYZ_radians": [
+              0.027201042984340677,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "source_frame": 391,
+            "native_time": 13.0,
+            "normalized_q_xyzw": [
+              0.014100008319007363,
+              -0.0,
+              -0.0,
+              0.9999005899415221
+            ],
+            "three_XYZ_radians": [
+              0.028200951130275022,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 392,
+            "native_time": 13.033333333333333,
+            "normalized_q_xyzw": [
+              0.01439994693629331,
+              -0.0,
+              -0.0,
+              0.9998963153888667
+            ],
+            "three_XYZ_radians": [
+              0.02880088928246917,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 393,
+            "native_time": 13.066666666666666,
+            "normalized_q_xyzw": [
+              0.014699881666428877,
+              -0.0,
+              -0.0,
+              0.9998919509021927
+            ],
+            "three_XYZ_radians": [
+              0.02940082225125859,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 394,
+            "native_time": 13.1,
+            "normalized_q_xyzw": [
+              0.014999812428518363,
+              -0.0,
+              -0.0,
+              0.999887496485034
+            ],
+            "three_XYZ_radians": [
+              0.03000074992874805,
+              -0.0,
+              0.0
+            ]
+          }
+        ],
+        "candidate": [
+          {
+            "source_frame": 389,
+            "native_time": 12.933333333333334,
+            "normalized_q_xyzw": [
+              0.013100185892956742,
+              -0.0,
+              -0.0,
+              0.9999141888830111
+            ],
+            "three_XYZ_radians": [
+              0.02620112123936095,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 390,
+            "native_time": 12.966666666666667,
+            "normalized_q_xyzw": [
+              0.013600102205152108,
+              0.0,
+              -0.0,
+              0.9999075143332055
+            ],
+            "three_XYZ_radians": [
+              0.027201042984340677,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "source_frame": 391,
+            "native_time": 13.0,
+            "normalized_q_xyzw": [
+              0.014100008319007363,
+              -0.0,
+              -0.0,
+              0.9999005899415221
+            ],
+            "three_XYZ_radians": [
+              0.028200951130275022,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 392,
+            "native_time": 13.033333333333333,
+            "normalized_q_xyzw": [
+              0.01439994693629331,
+              -0.0,
+              -0.0,
+              0.9998963153888667
+            ],
+            "three_XYZ_radians": [
+              0.02880088928246917,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 393,
+            "native_time": 13.066666666666666,
+            "normalized_q_xyzw": [
+              0.014699881666428877,
+              -0.0,
+              -0.0,
+              0.9998919509021927
+            ],
+            "three_XYZ_radians": [
+              0.02940082225125859,
+              -0.0,
+              0.0
+            ]
+          },
+          {
+            "source_frame": 394,
+            "native_time": 13.1,
+            "normalized_q_xyzw": [
+              0.014999812428518363,
+              -0.0,
+              -0.0,
+              0.999887496485034
+            ],
+            "three_XYZ_radians": [
+              0.03000074992874805,
+              -0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "limitation": "Native local orientation/yaw only. No body/world or runtime-rest claim.",
+      "post_support_derivative_rows": [
+        {
+          "source_frame": 268,
+          "native_time": 8.9,
+          "control_turn": 0.0046085306353953245,
+          "candidate_turn": 0.004643050816786542,
+          "control_omega_step": 0.12727642950356863,
+          "candidate_omega_step": 0.099238454763538
+        },
+        {
+          "source_frame": 269,
+          "native_time": 8.933333333333334,
+          "control_turn": 0.004223379860792167,
+          "candidate_turn": 0.00424692376737567,
+          "control_omega_step": 0.013418542682122557,
+          "candidate_omega_step": 0.012005879632381896
+        },
+        {
+          "source_frame": 270,
+          "native_time": 8.966666666666667,
+          "control_turn": 0.003260959357885678,
+          "candidate_turn": 0.0031297202173088774,
+          "control_omega_step": 0.09479294542747527,
+          "candidate_omega_step": 0.09479391142269245
+        },
+        {
+          "source_frame": 271,
+          "native_time": 9.0,
+          "control_turn": 0.007028184461518397,
+          "candidate_turn": 0.007028184461518397,
+          "control_omega_step": 0.15403282615033656,
+          "candidate_omega_step": 0.15965525357712082
+        },
+        {
+          "source_frame": 272,
+          "native_time": 9.033333333333333,
+          "control_turn": 0.012670303323809156,
+          "candidate_turn": 0.012670303323809156,
+          "control_omega_step": 0.17678686443410052,
+          "candidate_omega_step": 0.17678686443410052
+        },
+        {
+          "source_frame": 273,
+          "native_time": 9.066666666666666,
+          "control_turn": 0.01816312134964143,
+          "candidate_turn": 0.01816312134964143,
+          "control_omega_step": 0.16566432342882312,
+          "candidate_omega_step": 0.16566432342882312
+        }
+      ]
+    }
+  },
+  "analysis_source_sha256": "3af06b3fb5ee68f544b34b49684eb2a2a57f37ecaebad8c2f5c3b9e3dd2bf1aa",
+  "original_report_sha256": "64c2bb346ba4d311e8413a70ba75ea949d2217a692ec2479d97bcdd8b38c9098",
+  "details_sha256": "6108a5cbe1ce001faf58254c5e0ba3223aedb96968f69cb6203a8467bcb7ab65"
+}
