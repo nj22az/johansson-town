@@ -1,0 +1,9 @@
+{
+  "loggerPID": 129532,
+  "loggerCwd": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town",
+  "loggerPWD": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town",
+  "loggerArgv": [
+    "/tmp/can-reference-dense-execution-r2/launch.py"
+  ],
+  "scriptSha256": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74"
+}

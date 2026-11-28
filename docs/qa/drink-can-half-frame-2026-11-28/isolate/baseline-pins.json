@@ -1,0 +1,10 @@
+{
+  "files": {
+    "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/workspace/johansson-checks/can-terminal-bias-owner-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+  },
+  "requireDirectBeforeAndAfter": true
+}

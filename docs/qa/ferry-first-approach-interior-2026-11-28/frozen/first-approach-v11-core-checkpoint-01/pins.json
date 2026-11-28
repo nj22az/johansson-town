@@ -1,0 +1,10 @@
+{
+  "surface-first-approach-v11-runtime.mjs": "24a1a995aa578995ebc22035c4be5239f73f03861efb028c67b7450922448fec",
+  "surface-foot-material-first-approach-v11-runtime.mjs": "1303abde62f8b6f8d9d3701e10cb1f635f98afa69ebb2d502da1534bcd5e119d",
+  "animate-first-approach-v11-runtime.mjs": "3300712f446e0cbbfa75203317329563923321c6713a83e15faed46f2e0ec91e",
+  "actors-first-approach-v11-runtime.mjs": "9b5d8f7a85a1395036e7166c52dd91fe5100226aea1e65f54b8871b4e612fef2",
+  "surface-first-approach-body-v11-runtime.mjs": "acb25ecbf94262cfd3426e002855cfc4b5b0bd814b3f867822753bac43907548",
+  "v10-to-v11-core.patch": "46f0d738e141c56e97aa546d2a654f35ae83a3abde74b478c35448568da97a5b",
+  "source-provenance-and-links.json": "f634b6bc8cdc7c459366574b2edc9292e6418dee2038c07299290b0839df7428",
+  "SOURCE-NOTES.md": "7e9102c698e1f6b3c023b1c6ad325465c4396181b3639324dae3e867ae758982"
+}

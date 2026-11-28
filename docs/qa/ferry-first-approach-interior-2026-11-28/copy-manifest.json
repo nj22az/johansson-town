@@ -1,0 +1,433 @@
+{
+  "kind": "Lossless saved-byte curation of one bounded cold-Thuan/static-Minato first-approach pass",
+  "noModelImportReplayForecastTestOrNewTrialByCurator": true,
+  "copies": [
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/FIRST-APPROACH-V11-SAVED-RESULT.md",
+      "archivedInputPath": null,
+      "originalSha256": "b7e888e9fd9b2bcff3028f9230182019c96da17d983468db9313db965f4813b3",
+      "originalBytes": 4238,
+      "storedPath": "analysis/FIRST-APPROACH-V11-SAVED-RESULT.md",
+      "encoding": "exact-copy",
+      "storedSha256": "b7e888e9fd9b2bcff3028f9230182019c96da17d983468db9313db965f4813b3",
+      "storedBytes": 4238
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/audit-first-approach-v11-SAVED-ONLY-01.py",
+      "archivedInputPath": null,
+      "originalSha256": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+      "originalBytes": 19983,
+      "storedPath": "analysis/audit-first-approach-v11-SAVED-ONLY-01.py",
+      "encoding": "exact-copy",
+      "storedSha256": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+      "storedBytes": 19983
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/audit-first-approach-v11-saved.py",
+      "archivedInputPath": null,
+      "originalSha256": "d4095292fd897d52d3a603c3df1c0aaa80be83ed782fe593e403eb0490d1a9dc",
+      "originalBytes": 7882,
+      "storedPath": "analysis/audit-first-approach-v11-saved.py",
+      "encoding": "exact-copy",
+      "storedSha256": "d4095292fd897d52d3a603c3df1c0aaa80be83ed782fe593e403eb0490d1a9dc",
+      "storedBytes": 7882
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-SAVED-ONLY-audit-provenance-01.json",
+      "archivedInputPath": null,
+      "originalSha256": "09ecfa76c5e1dd609e227a34ef283c9f6c5cc1a3e4fc646e012f5f46a02a18eb",
+      "originalBytes": 2335,
+      "storedPath": "analysis/first-approach-v11-SAVED-ONLY-audit-provenance-01.json",
+      "encoding": "exact-copy",
+      "storedSha256": "09ecfa76c5e1dd609e227a34ef283c9f6c5cc1a3e4fc646e012f5f46a02a18eb",
+      "storedBytes": 2335
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-SAVED-ONLY-independent-audit-01.json",
+      "archivedInputPath": null,
+      "originalSha256": "0b11a66c9e28cdbb9d17e62b25de099be72151bc424fed61468e222ccc82c871",
+      "originalBytes": 9415,
+      "storedPath": "analysis/first-approach-v11-SAVED-ONLY-independent-audit-01.json",
+      "encoding": "exact-copy",
+      "storedSha256": "0b11a66c9e28cdbb9d17e62b25de099be72151bc424fed61468e222ccc82c871",
+      "storedBytes": 9415
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-saved-audit.json",
+      "archivedInputPath": null,
+      "originalSha256": "517652acb23e6087d1779ca2218ebb6a21ed4efe95eed3404125fcaa1802002a",
+      "originalBytes": 47970,
+      "storedPath": "analysis/first-approach-v11-saved-audit.json",
+      "encoding": "exact-copy",
+      "storedSha256": "517652acb23e6087d1779ca2218ebb6a21ed4efe95eed3404125fcaa1802002a",
+      "storedBytes": 47970
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach-report.json",
+      "archivedInputPath": null,
+      "originalSha256": "017478c2cc7165ae43c27edf0bc607a638737da070e6e946bb3a43795bef35ad",
+      "originalBytes": 116044255,
+      "storedPath": "evidence/first-approach-report.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "6fabbd581d9cf8ce8b8eec456c75e0d456c1f02485b9fedbc54b8f3ce080bea0",
+      "storedBytes": 11343889
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach.log",
+      "archivedInputPath": null,
+      "originalSha256": "f2b1bdc6cc57bcb1c3f1429cfb69c993aa7d991805c1a49570886799b61e8fa4",
+      "originalBytes": 50191844,
+      "storedPath": "evidence/first-approach.log.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "4d5204681db0672db6a5c39ba3990fbd3b0746d59830a2d172c36006e241b34c",
+      "storedBytes": 8105340
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs-before.json",
+      "archivedInputPath": null,
+      "originalSha256": "cc56d2f4ab78e04a648e2cc1a9ba3a40408ba71684c5e6e4781013cc64b83f0c",
+      "originalBytes": 78877,
+      "storedPath": "evidence/inputs-before.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "8103b10757467d3b947de49d2924ccc6ff118d337373dced9ce11c28137ec9ab",
+      "storedBytes": 23568
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/integrity.json",
+      "archivedInputPath": null,
+      "originalSha256": "b797bb5f6eaea379e9f6f99f950d9e3019fa116535f0d67ab7ba2865603e0a81",
+      "originalBytes": 160205,
+      "storedPath": "evidence/integrity.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "118b4ae7c6cc947d8684c913f9a162650e82dc03e4bf24041e42b23adb16c516",
+      "storedBytes": 47303
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/root-v11-tool-result.json",
+      "archivedInputPath": null,
+      "originalSha256": "44e7a1db8178b4cf1d0ffad7b7619005ac646f5e770a831c9418ff66f248eb37",
+      "originalBytes": 1487,
+      "storedPath": "evidence/root-v11-tool-result.json",
+      "encoding": "exact-copy",
+      "storedSha256": "44e7a1db8178b4cf1d0ffad7b7619005ac646f5e770a831c9418ff66f248eb37",
+      "storedBytes": 1487
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/COMMON-AMPLITUDE-INTERIOR-POLICY-PROPOSAL-V11.md",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/COMMON-AMPLITUDE-INTERIOR-POLICY-PROPOSAL-V11.md",
+      "originalSha256": "e95d472871dbea4cfc1ec423aaf7a611ce43b6b7f1f09834d948bd9e806ff2ba",
+      "originalBytes": 3098,
+      "storedPath": "frozen/COMMON-AMPLITUDE-INTERIOR-POLICY-PROPOSAL-V11.md",
+      "encoding": "exact-copy",
+      "storedSha256": "e95d472871dbea4cfc1ec423aaf7a611ce43b6b7f1f09834d948bd9e806ff2ba",
+      "storedBytes": 3098
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/FIRST-APPROACH-V11-PROTOCOL.md",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/FIRST-APPROACH-V11-PROTOCOL.md",
+      "originalSha256": "e1169e4682475ec098caef62ecf1761074fdaf4a2f2a144b676899d78929d78d",
+      "originalBytes": 4066,
+      "storedPath": "frozen/FIRST-APPROACH-V11-PROTOCOL.md",
+      "encoding": "exact-copy",
+      "storedSha256": "e1169e4682475ec098caef62ecf1761074fdaf4a2f2a144b676899d78929d78d",
+      "storedBytes": 4066
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/actors-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/actors-first-approach-v11-runtime.mjs",
+      "originalSha256": "9b5d8f7a85a1395036e7166c52dd91fe5100226aea1e65f54b8871b4e612fef2",
+      "originalBytes": 23307,
+      "storedPath": "frozen/actors-first-approach-v11-runtime.mjs",
+      "encoding": "exact-copy",
+      "storedSha256": "9b5d8f7a85a1395036e7166c52dd91fe5100226aea1e65f54b8871b4e612fef2",
+      "storedBytes": 23307
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/animate-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/animate-first-approach-v11-runtime.mjs",
+      "originalSha256": "3300712f446e0cbbfa75203317329563923321c6713a83e15faed46f2e0ec91e",
+      "originalBytes": 250096,
+      "storedPath": "frozen/animate-first-approach-v11-runtime.mjs",
+      "encoding": "exact-copy",
+      "storedSha256": "3300712f446e0cbbfa75203317329563923321c6713a83e15faed46f2e0ec91e",
+      "storedBytes": 250096
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/SOURCE-NOTES.md",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/SOURCE-NOTES.md",
+      "originalSha256": "7e9102c698e1f6b3c023b1c6ad325465c4396181b3639324dae3e867ae758982",
+      "originalBytes": 1350,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/SOURCE-NOTES.md",
+      "encoding": "exact-copy",
+      "storedSha256": "7e9102c698e1f6b3c023b1c6ad325465c4396181b3639324dae3e867ae758982",
+      "storedBytes": 1350
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/actors-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/actors-first-approach-v11-runtime.mjs",
+      "originalSha256": "9b5d8f7a85a1395036e7166c52dd91fe5100226aea1e65f54b8871b4e612fef2",
+      "originalBytes": 23307,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/actors-first-approach-v11-runtime.mjs.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "c1e8c28ec428345523cc8db0edc7cc3e4ee8a817c66c01e565b0a5c4aa1ff284",
+      "storedBytes": 7718
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/animate-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/animate-first-approach-v11-runtime.mjs",
+      "originalSha256": "3300712f446e0cbbfa75203317329563923321c6713a83e15faed46f2e0ec91e",
+      "originalBytes": 250096,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/animate-first-approach-v11-runtime.mjs.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "e1b139c3eafbc1cbea027ce6a315cca5c9390a3c072577431bbc5feeba865a35",
+      "storedBytes": 87573
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/pins.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/pins.json",
+      "originalSha256": "cd803479e7276cc0c0de9624377abeb886a03442e641eb17364450ce3b7d85cb",
+      "originalBytes": 871,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/pins.json",
+      "encoding": "exact-copy",
+      "storedSha256": "cd803479e7276cc0c0de9624377abeb886a03442e641eb17364450ce3b7d85cb",
+      "storedBytes": 871
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/source-provenance-and-links.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/source-provenance-and-links.json",
+      "originalSha256": "f634b6bc8cdc7c459366574b2edc9292e6418dee2038c07299290b0839df7428",
+      "originalBytes": 197532,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/source-provenance-and-links.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "e2d03eb4c966beed53ef1f2beba6653daa4942bfe1c50c22eca46c140c700932",
+      "storedBytes": 25450
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/surface-first-approach-body-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/surface-first-approach-body-v11-runtime.mjs",
+      "originalSha256": "acb25ecbf94262cfd3426e002855cfc4b5b0bd814b3f867822753bac43907548",
+      "originalBytes": 11370,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/surface-first-approach-body-v11-runtime.mjs.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "c5cd21e825265eaac0cc18457df80bd43a04c81481cfc858cf930d74f8cec4fe",
+      "storedBytes": 4229
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/surface-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/surface-first-approach-v11-runtime.mjs",
+      "originalSha256": "24a1a995aa578995ebc22035c4be5239f73f03861efb028c67b7450922448fec",
+      "originalBytes": 30812,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/surface-first-approach-v11-runtime.mjs.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "e4a82d60ad9670f116640d0b11a67073e4d69416cc6d7165344d10ade7ef3f92",
+      "storedBytes": 8580
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/surface-foot-material-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/surface-foot-material-first-approach-v11-runtime.mjs",
+      "originalSha256": "1303abde62f8b6f8d9d3701e10cb1f635f98afa69ebb2d502da1534bcd5e119d",
+      "originalBytes": 62693,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/surface-foot-material-first-approach-v11-runtime.mjs.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "d6eead36433566e72e3260e3f5d9b09cfbd2d4417ba9ca87a605baa109c2b39c",
+      "storedBytes": 17617
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/v10-to-v11-core.patch",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-checkpoint-01/v10-to-v11-core.patch",
+      "originalSha256": "46f0d738e141c56e97aa546d2a654f35ae83a3abde74b478c35448568da97a5b",
+      "originalBytes": 5970,
+      "storedPath": "frozen/first-approach-v11-core-checkpoint-01/v10-to-v11-core.patch.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "700ab7c262dbcf1cd664a407c8f588d3939c6cb0d8c5e57f094c284122ae0044",
+      "storedBytes": 1814
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-pins.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-pins.json",
+      "originalSha256": "137d2f806c2e104359351865f7f2ab626fbbe7c587d60a43bcaa6862f327c204",
+      "originalBytes": 797,
+      "storedPath": "frozen/first-approach-v11-core-pins.json",
+      "encoding": "exact-copy",
+      "storedSha256": "137d2f806c2e104359351865f7f2ab626fbbe7c587d60a43bcaa6862f327c204",
+      "storedBytes": 797
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core-provenance.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core-provenance.json",
+      "originalSha256": "2ef49b1f4dcea246eb402a50f99c83eb72baf1f1912b55a39a6a216431ea05db",
+      "originalBytes": 3116,
+      "storedPath": "frozen/first-approach-v11-core-provenance.json",
+      "encoding": "exact-copy",
+      "storedSha256": "2ef49b1f4dcea246eb402a50f99c83eb72baf1f1912b55a39a6a216431ea05db",
+      "storedBytes": 3116
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-core.patch",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-core.patch",
+      "originalSha256": "46f0d738e141c56e97aa546d2a654f35ae83a3abde74b478c35448568da97a5b",
+      "originalBytes": 5970,
+      "storedPath": "frozen/first-approach-v11-core.patch.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "700ab7c262dbcf1cd664a407c8f588d3939c6cb0d8c5e57f094c284122ae0044",
+      "storedBytes": 1814
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-final-pins.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-final-pins.json",
+      "originalSha256": "925067d0764a5032eeb276a2eb283eeb2ad872206649b820ab05fb177df82d1b",
+      "originalBytes": 1432,
+      "storedPath": "frozen/first-approach-v11-final-pins.json",
+      "encoding": "exact-copy",
+      "storedSha256": "925067d0764a5032eeb276a2eb283eeb2ad872206649b820ab05fb177df82d1b",
+      "storedBytes": 1432
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-graph.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-graph.json",
+      "originalSha256": "93b158d66505f794d479f05325489b285e3b4f8b44952e42d7f46aca824218c6",
+      "originalBytes": 41875,
+      "storedPath": "frozen/first-approach-v11-graph.json.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "7e1a1ce844fe388f59ff5fab55f7697125e0c5d0ee7ffb1f83b0692e9f5d8c26",
+      "storedBytes": 13987
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-guard-audit.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-guard-audit.json",
+      "originalSha256": "434962d9435d123e6e7a60a049dd0cc45f6e42a548ed1e1d848c7d9c638ed1ab",
+      "originalBytes": 3092,
+      "storedPath": "frozen/first-approach-v11-guard-audit.json",
+      "encoding": "exact-copy",
+      "storedSha256": "434962d9435d123e6e7a60a049dd0cc45f6e42a548ed1e1d848c7d9c638ed1ab",
+      "storedBytes": 3092
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-harness-pins.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-harness-pins.json",
+      "originalSha256": "10aba0dddb62f060248c1ba86aff535a3f79037b7f6e3d35a93bdf20c9f78fdd",
+      "originalBytes": 452,
+      "storedPath": "frozen/first-approach-v11-harness-pins.json",
+      "encoding": "exact-copy",
+      "storedSha256": "10aba0dddb62f060248c1ba86aff535a3f79037b7f6e3d35a93bdf20c9f78fdd",
+      "storedBytes": 452
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-harness-provenance.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-harness-provenance.json",
+      "originalSha256": "0ae3b125f4d21a3e7d257c0618d397954a0d71ecd15f1ddc1685ab24c537092f",
+      "originalBytes": 4140,
+      "storedPath": "frozen/first-approach-v11-harness-provenance.json",
+      "encoding": "exact-copy",
+      "storedSha256": "0ae3b125f4d21a3e7d257c0618d397954a0d71ecd15f1ddc1685ab24c537092f",
+      "storedBytes": 4140
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-harness.patch",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-harness.patch",
+      "originalSha256": "6a49032b741a84fb4c3b438463bbd25f8f01a2341dd83c96b35842ab0ed1c028",
+      "originalBytes": 4378,
+      "storedPath": "frozen/first-approach-v11-harness.patch.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "3b86c11ade1b6c3abcd33004d283c4cefd279290bcbf910441051ede32295a63",
+      "storedBytes": 1568
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-source-provenance.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-source-provenance.json",
+      "originalSha256": "2c02112ad7c9aba862a5ca13af8f14dafb9b3008b88d019d6d50adac76cf6895",
+      "originalBytes": 524,
+      "storedPath": "frozen/first-approach-v11-source-provenance.json",
+      "encoding": "exact-copy",
+      "storedSha256": "2c02112ad7c9aba862a5ca13af8f14dafb9b3008b88d019d6d50adac76cf6895",
+      "storedBytes": 524
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/first-approach-v11-static-import-coverage.json",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/first-approach-v11-static-import-coverage.json",
+      "originalSha256": "010b6b3111c9a58d62c44274599b0109591d3006ba1807d0a83ca97fd26ff693",
+      "originalBytes": 981,
+      "storedPath": "frozen/first-approach-v11-static-import-coverage.json",
+      "encoding": "exact-copy",
+      "storedSha256": "010b6b3111c9a58d62c44274599b0109591d3006ba1807d0a83ca97fd26ff693",
+      "storedBytes": 981
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/freeze-first-approach-v11.py",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/freeze-first-approach-v11.py",
+      "originalSha256": "2fc7d711ff982a56bc63f9d4d98618b1f4be01f1449c0e2c27b552e490f0c5b8",
+      "originalBytes": 7368,
+      "storedPath": "frozen/freeze-first-approach-v11.py",
+      "encoding": "exact-copy",
+      "storedSha256": "2fc7d711ff982a56bc63f9d4d98618b1f4be01f1449c0e2c27b552e490f0c5b8",
+      "storedBytes": 7368
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+      "originalSha256": "e1b920dbecd65e00fd5646a35d70b2f9f50da94c9c75f504b94ac73b223084fa",
+      "originalBytes": 86994,
+      "storedPath": "frozen/probe-stationary-to-first-approach-v11.mjs",
+      "encoding": "exact-copy",
+      "storedSha256": "e1b920dbecd65e00fd5646a35d70b2f9f50da94c9c75f504b94ac73b223084fa",
+      "storedBytes": 86994
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/run-first-approach-v11.py",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/run-first-approach-v11.py",
+      "originalSha256": "115d44bb39ffcf78b1a5a1799cf537e8d3d60a464a762de71a8ef7a4bb84a6ff",
+      "originalBytes": 8182,
+      "storedPath": "frozen/run-first-approach-v11.py",
+      "encoding": "exact-copy",
+      "storedSha256": "115d44bb39ffcf78b1a5a1799cf537e8d3d60a464a762de71a8ef7a4bb84a6ff",
+      "storedBytes": 8182
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/surface-first-approach-body-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/surface-first-approach-body-v11-runtime.mjs",
+      "originalSha256": "acb25ecbf94262cfd3426e002855cfc4b5b0bd814b3f867822753bac43907548",
+      "originalBytes": 11370,
+      "storedPath": "frozen/surface-first-approach-body-v11-runtime.mjs",
+      "encoding": "exact-copy",
+      "storedSha256": "acb25ecbf94262cfd3426e002855cfc4b5b0bd814b3f867822753bac43907548",
+      "storedBytes": 11370
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/surface-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/surface-first-approach-v11-runtime.mjs",
+      "originalSha256": "24a1a995aa578995ebc22035c4be5239f73f03861efb028c67b7450922448fec",
+      "originalBytes": 30812,
+      "storedPath": "frozen/surface-first-approach-v11-runtime.mjs",
+      "encoding": "exact-copy",
+      "storedSha256": "24a1a995aa578995ebc22035c4be5239f73f03861efb028c67b7450922448fec",
+      "storedBytes": 30812
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/surface-foot-material-first-approach-v11-runtime.mjs",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/surface-foot-material-first-approach-v11-runtime.mjs",
+      "originalSha256": "1303abde62f8b6f8d9d3701e10cb1f635f98afa69ebb2d502da1534bcd5e119d",
+      "originalBytes": 62693,
+      "storedPath": "frozen/surface-foot-material-first-approach-v11-runtime.mjs",
+      "encoding": "exact-copy",
+      "storedSha256": "1303abde62f8b6f8d9d3701e10cb1f635f98afa69ebb2d502da1534bcd5e119d",
+      "storedBytes": 62693
+    }
+  ],
+  "savedChecks": {
+    "actualRows": 181,
+    "preparationRows": 42,
+    "actualApproachAndTailRows": 139,
+    "actualStoppedTailRows": 42,
+    "violations": 0,
+    "firstFailure": null,
+    "finalReadiness": true,
+    "wholeFerryDone": false,
+    "all516ArchiveCopiesMatchBeforeAndAfter": true,
+    "rawConsoleReportMatchesParsedReport": true
+  },
+  "limits": [
+    "PASS only for this bounded cold Thuan/static Minato L/R first approach plus42 stopped-tail rows.",
+    "No supported turn, gangway traversal, complete ferry lifecycle or all-caller/Town integration proof.",
+    "No unknown pre-cold-entry/global C2, anatomy/skin/visual acceptance or publication."
+  ]
+}

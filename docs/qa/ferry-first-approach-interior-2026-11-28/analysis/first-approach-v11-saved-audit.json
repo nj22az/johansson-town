@@ -1,0 +1,2247 @@
+{
+  "kind": "SAVED ONLY ONE V11 bounded PASS audit; not whole ferry acceptance",
+  "producer": {
+    "path": "/workspace/johansson-onsen-clearance/audit-first-approach-v11-saved.py",
+    "sha256": "d4095292fd897d52d3a603c3df1c0aaa80be83ed782fe593e403eb0490d1a9dc",
+    "noModelImportsOrEvaluation": true
+  },
+  "originalExecution": {
+    "rootSession": 72229,
+    "toolChunks": [
+      "a8aaca",
+      "9bbc28",
+      "c2bece",
+      "6b573c"
+    ],
+    "rootReceipt": "/workspace/johansson-onsen-clearance/root-v11-tool-result.json",
+    "rootReceiptSHA256": "44e7a1db8178b4cf1d0ffad7b7619005ac646f5e770a831c9418ff66f248eb37"
+  },
+  "inputReceipts": {
+    "first-approach-report.json": "017478c2cc7165ae43c27edf0bc607a638737da070e6e946bb3a43795bef35ad",
+    "first-approach.log": "f2b1bdc6cc57bcb1c3f1429cfb69c993aa7d991805c1a49570886799b61e8fa4",
+    "integrity.json": "b797bb5f6eaea379e9f6f99f950d9e3019fa116535f0d67ab7ba2865603e0a81",
+    "inputs-before.json": "cc56d2f4ab78e04a648e2cc1a9ba3a40408ba71684c5e6e4781013cc64b83f0c"
+  },
+  "integrity": {
+    "archiveFilesVerified": 516,
+    "protectedDeclaredInputs": 476,
+    "beforeAfterArchiveEqual": true,
+    "rawConsoleReportEqualsParsedReport": true,
+    "sourceStable": true,
+    "nodeExitCode": 0,
+    "elapsedSeconds": 44.45605278015137
+  },
+  "actual": {
+    "totalRows": 181,
+    "preparation": {
+      "rows": 42,
+      "maximumAdjacentJoint": {
+        "radians": 0.056720311268093696,
+        "frame": 5,
+        "joint": "kneeR"
+      },
+      "maximumHipVelocityStep": {
+        "metres": 0.00041593363480074697,
+        "frame": 4
+      },
+      "minimumDrawnShoeGapM": -1.1102230246251565e-16,
+      "maximumHipDifferenceFromIndependentOrdinaryM": 0.029100410353017137
+    },
+    "movingAndTail": {
+      "rows": 139,
+      "maximumAdjacentJoint": {
+        "radians": 0.07923990037017291,
+        "frame": 81,
+        "joint": "kneeR"
+      },
+      "maximumHipVelocityStep": {
+        "metres": 0.0022884682121376843,
+        "frame": 78
+      },
+      "minimumDrawnShoeGapM": -1.3503087537003466e-14,
+      "maximumHipDifferenceFromIndependentOrdinaryM": 0.07229098353402297
+    },
+    "stoppedTail": {
+      "rows": 42,
+      "maximumAdjacentJoint": {
+        "radians": 0.011663844380594954,
+        "frame": 151,
+        "joint": "footL"
+      },
+      "maximumHipVelocityStep": {
+        "metres": 2.835226347130959e-05,
+        "frame": 172
+      },
+      "minimumDrawnShoeGapM": -7.438494264988549e-15,
+      "maximumHipDifferenceFromIndependentOrdinaryM": 0.07229098353402297
+    },
+    "violations": [],
+    "firstFailure": null,
+    "bothFlightsReached": {
+      "L": true,
+      "R": true,
+      "landings": {
+        "L": {
+          "matrix": [
+            -0.9999999999999999,
+            -3.122502256758253e-17,
+            -2.220446049250313e-16,
+            0,
+            -1.734723475976807e-17,
+            1,
+            5.551115123125783e-17,
+            0,
+            2.636779683484747e-16,
+            2.7755575615628914e-17,
+            -0.9999999999999999,
+            0,
+            0.1894990928273777,
+            0.17764491519519107,
+            -72.9074981295212,
+            1
+          ],
+          "position": [
+            0.1894990928273777,
+            0.17764491519519107,
+            -72.9074981295212
+          ],
+          "localMaterial": [
+            -1.5107679829373666e-09,
+            -0.07964491519518777,
+            0.03482329100370407
+          ],
+          "worldMaterial": [
+            0.1894990943381457,
+            0.09800000000000328,
+            -72.9423214205249
+          ],
+          "initialGap": 3.2751579226442118e-15,
+          "initiallySupporting": true,
+          "mesh": "Shimanchu body",
+          "index": 46711,
+          "floor": "shore"
+        },
+        "R": {
+          "matrix": [
+            -0.9999999999999998,
+            1.0408340855860843e-17,
+            -2.0816681711721685e-16,
+            0,
+            0,
+            1.0000000000000002,
+            2.7755575615628914e-17,
+            0,
+            2.3592239273284576e-16,
+            0,
+            -1.0000000000000004,
+            0,
+            0.4105169807806734,
+            0.17764491519518785,
+            -73.14049306000996,
+            1
+          ],
+          "position": [
+            0.4105169807806734,
+            0.17764491519518785,
+            -73.14049306000996
+          ],
+          "localMaterial": [
+            1.510767955181791e-09,
+            -0.07964491519518781,
+            0.03482329100370407
+          ],
+          "worldMaterial": [
+            0.41051697926990544,
+            0.09800000000000005,
+            -73.17531635101366
+          ],
+          "initialGap": 4.163336342344337e-17,
+          "initiallySupporting": true,
+          "mesh": "Shimanchu body",
+          "index": 51452,
+          "floor": "shore"
+        }
+      },
+      "RLaunchConfirmed": true
+    },
+    "actualQueue": {
+      "tick": 97,
+      "phase": 4.712388980384692,
+      "base": [
+        0.3,
+        0.098,
+        -73.05
+      ],
+      "lastIntervalMeanSpeed": 7.039653979745708e-05
+    },
+    "actualTailRows": 42,
+    "maximumMovingLengthErrorVsReadyM": 5.051514762044462e-15,
+    "minimumMoving15DegreeReachSlackM": 0.0007727187376839195,
+    "maximumActualVsPredictedLocalQuaternionComponentError": 7.033262861000367e-14,
+    "nativeZeroIdentityRows": 181,
+    "nativeZeroIdentityRecords": [
+      {
+        "frame": 0,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 1,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 2,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 3,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 4,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 5,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 6,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 7,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 8,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 9,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 10,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 11,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 12,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 13,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 14,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 15,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 16,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 17,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 18,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 19,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 20,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 21,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 22,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 23,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 24,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 25,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 26,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 27,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 28,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 29,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 30,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 31,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 32,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 33,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 34,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 35,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 36,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 37,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 38,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 39,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 40,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 41,
+        "bitPaths": 61,
+        "exact": true
+      },
+      {
+        "frame": 42,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 43,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 44,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 45,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 46,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 47,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 48,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 49,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 50,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 51,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 52,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 53,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 54,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 55,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 56,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 57,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 58,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 59,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 60,
+        "bitPaths": 42,
+        "exact": true
+      },
+      {
+        "frame": 61,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 62,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 63,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 64,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 65,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 66,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 67,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 68,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 69,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 70,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 71,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 72,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 73,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 74,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 75,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 76,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 77,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 78,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 79,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 80,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 81,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 82,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 83,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 84,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 85,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 86,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 87,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 88,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 89,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 90,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 91,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 92,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 93,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 94,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 95,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 96,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 97,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 98,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 99,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 100,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 101,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 102,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 103,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 104,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 105,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 106,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 107,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 108,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 109,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 110,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 111,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 112,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 113,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 114,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 115,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 116,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 117,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 118,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 119,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 120,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 121,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 122,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 123,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 124,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 125,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 126,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 127,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 128,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 129,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 130,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 131,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 132,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 133,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 134,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 135,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 136,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 137,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 138,
+        "bitPaths": 44,
+        "exact": true
+      },
+      {
+        "frame": 139,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 140,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 141,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 142,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 143,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 144,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 145,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 146,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 147,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 148,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 149,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 150,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 151,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 152,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 153,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 154,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 155,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 156,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 157,
+        "bitPaths": 39,
+        "exact": true
+      },
+      {
+        "frame": 158,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 159,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 160,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 161,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 162,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 163,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 164,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 165,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 166,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 167,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 168,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 169,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 170,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 171,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 172,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 173,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 174,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 175,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 176,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 177,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 178,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 179,
+        "bitPaths": 46,
+        "exact": true
+      },
+      {
+        "frame": 180,
+        "bitPaths": 46,
+        "exact": true
+      }
+    ],
+    "historyZeroIdentityRecords": [
+      {
+        "label": "consume",
+        "storedTicks": [
+          40,
+          41,
+          42
+        ],
+        "observedTicks": [
+          40,
+          41,
+          42
+        ],
+        "bitPaths": 183,
+        "exact": true
+      },
+      {
+        "label": "installed history",
+        "storedTicks": [
+          40,
+          41,
+          42
+        ],
+        "observedTicks": [
+          40,
+          41,
+          42
+        ],
+        "bitPaths": 183,
+        "exact": true
+      },
+      {
+        "label": "R launch confirmation",
+        "storedTicks": [
+          34,
+          35,
+          36
+        ],
+        "observedTicks": [
+          34,
+          35,
+          36
+        ],
+        "bitPaths": 132,
+        "exact": true
+      },
+      {
+        "label": "R terminal contact",
+        "storedTicks": [
+          95,
+          96,
+          97
+        ],
+        "observedTicks": [
+          95,
+          96,
+          97
+        ],
+        "bitPaths": 132,
+        "exact": true
+      }
+    ],
+    "frozenConfirmations": [
+      {
+        "tick": 36,
+        "stage": "accepted",
+        "sameAmplitudeEntryBudgetClockAndOffsets": true,
+        "futureBodyRows": 140,
+        "remainingFailures": []
+      },
+      {
+        "tick": 97,
+        "stage": "accepted",
+        "sameAmplitudeEntryBudgetClockAndOffsets": true,
+        "futureBodyRows": 140,
+        "remainingFailures": []
+      }
+    ]
+  },
+  "initialPrediction": {
+    "rawNativeBodyRows": 140,
+    "solvedFutureRows": 139,
+    "amplitude": 0.008678546568912312,
+    "interval": {
+      "lower": 0.007850717510278493,
+      "upper": 0.00950637562754613
+    },
+    "budget": {
+      "minimum": 0.026910790460764555,
+      "maximum": 0.050004045722148616,
+      "source": "unchanged planner P40 and P40+(L15-L40), authoring cap not anatomy",
+      "thigh": 0.22311357922909425,
+      "shin": 0.22311357922909425
+    },
+    "effectivePostureMinimumM": 0.04049767009459971,
+    "effectivePostureMaximumM": 0.049176216663514793
+  },
+  "endpoint": {
+    "readyForNextAction": true,
+    "wholeFerryDone": false,
+    "controllerActive": true,
+    "routeRoot": [
+      0.3,
+      0.098,
+      -73.05
+    ],
+    "phase": 4.712388980384692,
+    "nativeMode": "stand",
+    "bodyOffset": 0,
+    "last3ActualRows": [
+      {
+        "source": "actual actor after render-equivalent cache update",
+        "tick": 137,
+        "globalTick": 179,
+        "time": 7.999999999999989,
+        "elapsed": 2.9833333333333334,
+        "nativeTime": 7.999999999999989,
+        "phase": 4.712388980384692,
+        "base": [
+          0.3,
+          0.098,
+          -73.05
+        ],
+        "yawQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "parentMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0.3,
+          0.098,
+          -73.05,
+          1
+        ],
+        "hipCenter": [
+          0.3,
+          0.5748413221268508,
+          -73.05
+        ],
+        "knees": {
+          "L": [
+            0.2025189041733269,
+            0.3511907757837205,
+            -73.04711183952678
+          ],
+          "R": [
+            0.39419862524409904,
+            0.39633733673111937,
+            -73.18156622974094
+          ]
+        },
+        "localLegs": {
+          "L": {
+            "thigh": [
+              0.006514276627656644,
+              2.2888574382052048e-05,
+              0.044730932770623164,
+              0.9989778312503244
+            ],
+            "knee": [
+              0.3255040355243391,
+              8.937619457027868e-09,
+              -0.00022867832175915703,
+              0.9455406234338084
+            ],
+            "foot": [
+              -0.33142563779891837,
+              -0.012083098838387242,
+              -0.03519733787379486,
+              0.9427471520713494
+            ]
+          },
+          "R": {
+            "thigh": [
+              -0.3103492264969016,
+              -0.0019444749434244372,
+              -0.024734772506329807,
+              0.9502987781003559
+            ],
+            "knee": [
+              0.3966102612219551,
+              4.399179186948682e-06,
+              -0.00943685265430928,
+              0.9179385853563845
+            ],
+            "foot": [
+              -0.09192976686043623,
+              0.015274298239369015,
+              0.03816780422498233,
+              0.9949164952391352
+            ]
+          }
+        },
+        "feet": {
+          "L": {
+            "matrix": [
+              -1.0000000000000002,
+              -2.7755575615628914e-17,
+              -2.498001805406602e-16,
+              0,
+              -2.42861286636753e-17,
+              0.9999999999999998,
+              0,
+              0,
+              2.3592239273284576e-16,
+              -1.1102230246251565e-16,
+              -1,
+              0,
+              0.18949909282737767,
+              0.17764491519519093,
+              -72.9074981295212,
+              1
+            ]
+          },
+          "R": {
+            "matrix": [
+              -1,
+              -8.673617379884035e-18,
+              -2.0816681711721685e-16,
+              0,
+              -2.6020852139652106e-18,
+              1,
+              2.7755575615628914e-17,
+              0,
+              2.220446049250313e-16,
+              -2.7755575615628914e-17,
+              -1,
+              0,
+              0.4105169807806733,
+              0.1776449151951889,
+              -73.14049306000996,
+              1
+            ]
+          }
+        },
+        "native": {
+          "version": 1,
+          "current": {
+            "hips": [
+              0,
+              -0.00016590177454965454,
+              -0.014617241756435294
+            ],
+            "thighL": [
+              0.0006980151697600657,
+              0,
+              0.01248843535764755
+            ],
+            "kneeL": [
+              7.816761446380681e-05,
+              0,
+              0
+            ],
+            "footL": [
+              -0.00020940453458022118,
+              0,
+              0
+            ],
+            "thighR": [
+              -0.0006980151697600657,
+              0,
+              0.01248843535764755
+            ],
+            "kneeR": [
+              0.0009323402684085547,
+              0,
+              0
+            ],
+            "footR": [
+              0.00020940453458022118,
+              0,
+              0
+            ]
+          },
+          "baseNow": {
+            "hips": [
+              0,
+              0,
+              -0.01548821572214365
+            ],
+            "thighL": [
+              0,
+              0,
+              0.013275613076984882
+            ],
+            "kneeL": [
+              0,
+              0,
+              0
+            ],
+            "footL": [
+              0,
+              0,
+              0
+            ],
+            "thighR": [
+              0,
+              0,
+              0.013275613076984882
+            ],
+            "kneeR": [
+              0,
+              0,
+              0
+            ],
+            "footR": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fadeFrom": {
+            "hips": [
+              0,
+              -0.14000000059604645,
+              -0.03999999910593033
+            ],
+            "thighL": [
+              0.5890360474586487,
+              0,
+              0
+            ],
+            "kneeL": [
+              0.06580299139022827,
+              0,
+              0
+            ],
+            "footL": [
+              -0.1767107993364334,
+              0,
+              0
+            ],
+            "thighR": [
+              -0.5890360474586487,
+              0,
+              0
+            ],
+            "kneeR": [
+              0.7886172533035278,
+              0,
+              0
+            ],
+            "footR": [
+              0.1767107993364334,
+              0,
+              0
+            ]
+          },
+          "mode": "stand",
+          "fadeT": 1,
+          "cut": false,
+          "stepSize": 0,
+          "stepSizeV": 0,
+          "tic": null,
+          "ticIn": 9.883333333333253,
+          "ticT": 0,
+          "time": 7.999999999999989,
+          "quiet": {
+            "legLift": 1.3160597843676807,
+            "toe": 0,
+            "sway": 0.04,
+            "swagger": 1,
+            "filterRate": 14
+          },
+          "nonQuiet": false
+        },
+        "staticFrames": {
+          "ship": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.0053769198282648,
+            0.9999855226298782,
+            0.00020799954297647688,
+            0,
+            0,
+            -0.00020800254980682023,
+            0.9999999783674695,
+            0,
+            -8.64,
+            -0.5432876010050246,
+            -69.45,
+            1
+          ],
+          "gangway": [
+            0.9260651971242237,
+            -0.3773635442304775,
+            -7.849258110207128e-05,
+            0,
+            0.37736355239380615,
+            0.9260651770910899,
+            0.00019262392228919413,
+            0,
+            0,
+            -0.00020800254980682023,
+            0.9999999783674695,
+            0,
+            -4.501351522951658,
+            1.5796722216091776,
+            -72.69955848923993,
+            1
+          ],
+          "ramp": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.004979979762272597,
+            0.926085209213116,
+            0.37728157267254225,
+            0,
+            0.0020275769792889556,
+            -0.3772761243586859,
+            0.9260985989194036,
+            0,
+            -8.651237762441074,
+            1.5431044974347436,
+            -52.24956565303471,
+            1
+          ],
+          "flap": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.005376919711945053,
+            0.9999855442627216,
+            -6.0137040347463255e-09,
+            0,
+            -1.1184292021046687e-06,
+            5.551115123125783e-17,
+            0.9999999999993745,
+            0,
+            -8.643127454523919,
+            0.03400000000000003,
+            -48.54517125735709,
+            1
+          ]
+        },
+        "stage": "actual first approach"
+      },
+      {
+        "source": "actual actor after render-equivalent cache update",
+        "tick": 138,
+        "globalTick": 180,
+        "time": 8.016666666666657,
+        "elapsed": 3,
+        "nativeTime": 8.016666666666657,
+        "phase": 4.712388980384692,
+        "base": [
+          0.3,
+          0.098,
+          -73.05
+        ],
+        "yawQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "parentMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0.3,
+          0.098,
+          -73.05,
+          1
+        ],
+        "hipCenter": [
+          0.3,
+          0.5748489066362303,
+          -73.05
+        ],
+        "knees": {
+          "L": [
+            0.20251854724773233,
+            0.35117959563072393,
+            -73.04712576908139
+          ],
+          "R": [
+            0.39419917642092006,
+            0.3963423082719865,
+            -73.18153996925666
+          ]
+        },
+        "localLegs": {
+          "L": {
+            "thigh": [
+              0.0064753255485098206,
+              2.695282204564766e-05,
+              0.044847555387959606,
+              0.998972855591337
+            ],
+            "knee": [
+              0.3255773158143228,
+              6.63053471849917e-09,
+              -0.0002142333446753658,
+              0.9455153967711021
+            ],
+            "foot": [
+              -0.3314625665607364,
+              -0.012105961010361835,
+              -0.03520550808283049,
+              0.9427335704628401
+            ]
+          },
+          "R": {
+            "thigh": [
+              -0.31027108700517436,
+              -0.0019744855335049024,
+              -0.024638710456573662,
+              0.9503267269326603
+            ],
+            "knee": [
+              0.39648183519499614,
+              3.4748763236866313e-06,
+              -0.009413047818563738,
+              0.917994307650706
+            ],
+            "foot": [
+              -0.09187120436853728,
+              0.015246434007780871,
+              0.03816285948602735,
+              0.994922521714013
+            ]
+          }
+        },
+        "feet": {
+          "L": {
+            "matrix": [
+              -1,
+              -3.469446951953614e-17,
+              -2.3592239273284576e-16,
+              0,
+              -3.8163916471489756e-17,
+              1,
+              1.1102230246251565e-16,
+              0,
+              2.5673907444456745e-16,
+              1.6653345369377348e-16,
+              -1,
+              0,
+              0.18949909282737756,
+              0.17764491519518885,
+              -72.9074981295212,
+              1
+            ]
+          },
+          "R": {
+            "matrix": [
+              -1,
+              -8.673617379884035e-18,
+              -2.1510571102112408e-16,
+              0,
+              -6.938893903907228e-18,
+              1.0000000000000004,
+              -5.551115123125783e-17,
+              0,
+              2.220446049250313e-16,
+              1.1102230246251565e-16,
+              -1.0000000000000002,
+              0,
+              0.4105169807806732,
+              0.1776449151951901,
+              -73.14049306000996,
+              1
+            ]
+          }
+        },
+        "native": {
+          "version": 1,
+          "current": {
+            "hips": [
+              0,
+              -0.00013137588430262845,
+              -0.014847398375609019
+            ],
+            "thighL": [
+              0.0005527509300777934,
+              0,
+              0.012694167779648657
+            ],
+            "kneeL": [
+              6.190011831932472e-05,
+              0,
+              0
+            ],
+            "footL": [
+              -0.00016582526607768693,
+              0,
+              0
+            ],
+            "thighR": [
+              -0.0005527509300777934,
+              0,
+              0.012694167779648657
+            ],
+            "kneeR": [
+              0.000738310530828369,
+              0,
+              0
+            ],
+            "footR": [
+              0.00016582526607768693,
+              0,
+              0
+            ]
+          },
+          "baseNow": {
+            "hips": [
+              0,
+              0,
+              -0.015723176300525665
+            ],
+            "thighL": [
+              0,
+              0,
+              0.013477008789777756
+            ],
+            "kneeL": [
+              0,
+              0,
+              0
+            ],
+            "footL": [
+              0,
+              0,
+              0
+            ],
+            "thighR": [
+              0,
+              0,
+              0.013477008789777756
+            ],
+            "kneeR": [
+              0,
+              0,
+              0
+            ],
+            "footR": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fadeFrom": {
+            "hips": [
+              0,
+              -0.14000000059604645,
+              -0.03999999910593033
+            ],
+            "thighL": [
+              0.5890360474586487,
+              0,
+              0
+            ],
+            "kneeL": [
+              0.06580299139022827,
+              0,
+              0
+            ],
+            "footL": [
+              -0.1767107993364334,
+              0,
+              0
+            ],
+            "thighR": [
+              -0.5890360474586487,
+              0,
+              0
+            ],
+            "kneeR": [
+              0.7886172533035278,
+              0,
+              0
+            ],
+            "footR": [
+              0.1767107993364334,
+              0,
+              0
+            ]
+          },
+          "mode": "stand",
+          "fadeT": 1,
+          "cut": false,
+          "stepSize": 0,
+          "stepSizeV": 0,
+          "tic": null,
+          "ticIn": 9.883333333333253,
+          "ticT": 0,
+          "time": 8.016666666666657,
+          "quiet": {
+            "legLift": 1.3160597843676807,
+            "toe": 0,
+            "sway": 0.04,
+            "swagger": 1,
+            "filterRate": 14
+          },
+          "nonQuiet": false
+        },
+        "staticFrames": {
+          "ship": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.0053769198282648,
+            0.9999855226298782,
+            0.00020799954297647688,
+            0,
+            0,
+            -0.00020800254980682023,
+            0.9999999783674695,
+            0,
+            -8.64,
+            -0.5432876010050246,
+            -69.45,
+            1
+          ],
+          "gangway": [
+            0.9260651971242237,
+            -0.3773635442304775,
+            -7.849258110207128e-05,
+            0,
+            0.37736355239380615,
+            0.9260651770910899,
+            0.00019262392228919413,
+            0,
+            0,
+            -0.00020800254980682023,
+            0.9999999783674695,
+            0,
+            -4.501351522951658,
+            1.5796722216091776,
+            -72.69955848923993,
+            1
+          ],
+          "ramp": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.004979979762272597,
+            0.926085209213116,
+            0.37728157267254225,
+            0,
+            0.0020275769792889556,
+            -0.3772761243586859,
+            0.9260985989194036,
+            0,
+            -8.651237762441074,
+            1.5431044974347436,
+            -52.24956565303471,
+            1
+          ],
+          "flap": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.005376919711945053,
+            0.9999855442627216,
+            -6.0137040347463255e-09,
+            0,
+            -1.1184292021046687e-06,
+            5.551115123125783e-17,
+            0.9999999999993745,
+            0,
+            -8.643127454523919,
+            0.03400000000000003,
+            -48.54517125735709,
+            1
+          ]
+        },
+        "stage": "actual first approach"
+      },
+      {
+        "source": "actual actor after render-equivalent cache update",
+        "tick": 139,
+        "globalTick": 181,
+        "time": 8.033333333333324,
+        "elapsed": 3.0166666666666666,
+        "nativeTime": 8.033333333333324,
+        "phase": 4.712388980384692,
+        "base": [
+          0.3,
+          0.098,
+          -73.05
+        ],
+        "yawQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "parentMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0.3,
+          0.098,
+          -73.05,
+          1
+        ],
+        "hipCenter": [
+          0.3,
+          0.5748500365830993,
+          -73.05
+        ],
+        "knees": {
+          "L": [
+            0.20251791213158615,
+            0.3511618192464519,
+            -73.04714791859662
+          ],
+          "R": [
+            0.3941995547174411,
+            0.3963460490828796,
+            -73.18152018371278
+          ]
+        },
+        "localLegs": {
+          "L": {
+            "thigh": [
+              0.006419542962585561,
+              3.0151802260339094e-05,
+              0.044965166660448315,
+              0.9989679285874092
+            ],
+            "knee": [
+              0.32568911435858316,
+              4.955904206113693e-09,
+              -0.00020220728475871252,
+              0.9454768954874228
+            ],
+            "foot": [
+              -0.33152188561048274,
+              -0.01212638948893584,
+              -0.03521274294270701,
+              0.9427121791796707
+            ]
+          },
+          "R": {
+            "thigh": [
+              -0.3102118018356533,
+              -0.002004743238436716,
+              -0.024539879447544457,
+              0.9503485746414971
+            ],
+            "knee": [
+              0.39638483889942216,
+              2.746020817562169e-06,
+              -0.009393558075013776,
+              0.9180363939135692
+            ],
+            "foot": [
+              -0.09182715489099581,
+              0.015223511646974918,
+              0.03815904168465121,
+              0.9949270856979765
+            ]
+          }
+        },
+        "feet": {
+          "L": {
+            "matrix": [
+              -0.9999999999999999,
+              -1.3877787807814457e-17,
+              -2.498001805406602e-16,
+              0,
+              -2.0816681711721685e-17,
+              0.9999999999999998,
+              0,
+              0,
+              2.3592239273284576e-16,
+              -5.551115123125783e-17,
+              -0.9999999999999999,
+              0,
+              0.18949909282737798,
+              0.17764491519519487,
+              -72.9074981295212,
+              1
+            ]
+          },
+          "R": {
+            "matrix": [
+              -0.9999999999999999,
+              1.8214596497756474e-17,
+              -2.220446049250313e-16,
+              0,
+              -2.949029909160572e-17,
+              1,
+              2.7755575615628914e-17,
+              0,
+              2.1510571102112408e-16,
+              2.7755575615628914e-17,
+              -1,
+              0,
+              0.41051698078067334,
+              0.17764491519518877,
+              -73.14049306000996,
+              1
+            ]
+          }
+        },
+        "native": {
+          "version": 1,
+          "current": {
+            "hips": [
+              0,
+              -0.00010403519204751964,
+              -0.015078370835482698
+            ],
+            "thighL": [
+              0.0004377176943115565,
+              0,
+              0.012898839853397095
+            ],
+            "kneeL": [
+              4.901805785208552e-05,
+              0,
+              0
+            ],
+            "footL": [
+              -0.00013131529804194094,
+              0,
+              0
+            ],
+            "thighR": [
+              -0.0004377176943115565,
+              0,
+              0.012898839853397095
+            ],
+            "kneeR": [
+              0.0005846604060795562,
+              0,
+              0
+            ],
+            "footR": [
+              0.00013131529804194094,
+              0,
+              0
+            ]
+          },
+          "baseNow": {
+            "hips": [
+              0,
+              0,
+              -0.01595725305378437
+            ],
+            "thighL": [
+              0,
+              0,
+              0.013677646405994892
+            ],
+            "kneeL": [
+              0,
+              0,
+              0
+            ],
+            "footL": [
+              0,
+              0,
+              0
+            ],
+            "thighR": [
+              0,
+              0,
+              0.013677646405994892
+            ],
+            "kneeR": [
+              0,
+              0,
+              0
+            ],
+            "footR": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fadeFrom": {
+            "hips": [
+              0,
+              -0.14000000059604645,
+              -0.03999999910593033
+            ],
+            "thighL": [
+              0.5890360474586487,
+              0,
+              0
+            ],
+            "kneeL": [
+              0.06580299139022827,
+              0,
+              0
+            ],
+            "footL": [
+              -0.1767107993364334,
+              0,
+              0
+            ],
+            "thighR": [
+              -0.5890360474586487,
+              0,
+              0
+            ],
+            "kneeR": [
+              0.7886172533035278,
+              0,
+              0
+            ],
+            "footR": [
+              0.1767107993364334,
+              0,
+              0
+            ]
+          },
+          "mode": "stand",
+          "fadeT": 1,
+          "cut": false,
+          "stepSize": 0,
+          "stepSizeV": 0,
+          "tic": null,
+          "ticIn": 9.883333333333253,
+          "ticT": 0,
+          "time": 8.033333333333324,
+          "quiet": {
+            "legLift": 1.3160597843676807,
+            "toe": 0,
+            "sway": 0.04,
+            "swagger": 1,
+            "filterRate": 14
+          },
+          "nonQuiet": false
+        },
+        "staticFrames": {
+          "ship": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.0053769198282648,
+            0.9999855226298782,
+            0.00020799954297647688,
+            0,
+            0,
+            -0.00020800254980682023,
+            0.9999999783674695,
+            0,
+            -8.64,
+            -0.5432876010050246,
+            -69.45,
+            1
+          ],
+          "gangway": [
+            0.9260651971242237,
+            -0.3773635442304775,
+            -7.849258110207128e-05,
+            0,
+            0.37736355239380615,
+            0.9260651770910899,
+            0.00019262392228919413,
+            0,
+            0,
+            -0.00020800254980682023,
+            0.9999999783674695,
+            0,
+            -4.501351522951658,
+            1.5796722216091776,
+            -72.69955848923993,
+            1
+          ],
+          "ramp": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.004979979762272597,
+            0.926085209213116,
+            0.37728157267254225,
+            0,
+            0.0020275769792889556,
+            -0.3772761243586859,
+            0.9260985989194036,
+            0,
+            -8.651237762441074,
+            1.5431044974347436,
+            -52.24956565303471,
+            1
+          ],
+          "flap": [
+            0.9999855442620961,
+            0.005376919711948418,
+            1.1184130343859281e-06,
+            0,
+            -0.005376919711945053,
+            0.9999855442627216,
+            -6.0137040347463255e-09,
+            0,
+            -1.1184292021046687e-06,
+            5.551115123125783e-17,
+            0.9999999999993745,
+            0,
+            -8.643127454523919,
+            0.03400000000000003,
+            -48.54517125735709,
+            1
+          ]
+        },
+        "stage": "actual first approach"
+      }
+    ]
+  },
+  "scopeLimits": [
+    "pre-entry velocity/acceleration or C2",
+    "turn or gangway crossing",
+    "whole-ferry completion",
+    "original prefix acceptance",
+    "anatomy/skin",
+    "visual quality",
+    "other bodies/ports",
+    "real Town fixed-tick integration",
+    "whole ferry fix"
+  ]
+}

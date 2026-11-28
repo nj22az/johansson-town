@@ -1,0 +1,22 @@
+{
+  "status": "SOURCE_ONLY_R2_READOUT_ISOLATE_FROZEN_PENDING_EXECUTION_REVIEW",
+  "files": {
+    "/workspace/johansson-checks/can-reference-dense-export-r2/preflight.json": "55870d009e3ba91b86ac91bb33c85039e7e98901b71b43b9aa4e00b444ea4e5c",
+    "/workspace/johansson-checks/can-reference-dense-export-r2/baseline-pins.json": "ae2499e19470f14ca638c2770b6b2d67d95d9d1efada4652130c839961770ff5",
+    "/tmp/prepare-can-reference-dense-export-r2.py": "a839113c6e6d7695007105be776f2747a9bc9086407d1d7265a98d1a9a5e36f8",
+    "/tmp/can-reference-hidden-ring-readout-source-r2/drink-can.py": "a4449a341272f92380ba22ff27b98335b523a8547e181e1671f583a9d3f190e9",
+    "/tmp/can-reference-hidden-ring-readout-source-r2/readout-only.diff": "1d93203b2209dacf56029f68602a6e2cb8a580f38fa8ee72575e373ca88c971a",
+    "/tmp/can-reference-hidden-ring-readout-source-r2/source-pins.json": "929bc9bb395a192ee3432826f528d3f5b127daeb3789cccec926e69c503ab577"
+  },
+  "counts": {
+    "candidateSourceRecords": 1023,
+    "protectedOriginalRecords": 3096,
+    "privateDependencies": 168,
+    "actualBaselineFiles": 5
+  },
+  "baseMotion": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+  "baseVerify": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+  "newGenerator": "a4449a341272f92380ba22ff27b98335b523a8547e181e1671f583a9d3f190e9",
+  "fidelityTest": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+  "noModelHelperSampleTestExecution": true
+}

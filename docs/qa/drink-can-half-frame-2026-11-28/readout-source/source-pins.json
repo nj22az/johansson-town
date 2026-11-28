@@ -1,0 +1,10 @@
+{
+  "status": "NEW_EXTERNAL_READOUT_SOURCE_ONLY_UNRUN",
+  "oldGenerator": "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tools/blender/drink-can.py",
+  "oldGeneratorSha256": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172",
+  "newGeneratorSha256": "a4449a341272f92380ba22ff27b98335b523a8547e181e1671f583a9d3f190e9",
+  "diffSha256": "1d93203b2209dacf56029f68602a6e2cb8a580f38fa8ee72575e373ca88c971a",
+  "policyProposal": "/tmp/can-reference-hidden-ring-readout-proposal-r1/review-seal.json",
+  "policyProposalSha256": "726453dc2ffdcdb6e782c4d5e202c55f7b74b9bcee91c313ff9a7f30f6361119",
+  "onlyRingVerificationReadoutChanged": true
+}

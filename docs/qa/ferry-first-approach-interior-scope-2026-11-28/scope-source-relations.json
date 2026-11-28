@@ -1,0 +1,85 @@
+{
+  "kind": "Text/source identities, not a newly executed geometry fixture",
+  "currentAndTakeRelations": [
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/boot.js",
+      "currentSourceSha256": "f097abffa16123a6ea358a323930ac5ad7aae1b88cd1d1b79454d8a6dfc29a6a",
+      "storedPath": "source/src/boot.js",
+      "declaredOriginalV11Input": false,
+      "archivedInputPath": null,
+      "currentMatchesArchivedTake": null,
+      "scope": "Post-take current boot text; not executed by the V11 Node take"
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/build.js",
+      "currentSourceSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "storedPath": "source/src/avatars/build.js.gz",
+      "declaredOriginalV11Input": true,
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/nj22az.github.io/johansson-town/src/avatars/build.js",
+      "currentMatchesArchivedTake": true,
+      "scope": "Original take dependency and matching current text"
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar.js",
+      "currentSourceSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "storedPath": "source/src/avatars/pixar.js",
+      "declaredOriginalV11Input": true,
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/nj22az.github.io/johansson-town/src/avatars/pixar.js",
+      "currentMatchesArchivedTake": true,
+      "scope": "Original take dependency and matching current text"
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/actors.js",
+      "currentSourceSha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "storedPath": "source/src/avatars/actors.js",
+      "declaredOriginalV11Input": true,
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/nj22az.github.io/johansson-town/src/avatars/actors.js",
+      "currentMatchesArchivedTake": true,
+      "scope": "Original take dependency and matching current text"
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/cast.js",
+      "currentSourceSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "storedPath": "source/src/avatars/cast.js",
+      "declaredOriginalV11Input": true,
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/nj22az.github.io/johansson-town/src/avatars/cast.js",
+      "currentMatchesArchivedTake": true,
+      "scope": "Original take dependency and matching current text"
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/recipe.js",
+      "currentSourceSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "storedPath": "source/src/avatars/recipe.js",
+      "declaredOriginalV11Input": true,
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/nj22az.github.io/johansson-town/src/avatars/recipe.js",
+      "currentMatchesArchivedTake": true,
+      "scope": "Original take dependency and matching current text"
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/eyes3d.js",
+      "currentSourceSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "storedPath": "source/src/avatars/eyes3d.js",
+      "declaredOriginalV11Input": true,
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/nj22az.github.io/johansson-town/src/avatars/eyes3d.js",
+      "currentMatchesArchivedTake": true,
+      "scope": "Original take dependency and matching current text"
+    }
+  ],
+  "archivedTakeConstructorAliases": [
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/actors-first-approach-v11-runtime.mjs",
+      "sha256": "9b5d8f7a85a1395036e7166c52dd91fe5100226aea1e65f54b8871b4e612fef2",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/actors-first-approach-v11-runtime.mjs",
+      "unchangedOriginalBundleLocation": "../ferry-first-approach-interior-2026-11-28/frozen/actors-first-approach-v11-runtime.mjs"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+      "sha256": "e1b920dbecd65e00fd5646a35d70b2f9f50da94c9c75f504b94ac73b223084fa",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+      "unchangedOriginalBundleLocation": "../ferry-first-approach-interior-2026-11-28/frozen/probe-stationary-to-first-approach-v11.mjs"
+    }
+  ],
+  "currentDefault": "Generated cartoon body family; Pixar preload is an explicit nonempty/nonzero boot opt-in",
+  "exactNodeScope": "Explicit recipeFor(Thuan), createAvatarJohansson buildAvatar defaults, no Pixar preload/provision",
+  "noModelAssetDecodeRenderOrReplay": true
+}

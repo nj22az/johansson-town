@@ -1784,3 +1784,102 @@ saved gate full dense motion equal to failed-r1 after ONLY generator-SHA restora
 to the declared inactive hidden hold. Source/execution gates are pending; no second native run, Action read, actor test
 or official audit. No can motion is promoted. Town/main product945 unchanged; WIP147baae unmerged, no publication/new
 creature/stage5 implementation/opengame audit.
+
+### 17:42 UTC · dense native sign seam confirmed; V11 default cartoon scope clarified
+
+Local commits873962e/d7fd611 preserve failed V10/dense-r1 QA and update the active handover cursor. V11 saved-only
+audit517652ac…/producer d4095292… (retained BEFORE actual saved-file execution c123f3) and independent0b11a66c…/
+producer637fe50e… corroborate181 actual native/zero-bit rows, actual K/N histories, frozen140-row readmissions and516
+archived inputs. QA `docs/qa/ferry-first-approach-interior-2026-11-28/`:46files/20,343,484B, manifest
+43729de56832356ff3401429cb6a2734ea5ccfb051784edb6d42e7ec18cc7459. Root read full README/collector and checked45
+checksums/ALL41 exact original raw/decoded copies/30 archive counterparts/10 prior aliases plus V10 manifest, no mismatch.
+This QA is not committed yet; a separate geometry-scope supplement is pending. Original frozen bundle stays immutable.
+
+IMPORTANT SOURCE CORRECTION: a stale pixar.js comment first led to an incorrect inference that the Node cartoon model
+differed from default live Thuan. Current boot.js5–11/23–25 implements the owner's25Nov decision: DEFAULT online World
+is ALL CARTOON; Pixar preloads only with explicit nonempty/nonzero ?pixar. Root read boot/build/pixar and corrected the
+user-facing wording. V11's generated cartoon Thuan matches the DEFAULT body FAMILY; genuine runtime/all-caller
+integration remains unproved. Opt-in Pixar is separate. Corrected external scope note V11-GEOMETRY-SCOPE-ADDENDUM-V02.md
+9e17b676… supersedes the prior mistaken inference without changing the original numeric take. Do not resurrect a false
+default-body mismatch or silently load Pixar into the saved-pose fixture.
+
+Root/peer read visual SOURCE plan70f14c12…: instantiate exact cartoon geometry, apply181 actual recorded root/bone locals
+and wrapper matrices, normal render transform pass only, reject1e-9 projection mismatch; actual ground/PortShed/ferry
+geometry, no pad/cutaway/native/animator/update0/solver/replay. Unrecorded face/morph/nonbone and ferry decorative state
+must be declared constructor-default/unavailable. Source pack selector/harness are being prepared; no pack/render has
+run. Frame0 must mean first actual report row/tick1, not invented t0. Four-advance/final-align shuffle remains only an
+unselected source recommendation; its saved cadence lower bound would be about7.896s over five full halfcycles. No turn
+implementation/trial yet. Root read full23KB fixed-tick bridge proposal f6811590… and source pins27a1de50…; optional lease
+binds actual avatar/animator generation, one post-final-carry update, no render duplicate, fences AI/conversation/facing/
+separation, defers hide/reparent/identity/cancel/release. Separate body-identity addendum5f03fcb8… extends rest/bind/skin/
+sole/asset identity. These are architecture only, not installed APIs or all-caller acceptance.
+
+Can R2 readout source a4449a34… was reviewed with25-pin execution seal fa7aa43a…,1,023 source/3,096 protected/168deps/
+five actual47fd baselines and literal+strict dependency link exact. ONE normal native ran via reviewed logger from actual
+R2Town cwd, session53107/chunks60be40,26d816,CLOSED0, nativePID129558,17:29:36.167371→17:29:59.794406UTC. Status9266894c…,
+before4,500/after4,498 checks PASS. New M90338b1d…323,618B, Vc423d86f…170,958B, blenddc01d6f5…, GLBbd387a77…,
+kit exact15aec183…. Actual root tool receipt saved in `/tmp/can-reference-dense-execution-r2/`.
+
+Strict unchanged postcheck session22579/chunks8699bf,dca463 CLOSED0, receipte038bdb9…,163 checks, exact full M266/Vcca
+projection PASS (ALL old numeric lexemes), kit exact, GLB only two UUID JSON strings and remaining JSON/BIN exact.
+Its NEW-half diagnostics exposed a blocking native lip miss456.766208mm at313/raw5.21667; original integer max6.909624mm.
+The candidate was HELD before any actor suite or official audit. The following two commands were explicitly data-only
+causal gates, never physical acceptance: full-dense delta session63791/chunks849d45,4cbf8a CLOSED0, receipt061f5a98…,
+1,308 checks, full dense M equals failed-r1 after ONLY actual generator-SHA restoration; all635 changed verification rows
+are individually checked inactive hidden-ring holds, all visible halves exact. Then ONE Action-only stored read,
+session73866/chunks25e289,84c884 CLOSED0, receipt164eee60…,87 checks, all12 complete394-key right-arm curves exact versus
+old native. No native Scene/model/pose/FCurve evaluation/update/save/bake/export/render occurred in this read. Four actual
+root tool receipts are retained; no tests/audit/visual or motion promotion followed these identity results.
+
+Root directly read stored WXYZ: elbowR157[-.68305206,-.41748732,-.51424366,-.30773079]→158[.68721110,.41481620,
+.51350522,.30328414], raw dot−.9999781362268223. Saved normalized dot−.9999776247637433 and physical shortest endpoint
+turn.013379183742rad contrast with ACTUAL half exported elbow jump3.030427rad; shoulder/hand remain smooth. Offline
+rounded-reference FK independently reproduces native rim within.067206mm and456.771mm lip miss. This proves a genuine
+deform pose across inherited antipodal stored quaternion keys, not a can-object cache-only artifact. First saved collector
+failed on V's non-array metadata and is retained; corrected collector-only saved diagnosis in a fresh folder CLOSED0,
+receiptb7fcb7d1…/actual standalone producer9c35f041… (tool5bd960). No Blender/curve/pose resample was used for diagnosis.
+
+Root read full SOURCE proposal7dc96318…/20-pin seal ae06de75… and authorized ONE NEW EXTERNAL R3 source family ONLY:
+after set_game_local, before key insertion, align ACTUAL stored quaternion per each of10UPPER bones by negating the whole
+vector only for negative previous-stored dot. No normalization/canonical-w forcing/control/keytime/filter/cue/solver/
+runtime change. First/dot0 sign policy explicit; invalid arithmetic refuses. Keep unchanged strict old M266/Vcca integer
+lexeme projection. The new family intentionally corrects bad half poses, so supersedes only NEW full-dense/Action identity
+with stronger explicit per-key±old deterministic sign-policy, unchanged other64Actioncurves, dense scalar identity and
+recorded handles. Actual Object driver state is NOT measured by Action-only loading; require driver CONSTRUCTION source
+unchanged and disclose that scope. Old R1/R2 evidence/policies remain immutable. Fresh R3 I/O setup24505 CLOSED0:
+generator9bf4ee6e…, preflight4533c5b8…,1,023 source/4,155 protected/168 deps/six47fd actual-baseline pins. Root read the
+exact14-line generator insertion. Final execution/scalar/104Action source gates are pending; NO R3 model/helper/export/
+test/audit has run. R2 HELD QA curation is pending separately, excluding new R3 proposal. Town/main product945 remains
+unchanged; WIP147baae unmerged; no publication, queued creature, stage5 implementation or opengame audit.
+
+### 17:48 UTC · pose selection closed; scope and held-half QA independently verified
+
+Root/peer read104-line selector2da6971d…/protocola972e83c… and exact actualHistory schema; peer independently checked
+all516 archived inputs/181 lineages. ONE `python /workspace/johansson-onsen-clearance/prepare-v11-saved-pose-pack.py`
+ran, session41843/chunks58a0f4,3621df,CLOSED0. Pure selection only, no geometry/model/native/pose evaluation. Pack
+`v11-saved-pose-render-inputs-01/poses.json` SHA129b25a460edc1db42e8bcf2180e34e51caab35599ad6673b16af62c0fe922c0,
+1,280,182B/181 records/28 bones. Root independently verified all181 selected-record hashes, first frame0/tick1/elapsed1/60,
+last elapsed3.0166666667. Sheet extrema are149(body-height difference),81(joint),78(hip velocity-step); endpoints remain
+source-declared. Actual root selector tool receipt is saved externally. Renderer/source graph/scene adapters/camera/
+skin-bind/projection checks are still being authored and need review before any GPU/model load. PortShed's public
+constructor builds a Fujita animator; a source-pinned static geometry-only prefix adapter is proposed instead, with the
+unrecorded other-actor omission declared. Actual outer-pier deck is town.js380–385, top.098; use exact pier mass/copings/
+fittings source, never a diagnostic pad. No render or next-turn implementation/trial has run.
+
+Root read full V11 scope supplement README/collector and verified16 checksums/ALL11 exact original raw/decoded copies,
+15 raw source/optional-asset pins/two exact archived constructor aliases/six current-vs-take source matches/all45 original
+V11 checksums plus original README/manifest. Supplement `docs/qa/ferry-first-approach-interior-scope-2026-11-28/`:
+17files/259,971B, manifesteca960c725fd40428d4a1ea1f08d8d86959baf08d5bb268d4c63064a0dba26c1. V02 is authoritative;
+default cartoon family match is clear and the earlier erroneous default-Pixar inference is retained only as history.
+
+Root read full R2 HELD QA README/collector and verified46checksums/ALL42 exact raw/decoded artifacts/75 watched original
+inputs/six sibling helper-test aliases/seven external pins, no mismatch. `docs/qa/drink-can-half-frame-2026-11-28/`:
+47files/2,870,779B, manifest8a33cb2e05f0bd5f75839095f504e3dfd62881531f0505643e81ffd7da1c41fc. All four actual root
+receipts and explicit held456.766mm/no-tests-no-audit scope remain; R3 materials are excluded. All three new QA bundles
+are ready for local archival commit; none promotes product motion or publishes.
+
+Root read full R3 scalar-identity source50b329fb… and14-line generator insertion; independent source review clears both.
+Logger/strict old M266+Vcca checker remain exact copies. New native-float32/all104Action comparator is receiving its final
+explicit norm-bit/dot-order checks before execution seal. Fresh R3 source-only layout remains frozen/unexecuted. Do not
+launch model/export/helper until root reads final comparator/protocol/seal. Town/main source945 and WIP147baae remain
+unchanged; full ferry/can/beer/Tama/stage5 work is still active, not declared complete.

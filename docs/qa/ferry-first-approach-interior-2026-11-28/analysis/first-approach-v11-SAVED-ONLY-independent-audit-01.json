@@ -1,0 +1,290 @@
+{
+  "kind": "SAVED-ONLY independently reproduced V11 integrity/result audit",
+  "producer": {
+    "path": "/workspace/johansson-onsen-clearance/audit-first-approach-v11-SAVED-ONLY-01.py",
+    "SHA256Before": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+    "expectedSHA256SuppliedBeforeExecution": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+    "SHA256After": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f"
+  },
+  "scope": "Saved arrays and receipts only; no model import, FK, sampler, forecast, replay or trial. One incidental prior live-harness locator read was not an input to this producer or any calculation.",
+  "integrity": {
+    "inputs": 516,
+    "protectedDeclared": 476,
+    "beforeEqualsInputsBeforeEqualsAfter": true,
+    "archiveFiles": 516,
+    "exactArchivePathSet": true,
+    "allArchiveHashesMatch": true,
+    "changed": [],
+    "exitCode": 0,
+    "elapsedSeconds": 44.45605278015137,
+    "savedGuardSourceStabilityRecorded": true
+  },
+  "rawAndReceipt": {
+    "rawJSONCount": 1,
+    "canonicalParsedBytesExactlyEqual": true,
+    "canonicalSHA256": "77c946e103c8b495acfc11daac4f1f4dcc2290cb1e4279d216fcc67e1cd8b64b",
+    "rootReceiptMatchesReport": true,
+    "rootReceiptCommand": "python /workspace/johansson-onsen-clearance/run-first-approach-v11.py",
+    "rootReceiptFinalToolExitCode": 0
+  },
+  "actualScope": {
+    "rows": 181,
+    "preparation": 42,
+    "movingPlusTail": 139,
+    "positiveTravelRows": 97,
+    "actualStoppedTailRows": 42,
+    "ticksExactly1Through139": true,
+    "globalFramesExactly0Through180": true,
+    "partialOrExceptionRows": 0,
+    "violations": 0,
+    "firstFailure": null,
+    "accepted": true,
+    "finalReadiness": true,
+    "wholeFerryDone": false,
+    "controllerActive": true
+  },
+  "nativeZeroEvidence": {
+    "rows": 181,
+    "actualReferenceForecastZeroPathBitsMatchAll181": true,
+    "witnessUnavailableCount": 0,
+    "actualHistoryWitnessLabels": [
+      "consume",
+      "installed history",
+      "R launch confirmation",
+      "R terminal contact"
+    ],
+    "storedAndIndependentHistoryZeroBitsMatch": true,
+    "eventTopology": [
+      {
+        "event": "after-consume-before-first-actor-update",
+        "tick": 0,
+        "topology": {
+          "initialWholePrediction": {
+            "length": 140,
+            "own0": false,
+            "slot0Kind": "hole"
+          },
+          "ownUndefinedAuditKeys": [
+            "actualRHistoryAttempt",
+            "actualTerminalContactAttempt",
+            "actualTerminalConfirmation"
+          ]
+        }
+      },
+      {
+        "event": "after-ACTUAL-R-history-confirmation",
+        "tick": 36,
+        "topology": {
+          "initialWholePrediction": {
+            "length": 140,
+            "own0": false,
+            "slot0Kind": "hole"
+          },
+          "ownUndefinedAuditKeys": [
+            "actualTerminalContactAttempt",
+            "actualTerminalConfirmation"
+          ]
+        }
+      },
+      {
+        "event": "after-ACTUAL-R-terminal-contact",
+        "tick": 97,
+        "topology": {
+          "initialWholePrediction": {
+            "length": 140,
+            "own0": false,
+            "slot0Kind": "hole"
+          },
+          "ownUndefinedAuditKeys": []
+        }
+      }
+    ],
+    "note": "Zero signs come from retained float64-bit string witnesses, not numeric JSON fields. Frozen entry equality below is JSON-value equality plus the recorded successful live guards."
+  },
+  "actualContacts": {
+    "K": 36,
+    "N": 97,
+    "LLaunchTicks": [
+      1
+    ],
+    "RLaunchTicks": [
+      37
+    ],
+    "LTerminalTicks": [
+      36
+    ],
+    "RTerminalTicks": [
+      97
+    ],
+    "LFreeRows": 35,
+    "RFreeRows": 60,
+    "prepLEarnedTick": 21,
+    "prepLEarnedNativeTimeMatchesActual21": true,
+    "KConfirmationStage": "accepted",
+    "NConfirmationStage": "accepted",
+    "KActual3History": {
+      "threeRowsAndExactTickTimePhaseNativeJSONValues": true,
+      "ticks": [
+        34,
+        35,
+        36
+      ],
+      "maximumRecordedErrors": {
+        "base": 0.0,
+        "parentMatrix": 0.0,
+        "hip": 0.0,
+        "feet": 0.0,
+        "localQuaternionsUpToSign": 0.0,
+        "knees": 0.0,
+        "frames": 0.0
+      }
+    },
+    "NActual3History": {
+      "threeRowsAndExactTickTimePhaseNativeJSONValues": true,
+      "ticks": [
+        95,
+        96,
+        97
+      ],
+      "maximumRecordedErrors": {
+        "base": 0.0,
+        "parentMatrix": 0.0,
+        "hip": 0.0,
+        "feet": 0.0,
+        "localQuaternionsUpToSign": 0.0,
+        "knees": 0.0,
+        "frames": 0.0
+      }
+    },
+    "RActualTerminalMatrixMatchesIndependentEarnedFrameM": 0.0,
+    "originalRHeldThroughActualKFrameError": 1.4210854715202004e-14,
+    "originalRHeldThroughActualKMaterialErrorM": 1.8433484771800353e-14,
+    "earnedLHeldFromActualKFrameError": 1.6764367671839864e-14,
+    "earnedRTailMatrixError": 1.4210854715202004e-14,
+    "earnedRTailMaterialErrorM": 1.4415514927584273e-14,
+    "tailAllStopped": true,
+    "tailFramesHeld": 42,
+    "lastMovingIntervalMeanSpeed": 7.039653979745708e-05,
+    "noLLaunchAtPositiveTerminalMean": true
+  },
+  "frozenBody": {
+    "A": 0.008678546568912312,
+    "interval": {
+      "lower": 0.007850717510278493,
+      "upper": 0.00950637562754613
+    },
+    "exactMidpointFromSavedInterval": true,
+    "strictInterior": true,
+    "budget": {
+      "minimum": 0.026910790460764555,
+      "maximum": 0.050004045722148616,
+      "source": "unchanged planner P40 and P40+(L15-L40), authoring cap not anatomy",
+      "thigh": 0.22311357922909425,
+      "shin": 0.22311357922909425
+    },
+    "effectivePostureRange": [
+      0.04049767009459971,
+      0.049176216663514793
+    ],
+    "initialDomainFailures": 0,
+    "initialStrictFailures": 0,
+    "sameAmplitude": true,
+    "sameEntryJSONValues": true,
+    "sameBudget": true,
+    "sameAll140E_B_OffsetsAndEffectivePosture": true,
+    "sameClockRows": true,
+    "sameControllerClock": true,
+    "allRoutePhaseTimingUnchanged": true,
+    "remainingRechecksAccepted": true,
+    "remainingFailureCounts": [
+      0,
+      0
+    ],
+    "rawNativeBodyRows": [
+      140,
+      140,
+      140
+    ],
+    "remainingPredictedSolvedRows": [
+      103,
+      42
+    ]
+  },
+  "actualMetrics": {
+    "preparation": {
+      "rows": 42,
+      "maximumAdjacentJointRadians": {
+        "value": 0.056720311268093696,
+        "frame": 5,
+        "tick": 6,
+        "joint": "kneeR"
+      },
+      "maximumHipVelocityStepM": {
+        "value": 0.00041593363480074697,
+        "frame": 4,
+        "tick": 5
+      },
+      "minimumFiniteShoeGapM": -1.1102230246251565e-16,
+      "maximumLowestSupportingShoeGapM": 8.326672684688674e-17,
+      "maximumAnatomicalLengthErrorM": 3.885780586188048e-16,
+      "maximumActualKneeFlexRadiansFromSavedPoints": 0.7263186627885169,
+      "legScalesExactlyUnit": true
+    },
+    "movingAndTail": {
+      "rows": 139,
+      "maximumAdjacentJointRadians": {
+        "value": 0.07923990037017291,
+        "frame": 81,
+        "tick": 40,
+        "joint": "kneeR"
+      },
+      "maximumHipVelocityStepM": {
+        "value": 0.0022884682121376843,
+        "frame": 78,
+        "tick": 37
+      },
+      "minimumFiniteShoeGapM": -1.3503087537003466e-14,
+      "maximumLowestSupportingShoeGapM": 1.1782241848834474e-14,
+      "maximumAnatomicalLengthErrorM": 5.023759186428833e-15,
+      "maximumActualKneeFlexRadiansFromSavedPoints": 1.1730163805619054,
+      "legScalesExactlyUnit": true
+    },
+    "minimumFullOwner15DegreeReserveSlackM": 0.0007727187376839195,
+    "maximumMeasuredPhaseIntegrationError": 0.0,
+    "maximumMeasuredRootSelfDistanceErrorM": 0.0,
+    "actualWantedEqualsActualPelvisEveryMovingRow": true,
+    "playerYawUnchangedAll181": true
+  },
+  "reportReferences": {
+    "successfulMovingContactsWithoutHeavyTopBodyAction": 139,
+    "omittedAuditReferenceCount": 433,
+    "allOmittedReferencesResolveToStoredFullAudits": true,
+    "events": [
+      {
+        "event": "after-consume-before-first-actor-update",
+        "tick": 0
+      },
+      {
+        "event": "after-ACTUAL-R-history-confirmation",
+        "tick": 36
+      },
+      {
+        "event": "after-ACTUAL-R-terminal-contact",
+        "tick": 97
+      }
+    ]
+  },
+  "limits": [
+    "This is the retained Thuan/Town straight stationary-to-queue shore approach only.",
+    "No gangway crossing, turn, other character/port, next-owner/cancel lifecycle or Town fixed-tick/render integration claim.",
+    "No visual/skin/anatomical appearance or global C2 acceptance."
+  ],
+  "auditChecksAllTrue": true,
+  "savedOutputSHA256": {
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/integrity.json": "b797bb5f6eaea379e9f6f99f950d9e3019fa116535f0d67ab7ba2865603e0a81",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs-before.json": "cc56d2f4ab78e04a648e2cc1a9ba3a40408ba71684c5e6e4781013cc64b83f0c",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach.log": "f2b1bdc6cc57bcb1c3f1429cfb69c993aa7d991805c1a49570886799b61e8fa4",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach-report.json": "017478c2cc7165ae43c27edf0bc607a638737da070e6e946bb3a43795bef35ad",
+    "/workspace/johansson-onsen-clearance/root-v11-tool-result.json": "44e7a1db8178b4cf1d0ffad7b7619005ac646f5e770a831c9418ff66f248eb37"
+  }
+}

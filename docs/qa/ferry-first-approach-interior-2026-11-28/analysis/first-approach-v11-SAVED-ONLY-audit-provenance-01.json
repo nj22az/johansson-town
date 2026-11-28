@@ -1,0 +1,26 @@
+{
+  "kind": "Retained saved-only audit execution provenance",
+  "producer": "/workspace/johansson-onsen-clearance/audit-first-approach-v11-SAVED-ONLY-01.py",
+  "producerSHA256Before": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+  "producerSHA256After": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+  "expectedSHA256Argument": "637fe50ee81f12ac4ef89ff3ea56c1b58e2e19175f9b17ac38c35ff84f96f08f",
+  "audit": "/workspace/johansson-onsen-clearance/first-approach-v11-SAVED-ONLY-independent-audit-01.json",
+  "auditSHA256": "0b11a66c9e28cdbb9d17e62b25de099be72151bc424fed61468e222ccc82c871",
+  "savedInputsBefore": {
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/integrity.json": "b797bb5f6eaea379e9f6f99f950d9e3019fa116535f0d67ab7ba2865603e0a81",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs-before.json": "cc56d2f4ab78e04a648e2cc1a9ba3a40408ba71684c5e6e4781013cc64b83f0c",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach.log": "f2b1bdc6cc57bcb1c3f1429cfb69c993aa7d991805c1a49570886799b61e8fa4",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach-report.json": "017478c2cc7165ae43c27edf0bc607a638737da070e6e946bb3a43795bef35ad",
+    "/workspace/johansson-onsen-clearance/root-v11-tool-result.json": "44e7a1db8178b4cf1d0ffad7b7619005ac646f5e770a831c9418ff66f248eb37"
+  },
+  "savedInputsAfter": {
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/integrity.json": "b797bb5f6eaea379e9f6f99f950d9e3019fa116535f0d67ab7ba2865603e0a81",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs-before.json": "cc56d2f4ab78e04a648e2cc1a9ba3a40408ba71684c5e6e4781013cc64b83f0c",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach.log": "f2b1bdc6cc57bcb1c3f1429cfb69c993aa7d991805c1a49570886799b61e8fa4",
+    "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/first-approach-report.json": "017478c2cc7165ae43c27edf0bc607a638737da070e6e946bb3a43795bef35ad",
+    "/workspace/johansson-onsen-clearance/root-v11-tool-result.json": "44e7a1db8178b4cf1d0ffad7b7619005ac646f5e770a831c9418ff66f248eb37"
+  },
+  "allSavedInputsUnchanged": true,
+  "archiveFilesVerified": 516,
+  "noModelOrForecastExecution": true
+}

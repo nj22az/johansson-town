@@ -1,0 +1,92 @@
+{
+  "kind": "V11 harness SOURCE-ONLY exact strict-interior midpoint authoring-policy revision",
+  "baseline": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v10.mjs",
+  "baselineSHA256": "3967967dfa84b726689fcdf47b358d7a19f80a41cf9dd8a5f26fb55c1207b19a",
+  "baselineHeldExact": true,
+  "candidate": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+  "candidateSHA256": "e1b920dbecd65e00fd5646a35d70b2f9f50da94c9c75f504b94ac73b223084fa",
+  "patch": "/workspace/johansson-onsen-clearance/first-approach-v11-harness.patch",
+  "patchSHA256": "6a49032b741a84fb4c3b438463bbd25f8f01a2341dd83c96b35842ab0ed1c028",
+  "intentionalPolicyAssertionRevision": {
+    "oldLogicalCheck": "sameFiniteNumber(audit.singleAmplitude,audit.interval.lower,'single least common amplitude only; no retry/scan')",
+    "newLogicalCheck": "sameFiniteNumber(audit.singleAmplitude,lo+(hi-lo)/2,'single exact common-interval midpoint only; no fallback/search')",
+    "meaning": "Replace A===lo endpoint policy with exact Number expression A===lo+(hi-lo)/2. Require finite0<=lo<hi, finite strict lo<A<hi; keep old full-interval membership and all full-row authoring-budget/physical checks. No fallback, increment, scan or numerical candidate execution."
+  },
+  "additiveAssertions": [
+    "assert.ok(Number.isFinite(lo)&&Number.isFinite(hi)&&lo>=0&&lo<hi,'single finite nonempty strict common interval')",
+    "assert.ok(Number.isFinite(audit.singleAmplitude)&&lo<audit.singleAmplitude&&audit.singleAmplitude<hi,'chosen midpoint is finite and strictly interior')",
+    "assert.ok(Number.isFinite(audit.budget.minimum)&&Number.isFinite(audit.budget.maximum)&&audit.budget.minimum<=audit.budget.maximum,'both unchanged finite authoring budget bounds remain declared')"
+  ],
+  "assertionCorpusCaveat": "The logical authoring-policy helper-call assertion is intentionally revised and is not claimed verbatim. All291 existing literal assert.* calls remain text-identical; three finite-domain/interior/budget declarations are additive. Every original physical guard/equality/barrier remains unchanged.",
+  "baselineLiteralAssertOccurrences": 291,
+  "candidateLiteralAssertOccurrences": 294,
+  "all291ExistingLiteralAssertCallsRetained": true,
+  "originalPrefixCharacters": 6334,
+  "originalPrefixExact": true,
+  "originalTenPhysicalGuardCallsEachRemainTwice": true,
+  "physicalCallTextCountsUnchanged": {
+    "nativeSnapshot(": {
+      "v10": 14,
+      "v11": 14
+    },
+    "getWorldPosition(": {
+      "v10": 16,
+      "v11": 16
+    },
+    "getWorldQuaternion(": {
+      "v10": 2,
+      "v11": 2
+    },
+    "getWorldScale(": {
+      "v10": 0,
+      "v11": 0
+    },
+    "updateWorldMatrix(": {
+      "v10": 0,
+      "v11": 0
+    },
+    "updateMatrixWorld(": {
+      "v10": 6,
+      "v11": 6
+    },
+    ".prepare(": {
+      "v10": 0,
+      "v11": 0
+    },
+    ".update(": {
+      "v10": 9,
+      "v11": 9
+    },
+    ".step(": {
+      "v10": 2,
+      "v11": 2
+    }
+  },
+  "unchangedScope": [
+    "controller/native/clock/preparation/plain-copy imports remain v09/v10",
+    "all numerical e/B/body/curve/history formulas except declared A selection policy",
+    "all old strict full-horizon budget/reach checks",
+    "all deep equality and zero/topology witnesses",
+    "success-only compaction and full failure retention",
+    "stop-first-actual-failure barriers and cold one-warm/42prep/consume/approach/tail loops",
+    "no actual-history snap, derivative change, getter or body-pace change"
+  ],
+  "actorForwarding": "actors-first-approach-v10-runtime.mjs -> actors-first-approach-v11-runtime.mjs only",
+  "coreBodySourceReference": {
+    "path": "/workspace/johansson-onsen-clearance/surface-first-approach-body-v11-runtime.mjs",
+    "SHA256": "acb25ecbf94262cfd3426e002855cfc4b5b0bd814b3f867822753bac43907548",
+    "readOnly": true
+  },
+  "syntaxOnly": {
+    "command": "node --check probe-stationary-to-first-approach-v11.mjs",
+    "exitCode": 0
+  },
+  "notExecuted": [
+    "imports/model/native forecast",
+    "copier tests",
+    "numerical candidate test",
+    "replay",
+    "physical trial",
+    "runner"
+  ]
+}

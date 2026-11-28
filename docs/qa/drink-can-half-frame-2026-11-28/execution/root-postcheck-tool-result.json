@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python /tmp/can-reference-dense-execution-r2/postcheck.py",
+  "cwd": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town",
+  "results": [
+    {
+      "chunk_id": "8699bf",
+      "wall_time_seconds": 1.001114607,
+      "session_id": 22579,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "dca463",
+      "wall_time_seconds": 0.000025554,
+      "exit_code": 0,
+      "original_token_count": 69,
+      "output": "{\"status\": \"PASS_EXACT_NATIVE_PROJECTION_AND_DENSE_DIAGNOSTICS_NOT_MOTION_ACCEPTANCE\", \"receipt\": \"/tmp/can-reference-dense-execution-r2/postcheck/completion.json\", \"sha256\": \"e038bdb9299bf2c3e8ee7925115dd289796490d06a641c3cbe3d8f8ba9488edd\", \"checks\": 163, \"error\": null}\n"
+    }
+  ]
+}

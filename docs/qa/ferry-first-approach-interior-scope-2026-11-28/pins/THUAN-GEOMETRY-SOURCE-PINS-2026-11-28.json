@@ -1,0 +1,20 @@
+{
+  "scope": "source/raw-byte hashes only; no GLB decode/import/render; default World cartoon vs opt-in Pixar",
+  "sha256": {
+    "/workspace/nj22az.github.io/johansson-town/src/boot.js": "f097abffa16123a6ea358a323930ac5ad7aae1b88cd1d1b79454d8a6dfc29a6a",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar.js": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/cast.js": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/recipe.js": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/eyes3d.js": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar-skin.js": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar-face.js": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/face-features.js": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359",
+    "/workspace/nj22az.github.io/johansson-town/src/avatars/face-acting.js": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c",
+    "/workspace/nj22az.github.io/johansson-town/vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+    "/workspace/nj22az.github.io/johansson-town/vendor/GLTFLoader.js": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42",
+    "/workspace/nj22az.github.io/johansson-town/src/assets.js": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+    "/workspace/nj22az.github.io/johansson-town/assets/avatars/pixar/thuan.glb": "a547eec1d7053f9e86bcc76980ab20f03c7c6aa676b6c4cebb4fd3e32a1ef16c",
+    "/workspace/nj22az.github.io/johansson-town/assets/avatars/pixar/thuan.json": "09a2e74f6a5decf7df451a73d3b10da6d1cd0a5994a592f5d8990ffece436fca"
+  }
+}

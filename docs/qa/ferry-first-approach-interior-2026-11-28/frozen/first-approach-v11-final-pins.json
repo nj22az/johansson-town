@@ -1,0 +1,15 @@
+{
+  "probe-stationary-to-first-approach-v11.mjs": "e1b920dbecd65e00fd5646a35d70b2f9f50da94c9c75f504b94ac73b223084fa",
+  "run-first-approach-v11.py": "115d44bb39ffcf78b1a5a1799cf537e8d3d60a464a762de71a8ef7a4bb84a6ff",
+  "first-approach-v11-graph.json": "93b158d66505f794d479f05325489b285e3b4f8b44952e42d7f46aca824218c6",
+  "first-approach-v11-core-pins.json": "137d2f806c2e104359351865f7f2ab626fbbe7c587d60a43bcaa6862f327c204",
+  "first-approach-v11-guard-audit.json": "434962d9435d123e6e7a60a049dd0cc45f6e42a548ed1e1d848c7d9c638ed1ab",
+  "first-approach-v11-source-provenance.json": "2c02112ad7c9aba862a5ca13af8f14dafb9b3008b88d019d6d50adac76cf6895",
+  "first-approach-v11-static-import-coverage.json": "010b6b3111c9a58d62c44274599b0109591d3006ba1807d0a83ca97fd26ff693",
+  "FIRST-APPROACH-V11-PROTOCOL.md": "e1169e4682475ec098caef62ecf1761074fdaf4a2f2a144b676899d78929d78d",
+  "freeze-first-approach-v11.py": "2fc7d711ff982a56bc63f9d4d98618b1f4be01f1449c0e2c27b552e490f0c5b8",
+  "first-approach-v11-harness.patch": "6a49032b741a84fb4c3b438463bbd25f8f01a2341dd83c96b35842ab0ed1c028",
+  "first-approach-v11-harness-provenance.json": "0ae3b125f4d21a3e7d257c0618d397954a0d71ecd15f1ddc1685ab24c537092f",
+  "first-approach-v11-harness-pins.json": "10aba0dddb62f060248c1ba86aff535a3f79037b7f6e3d35a93bdf20c9f78fdd",
+  "COMMON-AMPLITUDE-INTERIOR-POLICY-PROPOSAL-V11.md": "e95d472871dbea4cfc1ec423aaf7a611ce43b6b7f1f09834d948bd9e806ff2ba"
+}

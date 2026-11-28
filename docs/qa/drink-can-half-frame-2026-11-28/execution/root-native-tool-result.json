@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 TOWN_CHROMIUM_PATH=/usr/bin/chromium python /tmp/can-reference-dense-execution-r2/launch.py",
+  "cwd": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town",
+  "results": [
+    {
+      "chunk_id": "60be40",
+      "wall_time_seconds": 1.001793159,
+      "session_id": 53107,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "26d816",
+      "wall_time_seconds": 2.821038266,
+      "exit_code": 0,
+      "original_token_count": 150,
+      "output": "{\"status\": \"NORMAL_NATIVE_EXPORT_STARTED\", \"pid\": 129558, \"cwd\": \"/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town\", \"log\": \"/workspace/johansson-checks/can-reference-dense-export-r2/logs/native-export.log\"}\n{\"status\": \"NORMAL_NATIVE_EXPORT_CLOSED_NOT_NUMERIC_ACCEPTANCE\", \"nativePID\": 129558, \"nativeExitCode\": 0, \"statusFile\": \"/workspace/johansson-checks/can-reference-dense-export-r2/logs/native-export.status.json\", \"statusSha256\": \"9266894c0c2bb954adc9ddbd1131f89ac48d5d15508552e82330bfbe09ad5bfa\", \"beforePass\": true, \"afterPass\": true, \"error\": null}\n"
+    }
+  ]
+}

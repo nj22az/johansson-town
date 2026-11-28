@@ -1,0 +1,126 @@
+{
+  "all": {
+    "lip": {
+      "count": 211,
+      "max": {
+        "sample": 313,
+        "t": 5.21667,
+        "errorM": 0.4567662081415393
+      },
+      "meanM": 0.004274724178358795
+    },
+    "ring": {
+      "count": 33,
+      "max": {
+        "sample": 83,
+        "t": 1.38333,
+        "errorM": 0.006620649514964463
+      },
+      "meanM": 0.0030570808277936823
+    },
+    "pocket": {
+      "count": 5,
+      "max": {
+        "sample": 146,
+        "t": 2.43333,
+        "errorM": 0.00779580656507072
+      },
+      "meanM": 0.006210657813434761
+    },
+    "wrists": {
+      "R": {
+        "sample": 0,
+        "t": 0.0,
+        "excessRad": 0
+      },
+      "L": {
+        "sample": 0,
+        "t": 0.0,
+        "excessRad": 0
+      }
+    }
+  },
+  "originalInteger": {
+    "lip": {
+      "count": 107,
+      "max": {
+        "sample": 672,
+        "t": 11.2,
+        "errorM": 0.00690962372347437
+      },
+      "meanM": 0.002135201887730394
+    },
+    "ring": {
+      "count": 17,
+      "max": {
+        "sample": 82,
+        "t": 1.36667,
+        "errorM": 0.006454060737241249
+      },
+      "meanM": 0.0029214780654138756
+    },
+    "pocket": {
+      "count": 3,
+      "max": {
+        "sample": 146,
+        "t": 2.43333,
+        "errorM": 0.00779580656507072
+      },
+      "meanM": 0.0064362321285930295
+    },
+    "wrists": {
+      "R": {
+        "sample": 0,
+        "t": 0.0,
+        "excessRad": 0
+      },
+      "L": {
+        "sample": 0,
+        "t": 0.0,
+        "excessRad": 0
+      }
+    }
+  },
+  "newHalfFrames": {
+    "lip": {
+      "count": 104,
+      "max": {
+        "sample": 313,
+        "t": 5.21667,
+        "errorM": 0.4567662081415393
+      },
+      "meanM": 0.006475963458139939
+    },
+    "ring": {
+      "count": 16,
+      "max": {
+        "sample": 83,
+        "t": 1.38333,
+        "errorM": 0.006620649514964463
+      },
+      "meanM": 0.0032011587628222268
+    },
+    "pocket": {
+      "count": 2,
+      "max": {
+        "sample": 147,
+        "t": 2.45,
+        "errorM": 0.005985591031802972
+      },
+      "meanM": 0.005872296340697358
+    },
+    "wrists": {
+      "R": {
+        "sample": 1,
+        "t": 0.01667,
+        "excessRad": 0
+      },
+      "L": {
+        "sample": 1,
+        "t": 0.01667,
+        "excessRad": 0
+      }
+    }
+  },
+  "scope": "Actual exported native points only. Diagnostics do not replace unchanged runtime contact/anatomy/principle tests."
+}

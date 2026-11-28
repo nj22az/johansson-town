@@ -1,0 +1,47 @@
+{
+  "scope": "Exact sibling QA reuse; unchanged files not duplicated",
+  "files": [
+    {
+      "source": "/tmp/can-reference-dense-execution-r2/launch.py",
+      "siblingFile": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/execution/launch.py",
+      "sha256": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+      "encoding": "exact-copy",
+      "role": "Unchanged r2 execution helper; exact r1 QA file reused"
+    },
+    {
+      "source": "/tmp/can-reference-dense-execution-r2/postcheck.py",
+      "siblingFile": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/execution/postcheck.py",
+      "sha256": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+      "encoding": "exact-copy",
+      "role": "Unchanged r2 execution helper; exact r1 QA file reused"
+    },
+    {
+      "source": "/tmp/can-reference-dense-execution-r2/read-stored-curves.py",
+      "siblingFile": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/execution/read-stored-curves.py",
+      "sha256": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+      "encoding": "exact-copy",
+      "role": "Unchanged r2 execution helper; exact r1 QA file reused"
+    },
+    {
+      "source": "/tmp/can-reference-dense-execution-r2/lexical.py",
+      "siblingFile": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/execution/lexical.py",
+      "sha256": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+      "encoding": "exact-copy",
+      "role": "Unchanged r2 execution helper; exact r1 QA file reused"
+    },
+    {
+      "source": "/tmp/can-reference-dense-execution-r2/lexical-provenance.json",
+      "siblingFile": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/execution/lexical-provenance.json",
+      "sha256": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+      "encoding": "exact-copy",
+      "role": "Unchanged r2 execution helper; exact r1 QA file reused"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town/tests/drink-can.test.mjs",
+      "siblingFile": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/source/fidelity-test-a232fad2.mjs",
+      "sha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+      "encoding": "exact-copy",
+      "role": "Unchanged verification-index test; no suite was run"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "SAVED_CAUSE_CONFIRMED_READOUT_POLICY_PROPOSED_NOT_IMPLEMENTED",
+  "files": {
+    "/tmp/can-reference-hidden-ring-readout-proposal-r1/PROPOSAL.md": "ddb645e1b83bb5e39cf8092f27fedf0b0253a9b65f31fd78a32bbe7d880844e1",
+    "/tmp/can-reference-dense-verify-diagnosis-r1/receipt.json": "a982cc77498adf7fe8010c7d55addee44e8e93e03086289b74ee91329df7619f",
+    "/tmp/can-reference-dense-verify-diagnosis-r1/token-differences.json": "a07271c0d4bd68ba7269ad09ede43a3bb29c95b9f623217ee7c3d6b429c63333",
+    "/tmp/diagnose-dense-verify-even-r1.py": "0e628c98f70e5a8459f906f7a76ec3528bb140b3038ee65abc51fe4847c8d2a2",
+    "/tmp/can-reference-dense-execution-r1/postcheck/completion.json": "7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453",
+    "/tmp/can-dense-even-verify-independent-r1/receipt.json": "4e7b6df0d3d0b59082cbd9dd7d7580a7912bd179cdd8425b7e2e0676b0b8f14e",
+    "/workspace/johansson-checks/can-reference-dense-export-r1/candidate-office/johansson-town/tools/blender/drink-can.py": "eedee5b971efafed717aa3a3d0695d1d5d9c12ee9bc663ed61e308a8667c0172"
+  },
+  "noGeneratorModelParserPostcheckOrTestRerun": true,
+  "failedR1Retained": true
+}

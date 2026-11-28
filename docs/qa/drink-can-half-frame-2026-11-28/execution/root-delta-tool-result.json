@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python /tmp/can-reference-dense-execution-r2/readout-delta-check.py",
+  "cwd": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town",
+  "results": [
+    {
+      "chunk_id": "849d45",
+      "wall_time_seconds": 1.000667025,
+      "session_id": 63791,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "4cbf8a",
+      "wall_time_seconds": 0.000019225,
+      "exit_code": 0,
+      "original_token_count": 70,
+      "output": "{\"status\": \"PASS_FULL_DENSE_IDENTITY_WITH_ONLY_VALIDATED_INACTIVE_RING_READOUT_DELTA\", \"receipt\": \"/tmp/can-reference-dense-execution-r2/readout-delta/completion.json\", \"sha256\": \"061f5a98803d7c5616ad964c126b5cfc89876b188cc4ae95cffd618df5b4e457\", \"checks\": 1308, \"error\": null}\n"
+    }
+  ]
+}

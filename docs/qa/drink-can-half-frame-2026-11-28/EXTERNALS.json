@@ -1,0 +1,47 @@
+{
+  "scope": "Externally retained native/reference files; no large assets duplicated",
+  "files": [
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-dense-export-2026-11-28/manifest.json",
+      "bytes": 33124,
+      "sha256": "1e9026292b1e59029f0b01b9eb8d91f5d92a75b212caf15bfae50dd277a90476",
+      "role": "FAILED r1 evidence retained separately; proposal/source/native/status/projection references reused"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "bd387a773fa2eecbc41292de84611479ff1ea86889af0ab206fc25db714d34c1",
+      "role": "Large r2 GLB; strict postcheck classifies only2 UUID extras, all other JSON/BIN exact"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "role": "Large r2 kit, byte-exact selected kit"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5391077,
+      "sha256": "dc01d6f54e5bac9212fd364d8d3288ec8ec41139c0590adb686ec1cdcc17b23c",
+      "role": "Large r2 blend; Action-only readout done; HELD physical half pose"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388686,
+      "sha256": "5d8c49185270c030924c9ac94e199a6f54341ac5fe9a15318c840d225be86f5d",
+      "role": "Selected reference blend used in Action-only comparison"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 163450,
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "role": "Strict every-even motion target"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-contact-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "role": "Strict every-even verification target"
+    }
+  ]
+}

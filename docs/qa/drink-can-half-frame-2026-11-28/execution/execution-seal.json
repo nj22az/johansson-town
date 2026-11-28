@@ -1,0 +1,43 @@
+{
+  "status": "R2_ADDITIVE_EXECUTION_SOURCES_FROZEN_UNRUN_PENDING_ROOT_REVIEW",
+  "files": {
+    "/tmp/can-reference-dense-execution-r2/shared.py": "38837f085d1a5a88d9d0f2afc9cd4f5b88b1ef2e26979dcaf0689dc4b42e8d15",
+    "/tmp/can-reference-dense-execution-r2/launch.py": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+    "/tmp/can-reference-dense-execution-r2/postcheck.py": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+    "/tmp/can-reference-dense-execution-r2/read-stored-curves.py": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+    "/tmp/can-reference-dense-execution-r2/lexical.py": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+    "/tmp/can-reference-dense-execution-r2/lexical-provenance.json": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+    "/tmp/can-reference-dense-execution-r2/readout-delta-check.py": "ab7197f26d1211cf3b4ca4afd9a41bd14490a478f5a585deeb2c53b47c858d6b",
+    "/tmp/can-reference-dense-execution-r2/shared-routing-only.diff": "9ee172051ad75cc39b1534c68913f23f8600f51c19610957e87bd172fff82848",
+    "/tmp/can-reference-dense-execution-r2/PROTOCOL.md": "87affae7127b90e16bdfe3e8bccefa815431a7067a507cceed1900ef1cb483c8",
+    "/tmp/can-reference-dense-execution-r2/peer-review.json": "2cd0799ef6050ba5b9f54f8d3a59ef994644231e9b0e9c6f4c272699558df0b2",
+    "/workspace/johansson-checks/can-reference-dense-export-r2/preflight.json": "55870d009e3ba91b86ac91bb33c85039e7e98901b71b43b9aa4e00b444ea4e5c",
+    "/workspace/johansson-checks/can-reference-dense-export-r2/baseline-pins.json": "ae2499e19470f14ca638c2770b6b2d67d95d9d1efada4652130c839961770ff5",
+    "/workspace/johansson-checks/can-reference-dense-export-r2/review-seal-r1.json": "a965eeaf3abf6d1cda2b4e5886d5659276a2968110e7e690364a4cce78e850f0",
+    "/tmp/can-reference-hidden-ring-readout-source-r2/drink-can.py": "a4449a341272f92380ba22ff27b98335b523a8547e181e1671f583a9d3f190e9",
+    "/tmp/can-reference-hidden-ring-readout-source-r2/readout-only.diff": "1d93203b2209dacf56029f68602a6e2cb8a580f38fa8ee72575e373ca88c971a",
+    "/tmp/can-reference-hidden-ring-readout-source-r2/source-pins.json": "929bc9bb395a192ee3432826f528d3f5b127daeb3789cccec926e69c503ab577",
+    "/tmp/prepare-can-reference-dense-export-r2.py": "a839113c6e6d7695007105be776f2747a9bc9086407d1d7265a98d1a9a5e36f8",
+    "/tmp/can-reference-dense-execution-r1/shared.py": "9f92a073143eec1fedb407c33f52cb4bd9eaf193ab5cd0d34243d04b8b92b9df",
+    "/tmp/can-reference-dense-execution-r1/launch.py": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+    "/tmp/can-reference-dense-execution-r1/postcheck.py": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+    "/tmp/can-reference-dense-execution-r1/read-stored-curves.py": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+    "/tmp/can-reference-dense-execution-r1/lexical.py": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+    "/tmp/can-reference-dense-execution-r1/lexical-provenance.json": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3",
+    "/tmp/can-reference-dense-execution-r1/execution-seal.json": "f1b18692beb94e8e3fc2b9b2e6ac823d0da5d9680e0782b702b27af765bf2b79",
+    "/tmp/can-reference-dense-execution-r1/postcheck/completion.json": "7f0aea721d0690682fc6c029224a4982547fe7a82133b4ec0a33ae5da8e8b453"
+  },
+  "isolateReviewSealSha256": "a965eeaf3abf6d1cda2b4e5886d5659276a2968110e7e690364a4cce78e850f0",
+  "candidateGeneratorSha256": "a4449a341272f92380ba22ff27b98335b523a8547e181e1671f583a9d3f190e9",
+  "candidateFidelityTestSha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206",
+  "unchangedR1ByteCopies": {
+    "launch.py": "57e5c136fabb804abc634335507722a75da499af6cd51d6504c29fa8349cea74",
+    "postcheck.py": "06c9503b24d696a99a085b99fe1a341890716b02ad1080ca2d01de058c50bdef",
+    "read-stored-curves.py": "902fc16324f3a12ec993d4127873481d0cabaa598d4d17abbbbb0256d3abd188",
+    "lexical.py": "af952f656026ad1293bafabd651ff3ac3c82c5713bbab8f4ab80bf7845d169b1",
+    "lexical-provenance.json": "2c69b773b578db8258a7969c676ecca3f839ae2db09cb549d7ab36774b7f2fe3"
+  },
+  "sharedChanges": "Only BASE/PREFLIGHT_SHA/BASELINES_SHA; exact routing-only diff included.",
+  "newGate": "Unchanged strict M266/Vcca ALL-row projection must pass first; full dense M63 with only actual generator SHA restoration, full V6b except individually validated zero-contact hidden ring hold.",
+  "noHelperModelTestSampleNativeExecution": true
+}

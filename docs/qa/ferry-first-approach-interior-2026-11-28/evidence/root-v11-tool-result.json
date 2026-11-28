@@ -1,0 +1,33 @@
+{
+  "command": "python /workspace/johansson-onsen-clearance/run-first-approach-v11.py",
+  "results": [
+    {
+      "chunk_id": "a8aaca",
+      "wall_time_seconds": 1.000792675,
+      "session_id": 72229,
+      "original_token_count": 51,
+      "output": "{\"started\": \"ONE cold preparation and retained first shore approach v11\", \"inputCount\": 516, \"protectedDeclaredInputs\": 476, \"output\": \"/workspace/johansson-onsen-clearance/first-approach-v11-run-01\"}\n"
+    },
+    {
+      "chunk_id": "9bbc28",
+      "wall_time_seconds": 5.000915177,
+      "session_id": 72229,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "c2bece",
+      "wall_time_seconds": 5.001482196,
+      "session_id": 72229,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "6b573c",
+      "wall_time_seconds": 4.702144078,
+      "exit_code": 0,
+      "original_token_count": 123,
+      "output": "{\"accepted\": true, \"framesRecorded\": 181, \"expectedFrames\": 181, \"violations\": 0, \"firstFailure\": null, \"finalReadiness\": true, \"wholeFerryDone\": false}\n{\"kind\": \"ONE bounded cold prep/whole-body first-approach preflight; movement only if fully admitted\", \"nodeExitCode\": 0, \"executionError\": null, \"elapsedSeconds\": 44.45605278015137, \"inputCount\": 516, \"protectedDeclaredInputs\": 476, \"changed\": [], \"originalFunctionsGuardsAndProtectedSourcesStable\": true, \"wholeFerryAcceptance\": false}\n"
+    }
+  ]
+}

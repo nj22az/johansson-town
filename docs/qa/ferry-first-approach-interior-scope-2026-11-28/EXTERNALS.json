@@ -1,0 +1,121 @@
+{
+  "kind": "Unchanged original evidence plus raw-only source/optional-asset pins",
+  "originalV11Bundle": {
+    "relativePath": "../ferry-first-approach-interior-2026-11-28/",
+    "originalPins": {
+      "copy-manifest.json": "43729de56832356ff3401429cb6a2734ea5ccfb051784edb6d42e7ec18cc7459",
+      "SHA256SUMS": "b6ccde7e39ad9e392b8926cb83a58ede63b50bf0ed19a104c32e82c9d07b0b6b",
+      "README.md": "2a3f0acd3b9a4e3637a662fed0e72592f3ae8e2a2be2b4e4df1ded6859ea6429"
+    },
+    "all45OriginalChecksumEntriesUnchanged": true
+  },
+  "rawSourceAndOptionalAssetReferences": [
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/boot.js",
+      "sha256": "f097abffa16123a6ea358a323930ac5ad7aae1b88cd1d1b79454d8a6dfc29a6a",
+      "bytes": 2315,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/build.js",
+      "sha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "bytes": 226583,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar.js",
+      "sha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "bytes": 33971,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/cast.js",
+      "sha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "bytes": 40106,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/recipe.js",
+      "sha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "bytes": 20049,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/eyes3d.js",
+      "sha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "bytes": 24731,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar-skin.js",
+      "sha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574",
+      "bytes": 6169,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar-face.js",
+      "sha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c",
+      "bytes": 5663,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/face-features.js",
+      "sha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359",
+      "bytes": 24295,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/face-acting.js",
+      "sha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c",
+      "bytes": 20650,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/vendor/three.module.js",
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "bytes": 1314680,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/vendor/GLTFLoader.js",
+      "sha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42",
+      "bytes": 110278,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/assets.js",
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "bytes": 255,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/assets/avatars/pixar/thuan.glb",
+      "sha256": "a547eec1d7053f9e86bcc76980ab20f03c7c6aa676b6c4cebb4fd3e32a1ef16c",
+      "bytes": 1397192,
+      "readAsRawBytesOnly": true
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/assets/avatars/pixar/thuan.json",
+      "sha256": "09a2e74f6a5decf7df451a73d3b10da6d1cd0a5994a592f5d8990ffece436fca",
+      "bytes": 7507,
+      "readAsRawBytesOnly": true
+    }
+  ],
+  "archivedConstructorAliases": [
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/actors-first-approach-v11-runtime.mjs",
+      "sha256": "9b5d8f7a85a1395036e7166c52dd91fe5100226aea1e65f54b8871b4e612fef2",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/actors-first-approach-v11-runtime.mjs",
+      "unchangedOriginalBundleLocation": "../ferry-first-approach-interior-2026-11-28/frozen/actors-first-approach-v11-runtime.mjs"
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+      "sha256": "e1b920dbecd65e00fd5646a35d70b2f9f50da94c9c75f504b94ac73b223084fa",
+      "archivedInputPath": "/workspace/johansson-onsen-clearance/first-approach-v11-run-01/inputs/johansson-onsen-clearance/probe-stationary-to-first-approach-v11.mjs",
+      "unchangedOriginalBundleLocation": "../ferry-first-approach-interior-2026-11-28/frozen/probe-stationary-to-first-approach-v11.mjs"
+    }
+  ],
+  "optionalPixarAssets": "Curator checked raw hashes only; source notes discuss card metadata. No GLB/model geometry loaded or decoded.",
+  "sourceManifestScope": "Fifteen source/asset pins, not a complete future render/runtime transitive closure",
+  "reproductionLimit": "The Node pass bundle remains separate. No runnable avatar/renderer or opt-in proof is created here."
+}

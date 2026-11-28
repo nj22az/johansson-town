@@ -1,0 +1,119 @@
+{
+  "kind": "Additive source-only geometry scope supplement; original V11 evidence unchanged",
+  "noModelImportAssetDecodePoseRenderReplayOrPhysicalRun": true,
+  "authoritativeCorrectedAddendumSha256": "9e17b676ba7a4eb2535db1cfb511c69436cf561738db0c72a2c057c46e8bf0d1",
+  "supersededNoteSha256": "6acb01e76614462d5febf76e2d47274d2d990c64546866cbe7a56ec1dcbc173c",
+  "copies": [
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/THUAN-RUNTIME-GEOMETRY-SOURCE-NOTES.md",
+      "originalSha256": "4658c4062774876d4472941684c154bae409a386a7c1154e1d163d1135f81813",
+      "originalBytes": 3614,
+      "storedPath": "notes/current/THUAN-RUNTIME-GEOMETRY-SOURCE-NOTES.md",
+      "encoding": "exact-copy",
+      "storedSha256": "4658c4062774876d4472941684c154bae409a386a7c1154e1d163d1135f81813",
+      "storedBytes": 3614
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/V11-GEOMETRY-SCOPE-ADDENDUM-V02.md",
+      "originalSha256": "9e17b676ba7a4eb2535db1cfb511c69436cf561738db0c72a2c057c46e8bf0d1",
+      "originalBytes": 2591,
+      "storedPath": "notes/current/V11-GEOMETRY-SCOPE-ADDENDUM-V02.md",
+      "encoding": "exact-copy",
+      "storedSha256": "9e17b676ba7a4eb2535db1cfb511c69436cf561738db0c72a2c057c46e8bf0d1",
+      "storedBytes": 2591
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/V11-GEOMETRY-SCOPE-ADDENDUM.md",
+      "originalSha256": "6acb01e76614462d5febf76e2d47274d2d990c64546866cbe7a56ec1dcbc173c",
+      "originalBytes": 2155,
+      "storedPath": "notes/superseded/V11-GEOMETRY-SCOPE-ADDENDUM.md",
+      "encoding": "exact-copy",
+      "storedSha256": "6acb01e76614462d5febf76e2d47274d2d990c64546866cbe7a56ec1dcbc173c",
+      "storedBytes": 2155
+    },
+    {
+      "originalPath": "/workspace/johansson-onsen-clearance/THUAN-GEOMETRY-SOURCE-PINS-2026-11-28.json",
+      "originalSha256": "3cf2cf5dbf74d90f92112879c3c052d9d0e34c1c6e201623272c8fcab7300b07",
+      "originalBytes": 2248,
+      "storedPath": "pins/THUAN-GEOMETRY-SOURCE-PINS-2026-11-28.json",
+      "encoding": "exact-copy",
+      "storedSha256": "3cf2cf5dbf74d90f92112879c3c052d9d0e34c1c6e201623272c8fcab7300b07",
+      "storedBytes": 2248
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/actors.js",
+      "originalSha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "originalBytes": 20030,
+      "storedPath": "source/src/avatars/actors.js",
+      "encoding": "exact-copy",
+      "storedSha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "storedBytes": 20030
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/build.js",
+      "originalSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "originalBytes": 226583,
+      "storedPath": "source/src/avatars/build.js.gz",
+      "encoding": "gzip-mtime-zero",
+      "storedSha256": "6ad13fbfaf6d3a6d1bb83d2f58b45186d6ad2659804eda586aeca8c5501ca116",
+      "storedBytes": 77286
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/cast.js",
+      "originalSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "originalBytes": 40106,
+      "storedPath": "source/src/avatars/cast.js",
+      "encoding": "exact-copy",
+      "storedSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "storedBytes": 40106
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/eyes3d.js",
+      "originalSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "originalBytes": 24731,
+      "storedPath": "source/src/avatars/eyes3d.js",
+      "encoding": "exact-copy",
+      "storedSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "storedBytes": 24731
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/pixar.js",
+      "originalSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "originalBytes": 33971,
+      "storedPath": "source/src/avatars/pixar.js",
+      "encoding": "exact-copy",
+      "storedSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "storedBytes": 33971
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/avatars/recipe.js",
+      "originalSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "originalBytes": 20049,
+      "storedPath": "source/src/avatars/recipe.js",
+      "encoding": "exact-copy",
+      "storedSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "storedBytes": 20049
+    },
+    {
+      "originalPath": "/workspace/nj22az.github.io/johansson-town/src/boot.js",
+      "originalSha256": "f097abffa16123a6ea358a323930ac5ad7aae1b88cd1d1b79454d8a6dfc29a6a",
+      "originalBytes": 2315,
+      "storedPath": "source/src/boot.js",
+      "encoding": "exact-copy",
+      "storedSha256": "f097abffa16123a6ea358a323930ac5ad7aae1b88cd1d1b79454d8a6dfc29a6a",
+      "storedBytes": 2315
+    }
+  ],
+  "checks": {
+    "unchangedOriginalBundleChecksumEntries": 45,
+    "currentRawSourceAndOptionalAssetHashes": 15,
+    "currentSourceSnapshots": 7,
+    "archivedConstructorAliases": 2
+  },
+  "limits": [
+    "Generated/cartoon Thuan matches the current default World body family.",
+    "Family match is not a genuine runtime/caller/all-character or visual/anatomical acceptance.",
+    "Opt-in Pixar is separate and was not loaded, decoded, posed or rendered.",
+    "Earlier contrary default-Pixar inference is superseded, retained only as history."
+  ]
+}

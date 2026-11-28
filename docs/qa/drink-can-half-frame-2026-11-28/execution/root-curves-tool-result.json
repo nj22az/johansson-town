@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 /usr/bin/blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python /tmp/can-reference-dense-execution-r2/read-stored-curves.py",
+  "cwd": "/workspace/johansson-checks/can-reference-dense-export-r2/candidate-office/johansson-town",
+  "results": [
+    {
+      "chunk_id": "25e289",
+      "wall_time_seconds": 1.000574499,
+      "session_id": 73866,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "84c884",
+      "wall_time_seconds": 0.000022973,
+      "exit_code": 0,
+      "original_token_count": 69,
+      "output": "{\"status\": \"PASS_ALL_TWELVE_STORED_BAKED_CURVES_EXACT\", \"receipt\": \"/tmp/can-reference-dense-execution-r2/stored-curves/completion.json\", \"sha256\": \"164eee6047ab0476be96d417470787b3f1556a94f929d1a370074880751e0097\", \"checks\": 87, \"error\": null}\nBlender 4.3.2\n\nBlender quit\n"
+    }
+  ]
+}
