@@ -1124,3 +1124,49 @@ integrity runner; drafted runner is explicitly UNPINNED_DO_NOT_EXECUTE until fin
 All original54/62 guards, old failures, moving-support/variable-dt/other-body/port/manual/cancellation/anatomy/art gates
 remain. The107degree fixed-foot candidate is still anatomical UNREVIEWED, regardless numeric reach. Original queue,
 source945/DRf, main hold and owner-gated creatures/opengame remain unchanged.
+
+### 13:14 UTC · release-start symptom clears; first05b static run stops at stale skin oracle
+
+All FOUR1f440 candidate validation commands are CLOSED exit0 with final `validation-completion.json` under
+`/workspace/johansson-checks/can-release-key-bake-r1/`: can9/9, handoff11/11, grip4/4, official report complete. Handoff
+42867 and grip69412 closed0; audit67260 closed0. All1021 candidate/native/168deps/test/tool/fixed47fd/live0dd9/73945/14d/
+closed-control5outputs/pole-query4inputs stable. No process/GPU/browser reservation remains. Handoff angular-step max
+.05608910462219844→.0569459768rad stays under unchanged.06; other named maxima match. Reportb2b652ce…3b9f88d retains
+42statuses/8FAILs and0tuple additions/removals versus control; scoped fixed+3/−5 remains.
+
+IMPORTANT: unlike rejected2ff7 pitch pilot,1f440 REPAIRS the targeted Johansson release-start criterion inside each still
+failing ease tuple. Sealed failures3→2, opened2→1. Old hand-start ratios.523/.574 at8.533/opened5.333 disappear from the
+failure lists; candidate opened worstEdge.377 is elbowR, not a new hand ratio. Official payload only stores failures;
+no new passing hand ratio is fabricated and no recorder is rerun for it. Segments45→44/33→32 retained. Remaining
+Johansson: sealed early elbow end.653 at.783 and hand step.651 at6.633; opened SAME raw first-pull hand step.666 at3.433.
+Vy passing ease slightly worsens; Jo/Sverker opened arcs merge5→4, final.432/.438 still pass. Exact comparison is
+`native-runtime-validation/official-audit-comparison.json`. Root SELECTED1f440/ed4 as incremental release fix pending
+full principles/current actor/visual review, NOT accepted/promoted and NOT rejected solely for unchanged tuple counts.
+Outputs frozen, no new R-release bake. Next necessary source/data diagnosis is raw6.633, then early sealed/Vy. Beer is
+preparing ONE passive6.25–6.95 window on unchanged73945, reusing the already closed438-frame raw actor control/RNG/
+sources; oldr1 remains untouched. No new replay/variant/bake authorized yet.
+
+Foot05b core/source/math cleared; final proof a01 adds exact reference private-history and cold/explicit local landing/
+all121stance comparisons. Independent recursive query/hash-stripped import audit found ONE old manifest omission:
+src/people/navmesh.js imported as?snappy=1; its queried layout dependency was already pinned. Original declared-input
+hash receipts remain valid but are NOT exhaustive-transitive-source claims. Old receipts/failures are unchanged.
+Integrity-only a02 adds the physical queried module and recurses; independent BFS229actual modules has0uncovered,
+all literal dynamic targets pinned. Root also checked all245manifest hashes; four-pair source diff and exact3assertion
+additions match. Final runner e749f6993d04770c5f8d1477dd03cbd3ac6581de8e565927accc0ae1c0d98302, graph
+03732401258da50b541a9e1dfcbf749dab102fd6479f67ef48dbda51c2caabf7, entry163b191d…34d8899.
+
+Root ran ONE `run-fixed-stance-v05b-a02.py`, session37509 CLOSED exit1 in2.1383s;259 inputs unchanged/diff stable.
+Result `fixed-stance-v05b-a02-run-01/{integrity.json,fixed-stance.log}`. It stops BEFORE prepareSurface/planner checks:
+independently decoded initial ordinary global sole minimum.2046554673m versus actual floor.098m. Both initial rig/private
+histories already match04 exactly, but the new skin observer has no renderer-equivalent final transform pass. No
+posture fit, reach, basis, physical frame or action was accepted by this failed run; no retry.
+
+Root+peer source diagnosis confirms cache/ordering hazard: Three SkinnedMesh.getVertexPosition/applyBoneTransform
+uses cached bindMatrixInverse; only SkinnedMesh.updateMatrixWorld refreshes attached inverse. Grounder changes rootY
+after world reads, and springs ends root.updateWorldMatrix (does not invoke that override). Harness captured foot
+inverse before later localToWorld/getWorldScale refreshed different branches. Normal renderer calls scene.updateMatrixWorld
+(Three30011). a02 did not log matrices, so exact numerical decomposition is not yet observed. Durable source diagnosis
+`FIXED-STANCE-A02-SKIN-ORACLE-STATIC-DIAGNOSIS.md`. Parent is preparing NEW observer-only fixture stage with the normal
+render-equivalent transform pass, pre/post cache+sole evidence and unchanged local pose/private-history assertions.
+Strict floor.098/reach guards stay; no re-grounding, extra animation frame, source core/posture patch or physical prefix.
+Root/peer review+fresh pins required before ONE amended static proof. All original scope/publication gates remain.
