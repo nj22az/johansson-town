@@ -1,0 +1,70 @@
+--- r1/candidate/src/avatars/drink-can.js
++++ r2/candidate/src/avatars/drink-can.js
+@@ -85,14 +85,33 @@
+ }
+ function sourceReference(sampled){
+  if(!referenceMeta)return null;
+- const world={};
+- const at=name=>{if(world[name])return world[name];const b=referenceMeta.bones[name],q=sampled[name]||new THREE.Quaternion(...b.quaternion),
+-  local=new THREE.Matrix4().compose(new THREE.Vector3(...b.position),q,new THREE.Vector3(...b.scale));
+-  return world[name]=b.parent?new THREE.Matrix4().multiplyMatrices(at(b.parent),local):local;};
+- const chest=at('chest').clone().invert(),head=at('head').clone().invert(),
++ const invalid=label=>{throw new Error('Unrepresentable authored reference FK: '+label);},world={},
++  matrix=(value,label)=>{if(!value.elements.every(Number.isFinite))invalid(label);return value;},
++  vector=(value,label)=>{if(![value.x,value.y,value.z,value.lengthSq()].every(Number.isFinite))invalid(label);return value;},
++  inverse=(value,label)=>{const d=value.determinant();if(!Number.isFinite(d)||d===0)invalid(label+' inverse');return matrix(value.clone().invert(),label+' inverse');};
++ // These are floating-point operation-domain checks, not animation tolerances.
++ // In particular Matrix4.invert silently yields a zero matrix for determinant0.
++ if(!Number.isFinite(referenceMeta.k)||referenceMeta.k<=0||!Number.isFinite(1/referenceMeta.k))invalid('source k reciprocal');
++ const at=name=>{if(world[name])return world[name];const b=referenceMeta.bones[name],q=sampled[name]||new THREE.Quaternion(...b.quaternion);
++  if(![q.x,q.y,q.z,q.w].every(Number.isFinite))invalid(name+' sampled quaternion');
++  const local=matrix(new THREE.Matrix4().compose(new THREE.Vector3(...b.position),q,new THREE.Vector3(...b.scale)),name+' local matrix');
++  return world[name]=matrix(b.parent?new THREE.Matrix4().multiplyMatrices(at(b.parent),local):local,name+' world matrix');};
++ const chest=inverse(at('chest'),'chest'),head=inverse(at('head'),'head'),
+   R=new THREE.Vector3().setFromMatrixPosition(at('handR')),L=new THREE.Vector3().setFromMatrixPosition(at('handL'));
+- return {R:R.clone().applyMatrix4(chest).divideScalar(referenceMeta.k),L:L.applyMatrix4(chest).divideScalar(referenceMeta.k),
++ const reference={R:R.clone().applyMatrix4(chest).divideScalar(referenceMeta.k),L:L.applyMatrix4(chest).divideScalar(referenceMeta.k),
+   mouth:R.applyMatrix4(head).sub(new THREE.Vector3(...referenceMeta.lowerLip)).divideScalar(referenceMeta.k)};
++ for(const name of ['R','L','mouth'])vector(reference[name],name+' produced reference');
++ return reference;
++}
++function referenceForTarget(sampled,k){
++ const reference=sourceReference(sampled);if(!reference)return null;
++ if(!Number.isFinite(k)||k<=0)throw new Error('Invalid target scale for authored reference FK.');
++ // Existing goal/reach operations square vector components. Check that exact
++ // arithmetic domain too, before any avatar/prop/pole-history mutation; no
++ // arbitrary metre limit or quaternion normalization is introduced.
++ for(const name of ['R','L','mouth']){const v=reference[name].clone().multiplyScalar(k);
++  if(![v.x,v.y,v.z,v.lengthSq()].every(Number.isFinite))throw new Error('Unrepresentable scaled authored reference FK: '+name);}
++ return reference;
+ }
+ function reachAt(name,t,reference){return reference?reference[name].clone():pathAt(M.reach[name],t);}
+ function poseAt(avatar,t,w,sampled){
+@@ -249,7 +268,7 @@
+  * make this the same physical rest from which the keyed performance starts. */
+ export function restCan(avatar,prop){
+  const t=prop?.userData?.sealed&&!prop.userData.sealed.off?CAN_PARTS.open[0]:CAN_PARTS.drink[0];
+- const sampled=referenceMeta?samplePose(t):null,reference=sampled?sourceReference(sampled):null;
++ const sampled=referenceMeta?samplePose(t):null,reference=sampled?referenceForTarget(sampled,avatar.measure.k):null;
+  for(const [name,track] of tracks)if(name==='shoulderR'||name==='elbowR'||name==='handR'){
+   if(sampled)avatar.bones[name].quaternion.copy(sampled[name]);else avatar.bones[name].quaternion.fromArray(track.evaluate(t));}
+  avatar.bones.shoulderR.updateWorldMatrix(true,true);
+@@ -264,7 +283,8 @@
+  * onto the ring, where the motion keeps them. Returns the cues (canCues) and how far each contact was put right (`fix`).
+  */
+ export function playCanDrink(avatar,prop,t,w=1,blend=null,under=null){
+- const cues=canCues(t),fix={lip:0,ring:0,pocket:0,R:0,L:0};
++ const cues=canCues(t),fix={lip:0,ring:0,pocket:0,R:0,L:0},sampled=referenceMeta?samplePose(t):null,
++  reference=sampled?referenceForTarget(sampled,avatar.measure.k):null;
+  // (a new play of it, not the next frame: the ways the elbows took last time forgotten, so no play starts from another's)
+  const lastT=played.get(avatar);if(lastT===undefined||Math.abs(t-lastT)>.1)chosen.delete(avatar);played.set(avatar,t);
+  // (blended level by level where the move says how far in and out it is; the hands' level is the contacts' weight)
+@@ -277,7 +297,7 @@
+  // were, crossed in front of it): the arm put there, the hand's turn kept
+  // (while it blends in or out, what the motion's own pose would be put right by, by as much as it is blended: an arm half
+  // way from the animator's pose is not pulled to where the motion's whole pose would have it, its elbow flipped over)
+- const goals={},sampled=referenceMeta?samplePose(t):null,reference=sampled?sourceReference(sampled):null;
++ const goals={};
+  const back=M.reach&&(w<1||lw&&lw[0]<1)?held(avatar):null;poseAt(avatar,t,M.reach?1:lw||w,sampled);
+  if(M.reach){
+   const chest=avatar.bones.chest,k=avatar.measure.k;

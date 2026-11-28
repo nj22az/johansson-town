@@ -1,0 +1,86 @@
+--- selected-base/tools/blender/drink-can.py
++++ reference-fk-r2/tools/blender/drink-can.py
+@@ -42,6 +42,7 @@
+ <out>/drink-can.blend, and with --sheet the contact sheets art/characters/body-kit/review/drink-can-*.jpg.
+ """
+ import argparse
++import hashlib
+ import json
+ import math
+ import subprocess
+@@ -1022,6 +1023,66 @@
+     for side in 'RL':
+         e = game_local('hand' + side).to_euler('ZYX')
+         verify['wrist'][side].append([round(e.x, 4), round(e.y, 4), round(e.z, 4)])
++# Optional source-reference FK metadata. Read the ACTUAL authored armature rest
++# origins in game axes; never reconstruct these offsets from a current recipe or
++# from the separately rounded reach table. game_local already removes each bone's
++# Blender rest orientation. The static game-rest rotations are consequently identity.
++def reference_fk_metadata():
++    def action_curves(action, label, required=False):
++        if action is None:
++            if required:
++                raise ValueError('referenceFK requires an authored action: ' + label)
++            return []
++        if not hasattr(action, 'fcurves'):
++            raise ValueError('referenceFK unsupported action FCurve API: ' + label)
++        return list(action.fcurves)
++
++    parents = {'root': None, 'hips': 'root', 'spine': 'hips', 'chest': 'spine',
++               'neck': 'chest', 'head': 'neck',
++               'shoulderR': 'chest', 'elbowR': 'shoulderR', 'handR': 'elbowR',
++               'shoulderL': 'chest', 'elbowL': 'shoulderL', 'handL': 'elbowL'}
++    # Relative source references cancel a rigid rig-world placement. A scaled rig
++    # would change their metre convention and is explicitly unsupported here.
++    if tuple(rig.matrix_world.to_scale()) != (1.0, 1.0, 1.0):
++        raise ValueError('referenceFK requires unit authored rig-world scale')
++    if not rig.matrix_world.to_3x3().is_orthogonal:
++        raise ValueError('referenceFK does not support authored rig-world shear')
++    ob = rig
++    while ob is not None:
++        anim = ob.animation_data
++        object_curves = action_curves(anim.action if anim else None, ob.name)
++        object_drivers = anim.drivers if anim else []
++        if any(fc.data_path == 'scale' for fc in list(object_curves) + list(object_drivers)):
++            raise ValueError('referenceFK does not support animated rig/ancestor scale: ' + ob.name)
++        ob = ob.parent
++    action = rig.animation_data.action
++    curves = action_curves(action, rig.name, required=True)
++    drivers = rig.animation_data.drivers
++    for n in parents:
++        pb, b = P[n], rig.data.bones[n]
++        parent = b.parent.name if b.parent else None
++        if parent != parents[n]:
++            raise ValueError('referenceFK unsupported authored parent: ' + n)
++        if tuple(pb.location) != (0.0, 0.0, 0.0) or tuple(pb.scale) != (1.0, 1.0, 1.0):
++            raise ValueError('referenceFK requires rotation-only authored bones: ' + n)
++        unsupported = {f'pose.bones["{n}"].location', f'pose.bones["{n}"].scale'}
++        if any(fc.data_path in unsupported for fc in list(curves) + list(drivers)):
++            raise ValueError('referenceFK does not support translation/scale channels: ' + n)
++    origins = {n: B2G(rig.data.bones[n].matrix_local.to_translation()) for n in parents}
++    bones = {}
++    for n, parent in parents.items():
++        offset = [origins[n][j] - origins[parent][j] for j in range(3)] if parent else origins[n]
++        bones[n] = {'parent': parent, 'position': list(offset),
++                    'quaternion': [0, 0, 0, 1], 'scale': [1, 1, 1]}
++    return {'version': 1, 'frame': 'johansson-game-y-up-z-forward', 'units': 'metres',
++            'k': float(M['k']), 'bones': bones, 'lowerLip': list(K['lip']['lower']),
++            'provenance': {'bodyName': args.name,
++                           'generatorSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++                           'kitSha256': hashlib.sha256(kitfile.read_bytes()).hexdigest(),
++                           'restOrigin': 'actual-armature-data-matrix_local-game-axes'}}
++
++
++reference_fk = reference_fk_metadata()
+ # (the body from the waist up, UPPER: the legs and the hips stay as the game stands or seats him, so the one motion is drunk
+ # standing or sitting)
+ motion = {'format': 'johansson-motion', 'version': 2, 'name': 'Opens a can and drinks it', 'fps': FPS, 'by': f'tools/blender/drink-can.py ({args.name})',
+@@ -1034,7 +1095,7 @@
+           'fill': tracks['fill'],
+           'events': [{'t': TIMES['tabOff'], 'name': 'tabOff'}, {'t': TIMES['tabPocketed'], 'name': 'tabPocketed'}],
+           'markers': {'drink': TIMES['drink'], 'drinkEnd': TIMES['drinkEnd'], 'sip': TIMES['sip']},
+-          'props': {'can': {'bone': 'handR', 'socket': 'can', 'made': {'name': args.name, 'k': round(M['k'], 5)}}, 'tab': {'bone': 'handL', 'at': 'hook'}}}
++          'props': {'can': {'bone': 'handR', 'socket': 'can', 'made': {'name': args.name, 'k': round(M['k'], 5), 'referenceFK': reference_fk}}, 'tab': {'bone': 'handL', 'at': 'hook'}}}
+ # (a module, so the game has it without fetching it, and its build bundles it; the points it is checked by beside its test)
+ target = ROOT / 'src/avatars/motions/drink-can.js'
+ target.write_text('// Written by tools/blender/drink-can.py (Blender: the rig, the keys and the bake are there); the game\'s motion format,\n'

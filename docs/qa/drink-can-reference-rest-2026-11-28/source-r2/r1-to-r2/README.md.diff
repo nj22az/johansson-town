@@ -1,0 +1,57 @@
+--- r1/README.md
++++ r2/README.md
+@@ -1,9 +1,42 @@
+-# Reference FK source proposal — PREPARED, UNRUN, NOT PROMOTED
++# Reference FK source proposal r2 — PREPARED, UNRUN, NOT PROMOTED
+ 
+ This is a new external source chain only. No candidate import, parse, numeric trial,
+ runtime replay, generator/bake, test or product write was performed. All existing
+ generated assets remain untouched. Root must review the exact source/diffs and
+ the first rest-offset measurement protocol before authorizing any execution.
++The entire r1 chain is preserved unchanged and unrun. This r2 chain is a new
++source-only response to its review; no r1 evidence or pending status is replaced.
++
++## Narrow r2 corrections
++
++The authored-rest reader now records required-bone location/scale action
++FCurves and DRIVERS separately, including driver type/expression/variables,
++target IDs and available target fields. Rig/ancestor scale action channels and
++drivers are likewise distinct. Stored root/hips rotation channels and raw
++current Blender RNA values are separate from the source-code declaration that
++those game defaults are identity. No current saved value is labelled a proved
++whole-clip default. Modifier types are presence diagnostics, not a full modifier
++parameter reconstruction.
++
++Both the metadata generator and authored reader reject unsupported non-null
++action FCurve APIs; the rig's required action must exist. Neither interprets an
++unknown API as an empty list of channels. Missing animation on a plain ancestor
++is still allowed and reported as actually absent.
++
++Runtime reference preflight now checks finite composed local/world matrices,
++finite nonzero determinants BEFORE Matrix4.invert, finite inverses, a finite
++source-k reciprocal, and finite produced/scaled R/L/mouth vectors and squared
++lengths used by the existing Vector3 goal operations. These are exact arithmetic
++representability checks, not animation tolerances or a new metre bound. They
++introduce no post-SLERP normalization. Preflight precedes the can function's
++bone/prop/pole-history mutation, including played/chosen updates; restCan also
++checks before posing its arm. The FK remains source-only; target k is used only
++for a subsequent operation-domain check, not to construct source references.
++
++This does not prove numerical conditioning or validate arbitrary later target
++world/lip/socket transforms. Real rest/sample/contact/motion gates remain open.
++`r1-to-r2/` provides the narrow review delta; root-level diffs remain complete
++selected-base-to-r2 changes. The first rest-only read remains UNAUTHORIZED.
+ 
+ Bases are the SELECTED generator1f440, selected nativeed4f, incremental runtime7936
+ and frozen normalizer85cc. `originals/` preserves the exact three source files.
+@@ -85,7 +118,9 @@
+ metadata branch is not invoked. Later bit-exact legacy A/B proof is still
+ required; algebra or source similarity is not claimed as an executed proof.
+ Present invalid/incomplete/version-mismatched/nonfinite/cyclic/non-unit-scale or
+-nonidentity-rest data rejects. The complete old R/L/mouth paths remain mandatory
++nonidentity-rest data rejects. Finite-but-unrepresentable reference arithmetic
++also rejects before the can pose is changed. No arbitrary acceptance tolerance
++has been added. The complete old R/L/mouth paths remain mandatory
+ as the backward fallback; no malformed reference is partly mixed with them.
+ 
+ Full-precision Blender reach knots were rounded independently from exported4dp

@@ -1,0 +1,23 @@
+# Stationary unchanged05b preparation baseline — source prepared, unexecuted
+
+Root requested this small baseline FIRST, before a large moving-row implementation. This is a NEW diagnostic, not acceptance or alteration of the original strict prefix. No model/planner import, simulation or baseline execution ran during preparation; only source tools and node --check.
+
+Use the exact original Thuan/Minato setup, deterministic constructors and initial ordinary rig/private history. The source's6334-character original import/oracle/rig prefix is copied verbatim and hashed;10 selected original quiet/contact/length/knee/up/scale/hip guard call bodies/formulas are exact in the audit. All original files and05b core stay unchanged. Fixed60Hz/42updates (0.7s), root position/yaw and unwrapped phase never advance. Real standing native histories continue and are compared exactly with the same-input no-sampler reference each frame.
+
+Before the FIRST sampler update, independently capture actual original rigid shoe world matrices and real material witnesses through correctly staged drawn skin. Classify the original genuinely grounded supports from actual finite-floor gaps, not helper metadata. These immutable references are NEVER recaptured at alpha1 or moved to a fitted steady mark. Every bounded row records original material/world-frame drift, helper claimed-versus-actual material position, actualOwned/mode/blend, true soles, full rig/native state and an untouched ordinary reference's corresponding drift.
+
+Both rigs receive a normal render-equivalent full matrix update before CPU skin reads. The original full prefix already refreshes the current body this way. Refreshing the no-sampler reference too is an EXPLICIT new-fixture ordering delta, required by the demonstrated attached-bind cache semantics; it is not silently inserted into the preserved original prefix, a pose normalization, a re-ground or another animation update.
+
+Record actual world hipY, INDEPENDENT no-sampler hipY, the reported/algebraic native reference and their differences, wanted/loaded limit/applied pelvis/supportY. Do not assume the imposed hip curve equals the actual solve. At full blend additionally measure each actual leg flex and15-degree extension reserve from the real anatomy; the old <153-degree knee check alone is not readiness. This added full-blend condition is strict and does not widen any original guard.
+
+All42 rows run while assert formulas act passively: preserve the FIRST failure snapshot and every later bounded raw row; update the adjacent-frame reference normally even after a failed guard. Final Node assertions fail if ANY recorded original guard/material invariant fails. An unexpected update/oracle exception retains its partial/current snapshot and stops rather than fabricating further states. This is a bounded diagnostic, not a modification to original tests or a way to turn failures into passes.
+
+Original support/material/full-frame invariance uses1e-9 as an observation precision for this physical preparation invariant, not a new global animation bound. Final genuine-readiness diagnostic additionally requires both actual sole contacts, full actual ownership and NO original-reference/guard violation anywhere in the transition. Capsule hold plus blend1 does not earn readiness. Existing standing native targets/anchors must not be called drawn or physically planted when measurements disagree. An original ungrounded foot is logged as such; its metadata cannot exempt drift of the actual supporting foot.
+
+The244-input source graph includes the recursive query/hash-stripped physical navmesh/layout closure. The runner also verifies/protects ALL declared inputs from the successful static05b-a03 and failed full05b runs, archives the union with new source/protocol/audit inputs, checks original copied functions/guard identities before/after, retains exit/stdout and refuses an existing output directory. Protected old receipts are described as declared-input coverage, not retrospectively exhaustive.
+
+Exact command ONLY after root/peer source/pin review:
+
+`python3 /workspace/johansson-onsen-clearance/run-stationary-baseline-v06.py`
+
+A result here proves no moving swing, turn, entry/retirement C2, valid fixed-tick gameplay integration, other resident/player/crew/manual calls, skin/appearance or whole ferry fix. Root noted the realTown avatars currently update per render after fixed movement; no current prototype packet reaches those real actors. This diagnostic does not broaden that bridge. No Town source, generated runtime, branch/publication or test threshold changes are involved.

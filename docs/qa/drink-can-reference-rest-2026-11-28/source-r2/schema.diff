@@ -1,0 +1,59 @@
+--- selected-base/src/avatars/motion.js
++++ reference-fk-r2/src/avatars/motion.js
+@@ -5,6 +5,34 @@
+ const MIXAMO={hips:'Hips',spine:'Spine',chest:'Spine2',neck:'Neck',head:'Head',shoulderL:'LeftArm',elbowL:'LeftForeArm',handL:'LeftHand',shoulderR:'RightArm',elbowR:'RightForeArm',handR:'RightHand',thighL:'LeftUpLeg',kneeL:'LeftLeg',footL:'LeftFoot',thighR:'RightUpLeg',kneeR:'RightLeg',footR:'RightFoot'};
+ const short=name=>name.replace(/^mixamorig\d*[:_]?/i,'');
+ const fail=message=>{throw new Error(message);};
++
++// Optional authored reference rig. Its game-axis rest orientations have already
++// been removed by the official exporter; this version supports rotation-only,
++// identity-rest/unit-scale Johansson bones, with explicit measured translations.
++const REFERENCE_PARENTS=Object.freeze({root:null,hips:'root',spine:'hips',chest:'spine',neck:'chest',head:'neck',
++ shoulderR:'chest',elbowR:'shoulderR',handR:'elbowR',shoulderL:'chest',elbowL:'shoulderL',handL:'elbowL'});
++function referenceFK(value){
++ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),
++  exactKeys=(x,keys)=>object(x)&&Object.keys(x).length===keys.length&&Object.keys(x).every(k=>keys.includes(k)),
++  vector=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite),
++  same=(x,want)=>vector(x,want.length)&&x.every((v,i)=>v===want[i]);
++ if(!exactKeys(value,['version','frame','units','k','bones','lowerLip','provenance'])||value.version!==1||
++    value.frame!=='johansson-game-y-up-z-forward'||value.units!=='metres'||!Number.isFinite(value.k)||value.k<=0||!vector(value.lowerLip,3))fail('Invalid authored reference FK schema/frame/units.');
++ const names=Object.keys(REFERENCE_PARENTS),bones=value.bones;
++ if(!exactKeys(bones,names))fail('Incomplete authored reference FK bones.');
++ for(const name of names){const b=bones[name];
++  if(!exactKeys(b,['parent','position','quaternion','scale'])||!vector(b.position,3)||!same(b.quaternion,[0,0,0,1])||!same(b.scale,[1,1,1]))fail('Unsupported authored reference FK transform: '+name);
++  if(b.parent!==null&&!names.includes(b.parent))fail('Invalid authored reference FK parent: '+name);
++ }
++ const done=new Set(),visiting=new Set();
++ const visit=name=>{if(done.has(name))return;if(visiting.has(name))fail('Cyclic authored reference FK parent graph.');visiting.add(name);const p=bones[name].parent;if(p!==null)visit(p);visiting.delete(name);done.add(name);};
++ names.forEach(visit);
++ for(const name of names)if(bones[name].parent!==REFERENCE_PARENTS[name])fail('Unsupported authored reference FK hierarchy: '+name);
++ const p=value.provenance;
++ if(!exactKeys(p,['bodyName','generatorSha256','kitSha256','restOrigin'])||typeof p.bodyName!=='string'||!p.bodyName.length||
++    typeof p.generatorSha256!=='string'||typeof p.kitSha256!=='string'||!/^[a-f0-9]{64}$/.test(p.generatorSha256)||!/^[a-f0-9]{64}$/.test(p.kitSha256)||p.restOrigin!=='actual-armature-data-matrix_local-game-axes')fail('Invalid authored reference FK provenance.');
++ return JSON.parse(JSON.stringify(value));
++}
+ 
+ /**
+  * A motion file, checked: `johansson-motion` version 1 (the joints' turns over time), or version 2, which adds what a
+@@ -33,13 +61,19 @@
+  // (the frame rate the motion was made at, which the players count samples by: drink-can.js and drink-beer.js widen a contact
+  // over so many of them. Kept: without it every widened contact came out empty, 27 November 2026)
+  const fps=Number.isFinite(value.fps)&&value.fps>0&&value.fps<=240?value.fps:(times.length-1)/times.at(-1);
+- if(value.version===1)return {format:'johansson-motion',version:1,name,fps,times:times.slice(),joints};
++ if(value.version===1){if(value.props?.can?.made&&Object.prototype.hasOwnProperty.call(value.props.can.made,'referenceFK'))fail('Authored reference FK requires motion version 2.');return {format:'johansson-motion',version:1,name,fps,times:times.slice(),joints};}
+  const end=times.at(-1),track=(label,data)=>{if(!Array.isArray(data)||data.length!==times.length||data.some(n=>!Number.isFinite(n)||n<-1e-6||n>1+1e-6))fail('Invalid '+label+' track.');return data.slice();};
+  const group=(key,names)=>{const out={};for(const [n,data] of Object.entries(value[key]||{})){if(!names.includes(n))fail('Unknown '+key+' track: '+n);out[n]=track(n,data);}return out;};
+  const events=(value.events||[]).map(e=>{if(!e||typeof e.name!=='string'||!Number.isFinite(e.t)||e.t<0||e.t>end)fail('Invalid motion event.');return {t:e.t,name:e.name};});
+  const markers={};for(const [n,t] of Object.entries(value.markers||{})){if(!Number.isFinite(t)||t<0||t>end)fail('Invalid motion marker: '+n);markers[n]=t;}
++ const props=value.props&&typeof value.props==='object'?JSON.parse(JSON.stringify(value.props)):{},reach=reachPaths(value.reach,times.length);
++ if(value.props?.can?.made&&Object.prototype.hasOwnProperty.call(value.props.can.made,'referenceFK')){
++  if(!props.can?.made)fail('Invalid authored reference FK container.');
++  props.can.made.referenceFK=referenceFK(value.props.can.made.referenceFK);
++  if(!reach?.R||!reach?.L||!reach?.mouth)fail('Authored reference FK requires complete legacy reach fallback paths.');
++ }
+  return {format:'johansson-motion',version:2,name,fps,times:times.slice(),joints,shapes:group('shapes',['closeR','closeL','hookR','hookL']),face:group('face',['blink','breath','smile','look','kaa','foam','swallow','shrug']),prop:group('prop',['tab']),
+-  contact:group('contact',['lip','ring','mouth','pocket','counter','hold','wipe','lean']),fill:value.fill===undefined?null:track('fill',value.fill),events,markers,reach:reachPaths(value.reach,times.length),props:value.props&&typeof value.props==='object'?JSON.parse(JSON.stringify(value.props)):{}};
++  contact:group('contact',['lip','ring','mouth','pocket','counter','hold','wipe','lean']),fill:value.fill===undefined?null:track('fill',value.fill),events,markers,reach,props};
+ }
+ /** Where each wrist goes (`reach`: R and L, [x, y, z] a sample in the chest's frame, in the body's own size: the game's
+  *  metres over its k), so a body built otherwise puts its hands where the animated body did, for its size; `mouth`, the

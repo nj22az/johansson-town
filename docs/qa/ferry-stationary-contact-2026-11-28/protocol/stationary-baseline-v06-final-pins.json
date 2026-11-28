@@ -1,0 +1,9 @@
+{
+  "probe-stationary-contact-baseline-v06.mjs": "b8b509ec9b4f3f64659d0b916b3adfb5bbf5b8f731fa2f5ad0ceea06291a400f",
+  "run-stationary-baseline-v06.py": "abcc1ea8ba7ca8d2d38ad9bb79d8a832815fd0d33e7fbf83f494c4f1300458df",
+  "stationary-baseline-v06-graph.json": "68eb56468fcea9038b8503498717afab32a59a5e4c355d366fa428fe9c1418cc",
+  "stationary-baseline-v06-source-provenance.json": "c165a57cb5f3378300cda5947bc2b782067321e60310f20fb4e60a7efc476bb6",
+  "stationary-baseline-v06-guard-audit.json": "add148d4d1764ad9921bdcba8db17030b0b272c4cb7bfa0412a09678b7fc28f9",
+  "STATIONARY-BASELINE-V06-PROTOCOL.md": "0329bdf95d80a7c511d9efb56a049392418d78d6098d0ebd47432d54c5eb4237",
+  "stationary-baseline-v06-static-import-coverage.json": "a7cc8061e903ea76027937c3f81bb26e78503291b8bd502aae74632e96a3e34a"
+}

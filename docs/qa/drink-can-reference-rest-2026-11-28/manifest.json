@@ -1,0 +1,674 @@
+{
+  "schema": "johansson-qa-bundle-v1",
+  "status": "REST_BASIS_MEASURED_ROOT_ACCEPTED_NEXT_PREPARATION_ONLY_NOT_CANDIDATE_ACTIVATION",
+  "restGate": {
+    "commands": [
+      {
+        "kind": "authored saved Blender rest read",
+        "execChunk": "549993",
+        "exitCode": 0,
+        "toolWallSeconds": 1.28313512
+      },
+      {
+        "kind": "frozen actual runtime rest build",
+        "execChunk": "54fcfb",
+        "exitCode": 0,
+        "toolWallSeconds": 0.654470567
+      },
+      {
+        "kind": "saved rest JSON comparison",
+        "execChunk": "a19ca0",
+        "exitCode": 0
+      }
+    ],
+    "candidateCodeLoaded": false,
+    "replayBakeExportSaveRender": false,
+    "rootClosureSha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c",
+    "all25SourcePinsStableAfterRootRun": true
+  },
+  "findings": {
+    "parentsCompared": 12,
+    "allParentsMatch": true,
+    "authoredRigWorldScale": [
+      1,
+      1,
+      1
+    ],
+    "authoredRigWorldOrthogonal": true,
+    "requiredBoneLocationScaleChannelsOrDrivers": 0,
+    "rigAncestorScaleChannelsOrDrivers": 0,
+    "kAuthored": 1.048,
+    "kRuntime": 1.048,
+    "kExactlyEqual": true,
+    "largestParentLocalOffset": {
+      "bone": "hips",
+      "metres": 1.4464099758343361e-07,
+      "millimetres": 0.0001446409975834336
+    },
+    "lowerLipDifferenceMetres": 2.7893938498314284e-06,
+    "lowerLipDifferenceMillimetres": 0.0027893938498314286,
+    "representationBitEqualityClaimed": false,
+    "rawRootHipsIdentityChannelsSeparateFromWholeClipAssumption": true,
+    "storedHipsQuaternionFCurves": 4,
+    "wholeClipEvaluatedPoseProof": false
+  },
+  "historicalUnrunUnauthorizedDocsPreserved": true,
+  "artifacts": [
+    {
+      "path": "source-r2/source-pins.json",
+      "category": "original historical unrun r2 source manifest",
+      "encoding": "exact copy",
+      "storedSha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f",
+      "storedBytes": 5756,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/source-pins.json",
+        "sha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f",
+        "bytes": 5756
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/README.md",
+      "category": "original historical UNRUN preparation; copied verbatim",
+      "encoding": "exact copy",
+      "storedSha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac",
+      "storedBytes": 8980,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/README.md",
+        "sha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac",
+        "bytes": 8980
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/candidate/tools/blender/drink-can.py.gz",
+      "category": "exact source-only r2 candidate; not loaded by the rest gate",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedSha256": "ee01b14949ab32e081be31c27cd5a126faeec87f1065c8eeb61e3688dc398214",
+      "storedBytes": 24068,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py",
+        "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+        "bytes": 74738
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/candidate/src/avatars/drink-can.js.gz",
+      "category": "exact source-only r2 candidate; not loaded by the rest gate",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedSha256": "9ffb4469304d7f32565a19de138ab59367e16bb6774660238ca005e423920793",
+      "storedBytes": 14303,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js",
+        "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+        "bytes": 40552
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/candidate/src/avatars/motion.js.gz",
+      "category": "exact source-only r2 candidate; not loaded by the rest gate",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedSha256": "3a7f3bc70348b15834a0e1f73e7e1bc8fdf52b14c5dc3b1a79614c76fa48eeec",
+      "storedBytes": 5406,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js",
+        "sha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1",
+        "bytes": 14091
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/generator.diff",
+      "category": "complete selected-base-to-r2 source diff",
+      "encoding": "exact copy",
+      "storedSha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87",
+      "storedBytes": 5389,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/generator.diff",
+        "sha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87",
+        "bytes": 5389
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/runtime.diff",
+      "category": "complete selected-base-to-r2 source diff",
+      "encoding": "exact copy",
+      "storedSha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189",
+      "storedBytes": 11067,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/runtime.diff",
+        "sha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189",
+        "bytes": 11067
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/schema.diff",
+      "category": "complete selected-base-to-r2 source diff",
+      "encoding": "exact copy",
+      "storedSha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490",
+      "storedBytes": 6123,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/schema.diff",
+        "sha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490",
+        "bytes": 6123
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/r1-to-r2/README.md.diff",
+      "category": "exact narrow review changes; original r1 files remain untouched",
+      "encoding": "exact copy",
+      "storedSha256": "3dc6801779ef5b69e4510a0463c3722eff8f8951e3fbd22907728465497045ea",
+      "storedBytes": 3493,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/r1-to-r2/README.md.diff",
+        "sha256": "3dc6801779ef5b69e4510a0463c3722eff8f8951e3fbd22907728465497045ea",
+        "bytes": 3493
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/r1-to-r2/candidate__src__avatars__drink-can.js.diff",
+      "category": "exact narrow review changes; original r1 files remain untouched",
+      "encoding": "exact copy",
+      "storedSha256": "cd783c561eccfa75aef671ea459a23ce167ff98a5fb782ac7b74775dcce1cac1",
+      "storedBytes": 5577,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__src__avatars__drink-can.js.diff",
+        "sha256": "cd783c561eccfa75aef671ea459a23ce167ff98a5fb782ac7b74775dcce1cac1",
+        "bytes": 5577
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/r1-to-r2/candidate__tools__blender__drink-can.py.diff",
+      "category": "exact narrow review changes; original r1 files remain untouched",
+      "encoding": "exact copy",
+      "storedSha256": "70fcca8c995731ecd1f84811f9d9b931100a8814330b43798951394267dd654a",
+      "storedBytes": 1749,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__tools__blender__drink-can.py.diff",
+        "sha256": "70fcca8c995731ecd1f84811f9d9b931100a8814330b43798951394267dd654a",
+        "bytes": 1749
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/r1-to-r2/measurement__PROTOCOL.md.diff",
+      "category": "exact narrow review changes; original r1 files remain untouched",
+      "encoding": "exact copy",
+      "storedSha256": "85b4b422524ada3a0c872747ec0b4bab8727bba9f59cc820d90708bea4e06908",
+      "storedBytes": 5617,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__PROTOCOL.md.diff",
+        "sha256": "85b4b422524ada3a0c872747ec0b4bab8727bba9f59cc820d90708bea4e06908",
+        "bytes": 5617
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/r1-to-r2/measurement__compare-rest.py.diff",
+      "category": "exact narrow review changes; original r1 files remain untouched",
+      "encoding": "exact copy",
+      "storedSha256": "f8b2fd9cacce213a729cf1b10eba2bfe737b2dc3c5a4331f4d17c456905d8868",
+      "storedBytes": 1610,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__compare-rest.py.diff",
+        "sha256": "f8b2fd9cacce213a729cf1b10eba2bfe737b2dc3c5a4331f4d17c456905d8868",
+        "bytes": 1610
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/r1-to-r2/measurement__read-authored-rest.py.diff",
+      "category": "exact narrow review changes; original r1 files remain untouched",
+      "encoding": "exact copy",
+      "storedSha256": "537e019b4c9eeb6b574fef554ef51e1f4a9bb418a91a3ff652e8b3ae58cd4437",
+      "storedBytes": 8309,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__read-authored-rest.py.diff",
+        "sha256": "537e019b4c9eeb6b574fef554ef51e1f4a9bb418a91a3ff652e8b3ae58cd4437",
+        "bytes": 8309
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "source-r2/originals/motion.js",
+      "category": "small exact frozen normalizer85cc base",
+      "encoding": "exact copy",
+      "storedSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "storedBytes": 11040,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/originals/motion.js",
+        "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+        "bytes": 11040
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/PROTOCOL.md",
+      "category": "original historical UNAUTHORIZED protocol; later closure kept separately",
+      "encoding": "exact copy",
+      "storedSha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1",
+      "storedBytes": 5974,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md",
+        "sha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1",
+        "bytes": 5974
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/read-authored-rest.py",
+      "category": "exact original measurement source; not rerun during curation",
+      "encoding": "exact copy",
+      "storedSha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0",
+      "storedBytes": 9253,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py",
+        "sha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0",
+        "bytes": 9253
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/read-runtime-rest.mjs",
+      "category": "exact original measurement source; not rerun during curation",
+      "encoding": "exact copy",
+      "storedSha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408",
+      "storedBytes": 4365,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs",
+        "sha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408",
+        "bytes": 4365
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/compare-rest.py",
+      "category": "exact original measurement source; not rerun during curation",
+      "encoding": "exact copy",
+      "storedSha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036",
+      "storedBytes": 2923,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py",
+        "sha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036",
+        "bytes": 2923
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/results/authored-rest.json.gz",
+      "category": "complete original successful saved rest result",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedSha256": "164d67d3c7ef09e9b0ff221b0bc4fbb677b9934c8fca613fa64a86726b70d7c2",
+      "storedBytes": 3592,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json",
+        "sha256": "8271f88eac2a09f1dca1283f1c188856ca258646bbe4891c3d01a263d6677db7",
+        "bytes": 20032
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/results/runtime-rest.json.gz",
+      "category": "complete original successful saved rest result",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedSha256": "5c7cbfa897b5aaedc57cc6cc449386388c7c0e723d13a48ae23a768b81174c13",
+      "storedBytes": 13168,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json",
+        "sha256": "7ab2cf08dcbc349b9a462fa56b11075551d9cc2dcfad588559a9a4a623b057b0",
+        "bytes": 51959
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/results/rest-comparison.json.gz",
+      "category": "complete original successful saved rest result",
+      "encoding": "gzip, lossless, mtime=0",
+      "storedSha256": "4b7a033e47e3ed2d589c227254a7d32b2c772ef7f3d5e0f4a459d9cad4ff0f01",
+      "storedBytes": 2749,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/results/rest-comparison.json",
+        "sha256": "cb4abc18082690cb3256ef5fc37ad0e31c31c17c88a5268a04adcc9768110759",
+        "bytes": 16388
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/logs/authored-rest-console.log",
+      "category": "exact original command console, including empty stdout",
+      "encoding": "exact copy",
+      "storedSha256": "24d51ae886c23f682b9c54204d95b7fa6ade4621653d75742317724aecdb391d",
+      "storedBytes": 166,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/authored-rest-console.log",
+        "sha256": "24d51ae886c23f682b9c54204d95b7fa6ade4621653d75742317724aecdb391d",
+        "bytes": 166
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/logs/runtime-rest-console.log",
+      "category": "exact original command console, including empty stdout",
+      "encoding": "exact copy",
+      "storedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 0,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/runtime-rest-console.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/logs/comparison-console.log",
+      "category": "exact original command console, including empty stdout",
+      "encoding": "exact copy",
+      "storedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 0,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/comparison-console.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    },
+    {
+      "path": "measurement/root-observed-closure.json",
+      "category": "later actual root-observed three-command closure, not activation",
+      "encoding": "exact copy",
+      "storedSha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c",
+      "storedBytes": 5548,
+      "original": {
+        "source": "/tmp/can-reference-fk-source-r2/measurement/root-observed-closure.json",
+        "sha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c",
+        "bytes": 5548
+      },
+      "verifiedDecompressedOrCopiedBytesExact": true
+    }
+  ],
+  "sharedReferences": [
+    {
+      "path": "../drink-can-terminal-owner-selected-2026-11-28/source/runtime-7936-drink-can.js.gz",
+      "category": "exact incrementally selected runtime base7936",
+      "storedSha256": "3e6cd5538423958511ca68a9b5db9d10a6046b151ad44c254df098ed6f0cf02e",
+      "storedBytes": 13194,
+      "decodedSha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+      "decodedBytes": 36856,
+      "originalSource": "/tmp/can-reference-fk-source-r2/originals/drink-can.js",
+      "copyOrDecodedIdentityVerified": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/source/selected-1f440-drink-can.py.gz",
+      "category": "exact selected authored generator base1f440",
+      "storedSha256": "cc34cd073fde1c45afaa707e2a3f490aac7c0cbefb2ec9d5339afd35b2aa0661",
+      "storedBytes": 22919,
+      "decodedSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+      "decodedBytes": 71096,
+      "originalSource": "/tmp/can-reference-fk-source-r2/originals/drink-can.py",
+      "copyOrDecodedIdentityVerified": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "category": "existing selected native motion, not regenerated",
+      "storedSha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "storedBytes": 38775,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "decodedBytes": 161390,
+      "originalSource": null,
+      "copyOrDecodedIdentityVerified": true
+    },
+    {
+      "path": "../drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "category": "existing selected native verification",
+      "storedSha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "storedBytes": 23684,
+      "decodedSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "decodedBytes": 85533,
+      "originalSource": null,
+      "copyOrDecodedIdentityVerified": true
+    },
+    {
+      "path": "../drink-can-terminal-owner-selected-2026-11-28/provenance/actor-ab-manifest.json.gz",
+      "category": "actual frozen7936 graph used for the separate rest body build",
+      "storedSha256": "e41fb44a709e09bacd96e434d2f9d70e09dddc1714b33669345d91bb05e57d41",
+      "storedBytes": 18557,
+      "decodedSha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c",
+      "decodedBytes": 156013,
+      "originalSource": null,
+      "copyOrDecodedIdentityVerified": true
+    }
+  ],
+  "preservedR1ExternalReference": {
+    "source": "/tmp/can-reference-fk-source-r1/source-pins.json",
+    "sha256": "8e950ad10d6a33edbdbd6a0d8d2d7289d587a6052c6c6baff3b1b95909052083",
+    "unchangedByCuration": true
+  },
+  "sourceAndReference25PinsBeforeAndAfter": {
+    "/tmp/can-reference-fk-source-r2/originals/drink-can.py": {
+      "sha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+      "bytes": 71096
+    },
+    "/tmp/can-reference-fk-source-r2/originals/drink-can.js": {
+      "sha256": "7936aa292cf2d6238726947b58f49d9c4bd689f878bde612b72df42e81c5f308",
+      "bytes": 36856
+    },
+    "/tmp/can-reference-fk-source-r2/originals/motion.js": {
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "bytes": 11040
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py": {
+      "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "bytes": 74738
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js": {
+      "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+      "bytes": 40552
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js": {
+      "sha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1",
+      "bytes": 14091
+    },
+    "/tmp/can-reference-fk-source-r2/generator.diff": {
+      "sha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87",
+      "bytes": 5389
+    },
+    "/tmp/can-reference-fk-source-r2/runtime.diff": {
+      "sha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189",
+      "bytes": 11067
+    },
+    "/tmp/can-reference-fk-source-r2/schema.diff": {
+      "sha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490",
+      "bytes": 6123
+    },
+    "/tmp/can-reference-fk-source-r2/README.md": {
+      "sha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac",
+      "bytes": 8980
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md": {
+      "sha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1",
+      "bytes": 5974
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py": {
+      "sha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0",
+      "bytes": 9253
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs": {
+      "sha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408",
+      "bytes": 4365
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py": {
+      "sha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036",
+      "bytes": 2923
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js": {
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "bytes": 161390
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json": {
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "bytes": 85533
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e",
+      "bytes": 5388468
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/kit.json": {
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "bytes": 426849
+    },
+    "/tmp/can-terminal-bias-owner-r1/manifest.json": {
+      "sha256": "6457d686e1c7f25626f2b01d9bc7c2f79bc989cad4faff9890d2e9c8d0db798c",
+      "bytes": 156013
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/README.md.diff": {
+      "sha256": "3dc6801779ef5b69e4510a0463c3722eff8f8951e3fbd22907728465497045ea",
+      "bytes": 3493
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__src__avatars__drink-can.js.diff": {
+      "sha256": "cd783c561eccfa75aef671ea459a23ce167ff98a5fb782ac7b74775dcce1cac1",
+      "bytes": 5577
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__tools__blender__drink-can.py.diff": {
+      "sha256": "70fcca8c995731ecd1f84811f9d9b931100a8814330b43798951394267dd654a",
+      "bytes": 1749
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__PROTOCOL.md.diff": {
+      "sha256": "85b4b422524ada3a0c872747ec0b4bab8727bba9f59cc820d90708bea4e06908",
+      "bytes": 5617
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__compare-rest.py.diff": {
+      "sha256": "f8b2fd9cacce213a729cf1b10eba2bfe737b2dc3c5a4331f4d17c456905d8868",
+      "bytes": 1610
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__read-authored-rest.py.diff": {
+      "sha256": "537e019b4c9eeb6b574fef554ef51e1f4a9bb418a91a3ff652e8b3ae58cd4437",
+      "bytes": 8309
+    }
+  },
+  "artifactInputsBeforeAndAfter": {
+    "/tmp/can-reference-fk-source-r2/source-pins.json": {
+      "sha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f",
+      "bytes": 5756
+    },
+    "/tmp/can-reference-fk-source-r2/README.md": {
+      "sha256": "8cf0dfe81da8f68a2ae5bb10f5f3e5f51c1369dc72f005553abb7847c693f7ac",
+      "bytes": 8980
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/tools/blender/drink-can.py": {
+      "sha256": "a80e157e4bb8d770759446de8aa34e2e2163f02e9a0dcd12c7c77883c87a41a9",
+      "bytes": 74738
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/drink-can.js": {
+      "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+      "bytes": 40552
+    },
+    "/tmp/can-reference-fk-source-r2/candidate/src/avatars/motion.js": {
+      "sha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1",
+      "bytes": 14091
+    },
+    "/tmp/can-reference-fk-source-r2/generator.diff": {
+      "sha256": "b047f9075c9799ead0e1ac89214238a15feed5a7bad0a75c71dd6ab2b14bfd87",
+      "bytes": 5389
+    },
+    "/tmp/can-reference-fk-source-r2/runtime.diff": {
+      "sha256": "6bae44bb6f90d039eaec047c6c482bff430615c6708d4255a2ae11d68415a189",
+      "bytes": 11067
+    },
+    "/tmp/can-reference-fk-source-r2/schema.diff": {
+      "sha256": "f42a86eb910b2be8ac24d8009e128229ed1cd52d638821c767cada0814923490",
+      "bytes": 6123
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/README.md.diff": {
+      "sha256": "3dc6801779ef5b69e4510a0463c3722eff8f8951e3fbd22907728465497045ea",
+      "bytes": 3493
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__src__avatars__drink-can.js.diff": {
+      "sha256": "cd783c561eccfa75aef671ea459a23ce167ff98a5fb782ac7b74775dcce1cac1",
+      "bytes": 5577
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/candidate__tools__blender__drink-can.py.diff": {
+      "sha256": "70fcca8c995731ecd1f84811f9d9b931100a8814330b43798951394267dd654a",
+      "bytes": 1749
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__PROTOCOL.md.diff": {
+      "sha256": "85b4b422524ada3a0c872747ec0b4bab8727bba9f59cc820d90708bea4e06908",
+      "bytes": 5617
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__compare-rest.py.diff": {
+      "sha256": "f8b2fd9cacce213a729cf1b10eba2bfe737b2dc3c5a4331f4d17c456905d8868",
+      "bytes": 1610
+    },
+    "/tmp/can-reference-fk-source-r2/r1-to-r2/measurement__read-authored-rest.py.diff": {
+      "sha256": "537e019b4c9eeb6b574fef554ef51e1f4a9bb418a91a3ff652e8b3ae58cd4437",
+      "bytes": 8309
+    },
+    "/tmp/can-reference-fk-source-r2/originals/motion.js": {
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "bytes": 11040
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/PROTOCOL.md": {
+      "sha256": "39bd7706c320fea2b67ae637bcc1163227530a9e03a718307c129247941d63b1",
+      "bytes": 5974
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/read-authored-rest.py": {
+      "sha256": "c43a881a461cafa9e097834546e2ba3ddca35af9c357e637559785e5c4df06c0",
+      "bytes": 9253
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/read-runtime-rest.mjs": {
+      "sha256": "c54ce4ef1a7bee690aa28292af680770acc465bf4a7d8caadd4f9b6372f25408",
+      "bytes": 4365
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/compare-rest.py": {
+      "sha256": "fe1578463fc3cf2975808c4f43996cd638d3d7c14744315a6764366eec8a1036",
+      "bytes": 2923
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/results/authored-rest.json": {
+      "sha256": "8271f88eac2a09f1dca1283f1c188856ca258646bbe4891c3d01a263d6677db7",
+      "bytes": 20032
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/results/runtime-rest.json": {
+      "sha256": "7ab2cf08dcbc349b9a462fa56b11075551d9cc2dcfad588559a9a4a623b057b0",
+      "bytes": 51959
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/results/rest-comparison.json": {
+      "sha256": "cb4abc18082690cb3256ef5fc37ad0e31c31c17c88a5268a04adcc9768110759",
+      "bytes": 16388
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/authored-rest-console.log": {
+      "sha256": "24d51ae886c23f682b9c54204d95b7fa6ade4621653d75742317724aecdb391d",
+      "bytes": 166
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/runtime-rest-console.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/comparison-console.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/tmp/can-reference-fk-source-r2/measurement/root-observed-closure.json": {
+      "sha256": "b628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c",
+      "bytes": 5548
+    }
+  },
+  "verification": {
+    "allCopiedOrDecodedBytesExact": true,
+    "all25SourceReferencePinsStable": true,
+    "sharedReferencesStable": true,
+    "measurementOrCandidateScriptsExecutedDuringCuration": false,
+    "noImportReplayBakeTestAuditRenderSourceBaselineOrStaging": true
+  },
+  "limits": [
+    "Nonzero rest and physical-lip differences remain, without an invented equality tolerance.",
+    "This root gate measures the existing selected representations; no new r2 candidate was loaded.",
+    "Root/hips declarations, raw RNA, stored curves and evaluated whole-pose claims remain separate.",
+    "Reference activation, samples, contacts, actual motion, full principles, guard and publication remain open."
+  ]
+}

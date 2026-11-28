@@ -1307,3 +1307,50 @@ boundary; every scheduled/crew/menu/manual caller needs exact once-per-owned-tic
 It is not solved by this fixed60Hz onebody fixture. Stage5 bounded source review adds impact/contact coverage gaps to
 its existing preparation brief (Stomp hip-only detectorN/A, HoldOn held-only/fist-envelope mismatch, Vy omitted from
 toe-contact loop/ankle-only cap). No stage5 implementation/audit, new creature or opengame work. No publication.
+
+### 14:35 UTC · actual reference rest measured; next export/preparation remain unrun
+
+Root/independent can_fk_review read r1 then NEW r2 source-only reference-FK candidate. r1 stays frozen/unrun. r2 fixes
+required-bone driver omission in the authored reader, separates source-default assumptions from stored RNA/channels,
+rejects unsupported action FCurve APIs, and checks finite/invertible reference arithmetic before target/history writes.
+No new Q normalization or animation tolerance. r2 sourcepinsbed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f,
+generatora80e157e/runtimefdca2d7f/normalizer89884868. SharedFloat32/legacy/hybrid source review coherent; full numerical,
+legacy/invalid-schema, contact and actual motion acceptance remain UNPROVED.
+
+Root authorized/executed exactly THREE FIRST REST-ONLY commands, sequential/fresh, all CLOSED0: savedBlenderrest read
+execchunk549993(1.283s), frozen7936 actualbodyrest build54fcfb(.654s), savedJSONcomparisona19ca0. No r2 candidate loaded,
+animator, replay, new generator/bake/export/save/render. Source25pins and readout inputsets stable; Blender4.3.2, runtime
+loads74frozenURLs/196inputrecords. Exact rootreceipt `/tmp/can-reference-fk-source-r2/measurement/root-observed-closure.json`
+SHAb628bc73bd69b26d0cfc730e432b00b342cb0f4a911c71889c93a0126de9656c. Reports authored8271f88e/runtime7ab2cf08/
+comparisoncb4abc18. All12parents match; allruntimeQidentity/unit scales; authoredworldidentity/unit/orthogonal. ZERO
+requiredlocation/scale ACTION orDRIVER andZEROancestor scaleACTION orDRIVER. Source/runtimek1.048 EXACT. NONZERO largest
+parent-local offset difference hips1.4464099758343361e-7m(.000144641mm), lowerLip2.7893938498314284e-6m(.002789394mm),
+retained without an equality tolerance. Rawroot/hipsRNAidentity; hips4stored constantendpointquatFCurves/no modifiers/
+drivers support source declarations but are NOT evaluated whole-clip proof. Root accepts this basis for NEXT source
+preparation only. Beer preparing NEW properOfficeTown metadata-only normal-export protocol/setup on selected1f/ed4/7936,
+witha80/fdca/898 and strict EVERYoldmotionarray/verify identity. NO bake/import/candidate trial authorized yet.
+
+`docs/qa/drink-can-reference-rest-2026-11-28/`:29files/204KB; root readREADME/verified28digests and independently compared
+all26artifacts to ORIGINAL bytes plus5sibling stored/decoded identities,0mismatch. Manifestf83d406b…27445. Source-onlyr2
+and historicalUNRUN/UNAUTHORIZED docs are preserved beside actual laterclosure; no generatedM produced. Separately
+`docs/qa/ferry-stationary-contact-2026-11-28/`:~340KB/19exact copies; root readREADME/verified21digests and directly
+compared all19stored/decoded artifacts to originals,0mismatch. Manifest01045d10…3376a. Preserved FAIL/42rows, protocol/
+entry/runner/244graph+old272declared receipts and diagnosis; full283inputtree remains external with honest limits.
+
+Root/peer read minimal prep `ACTUAL-SUPPORT-PREPARATION-PROPOSAL-V01.md` SHA8bae4ceb…44b87 plus immutable owneraddendum
+2d97502d…fc6a1e. Root authorizes NEW EXTERNAL v07 IMPLEMENTATION+stationaryCONFORMANCE HARNESS SOURCE PREPARATION ONLY:
+captureoriginalR before nextnative update, keepRfixed, admit one real initiallyfreeLlanding at originalXZ, actualpartial
+body/loaded-limit/supportY/hinge-to-forward pole and independentordinaryabsolutegrounded projection/privatehistory.
+No extra cold warm frames/phase clock. Rejectforeignactions; readiness retainsbothcontacts/callback until explicit
+handoff/consume. Alloldguards+zero hiddenfit/reach/solveclamp+originalRpin+actualLlanding+2stoppedrows required. Cold
+entryC2 stays unproved without missing priorhistory. Existing fullnative forecast's imposedhipHeight−P is NOT this
+partial-body model. No implementation execution/moving/fullprefix test or Townpromotion yet. Parent preparingv07.
+
+Root SAVED-DATA R-only algebra (no helper/import/replay) uses unchangedv06 nativehips recovered from actualhip−pelvis−
+supportY and the proposed originalRtarget. All42rows avoid the existinga+b−1e-5 solveclamp; first rawradialslack28.482575µm.
+This is ONLY necessary Rreach context, notL/pole/body/wholeactionadmission. Corrected producer/output
+`actual-support-prep-v01-R-clamp-saved-math-r2.py/.json`, execchunk20926b. r1's nativeHip field accidentally held ownedhip;
+explicitlysuperseded by r2's separately labelled observedOwnedHip/reconstructedNativeHip. Arithmetic used the rebased
+value; no physical rerun or parameter variant. Root also assigned source-only Vy pocket protocol preparation: actual
+createBoughtCan→createAvatarJohansson(recipeVy).drinkBought public player path, NOT resident heldItemcan(openedfactory).
+No Vy take, r2 activation, fullguard, baseline change, newcreature/opengame or publication. No active render/bake.

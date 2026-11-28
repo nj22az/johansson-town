@@ -1,0 +1,18 @@
+--- r1/measurement/compare-rest.py
++++ r2/measurement/compare-rest.py
+@@ -33,11 +33,13 @@
+           'rows': rows, 'worstOffset': max(rows, key=lambda x: x['positionDistanceM']),
+           'kAuthored': a['k'], 'kRuntime': b['k'], 'kExactlyEqual': a['k'] == b['k'],
+           'lowerLipDeltaM': lip_delta, 'lowerLipDistanceM': math.hypot(*lip_delta),
+-          'authoredRigWorldScale': a['rigWorldScale'], 'unsupportedSourceChannels': a['unsupportedLocationScaleChannels'],
+-          'authoredRigWorldOrthogonal': a['rigWorldOrthogonal'], 'rigAncestorScaleChannels': a['rigAncestorScaleChannels'],
++          'authoredRigWorldScale': a['rigWorldScale'], 'requiredBoneLocationScale': a['requiredBoneLocationScale'],
++          'authoredRigWorldOrthogonal': a['rigWorldOrthogonal'], 'rigAncestorScale': a['rigAncestorScale'],
++          'sourceFixedDefaults': a['sourceFixedDefaults'], 'actionAPI': a['actionAPI'],
+           'sourcePins': before, 'inputsStable': True,
+           'limits': ['No numerical tolerance or pass was invented for unequal authored/runtime representations.',
+                      'Nonzero rest/lip differences must be reviewed before an exact same-made-body FK claim.',
++                     'Source fixed root/hips game-default assumptions remain separate from stored channel/driver and current RNA readouts; no pose evaluation was performed.',
+                      'Later exact Float32 sampled-Q/source references, native contacts and actual motion still need proof.']}
+ args.out.parent.mkdir(parents=True, exist_ok=True)
+ args.out.write_text(json.dumps(report, indent=2) + '\n')

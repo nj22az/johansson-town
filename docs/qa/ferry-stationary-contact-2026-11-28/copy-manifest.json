@@ -1,0 +1,180 @@
+{
+  "kind": "exact-byte evidence curation only; no model imports, simulation or rerun",
+  "soleExecution": "root synchronous exec chunk7382a3, 2026-11-28; output stationary-baseline-v06-run-01",
+  "result": "FAIL; original loaded R support/material invariant failed in all42 rows",
+  "originalRunDirectory": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01",
+  "sourceTreeOmitted": true,
+  "files": [
+    {
+      "file": "evidence/stationary-report.json.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/stationary-report.json",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 1044599,
+      "sourceSha256": "8939db164c6cfc4bd376ea81ed4ece6c0ada1df75efbfa6cff673d0939ed7c7a",
+      "storedBytes": 80761,
+      "storedSha256": "cde888ce5b7a1e2bd4f9b7cfe02eb72835cbe67f99ed66740ff826490a265fef"
+    },
+    {
+      "file": "evidence/stationary-baseline.log.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/stationary-baseline.log",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 486340,
+      "sourceSha256": "9acfbdd0da07f281896e6c7d51c02f49b750a0ca973fed27a0dac999c0b968f5",
+      "storedBytes": 71128,
+      "storedSha256": "a725d454c44eecef7aa2064ffb2b7dcf4ca22a694eb505746302947ebc815154"
+    },
+    {
+      "file": "evidence/integrity.json.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/integrity.json",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 83425,
+      "sourceSha256": "ea1cf0135c69bb20d31b5211912da7b238e8bb174240bc844155c0b162af973d",
+      "storedBytes": 28470,
+      "storedSha256": "73aae72764be3848384c80b8eae3625dae0c45acafa1ba5a1a88d507a6b5f17e"
+    },
+    {
+      "file": "evidence/inputs-before.json.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs-before.json",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 40979,
+      "sourceSha256": "40272a22ff1e9f863db42f011bffe768cd7b26264b173c5cfef03190b2325c81",
+      "storedBytes": 14220,
+      "storedSha256": "6ab5ff4564a611a2dfda5214f7a708023673f4cd8cd4d3b0b67744ea2d4fc674"
+    },
+    {
+      "file": "protocol/STATIONARY-BASELINE-V06-PROTOCOL.md",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/STATIONARY-BASELINE-V06-PROTOCOL.md",
+      "encoding": "identity",
+      "sourceBytes": 4626,
+      "sourceSha256": "0329bdf95d80a7c511d9efb56a049392418d78d6098d0ebd47432d54c5eb4237",
+      "storedBytes": 4626,
+      "storedSha256": "0329bdf95d80a7c511d9efb56a049392418d78d6098d0ebd47432d54c5eb4237"
+    },
+    {
+      "file": "protocol/probe-stationary-contact-baseline-v06.mjs",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/probe-stationary-contact-baseline-v06.mjs",
+      "encoding": "identity",
+      "sourceBytes": 21042,
+      "sourceSha256": "b8b509ec9b4f3f64659d0b916b3adfb5bbf5b8f731fa2f5ad0ceea06291a400f",
+      "storedBytes": 21042,
+      "storedSha256": "b8b509ec9b4f3f64659d0b916b3adfb5bbf5b8f731fa2f5ad0ceea06291a400f"
+    },
+    {
+      "file": "protocol/run-stationary-baseline-v06.py",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/run-stationary-baseline-v06.py",
+      "encoding": "identity",
+      "sourceBytes": 5389,
+      "sourceSha256": "abcc1ea8ba7ca8d2d38ad9bb79d8a832815fd0d33e7fbf83f494c4f1300458df",
+      "storedBytes": 5389,
+      "storedSha256": "abcc1ea8ba7ca8d2d38ad9bb79d8a832815fd0d33e7fbf83f494c4f1300458df"
+    },
+    {
+      "file": "protocol/stationary-baseline-v06-source-provenance.json",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/stationary-baseline-v06-source-provenance.json",
+      "encoding": "identity",
+      "sourceBytes": 515,
+      "sourceSha256": "c165a57cb5f3378300cda5947bc2b782067321e60310f20fb4e60a7efc476bb6",
+      "storedBytes": 515,
+      "storedSha256": "c165a57cb5f3378300cda5947bc2b782067321e60310f20fb4e60a7efc476bb6"
+    },
+    {
+      "file": "protocol/stationary-baseline-v06-guard-audit.json",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/stationary-baseline-v06-guard-audit.json",
+      "encoding": "identity",
+      "sourceBytes": 1815,
+      "sourceSha256": "add148d4d1764ad9921bdcba8db17030b0b272c4cb7bfa0412a09678b7fc28f9",
+      "storedBytes": 1815,
+      "storedSha256": "add148d4d1764ad9921bdcba8db17030b0b272c4cb7bfa0412a09678b7fc28f9"
+    },
+    {
+      "file": "protocol/stationary-baseline-v06-static-import-coverage.json",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/stationary-baseline-v06-static-import-coverage.json",
+      "encoding": "identity",
+      "sourceBytes": 665,
+      "sourceSha256": "a7cc8061e903ea76027937c3f81bb26e78503291b8bd502aae74632e96a3e34a",
+      "storedBytes": 665,
+      "storedSha256": "a7cc8061e903ea76027937c3f81bb26e78503291b8bd502aae74632e96a3e34a"
+    },
+    {
+      "file": "protocol/prepare-stationary-baseline-v06.py",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/prepare-stationary-baseline-v06.py",
+      "encoding": "identity",
+      "sourceBytes": 15500,
+      "sourceSha256": "1ff9de67f9024accefeb2731ef268d37a959b7e98dc639074e4cb064ea761617",
+      "storedBytes": 15500,
+      "storedSha256": "1ff9de67f9024accefeb2731ef268d37a959b7e98dc639074e4cb064ea761617"
+    },
+    {
+      "file": "protocol/freeze-stationary-baseline-v06.py",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/freeze-stationary-baseline-v06.py",
+      "encoding": "identity",
+      "sourceBytes": 3756,
+      "sourceSha256": "104c18ce6119b31e1210aface41484b14250ce378abea28f2d02822cd142d40a",
+      "storedBytes": 3756,
+      "storedSha256": "104c18ce6119b31e1210aface41484b14250ce378abea28f2d02822cd142d40a"
+    },
+    {
+      "file": "protocol/probe-real-shore-entry-prefix-supported-v04.mjs",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/probe-real-shore-entry-prefix-supported-v04.mjs",
+      "encoding": "identity",
+      "sourceBytes": 27517,
+      "sourceSha256": "c0e00ef6378dc8115482a96c2e13d29560a57544a491df3c9c8e34a786319c4d",
+      "storedBytes": 27517,
+      "storedSha256": "c0e00ef6378dc8115482a96c2e13d29560a57544a491df3c9c8e34a786319c4d"
+    },
+    {
+      "file": "protocol/stationary-baseline-v06-graph.json.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/stationary-baseline-v06-graph.json",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 36041,
+      "sourceSha256": "68eb56468fcea9038b8503498717afab32a59a5e4c355d366fa428fe9c1418cc",
+      "storedBytes": 12347,
+      "storedSha256": "15ad0aa3b6bedebdfe149726c6032f0d27864ef711e32bacdfc0d7e074b63f27"
+    },
+    {
+      "file": "protocol/stationary-baseline-v06-final-pins.json",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-final-pins.json",
+      "encoding": "identity",
+      "sourceBytes": 798,
+      "sourceSha256": "be65f6d80468846f12fdb0574dd59e9f338026646fb7ff82a1485cd3412aaa12",
+      "storedBytes": 798,
+      "storedSha256": "be65f6d80468846f12fdb0574dd59e9f338026646fb7ff82a1485cd3412aaa12"
+    },
+    {
+      "file": "references/fixed-stance-v05b-a03-run-01-inputs-before.json.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/fixed-stance-v05b-a03-run-01/inputs-before.json",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 37847,
+      "sourceSha256": "0fafffad517042242606285bddcc66578825055482acfe6ba56ae75ab392817e",
+      "storedBytes": 13139,
+      "storedSha256": "442029f8e8345c2f1b90c47070adff347a7e9b51be8664c8a96fc2739edc7f8c"
+    },
+    {
+      "file": "references/physical-shore-v05b-run-01-inputs-before.json.gz",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/stationary-baseline-v06-run-01/inputs/johansson-onsen-clearance/physical-shore-v05b-run-01/inputs-before.json",
+      "encoding": "gzip; decompress to recover exact source bytes",
+      "sourceBytes": 36879,
+      "sourceSha256": "6fec700cc5840a359513e3ec46dad181e463d6ca06e27e08def0f8b755532f21",
+      "storedBytes": 12798,
+      "storedSha256": "a2e0ac7af7fac41f02332bd3b8c25107feed37f4d403ac204e35d12659885503"
+    },
+    {
+      "file": "diagnosis/STATIONARY-V06-ENTRY-SOURCE-DIAGNOSIS.md",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/STATIONARY-V06-ENTRY-SOURCE-DIAGNOSIS.md",
+      "encoding": "identity",
+      "sourceBytes": 4049,
+      "sourceSha256": "c47371123152ab880a75b5974bd8b631d0cd3de89dc1e4caba20c88a5b09db9b",
+      "storedBytes": 4049,
+      "storedSha256": "c47371123152ab880a75b5974bd8b631d0cd3de89dc1e4caba20c88a5b09db9b"
+    },
+    {
+      "file": "review/STATIONARY-BASELINE-V06-STATIC-REVIEW.md",
+      "copiedFrom": "/workspace/johansson-onsen-clearance/STATIONARY-BASELINE-V06-STATIC-REVIEW.md",
+      "encoding": "identity",
+      "sourceBytes": 2943,
+      "sourceSha256": "f7cd4d571199127d7888595be5cd8ce70a6dfca8dd162dfb20036f7d4d7fc118",
+      "storedBytes": 2943,
+      "storedSha256": "f7cd4d571199127d7888595be5cd8ce70a6dfca8dd162dfb20036f7d4d7fc118"
+    }
+  ]
+}

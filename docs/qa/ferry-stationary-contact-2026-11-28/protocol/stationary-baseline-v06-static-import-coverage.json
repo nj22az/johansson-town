@@ -1,0 +1,18 @@
+{
+  "entry": "/workspace/johansson-onsen-clearance/probe-stationary-contact-baseline-v06.mjs",
+  "conservativeRegexStaticModules": 233,
+  "unresolved": [],
+  "queryImports": [
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/src/people/room-walk.js",
+      "specifier": "./navmesh.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js"
+    },
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js",
+      "specifier": "../world/layout.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/world/layout.js"
+    }
+  ],
+  "graphPhysicalInputs": 244
+}

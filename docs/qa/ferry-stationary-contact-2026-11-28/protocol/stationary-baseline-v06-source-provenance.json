@@ -1,0 +1,8 @@
+{
+  "entry": "/workspace/johansson-onsen-clearance/probe-stationary-contact-baseline-v06.mjs",
+  "sourceFunctionsCopiedVerbatimFrom": "/workspace/johansson-onsen-clearance/probe-real-shore-entry-prefix-supported-v04.mjs",
+  "sourcePrefixSha256": "cfcb6045f5442bcd6610e32c799f3704fd0c10dbbc3b385af8dcc8888f025e12",
+  "sourcePrefixCharacters": 6334,
+  "entrySha256": "b8b509ec9b4f3f64659d0b916b3adfb5bbf5b8f731fa2f5ad0ceea06291a400f",
+  "scope": "NEW diagnostic, no original full-prefix acceptance; no imports/run"
+}
