@@ -381,7 +381,15 @@ function checkAnticipation(rec,P){
  const at=i=>pointAt(a,i),dist=i=>norm(sub(at(i),p0)),along=(i,j,u)=>sub(at(j),at(i)).reduce((acc,v,c)=>acc+v*u[c],0);
  let D=0;for(let i=rec.start;i<=last;i++)D=Math.max(D,dist(i));
  if(D<T.actionTravel)return {result:'n/a',why:`the ${P.name} travels ${(D*100).toFixed(1)} cm: no action`,effector:P.name};
- const S=strokesOf(a,rec,rec.start,last);let half=last;for(let i=rec.start;i<=last;i++)if(dist(i)>=.5*D){half=i;break;}
+ const S=strokesOf(a,rec,rec.start,last);
+ if(!S.length){
+  // Significant motion can consist of an isolated discontinuity, too short for a resolvable stroke. That is a failure
+  // to demonstrate preparation, not "no action"; do not crash, exempt it or infer a short-action duration from it.
+  let maxFrameTravel=0;for(let i=rec.start;i<=last;i++)maxFrameTravel=Math.max(maxFrameTravel,norm(sub(at(i),at(i-1))));
+  return {result:'fail',why:`significant ${P.name} travel (${(D*1000).toFixed(1)} mm) has no resolvable multi-frame action stroke; discontinuous motion cannot demonstrate anticipation`,
+   effector:P.name,unresolvable:true,strokes:0,travel:+D.toFixed(3),maxFrameTravel:+maxFrameTravel.toFixed(3),action:null,anticipation:0,ratio:null};
+ }
+ let half=last;for(let i=rec.start;i<=last;i++)if(dist(i)>=.5*D){half=i;break;}
  let k=S.findIndex(([,y])=>y>=half);if(k<0)k=S.length-1;
  // the reach of the anticipation: the action's stroke, and the strokes just before it that go against its direction
  const [s0,s1]=S[k],dir=sub(at(s1),at(Math.max(0,s0-1))),dl=norm(dir),u=dir.map(v=>v/dl);

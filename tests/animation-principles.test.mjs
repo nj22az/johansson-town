@@ -83,6 +83,18 @@ test('the audit fails a move made badly: a linear lerp, no anticipation, straigh
  }
 });
 
+test('the audit fails a significant one-frame jump without crashing or exempting its missing anticipation',()=>{
+ const jump={frames:30,driver:(i,t,{bones})=>put(bones,i<0?{}:{shoulderR:[-1.2,0,-.13],elbowR:[-.8,0,0]})};
+ for(const who of BODIES){
+  const c=audit('Fixture:single-frame-jump',jump,who).anticipation;
+  assert.equal(c.result,'fail',`${who}: a significant discontinuity cannot pass or become n/a`);
+  assert.match(c.why,/no resolvable multi-frame action stroke/);
+  assert.equal(c.unresolvable,true);assert.equal(c.strokes,0);assert.equal(c.action,null);assert.equal(c.ratio,null);
+  assert.ok(c.travel>=A.THRESHOLDS.actionTravel,`${who}: the fixture has an actual significant primary action`);
+  assert.ok(c.maxFrameTravel>=c.travel-.001,`${who}: the recorded travel occurs in its single jumping frame`);
+ }
+});
+
 test('the audit passes a move built to the standard\'s numbers, on every body, and every check that can apply does',()=>{
  for(const who of BODIES){const c=audit('Fixture:good',GOOD,who);
   for(const check of ['ease','anticipation','arcs','overlap','twins','volume'])assert.equal(c[check].result,'pass',`${who}: the good move fails ${check}: ${JSON.stringify(c[check])}`);
