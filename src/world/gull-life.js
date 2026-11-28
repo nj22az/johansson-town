@@ -2,15 +2,18 @@ import * as THREE from '../../vendor/three.module.js';
 import {MAIN_ROAD} from './main-road.js';
 import {OUTER_PIER,groundHeight} from './layout.js';
 import {EAST_QUAY} from './okinawa/layout.js';
-import {AUCTION_FLOOR} from './fish-market.js';
+import {AUCTION_FLOOR,SHED_KIT} from './fish-market.js';
 import {PORT_BUILDING} from './port-building.js';
 import {SEA_LEVEL,waveHeight} from './ocean.js';
 
 // Calm harbour life with one small comedy beat: an unsold gurukun dropped during
 // sorting is irresistible. These food props never change stock or player inventory.
+// Walk north of the real trench drain:12cm leaves room for the3.8cm lateral
+// leg spacing, the whole sole and the existing curve bend, not just the body.
+const MARKET_DRAIN_CLEARANCE=.12;
 export const GULL_LIFE=Object.freeze({
  bodyHeight:.12,walkStride:.11,walkStance:.6,walkLift:.025,flightSpeed:5.8,walkSpeed:.24,wingClearance:1.2,
- seaFish:Object.freeze([20,-91]),market:Object.freeze({x:(EAST_QUAY.shed.minX+EAST_QUAY.shed.maxX)/2,z:EAST_QUAY.shed.minZ+1.15,floor:AUCTION_FLOOR}),
+ seaFish:Object.freeze([20,-91]),market:Object.freeze({x:(EAST_QUAY.shed.minX+EAST_QUAY.shed.maxX)/2,z:SHED_KIT.drain.z+SHED_KIT.drain.width/2+MARKET_DRAIN_CLEARANCE,floor:AUCTION_FLOOR+SHED_KIT.damp.thickness,drainClearance:MARKET_DRAIN_CLEARANCE}),
  office:Object.freeze({x:(PORT_BUILDING.office.minX+PORT_BUILDING.office.maxX-.5)/2,z:(PORT_BUILDING.office.minZ+1+PORT_BUILDING.office.maxZ-.6)/2,
   top:PORT_BUILDING.ground+.3+PORT_BUILDING.upper+.55}),
  foodWhy:'A small unsold gurukun fell beside the auction lots while the catch was sorted. The gull takes that spare fish, not a customer’s purchase or a merged display fish.',
@@ -157,9 +160,9 @@ export function createGullLife({home,frameOrigin,birdIndex=0}){
    if(p.swallow){out.swallow=p.swallow;fishSwallowPose(out,t*p.duration,p.duration);out.seaFish=p.swallow==='sea'&&t<.5;out.marketFish=p.swallow==='market'&&t<.5;}
   }
   if(p.kind==='walk')out.position.y=groundHeight(out.position.x,out.position.z)+H;
-  if(p.support==='market')out.position.y=AUCTION_FLOOR+H;
+  if(p.support==='market')out.position.y=M.floor+H;
   if(p.id==='sea-catch')out.activity=t<.5?'Diving for a fish':'A fish in the bill';
-  out.foodAt={sea:[seaX,waveHeight(seaX,seaZ,waveTime)+.02,seaZ],market:[marketStand.x,AUCTION_FLOOR+.012,marketFishZ]};
+  out.foodAt={sea:[seaX,waveHeight(seaX,seaZ,waveTime)+.02,seaZ],market:[marketStand.x,M.floor+.012,marketFishZ]};
   return out;
  }
  return {phases,duration,home:homePoint,homeYaw,seaCatch:catchPoint,marketStand,sample};

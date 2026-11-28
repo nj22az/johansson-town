@@ -54,9 +54,16 @@ function hueRotate(data,degrees){
  * Paints one flavour from its original pack's cell (at `from`) into its own cell (at `to`): the same print, turned in
  * hue, with its flavour named on a ribbon. False when the canvas cannot be read back (a test's stand-in canvas).
  */
-export function paintFlavourCell(ctx,[bx,by],[vx,vy],{name,hue}){
+export function paintFlavourCell(ctx,[bx,by],[vx,vy],{id,name,hue}){
  let block;try{block=ctx.getImageData(bx,by,TW,TH);}catch{return false;}
  if(!block?.data)return false;
+ // A fresh sandwich's Japanese print must name its actual flavour before the
+ // existing colour turn and ribbon, rather than retaining the original egg claim.
+ if(id==='sandwich'){
+  ctx.save();try{ctx.translate(vx,vy);drawFreshLabel(ctx,id,TW,TH,name);}finally{ctx.restore();}
+  try{block=ctx.getImageData(vx,vy,TW,TH);}catch{return false;}
+  if(!block?.data)return false;
+ }
  hueRotate(block.data,hue);ctx.putImageData(block,vx,vy);
  ctx.save();ctx.translate(vx,vy);
  ctx.font='bold 19px sans-serif';const w=Math.min(TW-24,(ctx.measureText(name).width||name.length*10)+22);

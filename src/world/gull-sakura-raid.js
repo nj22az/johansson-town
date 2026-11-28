@@ -53,7 +53,7 @@ export function createGullSakuraRaid({bird,ticket,adapter,world,start}){
  travel('sakura-aisle','Flying above Sakura’s front aisle',8,[insideAir,[0,aisleHeight,2.65],[-3.3,aisleHeight,2.75],[-5.3,aisleHeight,2.75],aisle],{startYaw:Math.PI,endYaw:-Math.PI/2});
  hold('sakura-pocket-wait','Waiting above the aisle for a clear sandwich shelf',aisle,{yaw:-Math.PI/2,wait:'pickup',hover:true,spread:.45});
  travel('sakura-shelf','Fluttering toward the sandwich chiller',4,[aisle,[-5.3,pickup.y+.04,contact.z],[-5.55,pickup.y,contact.z],pickup],{startYaw:-Math.PI/2,endYaw:-Math.PI/2,spread:1,hover:true});
- hold('sakura-peck','Taking an egg sandwich in a flutter',pickup,{yaw:-Math.PI/2,duration:4,peck:true,hover:true,spread:1});
+ hold('sakura-peck','Taking a sandwich in a flutter',pickup,{yaw:-Math.PI/2,duration:4,peck:true,hover:true,spread:1});
  travel('sakura-retreat','Carrying the sandwich out of the chiller',4,[pickup,[-5.55,pickup.y,contact.z],[-5.3,pickup.y+.04,contact.z],aisle],{startYaw:-Math.PI/2,endYaw:0,spread:1,hover:true});
  travel('sakura-out-aisle','Returning to the shop entrance',8,[aisle,[-5.3,aisleHeight,2.75],[0,aisleHeight,2.75],insideDoor],{startYaw:0,endYaw:0,landing:true});
  hold('sakura-exit-wait','Waiting to leave Sakura',insideDoor,{yaw:0,wait:'exit'});

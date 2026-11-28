@@ -1,0 +1,15 @@
+{
+  "src/commerce/fresh-labels.js": {
+    "baseSha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd",
+    "candidateSha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0"
+  },
+  "src/world/interiors/store-advertising.js": {
+    "baseSha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa",
+    "candidateSha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed"
+  },
+  "src/world/gull-sakura-raid.js": {
+    "baseSha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3",
+    "candidateSha256": "5c33d4c171cd4b5f86215ca12696cd7bcfc486f4e1311e3b803fc3e812466ce8"
+  },
+  "patchSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122"
+}

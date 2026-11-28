@@ -1,0 +1,9 @@
+captured-pending-final-checks tama-sit-near-desktop-ground
+captured-pending-final-checks tama-sit-near-mobile-ground
+captured-pending-final-checks tama-sit-offaxis-desktop-ground
+captured-pending-final-checks tama-sit-offaxis-mobile-ground
+captured-pending-final-checks gull-glide-near-desktop-ground
+captured-pending-final-checks gull-glide-near-mobile-ground
+captured-pending-final-checks gull-glide-offaxis-desktop-ground
+captured-pending-final-checks gull-glide-offaxis-mobile-ground
+{"status":"passed-source-module-render-checks","scope":"SOURCE MODULE SCENE RENDER","runId":"2026-11-28T11-17-44-574Z-e192b753","sourceHash":"52d71741e71fddd1e501327fd4a31697e668b3e35e97323389b224c708295d50","rows":8,"manifest":"/workspace/johansson-checks/animal-perspective-r1/manifest.json","review":"/workspace/johansson-checks/animal-perspective-r1/review.html"}

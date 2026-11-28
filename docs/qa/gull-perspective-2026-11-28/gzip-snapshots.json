@@ -1,0 +1,35 @@
+{
+  "algorithm": "SHA-256",
+  "snapshots": [
+    {
+      "retained": "atlas/proposal/sandwich-flavour-words.patch.gz",
+      "encoding": "gzip",
+      "bytes": 2372,
+      "sha256": "fa2fb7b5e191bfdec0bf005870865a4ae1eb017b82297766d678d791558bd580",
+      "originalName": "atlas/proposal/sandwich-flavour-words.patch",
+      "originalBytes": 5781,
+      "originalSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+      "decompressedBytes": 5781,
+      "decompressedSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+      "gzipMetadata": {
+        "mtime": 0,
+        "filename": ""
+      }
+    },
+    {
+      "retained": "projection/header-only-change.diff.gz",
+      "encoding": "gzip",
+      "bytes": 463,
+      "sha256": "774a2f6d3b91197a66053503fb335443cc007d2eb34847c965ab1e6972ae90fb",
+      "originalName": "projection/header-only-change.diff",
+      "originalBytes": 857,
+      "originalSha256": "41a197138edd6ff390bfc01648629cb7c0bd10652257eef8161e07dbd666c7ee",
+      "decompressedBytes": 857,
+      "decompressedSha256": "41a197138edd6ff390bfc01648629cb7c0bd10652257eef8161e07dbd666c7ee",
+      "gzipMetadata": {
+        "mtime": 0,
+        "filename": ""
+      }
+    }
+  ]
+}

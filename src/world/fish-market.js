@@ -117,7 +117,7 @@ export const SHED_KIT=Object.freeze({
  // The stand-pipe and the hose reel the floor is washed with by seven, and the trench drain it is washed into.
  wash:Object.freeze({tap:[21.3,-46.35],reel:[21.9,-46.3],minX:21.12,maxX:22.14,minZ:-46.6,maxZ:-46.05}),
  drain:Object.freeze({minX:21.4,maxX:27.5,z:-45.75,width:.16}),
- damp:Object.freeze({minX:20.85,maxX:29.15,minZ:-46.75,maxZ:-45.2}),
+ damp:Object.freeze({minX:20.85,maxX:29.15,minZ:-46.75,maxZ:-45.2,thickness:.005}),
  // Three pairs of white boots, upside down on the rack to drain: Kōji's, and the ice plant's men's.
  boots:Object.freeze({x:22.75,z:-46.42,w:.86,d:.4,pairs:3}),
  // The bell rung at six, on the seaward column at the board's end.
@@ -246,7 +246,7 @@ function platformScale(kit,group,solid){
 /** The tap, the hose reel, the trench drain and the damp floor round it. */
 function washCorner(kit,solid){
  const W=SHED_KIT.wash,D=SHED_KIT.drain,M=SHED_KIT.damp,galv=0x9aa3a6,[tx,tz]=W.tap,[rx,rz]=W.reel;
- kit.block(M.minX,M.maxX,F,F+.005,M.minZ,M.maxZ,0x4f7869);
+ kit.block(M.minX,M.maxX,F,F+M.thickness,M.minZ,M.maxZ,0x4f7869);
  kit.box(D.maxX-D.minX,.008,D.width,(D.minX+D.maxX)/2,F+.009,D.z,0x3a3f42,{finish:'metal'});
  for(let x=D.minX+.1;x<D.maxX;x+=.25)kit.box(.02,.003,D.width-.02,x,F+.0145,D.z,0x2b2f30);
  kit.rod([tx,F,tz],[tx,.82,tz],.022,galv,{finish:'metal'});

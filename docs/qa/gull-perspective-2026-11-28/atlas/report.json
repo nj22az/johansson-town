@@ -1,0 +1,927 @@
+{
+  "runId": "atlas-2026-11-28T11-15-15-998Z",
+  "startedAt": "2026-11-28T11:15:16.014Z",
+  "mode": "External baseline/candidate runtime Canvas2D source preview",
+  "harnessSha256": "4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8",
+  "patchSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+  "cases": [
+    {
+      "variant": "baseline",
+      "mappings": {
+        "dimensions": [
+          2048,
+          2560
+        ],
+        "ATLAS_COLS": 4,
+        "ATLAS_ROWS": 20,
+        "ATLAS_SPAN": 8,
+        "base": {
+          "cell": 33,
+          "rect": {
+            "x": 256,
+            "y": 1024,
+            "width": 256,
+            "height": 128
+          }
+        },
+        "flavours": [
+          {
+            "name": "Ham",
+            "hue": -30,
+            "cell": 40,
+            "rect": {
+              "x": 1024,
+              "y": 1280,
+              "width": 256,
+              "height": 128
+            },
+            "uvShift": [
+              0.375,
+              -0.1
+            ]
+          },
+          {
+            "name": "Tuna",
+            "hue": 150,
+            "cell": 41,
+            "rect": {
+              "x": 1280,
+              "y": 1280,
+              "width": 256,
+              "height": 128
+            },
+            "uvShift": [
+              0.5,
+              -0.1
+            ]
+          }
+        ]
+      },
+      "crops": {
+        "original": {
+          "sha256": "09d6f1219dfc68d5d5f8f671132fee9e0be1cc803b09d04f4496e181e093f836",
+          "words": [
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "たまごサンド",
+              "x": 266.24,
+              "y": 1034.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "KOMUGI",
+              "x": 501.76,
+              "y": 1034.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "ふんわり玉子",
+              "x": 471.03999999999996,
+              "y": 1067.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "朝焼きパン使用",
+              "x": 471.03999999999996,
+              "y": 1085.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "¥230",
+              "x": 471.03999999999996,
+              "y": 1112.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "要冷蔵 10℃以下",
+              "x": 471.03999999999996,
+              "y": 1136.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            }
+          ]
+        },
+        "Ham": {
+          "sha256": "9a67ed812233c23c999d0691fe3a21cca7511d9badd97d0c19e45be1e3507100",
+          "words": [
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "たまごサンド",
+              "x": 1034.24,
+              "y": 1290.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "KOMUGI",
+              "x": 1269.76,
+              "y": 1290.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "ふんわり玉子",
+              "x": 1239.04,
+              "y": 1323.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "朝焼きパン使用",
+              "x": 1239.04,
+              "y": 1341.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "¥230",
+              "x": 1239.04,
+              "y": 1368.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "要冷蔵 10℃以下",
+              "x": 1239.04,
+              "y": 1392.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "Ham",
+              "x": 1238.408935546875,
+              "y": 1381,
+              "font": "bold 19px sans-serif",
+              "maxWidth": 53.18212890625
+            }
+          ]
+        },
+        "Tuna": {
+          "sha256": "ba7797fb2e0a26315cce9ce9273b970b771321948d24b636ebff587a55def427",
+          "words": [
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "たまごサンド",
+              "x": 1290.24,
+              "y": 1290.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "KOMUGI",
+              "x": 1525.76,
+              "y": 1290.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "ふんわり玉子",
+              "x": 1495.04,
+              "y": 1323.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "朝焼きパン使用",
+              "x": 1495.04,
+              "y": 1341.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "¥230",
+              "x": 1495.04,
+              "y": 1368.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "要冷蔵 10℃以下",
+              "x": 1495.04,
+              "y": 1392.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "Tuna",
+              "x": 1493.0126953125,
+              "y": 1381,
+              "font": "bold 19px sans-serif",
+              "maxWidth": 55.974609375
+            }
+          ]
+        }
+      },
+      "unchangedRegionSha256": "34fe97b2f67ffab63d4c012f66786214a181a8a5352f3dfb6a2caea35bfe0f7d",
+      "repaints": [
+        {
+          "name": "Ham",
+          "initial": "9a67ed812233c23c999d0691fe3a21cca7511d9badd97d0c19e45be1e3507100",
+          "afterBaseRedraw": "9a67ed812233c23c999d0691fe3a21cca7511d9badd97d0c19e45be1e3507100",
+          "afterRepeat": "9a67ed812233c23c999d0691fe3a21cca7511d9badd97d0c19e45be1e3507100"
+        },
+        {
+          "name": "Tuna",
+          "initial": "ba7797fb2e0a26315cce9ce9273b970b771321948d24b636ebff587a55def427",
+          "afterBaseRedraw": "ba7797fb2e0a26315cce9ce9273b970b771321948d24b636ebff587a55def427",
+          "afterRepeat": "ba7797fb2e0a26315cce9ce9273b970b771321948d24b636ebff587a55def427"
+        }
+      ],
+      "nonSandwich": {
+        "id": "tea",
+        "flavour": {
+          "name": "Barley tea",
+          "hue": -70,
+          "cell": 18
+        },
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1536,
+          512
+        ],
+        "before": "8b2d794840bb6749d7422e2542a14856652cb3a942a10cebcb9f72be3ef91ef9",
+        "after": "8b2d794840bb6749d7422e2542a14856652cb3a942a10cebcb9f72be3ef91ef9"
+      },
+      "unknownWords": [
+        "たまごサンド",
+        "KOMUGI",
+        "ふんわり玉子",
+        "朝焼きパン使用",
+        "¥230",
+        "要冷蔵 10℃以下"
+      ],
+      "observerRestored": true,
+      "actualFillTextCalls": 272,
+      "textProvenanceRecords": 434
+    },
+    {
+      "variant": "candidate",
+      "mappings": {
+        "dimensions": [
+          2048,
+          2560
+        ],
+        "ATLAS_COLS": 4,
+        "ATLAS_ROWS": 20,
+        "ATLAS_SPAN": 8,
+        "base": {
+          "cell": 33,
+          "rect": {
+            "x": 256,
+            "y": 1024,
+            "width": 256,
+            "height": 128
+          }
+        },
+        "flavours": [
+          {
+            "name": "Ham",
+            "hue": -30,
+            "cell": 40,
+            "rect": {
+              "x": 1024,
+              "y": 1280,
+              "width": 256,
+              "height": 128
+            },
+            "uvShift": [
+              0.375,
+              -0.1
+            ]
+          },
+          {
+            "name": "Tuna",
+            "hue": 150,
+            "cell": 41,
+            "rect": {
+              "x": 1280,
+              "y": 1280,
+              "width": 256,
+              "height": 128
+            },
+            "uvShift": [
+              0.5,
+              -0.1
+            ]
+          }
+        ]
+      },
+      "crops": {
+        "original": {
+          "sha256": "09d6f1219dfc68d5d5f8f671132fee9e0be1cc803b09d04f4496e181e093f836",
+          "words": [
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "たまごサンド",
+              "x": 266.24,
+              "y": 1034.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "KOMUGI",
+              "x": 501.76,
+              "y": 1034.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "ふんわり玉子",
+              "x": 471.03999999999996,
+              "y": 1067.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "朝焼きパン使用",
+              "x": 471.03999999999996,
+              "y": 1085.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "¥230",
+              "x": 471.03999999999996,
+              "y": 1112.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "要冷蔵 10℃以下",
+              "x": 471.03999999999996,
+              "y": 1136.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            }
+          ]
+        },
+        "Ham": {
+          "sha256": "c88dd0b0a76247c22ba68ecbaf641193e2c24b7813b411951e6bcd2b7d000fd7",
+          "words": [
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "ハムサンド",
+              "x": 1034.24,
+              "y": 1290.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "KOMUGI",
+              "x": 1269.76,
+              "y": 1290.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "ハム入り",
+              "x": 1239.04,
+              "y": 1323.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "朝焼きパン使用",
+              "x": 1239.04,
+              "y": 1341.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "¥230",
+              "x": 1239.04,
+              "y": 1368.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "要冷蔵 10℃以下",
+              "x": 1239.04,
+              "y": 1392.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "ハムサンド",
+              "x": 1034.24,
+              "y": 1290.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "KOMUGI",
+              "x": 1269.76,
+              "y": 1290.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "ハム入り",
+              "x": 1239.04,
+              "y": 1323.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "朝焼きパン使用",
+              "x": 1239.04,
+              "y": 1341.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "¥230",
+              "x": 1239.04,
+              "y": 1368.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "要冷蔵 10℃以下",
+              "x": 1239.04,
+              "y": 1392.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "Ham",
+              "x": 1238.408935546875,
+              "y": 1381,
+              "font": "bold 19px sans-serif",
+              "maxWidth": 53.18212890625
+            }
+          ]
+        },
+        "Tuna": {
+          "sha256": "d93aceb794975f414d6b940040155a519bf0d27db6bbe0eb21762f08544836d6",
+          "words": [
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "ツナサンド",
+              "x": 1290.24,
+              "y": 1290.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "KOMUGI",
+              "x": 1525.76,
+              "y": 1290.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "ツナ入り",
+              "x": 1495.04,
+              "y": 1323.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "朝焼きパン使用",
+              "x": 1495.04,
+              "y": 1341.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "¥230",
+              "x": 1495.04,
+              "y": 1368.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "要冷蔵 10℃以下",
+              "x": 1495.04,
+              "y": 1392.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "ツナサンド",
+              "x": 1290.24,
+              "y": 1290.88,
+              "font": "bold 13.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 153.6
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "KOMUGI",
+              "x": 1525.76,
+              "y": 1290.88,
+              "font": "bold 8.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 87.04
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "ツナ入り",
+              "x": 1495.04,
+              "y": 1323.52,
+              "font": "bold 10px \"Hiragino Mincho ProN\", \"Noto Serif CJK JP\", \"Yu Mincho\", serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "朝焼きパン使用",
+              "x": 1495.04,
+              "y": 1341.44,
+              "font": "6.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "¥230",
+              "x": 1495.04,
+              "y": 1368.32,
+              "font": "bold 14px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 51.2
+            },
+            {
+              "context": 1,
+              "via": "putImageData",
+              "text": "要冷蔵 10℃以下",
+              "x": 1495.04,
+              "y": 1392.64,
+              "font": "5.5px \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", \"Yu Gothic\", sans-serif",
+              "maxWidth": 71.68
+            },
+            {
+              "context": 1,
+              "via": "fillText",
+              "text": "Tuna",
+              "x": 1493.0126953125,
+              "y": 1381,
+              "font": "bold 19px sans-serif",
+              "maxWidth": 55.974609375
+            }
+          ]
+        }
+      },
+      "unchangedRegionSha256": "34fe97b2f67ffab63d4c012f66786214a181a8a5352f3dfb6a2caea35bfe0f7d",
+      "repaints": [
+        {
+          "name": "Ham",
+          "initial": "c88dd0b0a76247c22ba68ecbaf641193e2c24b7813b411951e6bcd2b7d000fd7",
+          "afterBaseRedraw": "c88dd0b0a76247c22ba68ecbaf641193e2c24b7813b411951e6bcd2b7d000fd7",
+          "afterRepeat": "c88dd0b0a76247c22ba68ecbaf641193e2c24b7813b411951e6bcd2b7d000fd7"
+        },
+        {
+          "name": "Tuna",
+          "initial": "d93aceb794975f414d6b940040155a519bf0d27db6bbe0eb21762f08544836d6",
+          "afterBaseRedraw": "d93aceb794975f414d6b940040155a519bf0d27db6bbe0eb21762f08544836d6",
+          "afterRepeat": "d93aceb794975f414d6b940040155a519bf0d27db6bbe0eb21762f08544836d6"
+        }
+      ],
+      "nonSandwich": {
+        "id": "tea",
+        "flavour": {
+          "name": "Barley tea",
+          "hue": -70,
+          "cell": 18
+        },
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1536,
+          512
+        ],
+        "before": "8b2d794840bb6749d7422e2542a14856652cb3a942a10cebcb9f72be3ef91ef9",
+        "after": "8b2d794840bb6749d7422e2542a14856652cb3a942a10cebcb9f72be3ef91ef9"
+      },
+      "unknownWords": [
+        "サンドイッチ",
+        "KOMUGI",
+        "toString",
+        "朝焼きパン使用",
+        "¥230",
+        "要冷蔵 10℃以下"
+      ],
+      "observerRestored": true,
+      "actualFillTextCalls": 284,
+      "textProvenanceRecords": 446
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "No product mutation, full town startup, WebGL, compiled-runtime verification, animation acceptance, hardware/performance claim or publication.",
+    "Crops are actual 256x128 atlas pixels; the comparison panel enlarges them 3x for reading.",
+    "Only the written flavour identity changes; the existing food-window artwork, hue turns and English ribbon remain.",
+    "No asynchronous painted-image loads are invoked by createLabelAtlas. A manual original-cell redraw exercises the real flavour repaint entry point.",
+    "Written-word assertions use actual fillText and ImageData-copy provenance, not OCR; inspect retained native PNGs for visual legibility."
+  ],
+  "checksPassed": true,
+  "requests": [
+    {
+      "variant": "baseline",
+      "file": "src/world/interiors/store-advertising.js",
+      "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa",
+      "override": true
+    },
+    {
+      "variant": "baseline",
+      "file": "src/world/interiors/sakura-print.js",
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37",
+      "override": false
+    },
+    {
+      "variant": "baseline",
+      "file": "vendor/three.module.js",
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "override": false
+    },
+    {
+      "variant": "baseline",
+      "file": "src/commerce/fresh-labels.js",
+      "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd",
+      "override": true
+    },
+    {
+      "variant": "baseline",
+      "file": "src/assets.js",
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "override": false
+    },
+    {
+      "variant": "baseline",
+      "file": "src/commerce/brands.js",
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288",
+      "override": false
+    },
+    {
+      "variant": "baseline",
+      "file": "src/commerce/catalogue.js",
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "override": false
+    },
+    {
+      "variant": "baseline",
+      "file": "src/commerce/products-data.js",
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "src/world/interiors/store-advertising.js",
+      "sha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed",
+      "override": true
+    },
+    {
+      "variant": "candidate",
+      "file": "src/world/interiors/sakura-print.js",
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "vendor/three.module.js",
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "src/assets.js",
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "src/commerce/brands.js",
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "src/commerce/catalogue.js",
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "src/commerce/products-data.js",
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "override": false
+    },
+    {
+      "variant": "candidate",
+      "file": "src/commerce/fresh-labels.js",
+      "sha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0",
+      "override": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/commerce/fresh-labels.js",
+      "bytes": 9589,
+      "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd",
+      "finalSha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd"
+    },
+    {
+      "path": "/workspace/johansson-label-review/baseline/src/commerce/fresh-labels.js",
+      "bytes": 9589,
+      "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd",
+      "finalSha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd"
+    },
+    {
+      "path": "/workspace/johansson-label-review/candidate/src/commerce/fresh-labels.js",
+      "bytes": 9894,
+      "sha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0",
+      "finalSha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/world/interiors/store-advertising.js",
+      "bytes": 15767,
+      "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa",
+      "finalSha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa"
+    },
+    {
+      "path": "/workspace/johansson-label-review/baseline/src/world/interiors/store-advertising.js",
+      "bytes": 15767,
+      "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa",
+      "finalSha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa"
+    },
+    {
+      "path": "/workspace/johansson-label-review/candidate/src/world/interiors/store-advertising.js",
+      "bytes": 16149,
+      "sha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed",
+      "finalSha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/world/gull-sakura-raid.js",
+      "bytes": 13963,
+      "sha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3",
+      "finalSha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3"
+    },
+    {
+      "path": "/workspace/johansson-label-review/baseline/src/world/gull-sakura-raid.js",
+      "bytes": 13963,
+      "sha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3",
+      "finalSha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3"
+    },
+    {
+      "path": "/workspace/johansson-label-review/candidate/src/world/gull-sakura-raid.js",
+      "bytes": 13958,
+      "sha256": "5c33d4c171cd4b5f86215ca12696cd7bcfc486f4e1311e3b803fc3e812466ce8",
+      "finalSha256": "5c33d4c171cd4b5f86215ca12696cd7bcfc486f4e1311e3b803fc3e812466ce8"
+    },
+    {
+      "path": "/workspace/johansson-label-review/manifest.json",
+      "bytes": 752,
+      "sha256": "b199f8b918e199f7249547e51480cc2c1f9c1b80bb481f8de4176734542dcc14",
+      "finalSha256": "b199f8b918e199f7249547e51480cc2c1f9c1b80bb481f8de4176734542dcc14"
+    },
+    {
+      "path": "/workspace/johansson-label-review/sandwich-flavour-words.patch",
+      "bytes": 5781,
+      "sha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+      "finalSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122"
+    },
+    {
+      "path": "/workspace/johansson-label-review/atlas-diagnostic.mjs",
+      "bytes": 16032,
+      "sha256": "4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8",
+      "finalSha256": "4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/world/interiors/sakura-print.js",
+      "bytes": 813,
+      "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37",
+      "finalSha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/vendor/three.module.js",
+      "bytes": 1314680,
+      "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "finalSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/assets.js",
+      "bytes": 255,
+      "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "finalSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/commerce/brands.js",
+      "bytes": 1346,
+      "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288",
+      "finalSha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/commerce/catalogue.js",
+      "bytes": 1039,
+      "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "finalSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    {
+      "path": "/workspace/nj22az.github.io/johansson-town/src/commerce/products-data.js",
+      "bytes": 48166,
+      "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "finalSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    }
+  ],
+  "inputsStable": true,
+  "harnessStable": true,
+  "manifestStable": true,
+  "finishedAt": "2026-11-28T11:15:18.106Z",
+  "passed": true
+}

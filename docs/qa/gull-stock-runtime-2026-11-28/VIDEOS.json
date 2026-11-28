@@ -1,0 +1,20 @@
+[
+  {
+    "file": "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/full-finalized-playwright.webm",
+    "bytes": 43834339,
+    "sha256": "fca6d0525b723b53b47498e48cff44875e68e4a3f65220af949775ca3c9f84d5",
+    "copied": false
+  },
+  {
+    "file": "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/natural-peck-retreat-unpaused.webm",
+    "bytes": 6843606,
+    "sha256": "89b92bd071132925123995c1f396204b57f54d212a0d70f36fec4c1ec2e64615",
+    "copied": false
+  },
+  {
+    "file": "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/full-finalized-playwright.webm",
+    "bytes": 7536680,
+    "sha256": "a0ff5dedd5b23ea77151bd7244f73b98ca950771636cd360ae0ae7652306b88b",
+    "copied": false
+  }
+]

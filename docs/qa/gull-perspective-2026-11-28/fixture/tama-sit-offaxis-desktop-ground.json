@@ -1,0 +1,230 @@
+{
+  "runId": "2026-11-28T11-17-44-574Z-e192b753",
+  "sourceHash": "52d71741e71fddd1e501327fd4a31697e668b3e35e97323389b224c708295d50",
+  "scope": "SOURCE MODULE SCENE RENDER",
+  "limitations": "Source modules in an isolated fixture scene. Not published, full-World, physical-device, or aesthetic verification.",
+  "id": "tama-sit-offaxis-desktop-ground",
+  "caseId": "tama-sit",
+  "view": "offaxis",
+  "viewport": {
+    "name": "desktop",
+    "width": 1280,
+    "height": 800
+  },
+  "context": "ground",
+  "status": "passed-source-module-render-checks",
+  "errors": [],
+  "checks": [
+    {
+      "name": "actual colour sprite visible with Kikkou off",
+      "ok": true,
+      "changedPixels": 10803,
+      "meanRgbDifference": 0.632798828125
+    },
+    {
+      "name": "actual colour sprite visible with Kikkou on",
+      "ok": true,
+      "changedPixels": 10791,
+      "meanRgbDifference": 0.61483984375
+    },
+    {
+      "name": "native body render target is populated",
+      "ok": true,
+      "opaquePixels": 780
+    },
+    {
+      "name": "actual card shader retains PIXEL_INK pixels",
+      "ok": true,
+      "inkColourPixels": 1682
+    },
+    {
+      "name": "card contributes no ID rectangle",
+      "ok": true,
+      "idBytesChanged": 0
+    },
+    {
+      "name": "main view uses the game perspective defaults",
+      "ok": true
+    },
+    {
+      "name": "WebGL completed without an error or context loss",
+      "ok": true,
+      "glError": 0
+    }
+  ],
+  "files": {
+    "off": "tama-sit-offaxis-desktop-ground-off.png",
+    "on": "tama-sit-offaxis-desktop-ground-on.png",
+    "raw": "tama-sit-offaxis-desktop-ground-raw.png",
+    "native": "tama-sit-offaxis-desktop-ground-native.png",
+    "strip": "tama-sit-offaxis-desktop-ground-strip.png",
+    "metadata": "tama-sit-offaxis-desktop-ground.json"
+  },
+  "startedAt": "2026-11-28T11:17:50.439Z",
+  "metrics": {
+    "offVisible": {
+      "changedPixels": 10803,
+      "meanRgbDifference": 0.632798828125
+    },
+    "onVisible": {
+      "changedPixels": 10791,
+      "meanRgbDifference": 0.61483984375
+    },
+    "idBytesChanged": 0,
+    "raw": {
+      "opaquePixels": 9545,
+      "inkColourPixels": 1682,
+      "bounds": {
+        "minX": 433,
+        "minY": 386,
+        "maxX": 572,
+        "maxY": 512
+      },
+      "width": 1280,
+      "height": 800
+    },
+    "native": {
+      "opaquePixels": 780,
+      "inkColourPixels": 0,
+      "bounds": {
+        "minX": 5,
+        "minY": 6,
+        "maxX": 46,
+        "maxY": 43
+      },
+      "width": 72,
+      "height": 72
+    },
+    "offCalls": 24,
+    "onCalls": 24,
+    "offTriangles": 4452,
+    "onTriangles": 4430,
+    "cel": {
+      "converted": 20,
+      "skipped": 2,
+      "visited": 22
+    },
+    "renderer": {
+      "softwareExpected": true,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareObserved": true,
+      "dpr": 1,
+      "superScale": 1,
+      "samples": 0,
+      "fxaa": true,
+      "shadowMaps": false,
+      "outputColorSpace": "srgb",
+      "toneMapping": 0
+    }
+  },
+  "camera": {
+    "type": "PerspectiveCamera",
+    "fov": 65,
+    "near": 0.15,
+    "far": 640,
+    "aspect": 1.6,
+    "position": [
+      22.74804167376883,
+      1.7,
+      -39.135133796857396
+    ],
+    "quaternion": [
+      -0.2584553579326044,
+      -0.5993788479245468,
+      -0.21308225923575413,
+      0.7270087863399997
+    ],
+    "anchor": [
+      24.4,
+      0.2,
+      -39.85
+    ],
+    "description": "Standing-eye source-scene view using the actual game perspective settings.",
+    "spriteLens": {
+      "type": "PerspectiveCamera",
+      "position": [
+        22.74804167376883,
+        1.7,
+        -39.135133796857396
+      ],
+      "projection": [
+        5.500741492571268,
+        0,
+        0,
+        0,
+        0,
+        5.500741492571368,
+        0,
+        0,
+        -0.9208362114647723,
+        -0.1278776100434525,
+        -1.0004688598890363,
+        -1,
+        0,
+        0,
+        -0.30007032898335545,
+        0
+      ]
+    }
+  },
+  "subject": {
+    "caseId": "tama-sit",
+    "kind": "Tama",
+    "state": {
+      "spot": "counter",
+      "mode": "settled",
+      "minutes": 420
+    },
+    "rootPosition": [
+      24.4,
+      0,
+      -39.85
+    ],
+    "native": {
+      "dots": 72,
+      "span": 0.84,
+      "fps": 24,
+      "layer": 30
+    },
+    "posing": "Actual buildTama tick/day/route. No animal placement or rig override.",
+    "isolation": "Actual source builder, no full town. Neutral ground is a diagnostic plane at actual layout height. Other gulls are hidden only in this isolated fixture.",
+    "nativeImage": "Native body render-target readback before the card adds its own pixel ink; raw linear target colours, not a final screenshot.",
+    "context": "ground",
+    "groundHeight": 0,
+    "shadowHasHullFlag": true,
+    "cardHasHullFlag": false,
+    "cardNoInk": true
+  },
+  "fixtureScope": "SOURCE MODULE SCENE RENDER — not published-site or full-world verification",
+  "images": {
+    "off": {
+      "path": "tama-sit-offaxis-desktop-ground-off.png",
+      "bytes": 145680,
+      "sha256": "0c9e5fc64d5080ca06c1001b89508e26de11b574fea23f73b96e1a85b7653093",
+      "width": 1280,
+      "height": 800
+    },
+    "on": {
+      "path": "tama-sit-offaxis-desktop-ground-on.png",
+      "bytes": 145076,
+      "sha256": "f2af39a9d27ed462ebf227e6171e33a7c04955e4350e5235f124de77077b2407",
+      "width": 1280,
+      "height": 800
+    },
+    "raw": {
+      "path": "tama-sit-offaxis-desktop-ground-raw.png",
+      "bytes": 27237,
+      "sha256": "3d65ee4cc00536f5bcd91a576c9659f1685637cbb54971fcf8dd9649fed0f935",
+      "width": 1280,
+      "height": 800
+    },
+    "native": {
+      "path": "tama-sit-offaxis-desktop-ground-native.png",
+      "bytes": 2565,
+      "sha256": "be1d59201a9b0e870cbde754a512826d9733b4deb6988f40d2b433446930809b",
+      "width": 72,
+      "height": 72
+    }
+  },
+  "completedAt": "2026-11-28T11:17:52.106Z"
+}

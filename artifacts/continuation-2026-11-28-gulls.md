@@ -671,3 +671,133 @@ was independently reviewed and root Python syntax-check passed; no reconstructio
 identity gate precedes the bounded pitch-only candidate, and temporary receipt scaffolding must not become a permanent
 default-off official generator. Source c71 remains held for compiled stock capture; ferry/water/market/beer candidates
 remain unaccepted external work. Full guard/publication, original booth branch, later polish/stage5 and owner gates persist.
+
+### 11:06 UTC · compiled physical stock trip passed; water/market runtime rebuilt
+
+The unchanged full compiled harness SHA4c6043f0713e3e72f1bd5c0bdebd8fa75462a603a4087b0b37c4bb38d95c4ebb completed
+desktop and phone, exit0, at `/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z`
+(`gull-raid-runtime-look-r4.log`). HEAD48e44ec, source/runtimec71 and boot-Dwr537pe remained stable. LIVE-BEFORE was
+explicitly skipped, retaining the earlier independent normal-TLS main298b027 proof. Desktop peck and retreat ran
+251.421 wall seconds genuinely unpaused, without audit stepping or forced renders. Phone checkpoints were explicitly
+stepped, not a second natural film. Both use the actual controller, public camera entry, doors and real shop adapter.
+Each actual packed beauty buffer changes24→23 food/print/wrapper parts at bill contact; saved stock is23 and the exact
+same three-part package is carried, dropped on the actual Sakura roof beside the nest and retained while Shio returns.
+Player, bag, wallet and view preference remain unchanged; original observers restore with no errors or overflow.
+
+Root inspected desktop and phone fixed-camera before/after shelf PNGs: a real visible gap remains. Normal pickup POV
+shows the full-size package very close to the actual eye; roof POV alone does not frame the package. Explicitly posed
+roof views show the same package/reserve and pixel birds. Phone side views show actual contact, but forward/front and
+three-quarter inspection cameras were inside the chiller/wall and cannot accept artwork. Safe supplemental views and
+motion review remain separate. This passes the owner's physical-stock component, not every gull-polish requirement,
+physical-device performance, Safari/WebKit, the full publication guard or publication. Desktop full film43,834,339B
+SHAfca6d0525b723b53b47498e48cff44875e68e4a3f65220af949775ca3c9f84d5; unchanged-speed natural excerpt6,843,606B
+SHA89b92bd071132925123995c1f396204b57f54d212a0d70f36fec4c1ec2e64615; phone film7,536,680B
+SHAa0ff5dedd5b23ea77151bd7244f73b98ca950771636cd360ae0ae7652306b88b. No hardware FPS claim.
+
+The market fish capture at10:08 exposed a distinct real4mm penetration: damp pad top.165, bare-slab anchor.16.
+The reviewed production market patch SHA81394385b9602c0bb1aa4631262980fa89fe3f7da9126a741ab962ea2eab0512 and
+water patch SHA05ce8125d71b18c9a104be1792b2ae64a76e76f78b4d650bd40de9a4ea0a79c3 are now applied. Market uses
+the real pad top and shifts its foot route100mm off the drain; no drawn quarter geometry changes. Exact comparison
+`gull-market-compare-2026-11-28T10-46-35-419Z/RESULTS.md` proves968 raw buffers/30,575,100bytes and all local/world
+matrices identical. Market walk/leave lengths and times unchanged; approach duration changes0–28.971ms. Arclength
+remapping means sampled flight altitude is not uniformly shifted5mm. Actual finite pad/drain/grate/sole tests pass.
+
+Water binds original ordinary sea/basin geometry before temporary section swaps, independently matches the shader's
+triangles and ship/pit holes at the actual right eye, and corrects only sea-catch height/loose-fish contact. No camera
+input, global ocean, sea-level, boat or beach edit. Other-view existing ocean LOD discrepancy remains explicitly outside
+this fixed-eye contract. Source now2a562732e267db3c9e57b777eac1b16e68d5fe7d7425963d31808d88fec6cf8d. Focused source
+checks21/21 and remaining gull regressions25/25 pass with normal Node isolation. Official runtime builder retained the
+published-main graph and rebuilt boot-DAhJmbwB.js,61JS; six integration files pass15/15. Logs under
+`/workspace/gull-market-water-{source,regression,runtime-build,runtime-verified}-r1.log`. New compiled sea/market GPU
+acceptance is pending. One unchanged market capture is authorized next; source/runtime held during it.
+
+Beer unmodified early/final source identity passed (receipt57192384b455680efc90713aa9b8a43f53a5404a010d5f9c96996575a56bc7e5),
+pinning1,021 files in its separate immutable input-site. Root authorized one cached paired pre-bake source reconstruction
+wrapper0763e94f219a4427441a5e3d0695defedd4e7d5df4e1c375f134904823967b90; session25211 closed exit0 with both prefixes
+recorded at `/tmp/can-pitch-prefix-pair-r1/report.json`. No Node/browser export, native bake, product edit or promotion.
+Its measured propagation is under review; a successful measurement is not animation acceptance. Lip-owner product
+and retained audit+3/−14 remain unchanged; original beer-booth branch unmerged.
+
+Ferry's external actual-shore proof failed first atf36, then landing-offset candidate atf85, then paired-settle candidate
+atf146. All immutable archives remain in `/workspace/johansson-onsen-clearance/`. Passive f146 trace reproduces the same
+strict failure bit-exact: frozen root/phase and107.873degree turn lose intended-posture reach already at64.455degrees
+(f104), before translation resumes. A real supported shuffle is required; do not smooth the rejected80mm hip dip.
+The stopped-landing boundary also retains a measured.1822m/s ankle-velocity change and is not C2. Turn admission/API
+contract is prepare-only, being independently reviewed for native/filter/phase circularity and cadence limits. No new
+physical variant or ferry/helper product patch accepted. All-body/manual/other-port/visual acceptance remains open.
+
+Cosmetic follow-up: actual stolen slot23 maps to Tuna, but runtime atlas recolours the original Japanese egg label
+and the activity still says egg. Preserve actual package identity/UVs; correct authored label generation/activity later.
+
+### 11:22 UTC · actual market pickup passed; shared sprite perspective and truthful labels rebuilt
+
+Unchanged market harness1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d completed one sequential desktop
+natural + fresh phone stepped run, session18829 exit0. Raw `/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z`,
+log `/workspace/gull-fish-runtime-look-r2.log`, preflight `gull-fish-runtime-r2-preflight.json`. Both pass with exact
+HEAD48e44ec, source/runtime2a562/bootDAh, assets stable and no page errors. Desktop real8s action/retreat consumed
+199.488wallseconds unpaused; first pickup3.615667s, actual minimum fish/floor clearance.9999935mm, maximum quaternion
+step.081488rad. No forced render, camera/card operation or explicit step during that interval. Saved player state and
+real camera exit pass. Root inspected actual-eye pickup/recovery PNGs, with fish visibly carried.
+
+The posed side/three-quarter views did NOT accept visible attachment: the fish projected ahead of the pixel bill and
+one view was partly occluded by a fish box. Static inspection confirmed the shared old orthographic portrait could
+misalign real props in normal close/off-axis views too. This was not a food-identity failure. The shared sprite now
+crops the actual main-camera projection to its span-square, retaining exact world/view matrix, near/far, viewOffset
+and zoom. Perspective cards move along the actual camera-to-creature ray with view-depth size compensation; ordinary
+orthographic inspection cameras keep parallel placement/size. Dots/nearest filtering/private layers/ink/24Hz cadence
+stay unchanged. Actual refreshes map body/bill/feet and same-world food to the same screen positions; the unchanged
+24Hz texture cache still requires moving-mouth inspection. Agent seagull_camera independently source-reviewed it.
+
+The strengthened guarded pixel-sprite-parent test uses actual gull points in12 close/distant, off-axis, shifted/zoomed,
+rotated/scaled shop and perspective/orthographic cases. Exact old HEAD selector fails the new geometric assertion at
+1.1m (`/workspace/johansson-pixel-projection/baseline-negative-control-r2.log`); its earlier r1 stopped at a lens-type
+assertion and is not the geometric control. Seven relevant source/product/brand/cat/gull/ink files pass27/27
+(`/workspace/gull-pixel-label-source-r1.log`), with no weakened bounds.
+
+Existing official `tools/animal-render-check.mjs` completed8/8 source-only rows for Tama/gull near/off-axis,
+desktop/mobile, Kikkou off/on at `/workspace/johansson-checks/animal-perspective-r1`, session71081 exit0, log
+`/workspace/animal-perspective-r1.log`. Root inspected four representative ON PNGs: animals remain visible/pixelled;
+extreme-near phone cat clips at the viewport edge, and her stiff hind-leg sitting artwork remains queued. This is
+neither full-World nor visible food-attachment acceptance. Fixture graph hash52d71741e71fddd1e501327fd4a31697e668b3e35e97323389b224c708295d50
+predates one subsequent explanatory header comment in pixel-sprite.js; no functional change after the fixture closed.
+
+Truthful sandwich words are now authored, reviewed patchcb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122.
+Runtime Canvas2D painter selects Ham/Tuna Japanese words; base remains egg, generic unknown names are safe even for
+toString. Generic gull activity now says sandwich. No cell, UV, geometry, price, brand or filling artwork changes.
+ONE paired minimal native Canvas2D diagnostic (harness4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8)
+passed before application, session36461 exit0, at `/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z`.
+Both root and reviewer inspected the panel/native crops: Japanese correct, original and all pixels outside the two
+variants identical, tea control/repaints deterministic,18 inputs stable. Existing English ribbon still partly covers
+price/storage text as before; no broad layout change. No generated atlas/image was hand-edited or new test suite added.
+
+Official build retained published-main runtime input and rebuilt source945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251,
+boot-DRf7QIYq.js,61JS (`/workspace/gull-perspective-label-runtime-build-r1.log`). Correct six integration files pass15/15
+(`...runtime-verified-r2.log`). The first r1 had14 checks because a nonexistent guessed test filename matched nothing;
+root compared names and reran with actual sakura-gull-occupancy.test.mjs. Do not relabel r1 as15. No full guard or push.
+
+Compiled stock evidence is now curated losslessly at `docs/qa/gull-stock-runtime-2026-11-28/README.md` (~6MB), including
+the actual gap images, unchanged harness/protocol/log, full compressed report/draws/saves and original/artifact digests.
+Large unchanged-speed films stay in raw workspace, with pinned video digests. Agent turn_contract_review is curating
+its own `docs/qa/gull-perspective-2026-11-28/` source-only bundle; do not mix its source hash with compiled acceptance.
+
+New external sea and safe short phone shelf-angle harnesses are being authored, not run. Their main-lens selector must
+require layer0/main camera: the new private PerspectiveCamera also copies near.025, so the historical broad selectors
+in successful old stock/fish harnesses cannot be reused unchanged on this new runtime. Preserve those old harnesses.
+New sea proof must observe actual submitted geometry/current camera/uniforms/uTime and distinguish draw-time from event
+time. Safe aisle/side/rear views retain real world occluders; no repeat full stock trip solely for camera angles.
+
+Beer source pair narrow gates pass, but actual downstream can path extends native248..275 (not merely source257..266),
+with lip change5.630mm, can/rim/IK6.476mm, outside-window can70.5µm atf272, unchanged intended IK orientation/pole/chest.
+Default-enabled clean candidate2ff7d9c02f977a83838cc148b657d2967c1cd723644d701ee514b123d7f07d00 removes temporary receipt flag.
+Root read diff/review/native A/B plan and AST checked it. Proper isolated Officee851a0/Town48e44ec pairs plus exact receipt
+overlay/dependencies are under `/workspace/johansson-checks/can-native-bake-r1/`. At11:22 root authorized ONE sequential
+normal factory-startup official native control0dd9 then candidate2ff7 generation, each fresh exporters/output only in
+its isolated Town, no --sheet/cache/wrapper/receipt or live product writes. First failed run stops pair without retry.
+Beer has sole GPU/heavy CPU; gull/foot workers prepare source only. Native source/input/output identities, choreography
+and contact data must be reviewed before tests/audit/sheets. No promotion or claim of historical Blender equivalence.
+
+Ferry external preparation continues: real neutral supported rest landing with Hermite return and actual drawn history,
+then admitted physical shuffle. Exact native replay must include .32s mode fade,12/s step-size filter/velocity and14/s
+joint filtering, not the old approximate template. A lazy read-only native snapshot API is being prepared; no new
+physical proof or product patch has run. The f146 and stopped-return failures remain authoritative. Original all-body/
+manual/other-port beer-booth/Tama/stage5/full-guard/publication and owner-gated creatures/opengame queue remains open.

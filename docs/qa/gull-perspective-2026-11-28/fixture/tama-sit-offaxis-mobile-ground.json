@@ -1,0 +1,230 @@
+{
+  "runId": "2026-11-28T11-17-44-574Z-e192b753",
+  "sourceHash": "52d71741e71fddd1e501327fd4a31697e668b3e35e97323389b224c708295d50",
+  "scope": "SOURCE MODULE SCENE RENDER",
+  "limitations": "Source modules in an isolated fixture scene. Not published, full-World, physical-device, or aesthetic verification.",
+  "id": "tama-sit-offaxis-mobile-ground",
+  "caseId": "tama-sit",
+  "view": "offaxis",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "context": "ground",
+  "status": "passed-source-module-render-checks",
+  "errors": [],
+  "checks": [
+    {
+      "name": "actual colour sprite visible with Kikkou off",
+      "ok": true,
+      "changedPixels": 10333,
+      "meanRgbDifference": 1.835228055251752
+    },
+    {
+      "name": "actual colour sprite visible with Kikkou on",
+      "ok": true,
+      "changedPixels": 10323,
+      "meanRgbDifference": 1.771599424798477
+    },
+    {
+      "name": "native body render target is populated",
+      "ok": true,
+      "opaquePixels": 780
+    },
+    {
+      "name": "actual card shader retains PIXEL_INK pixels",
+      "ok": true,
+      "inkColourPixels": 1562
+    },
+    {
+      "name": "card contributes no ID rectangle",
+      "ok": true,
+      "idBytesChanged": 0
+    },
+    {
+      "name": "main view uses the game perspective defaults",
+      "ok": true
+    },
+    {
+      "name": "WebGL completed without an error or context loss",
+      "ok": true,
+      "glError": 0
+    }
+  ],
+  "files": {
+    "off": "tama-sit-offaxis-mobile-ground-off.png",
+    "on": "tama-sit-offaxis-mobile-ground-on.png",
+    "raw": "tama-sit-offaxis-mobile-ground-raw.png",
+    "native": "tama-sit-offaxis-mobile-ground-native.png",
+    "strip": "tama-sit-offaxis-mobile-ground-strip.png",
+    "metadata": "tama-sit-offaxis-mobile-ground.json"
+  },
+  "startedAt": "2026-11-28T11:17:52.109Z",
+  "metrics": {
+    "offVisible": {
+      "changedPixels": 10333,
+      "meanRgbDifference": 1.835228055251752
+    },
+    "onVisible": {
+      "changedPixels": 10323,
+      "meanRgbDifference": 1.771599424798477
+    },
+    "idBytesChanged": 0,
+    "raw": {
+      "opaquePixels": 9252,
+      "inkColourPixels": 1562,
+      "bounds": {
+        "minX": 0,
+        "minY": 411,
+        "maxX": 123,
+        "maxY": 540
+      },
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "opaquePixels": 780,
+      "inkColourPixels": 0,
+      "bounds": {
+        "minX": 5,
+        "minY": 6,
+        "maxX": 46,
+        "maxY": 43
+      },
+      "width": 72,
+      "height": 72
+    },
+    "offCalls": 24,
+    "onCalls": 24,
+    "offTriangles": 4452,
+    "onTriangles": 4430,
+    "cel": {
+      "converted": 20,
+      "skipped": 2,
+      "visited": 22
+    },
+    "renderer": {
+      "softwareExpected": true,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareObserved": true,
+      "dpr": 1,
+      "superScale": 1,
+      "samples": 0,
+      "fxaa": true,
+      "shadowMaps": false,
+      "outputColorSpace": "srgb",
+      "toneMapping": 0
+    }
+  },
+  "camera": {
+    "type": "PerspectiveCamera",
+    "fov": 65,
+    "near": 0.15,
+    "far": 640,
+    "aspect": 0.46208530805687204,
+    "position": [
+      22.74804167376883,
+      1.7,
+      -39.135133796857396
+    ],
+    "quaternion": [
+      -0.2584553579326044,
+      -0.5993788479245468,
+      -0.21308225923575413,
+      0.7270087863399997
+    ],
+    "anchor": [
+      24.4,
+      0.2,
+      -39.85
+    ],
+    "description": "Standing-eye source-scene view using the actual game perspective settings.",
+    "spriteLens": {
+      "type": "PerspectiveCamera",
+      "position": [
+        22.74804167376883,
+        1.7,
+        -39.135133796857396
+      ],
+      "projection": [
+        5.500741492571267,
+        0,
+        0,
+        0,
+        0,
+        5.500741492571368,
+        0,
+        0,
+        -0.9208362114647723,
+        -0.1278776100434525,
+        -1.0004688598890363,
+        -1,
+        0,
+        0,
+        -0.30007032898335545,
+        0
+      ]
+    }
+  },
+  "subject": {
+    "caseId": "tama-sit",
+    "kind": "Tama",
+    "state": {
+      "spot": "counter",
+      "mode": "settled",
+      "minutes": 420
+    },
+    "rootPosition": [
+      24.4,
+      0,
+      -39.85
+    ],
+    "native": {
+      "dots": 72,
+      "span": 0.84,
+      "fps": 24,
+      "layer": 30
+    },
+    "posing": "Actual buildTama tick/day/route. No animal placement or rig override.",
+    "isolation": "Actual source builder, no full town. Neutral ground is a diagnostic plane at actual layout height. Other gulls are hidden only in this isolated fixture.",
+    "nativeImage": "Native body render-target readback before the card adds its own pixel ink; raw linear target colours, not a final screenshot.",
+    "context": "ground",
+    "groundHeight": 0,
+    "shadowHasHullFlag": true,
+    "cardHasHullFlag": false,
+    "cardNoInk": true
+  },
+  "fixtureScope": "SOURCE MODULE SCENE RENDER — not published-site or full-world verification",
+  "images": {
+    "off": {
+      "path": "tama-sit-offaxis-mobile-ground-off.png",
+      "bytes": 69879,
+      "sha256": "c2a245a02f61c34eb0b9b247ca6300f82b75c5a0314b81cc98c7ac05b84fed50",
+      "width": 390,
+      "height": 844
+    },
+    "on": {
+      "path": "tama-sit-offaxis-mobile-ground-on.png",
+      "bytes": 69198,
+      "sha256": "53cbb6b5ce1bd54157c9205b9269a3dc4f53c50b2855cefcfac5c1fbb960492d",
+      "width": 390,
+      "height": 844
+    },
+    "raw": {
+      "path": "tama-sit-offaxis-mobile-ground-raw.png",
+      "bytes": 13441,
+      "sha256": "380c7bd45ddf6954c703aaa502857427d3ffca8ab4afc174f1c8098bacf06a98",
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "path": "tama-sit-offaxis-mobile-ground-native.png",
+      "bytes": 2565,
+      "sha256": "be1d59201a9b0e870cbde754a512826d9733b4deb6988f40d2b433446930809b",
+      "width": 72,
+      "height": 72
+    }
+  },
+  "completedAt": "2026-11-28T11:17:53.096Z"
+}

@@ -1,0 +1,230 @@
+{
+  "runId": "2026-11-28T11-17-44-574Z-e192b753",
+  "sourceHash": "52d71741e71fddd1e501327fd4a31697e668b3e35e97323389b224c708295d50",
+  "scope": "SOURCE MODULE SCENE RENDER",
+  "limitations": "Source modules in an isolated fixture scene. Not published, full-World, physical-device, or aesthetic verification.",
+  "id": "gull-glide-near-mobile-ground",
+  "caseId": "gull-glide",
+  "view": "near",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844
+  },
+  "context": "ground",
+  "status": "passed-source-module-render-checks",
+  "errors": [],
+  "checks": [
+    {
+      "name": "actual colour sprite visible with Kikkou off",
+      "ok": true,
+      "changedPixels": 18048,
+      "meanRgbDifference": 4.576540284360189
+    },
+    {
+      "name": "actual colour sprite visible with Kikkou on",
+      "ok": true,
+      "changedPixels": 17943,
+      "meanRgbDifference": 4.521815125369628
+    },
+    {
+      "name": "native body render target is populated",
+      "ok": true,
+      "opaquePixels": 102
+    },
+    {
+      "name": "actual card shader retains PIXEL_INK pixels",
+      "ok": true,
+      "inkColourPixels": 6614
+    },
+    {
+      "name": "card contributes no ID rectangle",
+      "ok": true,
+      "idBytesChanged": 0
+    },
+    {
+      "name": "main view uses the game perspective defaults",
+      "ok": true
+    },
+    {
+      "name": "WebGL completed without an error or context loss",
+      "ok": true,
+      "glError": 0
+    }
+  ],
+  "files": {
+    "off": "gull-glide-near-mobile-ground-off.png",
+    "on": "gull-glide-near-mobile-ground-on.png",
+    "raw": "gull-glide-near-mobile-ground-raw.png",
+    "native": "gull-glide-near-mobile-ground-native.png",
+    "strip": "gull-glide-near-mobile-ground-strip.png",
+    "metadata": "gull-glide-near-mobile-ground.json"
+  },
+  "startedAt": "2026-11-28T11:17:54.933Z",
+  "metrics": {
+    "offVisible": {
+      "changedPixels": 18048,
+      "meanRgbDifference": 4.576540284360189
+    },
+    "onVisible": {
+      "changedPixels": 17943,
+      "meanRgbDifference": 4.521815125369628
+    },
+    "idBytesChanged": 0,
+    "raw": {
+      "opaquePixels": 17392,
+      "inkColourPixels": 6614,
+      "bounds": {
+        "minX": 82,
+        "minY": 371,
+        "maxX": 348,
+        "maxY": 483
+      },
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "opaquePixels": 102,
+      "inkColourPixels": 0,
+      "bounds": {
+        "minX": 18,
+        "minY": 23,
+        "maxX": 41,
+        "maxY": 31
+      },
+      "width": 56,
+      "height": 56
+    },
+    "offCalls": 22,
+    "onCalls": 23,
+    "offTriangles": 1088,
+    "onTriangles": 1090,
+    "cel": {
+      "converted": 85,
+      "skipped": 8,
+      "visited": 93
+    },
+    "renderer": {
+      "softwareExpected": true,
+      "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "softwareObserved": true,
+      "dpr": 1,
+      "superScale": 1,
+      "samples": 0,
+      "fxaa": true,
+      "shadowMaps": false,
+      "outputColorSpace": "srgb",
+      "toneMapping": 0
+    }
+  },
+  "camera": {
+    "type": "PerspectiveCamera",
+    "fov": 65,
+    "near": 0.15,
+    "far": 640,
+    "aspect": 0.46208530805687204,
+    "position": [
+      -7.198629150101524,
+      7.6625,
+      -28.03137084989848
+    ],
+    "quaternion": [
+      -0.023778969413161054,
+      0.9220942296405827,
+      0.05740751045650845,
+      0.3819439357031003
+    ],
+    "anchor": [
+      -8.33,
+      7.4624999999999995,
+      -26.900000000000002
+    ],
+    "description": "Diagnostic close view using the actual game perspective settings.",
+    "spriteLens": {
+      "type": "PerspectiveCamera",
+      "position": [
+        -7.198629150101524,
+        7.6625,
+        -28.03137084989848
+      ],
+      "projection": [
+        2.3035022137995957,
+        0,
+        0,
+        0,
+        0,
+        2.303502213799587,
+        0,
+        0,
+        5.075305255429298e-15,
+        -1.2688263138573196e-15,
+        -1.0004688598890363,
+        -1,
+        0,
+        0,
+        -0.30007032898335545,
+        0
+      ]
+    }
+  },
+  "subject": {
+    "caseId": "gull-glide",
+    "kind": "Harbour gull (umineko)",
+    "state": {
+      "bird": 0,
+      "time": 5,
+      "flapCycle": 5
+    },
+    "rootPosition": [
+      -8.33,
+      7.4624999999999995,
+      -26.900000000000002
+    ],
+    "native": {
+      "dots": 56,
+      "span": 1.4,
+      "fps": 24,
+      "layer": 26
+    },
+    "posing": "Actual buildGulls/update orbit. Other three birds are isolated out of this source-scene diagnostic, not moved.",
+    "isolation": "Actual source builder, no full town. Neutral ground is a diagnostic plane at actual layout height. Other gulls are hidden only in this isolated fixture.",
+    "nativeImage": "Native body render-target readback before the card adds its own pixel ink; raw linear target colours, not a final screenshot.",
+    "context": "ground",
+    "groundHeight": 0,
+    "shadowHasHullFlag": false,
+    "cardHasHullFlag": false,
+    "cardNoInk": true
+  },
+  "fixtureScope": "SOURCE MODULE SCENE RENDER — not published-site or full-world verification",
+  "images": {
+    "off": {
+      "path": "gull-glide-near-mobile-ground-off.png",
+      "bytes": 67039,
+      "sha256": "080b30ab60d52e4e7cc2278cc1a4a80c5c70c9c8cec0bb59d42c77f83978ffba",
+      "width": 390,
+      "height": 844
+    },
+    "on": {
+      "path": "gull-glide-near-mobile-ground-on.png",
+      "bytes": 69630,
+      "sha256": "e6cd61c0b4c6d4c58b04264c632b5cfcedb5b78bef98930f05d22cb7d01c0351",
+      "width": 390,
+      "height": 844
+    },
+    "raw": {
+      "path": "gull-glide-near-mobile-ground-raw.png",
+      "bytes": 11473,
+      "sha256": "814d6cb8d2affa1252115e229df77194bed5985f3811f1c4df4c4618152e6155",
+      "width": 390,
+      "height": 844
+    },
+    "native": {
+      "path": "gull-glide-near-mobile-ground-native.png",
+      "bytes": 803,
+      "sha256": "2a36612d74c89204f596c1b0032bd77a05306bd2dc9249cd0c6e964d3c05b9cd",
+      "width": 56,
+      "height": 56
+    }
+  },
+  "completedAt": "2026-11-28T11:17:55.963Z"
+}

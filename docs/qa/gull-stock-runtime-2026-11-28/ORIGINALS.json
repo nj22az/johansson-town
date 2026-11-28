@@ -1,0 +1,122 @@
+{
+  "/workspace/GULL-RAID-RUNTIME-PROTOCOL.md": {
+    "bytes": 16641,
+    "sha256": "811b39007bd1bc0444218614591af19fd1da62e3992d1892075681dba076111d"
+  },
+  "/workspace/gull-raid-runtime-look-r4.log": {
+    "bytes": 3282,
+    "sha256": "23a738f3ca05e0dbbf66698ef4a6c14cacfb5a16a333011f5dafab41d3cde23d"
+  },
+  "/workspace/gull-raid-runtime-look.mjs": {
+    "bytes": 64115,
+    "sha256": "4c6043f0713e3e72f1bd5c0bdebd8fa75462a603a4087b0b37c4bb38d95c4ebb"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/console.json": {
+    "bytes": 1664,
+    "sha256": "9c5a50f3a178094072b18849a721755daaaedb4446613bb20a3ad819c14e7789"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/draw-time-physical-counts.json": {
+    "bytes": 648545,
+    "sha256": "151f6d97cd19acfec8000afe38855a80c3a49062688fb9af9c33b6037a97d0e9"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/fixed-source-slot-after.png": {
+    "bytes": 671060,
+    "sha256": "ce985b0849e4ed1f27fa0af1fcd720c9035d62a3ba28aba21fd7f1dc7177ce49"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/fixed-source-slot-before.png": {
+    "bytes": 674163,
+    "sha256": "0c9dfa04dd812c5f30ae1fc695f7b05929c3968cb85a58b90027bf4d04f6c258"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/natural-exact-pickup-pov.png": {
+    "bytes": 321277,
+    "sha256": "1d635e1f3090de4411b8bbc7c46aad7926eb9e14c7c5ce966803d84e928b1ce0"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/natural-retreat-pov.png": {
+    "bytes": 585068,
+    "sha256": "13705778f584796db45b481e217b0bc3c7026a6855781548d02f0f510f2f8d1a"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/network.json": {
+    "bytes": 83248,
+    "sha256": "5cbca7bc8adcc352746da9275b0d6fad198a2cd0ba977cf9892800a22ebbfc2d"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/posed-before-contact-bird-card.png": {
+    "bytes": 728199,
+    "sha256": "7fe7edca815001ea2766ded8eec362e7174b366b6029388846336287703f7f0b"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/posed-carry-bird-card.png": {
+    "bytes": 732533,
+    "sha256": "486a90adfa5df024adb051fbb175ac0f145d9b9aaa2b4898158f9ca71965f1b1"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/posed-roof-drop-same-card-package.png": {
+    "bytes": 260828,
+    "sha256": "0eed32e0532e5c37b0dbea177a360171a8b0cf83673c6ae5ca447bdfda36227c"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/roof-drop-eye-pov.png": {
+    "bytes": 329100,
+    "sha256": "9fb899cf496a123b5a011c6593cc8acad55a8a49cb8808390fd9a103dc487e09"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/saved-after.json": {
+    "bytes": 102795,
+    "sha256": "e50108959ae88ed759b745ae9751e8fd951952f9ccac3152435a360df9d1820c"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/desktop/saved-before.json": {
+    "bytes": 102358,
+    "sha256": "f7a0be95208c14e5f170ca2ef5ef22bd544bf3b3be49203eda5f205b511225a5"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/console.json": {
+    "bytes": 1665,
+    "sha256": "96f7b8b1df02605f2f992ccd7c5d37766a88b48ceada49963494d56031db15d9"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/draw-time-physical-counts.json": {
+    "bytes": 429700,
+    "sha256": "1c78618b8d4e751b7f2b998ce236820d75abf10c077d3f85d0111e565a342d13"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/fixed-source-slot-after.png": {
+    "bytes": 166531,
+    "sha256": "063fdb2f06e86c6a7c793aa0a531d37b3de61c527f22d84c90bfd540bd5f3314"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/fixed-source-slot-before.png": {
+    "bytes": 168476,
+    "sha256": "c02e739bf98a441f75e7351ff8d54c6e43258f77328617ea029d720d97a7a5dd"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/network.json": {
+    "bytes": 81896,
+    "sha256": "ffee67122b786df53a243f58ef626b0fd5a145dbbdd0675e52f56c2beb485288"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/phone-exact-pickup-pov.png": {
+    "bytes": 74178,
+    "sha256": "fadd07dd3096ebc7bf70ac8f7c4c7c7e8983bb816acdc4637e3dc0f6769cac82"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/phone-peck-0450ms-preparation-side.png": {
+    "bytes": 183272,
+    "sha256": "65ce03a6c6a70b3e1d61bd90f0d837262b6a1c70ba1d707250c82f5c80ebf1da"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/phone-peck-2001ms-contact-side.png": {
+    "bytes": 180871,
+    "sha256": "75452ead6e3ae3594fb96e8755f7050b340bd2de63b6f7870c32a9e6f12a018d"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/phone-peck-2001ms-contact-three-quarter.png": {
+    "bytes": 30279,
+    "sha256": "87bfa2d8de22cb4f9b13f24ba18e204e31261740d7748eb10e669ca302066103"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/posed-roof-drop-same-card-package.png": {
+    "bytes": 69241,
+    "sha256": "74ed1c666419d12b75ee1a18c4d3ca729c0d1fa987992ea9804fc9a4505fd384"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/roof-drop-eye-pov.png": {
+    "bytes": 51011,
+    "sha256": "757431712dc9b500d58521b0322e85939d9a7dad06d0137edb654d432f01c825"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/saved-after.json": {
+    "bytes": 102534,
+    "sha256": "b8d868139a12792149244201ac695f1b99931a643419988c7fdc023404533f8c"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/phone/saved-before.json": {
+    "bytes": 102358,
+    "sha256": "bc01f49b257ea12498bdd445674fa02d12fab80c5883e2a7983fa68e96db42b4"
+  },
+  "/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z/report.json": {
+    "bytes": 32019467,
+    "sha256": "d016d0efcd86e92fe8ccdd8e25edb5c1aea8ad651ac7721c349c1433aaaca8ae"
+  }
+}

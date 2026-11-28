@@ -4,6 +4,7 @@ import {GULL_HOME} from './gull-home-layout.js';
 import {GULL_LIFE,createGullLife,gullEase,gullPointAt,gullTangentAt} from './gull-life.js';
 import {groundHeight} from './layout.js';
 import {createGullSakuraRaid} from './gull-sakura-raid.js';
+import {alignGullSeaCatch} from './gull-water.js';
 /**
  * The harbour's gulls (the owner, 27 November 2026: "Then make the seagull", in the shark's look, as Tama is). They are
  * umineko (ウミネコ, the black-tailed gull: "sea cat", for its mewing call), the gull of every Japanese harbour: white, a
@@ -63,11 +64,12 @@ function buildGull(i){
   foot.add(mesh(paint(new THREE.BoxGeometry(.045,.012,.06).translate(0,0,.015),()=>YELLOW),'Gull webbed foot'));
   legs.push({side,upper,lower,foot});
  }
- return {root,body,neck,head,eyes,eye,bill,wings,legs};
+ const waterEyeBasis={joint:head.position.clone(),eye:eye.position.clone()};
+ return {root,body,neck,head,eyes,eye,bill,wings,legs,waterEyeBasis};
 }
 
 /** The gulls over the harbour. `update(time)` each frame (seconds). */
-export function buildGulls(world){
+export function buildGulls(world,{waterSurface=null}={}){
  const F=GULLS.flap,birds=[],frame=world.group.getObjectByName(GULL_HOME.frame),fallback=new THREE.Object3D();
  fallback.position.fromArray(GULL_HOME.fixtureFrame.position);fallback.rotation.y=GULL_HOME.fixtureFrame.yaw;fallback.updateMatrixWorld(true);
  const homeFrame=frame||fallback;homeFrame.updateWorldMatrix(true,false);const frameOrigin=homeFrame.getWorldPosition(new THREE.Vector3());
@@ -138,8 +140,9 @@ export function buildGulls(world){
    }
    let s;if(b.raid){const result=b.raid.update(dt,time,b.state);if(result.done){if(b.raid.object&&!b.raid.held)b.nestReserve=b.raid.object;b.raid=null;s=b.life.sample(b.elapsed,b.state,time);}else s=result.state;}else s=b.life.sample(b.elapsed,b.state,time);
    const turn=dt?Math.atan2(Math.sin(s.yaw-b.worldYaw),Math.cos(s.yaw-b.worldYaw))/dt:0;b.worldYaw=s.yaw;b.root.getWorldPosition(b.previous);
-   const at=s.position.clone();b.root.position.copy(b.root.parent?b.root.parent.worldToLocal(at):at);const yawQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.yaw);b.root.quaternion.copy(b.root.parent?b.root.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(yawQ):yawQ);
    const bank=s.kind==='flight'?THREE.MathUtils.clamp(-turn*.13,-.25,.25)*s.spread:0;b.bank+=(bank-b.bank)*(1-Math.exp(-dt*5));
+   if(waterSurface)alignGullSeaCatch(s,b,time,waterSurface);
+   const at=s.position.clone();b.root.position.copy(b.root.parent?b.root.parent.worldToLocal(at):at);const yawQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.yaw);b.root.quaternion.copy(b.root.parent?b.root.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(yawQ):yawQ);
    b.body.rotation.set(s.pitch,0,b.bank);b.head.rotation.set(s.headPitch,s.headYaw,0);const reach=s.headReach||0,side=s.headSide||0,neckDirection=new THREE.Vector3(side,0,.13+reach),neckLength=neckDirection.length()/2,neckRadius=.034*Math.sqrt(.065/neckLength);b.head.position.set(side,.035,.14+reach);b.neck.position.set(side/2,.025,.14+reach/2);b.neck.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),neckDirection.normalize());b.neck.scale.set(neckRadius,neckRadius,neckLength);
    for(const eye of b.eyes){eye.position.y=.025-.001*(s.eyeLook||0);eye.position.z=.095+.004*(s.eyeLook||0);}
    // Flapping in bursts and gliding between them, eased from one to the other.
@@ -186,5 +189,5 @@ export function buildGulls(world){
   if(m!==null)first=false;
  }
  update(0);
- return {birds,update,home:GULL_HOME,observe(id='shio'){return birds.find(b=>b.id===id)?.observed||null;},setSakuraTheftAdapter(adapter){theftAdapter=adapter||null;},sakuraVisitors(){return birds.filter(b=>b.visitor.active).map(b=>b.visitor);}};
+ return {birds,update,home:GULL_HOME,waterSurface,observe(id='shio'){return birds.find(b=>b.id===id)?.observed||null;},setSakuraTheftAdapter(adapter){theftAdapter=adapter||null;},sakuraVisitors(){return birds.filter(b=>b.visitor.active).map(b=>b.visitor);}};
 }

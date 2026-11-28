@@ -1,0 +1,252 @@
+[
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/report.json",
+    "retained": "atlas/report.json",
+    "bytes": 32826,
+    "sha256": "3b55961d59fde61bf59dcfa8b5b8cd9fe3ab60bed7973e5fa2d796cdf51fc9f4"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/comparison-readable-3x.png",
+    "retained": "atlas/comparison-readable-3x.png",
+    "bytes": 379799,
+    "sha256": "a85c412928e4bb8b6b7081bc2f9a60fde24b3b3e63be14937729a98a697cb7c7"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/RESULTS.md",
+    "retained": "atlas/RESULTS.md",
+    "bytes": 2284,
+    "sha256": "78c3c5b166e1b7da297ab8991857393e01e11c719ef7df4294794c9cb690dabf"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/input-snapshot.json",
+    "retained": "atlas/input-snapshot.json",
+    "bytes": 7288,
+    "sha256": "890de0114e7979d4ea39786976cb35b95dced6866164925d97fb69733b001f66"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/baseline-ham-native-256x128.png",
+    "retained": "atlas/baseline-ham-native-256x128.png",
+    "bytes": 34103,
+    "sha256": "9eeb6577eda5280cd5af5ceef36f566ccf21e7644710289aa9614cce83605b68"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/baseline-original-native-256x128.png",
+    "retained": "atlas/baseline-original-native-256x128.png",
+    "bytes": 33011,
+    "sha256": "83c381fae328134bb3107e7478a986440d6173d2e874940a44667c2e7428029a"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/baseline-tuna-native-256x128.png",
+    "retained": "atlas/baseline-tuna-native-256x128.png",
+    "bytes": 31397,
+    "sha256": "69f556768f77b1001d815d8e91cfa5dacbba5d5ae239fc40a16498b8276888f2"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/candidate-ham-native-256x128.png",
+    "retained": "atlas/candidate-ham-native-256x128.png",
+    "bytes": 33246,
+    "sha256": "126774beefe109035ee435a13c5adc0fe0c0520d6cdd54c27b356fbddad86b21"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/candidate-original-native-256x128.png",
+    "retained": "atlas/candidate-original-native-256x128.png",
+    "bytes": 33011,
+    "sha256": "83c381fae328134bb3107e7478a986440d6173d2e874940a44667c2e7428029a"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-2026-11-28T11-15-15-998Z/candidate-tuna-native-256x128.png",
+    "retained": "atlas/candidate-tuna-native-256x128.png",
+    "bytes": 30505,
+    "sha256": "6faa40898403c23fa4ceac747936b0831b9d0dcfefaf35fed1f2cbb5d2755214"
+  },
+  {
+    "source": "/workspace/johansson-label-review/sandwich-flavour-words.patch",
+    "retained": "atlas/proposal/sandwich-flavour-words.patch.gz",
+    "bytes": 2372,
+    "sha256": "fa2fb7b5e191bfdec0bf005870865a4ae1eb017b82297766d678d791558bd580",
+    "encoding": "gzip",
+    "originalName": "atlas/proposal/sandwich-flavour-words.patch",
+    "originalBytes": 5781,
+    "originalSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+    "decompressedBytes": 5781,
+    "decompressedSha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+    "gzipMetadata": {
+      "mtime": 0,
+      "filename": ""
+    }
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-diagnostic.mjs",
+    "retained": "atlas/proposal/atlas-diagnostic.mjs",
+    "bytes": 16032,
+    "sha256": "4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8"
+  },
+  {
+    "source": "/workspace/johansson-label-review/manifest.json",
+    "retained": "atlas/proposal/manifest.json",
+    "bytes": 752,
+    "sha256": "b199f8b918e199f7249547e51480cc2c1f9c1b80bb481f8de4176734542dcc14"
+  },
+  {
+    "source": "/workspace/johansson-label-review/DIAGNOSTIC.md",
+    "retained": "atlas/proposal/DIAGNOSTIC.md",
+    "bytes": 3404,
+    "sha256": "9d906309654a43d67867b6f32140a6f2bb3ca96522640f6060b27a30a3a2f987"
+  },
+  {
+    "source": "/workspace/johansson-label-review/baseline/src/commerce/fresh-labels.js",
+    "retained": "atlas/proposal/baseline/src/commerce/fresh-labels.js",
+    "bytes": 9589,
+    "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd"
+  },
+  {
+    "source": "/workspace/johansson-label-review/baseline/src/world/gull-sakura-raid.js",
+    "retained": "atlas/proposal/baseline/src/world/gull-sakura-raid.js",
+    "bytes": 13963,
+    "sha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3"
+  },
+  {
+    "source": "/workspace/johansson-label-review/baseline/src/world/interiors/store-advertising.js",
+    "retained": "atlas/proposal/baseline/src/world/interiors/store-advertising.js",
+    "bytes": 15767,
+    "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa"
+  },
+  {
+    "source": "/workspace/johansson-label-review/candidate/src/commerce/fresh-labels.js",
+    "retained": "atlas/proposal/candidate/src/commerce/fresh-labels.js",
+    "bytes": 9894,
+    "sha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0"
+  },
+  {
+    "source": "/workspace/johansson-label-review/candidate/src/world/gull-sakura-raid.js",
+    "retained": "atlas/proposal/candidate/src/world/gull-sakura-raid.js",
+    "bytes": 13958,
+    "sha256": "5c33d4c171cd4b5f86215ca12696cd7bcfc486f4e1311e3b803fc3e812466ce8"
+  },
+  {
+    "source": "/workspace/johansson-label-review/candidate/src/world/interiors/store-advertising.js",
+    "retained": "atlas/proposal/candidate/src/world/interiors/store-advertising.js",
+    "bytes": 16149,
+    "sha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed"
+  },
+  {
+    "source": "/workspace/johansson-label-review/atlas-diagnostic-r1.log",
+    "retained": "atlas/atlas-diagnostic-r1.log",
+    "bytes": 156,
+    "sha256": "46e2943982487df64d814b47202168e98b309943c02b78f62fafd4b6f002c30d"
+  },
+  {
+    "source": "/workspace/gull-pixel-label-source-r1.log",
+    "retained": "projection/source-checks-27-pass.log",
+    "bytes": 2997,
+    "sha256": "7a1d303d54f924e351071590030e387ef3efdddc3d4882c2004b1311f813533e"
+  },
+  {
+    "source": "/workspace/johansson-pixel-projection/baseline-negative-control-r2.log",
+    "retained": "projection/baseline-negative-control-r2.log",
+    "bytes": 1602,
+    "sha256": "e9d64ccf038cb3c587f6d15fb9573fdf055f28e5c1cb1e502a5287c1929cc77a"
+  },
+  {
+    "source": "/workspace/johansson-pixel-projection/baseline-pixel-sprite.js",
+    "retained": "projection/baseline-pixel-sprite.js",
+    "bytes": 4824,
+    "sha256": "4e0a0bed65c060b79e21556ff7438a68527ec498dddd39029136d2acb176611c"
+  },
+  {
+    "source": "/workspace/johansson-pixel-projection/baseline-loader.mjs",
+    "retained": "projection/baseline-loader.mjs",
+    "bytes": 370,
+    "sha256": "aa37a564f3c8535ecbc4b9d5057ceea6a13edbe3836d4e6dedc4758d8a3c0883"
+  },
+  {
+    "source": "/workspace/nj22az.github.io/johansson-town/tests/pixel-sprite-parent.test.mjs",
+    "retained": "projection/pixel-sprite-parent.test.mjs",
+    "bytes": 6192,
+    "sha256": "a830facd05c977fb999754fbeb83561626562e94ba43f64e6c358c1f356b41d3"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/manifest.json",
+    "retained": "fixture/manifest.json",
+    "bytes": 200244,
+    "sha256": "87f8181d01d0524030ce121c76bb70b99e4e668117b9dfc9f8e58fd53db65c9e"
+  },
+  {
+    "source": "/workspace/animal-perspective-r1.log",
+    "retained": "fixture/animal-perspective-r1.log",
+    "bytes": 856,
+    "sha256": "8f0f85a41280104a6be3fc1e4adee1a2b36227bbe4ea9443f897f3448450f808"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/tama-sit-near-mobile-ground-on.png",
+    "retained": "fixture/tama-sit-near-mobile-ground-on.png",
+    "bytes": 76830,
+    "sha256": "006f6c50a702492d6e1bd038100b1cb67574d59a37b67d324d324cd2efb29132"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/tama-sit-offaxis-desktop-ground-on.png",
+    "retained": "fixture/tama-sit-offaxis-desktop-ground-on.png",
+    "bytes": 145076,
+    "sha256": "f2af39a9d27ed462ebf227e6171e33a7c04955e4350e5235f124de77077b2407"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/gull-glide-near-desktop-ground-on.png",
+    "retained": "fixture/gull-glide-near-desktop-ground-on.png",
+    "bytes": 150715,
+    "sha256": "ad02934421337c4a5acb858b097b30ebe172c5feb6fd0a23168a2d90a52c3658"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/gull-glide-offaxis-mobile-ground-on.png",
+    "retained": "fixture/gull-glide-offaxis-mobile-ground-on.png",
+    "bytes": 58640,
+    "sha256": "a82252e782109fb9674bf0a377f457bdf3fa3ad6f46e27f78031d8ab42e2c780"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/gull-glide-near-desktop-ground.json",
+    "retained": "fixture/gull-glide-near-desktop-ground.json",
+    "bytes": 6077,
+    "sha256": "754b07b0269b146c231f2bc7214d6e80da1bbc155eabb66545d5bc4ae4c00441"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/gull-glide-near-mobile-ground.json",
+    "retained": "fixture/gull-glide-near-mobile-ground.json",
+    "bytes": 6078,
+    "sha256": "af24e36ddf31b7758990b4bb020cdbff00dc9657260312c959f0854f19df61f9"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/gull-glide-offaxis-desktop-ground.json",
+    "retained": "fixture/gull-glide-offaxis-desktop-ground.json",
+    "bytes": 6111,
+    "sha256": "2b13ccd82b480c47b18f91be4e64488b3c610599eeb6ebd4d5f9943532760799"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/gull-glide-offaxis-mobile-ground.json",
+    "retained": "fixture/gull-glide-offaxis-mobile-ground.json",
+    "bytes": 6103,
+    "sha256": "53d1d55fb96974ee3ec03e1f7d2fd79814bab0521eac08dd960fca7d2b4a830b"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/tama-sit-near-desktop-ground.json",
+    "retained": "fixture/tama-sit-near-desktop-ground.json",
+    "bytes": 5916,
+    "sha256": "de4dab4333f0b19b353a5ab4f08b5d8fca8d53b77b7ce102f6c4aafff557270e"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/tama-sit-near-mobile-ground.json",
+    "retained": "fixture/tama-sit-near-mobile-ground.json",
+    "bytes": 5906,
+    "sha256": "af2af6be4ad3d7ebd436dcfb92be1cd9bd06a518303a8a53e3b9b8fa3dc25fdb"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/tama-sit-offaxis-desktop-ground.json",
+    "retained": "fixture/tama-sit-offaxis-desktop-ground.json",
+    "bytes": 5969,
+    "sha256": "d2b4c6316dc86187abb07898fd827e83c1503b90e03703d815d0fbd61902461c"
+  },
+  {
+    "source": "/workspace/johansson-checks/animal-perspective-r1/tama-sit-offaxis-mobile-ground.json",
+    "retained": "fixture/tama-sit-offaxis-mobile-ground.json",
+    "bytes": 5978,
+    "sha256": "a616ff19f66753d0d1f0c43ec7dcb263a8d6c7f4387ffe3a5f2f3229bfbbd214"
+  }
+]

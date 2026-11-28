@@ -1,0 +1,128 @@
+[
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/commerce/fresh-labels.js",
+    "archivedFrom": "/workspace/johansson-label-review/baseline/src/commerce/fresh-labels.js",
+    "file": "input-snapshot/930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd-fresh-labels.js",
+    "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd",
+    "bytes": 9589
+  },
+  {
+    "original": "/workspace/johansson-label-review/baseline/src/commerce/fresh-labels.js",
+    "archivedFrom": "/workspace/johansson-label-review/baseline/src/commerce/fresh-labels.js",
+    "file": "input-snapshot/930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd-fresh-labels.js",
+    "sha256": "930bbe82257d5dabf73e112fa2354f6dcb4f64acb3f665d1d47c50c59dc337dd",
+    "bytes": 9589
+  },
+  {
+    "original": "/workspace/johansson-label-review/candidate/src/commerce/fresh-labels.js",
+    "archivedFrom": "/workspace/johansson-label-review/candidate/src/commerce/fresh-labels.js",
+    "file": "input-snapshot/8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0-fresh-labels.js",
+    "sha256": "8ff7de872f98a96bb90479f76f07aba165a6a69fa956ff4e73bb4930f79c1ee0",
+    "bytes": 9894
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/world/interiors/store-advertising.js",
+    "archivedFrom": "/workspace/johansson-label-review/baseline/src/world/interiors/store-advertising.js",
+    "file": "input-snapshot/3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa-store-advertising.js",
+    "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa",
+    "bytes": 15767
+  },
+  {
+    "original": "/workspace/johansson-label-review/baseline/src/world/interiors/store-advertising.js",
+    "archivedFrom": "/workspace/johansson-label-review/baseline/src/world/interiors/store-advertising.js",
+    "file": "input-snapshot/3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa-store-advertising.js",
+    "sha256": "3267143b22e347f843472c6b4c628e9180b1fa8e67354983226eeda430b36eaa",
+    "bytes": 15767
+  },
+  {
+    "original": "/workspace/johansson-label-review/candidate/src/world/interiors/store-advertising.js",
+    "archivedFrom": "/workspace/johansson-label-review/candidate/src/world/interiors/store-advertising.js",
+    "file": "input-snapshot/1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed-store-advertising.js",
+    "sha256": "1318a9848f35b87c1db741664cd380798be7f9f4f00a21916577cfbe63d206ed",
+    "bytes": 16149
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/world/gull-sakura-raid.js",
+    "archivedFrom": "/workspace/johansson-label-review/baseline/src/world/gull-sakura-raid.js",
+    "file": "input-snapshot/41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3-gull-sakura-raid.js",
+    "sha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3",
+    "bytes": 13963
+  },
+  {
+    "original": "/workspace/johansson-label-review/baseline/src/world/gull-sakura-raid.js",
+    "archivedFrom": "/workspace/johansson-label-review/baseline/src/world/gull-sakura-raid.js",
+    "file": "input-snapshot/41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3-gull-sakura-raid.js",
+    "sha256": "41bc6a2884b74fb79e18bb596f386ca1629a4f26c778bef1637d7449930141b3",
+    "bytes": 13963
+  },
+  {
+    "original": "/workspace/johansson-label-review/candidate/src/world/gull-sakura-raid.js",
+    "archivedFrom": "/workspace/johansson-label-review/candidate/src/world/gull-sakura-raid.js",
+    "file": "input-snapshot/5c33d4c171cd4b5f86215ca12696cd7bcfc486f4e1311e3b803fc3e812466ce8-gull-sakura-raid.js",
+    "sha256": "5c33d4c171cd4b5f86215ca12696cd7bcfc486f4e1311e3b803fc3e812466ce8",
+    "bytes": 13958
+  },
+  {
+    "original": "/workspace/johansson-label-review/manifest.json",
+    "archivedFrom": "/workspace/johansson-label-review/manifest.json",
+    "file": "input-snapshot/b199f8b918e199f7249547e51480cc2c1f9c1b80bb481f8de4176734542dcc14-manifest.json",
+    "sha256": "b199f8b918e199f7249547e51480cc2c1f9c1b80bb481f8de4176734542dcc14",
+    "bytes": 752
+  },
+  {
+    "original": "/workspace/johansson-label-review/sandwich-flavour-words.patch",
+    "archivedFrom": "/workspace/johansson-label-review/sandwich-flavour-words.patch",
+    "file": "input-snapshot/cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122-sandwich-flavour-words.patch",
+    "sha256": "cb16b7d4924e75945a100b7f98cfa6f064966e58413c8d8aa58cd83026ecf122",
+    "bytes": 5781
+  },
+  {
+    "original": "/workspace/johansson-label-review/atlas-diagnostic.mjs",
+    "archivedFrom": "/workspace/johansson-label-review/atlas-diagnostic.mjs",
+    "file": "input-snapshot/4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8-atlas-diagnostic.mjs",
+    "sha256": "4182e7a77353edaacb9d845e2d6967c0dd5f8a7bcff73bfbaafa8813920bc1d8",
+    "bytes": 16032
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/world/interiors/sakura-print.js",
+    "archivedFrom": "/workspace/nj22az.github.io/johansson-town/src/world/interiors/sakura-print.js",
+    "file": "input-snapshot/24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37-sakura-print.js",
+    "sha256": "24a7b8ec591d652dd37e7afcd26a60805ecb16b975a19f253ea2f28f5b1eed37",
+    "bytes": 813
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/vendor/three.module.js",
+    "archivedFrom": "/workspace/nj22az.github.io/johansson-town/vendor/three.module.js",
+    "file": "input-snapshot/89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977-three.module.js",
+    "sha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+    "bytes": 1314680
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/assets.js",
+    "archivedFrom": "/workspace/nj22az.github.io/johansson-town/src/assets.js",
+    "file": "input-snapshot/88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063-assets.js",
+    "sha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+    "bytes": 255
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/commerce/brands.js",
+    "archivedFrom": "/workspace/nj22az.github.io/johansson-town/src/commerce/brands.js",
+    "file": "input-snapshot/717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288-brands.js",
+    "sha256": "717f5be53ea44b0c22d819122dfdf1210ad2b24d8fc48bc0131bafc5f393b288",
+    "bytes": 1346
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/commerce/catalogue.js",
+    "archivedFrom": "/workspace/nj22az.github.io/johansson-town/src/commerce/catalogue.js",
+    "file": "input-snapshot/577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd-catalogue.js",
+    "sha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+    "bytes": 1039
+  },
+  {
+    "original": "/workspace/nj22az.github.io/johansson-town/src/commerce/products-data.js",
+    "archivedFrom": "/workspace/nj22az.github.io/johansson-town/src/commerce/products-data.js",
+    "file": "input-snapshot/e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af-products-data.js",
+    "sha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+    "bytes": 48166
+  }
+]

@@ -11,6 +11,7 @@
 const GOTHIC='"Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",sans-serif';
 const MINCHO='"Hiragino Mincho ProN","Noto Serif CJK JP","Yu Mincho",serif';
 export const FRESH_LABELS=Object.freeze(['bento','sandwich','pudding','newspaper']);
+const SANDWICH_WORDS=Object.freeze({Ham:['ハムサンド','ハム入り'],Tuna:['ツナサンド','ツナ入り']});
 
 const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 function blob(c,x,y,rx,ry,fill,stroke){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.stroke();}}
@@ -46,10 +47,10 @@ function bento(c,w,h){
  c.fillStyle='#b5322a';c.font=`bold ${40*s}px ${GOTHIC}`;c.fillText('¥480',bx+bw/2,h*.77,bw*.9);
  c.fillStyle='#fff3dc';c.font=`bold ${22*s}px ${GOTHIC}`;c.fillText('本日製造',bx+bw/2,h*.935,bw*.9);
 }
-function sandwich(c,w,h){
- const s=h/512;
+function sandwich(c,w,h,flavour){
+ const s=h/512,words=flavour?(Object.hasOwn(SANDWICH_WORDS,flavour)?SANDWICH_WORDS[flavour]:['サンドイッチ',flavour]):['たまごサンド','ふんわり玉子'];
  c.fillStyle='#f6f1e6';c.fillRect(0,0,w,h);
- c.fillStyle='#c8322a';c.fillRect(0,0,w,h*.17);c.fillStyle='#fff6e4';c.font=`bold ${54*s}px ${GOTHIC}`;c.textAlign='left';c.textBaseline='middle';c.fillText('たまごサンド',w*.04,h*.085,w*.6);
+ c.fillStyle='#c8322a';c.fillRect(0,0,w,h*.17);c.fillStyle='#fff6e4';c.font=`bold ${54*s}px ${GOTHIC}`;c.textAlign='left';c.textBaseline='middle';c.fillText(words[0],w*.04,h*.085,w*.6);
  c.textAlign='right';c.font=`bold ${34*s}px ${GOTHIC}`;c.fillText('KOMUGI',w*.96,h*.085,w*.34);
  // The window: three triangles of cut egg sandwich, the filling thick in the middle.
  const fill=[['#f7e3a0','#f1c94a'],['#f6dc8e','#7fb34a'],['#f7e3a0','#f1c94a']];
@@ -60,7 +61,7 @@ function sandwich(c,w,h){
   band(.45,a,58);band(.62,b,26);band(.72,a,40);
  });
  c.fillStyle='rgba(255,255,255,.1)';c.fillRect(w*.03,h*.21,w*.66,h*.74);sheen(c,w*.7,h);
- c.fillStyle='#2c2420';c.textAlign='center';c.font=`bold ${40*s}px ${MINCHO}`;c.fillText('ふんわり玉子',w*.84,h*.34,w*.28);
+ c.fillStyle='#2c2420';c.textAlign='center';c.font=`bold ${40*s}px ${MINCHO}`;c.fillText(words[1],w*.84,h*.34,w*.28);
  c.font=`${26*s}px ${GOTHIC}`;c.fillText('朝焼きパン使用',w*.84,h*.48,w*.28);
  c.fillStyle='#c8322a';rounded(c,w*.73,h*.58,w*.22,h*.22,14*s);c.fill();c.fillStyle='#fff';c.font=`bold ${56*s}px ${GOTHIC}`;c.fillText('¥230',w*.84,h*.69,w*.2);
  c.fillStyle='#2c2420';c.font=`${22*s}px ${GOTHIC}`;c.fillText('要冷蔵 10℃以下',w*.84,h*.88,w*.28);
@@ -97,5 +98,5 @@ function newspaper(c,w,h){
  c.fillStyle='#1d1b18';c.fillRect(w*.03,h*.96,w*.94,3*s);
 }
 const PAINTERS={bento,sandwich,pudding,newspaper};
-/** Draws a fresh-food or newspaper face into `ctx` at (0,0), `w`×`h` (2:1). */
-export function drawFreshLabel(ctx,id,w,h){const paint=PAINTERS[id];if(!paint)return false;ctx.save();paint(ctx,w,h);ctx.restore();return true;}
+/** Draws a fresh-food or newspaper face at (0,0), `w`×`h` (2:1); flavour names select a sandwich's own words. */
+export function drawFreshLabel(ctx,id,w,h,flavour){const paint=PAINTERS[id];if(!paint)return false;ctx.save();paint(ctx,w,h,flavour);ctx.restore();return true;}

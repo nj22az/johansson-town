@@ -278,6 +278,7 @@ gulls.test.mjs
 gulls-life.test.mjs
 gulls-sakura-raid.test.mjs
 gulls-food-motion.test.mjs
+gulls-water.test.mjs
 gull-theft.test.mjs
 sakura-gull-occupancy.test.mjs
 # CAD-first Blender nest, parented pixel cards and the observer's camera ownership/reduced motion.

@@ -1,0 +1,35 @@
+✔ each gull has its own picture layer, none shared with another or with Tama (51.046782ms)
+✔ they fly over the harbour, flap in bursts and glide, the tip following the arm, nothing jumping a frame (170.789579ms)
+✔ Kikkou is on everywhere: the rooms it reached first, the street, every other room, unless the address turns it off (0.899316ms)
+✔ see-through, decal and colourless surfaces are left out of the IDs; cut-outs and solids are not (0.175468ms)
+✔ the composite draws the ID line without the depth gate, at its own strength, thinning with distance (0.552354ms)
+✔ aboard the Minato Maru, Kikkou is on indoors (her rooms, the engine room) and on her open decks, as on the street (624.613693ms)
+✔ the town’s Sakura storefront slab lies under the shop’s own floor, not in its plane (z-fighting from the street) (0.591282ms)
+✔ a decal keeps its polygon offset in the IDs, so its ID never fights its backing’s (4.474155ms)
+✔ pixel animals stay in the Kikkou picture while their own one-dot ink is excluded from object IDs (2.820687ms)
+✔ the guard's list and its reasons are in order (1.707146ms)
+✔ the matcher finds brands by whole words and lets their ordinary senses through (282.575315ms)
+✔ a string's text is read, its comments and regular expressions are not (1.00483ms)
+✔ Erik names Johansson Marine, while singular and plural diesel-maker names stay forbidden (15.635253ms)
+✔ no real brand in the World: not on products, signs, menus, posters, machines, in dialogue, the storyteller or the guide (5372.561966ms)
+✔ Minato pours the town's own lager, the one Sakura supplies it, from the town's brewer (652.157138ms)
+✔ a bottle kept at Minato in an old save keeps its pours under the awamori's own name (89.248529ms)
+✔ a pixel creature billboard uses the actual world lens in rotated shared-room frames (4.347778ms)
+✔ actual gull bill and body points share the real food perspective through the rendered pixel card (269.131245ms)
+✔ products-data.js is generated from products.json, written the way the tools write it (20.085011ms)
+✔ every product has its own cells: a label and a price tag in the left half, each flavour in the right (0.575488ms)
+✔ a painted label is its own cell of the painted sheet it is laid in with (0.257981ms)
+✔ every legacy export, shelf, atlas cell and flavour shift comes back from the data unchanged (3.042875ms)
+✔ order is kept where World reads it in order (0.326381ms)
+✔ every pack is built to the same geometry, on the shelf, in the hand and as fresh food (0.419248ms)
+✔ her day: a place for every minute, each with its reason, and a way between each place and the next (2.033707ms)
+✔ her places and her ways keep clear of everything standing on the quay (2751.378496ms)
+✔ she walks from place to place at a walk, her paws reaching the quay, nothing jumping a frame (221.934747ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7302.507514

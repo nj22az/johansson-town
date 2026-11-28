@@ -1,0 +1,59 @@
+desktop opening compiled runtime
+desktop waiting for compiled Start gate
+desktop clicking Start
+desktop real game running; loading actual nest/shop
+desktop explicit sakura-approach stock24 requested0.00s
+desktop explicit sakura-enter stock24 requested5.00s
+desktop explicit sakura-aisle stock24 requested8.00s
+desktop explicit sakura-shelf stock24 requested16.00s
+desktop NATURAL sakura-peck u0.004 stock24 wall0.3s
+desktop NATURAL sakura-peck u0.079 stock24 wall10.4s
+desktop NATURAL sakura-peck u0.154 stock24 wall20.6s
+desktop NATURAL sakura-peck u0.229 stock24 wall30.8s
+desktop NATURAL sakura-peck u0.304 stock24 wall41.0s
+desktop NATURAL sakura-peck u0.379 stock24 wall51.1s
+desktop NATURAL sakura-peck u0.429 stock24 wall61.3s
+desktop NATURAL sakura-peck u0.604 stock23 wall82.2s
+desktop NATURAL sakura-peck u0.654 stock23 wall92.5s
+desktop NATURAL sakura-peck u0.729 stock23 wall102.7s
+desktop NATURAL sakura-peck u0.779 stock23 wall112.9s
+desktop NATURAL sakura-peck u0.854 stock23 wall122.9s
+desktop NATURAL sakura-peck u0.929 stock23 wall133.1s
+desktop NATURAL sakura-retreat u0.004 stock23 wall143.2s
+desktop NATURAL sakura-retreat u0.079 stock23 wall153.4s
+desktop NATURAL sakura-retreat u0.154 stock23 wall163.6s
+desktop NATURAL sakura-retreat u0.229 stock23 wall173.9s
+desktop NATURAL sakura-retreat u0.304 stock23 wall183.9s
+desktop NATURAL sakura-retreat u0.379 stock23 wall194.1s
+desktop NATURAL sakura-retreat u0.454 stock23 wall204.3s
+desktop NATURAL sakura-retreat u0.479 stock23 wall214.5s
+desktop NATURAL sakura-retreat u0.579 stock23 wall224.7s
+desktop NATURAL sakura-retreat u0.654 stock23 wall234.7s
+desktop NATURAL sakura-retreat u0.754 stock23 wall244.9s
+desktop explicit sakura-retreat stock23 requested0.00s
+desktop explicit sakura-out-aisle stock23 requested1.00s
+desktop explicit sakura-exit stock23 requested9.00s
+desktop explicit sakura-carry-home stock23 requested12.00s
+desktop explicit sakura-drop stock23 requested29.00s
+desktop explicit sakura-drop stock23 requested0.00s
+desktop explicit sakura-return stock23 requested1.00s
+{"case":"desktop","passed":true,"video":"desktop/full-finalized-playwright.webm"}
+phone opening compiled runtime
+phone waiting for compiled Start gate
+phone clicking Start
+phone real game running; loading actual nest/shop
+phone explicit sakura-approach stock24 requested0.00s
+phone explicit sakura-enter stock24 requested5.00s
+phone explicit sakura-aisle stock24 requested8.00s
+phone explicit sakura-shelf stock24 requested16.00s
+phone explicit sakura-peck stock23 requested0.00s
+phone explicit sakura-retreat stock23 requested2.00s
+phone explicit sakura-retreat stock23 requested0.00s
+phone explicit sakura-out-aisle stock23 requested1.00s
+phone explicit sakura-exit stock23 requested9.00s
+phone explicit sakura-carry-home stock23 requested12.00s
+phone explicit sakura-drop stock23 requested29.00s
+phone explicit sakura-drop stock23 requested0.00s
+phone explicit sakura-return stock23 requested1.00s
+{"case":"phone","passed":true,"video":"phone/full-finalized-playwright.webm"}
+{"out":"/workspace/johansson-checks/gull-raid-runtime-2026-11-28T10-20-00-311Z","passed":true,"localRuntimePassed":true,"liveBeforePassed":null,"sourceStable":true,"assetStable":true,"harnessStable":true,"visualReviewStillRequired":true}

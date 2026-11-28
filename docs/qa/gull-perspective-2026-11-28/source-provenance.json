@@ -1,0 +1,17 @@
+{
+  "fixtureGraphSha256": "52d71741e71fddd1e501327fd4a31697e668b3e35e97323389b224c708295d50",
+  "fixtureGraphFiles": 128,
+  "fixturePixelFile": {
+    "path": "src/render/pixel-sprite.js",
+    "bytes": 6355,
+    "sha256": "6f07a1495a0a9b395a51380ae153caa44d9914db7077a7286ce6d0c7acec798f"
+  },
+  "postCommentPixelFile": {
+    "bytes": 6480,
+    "sha256": "b8d71072ba96be126dedca6ccbfe311158f6a9d69d1b8e146fa64136381ff24c"
+  },
+  "fixtureInputRetention": "Reconstructed by reversing only the documented JSDoc header addition in the later authored source; resulting bytes/size exactly match the immutable fixture manifest. Both byte versions and their exact header-only diff are retained.",
+  "subsequentCanonicalRuntimeSourceSha256": "945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251",
+  "subsequentBoot": "boot-DRf7QIYq.js",
+  "scopeWarning": "Fixture graph hash and canonical runtime source hash have different inventories/contracts. This source fixture does not verify the later compiled runtime."
+}

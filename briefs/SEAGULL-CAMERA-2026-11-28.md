@@ -128,3 +128,16 @@ The official runtime was then rebuilt from published-main retention input to the
 61 JavaScript files. Six packaging/camera/nest/shop integration files pass15 tests; focused stock/render/section checks
 pass18. This remains unpublished. The bounded rendered-water proposal is still external; its ordinary/far-camera LOD
 limitation is recorded in the continuation notes, and no complete gull-feature acceptance is claimed.
+
+Later compiled capture `gull-raid-runtime-2026-11-28T10-20-00-311Z` passed desktop and phone with stablec71 source/runtime
+and HEAD48e44ec. Desktop pickup/retreat is genuinely unpaused; phone uses labelled checkpoints. Actual packed shelf
+counts24→23, same three-part package on bill then actual roof, one saved debit, real return and unchanged player/bag/
+wallet/preferences all pass. Root inspected both fixed-camera shelf pairs and actual pickup/roof views. Visible gap is
+confirmed. Some phone posed inspection angles hit the chiller, so those do not accept silhouettes; supplemental views
+and full motion review remain. No publication, Safari/device or full animation acceptance follows.
+
+Reviewed water and market corrections are now authored, source2a562732e267db3c9e57b777eac1b16e68d5fe7d7425963d31808d88fec6cf8d,
+official compiled boot-DAhJmbwB.js. Source21/21, gull regressions25/25, runtime integration15/15 pass. Market drew an
+unchanged damp pad5mm above its old anchor and the route met a drain; corrected anchors use the real pad and clear the
+drain. Exact geometry comparison is byte-identical. New compiled market/sea camera checks remain pending. See the
+11:06 continuation entry for frozen inputs, limits and outstanding work.
