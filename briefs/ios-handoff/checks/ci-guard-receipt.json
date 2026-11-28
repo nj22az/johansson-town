@@ -1,0 +1,27 @@
+{
+  "observedClosedUTC": "2026-11-28T18:44:25.561573+00:00",
+  "command": "node tools/ci-guard.mjs --test-concurrency=2",
+  "cwd": "/workspace/nj22az.github.io/johansson-town",
+  "testedProductSnapshot": "bc2f1290796fe23c9f1472c3713ba3c141cd685a",
+  "exitCode": 1,
+  "fileLevelTests": 215,
+  "passedFiles": 206,
+  "failedFiles": 9,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "reportedDurationMilliseconds": 1534606.992806,
+  "logSha256": "9c6f0673e5202d3eb44372b39b6ea0cc5effe2a37db654458e04682a45be0558",
+  "failedPaths": [
+    "tests/animation-principles.test.mjs",
+    "tests/boot.test.mjs",
+    "tests/english-language.test.mjs",
+    "tests/enterable-sites.test.mjs",
+    "tests/ferry-engine-room-access.test.mjs",
+    "tests/ferry-fixed-camera.test.mjs",
+    "tests/resident-guide-catalogue.test.mjs",
+    "tests/studio-mcp.test.mjs",
+    "tests/visual-audit-freeze.test.mjs"
+  ],
+  "scope": "Full required guard completed. Reporter exposes file-level failures only, not detailed assertion stacks. Source triage is explicitly provisional. Product source/assets/tools/tests unchanged through this run. Handoff-only documentation/research copies added. No patch applied, no experiment promoted, no main publication."
+}

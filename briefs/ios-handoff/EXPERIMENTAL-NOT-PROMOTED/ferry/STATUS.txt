@@ -1,0 +1,5 @@
+V11 passed ONE default-cartoon Thuan/static-Minato prefix: 42 preparation + 97 first-approach + 42 stopped rows, 181/181, zero numeric violations. Whole-ferry completion is FALSE.
+
+Saved-pose rendering and its independent saved-only audit completed: 181 frames at 60 fps, exact pose projections and unchanged inputs. The saved visual review found progressive launch and readable grounded shoes in sampled images, but the stopped tail remains visibly crouched/bent-knee. Quiet upright standing is NOT accepted. The reviewer decoded existing saved video pixels; no continuation was run.
+
+No complete live-runtime, turn, gangway, moving-support, all-character or iOS acceptance. These files are research/planning and scoped evidence, not a portable production implementation. Do not install absolute /workspace prototype imports. The video, PNG frames and external workspace dependencies are not included in this compact handoff; do not claim to have reviewed them.

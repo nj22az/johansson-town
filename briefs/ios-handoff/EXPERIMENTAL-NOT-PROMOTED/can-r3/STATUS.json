@@ -1,0 +1,37 @@
+{
+  "selection": "EXTERNAL EXPERIMENT; NOT MERGED INTO PRODUCT",
+  "generatorSha256": "9bf4ee6e15e4735a4f18dd3177220af8fda34d5f0f2b83be6cfd96725c3950dc",
+  "motionSha256": "ec7bbde09718bbc98543bb5aebbab139b4c5189ccd6e7b777def250f624e9a5f",
+  "verifySha256": "26a7ac82d3148fa9d5e824cb5a109c081e221399dc3573e048463731f06f67f2",
+  "nativeAndDataGates": {
+    "nativeExport": true,
+    "strictOriginalIntegerMotionAndVerificationBytes": true,
+    "denseScalarMetadataIdentity": true,
+    "all104ActionCurvesPolicy": true
+  },
+  "nativeHalfLipErrorFormerFailureM": 0.0021562467391279348,
+  "originalBadHalfLipErrorM": 0.4567662081415393,
+  "actualCanSuite": {
+    "childExitCode": 0,
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0,
+    "logSha256": "d672b68e127ceb97ecfd4ef4cdffab377dbfe4b3a70d4e03043862c3fecdee76",
+    "immutableBefore": true,
+    "immutableAfter": true,
+    "wrapperStatus": "FAILED_RETAINED",
+    "wrapperError": "Node exited zero without the complete unchanged test count and zero skip/failure summary",
+    "reason": "Collector expected TAP, while Node emitted SPEC. Actual child passed9/9. Saved-only reporting reconciliation is source-prepared but not run."
+  },
+  "pending": [
+    "report-format reconciliation",
+    "11 handoff tests",
+    "4 grip tests",
+    "official42 motion-payload report/comparison",
+    "actual-caller and visual acceptance",
+    "full guard",
+    "promotion"
+  ]
+}

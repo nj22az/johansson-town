@@ -1,0 +1,140 @@
+{
+  "sourceProductSnapshot": "bc2f1290796fe23c9f1472c3713ba3c141cd685a",
+  "comparisonBase": "298b027816502c47033d3c3e076cffa75e36b664",
+  "compiledProductSourceHash": "945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251",
+  "sourceHandoffArchiveSha256": "81a94c3702c26e709e334d5d4767b70e487c5f34d45f437e687f6848ae712cc0",
+  "scope": "Exact copied source/research capsule; NOT promoted runtime. Full product source is in the surrounding Git tree. No ZIP/patch is required for this GitHub checkout. Read ../GEMINI-IOS-HANDOFF-2026-11-28.md. Saved external ferry pixels and absolute workspace dependencies are not included.",
+  "files": {
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/POLICY-ADDENDUM.md": {
+      "bytes": 1662,
+      "sha256": "1da44c50ece73a4b73bb483640f3188edab79654322948a3b449bc352ff295f1"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/SOURCE-PROPOSAL.md": {
+      "bytes": 8845,
+      "sha256": "7dc963186b762756d05f689d8a0da275cf2f70725a36687e0f561c044398bd5f"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/STATUS.json": {
+      "bytes": 1443,
+      "sha256": "c91da39c516961dcb23b73fdc1fab1512cd925425e45e32fcc9c7e629c9b2eb1"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/can-suite-actual-SPEC.log": {
+      "bytes": 2086,
+      "sha256": "d672b68e127ceb97ecfd4ef4cdffab377dbfe4b3a70d4e03043862c3fecdee76"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/output/drink-can-native/drink-can.blend": {
+      "bytes": 5385097,
+      "sha256": "29e3a315a46b15df79e6e8d0b1001e1c264c8407894dcec7670d533d1d27a5f0"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/output/drink-can-native/kit.json": {
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/src/avatars/drink-can.js": {
+      "bytes": 40552,
+      "sha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/src/avatars/motion.js": {
+      "bytes": 14466,
+      "sha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/src/avatars/motions/drink-can.js": {
+      "bytes": 323649,
+      "sha256": "ec7bbde09718bbc98543bb5aebbab139b4c5189ccd6e7b777def250f624e9a5f"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/tests/drink-can.test.mjs": {
+      "bytes": 13392,
+      "sha256": "a232fad23c26886d9a61b57dbc9969f53e2ccf5326b4cc1c0d712da73d85f206"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/tests/drink-can.verify.json": {
+      "bytes": 170942,
+      "sha256": "26a7ac82d3148fa9d5e824cb5a109c081e221399dc3573e048463731f06f67f2"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/tests/drink-grip.test.mjs": {
+      "bytes": 9667,
+      "sha256": "3aab00cbe3091c02c9e4125238010a7ae0d79a24f2c6027acc269dce4528588c"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/tests/drink-handoff.test.mjs": {
+      "bytes": 31053,
+      "sha256": "e1001b896e5ddb17ec567c9e6a6a0d0c5c78d71d35003f31a0ec32e2194d870a"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/can-r3/tools/blender/drink-can.py": {
+      "bytes": 76345,
+      "sha256": "9bf4ee6e15e4735a4f18dd3177220af8fda34d5f0f2b83be6cfd96725c3950dc"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/AFTER-V11-QUIET-QUEUE-RECOVERY-AND-LIVE-BRIDGE-V01.md": {
+      "bytes": 12436,
+      "sha256": "678ed046850b5fc7d2f51f5da69a6baabe3862fadf98a1fbcdf9105e08552c10"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/AFTER-V11-SUPPORTED-SHUFFLE-AND-FERRY-BRIDGE.md": {
+      "bytes": 8327,
+      "sha256": "e7638794495302d606c10213b273400845010f07f3271bf947cfe764cb63b296"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/FERRY-BRIDGE-BODY-IDENTITY-ADDENDUM-V01.md": {
+      "bytes": 3847,
+      "sha256": "5f03fcb8d8ebce3b68d4c3a51ee6694c90b6273f9dc971cba66a943575d8d1b5"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/FERRY-OWNED-FIXED-TICK-BRIDGE-PROPOSAL-V01.md": {
+      "bytes": 23239,
+      "sha256": "f68115909cd42b3e5e90c68e0e10f8c49156f8671ca8a8d702faef6d65a2f88e"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/FIRST-APPROACH-V11-SAVED-RESULT.md": {
+      "bytes": 4238,
+      "sha256": "b7e888e9fd9b2bcff3028f9230182019c96da17d983468db9313db965f4813b3"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/STATUS.txt": {
+      "bytes": 963,
+      "sha256": "2737ca59a399fa2bee8852b2125c7f406ee3e664b6616381b4f901f4d72f1b69"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/V11-GEOMETRY-SCOPE-ADDENDUM-V02.md": {
+      "bytes": 2591,
+      "sha256": "9e17b676ba7a4eb2535db1cfb511c69436cf561738db0c72a2c057c46e8bf0d1"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/V11-RENDER02-SAVED-VISUAL-REVIEW.md": {
+      "bytes": 4341,
+      "sha256": "d17db5b0be469c04c4cdd6d96992c86466a7ec523670e03599b0e031ee5aaed6"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/audit-v11-render02-saved-only.py": {
+      "bytes": 4864,
+      "sha256": "69280223402eab87e0732fd4555a8ad8a97d6d9c015b4903415e3504a902ba6a"
+    },
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/v11-render02-saved-audit.json": {
+      "bytes": 26219,
+      "sha256": "c279f98a53beaa62581886d05f053349d2254e5177ff7e8c5d9e46d6bb9d4c97"
+    },
+    "PRODUCT-CHANGED-FILES.txt": {
+      "bytes": 14236,
+      "sha256": "e75431b059a7f9bc01db11b2cbe626fb590f7f200c31a34581ff7c156a7e0deb"
+    },
+    "PRODUCT-FEATURES.txt": {
+      "bytes": 1693,
+      "sha256": "8c6dc0d2594b4b9edff05b58335aa894243fc20e0028a4510d3f17e5cdc52f67"
+    },
+    "README.md": {
+      "bytes": 2642,
+      "sha256": "13d467253af69f2c7a6ad4495539779d4761461637943fdfbda446014182c247"
+    },
+    "checks/boot-window-events.patch": {
+      "bytes": 1549,
+      "sha256": "625272b60642c4af77789543e51926ac7981dffb3355603877984dd38f7ba256"
+    },
+    "checks/ci-guard-receipt.json": {
+      "bytes": 1228,
+      "sha256": "336f8f9db7d1897cf91d5177bd104e66cb89a9cd9b716984735489aaa6205fdd"
+    },
+    "checks/ci-guard.log": {
+      "bytes": 12038,
+      "sha256": "9c6f0673e5202d3eb44372b39b6ea0cc5effe2a37db654458e04682a45be0558"
+    },
+    "checks/english-inventory.saved.json": {
+      "bytes": 115,
+      "sha256": "0c118c0f8e15eb3f80cfca17bd1f70c76f47c9b1be1b572b6da3a6f3dd05c807"
+    },
+    "checks/source-triage.md": {
+      "bytes": 5387,
+      "sha256": "b203c005754a653fc3f3a950b545bdcd327c53466bceb74383ddb1668f029f92"
+    }
+  },
+  "additionalUnselectedSourceProposals": {
+    "EXPERIMENTAL-NOT-PROMOTED/ferry/AFTER-V11-QUIET-QUEUE-RECOVERY-AND-LIVE-BRIDGE-V01.md": "678ed046850b5fc7d2f51f5da69a6baabe3862fadf98a1fbcdf9105e08552c10"
+  }
+}

@@ -751,3 +751,33 @@ test/official audit/Action identity reader followed it. A fresh EXTERNAL SOURCE-
 prepared; it must retain the same strict every-even motion+verification checker and add full-dense identity against r1.
 No second native export has run. These candidates are not in the product. WIP147baae, remaining Tama polish and stage5
 remain queued in order. Ask before new creatures or the opengame audit.
+
+### GitHub source handoff for Gemini iOS · 28 November, 18:20 UTC
+
+The owner asked for a prompt for Gemini's existing iOS port, then explicitly asked to push the source to GitHub and
+update that prompt. This authorizes a source handoff on `claude/dreamy-ritchie-cxufpl`; it does not declare the game
+finished or publish the live `main` site. See [the iOS handoff](GEMINI-IOS-HANDOFF-2026-11-28.md) and
+[the copyable prompt](GEMINI-IOS-PROMPT-2026-11-28.txt). Reconcile all source changes against base
+`298b027816502c47033d3c3e076cffa75e36b664`, preserving Gemini's existing project. The product snapshot before these
+handoff-only files is `bc2f1290796fe23c9f1472c3713ba3c141cd685a`; compiled product source remains `945b3c4a…`.
+
+This section supersedes the stale R2/R3 status above. External R3's actual stored quaternion hemisphere continuity
+repair passed native export, strict old integer motion/verification byte recovery, dense scalar metadata identity and
+all104 Action-curve policy checks. The unchanged can child passed9/9, with zero failures/skips/TODOs. Its original
+collector is retained FAILED because it expected TAP while Node emitted SPEC. R4 saved-log reconciliation is prepared
+but UNRUN; handoff11, grip4, official42 comparison, actual-caller/visual acceptance and promotion remain pending.
+An exact copied source/Blender/kit/test capsule is under [ios-handoff](ios-handoff/MANIFEST.json), explicitly
+`EXPERIMENTAL-NOT-PROMOTED`; none of its candidate motion/runtime files replaces the product.
+
+V11's saved-pose renderer completed181 frames at60fps; the independent saved-only audit found exact pose projections,
+unchanged inputs and no rendering errors. Sampled saved pixels show grounded/readable shoes and progressive launch,
+but its stopped tail remains visibly crouched. Quiet upright standing is NOT accepted. This remains one bounded
+default-cartoon Thuan/static-Minato approach, not real-time/all-frame subjective motion acceptance or finished live
+boarding. Supported recovery/turning, finite gangway crossing, moving supports, all callers/bodies/ports and iOS remain
+unproved. The capsule includes scoped numeric/visual review notes; external clips/frame archives are not included.
+
+The mandatory `node tools/ci-guard.mjs --test-concurrency=2` CLOSED exit1 after1,535s: 215 files,206 passed/nine failed,
+zero cancelled/skipped/TODO. [Receipt](ios-handoff/checks/ci-guard-receipt.json) and full raw log are retained with the
+handoff. The reporter exposed file-level failures only; detailed causes remain unconfirmed. This is the owner-requested
+WIP source handoff on the work branch, not a green release or main publication. WIP147baae remains unmerged; remaining Tama/gull polish, beer work and stage5 retain their order.
+Ask before new creatures or the opengame audit. Main still requires the owner's explicit publication instruction.

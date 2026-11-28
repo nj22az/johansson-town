@@ -1,0 +1,24 @@
+--- a/tests/boot.test.mjs
++++ b/tests/boot.test.mjs
+@@ -60,7 +60,7 @@
+ // In the third-person view you start up to a step inside the door, so the camera has room.
+ const atDoor=(p,spawn)=>{assert.equal(p[1],spawn[1]);assert.ok(Math.hypot(p[0]-spawn[0],p[2]-spawn[2])<=1.25,`${p} is not at the door ${spawn}`);};
+ 
+-test('Published island boots, shares the wooden bookshop/workshop and visits every interior',async()=>{
++test('Published island boots, shares the wooden bookshop/workshop and visits every interior',async t=>{
+   try {
+     fixtures.installDOM();
+     // The Town Book uses semantic nested cards and prepends each person's avatar.
+@@ -77,6 +77,12 @@
+     globalThis.innerHeight=768;
+     globalThis.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+     globalThis.addEventListener=()=>{};
++    // Global input remains suppressed; the gull observer also registers on
++    // Window explicitly. Supply its browser event API without changing the
++    // production listeners or the shared DOM fixture.
++    const browserWindow=window,windowEvents=new EventTarget(),windowEventMethods=['addEventListener','removeEventListener','dispatchEvent'];
++    for(const method of windowEventMethods)browserWindow[method]=windowEvents[method].bind(windowEvents);
++    t.after(()=>{for(const method of windowEventMethods)delete browserWindow[method];});
+     globalThis.requestAnimationFrame=()=>1; // No real browser render scheduling.
+     globalThis.cancelAnimationFrame=()=>{};
+     document.querySelectorAll=()=>[];

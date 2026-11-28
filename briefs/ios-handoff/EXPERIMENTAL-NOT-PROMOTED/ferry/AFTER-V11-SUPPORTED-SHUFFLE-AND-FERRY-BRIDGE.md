@@ -1,0 +1,41 @@
+# Next source-only gate after the V11 queue approach
+
+No implementation, model import, forecast or trial is authorized by this recommendation. V11 remains one bounded shore-prefix pass, not the ferry fix. The immediate goal is to continue its actual owned queue state through a genuine supported turn, then cross the drawn gangway and connect every real caller.
+
+## Start from the earned state
+
+The current controller is deliberately active/donefalse at the queue. A next step must add an explicit same-closure consume/install handoff after the181st real row and before another unowned animator tick. Transfer both actual earned sole matrices/materials/scales/support references, the last three actual joint/hip/native histories, current full physical plan, unwrapped phase4.712388980384692, owner/callback and exact route heading. The actual central hip is about.574850037m here; do not substitute an ordinary stand, steady template, phase0, predicted goal or fresh anchor.
+
+Install the next owner and all those histories before acknowledging consumption. Keep contacts/sample/reservation until acknowledged. The current action has no admitted row140, so an idle extra tick or a direct turn call/claim/reset is not a valid bridge. A failed admission leaves the real contacts held and records the refusal; generic cancellation safety remains unproved.
+
+## Alternating turn, not twisting a pair of loaded shoes
+
+The prior saved turn evidence remains binding context: TURN-SHUFFLE-CONTRACT.md records a fixed-foot reach loss already at64.455° (frame104) before the roughly107° route-corner goal; the old f146 turn/restart archive and static-review findings also remain preserved. Numerically reaching a107° yaw over one held foot would not establish a plausible ankle/shin posture.
+
+I recommend a declared cautious choreography: distribute the required route yaw across alternating real free-foot placements, with one shoe's complete frame/material fixed throughout each loaded interval. In interior transfers, advance the root yaw by one increment while the free shoe moves from its older heading to the next one; its yaw change is then about twice the root increment. The supporting foot is never dragged/rotated to follow the body. End with a real alignment step under the other actual support so both shoes face the final heading; never rotate both planted shoes at once.
+
+A concrete first source design could use four root-yaw advances plus one supported final alignment flight: for the known107° corner that bounds each root advance to about27° rather than107°. This is an explicit **choreography choice**, not a proven anatomical twist limit. It must be accepted/rejected by actual coupled reach, absolute local/tibia-axis twist diagnostics, foot/body relation and skin/posture review. Do not silently call27° anatomically safe or auto-scan step counts until something passes. If root prefers another declared segmentation, review it before replay/admission.
+
+At the actual queue phase, L is the next eligible free half-cycle and R is its real support. Advance only explicit unwrapped physical turn phase through the existing half-cycle schedule; retain translational selfDistance0. Do not fake speed or reset phase. Every subsequent launch waits for the other foot's actual verified landing and uses three new actual observations. The final alignment step is a supported foot action with root yaw held, not an invisible foot rewrite.
+
+## Freeze one coupled action schedule first
+
+Retain the previously reviewed common-parameter rule: choose each declared yaw/phase/foot curve and exact fixed60Hz duration **before** replaying the actual private native/filter histories and admitting the body/legs. A full half-cycle needs duration at least1.875*pi/nominalPhaseRate for a quintic time law, with the existing quiet angular timing/peak constraints too. Quantize once to real ticks and admit that exact time sequence, including first/last zero-rate owned frames. This is a cadence-derived lower bound, not an invitation to tune arbitrary speed until a joint test passes.
+
+Do not reparameterize from measured foot arclength after reach admission. Measure actual foot path only as evidence unless the complete action is re-admitted. Preserve explicit action ownership even at zero instantaneous phase rate; the native mode/filter forecast must match the real turn-owned standing/walking behavior and tic countdown exactly.
+
+Plan each landing on the real finite shore from the actual recipe/stance width at its candidate heading, with full sole/edge support, other-shoe clearance and the unchanged capsule/solid geometry. Reuse the existing coupled body-action machinery only after deriving its rows for this new action. Any common body amplitude is selected before the whole turn, within both existing budget bounds, then frozen through all actual-history readmissions. The original15° reserve, .12/.30 joint, world-hip, exact length/forward-knee, raw sole, private-native/zero-bit, contact, static-frame and ownership guards remain strict. No per-frame fit/reach repair or held-history snapping is allowed.
+
+Before executing any segment, admit the complete declared turn plus final supported alignment/stand fade and the first onward straight placement from the actual queue history. Then at each actual landing confirm the held/free contact history and recheck only the already-frozen remaining controls. Expose every raw target, support, solve, reach slack, absolute local/tibia twist, body velocity and actual handoff; reject on mismatch. Obtain a moving full-body/foot software review (including the already-passed V11 body's measured72mm ordinary-height difference) before anatomy/visual acceptance.
+
+## Continue to the real ferry, with a real runtime bridge
+
+After that gate, the next route must actually traverse queue→foot→drawn sloping plank and3cm cleats→head/lip→.95m deck clearance, then do the reverse through the physical foot to.70m shore clearance. Keep capsule movement on ferryWalk's plate/shore/deck support while shoe placement queries the actual finite drawn solid envelope. Validate actual material-frame transport/swell and finite edge joins; the static shore proof cannot grant moving-platform admission. No geometry may be lowered or removed to satisfy contact.
+
+The read-only caller inventory `/tmp/ferry-all-callers-source-inventory-2026-11-28.md` identifies three actual shared factories: scheduled residents (`schedules.js`), crew/master (`ferry-crew-aboard.js`) and menu/emergency player (`island/play.js`). Manual `game.js stepFeet` bypasses them. Shore approaches also differ: scheduled navigation, crew/master shore-walker and player shoreRoute must preserve their real path/radius/replan rules. Thuan alone cannot represent them all.
+
+The production bridge is mandatory: Town moves/carries support in fixed1/60 ticks, while avatars currently animate once per render from damped net displacement. For opted-in owners, feed exactly one native/contact update per actual simulation tick, after final support pose/carry, with explicit selfDistance excluding passive support transport and any separate turn phase. Skip the duplicate render animation for those owned ticks; do not infer phase from smoothed speed or moved/used. Preserve the current no-hook behavior and the player's scene-parented/world-up case separately from reparented crew.
+
+Propagate deferred settle/consume/complete and cancellation ownership across each scheduled hiding/departure, crew reparent/takeover, menu stop, emergency/manual clearance and berth/access change. Keep reservation/departure guards until the whole walker and its physical contacts clear. Preserve earlier partial-slice distance, queue slot ownership and changed-berth regressions; do not drop callbacks while a shoe is airborne.
+
+Then run real caller paths at both ports, shifted join phases, pause/cancel/restart and moving support, first for Thuan and the wide Johansson/Sverker extremes and then the actual cast. Manual3/5.2m/s must be governed by an admitted approach/pace/turn policy with sufficient real-pier anticipation, not fixture-only slow motion. All-character and live whole-ferry sheets, performance and full guard/publication checks come after these proofs. The queued opengame audit still requires the owner's permission.

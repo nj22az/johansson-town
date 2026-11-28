@@ -1,0 +1,9 @@
+Completed product changes to preserve:
+- Sakura theft transfers the actual sandwich body, flavour print and wrapper at real bill contact; removes that exact source shelf instance and debits the matching live/saved/displayed stock once. Counted render buffers refresh on instanceMatrix identity/version, eliminating ghost stock. Verified 24 -> 23 -> 0 -> 24, with closed/empty/race cases, human priority and unchanged player bag/money/position.
+- Actual seagull-eye camera, return control, flying/fishing/market/street/roof behaviour and Sakura Konbini upper-roof home. Preserve actual drawn-ocean contact, camera/lens clearance, timing and food attachment.
+- CAD-first grass/seaweed nest, then Blender/GLB, with editable source, dimensions and actual upper-roof placement.
+- Pixel animals, cartoon people/buildings/props; perspective-correct nearest-filtered pixel sprites, projection/parent/crop parity and whole-World Kikkou ink/flicker fixes.
+- Warehouse setback with matching colliders, doors and signs; existing ferry route/support/carry/queue/crew/player corrections and their tests. Full ferry locomotion remains unfinished.
+- Black beer machine only outside Sakura; other machines remain red/soft-drink only, preserving hours/age/stock rules and fictional brands.
+- Approved Johansson Animation Studios sailor SVG on title/loading presentation and outside the existing workshop; original warm hand-drawn UI, self-hosted Figtree, truthful loading progress and original CC0 2.2-second jingle.
+- Workbook/service-role fixes, pose/seat/boarding/caller guard repairs and all other product deltas in PRODUCT-CHANGED-FILES.txt. This list is not a substitute for reviewing the complete patch.

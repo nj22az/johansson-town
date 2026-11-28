@@ -1883,3 +1883,43 @@ Logger/strict old M266+Vcca checker remain exact copies. New native-float32/all1
 explicit norm-bit/dot-order checks before execution seal. Fresh R3 source-only layout remains frozen/unexecuted. Do not
 launch model/export/helper until root reads final comparator/protocol/seal. Town/main source945 and WIP147baae remain
 unchanged; full ferry/can/beer/Tama/stage5 work is still active, not declared complete.
+
+### 18:20 UTC · Gemini source handoff requested; product guard running
+
+The owner requested a Gemini iOS prompt, then a GitHub push and updated prompt. Local source snapshot isbc2f129,
+compiled product945b3c4a unchanged. The first16.4MB downloadable ZIP was verified by temporary-index binary patch
+application from298b027 and selected-tree identity tobc2f129; v2 archive81a94c37… also includes the latest saved ferry
+visual caution. No user checkout/index or main was reset. For the GitHub handoff, exact candidate/source/Blender/kit/test
+copies and scoped ferry notes are now under briefs/ios-handoff/EXPERIMENTAL-NOT-PROMOTED, with file hashes in its manifest.
+The full product source is in the surrounding Git tree; Gemini must preserve its current iOS project and reconcile all
+source deltas, not just the feature list. Main is not the requested source handoff target.
+
+External R3 native logger closed0(PID132642); strict projection163 checks, dense scalar identity8961 and Action policy
+51819 all passed. New motionec7bbde0…/verify26a7ac82… preserve every original integer numeric token; the formerly bad
+half-frame lip error is now2.156246739mm. Actual unchanged can child133739 closed0,9/9 passes, zero fail/cancel/skip/TODO,
+162576.800612ms. Its wrapper remains FAILED_RETAINED e53d25ea… because the collector expected TAP rather than actual
+SPEC; rawlogd672b68e… and both passing source guards remain intact. R4 reporting seal49693c77… is peer-cleared and held
+UNRUN. No can replay, handoff/grip/audit or product promotion followed. Full details are in the new capsule STATUS.json.
+
+Saved V11 renderer02 closed0,193.350541s,181 exact recorded frames, no solver/animator/forecast/native replay. Saved-only
+auditc279f98a… checked2286 before/after paths, all181 preflights before181 PNGs, no unexpected requests/errors, projection
+max0, material error1.67e-16m/rigid decode2.83e-16m. Reviewd17db5b0… inspected saved images/37 indexed existing-video
+frames; launch progressive/shoes grounded, stopped138–180 visibly crouched versus000. Ordinary quiet standing is still
+unaccepted. No turn/gangway/all-caller live bridge continuation has run. Exact external clips/frame sets are not copied
+into the compact capsule, and unavailable evidence must not be claimed as reviewed by Gemini.
+
+Root started required full product guard at session89526/chunkb6962d, output in
+/workspace/johansson-checks/github-handoff-2026-11-28/ci-guard.log. Result pending. A read-only Git request first failed
+because the sandbox could not reach its proxy; the runtime guidance's approved outside-sandbox retry worked. Actual
+remote heads are workef9e80dc…/main298b027…, no concurrent remote commits; fetch succeeded. Work branch is41 commits
+ahead, zero behind. Root will record the guard outcome before pushing the owner-requested source handoff.
+
+### GitHub handoff guard closed · 28 November
+
+The required guard session89526 closed exit1, actual final chunk9aa3ce. It ran215 files in1,535s:206 passed, nine
+failed, zero cancelled/skipped/TODO. Detailed file-level raw output and receipt are copied to briefs/ios-handoff/checks;
+no detailed assertion stacks were emitted. Failed files: `tests/animation-principles.test.mjs`, `tests/boot.test.mjs`, `tests/english-language.test.mjs`, `tests/enterable-sites.test.mjs`, `tests/ferry-engine-room-access.test.mjs`, `tests/ferry-fixed-camera.test.mjs`, `tests/resident-guide-catalogue.test.mjs`, `tests/studio-mcp.test.mjs`, `tests/visual-audit-freeze.test.mjs`.
+Product source/assets/tools/tests remained byte-unchanged frombc2f129; only handoff documentation and exact copied
+research were added. The boot Window patch remains unapplied/source-only. The owner explicitly requested this source
+push for Gemini; it is a WIP work-branch transfer, not a green guard, completed goal or main-site publication. The exact
+pushed commit is supplied in the delivery and is the commit containing these handoff files.
