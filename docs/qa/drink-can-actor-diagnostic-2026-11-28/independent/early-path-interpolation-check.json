@@ -1,0 +1,331 @@
+{
+  "scope": "Observed saved early corrected-caller stage points; a diagnostic interpolation comparison, not a new trajectory/solver variant.",
+  "input": "/tmp/can-production-actor-causal-r1/existing-early-R-component-rows.json",
+  "sha256": "dbbb3550555dad9c0b6ff9fa8ec1ba2964440fb0775aa1261205986583737b4e",
+  "matches_all15Review4_records": true,
+  "coordinates": "World points expressed in chest rotation recovered from worldShoulderQ * inverse(localShoulderQ), relative to the same shoulder origin; no parent/angular vector sums.",
+  "points": [
+    {
+      "frame": 42,
+      "rawClipTime": 0.7166666666666672,
+      "goal_chest_axes_relative_shoulder": [
+        0.10784025893116786,
+        -0.29290148669769517,
+        0.15478984050536918
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.10789270510022932,
+        -0.29294467571489924,
+        0.15482463002980726
+      ],
+      "correction_chest_axes": [
+        -5.2446169061458774e-05,
+        4.318901720403038e-05,
+        -3.478952443809032e-05
+      ],
+      "correction_norm_mm": 0.07632956744867371
+    },
+    {
+      "frame": 43,
+      "rawClipTime": 0.733333333333334,
+      "goal_chest_axes_relative_shoulder": [
+        0.10542896615634055,
+        -0.2971984956293677,
+        0.1572011649627929
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.10542897410945769,
+        -0.2972179647895127,
+        0.15720110585526129
+      ],
+      "correction_chest_axes": [
+        -7.95311713750028e-09,
+        1.9469160145025566e-05,
+        5.910753164284191e-08
+      ],
+      "correction_norm_mm": 0.019469251493188455
+    },
+    {
+      "frame": 44,
+      "rawClipTime": 0.7500000000000007,
+      "goal_chest_axes_relative_shoulder": [
+        0.09977090034555594,
+        -0.3003942569872497,
+        0.16301639921845348
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.09990249955117927,
+        -0.30049642426041895,
+        0.16306717992751232
+      ],
+      "correction_chest_axes": [
+        -0.0001315992056233257,
+        0.0001021672731691918,
+        -5.0780709058893304e-05
+      ],
+      "correction_norm_mm": 0.1741699831774769
+    },
+    {
+      "frame": 45,
+      "rawClipTime": 0.7666666666666674,
+      "goal_chest_axes_relative_shoulder": [
+        0.09411283129051536,
+        -0.30359001771681315,
+        0.1688316368241373
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.09415977596442916,
+        -0.30362030516322125,
+        0.1688085215268863
+      ],
+      "correction_chest_axes": [
+        -4.694467391381492e-05,
+        3.0287446408110703e-05,
+        2.311529725099407e-05
+      ],
+      "correction_norm_mm": 0.060460307523204075
+    },
+    {
+      "frame": 46,
+      "rawClipTime": 0.7833333333333341,
+      "goal_chest_axes_relative_shoulder": [
+        0.0868288263852238,
+        -0.3029619196203968,
+        0.17873541046030705
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.08698384293674447,
+        -0.3031590699031057,
+        0.1788481489144665
+      ],
+      "correction_chest_axes": [
+        -0.00015501655152065145,
+        0.00019715028270886591,
+        -0.000112738454159457
+      ],
+      "correction_norm_mm": 0.2749696788080543
+    },
+    {
+      "frame": 47,
+      "rawClipTime": 0.8000000000000008,
+      "goal_chest_axes_relative_shoulder": [
+        0.07954449875321432,
+        -0.3023330568545824,
+        0.18864000029414832
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.07951790662747495,
+        -0.30236338515383054,
+        0.18869774714265708
+      ],
+      "correction_chest_axes": [
+        2.659212573937757e-05,
+        3.032829924824456e-05,
+        -5.7746848508787754e-05
+      ],
+      "correction_norm_mm": 0.07043894802825225
+    },
+    {
+      "frame": 48,
+      "rawClipTime": 0.8166666666666675,
+      "goal_chest_axes_relative_shoulder": [
+        0.07341308379294649,
+        -0.2955203759139474,
+        0.20226536300836595
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.07352440457552069,
+        -0.29582228900769925,
+        0.20249916420705907
+      ],
+      "correction_chest_axes": [
+        -0.00011132078257419587,
+        0.0003019130937518672,
+        -0.00023380119869312167
+      ],
+      "correction_norm_mm": 0.39775222604291677
+    },
+    {
+      "frame": 49,
+      "rawClipTime": 0.8333333333333343,
+      "goal_chest_axes_relative_shoulder": [
+        0.06728240858728765,
+        -0.2887062693688477,
+        0.21589111191871976
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.06723150523475836,
+        -0.2887109525728815,
+        0.21590667431815197
+      ],
+      "correction_chest_axes": [
+        5.0903352529302676e-05,
+        4.683204033773931e-06,
+        -1.5562399432218754e-05
+      ],
+      "correction_norm_mm": 0.05343474501513358
+    },
+    {
+      "frame": 50,
+      "rawClipTime": 0.850000000000001,
+      "goal_chest_axes_relative_shoulder": [
+        0.06482010229916331,
+        -0.2747706558535602,
+        0.23145080040290297
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.06491413363077378,
+        -0.275180494327919,
+        0.23186732022554274
+      ],
+      "correction_chest_axes": [
+        -9.403133161048138e-05,
+        0.0004098384743587905,
+        -0.00041651982263975266
+      ],
+      "correction_norm_mm": 0.5918599741839553
+    },
+    {
+      "frame": 51,
+      "rawClipTime": 0.8666666666666677,
+      "goal_chest_axes_relative_shoulder": [
+        0.06235779192490174,
+        -0.2608350440124884,
+        0.24701048805313583
+      ],
+      "native_wrist_chest_axes_relative_shoulder": [
+        0.062280322159892265,
+        -0.26082711374833656,
+        0.24697930426373405
+      ],
+      "correction_chest_axes": [
+        7.746976500947948e-05,
+        -7.930264151911975e-06,
+        3.118378940178676e-05
+      ],
+      "correction_norm_mm": 0.08388612699128539
+    }
+  ],
+  "midpoint_checks": [
+    {
+      "source_frame_indices": [
+        43,
+        44,
+        45
+      ],
+      "rawClipTimes": [
+        0.733333333333334,
+        0.7500000000000007,
+        0.7666666666666674
+      ],
+      "u": 0.5,
+      "goal_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          1.6221279874883976e-06,
+          -3.1415930967781946e-07,
+          -1.6750116016428507e-06
+        ],
+        "midpoint_offset_norm_mm": 2.3527981522622272e-06
+      },
+      "native_wrist_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          0.10812451423584946,
+          -0.07728928405198454,
+          0.062366236438543554
+        ],
+        "midpoint_offset_norm_mm": 0.14681311745043452
+      }
+    },
+    {
+      "source_frame_indices": [
+        45,
+        46,
+        47
+      ],
+      "rawClipTimes": [
+        0.7666666666666674,
+        0.7833333333333341,
+        0.8000000000000008
+      ],
+      "u": 0.5,
+      "goal_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          0.00016136335895255982,
+          -0.0003823346990672327,
+          -0.0004080988357524351
+        ],
+        "midpoint_offset_norm_mm": 0.0005820331738533268
+      },
+      "native_wrist_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          0.14500164079241096,
+          -0.16722474457980807,
+          0.09501457969479654
+        ],
+        "midpoint_offset_norm_mm": 0.2408679334964542
+      }
+    },
+    {
+      "source_frame_indices": [
+        47,
+        48,
+        49
+      ],
+      "rawClipTimes": [
+        0.8000000000000008,
+        0.8166666666666675,
+        0.8333333333333343
+      ],
+      "u": 0.5,
+      "goal_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          -0.0003698773044930048,
+          -0.0007128022323499295,
+          -0.00019309806809086894
+        ],
+        "midpoint_offset_norm_mm": 0.0008259437672883546
+      },
+      "native_wrist_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          0.1496986444040338,
+          -0.28512014434323163,
+          0.19695347665454888
+        ],
+        "midpoint_offset_norm_mm": 0.37748357952767236
+      }
+    },
+    {
+      "source_frame_indices": [
+        49,
+        50,
+        51
+      ],
+      "rawClipTimes": [
+        0.8333333333333343,
+        0.850000000000001,
+        0.8666666666666677
+      ],
+      "u": 0.5,
+      "goal_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          2.0430686170636037e-06,
+          8.371078275004606e-07,
+          4.1697517660921335e-07
+        ],
+        "midpoint_offset_norm_mm": 2.2469417408560045e-06
+      },
+      "native_wrist_chest_axes_relative_shoulder": {
+        "midpoint_offset_vector_mm": [
+          0.1582199334484724,
+          -0.41146116731000104,
+          0.4243309345997315
+        ],
+        "midpoint_offset_norm_mm": 0.6118746453341806
+      }
+    }
+  ],
+  "limits": [
+    "The time-neighbour chords use observed integer/fractional raw times; authored sample timestamps are rounded5dp, so neighbouring observations need not land exactly on those stored knots.",
+    "This identifies sampled reach-vs-FK geometry; it does not by itself identify a correct replacement interpolation or satisfy an animation test."
+  ]
+}

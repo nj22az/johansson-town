@@ -1,0 +1,86 @@
+{
+  "status": "TEXT_ONLY_REVERSE_TRANSFORMS_EXACT_RAW_IDENTITY",
+  "not_node_parse_or_execution": true,
+  "markers": 18,
+  "changedModules": [
+    "src/avatars/actors.js",
+    "src/avatars/animate.js",
+    "src/avatars/drink-can.js"
+  ],
+  "allReverseTransformResultsEqualRaw": true,
+  "forbiddenObserverWorldApiCalls": [],
+  "resolvedTransformPaths": [
+    {
+      "label": "Observe real actor immediately after its animator, before adapter work/fitting",
+      "path": "src/avatars/actors.js"
+    },
+    {
+      "label": "Observe actual conditional resident fitter; original condition/call unchanged",
+      "path": "src/avatars/actors.js"
+    },
+    {
+      "label": "Observe final real actor after props, work hands, springs and portion/fitting",
+      "path": "src/avatars/actors.js"
+    },
+    {
+      "label": "Read original constructor lively/random/actual initial clock without replacing its animator",
+      "path": "src/avatars/animate.js"
+    },
+    {
+      "label": "Observe actual incoming clip time and cue values",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe authored world wrist delta before/after actual body/socket adaptation",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe actual main arm retarget input/output",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe off-lip wrist shaping without changing its gate",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe the actual physical lip before its authored departure offset",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe actual terminal target/authority and final physical contact",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe bring inputs without replacing solver equations",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe the actual existing weighted point, not a proposed target",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe original 3mm auxiliary pole bias and geometric plane",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe each original candidate/refinement reach",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Separate world-turn restoration from existing twist decomposition",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe existing remembered pole/ease state",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Mark committed pose separately from trial candidates and refinements",
+      "path": "src/avatars/drink-can.js"
+    },
+    {
+      "label": "Observe completed point correction",
+      "path": "src/avatars/drink-can.js"
+    }
+  ]
+}

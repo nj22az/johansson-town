@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "pins": {
+    "observe-actual-actor.mjs": {
+      "sha256": "fec8aff45f7207b3211557ac2a3f28abece62f2a47413cf92f917e36736ce0e7",
+      "bytes": 10714
+    },
+    "PROTOCOL.md": {
+      "sha256": "2724a679a7124454d0702e1923d41c2f932a114c9443cc95eb502125af0aa320",
+      "bytes": 8439
+    },
+    "manifest.json": {
+      "sha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+      "bytes": 143774
+    },
+    "diff-actors.js.patch": {
+      "sha256": "06a2475290ca31952e51f324e9046e0f8a6e8ccb7749100aef9355e1caefd670",
+      "bytes": 1742
+    },
+    "diff-animate.js.patch": {
+      "sha256": "c69c6f82fe975e01b098803d7ca85001acee854e570ff0753b6a9d5f9b6eaf85",
+      "bytes": 831
+    },
+    "diff-drink-can.js.patch": {
+      "sha256": "abd9b8dbf40449233bf0100057e9e2fca882416553051b220d1699c68301c1b2",
+      "bytes": 10738
+    }
+  },
+  "modeCommands": [
+    "node /tmp/can-production-actor-causal-r1/observe-actual-actor.mjs control",
+    "node /tmp/can-production-actor-causal-r1/observe-actual-actor.mjs observe"
+  ],
+  "no_results_directory": true
+}

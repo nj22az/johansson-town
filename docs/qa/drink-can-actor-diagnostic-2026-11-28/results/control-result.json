@@ -1,0 +1,1195 @@
+{
+  "status": "OBSERVATION_FINISHED_NOT_YET_COMPARED",
+  "mode": "control",
+  "scope": "ONE normal Johansson opened resident fixture; bounded endpoint, not whole-cycle/game/render/audit acceptance",
+  "manifestSha256": "c811735aa2d44ef848025c5563792ccbada4ef693d24067346dde3f598629ed9",
+  "scriptSha256": "fec8aff45f7207b3211557ac2a3f28abece62f2a47413cf92f917e36736ce0e7",
+  "loadedSources": [
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/tests/fixtures.mjs",
+      "path": "tests/fixtures.mjs",
+      "rawSha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234",
+      "evaluatedSha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/vendor/three.module.js",
+      "path": "vendor/three.module.js",
+      "rawSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "evaluatedSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/actors.js",
+      "path": "src/avatars/actors.js",
+      "rawSha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "evaluatedSha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/tools.js",
+      "path": "src/avatars/tools.js",
+      "rawSha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e",
+      "evaluatedSha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/vendor/BufferGeometryUtils.js",
+      "path": "vendor/BufferGeometryUtils.js",
+      "rawSha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922",
+      "evaluatedSha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/umbrella.js",
+      "path": "src/avatars/umbrella.js",
+      "rawSha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4",
+      "evaluatedSha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/build.js",
+      "path": "src/avatars/build.js",
+      "rawSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "evaluatedSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/authored-skirt.js",
+      "path": "src/avatars/authored-skirt.js",
+      "rawSha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82",
+      "evaluatedSha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/authored-skirt-data.js",
+      "path": "src/avatars/authored-skirt-data.js",
+      "rawSha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e",
+      "evaluatedSha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/skirt-shape.js",
+      "path": "src/avatars/skirt-shape.js",
+      "rawSha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9",
+      "evaluatedSha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/long-fringe.js",
+      "path": "src/avatars/long-fringe.js",
+      "rawSha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05",
+      "evaluatedSha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/swept-ponytail-mesh.js",
+      "path": "src/avatars/swept-ponytail-mesh.js",
+      "rawSha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194",
+      "evaluatedSha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/contrast-polo-mesh.js",
+      "path": "src/avatars/contrast-polo-mesh.js",
+      "rawSha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79",
+      "evaluatedSha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/outfit-constants.js",
+      "path": "src/avatars/outfit-constants.js",
+      "rawSha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473",
+      "evaluatedSha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/springs.js",
+      "path": "src/avatars/springs.js",
+      "rawSha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a",
+      "evaluatedSha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/police-data.js",
+      "path": "src/avatars/police-data.js",
+      "rawSha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd",
+      "evaluatedSha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/braid-path.js",
+      "path": "src/avatars/braid-path.js",
+      "rawSha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921",
+      "evaluatedSha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/recipe.js",
+      "path": "src/avatars/recipe.js",
+      "rawSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "evaluatedSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/head-profile.js",
+      "path": "src/avatars/head-profile.js",
+      "rawSha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8",
+      "evaluatedSha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/rugged-head.js",
+      "path": "src/avatars/sculpts/rugged-head.js",
+      "rawSha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133",
+      "evaluatedSha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/gentle-head.js",
+      "path": "src/avatars/sculpts/gentle-head.js",
+      "rawSha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b",
+      "evaluatedSha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/child-head.js",
+      "path": "src/avatars/sculpts/child-head.js",
+      "rawSha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61",
+      "evaluatedSha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/lean-head.js",
+      "path": "src/avatars/sculpts/lean-head.js",
+      "rawSha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe",
+      "evaluatedSha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/serene-head.js",
+      "path": "src/avatars/sculpts/serene-head.js",
+      "rawSha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5",
+      "evaluatedSha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/kindly-head.js",
+      "path": "src/avatars/sculpts/kindly-head.js",
+      "rawSha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09",
+      "evaluatedSha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/burly-head.js",
+      "path": "src/avatars/sculpts/burly-head.js",
+      "rawSha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b",
+      "evaluatedSha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/broad-head.js",
+      "path": "src/avatars/sculpts/broad-head.js",
+      "rawSha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49",
+      "evaluatedSha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/face.js",
+      "path": "src/avatars/face.js",
+      "rawSha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7",
+      "evaluatedSha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/garment.js",
+      "path": "src/avatars/garment.js",
+      "rawSha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b",
+      "evaluatedSha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/shopping-lane-plan.js",
+      "path": "src/world/shopping-lane-plan.js",
+      "rawSha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2",
+      "evaluatedSha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/face-objects.js",
+      "path": "src/avatars/face-objects.js",
+      "rawSha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52",
+      "evaluatedSha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/eyes3d.js",
+      "path": "src/avatars/eyes3d.js",
+      "rawSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "evaluatedSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/render/cel.js",
+      "path": "src/render/cel.js",
+      "rawSha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f",
+      "evaluatedSha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/render/world-uv.js",
+      "path": "src/render/world-uv.js",
+      "rawSha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51",
+      "evaluatedSha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/figure-light.js",
+      "path": "src/avatars/figure-light.js",
+      "rawSha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae",
+      "evaluatedSha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/pixar.js",
+      "path": "src/avatars/pixar.js",
+      "rawSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "evaluatedSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/vendor/GLTFLoader.js",
+      "path": "vendor/GLTFLoader.js",
+      "rawSha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42",
+      "evaluatedSha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/assets.js",
+      "path": "src/assets.js",
+      "rawSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "evaluatedSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/pixar-skin.js",
+      "path": "src/avatars/pixar-skin.js",
+      "rawSha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574",
+      "evaluatedSha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/face-features.js",
+      "path": "src/avatars/face-features.js",
+      "rawSha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359",
+      "evaluatedSha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/face-acting.js",
+      "path": "src/avatars/face-acting.js",
+      "rawSha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c",
+      "evaluatedSha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/pixar-face.js",
+      "path": "src/avatars/pixar-face.js",
+      "rawSha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c",
+      "evaluatedSha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/beard-mesh.js",
+      "path": "src/avatars/beard-mesh.js",
+      "rawSha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889",
+      "evaluatedSha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/body-kit.js",
+      "path": "src/avatars/sculpts/body-kit.js",
+      "rawSha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9",
+      "evaluatedSha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/softbob-hair.js",
+      "path": "src/avatars/sculpts/softbob-hair.js",
+      "rawSha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1",
+      "evaluatedSha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/tiedback-hair.js",
+      "path": "src/avatars/sculpts/tiedback-hair.js",
+      "rawSha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210",
+      "evaluatedSha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/softwave-hair.js",
+      "path": "src/avatars/sculpts/softwave-hair.js",
+      "rawSha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae",
+      "evaluatedSha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/sculpts/sweptmop-hair.js",
+      "path": "src/avatars/sculpts/sweptmop-hair.js",
+      "rawSha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8",
+      "evaluatedSha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/pleated-skirt.js",
+      "path": "src/avatars/pleated-skirt.js",
+      "rawSha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb",
+      "evaluatedSha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/towel-fit.js",
+      "path": "src/avatars/towel-fit.js",
+      "rawSha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e",
+      "evaluatedSha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/police-uniform.js",
+      "path": "src/avatars/police-uniform.js",
+      "rawSha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d",
+      "evaluatedSha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/head-cover.js",
+      "path": "src/avatars/head-cover.js",
+      "rawSha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563",
+      "evaluatedSha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/kerchief.js",
+      "path": "src/avatars/kerchief.js",
+      "rawSha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8",
+      "evaluatedSha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/hat-assets.js",
+      "path": "src/avatars/hat-assets.js",
+      "rawSha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f",
+      "evaluatedSha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/ear-defenders.js",
+      "path": "src/avatars/ear-defenders.js",
+      "rawSha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729",
+      "evaluatedSha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/outfits.js",
+      "path": "src/avatars/outfits.js",
+      "rawSha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9",
+      "evaluatedSha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/animate.js",
+      "path": "src/avatars/animate.js",
+      "rawSha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b",
+      "evaluatedSha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/bicycle-pose.js",
+      "path": "src/avatars/bicycle-pose.js",
+      "rawSha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5",
+      "evaluatedSha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/bicycle-fit.js",
+      "path": "src/world/bicycle-fit.js",
+      "rawSha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6",
+      "evaluatedSha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/consume.js",
+      "path": "src/avatars/consume.js",
+      "rawSha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a",
+      "evaluatedSha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/drinking/cycle.js",
+      "path": "src/drinking/cycle.js",
+      "rawSha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae",
+      "evaluatedSha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/drink-can.js",
+      "path": "src/avatars/drink-can.js",
+      "rawSha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159",
+      "evaluatedSha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-can.js",
+      "path": "src/avatars/motions/drink-can.js",
+      "rawSha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "evaluatedSha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/motion.js",
+      "path": "src/avatars/motion.js",
+      "rawSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "evaluatedSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/cast.js",
+      "path": "src/avatars/cast.js",
+      "rawSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "evaluatedSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/thuan-studio-design.js",
+      "path": "src/avatars/thuan-studio-design.js",
+      "rawSha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e",
+      "evaluatedSha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/wardrobe.js",
+      "path": "src/avatars/wardrobe.js",
+      "rawSha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8",
+      "evaluatedSha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/renamed.js",
+      "path": "src/people/renamed.js",
+      "rawSha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428",
+      "evaluatedSha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/roster.js",
+      "path": "src/people/roster.js",
+      "rawSha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329",
+      "evaluatedSha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/birthdays-data.js",
+      "path": "src/people/birthdays-data.js",
+      "rawSha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b",
+      "evaluatedSha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/profiles.js",
+      "path": "src/people/profiles.js",
+      "rawSha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d",
+      "evaluatedSha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/resident-personalities.js",
+      "path": "src/people/resident-personalities.js",
+      "rawSha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498",
+      "evaluatedSha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/commerce/shop-stock.js",
+      "path": "src/commerce/shop-stock.js",
+      "rawSha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd",
+      "evaluatedSha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/commerce/catalogue.js",
+      "path": "src/commerce/catalogue.js",
+      "rawSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "evaluatedSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/commerce/products-data.js",
+      "path": "src/commerce/products-data.js",
+      "rawSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "evaluatedSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/personality.js",
+      "path": "src/avatars/personality.js",
+      "rawSha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132",
+      "evaluatedSha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/looks.js",
+      "path": "src/avatars/looks.js",
+      "rawSha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73",
+      "evaluatedSha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/looks-data.js",
+      "path": "src/avatars/looks-data.js",
+      "rawSha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f",
+      "evaluatedSha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/cast.js",
+      "path": "src/people/cast.js",
+      "rawSha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952",
+      "evaluatedSha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/open-can.js",
+      "path": "src/avatars/open-can.js",
+      "rawSha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc",
+      "evaluatedSha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/story-props.js",
+      "path": "src/avatars/story-props.js",
+      "rawSha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4",
+      "evaluatedSha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/drink-beer.js",
+      "path": "src/avatars/drink-beer.js",
+      "rawSha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6",
+      "evaluatedSha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-beer-mug.js",
+      "path": "src/avatars/motions/drink-beer-mug.js",
+      "rawSha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325",
+      "evaluatedSha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-beer-pint.js",
+      "path": "src/avatars/motions/drink-beer-pint.js",
+      "rawSha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba",
+      "evaluatedSha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-beer-glass.js",
+      "path": "src/avatars/motions/drink-beer-glass.js",
+      "rawSha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be",
+      "evaluatedSha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/beer-hold.js",
+      "path": "src/avatars/beer-hold.js",
+      "rawSha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc",
+      "evaluatedSha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/izakaya-serving-visuals.js",
+      "path": "src/people/izakaya-serving-visuals.js",
+      "rawSha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72",
+      "evaluatedSha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/table-drink.js",
+      "path": "src/avatars/table-drink.js",
+      "rawSha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793",
+      "evaluatedSha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/drinking/liquid.js",
+      "path": "src/drinking/liquid.js",
+      "rawSha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f",
+      "evaluatedSha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/drinking/vessel.js",
+      "path": "src/drinking/vessel.js",
+      "rawSha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976",
+      "evaluatedSha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/drinking/profiles.js",
+      "path": "src/drinking/profiles.js",
+      "rawSha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28",
+      "evaluatedSha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/body-language.js",
+      "path": "src/avatars/body-language.js",
+      "rawSha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d",
+      "evaluatedSha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/foot-ground.js",
+      "path": "src/avatars/foot-ground.js",
+      "rawSha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "evaluatedSha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/surface-foot-ground.js",
+      "path": "src/avatars/surface-foot-ground.js",
+      "rawSha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3",
+      "evaluatedSha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/surface-gait-plan.js",
+      "path": "src/avatars/surface-gait-plan.js",
+      "rawSha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e",
+      "evaluatedSha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/fun-poses.js",
+      "path": "src/avatars/fun-poses.js",
+      "rawSha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c",
+      "evaluatedSha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/pair-poses.js",
+      "path": "src/avatars/pair-poses.js",
+      "rawSha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42",
+      "evaluatedSha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/seat-support.js",
+      "path": "src/avatars/seat-support.js",
+      "rawSha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1",
+      "evaluatedSha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/gait.js",
+      "path": "src/avatars/gait.js",
+      "rawSha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1",
+      "evaluatedSha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/music-moves.js",
+      "path": "src/avatars/music-moves.js",
+      "rawSha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478",
+      "evaluatedSha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/expressive-poses.js",
+      "path": "src/avatars/expressive-poses.js",
+      "rawSha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18",
+      "evaluatedSha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/avatars/work-hands.js",
+      "path": "src/avatars/work-hands.js",
+      "rawSha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91",
+      "evaluatedSha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/save.js",
+      "path": "src/save.js",
+      "rawSha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2",
+      "evaluatedSha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/households.js",
+      "path": "src/people/households.js",
+      "rawSha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef",
+      "evaluatedSha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/island-households.js",
+      "path": "src/people/island-households.js",
+      "rawSha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f",
+      "evaluatedSha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/businesses.js",
+      "path": "src/world/businesses.js",
+      "rawSha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25",
+      "evaluatedSha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/dock-workshop-layout.js",
+      "path": "src/world/dock-workshop-layout.js",
+      "rawSha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e",
+      "evaluatedSha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/bookshop-workshop-layout.js",
+      "path": "src/world/bookshop-workshop-layout.js",
+      "rawSha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a",
+      "evaluatedSha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/izakaya-beer.js",
+      "path": "src/people/izakaya-beer.js",
+      "rawSha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970",
+      "evaluatedSha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/interiors/minato-compact-plan.js",
+      "path": "src/world/interiors/minato-compact-plan.js",
+      "rawSha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6",
+      "evaluatedSha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/interiors/shared-dining-layout.js",
+      "path": "src/world/interiors/shared-dining-layout.js",
+      "rawSha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331",
+      "evaluatedSha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/room-walk.js",
+      "path": "src/people/room-walk.js",
+      "rawSha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d",
+      "evaluatedSha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/facing.js",
+      "path": "src/people/facing.js",
+      "rawSha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d",
+      "evaluatedSha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/navmesh.js?snappy=1",
+      "path": "src/people/navmesh.js",
+      "rawSha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c",
+      "evaluatedSha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/layout.js?snappy=1",
+      "path": "src/world/layout.js",
+      "rawSha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b",
+      "evaluatedSha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/street-plan.js",
+      "path": "src/world/street-plan.js",
+      "rawSha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef",
+      "evaluatedSha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/main-road.js",
+      "path": "src/world/main-road.js",
+      "rawSha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a",
+      "evaluatedSha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/kitano-link-plan.js",
+      "path": "src/world/kitano-link-plan.js",
+      "rawSha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70",
+      "evaluatedSha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ground-layers.js",
+      "path": "src/world/ground-layers.js",
+      "rawSha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc",
+      "evaluatedSha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ground-standard.js",
+      "path": "src/world/ground-standard.js",
+      "rawSha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b",
+      "evaluatedSha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/harbour-park-plan.js",
+      "path": "src/world/harbour-park-plan.js",
+      "rawSha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1",
+      "evaluatedSha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/architecture-ground.js",
+      "path": "src/world/architecture-ground.js",
+      "rawSha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac",
+      "evaluatedSha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/beach-layout.js",
+      "path": "src/world/beach-layout.js",
+      "rawSha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067",
+      "evaluatedSha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/architecture-plan.js",
+      "path": "src/world/architecture-plan.js",
+      "rawSha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a",
+      "evaluatedSha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/fujita-layout.js",
+      "path": "src/world/fujita-layout.js",
+      "rawSha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320",
+      "evaluatedSha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/school-layout.js",
+      "path": "src/world/school-layout.js",
+      "rawSha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f",
+      "evaluatedSha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/police-station-layout.js",
+      "path": "src/world/police-station-layout.js",
+      "rawSha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27",
+      "evaluatedSha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/kitahama-layout.js",
+      "path": "src/world/kitahama-layout.js",
+      "rawSha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714",
+      "evaluatedSha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/okinawa/layout.js",
+      "path": "src/world/okinawa/layout.js",
+      "rawSha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c",
+      "evaluatedSha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/west-yard.js",
+      "path": "src/world/west-yard.js",
+      "rawSha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e",
+      "evaluatedSha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/render/toy-surfaces.js",
+      "path": "src/render/toy-surfaces.js",
+      "rawSha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88",
+      "evaluatedSha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/render/ground-palette.js",
+      "path": "src/render/ground-palette.js",
+      "rawSha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87",
+      "evaluatedSha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/oil-jetty-layout.js",
+      "path": "src/world/oil-jetty-layout.js",
+      "rawSha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3",
+      "evaluatedSha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/yard-homes-layout.js",
+      "path": "src/world/yard-homes-layout.js",
+      "rawSha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e",
+      "evaluatedSha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/warehouse-layout.js",
+      "path": "src/world/warehouse-layout.js",
+      "rawSha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87",
+      "evaluatedSha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/fujita-houseboat.js",
+      "path": "src/world/fujita-houseboat.js",
+      "rawSha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa",
+      "evaluatedSha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/light-pools.js",
+      "path": "src/world/light-pools.js",
+      "rawSha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013",
+      "evaluatedSha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/plan-index.js",
+      "path": "src/world/plan-index.js",
+      "rawSha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1",
+      "evaluatedSha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/docklands-layout.js",
+      "path": "src/world/docklands-layout.js",
+      "rawSha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc",
+      "evaluatedSha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/island-plan.js",
+      "path": "src/world/island-plan.js",
+      "rawSha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47",
+      "evaluatedSha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/garden-layout.js",
+      "path": "src/world/garden-layout.js",
+      "rawSha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661",
+      "evaluatedSha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/airport-ground.js",
+      "path": "src/world/airport-ground.js",
+      "rawSha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead",
+      "evaluatedSha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/airport-island.js",
+      "path": "src/world/airport-island.js",
+      "rawSha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4",
+      "evaluatedSha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ocean.js",
+      "path": "src/world/ocean.js",
+      "rawSha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61",
+      "evaluatedSha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/island-coast.js",
+      "path": "src/world/island-coast.js",
+      "rawSha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59",
+      "evaluatedSha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/coyote-tunnel.js",
+      "path": "src/world/coyote-tunnel.js",
+      "rawSha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9",
+      "evaluatedSha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/forest-edge.js",
+      "path": "src/world/forest-edge.js",
+      "rawSha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af",
+      "evaluatedSha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/sign-plate.js",
+      "path": "src/world/sign-plate.js",
+      "rawSha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891",
+      "evaluatedSha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/okinawa/trees.js",
+      "path": "src/world/okinawa/trees.js",
+      "rawSha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c",
+      "evaluatedSha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/okinawa/kit.js",
+      "path": "src/world/okinawa/kit.js",
+      "rawSha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd",
+      "evaluatedSha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/render/window-interior.js",
+      "path": "src/render/window-interior.js",
+      "rawSha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96",
+      "evaluatedSha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/render/canvas-release.js",
+      "path": "src/render/canvas-release.js",
+      "rawSha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a",
+      "evaluatedSha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/tree-designs.js",
+      "path": "src/world/tree-designs.js",
+      "rawSha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d",
+      "evaluatedSha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/west-shore.js",
+      "path": "src/world/west-shore.js",
+      "rawSha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c",
+      "evaluatedSha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/tropical-island.js",
+      "path": "src/world/tropical-island.js",
+      "rawSha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685",
+      "evaluatedSha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/vegetation-kit.js",
+      "path": "src/world/vegetation-kit.js",
+      "rawSha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018",
+      "evaluatedSha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/kitano-hamlet-layout.js",
+      "path": "src/world/kitano-hamlet-layout.js",
+      "rawSha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43",
+      "evaluatedSha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/johansson-house.js",
+      "path": "src/world/johansson-house.js",
+      "rawSha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8",
+      "evaluatedSha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/johansson-house-cad.js",
+      "path": "src/world/johansson-house-cad.js",
+      "rawSha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154",
+      "evaluatedSha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-model.js",
+      "path": "src/world/ferry-model.js",
+      "rawSha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "evaluatedSha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-engine-room-plan.js",
+      "path": "src/world/ferry-engine-room-plan.js",
+      "rawSha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435",
+      "evaluatedSha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-pipe-routes.js",
+      "path": "src/world/ferry-pipe-routes.js",
+      "rawSha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162",
+      "evaluatedSha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-ship.js",
+      "path": "src/world/ferry-ship.js",
+      "rawSha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008",
+      "evaluatedSha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-safety-plan.js",
+      "path": "src/world/ferry-safety-plan.js",
+      "rawSha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420",
+      "evaluatedSha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-interior.js",
+      "path": "src/world/ferry-interior.js",
+      "rawSha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "evaluatedSha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/johansson-marine.js",
+      "path": "src/world/johansson-marine.js",
+      "rawSha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316",
+      "evaluatedSha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-piping.js",
+      "path": "src/world/ferry-piping.js",
+      "rawSha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031",
+      "evaluatedSha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-kks.js",
+      "path": "src/world/ferry-kks.js",
+      "rawSha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32",
+      "evaluatedSha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-plant.js",
+      "path": "src/world/ferry-plant.js",
+      "rawSha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2",
+      "evaluatedSha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-electrical.js",
+      "path": "src/world/ferry-electrical.js",
+      "rawSha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1",
+      "evaluatedSha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge.js",
+      "path": "src/world/ferry-bridge.js",
+      "rawSha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff",
+      "evaluatedSha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-lantern.js",
+      "path": "src/world/ferry-bridge-lantern.js",
+      "rawSha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4",
+      "evaluatedSha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-lantern-plan.js",
+      "path": "src/world/ferry-bridge-lantern-plan.js",
+      "rawSha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75",
+      "evaluatedSha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-wipers.js",
+      "path": "src/world/ferry-bridge-wipers.js",
+      "rawSha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3",
+      "evaluatedSha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-bridge-wipers-geometry.js",
+      "path": "src/world/ferry-bridge-wipers-geometry.js",
+      "rawSha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193",
+      "evaluatedSha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-plant-controls.js",
+      "path": "src/world/ferry-plant-controls.js",
+      "rawSha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7",
+      "evaluatedSha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ferry-boards.js",
+      "path": "src/world/ferry-boards.js",
+      "rawSha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d",
+      "evaluatedSha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/airport-district-plan.js",
+      "path": "src/world/airport-district-plan.js",
+      "rawSha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935",
+      "evaluatedSha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/dining-layout.js",
+      "path": "src/world/dining-layout.js",
+      "rawSha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764",
+      "evaluatedSha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/park-layout.js",
+      "path": "src/world/park-layout.js",
+      "rawSha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598",
+      "evaluatedSha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/harbour-bench-dimensions.js",
+      "path": "src/world/harbour-bench-dimensions.js",
+      "rawSha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158",
+      "evaluatedSha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/bus-station.js",
+      "path": "src/world/bus-station.js",
+      "rawSha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82",
+      "evaluatedSha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/coastal-ground.js",
+      "path": "src/world/coastal-ground.js",
+      "rawSha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee",
+      "evaluatedSha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/neighbourhood-ground.js",
+      "path": "src/world/neighbourhood-ground.js",
+      "rawSha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1",
+      "evaluatedSha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/terrain-surface.js",
+      "path": "src/world/terrain-surface.js",
+      "rawSha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6",
+      "evaluatedSha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/ground-plan.js",
+      "path": "src/world/ground-plan.js",
+      "rawSha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f",
+      "evaluatedSha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/east-lawn.js",
+      "path": "src/world/east-lawn.js",
+      "rawSha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3",
+      "evaluatedSha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/staff-bench.js",
+      "path": "src/world/staff-bench.js",
+      "rawSha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3",
+      "evaluatedSha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/izakaya-bar.js",
+      "path": "src/people/izakaya-bar.js",
+      "rawSha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f",
+      "evaluatedSha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/people/izakaya-food.js",
+      "path": "src/people/izakaya-food.js",
+      "rawSha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419",
+      "evaluatedSha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/interiors/minato-bar.js",
+      "path": "src/world/interiors/minato-bar.js",
+      "rawSha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1",
+      "evaluatedSha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/edition.js",
+      "path": "src/edition.js",
+      "rawSha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e",
+      "evaluatedSha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e"
+    },
+    {
+      "url": "file:///workspace/nj22az.github.io/johansson-town/src/world/tree-design-data.js",
+      "path": "src/world/tree-design-data.js",
+      "rawSha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b",
+      "evaluatedSha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b"
+    }
+  ],
+  "constructorObservations": [],
+  "hostRandom": {
+    "generator": "Park-Miller seed7; original constructor and lively option untouched",
+    "draws": 782,
+    "sequenceSha256": "c8d5025ea511958b3b887770d5478b522b0a73eb2785588ee099284a90e3ed70"
+  },
+  "schedule": {
+    "warmFrames": 90,
+    "playFrames": 348,
+    "dt": 0.016666666666666666,
+    "explicitActorNow": "tick*1000/60",
+    "gesture": "DrinkCanOpened",
+    "captureRawClipWindow": [
+      8.25,
+      8.95
+    ],
+    "heldPortion": 1
+  },
+  "frames": 438,
+  "coreSha256": "40fc68832cde10611c4caad0514a371ce059ef7fd4abab10d24fc36ef69fc270",
+  "traceEvents": 0,
+  "error": null,
+  "limits": [
+    "No causal claim until uninstrumented real-actor core and RNG identity pass.",
+    "Cached matrices are not refreshed by observers; derive physical FK offline with cache-age/order labels.",
+    "Opened actor only; sealed player/early elbow and Vy are not newly replayed.",
+    "No solver/key/FK/filter/recorder/baseline change; no official audit or render."
+  ]
+}

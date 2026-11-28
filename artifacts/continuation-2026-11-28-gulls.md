@@ -1029,3 +1029,51 @@ accepted. Independent report `/tmp/can-production-actor-local-stage-review-r1/RE
 Tama source-only preparation `/tmp/tama-sitting-source-proposal.md` identifies a rigid198mm rear capsule that merely
 rotates/shrinks; a real folded sit needs a rear joint/paw chain and supported entry/exit, not more whole-leg rotation.
 No Tama edit/render or new creature began. Original queue, source945/DRf and publication hold remain unchanged.
+
+### 12:52 UTC · flat fixed-stance infeasibility measured; explicit can-key pilot ready
+
+Root and independent reviewer cleared the tiny planner diagnostic: runner6efe2119ac38ce4579e5788dab12f002ddc81d3191307081a07ee8aa9cec3b0c,
+entryea3b4e9b…d52f8, graphf4eb5fa0526b7b1eb4eca8ae1b78cb3d4db88291e7b2027abaf69278ede9ed5a and exact five observer/import
+diffsed38fb60…ff41f7. No arithmetic, guard or planner return changes. Root ran ONE `run-planner-null-v01.py`, session50361
+CLOSED exit0 in2.27266s:248 inputs unchanged, diff stable, rig unchanged/common native templates exactly equal. Results
+`planner-null-v01-run-01/` in external ferry workspace. It reproduces fixednull and old rollingD.336571/cap.399623 with
+the exact actual animator configuration. No physical route/turn/rest frame ran.
+
+The reject is FLAT support, not tilted: L u1/6 has hipY.548103, rigid ankleY.079645, y−.441547, lateral.030433m,
+guard.4424096m and discriminant−.000655392. Old rolling ankleY.160827m is81.18mm higher. First-row necessary lowering
+.185578mm is not full-cycle feasibility. Offline full121-row L minimum is1.065641mm at u.2 (10invalidrows); the matching
+R single-row1.019823mm uses source-derived mirror-identical soleY, explicitly not another observed flatshoe sample.
+Even whole-cycle necessary1.065641mm only permits simultaneous flat stride ceiling.1517815m/cap~.1802m/s. New fixed
+model preferredD.3404831m requires13.586880mm extra constant lowering/40.497670mm total by interval arithmetic. Those
+are measured geometry tradeoffs, not an approved posture or C2/anatomy result. A consistent body/span proposal is next;
+runtime/foot local plans must share the same posture and cannot hide invalid normals behind a fallback.
+
+Separate neutral basis defect is confirmed from actual authored geometry: shoe toe+Z (build.js571/1184), skeleton bound
+before avatar.root yawπ(2423). Planner includes this rig basis; helper neutral−Z mapping reverses it byπ. Use shared
+actual planner stance orientation transformed from canonical−X into actual forward, retaining slope/root basis. No fix
+or physical retry yet. Independent source diagnosis `NULL-PLAN-V04-SOURCE-DIAGNOSIS.md` preserves227 unchanged common
+f146/04 inputs. Old native conformance remains narrow; it never proved this new fixed-plan feasibility.
+
+Compact genuine actor QA is sealed at `docs/qa/drink-can-actor-diagnostic-2026-11-28/`:46files/4,218,805bytes,43 exact
+original artifacts, one full core plus all1870observations losslessly gzipped. BOTH original identical cores remain
+externally pinned; all388 frozen raw/evaluated source files and protected production identities remained unchanged.
+Root read README and verified all45 SHA256SUMS entries; independent text review found no scope blocker. README's
+unstaged/uncommitted wording records curation time. Root additionally checked every194 raw graph file against actual
+Git011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17 blobs (0mismatches), receipt included. Late actual versus early/Vy emulated
+evidence is explicitly separated. No motion acceptance or source repair follows from neutrality.
+
+Composite `(1-on²)*V` departure mapping is validated on43actual rows to4.46e-6mm. At8.55 the relative-departure
+vector-step contributions have magnitudes .0626076m/s from authoredV and .0231781m/s from envelope, not an additive
+scalar budget. Minimal explicit CANKEYS candidate1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f
+changes8.62 to76degrees/away.025k/side−.025k and adds8.70:64degrees/.035k/−.035k, preserving8.57/8.82/8.96 and every
+other source AST. Diff f09ae8ce…61fd4. Control-polygon composite secant prediction .588010→.372681m/s is NOT actual
+Blender/runtime easing proof. Original pole sample union visits8.7 and8.700000000000001 at the same native frame;
+that declared extra authoring-key dependency remains, with no generic helper refactor. All native effects must be
+measured, including outside the source interval; no right-only/contained-motion assumption.
+
+Fresh isolated Office/Town candidate is READY at `/workspace/johansson-checks/can-release-key-bake-r1/`, Officee851a0 /
+Town48e44ec plus1021 exact original receipt inputs except1f440generator, original73945/14d, baseline47fd,168 copied
+dependencies/408938manifest and reused CLOSED0dd9 control5outputs stable. Blender4.3.2/Node24.22.3; same normal official
+command/no flag/cache/wrapper/sheet. Root authorized ONE candidate bake as sole GPU/heavy job, waiting for processID;
+no tests/audit until native/choreography/input review. Closed0dd9 control is not rerun. Foot stays source/cheap offline
+only during bake. No live generator/motion/solver/baseline, main or runtime945/DRf changed; all original queue gates persist.

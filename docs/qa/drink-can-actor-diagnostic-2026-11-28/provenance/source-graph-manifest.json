@@ -1,0 +1,4491 @@
+{
+  "status": "PREPARED_ONLY_NO_MODULE_EVALUATION_OR_REPLAY",
+  "root": "/workspace/nj22az.github.io/johansson-town",
+  "sourceSnapshot": "/tmp/can-fk-stage-identity-unmodified-r1/input-site/johansson-town",
+  "headAtPreparation": "e6874b3bddfed37f27c82ed237e26b24656aa7c0",
+  "staticInventorySha256": "0fe6fe9c7958d1730de9cbb78a8738e871e9d7abc68e7626bc0a0edc94af194b",
+  "files": {
+    "src/assets.js": {
+      "rawSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "evaluatedSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "bytes": 255
+    },
+    "src/avatars/actors.js": {
+      "rawSha256": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "evaluatedSha256": "f6de17e1929eb24a25dc3ed3230e92e1adb7fa9ce119f6015761b1a623a90a36",
+      "bytes": 20030
+    },
+    "src/avatars/animate.js": {
+      "rawSha256": "1ad2a6d5b04f32c057200342ff299a615783a860fccb9c78794adb651de6e99b",
+      "evaluatedSha256": "a794e603319322e0e3aea2b95d489d91891e79db8649390e555c8974b0b3d138",
+      "bytes": 243924
+    },
+    "src/avatars/authored-skirt-data.js": {
+      "rawSha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e",
+      "evaluatedSha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e",
+      "bytes": 52240
+    },
+    "src/avatars/authored-skirt.js": {
+      "rawSha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82",
+      "evaluatedSha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82",
+      "bytes": 4113
+    },
+    "src/avatars/beard-mesh.js": {
+      "rawSha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889",
+      "evaluatedSha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889",
+      "bytes": 7208
+    },
+    "src/avatars/beer-hold.js": {
+      "rawSha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc",
+      "evaluatedSha256": "e86a96f7ac3dfb25e6b4052a8228419d5e1e9b6515e96a6d89235cb24e9f99fc",
+      "bytes": 4342
+    },
+    "src/avatars/bicycle-pose.js": {
+      "rawSha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5",
+      "evaluatedSha256": "19c52f73d2f43fe9c17d082ec0d5195c52194a45c965bbce6cafa23d46de72e5",
+      "bytes": 4652
+    },
+    "src/avatars/body-language.js": {
+      "rawSha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d",
+      "evaluatedSha256": "2e13140ed26c78af1f30ede86d79933b50f21bae45c8e42c6b6250f1228fed7d",
+      "bytes": 6901
+    },
+    "src/avatars/braid-path.js": {
+      "rawSha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921",
+      "evaluatedSha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921",
+      "bytes": 525
+    },
+    "src/avatars/build.js": {
+      "rawSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "evaluatedSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "bytes": 226583
+    },
+    "src/avatars/cast.js": {
+      "rawSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "evaluatedSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "bytes": 40106
+    },
+    "src/avatars/consume.js": {
+      "rawSha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a",
+      "evaluatedSha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a",
+      "bytes": 27322
+    },
+    "src/avatars/contrast-polo-mesh.js": {
+      "rawSha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79",
+      "evaluatedSha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79",
+      "bytes": 18484
+    },
+    "src/avatars/drink-beer.js": {
+      "rawSha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6",
+      "evaluatedSha256": "b80817dc0a8be7ad0342cd207c09c9ec35b23c933d275004e47a9527b8aaf1a6",
+      "bytes": 34829
+    },
+    "src/avatars/drink-can.js": {
+      "rawSha256": "d31a13b8babdfb74b25927a7da039c368d9585b00809032ebbd31df3a8876159",
+      "evaluatedSha256": "c05a81e76dc4ef832f492ca48e9c02162054e2eaddf2990d27460c5e622255b4",
+      "bytes": 36702
+    },
+    "src/avatars/ear-defenders.js": {
+      "rawSha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729",
+      "evaluatedSha256": "1406314f3b8141e38a8a54ee14019cbd06ec470e250a9c8287e9e49277c91729",
+      "bytes": 2650
+    },
+    "src/avatars/expressive-poses.js": {
+      "rawSha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18",
+      "evaluatedSha256": "26c3cb0b60f83658d2fb79f0d1b8f8b18a2f1446d3212c5e73501da2cb278e18",
+      "bytes": 2879
+    },
+    "src/avatars/eyes3d.js": {
+      "rawSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "evaluatedSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "bytes": 24731
+    },
+    "src/avatars/face-acting.js": {
+      "rawSha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c",
+      "evaluatedSha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c",
+      "bytes": 20650
+    },
+    "src/avatars/face-features.js": {
+      "rawSha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359",
+      "evaluatedSha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359",
+      "bytes": 24295
+    },
+    "src/avatars/face-objects.js": {
+      "rawSha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52",
+      "evaluatedSha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52",
+      "bytes": 7005
+    },
+    "src/avatars/face.js": {
+      "rawSha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7",
+      "evaluatedSha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7",
+      "bytes": 76365
+    },
+    "src/avatars/figure-light.js": {
+      "rawSha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae",
+      "evaluatedSha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae",
+      "bytes": 2375
+    },
+    "src/avatars/foot-ground.js": {
+      "rawSha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "evaluatedSha256": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "bytes": 7326
+    },
+    "src/avatars/fun-poses.js": {
+      "rawSha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c",
+      "evaluatedSha256": "994185bba5ec7a729de18683b89f3e90baa4ee7d9603f26ebb34ce3edc675f8c",
+      "bytes": 30049
+    },
+    "src/avatars/gait.js": {
+      "rawSha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1",
+      "evaluatedSha256": "1b05d3914e3c4a77a29cc5a008340024511b5035fe6b9ecf901fbd7d3269f3c1",
+      "bytes": 6035
+    },
+    "src/avatars/garment.js": {
+      "rawSha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b",
+      "evaluatedSha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b",
+      "bytes": 65803
+    },
+    "src/avatars/hat-assets.js": {
+      "rawSha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f",
+      "evaluatedSha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f",
+      "bytes": 15473
+    },
+    "src/avatars/head-cover.js": {
+      "rawSha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563",
+      "evaluatedSha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563",
+      "bytes": 3166
+    },
+    "src/avatars/head-profile.js": {
+      "rawSha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8",
+      "evaluatedSha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8",
+      "bytes": 5911
+    },
+    "src/avatars/kerchief.js": {
+      "rawSha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8",
+      "evaluatedSha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8",
+      "bytes": 12243
+    },
+    "src/avatars/long-fringe.js": {
+      "rawSha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05",
+      "evaluatedSha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05",
+      "bytes": 1762
+    },
+    "src/avatars/looks-data.js": {
+      "rawSha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f",
+      "evaluatedSha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f",
+      "bytes": 693
+    },
+    "src/avatars/looks.js": {
+      "rawSha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73",
+      "evaluatedSha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73",
+      "bytes": 4043
+    },
+    "src/avatars/motion.js": {
+      "rawSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "evaluatedSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e",
+      "bytes": 11040
+    },
+    "src/avatars/motions/drink-beer-glass.js": {
+      "rawSha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be",
+      "evaluatedSha256": "f4d4e0a38026f371fad47e0550bb785d9d5be474eaa335e20740ad9e643c45be",
+      "bytes": 202506
+    },
+    "src/avatars/motions/drink-beer-mug.js": {
+      "rawSha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325",
+      "evaluatedSha256": "53288a51ec338f2c255a769ee48be2f26e0c0c4e10804fbf1b66c390da841325",
+      "bytes": 200821
+    },
+    "src/avatars/motions/drink-beer-pint.js": {
+      "rawSha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba",
+      "evaluatedSha256": "81ae30403588faa10eba46184e3741e334afef6193b4813ad52fe3d7bb0ce1ba",
+      "bytes": 202763
+    },
+    "src/avatars/motions/drink-can.js": {
+      "rawSha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "evaluatedSha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "bytes": 161369
+    },
+    "src/avatars/music-moves.js": {
+      "rawSha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478",
+      "evaluatedSha256": "e8c82c19b437465dfd064d50d9fd1f1fa1bb1772744255d043e1cc102f4b2478",
+      "bytes": 3549
+    },
+    "src/avatars/open-can.js": {
+      "rawSha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc",
+      "evaluatedSha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc",
+      "bytes": 2323
+    },
+    "src/avatars/outfit-constants.js": {
+      "rawSha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473",
+      "evaluatedSha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473",
+      "bytes": 3085
+    },
+    "src/avatars/outfits.js": {
+      "rawSha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9",
+      "evaluatedSha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9",
+      "bytes": 17004
+    },
+    "src/avatars/pair-poses.js": {
+      "rawSha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42",
+      "evaluatedSha256": "8bf15b97c31326507ed795e99b0487115dfe19d9e53427846e0104c134072b42",
+      "bytes": 45435
+    },
+    "src/avatars/personality.js": {
+      "rawSha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132",
+      "evaluatedSha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132",
+      "bytes": 9485
+    },
+    "src/avatars/pixar-face.js": {
+      "rawSha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c",
+      "evaluatedSha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c",
+      "bytes": 5663
+    },
+    "src/avatars/pixar-skin.js": {
+      "rawSha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574",
+      "evaluatedSha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574",
+      "bytes": 6169
+    },
+    "src/avatars/pixar.js": {
+      "rawSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "evaluatedSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "bytes": 33971
+    },
+    "src/avatars/pleated-skirt.js": {
+      "rawSha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb",
+      "evaluatedSha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb",
+      "bytes": 1110
+    },
+    "src/avatars/police-data.js": {
+      "rawSha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd",
+      "evaluatedSha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd",
+      "bytes": 10020
+    },
+    "src/avatars/police-uniform.js": {
+      "rawSha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d",
+      "evaluatedSha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d",
+      "bytes": 28065
+    },
+    "src/avatars/recipe.js": {
+      "rawSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "evaluatedSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "bytes": 20049
+    },
+    "src/avatars/sculpts/body-kit.js": {
+      "rawSha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9",
+      "evaluatedSha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9",
+      "bytes": 283554
+    },
+    "src/avatars/sculpts/broad-head.js": {
+      "rawSha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49",
+      "evaluatedSha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49",
+      "bytes": 78606
+    },
+    "src/avatars/sculpts/burly-head.js": {
+      "rawSha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b",
+      "evaluatedSha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b",
+      "bytes": 78602
+    },
+    "src/avatars/sculpts/child-head.js": {
+      "rawSha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61",
+      "evaluatedSha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61",
+      "bytes": 78239
+    },
+    "src/avatars/sculpts/gentle-head.js": {
+      "rawSha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b",
+      "evaluatedSha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b",
+      "bytes": 78243
+    },
+    "src/avatars/sculpts/kindly-head.js": {
+      "rawSha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09",
+      "evaluatedSha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09",
+      "bytes": 78613
+    },
+    "src/avatars/sculpts/lean-head.js": {
+      "rawSha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe",
+      "evaluatedSha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe",
+      "bytes": 78242
+    },
+    "src/avatars/sculpts/rugged-head.js": {
+      "rawSha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133",
+      "evaluatedSha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133",
+      "bytes": 78244
+    },
+    "src/avatars/sculpts/serene-head.js": {
+      "rawSha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5",
+      "evaluatedSha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5",
+      "bytes": 78602
+    },
+    "src/avatars/sculpts/softbob-hair.js": {
+      "rawSha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1",
+      "evaluatedSha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1",
+      "bytes": 88370
+    },
+    "src/avatars/sculpts/softwave-hair.js": {
+      "rawSha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae",
+      "evaluatedSha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae",
+      "bytes": 88368
+    },
+    "src/avatars/sculpts/sweptmop-hair.js": {
+      "rawSha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8",
+      "evaluatedSha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8",
+      "bytes": 88368
+    },
+    "src/avatars/sculpts/tiedback-hair.js": {
+      "rawSha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210",
+      "evaluatedSha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210",
+      "bytes": 88367
+    },
+    "src/avatars/seat-support.js": {
+      "rawSha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1",
+      "evaluatedSha256": "cfb4675caa3ccb7f69a80ee0f395ace68c24ff917e972931f42e0d573bed30e1",
+      "bytes": 3346
+    },
+    "src/avatars/skirt-shape.js": {
+      "rawSha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9",
+      "evaluatedSha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9",
+      "bytes": 2737
+    },
+    "src/avatars/springs.js": {
+      "rawSha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a",
+      "evaluatedSha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a",
+      "bytes": 12159
+    },
+    "src/avatars/story-props.js": {
+      "rawSha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4",
+      "evaluatedSha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4",
+      "bytes": 59502
+    },
+    "src/avatars/surface-foot-ground.js": {
+      "rawSha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3",
+      "evaluatedSha256": "73a89d702b5cbbc5aa203f39574188d57844ed6904740579b66e06134cd047f3",
+      "bytes": 33622
+    },
+    "src/avatars/surface-gait-plan.js": {
+      "rawSha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e",
+      "evaluatedSha256": "bb936bd7be6327c73814e986fb545d70ab12551d0dc68e64c48a625ac49b235e",
+      "bytes": 10678
+    },
+    "src/avatars/swept-ponytail-mesh.js": {
+      "rawSha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194",
+      "evaluatedSha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194",
+      "bytes": 259806
+    },
+    "src/avatars/table-drink.js": {
+      "rawSha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793",
+      "evaluatedSha256": "990352562347f6b8595afd2dff227e2b8bfb0a2c4517bac95f9fe5a4471cf793",
+      "bytes": 24836
+    },
+    "src/avatars/thuan-studio-design.js": {
+      "rawSha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e",
+      "evaluatedSha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e",
+      "bytes": 2293
+    },
+    "src/avatars/tools.js": {
+      "rawSha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e",
+      "evaluatedSha256": "aa8f7bd7c80f88f2c7f666ba34bbf8c5fd0ac211a9cb5f40e0b551fe58ca330e",
+      "bytes": 3119
+    },
+    "src/avatars/towel-fit.js": {
+      "rawSha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e",
+      "evaluatedSha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e",
+      "bytes": 10806
+    },
+    "src/avatars/umbrella.js": {
+      "rawSha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4",
+      "evaluatedSha256": "4018c732a8501dbbdc0ae35eabc20b5241cd03a835ae60f9767335c2dc97f5f4",
+      "bytes": 7629
+    },
+    "src/avatars/wardrobe.js": {
+      "rawSha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8",
+      "evaluatedSha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8",
+      "bytes": 2654
+    },
+    "src/avatars/work-hands.js": {
+      "rawSha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91",
+      "evaluatedSha256": "1abc1b96fbb8a535e33b6e734304c2b24154f3b5d47755d78767ca816fde0f91",
+      "bytes": 8638
+    },
+    "src/commerce/catalogue.js": {
+      "rawSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "evaluatedSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "bytes": 1039
+    },
+    "src/commerce/products-data.js": {
+      "rawSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "evaluatedSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "bytes": 48166
+    },
+    "src/commerce/shop-stock.js": {
+      "rawSha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd",
+      "evaluatedSha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd",
+      "bytes": 8585
+    },
+    "src/drinking/cycle.js": {
+      "rawSha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae",
+      "evaluatedSha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae",
+      "bytes": 3320
+    },
+    "src/drinking/liquid.js": {
+      "rawSha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f",
+      "evaluatedSha256": "001dd43defed1ecad3c1009334a7764f83be8f275dd291cf70a39dd074e4fb5f",
+      "bytes": 7288
+    },
+    "src/drinking/profiles.js": {
+      "rawSha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28",
+      "evaluatedSha256": "f85a94736f95d6788e7294fc438f5dee698b810c7aecf3e5b4a72a231c84ad28",
+      "bytes": 3059
+    },
+    "src/drinking/vessel.js": {
+      "rawSha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976",
+      "evaluatedSha256": "5d026723f01c95154e2e4e0562cde09841b36649ad8123a079b23b35078d6976",
+      "bytes": 8488
+    },
+    "src/edition.js": {
+      "rawSha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e",
+      "evaluatedSha256": "c2786c9825c42bb42323582df464b46d809ab1b2e1fd1334d68caf09749fd31e",
+      "bytes": 3900
+    },
+    "src/people/birthdays-data.js": {
+      "rawSha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b",
+      "evaluatedSha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b",
+      "bytes": 423
+    },
+    "src/people/cast.js": {
+      "rawSha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952",
+      "evaluatedSha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952",
+      "bytes": 31375
+    },
+    "src/people/facing.js": {
+      "rawSha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d",
+      "evaluatedSha256": "0a6f465a033d6f39e61a065a20bf56cd37fd98e708cdbdc32951e1f1b3d7f94d",
+      "bytes": 5387
+    },
+    "src/people/households.js": {
+      "rawSha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef",
+      "evaluatedSha256": "5e4cd05db0e35d7994faa72ba02eb661aa6ea3577387a2639ea1da46a621c2ef",
+      "bytes": 2860
+    },
+    "src/people/island-households.js": {
+      "rawSha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f",
+      "evaluatedSha256": "1508c66cc9fb8653d5432e605531eeb71d12dc41fbd56f43df40e49780251f9f",
+      "bytes": 10405
+    },
+    "src/people/izakaya-bar.js": {
+      "rawSha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f",
+      "evaluatedSha256": "2ffd1b7cf8133d429890f228915c9820a0b3e80a00553decf52dae4e1538b75f",
+      "bytes": 14255
+    },
+    "src/people/izakaya-beer.js": {
+      "rawSha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970",
+      "evaluatedSha256": "5cb7db21e82e467357967d6342e1b0755d99fcb6416b6e053f071ebc34202970",
+      "bytes": 28629
+    },
+    "src/people/izakaya-food.js": {
+      "rawSha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419",
+      "evaluatedSha256": "f4a44f9a2374aab70f8fa7ed72f663ff6368acf2aea37724d1ce8dee05ee1419",
+      "bytes": 7845
+    },
+    "src/people/izakaya-serving-visuals.js": {
+      "rawSha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72",
+      "evaluatedSha256": "1f5354bcd634270f252493040db27bb32dccb0a3243f248dc97ec36907108a72",
+      "bytes": 24870
+    },
+    "src/people/navmesh.js": {
+      "rawSha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c",
+      "evaluatedSha256": "11e1e0f3ac2445efd5a9b87bcdc480f34e3ec08c2902a869525e60ca7af68a9c",
+      "bytes": 3365
+    },
+    "src/people/profiles.js": {
+      "rawSha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d",
+      "evaluatedSha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d",
+      "bytes": 16609
+    },
+    "src/people/renamed.js": {
+      "rawSha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428",
+      "evaluatedSha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428",
+      "bytes": 1685
+    },
+    "src/people/resident-personalities.js": {
+      "rawSha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498",
+      "evaluatedSha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498",
+      "bytes": 8464
+    },
+    "src/people/room-walk.js": {
+      "rawSha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d",
+      "evaluatedSha256": "675b38977fd2992094120a0671c2b0680919de601a71a66de0902023ef998f3d",
+      "bytes": 3573
+    },
+    "src/people/roster.js": {
+      "rawSha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329",
+      "evaluatedSha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329",
+      "bytes": 25085
+    },
+    "src/render/canvas-release.js": {
+      "rawSha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a",
+      "evaluatedSha256": "ef7231cd541f2d9df1ba79e610559773e007bcc5879fe1ca2f643b63a8a0aa7a",
+      "bytes": 2279
+    },
+    "src/render/cel.js": {
+      "rawSha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f",
+      "evaluatedSha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f",
+      "bytes": 17624
+    },
+    "src/render/ground-palette.js": {
+      "rawSha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87",
+      "evaluatedSha256": "93cc45079c9c3850ffcfb1825711b80196601d5f59e5fe08eb9be4bda47bec87",
+      "bytes": 380
+    },
+    "src/render/toy-surfaces.js": {
+      "rawSha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88",
+      "evaluatedSha256": "f7f7c561c5fc799eaf60d844336965c8daaf8eb2037f61c29ec5eda2783d1e88",
+      "bytes": 7113
+    },
+    "src/render/window-interior.js": {
+      "rawSha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96",
+      "evaluatedSha256": "0aa2982fd37c580810a49c67d58ac5820bff304b11026e9a4cc7277f6ca15a96",
+      "bytes": 11142
+    },
+    "src/render/world-uv.js": {
+      "rawSha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51",
+      "evaluatedSha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51",
+      "bytes": 1822
+    },
+    "src/save.js": {
+      "rawSha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2",
+      "evaluatedSha256": "56ec58e546ed4649f2df9df7a6ddd0a0d158a26369f536b83fb0a5d7bd3265d2",
+      "bytes": 16203
+    },
+    "src/world/airport-district-plan.js": {
+      "rawSha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935",
+      "evaluatedSha256": "4c3c951471d5ee0e1d1bf1c88ad1a9b5b1dcb2e021fa9ee0feaeb75ae3452935",
+      "bytes": 983
+    },
+    "src/world/airport-ground.js": {
+      "rawSha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead",
+      "evaluatedSha256": "63634837a76084cfc61cf54425d9e0b0d692e6ae7389754f52a297390631aead",
+      "bytes": 5202
+    },
+    "src/world/airport-island.js": {
+      "rawSha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4",
+      "evaluatedSha256": "ba04af14e90729b61f2e03c6b2d569b76794a5c161a8307bfd847aa9a64fabd4",
+      "bytes": 14994
+    },
+    "src/world/architecture-ground.js": {
+      "rawSha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac",
+      "evaluatedSha256": "209cffe03edc11bce974ff4ef375103f97cdc411739a7e2d7aacb276a33e12ac",
+      "bytes": 745
+    },
+    "src/world/architecture-plan.js": {
+      "rawSha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a",
+      "evaluatedSha256": "6df08a546fd71a7b73db4f12288789c004ad01cdb7355bcb4034decbe192b29a",
+      "bytes": 11608
+    },
+    "src/world/beach-layout.js": {
+      "rawSha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067",
+      "evaluatedSha256": "b3732a606adcc640cccf8df0df6a67a096912958c99221fbf512b2be0152d067",
+      "bytes": 8357
+    },
+    "src/world/bicycle-fit.js": {
+      "rawSha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6",
+      "evaluatedSha256": "45c8acd78378adb4f7a9e507b62ac30b4a4c562216ed01f9f525390c7a6cf6e6",
+      "bytes": 672
+    },
+    "src/world/bookshop-workshop-layout.js": {
+      "rawSha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a",
+      "evaluatedSha256": "5031c8d600215a4da5b16336a89d6e64ba69f8655606f1501942e9652ce0fa7a",
+      "bytes": 1264
+    },
+    "src/world/bus-station.js": {
+      "rawSha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82",
+      "evaluatedSha256": "64858bcc832c2228563889e18b607e81a25a37f67fe70a783b5f9358b41afb82",
+      "bytes": 2276
+    },
+    "src/world/businesses.js": {
+      "rawSha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25",
+      "evaluatedSha256": "150ba48ad9f3262b89e6030945a08c6f2fa8a45e09b0e2ce8d3e5ac8542ccf25",
+      "bytes": 2936
+    },
+    "src/world/coastal-ground.js": {
+      "rawSha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee",
+      "evaluatedSha256": "c45169f0dec7591d442837ba0bea5dc459d8260c711e1c697e184276b9b091ee",
+      "bytes": 2852
+    },
+    "src/world/coyote-tunnel.js": {
+      "rawSha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9",
+      "evaluatedSha256": "4e35b2404d857dee53a8470acf6cde7dacb09042052a0b75ef12c476bedf04d9",
+      "bytes": 19755
+    },
+    "src/world/dining-layout.js": {
+      "rawSha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764",
+      "evaluatedSha256": "d75a503c18b712d7a4e292d6edf6e4a962358e6aa6139fd6e6a7480c6a588764",
+      "bytes": 3421
+    },
+    "src/world/dock-workshop-layout.js": {
+      "rawSha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e",
+      "evaluatedSha256": "eced1db41f58b069aeef872fb375d3621e09ad0fac311da365d17be0fb257b2e",
+      "bytes": 1313
+    },
+    "src/world/docklands-layout.js": {
+      "rawSha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc",
+      "evaluatedSha256": "d52bb63766f5875b7816ced956735308857996bcdb727c2a925b43c0d11f6ecc",
+      "bytes": 521
+    },
+    "src/world/east-lawn.js": {
+      "rawSha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3",
+      "evaluatedSha256": "abf3a754c88572f557b516b47088c8b5e0c10a22dd4afed04595f9fe4e2c26b3",
+      "bytes": 16398
+    },
+    "src/world/ferry-boards.js": {
+      "rawSha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d",
+      "evaluatedSha256": "e9c68819213d71ad8b523bba7bd125d7ba98df4cace43f0112366e9490cd4c9d",
+      "bytes": 4808
+    },
+    "src/world/ferry-bridge-lantern-plan.js": {
+      "rawSha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75",
+      "evaluatedSha256": "3be4474e341b39f7f4b74f6d3a6d3e41442372cf54b159d7065a0bdd2179bb75",
+      "bytes": 5847
+    },
+    "src/world/ferry-bridge-lantern.js": {
+      "rawSha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4",
+      "evaluatedSha256": "50d25a0efaffc81887900132376b9a1c8364739590fbb297aeabcec047e5d0b4",
+      "bytes": 5339
+    },
+    "src/world/ferry-bridge-wipers-geometry.js": {
+      "rawSha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193",
+      "evaluatedSha256": "705622fdf5db67492c0cacc35d0aadaceb340c85135ea549792c7a62c69a6193",
+      "bytes": 233400
+    },
+    "src/world/ferry-bridge-wipers.js": {
+      "rawSha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3",
+      "evaluatedSha256": "86eae1ee57f9f3f29ebd5f5c14f2ee1737626de05d2ebcbd3cfc781aabf078b3",
+      "bytes": 4245
+    },
+    "src/world/ferry-bridge.js": {
+      "rawSha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff",
+      "evaluatedSha256": "7d2f7d60bdecbdbccc95dbbe4f27ea94dcabf28c94f5b6e0381ef396dd955eff",
+      "bytes": 8981
+    },
+    "src/world/ferry-electrical.js": {
+      "rawSha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1",
+      "evaluatedSha256": "961537dca895d15de0ae58342b8253df0dc2ec97d23c8677177f935d7885f6a1",
+      "bytes": 27270
+    },
+    "src/world/ferry-engine-room-asset.js": {
+      "rawSha256": "4032b1f113467a6b1df7d7dd6965fa9237a4023c09160baeeb7177234e3d9ca8",
+      "evaluatedSha256": "4032b1f113467a6b1df7d7dd6965fa9237a4023c09160baeeb7177234e3d9ca8",
+      "bytes": 1247
+    },
+    "src/world/ferry-engine-room-plan.js": {
+      "rawSha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435",
+      "evaluatedSha256": "05f8baee4f5749be012dac72aaad87aeb40b49d03339f177f4309b5e97312435",
+      "bytes": 2717
+    },
+    "src/world/ferry-interior.js": {
+      "rawSha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "evaluatedSha256": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "bytes": 161410
+    },
+    "src/world/ferry-kks.js": {
+      "rawSha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32",
+      "evaluatedSha256": "4ed7b747ad18eb10228445a4745fc35409e0899896f4ead1a7fd3a35a8ebeb32",
+      "bytes": 12573
+    },
+    "src/world/ferry-model.js": {
+      "rawSha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "evaluatedSha256": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "bytes": 79343
+    },
+    "src/world/ferry-pipe-routes.js": {
+      "rawSha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162",
+      "evaluatedSha256": "7127920a673d8860b3f2c489f14791191fe7915731327415e472c973d2341162",
+      "bytes": 11880
+    },
+    "src/world/ferry-piping.js": {
+      "rawSha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031",
+      "evaluatedSha256": "7b84317ef0b4110349c4f2e7ef0ac7d2c9d41ec08c17b22db641ab3b2c3a5031",
+      "bytes": 28603
+    },
+    "src/world/ferry-plant-controls.js": {
+      "rawSha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7",
+      "evaluatedSha256": "e5eedd0d778f9c3f0065848333089fadeeace81906aff1bb92e55a423f8870e7",
+      "bytes": 9405
+    },
+    "src/world/ferry-plant.js": {
+      "rawSha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2",
+      "evaluatedSha256": "65ab3497a8cce46493715eeea212ad831acad83d5672b7e50ed6a13b1ed2c9e2",
+      "bytes": 19886
+    },
+    "src/world/ferry-safety-plan.js": {
+      "rawSha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420",
+      "evaluatedSha256": "17300a29c77d0dc7f2d18740b368010cd69f0897956214e48a46eeb6c5da6420",
+      "bytes": 13642
+    },
+    "src/world/ferry-ship.js": {
+      "rawSha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008",
+      "evaluatedSha256": "624e0bd47c461cd6b4220d562cd44fdcf097d672c8fb276d9767da52eaaed008",
+      "bytes": 53591
+    },
+    "src/world/forest-edge.js": {
+      "rawSha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af",
+      "evaluatedSha256": "5aab33879f77365ef30ea1a03e3cb8dc662c3c209586714b3329f0730d2da9af",
+      "bytes": 6115
+    },
+    "src/world/fujita-houseboat.js": {
+      "rawSha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa",
+      "evaluatedSha256": "cf3a782165f1fbcbd5628e84e204027d5633325e40aaa696d11a72426c690efa",
+      "bytes": 16341
+    },
+    "src/world/fujita-layout.js": {
+      "rawSha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320",
+      "evaluatedSha256": "79f4431a0ba077d8c6ba29df6ec0685adc7e0b981b2ea4bd78ecccc6437d1320",
+      "bytes": 4442
+    },
+    "src/world/garden-layout.js": {
+      "rawSha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661",
+      "evaluatedSha256": "6d1b24077ae5f5d71a1e58c794f44ff050b5c6c393791b0c108ad005e7270661",
+      "bytes": 4386
+    },
+    "src/world/ground-layers.js": {
+      "rawSha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc",
+      "evaluatedSha256": "db2f45f9eb6032773c87be420c04ab459ee033f6664df1e2b16a972c7b60b7cc",
+      "bytes": 669
+    },
+    "src/world/ground-plan.js": {
+      "rawSha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f",
+      "evaluatedSha256": "c262ca4b73784152b54ba3e6b51b987be1f011e5e8d6c248737d36f91de0440f",
+      "bytes": 22594
+    },
+    "src/world/ground-standard.js": {
+      "rawSha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b",
+      "evaluatedSha256": "a6f812d3beec0ac74cb341f64e45498f80d48df34bb32427e159174b46da366b",
+      "bytes": 20252
+    },
+    "src/world/harbour-bench-dimensions.js": {
+      "rawSha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158",
+      "evaluatedSha256": "e5ff7cdbdae20663df62fcb4b7db3718db129d439888ede884afda30a05d6158",
+      "bytes": 449
+    },
+    "src/world/harbour-park-plan.js": {
+      "rawSha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1",
+      "evaluatedSha256": "c941d4a00be43c96fcbc895f3fb4991ff43fdc4ba7259096f35f5497512baae1",
+      "bytes": 4551
+    },
+    "src/world/interiors/minato-bar.js": {
+      "rawSha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1",
+      "evaluatedSha256": "a2c8926a48cdb10ed015fd5700f83276dacf134c7465bcfdac3c26e04d5e80c1",
+      "bytes": 23011
+    },
+    "src/world/interiors/minato-compact-plan.js": {
+      "rawSha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6",
+      "evaluatedSha256": "c28d0643f5663afb06695f3e0d39b21a9f673fa6664e4f750e1174b24c9fe7a6",
+      "bytes": 7012
+    },
+    "src/world/interiors/shared-dining-layout.js": {
+      "rawSha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331",
+      "evaluatedSha256": "3b84240208a0363760c82f760a2b6b4c4466c0a18bbb1204d1d8fde5be2c9331",
+      "bytes": 3313
+    },
+    "src/world/island-coast.js": {
+      "rawSha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59",
+      "evaluatedSha256": "d0b1b8c1544506979f6711500badb0f0d2af885c51c5c4699410ea1bf57a4e59",
+      "bytes": 4451
+    },
+    "src/world/island-plan.js": {
+      "rawSha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47",
+      "evaluatedSha256": "fed59a66f40a855bd0220713973b9f74cc119c1bdc7158d4e983ed309afc4e47",
+      "bytes": 4808
+    },
+    "src/world/johansson-house-cad.js": {
+      "rawSha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154",
+      "evaluatedSha256": "40961fadad1f805755b13a936dfce748bb092e8168ad2a5682e60ae71c261154",
+      "bytes": 53710
+    },
+    "src/world/johansson-house.js": {
+      "rawSha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8",
+      "evaluatedSha256": "cbb5c290f68066476fcdf9a60b184bfc04d003b576fc77b80fb8d40388fcc5b8",
+      "bytes": 20691
+    },
+    "src/world/johansson-marine.js": {
+      "rawSha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316",
+      "evaluatedSha256": "438782b7d1e2e62849e45c9dfa4117d54349188c71a5ff624de2e149d592b316",
+      "bytes": 5321
+    },
+    "src/world/kitahama-layout.js": {
+      "rawSha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714",
+      "evaluatedSha256": "b2cb9b542e5fb7fc836419e19e2fbb7659e4a9d7534a0fb0825fe517bcfe5714",
+      "bytes": 7766
+    },
+    "src/world/kitano-hamlet-layout.js": {
+      "rawSha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43",
+      "evaluatedSha256": "18b2914925d62e9c196dd9409caef2fec63a97854b7c6f24d10e6945e05a2b43",
+      "bytes": 6201
+    },
+    "src/world/kitano-link-plan.js": {
+      "rawSha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70",
+      "evaluatedSha256": "193c7dfcacc8c69068e8f56c663501361d9366f3a8f03dc6b679ac10d165ca70",
+      "bytes": 5196
+    },
+    "src/world/layout.js": {
+      "rawSha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b",
+      "evaluatedSha256": "6da22be2e9255ca76c2400610faeb515af15f6bde80cd0454bf3849fdf58a19b",
+      "bytes": 13093
+    },
+    "src/world/light-pools.js": {
+      "rawSha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013",
+      "evaluatedSha256": "43cc722f67a5d3e7e90cffed6ab1b103b42ce2fd9870618d6448af255a0a8013",
+      "bytes": 4441
+    },
+    "src/world/main-road.js": {
+      "rawSha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a",
+      "evaluatedSha256": "bfe5f2d539221f92844aed8070880cd3f2bdd3be6c11e5d2e2990442b6704a5a",
+      "bytes": 1475
+    },
+    "src/world/neighbourhood-ground.js": {
+      "rawSha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1",
+      "evaluatedSha256": "8e7622c9a7de06593bcd0d61f1c4c2bedea4ad029e7142dd76f50ecb366173e1",
+      "bytes": 4785
+    },
+    "src/world/ocean.js": {
+      "rawSha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61",
+      "evaluatedSha256": "9f6c08532e279cee0fa325610d03728a90bbcd1ed85758ed3a1e073993735b61",
+      "bytes": 21078
+    },
+    "src/world/oil-jetty-layout.js": {
+      "rawSha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3",
+      "evaluatedSha256": "c4653c886063875ff07cf0e5f73a2725a7c924bb75990b5de8458369ca9509f3",
+      "bytes": 1307
+    },
+    "src/world/okinawa/kit.js": {
+      "rawSha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd",
+      "evaluatedSha256": "e9077b784a565fe90b6e8ceabae5226021d0784491165dc1d6a66d97ffe2ccbd",
+      "bytes": 15345
+    },
+    "src/world/okinawa/layout.js": {
+      "rawSha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c",
+      "evaluatedSha256": "cb80f2e362db305d50c057d014cd9a6dcb8572bff50ff5a9a32890900111605c",
+      "bytes": 8794
+    },
+    "src/world/okinawa/trees.js": {
+      "rawSha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c",
+      "evaluatedSha256": "c9dc03e91094120f271226f223f3578816e930587d839327cc92de72e209b33c",
+      "bytes": 8572
+    },
+    "src/world/park-layout.js": {
+      "rawSha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598",
+      "evaluatedSha256": "ad06dbb4009cfacceb4bd770b728036853c0b79d22b6f3aeffce07c08b50c598",
+      "bytes": 2412
+    },
+    "src/world/plan-index.js": {
+      "rawSha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1",
+      "evaluatedSha256": "4e8c75b805c1a2d1a3449eb630897fcb5c34253d1c9f4fb51c9aec91dc884bd1",
+      "bytes": 4737
+    },
+    "src/world/police-station-layout.js": {
+      "rawSha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27",
+      "evaluatedSha256": "dd34bf46d32a46a2c512a29bd94a8eded6fc2e40c61bbe040bd6f79ebd81db27",
+      "bytes": 5848
+    },
+    "src/world/school-layout.js": {
+      "rawSha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f",
+      "evaluatedSha256": "951e7daa97909167f7556365bc393bd3fe95ad85145e0f27c56cb14d58d9e26f",
+      "bytes": 7661
+    },
+    "src/world/shopping-lane-plan.js": {
+      "rawSha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2",
+      "evaluatedSha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2",
+      "bytes": 1871
+    },
+    "src/world/sign-plate.js": {
+      "rawSha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891",
+      "evaluatedSha256": "1452b77d5da0d77cff58c77a09b49c56e8c18437e2d9dca5062ef156e1d70891",
+      "bytes": 1267
+    },
+    "src/world/staff-bench.js": {
+      "rawSha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3",
+      "evaluatedSha256": "38b3049afaf51ae24511842993dafba5bfb23d9d22e629f02e6caf4893bf14c3",
+      "bytes": 4638
+    },
+    "src/world/street-plan.js": {
+      "rawSha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef",
+      "evaluatedSha256": "66ba24d30f6fa3a53b36353dbf9f86b936ffa62db9b5c17b99e73c593ff0d6ef",
+      "bytes": 7004
+    },
+    "src/world/terrain-surface.js": {
+      "rawSha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6",
+      "evaluatedSha256": "a0a536b97a7ce11dc8bfe60211d4f7d1d3ba0d6230d776f158cd20b2b87749c6",
+      "bytes": 762
+    },
+    "src/world/tree-design-data.js": {
+      "rawSha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b",
+      "evaluatedSha256": "0479a21b468dc9bb50ce60ddf38248a05b3c0e068128a21a0fdd5d3b911edf0b",
+      "bytes": 634772
+    },
+    "src/world/tree-designs.js": {
+      "rawSha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d",
+      "evaluatedSha256": "b5d807afd1d49c9ffc5d3b1897ecd5a8de73ac02fd214f806a824713f972039d",
+      "bytes": 4898
+    },
+    "src/world/tropical-island.js": {
+      "rawSha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685",
+      "evaluatedSha256": "b0980fa11b09526e4c0da78b4819293ed541c8525b913cd77a23b096b78bd685",
+      "bytes": 27071
+    },
+    "src/world/vegetation-kit.js": {
+      "rawSha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018",
+      "evaluatedSha256": "034ca99997a65648b94588d725415c3907a4f6703a8bf980d7c18838a4661018",
+      "bytes": 17713
+    },
+    "src/world/warehouse-layout.js": {
+      "rawSha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87",
+      "evaluatedSha256": "4c47e6e12c470a76c9f4a5751b437d9c0fa9c6f03d302921dc8d6e8e2f085a87",
+      "bytes": 2581
+    },
+    "src/world/west-shore.js": {
+      "rawSha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c",
+      "evaluatedSha256": "60847f5c97e9b09dd3c1f69c3a7b03497148cc1365428c2197d1033ee822f54c",
+      "bytes": 10380
+    },
+    "src/world/west-yard.js": {
+      "rawSha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e",
+      "evaluatedSha256": "fa309e99f0a082b1391f321a6a6392979c5ccd6f3d4b53dbdcae316d6209fb6e",
+      "bytes": 4388
+    },
+    "src/world/yard-homes-layout.js": {
+      "rawSha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e",
+      "evaluatedSha256": "0cf8a4b37a4efbc7324a4a9109b2c6df9428aa67d52ae6dd7b13b44e3d27113e",
+      "bytes": 1307
+    },
+    "tests/fixtures.mjs": {
+      "rawSha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234",
+      "evaluatedSha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234",
+      "bytes": 3692
+    },
+    "vendor/BufferGeometryUtils.js": {
+      "rawSha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922",
+      "evaluatedSha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922",
+      "bytes": 31780
+    },
+    "vendor/GLTFLoader.js": {
+      "rawSha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42",
+      "evaluatedSha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42",
+      "bytes": 110278
+    },
+    "vendor/three.module.js": {
+      "rawSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "evaluatedSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "bytes": 1314680
+    }
+  },
+  "identityOnly": {
+    "tools/blender/drink-can.py": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+    "tests/animation-principles.baseline.json": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+  },
+  "staticImportEdges": [
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "../people/izakaya-beer.js",
+      "to": "src/people/izakaya-beer.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "../save.js",
+      "to": "src/save.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./animate.js",
+      "to": "src/avatars/animate.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./cast.js",
+      "to": "src/avatars/cast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./consume.js",
+      "to": "src/avatars/consume.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./drink-beer.js",
+      "to": "src/avatars/drink-beer.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./ear-defenders.js",
+      "to": "src/avatars/ear-defenders.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./open-can.js",
+      "to": "src/avatars/open-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./outfits.js",
+      "to": "src/avatars/outfits.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./springs.js",
+      "to": "src/avatars/springs.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./table-drink.js",
+      "to": "src/avatars/table-drink.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./tools.js",
+      "to": "src/avatars/tools.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./umbrella.js",
+      "to": "src/avatars/umbrella.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./wardrobe.js",
+      "to": "src/avatars/wardrobe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/actors.js",
+      "specifier": "./work-hands.js",
+      "to": "src/avatars/work-hands.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "../world/bicycle-fit.js",
+      "to": "src/world/bicycle-fit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./bicycle-pose.js",
+      "to": "src/avatars/bicycle-pose.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./body-language.js",
+      "to": "src/avatars/body-language.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./consume.js",
+      "to": "src/avatars/consume.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./drink-beer.js",
+      "to": "src/avatars/drink-beer.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./drink-can.js",
+      "to": "src/avatars/drink-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./expressive-poses.js",
+      "to": "src/avatars/expressive-poses.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./foot-ground.js",
+      "to": "src/avatars/foot-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./fun-poses.js",
+      "to": "src/avatars/fun-poses.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./gait.js",
+      "to": "src/avatars/gait.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./music-moves.js",
+      "to": "src/avatars/music-moves.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./open-can.js",
+      "to": "src/avatars/open-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./pair-poses.js",
+      "to": "src/avatars/pair-poses.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./police-data.js",
+      "to": "src/avatars/police-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./seat-support.js",
+      "to": "src/avatars/seat-support.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./story-props.js",
+      "to": "src/avatars/story-props.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/animate.js",
+      "specifier": "./surface-foot-ground.js",
+      "to": "src/avatars/surface-foot-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/authored-skirt.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/authored-skirt.js",
+      "specifier": "./authored-skirt-data.js",
+      "to": "src/avatars/authored-skirt-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/authored-skirt.js",
+      "specifier": "./skirt-shape.js",
+      "to": "src/avatars/skirt-shape.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/beard-mesh.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/beard-mesh.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/beer-hold.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/beer-hold.js",
+      "specifier": "../people/izakaya-serving-visuals.js",
+      "to": "src/people/izakaya-serving-visuals.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/beer-hold.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/bicycle-pose.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/bicycle-pose.js",
+      "specifier": "../world/bicycle-fit.js",
+      "to": "src/world/bicycle-fit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/bicycle-pose.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/body-language.js",
+      "specifier": "./personality.js",
+      "to": "src/avatars/personality.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "../render/cel.js",
+      "to": "src/render/cel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "../world/shopping-lane-plan.js",
+      "to": "src/world/shopping-lane-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./authored-skirt.js",
+      "to": "src/avatars/authored-skirt.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./beard-mesh.js",
+      "to": "src/avatars/beard-mesh.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./braid-path.js",
+      "to": "src/avatars/braid-path.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./contrast-polo-mesh.js",
+      "to": "src/avatars/contrast-polo-mesh.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./eyes3d.js",
+      "to": "src/avatars/eyes3d.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./face-objects.js",
+      "to": "src/avatars/face-objects.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./figure-light.js",
+      "to": "src/avatars/figure-light.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./garment.js",
+      "to": "src/avatars/garment.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./hat-assets.js",
+      "to": "src/avatars/hat-assets.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./kerchief.js",
+      "to": "src/avatars/kerchief.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./long-fringe.js",
+      "to": "src/avatars/long-fringe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./outfit-constants.js",
+      "to": "src/avatars/outfit-constants.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./pixar.js",
+      "to": "src/avatars/pixar.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./pleated-skirt.js",
+      "to": "src/avatars/pleated-skirt.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./police-uniform.js",
+      "to": "src/avatars/police-uniform.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./sculpts/body-kit.js",
+      "to": "src/avatars/sculpts/body-kit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./sculpts/softbob-hair.js",
+      "to": "src/avatars/sculpts/softbob-hair.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./sculpts/softwave-hair.js",
+      "to": "src/avatars/sculpts/softwave-hair.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./sculpts/sweptmop-hair.js",
+      "to": "src/avatars/sculpts/sweptmop-hair.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./sculpts/tiedback-hair.js",
+      "to": "src/avatars/sculpts/tiedback-hair.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./skirt-shape.js",
+      "to": "src/avatars/skirt-shape.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./springs.js",
+      "to": "src/avatars/springs.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./swept-ponytail-mesh.js",
+      "to": "src/avatars/swept-ponytail-mesh.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/build.js",
+      "specifier": "./towel-fit.js",
+      "to": "src/avatars/towel-fit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "../people/birthdays-data.js",
+      "to": "src/people/birthdays-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "../people/cast.js",
+      "to": "src/people/cast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "../people/profiles.js",
+      "to": "src/people/profiles.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "../people/resident-personalities.js",
+      "to": "src/people/resident-personalities.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "../people/roster.js",
+      "to": "src/people/roster.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./looks-data.js",
+      "to": "src/avatars/looks-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./looks.js",
+      "to": "src/avatars/looks.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./outfits.js",
+      "to": "src/avatars/outfits.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./personality.js",
+      "to": "src/avatars/personality.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./thuan-studio-design.js",
+      "to": "src/avatars/thuan-studio-design.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/cast.js",
+      "specifier": "./wardrobe.js",
+      "to": "src/avatars/wardrobe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/consume.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/consume.js",
+      "specifier": "../drinking/cycle.js",
+      "to": "src/drinking/cycle.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/consume.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/consume.js",
+      "specifier": "./drink-can.js",
+      "to": "src/avatars/drink-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/consume.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/consume.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "../drinking/liquid.js",
+      "to": "src/drinking/liquid.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./beer-hold.js",
+      "to": "src/avatars/beer-hold.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./consume.js",
+      "to": "src/avatars/consume.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./drink-can.js",
+      "to": "src/avatars/drink-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./motion.js",
+      "to": "src/avatars/motion.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./motions/drink-beer-glass.js",
+      "to": "src/avatars/motions/drink-beer-glass.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./motions/drink-beer-mug.js",
+      "to": "src/avatars/motions/drink-beer-mug.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./motions/drink-beer-pint.js",
+      "to": "src/avatars/motions/drink-beer-pint.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-beer.js",
+      "specifier": "./table-drink.js",
+      "to": "src/avatars/table-drink.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./cast.js",
+      "to": "src/avatars/cast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./consume.js",
+      "to": "src/avatars/consume.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./motion.js",
+      "to": "src/avatars/motion.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./motions/drink-can.js",
+      "to": "src/avatars/motions/drink-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./open-can.js",
+      "to": "src/avatars/open-can.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/drink-can.js",
+      "specifier": "./story-props.js",
+      "to": "src/avatars/story-props.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/ear-defenders.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/ear-defenders.js",
+      "specifier": "../render/cel.js",
+      "to": "src/render/cel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/eyes3d.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/eyes3d.js",
+      "specifier": "../render/cel.js",
+      "to": "src/render/cel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/eyes3d.js",
+      "specifier": "./face-objects.js",
+      "to": "src/avatars/face-objects.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/eyes3d.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/eyes3d.js",
+      "specifier": "./figure-light.js",
+      "to": "src/avatars/figure-light.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-features.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-features.js",
+      "specifier": "../render/cel.js",
+      "to": "src/render/cel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-features.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-features.js",
+      "specifier": "./figure-light.js",
+      "to": "src/avatars/figure-light.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-features.js",
+      "specifier": "./pixar-skin.js",
+      "to": "src/avatars/pixar-skin.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-objects.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-objects.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-objects.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face-objects.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/face.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/foot-ground.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/fun-poses.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/fun-poses.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/gait.js",
+      "specifier": "./personality.js",
+      "to": "src/avatars/personality.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/garment.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/garment.js",
+      "specifier": "./police-data.js",
+      "to": "src/avatars/police-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/garment.js",
+      "specifier": "./springs.js",
+      "to": "src/avatars/springs.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/hat-assets.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/hat-assets.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-cover.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-cover.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/broad-head.js",
+      "to": "src/avatars/sculpts/broad-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/burly-head.js",
+      "to": "src/avatars/sculpts/burly-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/child-head.js",
+      "to": "src/avatars/sculpts/child-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/gentle-head.js",
+      "to": "src/avatars/sculpts/gentle-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/kindly-head.js",
+      "to": "src/avatars/sculpts/kindly-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/lean-head.js",
+      "to": "src/avatars/sculpts/lean-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/rugged-head.js",
+      "to": "src/avatars/sculpts/rugged-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/head-profile.js",
+      "specifier": "./sculpts/serene-head.js",
+      "to": "src/avatars/sculpts/serene-head.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/kerchief.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/kerchief.js",
+      "specifier": "./head-cover.js",
+      "to": "src/avatars/head-cover.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/kerchief.js",
+      "specifier": "./police-uniform.js",
+      "to": "src/avatars/police-uniform.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/long-fringe.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/looks.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/motion.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/open-can.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/outfits.js",
+      "specifier": "./outfit-constants.js",
+      "to": "src/avatars/outfit-constants.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/outfits.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pair-poses.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pair-poses.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pair-poses.js",
+      "specifier": "./foot-ground.js",
+      "to": "src/avatars/foot-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pair-poses.js",
+      "specifier": "./fun-poses.js",
+      "to": "src/avatars/fun-poses.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar-skin.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "../../vendor/GLTFLoader.js",
+      "to": "vendor/GLTFLoader.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "../assets.js",
+      "to": "src/assets.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "../render/cel.js",
+      "to": "src/render/cel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "./eyes3d.js",
+      "to": "src/avatars/eyes3d.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "./face-acting.js",
+      "to": "src/avatars/face-acting.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "./face-features.js",
+      "to": "src/avatars/face-features.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "./pixar-face.js",
+      "to": "src/avatars/pixar-face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pixar.js",
+      "specifier": "./pixar-skin.js",
+      "to": "src/avatars/pixar-skin.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/pleated-skirt.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/police-uniform.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/police-uniform.js",
+      "specifier": "./head-cover.js",
+      "to": "src/avatars/head-cover.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/police-uniform.js",
+      "specifier": "./police-data.js",
+      "to": "src/avatars/police-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/recipe.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/recipe.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/seat-support.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/skirt-shape.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/springs.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/springs.js",
+      "specifier": "./braid-path.js",
+      "to": "src/avatars/braid-path.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/springs.js",
+      "specifier": "./garment.js",
+      "to": "src/avatars/garment.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/springs.js",
+      "specifier": "./police-data.js",
+      "to": "src/avatars/police-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/springs.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/springs.js",
+      "specifier": "./skirt-shape.js",
+      "to": "src/avatars/skirt-shape.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/story-props.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/story-props.js",
+      "specifier": "../render/cel.js",
+      "to": "src/render/cel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/story-props.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/story-props.js",
+      "specifier": "./face-objects.js",
+      "to": "src/avatars/face-objects.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/story-props.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/story-props.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/surface-foot-ground.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/surface-foot-ground.js",
+      "specifier": "./surface-gait-plan.js",
+      "to": "src/avatars/surface-gait-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/surface-gait-plan.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "../drinking/cycle.js",
+      "to": "src/drinking/cycle.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "../drinking/liquid.js",
+      "to": "src/drinking/liquid.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "../drinking/vessel.js",
+      "to": "src/drinking/vessel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "./consume.js",
+      "to": "src/avatars/consume.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "./face.js",
+      "to": "src/avatars/face.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/table-drink.js",
+      "specifier": "./head-profile.js",
+      "to": "src/avatars/head-profile.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/tools.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/tools.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/towel-fit.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/towel-fit.js",
+      "specifier": "./skirt-shape.js",
+      "to": "src/avatars/skirt-shape.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/umbrella.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/umbrella.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/umbrella.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/wardrobe.js",
+      "specifier": "../people/renamed.js",
+      "to": "src/people/renamed.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/wardrobe.js",
+      "specifier": "./recipe.js",
+      "to": "src/avatars/recipe.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/work-hands.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/work-hands.js",
+      "specifier": "./build.js",
+      "to": "src/avatars/build.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/avatars/work-hands.js",
+      "specifier": "./consume.js",
+      "to": "src/avatars/consume.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/commerce/catalogue.js",
+      "specifier": "./products-data.js",
+      "to": "src/commerce/products-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/commerce/shop-stock.js",
+      "specifier": "./catalogue.js",
+      "to": "src/commerce/catalogue.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/commerce/shop-stock.js",
+      "specifier": "./products-data.js",
+      "to": "src/commerce/products-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/drinking/liquid.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/drinking/vessel.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/drinking/vessel.js",
+      "specifier": "./liquid.js",
+      "to": "src/drinking/liquid.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/drinking/vessel.js",
+      "specifier": "./profiles.js",
+      "to": "src/drinking/profiles.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/cast.js",
+      "specifier": "./roster.js",
+      "to": "src/people/roster.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/facing.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/households.js",
+      "specifier": "./island-households.js",
+      "to": "src/people/island-households.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/island-households.js",
+      "specifier": "./cast.js",
+      "to": "src/people/cast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/island-households.js",
+      "specifier": "./roster.js",
+      "to": "src/people/roster.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-bar.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-bar.js",
+      "specifier": "./izakaya-beer.js",
+      "to": "src/people/izakaya-beer.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "../edition.js",
+      "to": "src/edition.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "../world/interiors/minato-compact-plan.js",
+      "to": "src/world/interiors/minato-compact-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "../world/interiors/shared-dining-layout.js",
+      "to": "src/world/interiors/shared-dining-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "./izakaya-bar.js",
+      "to": "src/people/izakaya-bar.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "./izakaya-food.js",
+      "to": "src/people/izakaya-food.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "./izakaya-serving-visuals.js",
+      "to": "src/people/izakaya-serving-visuals.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-beer.js",
+      "specifier": "./room-walk.js",
+      "to": "src/people/room-walk.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-food.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-food.js",
+      "specifier": "../world/interiors/minato-bar.js",
+      "to": "src/world/interiors/minato-bar.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-food.js",
+      "specifier": "../world/interiors/minato-compact-plan.js",
+      "to": "src/world/interiors/minato-compact-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-food.js",
+      "specifier": "./izakaya-beer.js",
+      "to": "src/people/izakaya-beer.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-serving-visuals.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/izakaya-serving-visuals.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/navmesh.js",
+      "specifier": "../world/layout.js?snappy=1",
+      "to": "src/world/layout.js",
+      "query": "snappy=1",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/renamed.js",
+      "specifier": "./roster.js",
+      "to": "src/people/roster.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/resident-personalities.js",
+      "specifier": "../commerce/shop-stock.js",
+      "to": "src/commerce/shop-stock.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/room-walk.js",
+      "specifier": "./facing.js",
+      "to": "src/people/facing.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/people/room-walk.js",
+      "specifier": "./navmesh.js?snappy=1",
+      "to": "src/people/navmesh.js",
+      "query": "snappy=1",
+      "fragment": ""
+    },
+    {
+      "from": "src/render/cel.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/render/cel.js",
+      "specifier": "./world-uv.js",
+      "to": "src/render/world-uv.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/render/ground-palette.js",
+      "specifier": "../world/ground-standard.js",
+      "to": "src/world/ground-standard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/render/toy-surfaces.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/render/window-interior.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/save.js",
+      "specifier": "./people/cast.js",
+      "to": "src/people/cast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/save.js",
+      "specifier": "./people/households.js",
+      "to": "src/people/households.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/save.js",
+      "specifier": "./people/renamed.js",
+      "to": "src/people/renamed.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/save.js",
+      "specifier": "./people/roster.js",
+      "to": "src/people/roster.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/save.js",
+      "specifier": "./world/businesses.js",
+      "to": "src/world/businesses.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-district-plan.js",
+      "specifier": "./tropical-island.js",
+      "to": "src/world/tropical-island.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-ground.js",
+      "specifier": "./airport-district-plan.js",
+      "to": "src/world/airport-district-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-ground.js",
+      "specifier": "./airport-island.js",
+      "to": "src/world/airport-island.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-ground.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-ground.js",
+      "specifier": "./kitano-hamlet-layout.js",
+      "to": "src/world/kitano-hamlet-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-ground.js",
+      "specifier": "./ocean.js",
+      "to": "src/world/ocean.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-ground.js",
+      "specifier": "./tropical-island.js",
+      "to": "src/world/tropical-island.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-island.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-island.js",
+      "specifier": "./ferry-model.js",
+      "to": "src/world/ferry-model.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-island.js",
+      "specifier": "./ocean.js",
+      "to": "src/world/ocean.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/airport-island.js",
+      "specifier": "./tropical-island.js",
+      "to": "src/world/tropical-island.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-ground.js",
+      "specifier": "./beach-layout.js",
+      "to": "src/world/beach-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./bookshop-workshop-layout.js",
+      "to": "src/world/bookshop-workshop-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./dock-workshop-layout.js",
+      "to": "src/world/dock-workshop-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./fujita-layout.js",
+      "to": "src/world/fujita-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./kitahama-layout.js",
+      "to": "src/world/kitahama-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./okinawa/layout.js",
+      "to": "src/world/okinawa/layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./police-station-layout.js",
+      "to": "src/world/police-station-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./school-layout.js",
+      "to": "src/world/school-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./warehouse-layout.js",
+      "to": "src/world/warehouse-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/architecture-plan.js",
+      "specifier": "./yard-homes-layout.js",
+      "to": "src/world/yard-homes-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/bus-station.js",
+      "specifier": "./forest-edge.js",
+      "to": "src/world/forest-edge.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/bus-station.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/businesses.js",
+      "specifier": "../people/households.js",
+      "to": "src/people/households.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/businesses.js",
+      "specifier": "./bookshop-workshop-layout.js",
+      "to": "src/world/bookshop-workshop-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/businesses.js",
+      "specifier": "./dock-workshop-layout.js",
+      "to": "src/world/dock-workshop-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./beach-layout.js",
+      "to": "src/world/beach-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./coyote-tunnel.js",
+      "to": "src/world/coyote-tunnel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./garden-layout.js",
+      "to": "src/world/garden-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./harbour-park-plan.js",
+      "to": "src/world/harbour-park-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./island-coast.js",
+      "to": "src/world/island-coast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./island-plan.js",
+      "to": "src/world/island-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./neighbourhood-ground.js",
+      "to": "src/world/neighbourhood-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./plan-index.js",
+      "to": "src/world/plan-index.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coastal-ground.js",
+      "specifier": "./shopping-lane-plan.js",
+      "to": "src/world/shopping-lane-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coyote-tunnel.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coyote-tunnel.js",
+      "specifier": "./forest-edge.js",
+      "to": "src/world/forest-edge.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/coyote-tunnel.js",
+      "specifier": "./okinawa/trees.js",
+      "to": "src/world/okinawa/trees.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "../render/ground-palette.js",
+      "to": "src/render/ground-palette.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "../render/toy-surfaces.js",
+      "to": "src/render/toy-surfaces.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "../render/world-uv.js",
+      "to": "src/render/world-uv.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./beach-layout.js",
+      "to": "src/world/beach-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./ground-standard.js",
+      "to": "src/world/ground-standard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./harbour-park-plan.js",
+      "to": "src/world/harbour-park-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./kitano-link-plan.js",
+      "to": "src/world/kitano-link-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./okinawa/layout.js",
+      "to": "src/world/okinawa/layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./park-layout.js",
+      "to": "src/world/park-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/east-lawn.js",
+      "specifier": "./terrain-surface.js",
+      "to": "src/world/terrain-surface.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-lantern.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-lantern.js",
+      "specifier": "../../vendor/GLTFLoader.js",
+      "to": "vendor/GLTFLoader.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-lantern.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-lantern.js",
+      "specifier": "../assets.js",
+      "to": "src/assets.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-lantern.js",
+      "specifier": "./ferry-bridge-lantern-plan.js",
+      "to": "src/world/ferry-bridge-lantern-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-wipers.js",
+      "specifier": "../../vendor/GLTFLoader.js",
+      "to": "vendor/GLTFLoader.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-wipers.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-wipers.js",
+      "specifier": "../assets.js",
+      "to": "src/assets.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge-wipers.js",
+      "specifier": "./ferry-bridge-wipers-geometry.js",
+      "to": "src/world/ferry-bridge-wipers-geometry.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge.js",
+      "specifier": "./ferry-bridge-lantern.js",
+      "to": "src/world/ferry-bridge-lantern.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-bridge.js",
+      "specifier": "./ferry-bridge-wipers.js",
+      "to": "src/world/ferry-bridge-wipers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-electrical.js",
+      "specifier": "./ferry-kks.js",
+      "to": "src/world/ferry-kks.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-electrical.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-engine-room-asset.js",
+      "specifier": "../../vendor/GLTFLoader.js",
+      "to": "vendor/GLTFLoader.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-engine-room-asset.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-engine-room-asset.js",
+      "specifier": "../assets.js",
+      "to": "src/assets.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-interior.js",
+      "specifier": "./ferry-engine-room-plan.js",
+      "to": "src/world/ferry-engine-room-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-interior.js",
+      "specifier": "./ferry-pipe-routes.js",
+      "to": "src/world/ferry-pipe-routes.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-interior.js",
+      "specifier": "./ferry-piping.js",
+      "to": "src/world/ferry-piping.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-interior.js",
+      "specifier": "./ferry-plant.js",
+      "to": "src/world/ferry-plant.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-interior.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-interior.js",
+      "specifier": "./johansson-marine.js",
+      "to": "src/world/johansson-marine.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "../render/canvas-release.js",
+      "to": "src/render/canvas-release.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-boards.js",
+      "to": "src/world/ferry-boards.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-bridge.js",
+      "to": "src/world/ferry-bridge.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-engine-room-asset.js",
+      "to": "src/world/ferry-engine-room-asset.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-engine-room-plan.js",
+      "to": "src/world/ferry-engine-room-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-interior.js",
+      "to": "src/world/ferry-interior.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-pipe-routes.js",
+      "to": "src/world/ferry-pipe-routes.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-plant-controls.js",
+      "to": "src/world/ferry-plant-controls.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-safety-plan.js",
+      "to": "src/world/ferry-safety-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-model.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-piping.js",
+      "specifier": "./ferry-kks.js",
+      "to": "src/world/ferry-kks.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-piping.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-plant-controls.js",
+      "specifier": "./ferry-interior.js",
+      "to": "src/world/ferry-interior.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-plant-controls.js",
+      "specifier": "./ferry-piping.js",
+      "to": "src/world/ferry-piping.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-plant-controls.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-plant.js",
+      "specifier": "./ferry-electrical.js",
+      "to": "src/world/ferry-electrical.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-plant.js",
+      "specifier": "./ferry-piping.js",
+      "to": "src/world/ferry-piping.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-plant.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-safety-plan.js",
+      "specifier": "./ferry-model.js",
+      "to": "src/world/ferry-model.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-safety-plan.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ferry-ship.js",
+      "specifier": "./ferry-engine-room-plan.js",
+      "to": "src/world/ferry-engine-room-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/forest-edge.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/forest-edge.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/forest-edge.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/forest-edge.js",
+      "specifier": "./okinawa/trees.js",
+      "to": "src/world/okinawa/trees.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/forest-edge.js",
+      "specifier": "./sign-plate.js",
+      "to": "src/world/sign-plate.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/fujita-houseboat.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/fujita-houseboat.js",
+      "specifier": "../../vendor/GLTFLoader.js",
+      "to": "vendor/GLTFLoader.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/fujita-houseboat.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/fujita-houseboat.js",
+      "specifier": "../assets.js",
+      "to": "src/assets.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/fujita-houseboat.js",
+      "specifier": "./fujita-layout.js",
+      "to": "src/world/fujita-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/fujita-houseboat.js",
+      "specifier": "./light-pools.js",
+      "to": "src/world/light-pools.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/garden-layout.js",
+      "specifier": "./harbour-park-plan.js",
+      "to": "src/world/harbour-park-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ground-layers.js",
+      "specifier": "./ground-standard.js",
+      "to": "src/world/ground-standard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ground-plan.js",
+      "specifier": "./bus-station.js",
+      "to": "src/world/bus-station.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ground-plan.js",
+      "specifier": "./ground-standard.js",
+      "to": "src/world/ground-standard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ground-plan.js",
+      "specifier": "./kitano-link-plan.js",
+      "to": "src/world/kitano-link-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ground-plan.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ground-plan.js",
+      "specifier": "./police-station-layout.js",
+      "to": "src/world/police-station-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/interiors/minato-bar.js",
+      "specifier": "../../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/interiors/minato-bar.js",
+      "specifier": "../../people/izakaya-beer.js",
+      "to": "src/people/izakaya-beer.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/interiors/minato-bar.js",
+      "specifier": "./minato-compact-plan.js",
+      "to": "src/world/interiors/minato-compact-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/interiors/shared-dining-layout.js",
+      "specifier": "./minato-compact-plan.js",
+      "to": "src/world/interiors/minato-compact-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-coast.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-coast.js",
+      "specifier": "../render/ground-palette.js",
+      "to": "src/render/ground-palette.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-coast.js",
+      "specifier": "../render/toy-surfaces.js",
+      "to": "src/render/toy-surfaces.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-coast.js",
+      "specifier": "./coyote-tunnel.js",
+      "to": "src/world/coyote-tunnel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-coast.js",
+      "specifier": "./island-plan.js",
+      "to": "src/world/island-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-coast.js",
+      "specifier": "./west-shore.js",
+      "to": "src/world/west-shore.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-plan.js",
+      "specifier": "./garden-layout.js",
+      "to": "src/world/garden-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-plan.js",
+      "specifier": "./plan-index.js",
+      "to": "src/world/plan-index.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-plan.js",
+      "specifier": "./shopping-lane-plan.js",
+      "to": "src/world/shopping-lane-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/island-plan.js",
+      "specifier": "./warehouse-layout.js",
+      "to": "src/world/warehouse-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/johansson-house.js",
+      "specifier": "./johansson-house-cad.js",
+      "to": "src/world/johansson-house-cad.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/johansson-marine.js",
+      "specifier": "./ferry-ship.js",
+      "to": "src/world/ferry-ship.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/kitahama-layout.js",
+      "specifier": "../people/island-households.js",
+      "to": "src/people/island-households.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/kitano-hamlet-layout.js",
+      "specifier": "./johansson-house.js",
+      "to": "src/world/johansson-house.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/kitano-link-plan.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./airport-ground.js",
+      "to": "src/world/airport-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./architecture-ground.js",
+      "to": "src/world/architecture-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./architecture-plan.js",
+      "to": "src/world/architecture-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./beach-layout.js",
+      "to": "src/world/beach-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./bus-station.js",
+      "to": "src/world/bus-station.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./coastal-ground.js",
+      "to": "src/world/coastal-ground.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./coyote-tunnel.js",
+      "to": "src/world/coyote-tunnel.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./dining-layout.js",
+      "to": "src/world/dining-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./docklands-layout.js",
+      "to": "src/world/docklands-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./east-lawn.js",
+      "to": "src/world/east-lawn.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./forest-edge.js",
+      "to": "src/world/forest-edge.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./fujita-houseboat.js",
+      "to": "src/world/fujita-houseboat.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./ground-plan.js",
+      "to": "src/world/ground-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./harbour-park-plan.js",
+      "to": "src/world/harbour-park-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./island-coast.js",
+      "to": "src/world/island-coast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./island-plan.js",
+      "to": "src/world/island-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./kitahama-layout.js",
+      "to": "src/world/kitahama-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./kitano-link-plan.js",
+      "to": "src/world/kitano-link-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./oil-jetty-layout.js",
+      "to": "src/world/oil-jetty-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./okinawa/layout.js",
+      "to": "src/world/okinawa/layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./park-layout.js",
+      "to": "src/world/park-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./plan-index.js",
+      "to": "src/world/plan-index.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./school-layout.js",
+      "to": "src/world/school-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./staff-bench.js",
+      "to": "src/world/staff-bench.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./street-plan.js",
+      "to": "src/world/street-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/layout.js",
+      "specifier": "./west-yard.js",
+      "to": "src/world/west-yard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/light-pools.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "../render/ground-palette.js",
+      "to": "src/render/ground-palette.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "../render/toy-surfaces.js",
+      "to": "src/render/toy-surfaces.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "./beach-layout.js",
+      "to": "src/world/beach-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "./ground-plan.js",
+      "to": "src/world/ground-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "./school-layout.js",
+      "to": "src/world/school-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "./terrain-surface.js",
+      "to": "src/world/terrain-surface.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/neighbourhood-ground.js",
+      "specifier": "./west-shore.js",
+      "to": "src/world/west-shore.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ocean.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ocean.js",
+      "specifier": "./airport-island.js",
+      "to": "src/world/airport-island.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ocean.js",
+      "specifier": "./island-coast.js",
+      "to": "src/world/island-coast.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/ocean.js",
+      "specifier": "./plan-index.js",
+      "to": "src/world/plan-index.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/kit.js",
+      "specifier": "../../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/kit.js",
+      "specifier": "../../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/kit.js",
+      "specifier": "../../render/canvas-release.js",
+      "to": "src/render/canvas-release.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/kit.js",
+      "specifier": "../../render/window-interior.js",
+      "to": "src/render/window-interior.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/layout.js",
+      "specifier": "../kitahama-layout.js",
+      "to": "src/world/kitahama-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/layout.js",
+      "specifier": "../main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/layout.js",
+      "specifier": "../oil-jetty-layout.js",
+      "to": "src/world/oil-jetty-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/layout.js",
+      "specifier": "../west-yard.js",
+      "to": "src/world/west-yard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/trees.js",
+      "specifier": "../../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/trees.js",
+      "specifier": "../../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/trees.js",
+      "specifier": "../tree-designs.js",
+      "to": "src/world/tree-designs.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/okinawa/trees.js",
+      "specifier": "./kit.js",
+      "to": "src/world/okinawa/kit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/park-layout.js",
+      "specifier": "../render/ground-palette.js",
+      "to": "src/render/ground-palette.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/park-layout.js",
+      "specifier": "./harbour-bench-dimensions.js",
+      "to": "src/world/harbour-bench-dimensions.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/park-layout.js",
+      "specifier": "./harbour-park-plan.js",
+      "to": "src/world/harbour-park-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/park-layout.js",
+      "specifier": "./okinawa/layout.js",
+      "to": "src/world/okinawa/layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/sign-plate.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/staff-bench.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/street-plan.js",
+      "specifier": "./harbour-park-plan.js",
+      "to": "src/world/harbour-park-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/street-plan.js",
+      "specifier": "./kitano-link-plan.js",
+      "to": "src/world/kitano-link-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/street-plan.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/terrain-surface.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tree-designs.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tree-designs.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tree-designs.js",
+      "specifier": "./tree-design-data.js",
+      "to": "src/world/tree-design-data.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tropical-island.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tropical-island.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tropical-island.js",
+      "specifier": "./kitano-hamlet-layout.js",
+      "to": "src/world/kitano-hamlet-layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tropical-island.js",
+      "specifier": "./tree-designs.js",
+      "to": "src/world/tree-designs.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/tropical-island.js",
+      "specifier": "./vegetation-kit.js",
+      "to": "src/world/vegetation-kit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/vegetation-kit.js",
+      "specifier": "../../vendor/BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/vegetation-kit.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-shore.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-shore.js",
+      "specifier": "./ground-standard.js",
+      "to": "src/world/ground-standard.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-shore.js",
+      "specifier": "./island-plan.js",
+      "to": "src/world/island-plan.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-shore.js",
+      "specifier": "./okinawa/kit.js",
+      "to": "src/world/okinawa/kit.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-shore.js",
+      "specifier": "./okinawa/layout.js",
+      "to": "src/world/okinawa/layout.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-yard.js",
+      "specifier": "../../vendor/three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-yard.js",
+      "specifier": "../render/ground-palette.js",
+      "to": "src/render/ground-palette.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-yard.js",
+      "specifier": "../render/toy-surfaces.js",
+      "to": "src/render/toy-surfaces.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-yard.js",
+      "specifier": "./ground-layers.js",
+      "to": "src/world/ground-layers.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "src/world/west-yard.js",
+      "specifier": "./main-road.js",
+      "to": "src/world/main-road.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "vendor/BufferGeometryUtils.js",
+      "specifier": "./three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "vendor/GLTFLoader.js",
+      "specifier": "./BufferGeometryUtils.js",
+      "to": "vendor/BufferGeometryUtils.js",
+      "query": "",
+      "fragment": ""
+    },
+    {
+      "from": "vendor/GLTFLoader.js",
+      "specifier": "./three.module.js",
+      "to": "vendor/three.module.js",
+      "query": "",
+      "fragment": ""
+    }
+  ],
+  "observerTransforms": [
+    {
+      "label": "Observe real actor immediately after its animator, before adapter work/fitting",
+      "before": " // A driver's hands are on the wheel, not hovering in front of it.",
+      "after": " globalThis.__actualCanAdapterObserve?.(actor,'after-animator',{dt,now});\n // A driver's hands are on the wheel, not hovering in front of it."
+    },
+    {
+      "label": "Observe actual conditional resident fitter; original condition/call unchanged",
+      "before": "fitAvatarHeldProp(avatar,actor.heldProp,c?.lift||0);",
+      "after": "{globalThis.__actualCanAdapterObserve?.(actor,'before-fitter',{dt,now,lift:c?.lift||0});fitAvatarHeldProp(avatar,actor.heldProp,c?.lift||0);globalThis.__actualCanAdapterObserve?.(actor,'after-fitter',{dt,now,lift:c?.lift||0});}"
+    },
+    {
+      "label": "Observe final real actor after props, work hands, springs and portion/fitting",
+      "before": " if(actor.gestureTime>0)actor.waved=true;else actor.waved=false;",
+      "after": " globalThis.__actualCanAdapterObserve?.(actor,'after-actor',{dt,now});\n if(actor.gestureTime>0)actor.waved=true;else actor.waved=false;"
+    },
+    {
+      "label": "Read original constructor lively/random/actual initial clock without replacing its animator",
+      "before": " let phase=0,time=Number.isFinite(initialTime)?initialTime:Math.random()*10,rootY=0,hipsY=0,lean=0,stepSize=0,stepSizeV=0;",
+      "after": " let phase=0,time=Number.isFinite(initialTime)?initialTime:Math.random()*10,rootY=0,hipsY=0,lean=0,stepSize=0,stepSizeV=0;\n globalThis.__canActorConstructorObserve?.(avatar,{lively,bowDepth,initialTime:initialTime??null,actualInitialTime:time,randomIsHost:random===Math.random});"
+    },
+    {
+      "label": "Observe actual incoming clip time and cue values",
+      "before": " const cues=canCues(t),fix={lip:0,ring:0,pocket:0,R:0,L:0};",
+      "after": " const cues=canCues(t),fix={lip:0,ring:0,pocket:0,R:0,L:0};\n globalThis.__canActorObserve?.(avatar,'play','begin',{t,w,blend,under:!!under,cues});"
+    },
+    {
+      "label": "Observe authored world wrist delta before/after actual body/socket adaptation",
+      "before": "  if(prop)sizeContacts(avatar,prop,t,mouth,goals);}",
+      "after": "  globalThis.__canActorObserve?.(avatar,'goals','raw-reach',{t,w,lw,mouth,goals,lip});\n  if(prop)sizeContacts(avatar,prop,t,mouth,goals);\n  globalThis.__canActorObserve?.(avatar,'goals','size-adjusted',{t,w,lw,mouth,goals,lip});}"
+    },
+    {
+      "label": "Observe actual main arm retarget input/output",
+      "before": "  fix[side]=bring(avatar,side,null,goal,much,side==='R'?1:near,firm,side,underArm??(side==='L'?w:1),underArm!==null?{authority:underArm,polePoint}:false);",
+      "after": "  globalThis.__canActorObserve?.(avatar,'main-'+side,'before',{t,w,near,firm,much,goal,underArm,polePoint});\n  fix[side]=bring(avatar,side,null,goal,much,side==='R'?1:near,firm,side,underArm??(side==='L'?w:1),underArm!==null?{authority:underArm,polePoint}:false);\n  globalThis.__canActorObserve?.(avatar,'main-'+side,'after',{t,w,near,firm,much,goal,underArm,polePoint});"
+    },
+    {
+      "label": "Observe off-lip wrist shaping without changing its gate",
+      "before": "  if(side==='R'&&off>0){const q=avatar.bones.handR.quaternion,soft=q.clone();softWrist(soft,'R');q.slerp(soft,off*(under?w:1));",
+      "after": "  if(side==='R'&&off>0){globalThis.__canActorObserve?.(avatar,'wrist','before-soft',{t,w,off,under:!!under});const q=avatar.bones.handR.quaternion,soft=q.clone();softWrist(soft,'R');q.slerp(soft,off*(under?w:1));globalThis.__canActorObserve?.(avatar,'wrist','after-soft',{t,w,off,soft});"
+    },
+    {
+      "label": "Observe the actual physical lip before its authored departure offset",
+      "before": "  const head=avatar.bones.head,lip=head.localToWorld(lipOf(avatar).clone()),rim=prop.localToWorld(canRim(prop));",
+      "after": "  const head=avatar.bones.head,lip=head.localToWorld(lipOf(avatar).clone()),rim=prop.localToWorld(canRim(prop));\n  globalThis.__canActorObserve?.(avatar,'lip','physical-target',{t,w,near,cues,lip,rim});"
+    },
+    {
+      "label": "Observe actual terminal target/authority and final physical contact",
+      "before": "  fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,contact,true,1,'lip',contact);placeCan(avatar,prop);",
+      "after": "  globalThis.__canActorObserve?.(avatar,'lip','before-contact',{t,w,near,on,contact,cues,lip,rim});\n  fix.lip=bring(avatar,'R',avatar.bones.handR.worldToLocal(rim.clone()),lip,contact,true,1,'lip',contact);placeCan(avatar,prop);\n  globalThis.__canActorObserve?.(avatar,'lip','after-contact',{t,w,near,on,contact,cues,fix});"
+    },
+    {
+      "label": "Observe bring inputs without replacing solver equations",
+      "before": " const context=stable&&typeof stable==='object'?stable:null,authority=context?.authority??1;",
+      "after": " const context=stable&&typeof stable==='object'?stable:null,authority=context?.authority??1;\n globalThis.__canActorObserve?.(avatar,tag,'bring-input',{side,w,keepWorld,firm,twist,stable:!!stable,authority,goal,pt});"
+    },
+    {
+      "label": "Observe the actual existing weighted point, not a proposed target",
+      "before": " const aim=at.clone().addScaledVector(off,w);",
+      "after": " const aim=at.clone().addScaledVector(off,w);\n globalThis.__canActorObserve?.(avatar,tag,'bring-weighted-point',{side,w,at,off,d,aim});"
+    },
+    {
+      "label": "Observe original 3mm auxiliary pole bias and geometric plane",
+      "before": " let pole=out.addScaledVector(bend,.003*avatar.measure.k*authority).normalize();const inv=avatar.root.matrixWorld.clone().invert();",
+      "after": " globalThis.__canActorObserve?.(avatar,tag,'bring-pole-input',{side,w,line,out,bend,authority});\n let pole=out.addScaledVector(bend,.003*avatar.measure.k*authority).normalize();const inv=avatar.root.matrixWorld.clone().invert();\n globalThis.__canActorObserve?.(avatar,tag,'bring-pole',{side,w,handLocal,k0,k,keep,elbow,shoulder,wrist,to,line,out,bend,pole,authority});"
+    },
+    {
+      "label": "Observe each original candidate/refinement reach",
+      "before": "  reach(avatar,to,side,[p.x,p.y,p.z]);",
+      "after": "  globalThis.__canActorObserve?.(avatar,tag,'pose-before-reach',{side,a,turn,k,w,to,p});\n  reach(avatar,to,side,[p.x,p.y,p.z]);\n  globalThis.__canActorObserve?.(avatar,tag,'pose-after-reach',{side,a,turn,k,w});"
+    },
+    {
+      "label": "Separate world-turn restoration from existing twist decomposition",
+      "before": "  twistIntoForearm(avatar,side,twist);};",
+      "after": "  globalThis.__canActorObserve?.(avatar,tag,'pose-after-world-turn',{side,a,turn,k,w});\n  twistIntoForearm(avatar,side,twist);\n  globalThis.__canActorObserve?.(avatar,tag,'pose-after-twist',{side,a,turn,k,w,twist});};"
+    },
+    {
+      "label": "Observe existing remembered pole/ease state",
+      "before": " let best=0;const last=(chosen.get(avatar)||chosen.set(avatar,{}).get(avatar))[tag];",
+      "after": " let best=0;const last=(chosen.get(avatar)||chosen.set(avatar,{}).get(avatar))[tag];\n globalThis.__canActorObserve?.(avatar,tag,'search-input',{side,w,k,k0,firm,twist,last});"
+    },
+    {
+      "label": "Mark committed pose separately from trial candidates and refinements",
+      "before": " pose(best);\n // (a hand turned",
+      "after": " globalThis.__canActorObserve?.(avatar,tag,'before-committed-pose',{side,best,k,w,chosen:chosen.get(avatar)?.[tag]});\n pose(best);\n globalThis.__canActorObserve?.(avatar,tag,'after-committed-pose',{side,best,k,w,chosen:chosen.get(avatar)?.[tag]});\n // (a hand turned"
+    },
+    {
+      "label": "Observe completed point correction",
+      "before": " return d;\n}\n/** The hand",
+      "after": " globalThis.__canActorObserve?.(avatar,tag,'bring-output',{side,best,k,w,d,chosen:chosen.get(avatar)?.[tag]});\n return d;\n}\n/** The hand"
+    }
+  ],
+  "limits": [
+    "Static regex closure is not runtime import evidence; reject any unlisted module.",
+    "Control and observed final arrays must agree before any causal inference.",
+    "Only callback additions; all original keys/FK/solver/bias/weights/clocks and baseline retained."
+  ]
+}
