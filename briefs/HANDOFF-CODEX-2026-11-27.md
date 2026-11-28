@@ -714,3 +714,8 @@ their graph. Never restore main's page over the authored seagull/UI changes.
 The source Look-viewer/camera/shop-occupancy focused files pass3/3. Runtime package, Look viewer, camera, exact stock and
 shop-occupancy files also pass5/5 on the merged build. Ferry-foot body acceptance and three can-audit regressions, actual rendered shop pickup/removal/motion,
 the full guard and later ordered handover tasks remain pending. Main is unchanged.
+
+The local merge is **a0c065a**, with parents **5bb7e1b** and **ef9e80d**. The official runtime build also refreshed
+`src/office/town-papers.js` from the already repaired workbooks: the launch, trolley and hand-pump service rows name
+Chin, while the vessel records name Sverker. That generated refresh is preserved as its own follow-up commit; it was
+already included in the verified runtime source hash.
