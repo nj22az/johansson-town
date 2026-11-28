@@ -196,7 +196,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-Ct7bt3i_.js",
+    "file": "boot-Bf4_3351.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -233,7 +233,7 @@
     ]
   },
   "src/game.js?snappy=1": {
-    "file": "game-XbkKailH.js",
+    "file": "game-DT8MnuVl.js",
     "name": "game",
     "src": "src/game.js?snappy=1",
     "isDynamicEntry": true,

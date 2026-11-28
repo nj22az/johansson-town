@@ -414,3 +414,11 @@ The initial local guard was stopped after the newer remote head was discovered. 
 `node tools/ci-guard.mjs --test-concurrency=2` will test the merged publication candidate (185 files, with Tama, gulls
 and the studio-audio regression). Do not call the interrupted run a pass. Publication and live deployment verification
 remain pending until that new run succeeds. Local log: `/workspace/johansson-publication-guard-2026-11-28.log`.
+
+The merged-game touch review passed the corrected 84,864-triangle check, movement, free look, stationary stability and
+precision speed, then exposed a real input race: machinery inspection changed mode between frames while the walking
+thumb zone still owned the view. `resetFerryInput()` now synchronously updates the existing ferry UI, so the existing
+`ferry-viewing` class releases the thumb zone immediately and restores walking ownership on return. No camera motion,
+walking behaviour, CSS hit-test rule or test tolerance is relaxed. The existing between-frame regression now exercises
+the real explorer/UI and asserts both class transitions inside the panel throttle; its focused run passed. The complete
+rendered helper and full guard are being rerun on this fix before publication.

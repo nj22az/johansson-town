@@ -88,17 +88,26 @@ test('a real visible Blender machinery surface resolves to inspection data at ph
 });
 
 // Mode changes can happen between simulation frames, before the locked update resets easing.
-test('opening and closing machinery inspection between frames clears residual walking',()=>{
+test('opening and closing machinery inspection between frames clears walking and releases its thumb zone immediately',()=>{
  const source=readFileSync(new URL('../src/game.js',import.meta.url),'utf8');
  const walkMotion=createMotion(),touchAutoRun=createAutoRun();walkMotion.update(0,1,.1);touchAutoRun.update(1,.3);
- let resets=0;const ctx={walkMotion,touchAutoRun,resetInput:()=>resets++,ferryExploreActive:()=>true,ferryExplorer:{mode:'walk',nearby:()=>[{}],inspect(){this.mode='inspect';return true;},walk(){this.mode='walk';}},say:()=>{}};
+ const {explorer,enter}=fixture();enter();explorer.apply({yaw:.4,pitch:-.1});
+ const elements=new Map(),classes=new Set();
+ const element=()=>({setAttribute(){},addEventListener(){},append(){},querySelector(key){if(!elements.has(key))elements.set(key,element());return elements.get(key);}});
+ const doc={head:element(),body:element(),documentElement:{classList:{toggle:(name,on)=>on?classes.add(name):classes.delete(name)}},createElement:element};
+ const ui=createFerryExplorationUI({explorer,doc});ui.update(0);
+ let resets=0;const ctx={walkMotion,touchAutoRun,resetInput:()=>resets++,ferryExploreActive:()=>true,ferryExplorer:explorer,ferryExplorerUI:ui,performance:{now:()=>1},say:()=>{}};
  for(const name of ['resetFerryInput','inspectFerryMachinery']){
   const start=source.indexOf('function '+name+'('),end=source.indexOf('\n}',start)+2;
   // The reset helper is intentionally a one-line function.
   const text=name==='resetFerryInput'?source.slice(start,source.indexOf('\n',start)):source.slice(start,end);
   runInNewContext(text,ctx);
  }
- ctx.inspectFerryMachinery();ctx.inspectFerryMachinery();assert.equal(ctx.ferryExplorer.mode,'walk');
+ assert.equal(classes.has('ferry-viewing'),false,'ordinary walking owns the thumb zone');
+ ctx.inspectFerryMachinery();assert.equal(explorer.mode,'inspect');
+ assert.equal(classes.has('ferry-viewing'),true,'inspection releases the thumb zone before the next simulation frame or throttled panel update');
+ ctx.inspectFerryMachinery();assert.equal(explorer.mode,'walk');
+ assert.equal(classes.has('ferry-viewing'),false,'returning to walking restores the thumb zone in the same event');
  const remaining=walkMotion.update(0,0,.02);assert.equal(remaining.x,0);assert.equal(remaining.y,0);assert.equal(touchAutoRun.running,false);assert.equal(resets,2);
 });
 

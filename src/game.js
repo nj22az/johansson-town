@@ -1730,7 +1730,7 @@ function applyFerryCamera(){
  const now=performance.now(),dt=ferryRenderAt===null?1/60:Math.min(.1,Math.max(0,(now-ferryRenderAt)/1000));ferryRenderAt=now;
  return ferryExplorer.apply({yaw,pitch,dt,fov:cameraControls.settings.fov});
 }
-function resetFerryInput(){walkMotion.reset();touchAutoRun.reset();resetInput();}
+function resetFerryInput(){walkMotion.reset();touchAutoRun.reset();resetInput();ferryExplorerUI?.update(performance.now());}
 function changeView(){if(ferryExploreActive()){say(ferryExplorer.overview(),2);resetFerryInput();return;}setThirdPerson(!thirdPerson);}
 function inspectFerryMachinery(){
  if(!ferryExploreActive())return false;
