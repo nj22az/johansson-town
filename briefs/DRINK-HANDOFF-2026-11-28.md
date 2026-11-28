@@ -539,3 +539,47 @@ The compact exact A/B, four-command and complete criterion archive is
 and 14 verified sibling references. Original pending statuses are preserved beside the separate root-selection receipt.
 The next external source-only preparation is same-sampled-quaternion reference FK with actual authored-rest/lip
 metadata, exact legacy/invalid-data behavior and a separate authored-versus-runtime rest-offset measurement gate.
+
+That first rest-only gate has now closed exactly three root-owned commands at exit zero, with **no new FK candidate
+loaded**. All twelve source/runtime parents agree; the source world transform is identity/unit/orthogonal, required
+location/scale action channels and drivers are absent, ancestor scale channels/drivers are absent, and k is exactly
+1.048. The largest parent-local difference is hips **1.44640998e−7 m (.000144641 mm)**; physical lower-lip difference
+is **2.78939385e−6 m (.002789394 mm)**. These are nonzero representations, not bit-identical rest data. Raw saved
+root/hips RNA and the four stored constant-endpoint hips quaternion curves remain distinct from a whole-pose proof.
+The exact small archive is `docs/qa/drink-can-reference-rest-2026-11-28/`, with 28 verified checksums and the historical
+UNRUN/UNAUTHORIZED documents preserved beside the later root closure. The lead accepts this measured basis only for
+the next preparation.
+
+One fresh normal metadata-export layout is prepared at
+`/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town`, using the same Office/Town
+pins, all 1,021 original receipt inputs, exact selected `1f440/ed4f/cca730/7936` overlays, and only the reviewed r2
+generator/runtime/normalizer sources (`a80/fdca/898`). Setup copies/hashes/Git checkouts close zero; no bake, candidate
+import, runtime trial or test has run. Its pending native gate allows only the new `props.can.made.referenceFK` subtree:
+all pre-existing motion bytes after lossless member removal and the whole verify file must stay exact. Any old-array
+or verify change blocks the metadata-only export. Legacy, Float32/sample/FK/math, actual contact/motion and full audit
+gates still follow separately; neither the source proposal nor rest read promotes the incremental fixes into live code.
+
+The first normal export stopped at native exit one before opening the generator: its logger was launched from
+`/workspace` and Blender resolved the relative script there, despite the requested subprocess cwd. That failure is
+retained; inherited PWD is only a hypothesis about its cause. A separately reviewed minimal launcher then required
+its own actual Town cwd, recorded cwd/PWD, and used fresh attempt-two logs with unchanged native argv/source.
+The corrected normal command closed zero (root session 31679, PID 111309, 15:00:05–15:00:29 UTC), with 3,480 before
+and 3,478 non-output after pins stable. The unchanged revised `46eb25a0` identity checker closed zero separately
+(session 74141): **12,537 checks, zero blocks**. Completion SHA is
+`ff582c1137802585d0fdeec7862e97936e119b77f7f1976cbb60c0f5160f644b`.
+
+Generated motion `26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0` contains the new reference metadata.
+Removing only that JSON member losslessly restores the entire exact selected `ed4f` JavaScript bytes; all old arrays,
+numbers, comments and key order remain unchanged. Whole verification stays `cca730`; kit stays `15aec`. GLB differs
+only in the two declared garment UUID strings; its full 12,065,420-byte binary chunk remains exact. This is a native
+metadata identity pass, not legacy/reference arithmetic, actual actor/contact, motion-quality or publication approval.
+The normal exporter may import the pending runtime with old input metadata absent; that is not legacy equivalence.
+
+The separate genuine Vy sealed-can player recording now closes control, observe and neutrality comparison at zero
+(root sessions 80717, 20221 and 14319). It uses the actual fictional Shikuwasa soda factory, real full-to-empty portion
+setup and public `drinkBought`, with 90 empty-handed warm plus 720 play updates. Both 810-frame recorded cores are
+byte-identical (`b3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc`), with identical 806 RNG draws and
+202 loaded URLs/order. The passive observer retains 464 events across 34 actual-clock frames in 1.9–2.45 seconds.
+The real tab tears at play frame 100, pockets at 151, and the can naturally detaches at 605, leaving 116 ordinary
+disposed-tail frames. This is the player body/factory path, not resident AI or a whole inventory transaction. Source
+FK remains inactive on its selected `ed4f/7936` base; saved-record causal analysis is the next gate, with no new replay.

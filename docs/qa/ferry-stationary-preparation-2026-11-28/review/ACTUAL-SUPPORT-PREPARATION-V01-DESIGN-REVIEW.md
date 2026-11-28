@@ -1,0 +1,13 @@
+# Actual-support preparation v01: independent source/design review
+
+Read-only review, 2026-11-28. Frozen proposal SHA256 `8bae4cebd8a68227d45485105dc36dcbcdc2a943f0b02f69f7685af217744b87` matches. No imports, implementation, replay or trial. No new physical-design blocker found for preparing ONE external stationary source/conformance candidate; this is not execution or feasibility clearance.
+
+The proposed change addresses the measured cause directly: capture the original actually loaded R frame/material before the next native update, keep it as the real support constraint, and give initially airborne L a declared genuine free trajectory to a fixed floor landing. Feeding these world targets once avoids the old additional native/target blend. R's original small tilt need not be normalized while it is loaded.
+
+The body and native availability discussion is appropriately limited. The existing native forecast's forced full hip reference cannot prove the partial preparation. A new exact ordinary rigid-sole rebase must first match the independent no-sampler actor, followed by conformance of the real loaded-limit/pelvis/supportY/custom-pole solve. Actual native histories remain separate from solved/drawn state. Raw L clearance and reach projection must be zero rather than hidden by the solve.
+
+Straight-leg hinge-basis handling and the cold one-warm-tick limitation are honest: the fixture supplies an actual pose/private state, not fabricated pre-entry derivatives. Do not inherit complete C2 joint claims from a C2 body blend or the earlier relative-FK conformance. Strict final15-degree reserve, original joint/body/contact/scale guards, original R reference and actual L landing remain required.
+
+One narrow lifecycle wording needs to be concrete in source: “immutable for the entire owner” must distinguish the permanently immutable audit reference from the physical R constraint held throughout preparation/terminal hold. A later admitted R-free action can explicitly take over that constraint; the outer ferry owner may outlive preparation. `beginSurfacePreparation` must reject foreign active ownership, and readiness must retain both actual contact matrices until an acknowledged next action/owner consumes them. No callback discard, anchor recapture or implicit reset is acceptable at handoff.
+
+The next gate remains the exact optional source delta, no-hook equivalence, full dependency pins and one bounded stationary predicted-versus-real conformance harness. v06 remains failed and frozen. This proposal neither fixes f37 nor accepts a moving executor, gameplay actor-clock integration, other callers, absolute anatomy/skin or publication.

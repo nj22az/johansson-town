@@ -1,0 +1,28 @@
+{
+  "kind": "Independent arithmetic on the sole saved v07 take; no runtime imports/replay",
+  "inputSha256": {
+    "stationary-report.json": "9e6424665e6736684c567cba13d04d04b569d7b49d8dd7dad917eac0a7d7eeca",
+    "integrity.json": "c5e1fa1f10c03442e24168d78ad758345ece271e8f6d457e124b0a0e67468007"
+  },
+  "exit": 0,
+  "rows": 42,
+  "violations": 0,
+  "nativeHistoriesExactlyEqual": true,
+  "zeroReportedFitReachSolveRepairs": true,
+  "originalLeftGapM": 0.0009102675290881823,
+  "leftLandingTick": 21,
+  "firstReadyTick": 23,
+  "finalActualStoppedFollowups": 21,
+  "metrics": {
+    "originalRMaterialMaximumDriftM": 8.39624512966033e-15,
+    "originalRFrameMaximumElementError": 8.409939411535561e-15,
+    "maximumActualJointStepRad": 0.05672031126805454,
+    "maximumActualHipVelocityStepM": 0.00041593363480074697,
+    "ordinaryHipMaximumComponentErrorM": 1.1102230246251565e-16,
+    "coupledHipMaximumComponentErrorM": 4.551914400963142e-15,
+    "rawTargetActualMatrixMaximumElementError": 8.409939411535561e-15,
+    "minimumRawLGapBeforeLandingM": 3.886924327706209e-06,
+    "minimumActualSoleGapM": -1.1102230246251565e-16
+  },
+  "scope": "Fixed60Hz stationary Thuan/Minato preparation only; no C2 entry, moving action, handoff, visual or production acceptance"
+}

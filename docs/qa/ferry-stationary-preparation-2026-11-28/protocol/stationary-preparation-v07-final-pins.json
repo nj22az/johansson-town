@@ -1,0 +1,11 @@
+{
+  "probe-stationary-contact-preparation-v07.mjs": "192c95fc6ccb9e727ba1594ea0dc71749f068a68051bb5a24ed8e101a2eddbb0",
+  "run-stationary-preparation-v07.py": "86a44ad04761bab4fc5d96808be672a6da6a6233335ae74b7ba47d8a47353e8c",
+  "stationary-preparation-v07-graph.json": "598e22aaa09a72ffe2df5cd943f58936236a11f584e51ac6c06dec8a038c7496",
+  "stationary-preparation-v07-core-pins.json": "867e9bfa01a0c0bbee1d2b77d4ba04a78c5dec682b6fa5628726c72009049a72",
+  "stationary-preparation-v07-guard-audit.json": "b6f035d1b37ac5b73e72549750811292f2f21f50ffe49d77ed9f5a619a57efce",
+  "stationary-preparation-v07-source-provenance.json": "5c576ce11376767ccc7b58dca5472d5c4eb9b2289858c21bd8cf935762bc2c0a",
+  "stationary-preparation-v07-static-import-coverage.json": "981f8acb3d64c777ae8706ae04b59dec90e224e735646e3597a2df1bfa26e784",
+  "STATIONARY-PREPARATION-V07-PROTOCOL.md": "3cbb3e51ac7b2b34a8be18f74054b2fca5a5829d9498614f5edeaebb1e1f55d2",
+  "freeze-stationary-preparation-v07.py": "c94ff909b89ca177da4aa5b5274b79809ba33e47e70e61b11c58f9ed5df7a446"
+}

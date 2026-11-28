@@ -1354,3 +1354,55 @@ explicitlysuperseded by r2's separately labelled observedOwnedHip/reconstructedN
 value; no physical rerun or parameter variant. Root also assigned source-only Vy pocket protocol preparation: actual
 createBoughtCan→createAvatarJohansson(recipeVy).drinkBought public player path, NOT resident heldItemcan(openedfactory).
 No Vy take, r2 activation, fullguard, baseline change, newcreature/opengame or publication. No active render/bake.
+
+### 15:04 UTC · stationary preparation passed; metadata export and genuine Vy neutrality passed
+
+Root finished the frozen v07 source/runner review, confirmed BOTH resident and player APIs forward begin/consume/
+diagnostics, verified all nine final pins, and ran exactly ONE `run-stationary-preparation-v07.py`. Session27503
+CLOSED0, 6.3722s; 42 actual rows/zero violations/finalReadiness true; all313 archived inputs stable, including283
+protected v06 inputs. Root independently rehashed all313 current/before/after inputs with zero mismatch. Original
+R actual material/full-frame drift max8.41e-15m; freeL lands tick21/.35s; genuine ready tick23 after two stopped rows.
+Max actual joint .0567203113rad; actual hip velocity-step .415933635mm. Ordinary private state exact, predicted actual
+hip errors at floating-point precision, no fitted/reach/numerical repair. Peer saved-output audit confirms original
+raw console JSON equals parsed report. No consumption/movement occurred; owner preparing source-only next bridge.
+Cold C2, original f37 swing, turn/retirement, all real callers/manual/other bodies/ports and visuals remain unproved.
+L `exportOriginal.world` is floor-projected diagnostic, NOT original drawn material; independent harness refs remain
+actual and preserve its .910268mm initial gap. Never treat its projected point as a planted L anchor.
+
+Metadata export attempt1 logger53391/PID110764 CLOSED1 before generator open: Blender resolved script/workspace/
+tools/blender/drink-can.py. Actual logger launched/workspace though Popen requestedTown. First failure retained under
+`/workspace/johansson-checks/can-reference-metadata-bake-r2/first-native-failure-closure.json` SHAbb63065f…98aba;
+status1472e239/logcb391150 and original loggerd7d81a50 unchanged. No output created. PWD cause is UNPROVED.
+Root read minimal NEW loggere118311d6fd7379104a536f62e2e433e6f6aff53c49cefc1efa4946cc6e572d6/diff3aae7070…;
+requires actual loggerTowncwd and records cwd/PWD, copied childPWD agrees, same nativeargv/source/checker, fresh2logs.
+Root launched exactTown workdir:31679/PID111309 CLOSED0 15:00:05–15:00:29. Actualcwd=loggerPWD=childPWD=Town;
+3480before/3478nonoutputafter stable. Sole normal browser/export window ended; no additional bake/control.
+
+Root ran unchanged revised46eb postchecker ONCE actualattempt2status:74141 CLOSED0,12537checks/0blocks. Completion
+`metadata-postcheck-r2/completion.json` SHA ff582c1137802585d0fdeec7862e97936e119b77f7f1976cbb60c0f5160f644b.
+M26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0; deleting ONLY referenceFK member bytes restores
+whole exact ed4 JS; verifycca730 exact; kit15aec exact; GLBonly2permittedUUIDstrings differ/BIN12065420bytes exact.
+Blendnew5d8c4918… hash retained, no nativeFCurve/key equivalence claim. Generator/runtime/normalizera80/fdca/898 still
+EXTERNAL; liveproduct/945runtime unchanged. Native export may import fdca/898 with olded4 metadataabsent, not legacy
+equivalence proof. Beer now prepares source-only meaningful legacy/invalid schema/sameFloat32Q independent FK tests;
+no tests/candidate activation/actualcontact/fullaudit accepted yet. No thresholds/baseline change.
+
+Vy player SOURCE package `/tmp/can-vy-sealed-pocket-protocol-r1` revieweda61ab6…34cf77,manifest4e5d733b…e07b,
+recorderadbd325a/diff6dabc1dc/comparator9b191aa4 readroot+peer. Genuine actual createBoughtCan Shikuwasa350ml softdrink
+(.066x.122, originalgrip/rim)→Vy createAvatarJohansson drinkBought with realportion1→0, normaldefaults/RNG7, no forced
+animator/state/tab/caches. Rootcontrol80717 CLOSED0, inspectedactualfactory/lifecycle; thenobserve20221 CLOSED0; only
+thencomparator14319 CLOSED0. Each810frames90warm+720play, exactcoreb3105e2ba4a354b4e3f6d02fce0e614f260a875b61641140da44e100d09237dc,
+806RNG/202URLs/order exact. Actualwindow34frames464events; tabOff100/pocket151/disposal605/116ordinaryno-can tail.
+No publicprivateclock fiction: actualt copied only1.9–2.45; independent repeateddt/publictransitions elsewhere.
+Raw/evaluated203physicalfilegraph oldselecteded4/7936, referenceFKinactive, noinventory/wholeworld/resident claim.
+Root authorized SAVED-DATA causal analysis only, samefixed3stepstroke/officialhand-middle, each3sizeContacts term in
+its actualbasis/perframeparent/manualprop.matrix, no aliasnormalizationbug/replay/variant/render. Vy owner working.
+
+Pending source-only tasks: v07→firstflight installed-contact bridge; referenceFK mathematical/legacy/invalid gates;
+genuineVy savedanalysis. Scoped stationary and metadata QA being preserved; no activeGPU/browser/bake. Main remains
+untouched; no newcreatures/opengame started. Complete authorised work; do not report the whole task finished.
+
+Stationary pass archive `docs/qa/ferry-stationary-preparation-2026-11-28/` is37files/1,129,227bytes. Root readREADME,
+verified36SHA256SUMS entries and compared ALL33 stored/decoded artifacts directly to their original files:zero
+mismatch. Manifest51bbfb5d3c6c50831b2967004b17f1de37bb295bce0433c6f6a7cbbf589d341d. Full313inputtree stays external;
+archive/README state exact reproduction limits and stationary-only acceptance. No new runtime build for docs.

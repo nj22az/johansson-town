@@ -1,0 +1,43 @@
+{
+  "scope": "source-prepared only; no physical run",
+  "pairs": [
+    {
+      "before": "surface-native-turn-forecast-v02-runtime.mjs",
+      "beforeSha256": "1133a73f590fe2b122ae4238db7e70a8bd9a9a8f24ad00087930ea4714f2c5cd",
+      "after": "surface-native-preparation-v07-runtime.mjs",
+      "afterSha256": "f03c21102094c3b131c5964f8c35b9aec9e3a9b592fae97d3b0a9bbb3249addd"
+    },
+    {
+      "before": "surface-foot-material-supported-turn-v05b-runtime.mjs",
+      "beforeSha256": "c09edfedc6419a79be2b024e5ebc9cb46c9f9571b455ee6f98895757dbaaa69d",
+      "after": "surface-foot-material-preparation-v07-runtime.mjs",
+      "afterSha256": "ea87203686e19a07dd3608a21c50c7231025bba5de2a5f8c199134b9208f01f9"
+    },
+    {
+      "before": "animate-supported-turn-v05b-runtime.mjs",
+      "beforeSha256": "eaf26f0b439974b12264b0150c32db93c50f26ea368d865a7ea2c7eaa57f001c",
+      "after": "animate-preparation-v07-runtime.mjs",
+      "afterSha256": "47d631f5b769844042217ac91d2fa02b565630b34da47d1ec7ad882699dcf04a"
+    },
+    {
+      "before": "actors-supported-turn-v05b-runtime.mjs",
+      "beforeSha256": "2a9364a76580c01991c7d5228fbe917e2ace4c0593458aa6a0688492c253b0c3",
+      "after": "actors-preparation-v07-runtime.mjs",
+      "afterSha256": "6ef53fdd13e6fe59272a03608b6ae16443b289839b45614839ede9eb82a8f3f4"
+    },
+    {
+      "before": null,
+      "after": "surface-preparation-transfer-v07-runtime.mjs",
+      "afterSha256": "ca6daeeba092704f52fa36309c20cc61ec1d2da217a90384a106df587e648c40"
+    }
+  ],
+  "appliedDiagnosticAmendment": {
+    "patch": "stationary-preparation-v07-stored-diagnostic.patch",
+    "sha256": "eb9877072febf487d705fd5c9865ddb73bbae8f886a1df552aa93a8934b12b17",
+    "originalCoreArchive": "/workspace/johansson-onsen-clearance/stationary-preparation-v07-core-before-getter",
+    "originalCorePinsSha256": "54fd01bcf891d467168da1b4a0b2c332bf4e43a1124aac996ba457907a9e7a8f",
+    "originalHelperSha256": "92147b29d9326c4f1996aac8ca0bd0a3524ce348eb6f2048e46f632fab021f2c",
+    "newHelperSha256": "ca6daeeba092704f52fa36309c20cc61ec1d2da217a90384a106df587e648c40",
+    "scope": "only passive serialization of already stored uncommitted row; no physics, threshold or timing change"
+  }
+}

@@ -173,3 +173,15 @@ accepted self-distance/native-history rows. A future optional bridge must consum
 exclude passive support carry and preserve ordinary no-hook math. One static straight action cannot accept manual
 interruptions, moving supports, other bodies or the whole ferry. No source implementation or new run came from this
 inventory. The current first-swing failure and stationary preparation gate remain recorded in the continuation.
+
+The new external stationary preparation v07 subsequently passed its single bounded 42-frame diagnostic: root session
+27503, native exit zero in 6.372 seconds, all 313 archived inputs stable including 283 protected older inputs. It
+captures the original loaded R shoe before the next native update and keeps that full frame/material fixed
+(maximum drift 8.41e−15 m). Initially airborne L lands at tick 21/.35 seconds; readiness follows at tick 23 after two
+actual stopped rows. Maximum joint change is .056721 rad under the unchanged .12 limit, and maximum actual hip
+velocity-step is .415934 mm under 4.626292 mm. All original guards and additional ordinary/coupled forecast,
+zero-repair, finite-sole, full-blend 15-degree and actual readiness checks pass. No moving action or consume follows.
+Cold entry C2, the first moving swing, turn/retirement, real fixed-tick caller integration, other bodies/ports and
+visual acceptance remain unproved. The initially free L diagnostic's projected support point is not its original
+drawn material point; the harness independently preserves and checks the latter. Full saved outputs remain under
+`/workspace/johansson-onsen-clearance/stationary-preparation-v07-run-01/`.

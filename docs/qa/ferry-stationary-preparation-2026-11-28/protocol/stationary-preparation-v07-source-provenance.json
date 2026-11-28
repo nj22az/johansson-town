@@ -1,0 +1,9 @@
+{
+  "entry": "/workspace/johansson-onsen-clearance/probe-stationary-contact-preparation-v07.mjs",
+  "sourceFunctionsCopiedVerbatimFrom": "/workspace/johansson-onsen-clearance/probe-real-shore-entry-prefix-supported-v04.mjs",
+  "sourcePrefixSha256": "cfcb6045f5442bcd6610e32c799f3704fd0c10dbbc3b385af8dcc8888f025e12",
+  "sourcePrefixCharacters": 6334,
+  "entrySha256": "192c95fc6ccb9e727ba1594ea0dc71749f068a68051bb5a24ed8e101a2eddbb0",
+  "scope": "NEW external supported-preparation candidate; no physical execution",
+  "corePinsSha256": "867e9bfa01a0c0bbee1d2b77d4ba04a78c5dec682b6fa5628726c72009049a72"
+}

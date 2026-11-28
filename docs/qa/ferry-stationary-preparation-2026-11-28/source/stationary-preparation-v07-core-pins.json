@@ -1,0 +1,9 @@
+{
+  "surface-native-preparation-v07-runtime.mjs": "f03c21102094c3b131c5964f8c35b9aec9e3a9b592fae97d3b0a9bbb3249addd",
+  "surface-foot-material-preparation-v07-runtime.mjs": "ea87203686e19a07dd3608a21c50c7231025bba5de2a5f8c199134b9208f01f9",
+  "animate-preparation-v07-runtime.mjs": "47d631f5b769844042217ac91d2fa02b565630b34da47d1ec7ad882699dcf04a",
+  "actors-preparation-v07-runtime.mjs": "6ef53fdd13e6fe59272a03608b6ae16443b289839b45614839ede9eb82a8f3f4",
+  "surface-preparation-transfer-v07-runtime.mjs": "ca6daeeba092704f52fa36309c20cc61ec1d2da217a90384a106df587e648c40",
+  "stationary-preparation-v07-core.patch": "2c868102a933c75ee6b2cd8293557501858b6881cbcf859058e6688432125115",
+  "stationary-preparation-v07-core-provenance.json": "60519a154f3183529dc15271a9f740088381907b1b24fecfc7b27a01daa312c9"
+}

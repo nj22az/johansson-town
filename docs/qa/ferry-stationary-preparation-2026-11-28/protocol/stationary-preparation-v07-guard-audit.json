@@ -1,0 +1,27 @@
+{
+  "scope": "NEW stationary preparation conformance; preserves the10 selected original guard formulas, not all moving prefix assertions",
+  "originalDriverSha256": "c0e00ef6378dc8115482a96c2e13d29560a57544a491df3c9c8e34a786319c4d",
+  "entrySha256": "192c95fc6ccb9e727ba1594ea0dc71749f068a68051bb5a24ed8e101a2eddbb0",
+  "selectedOriginalGuardCalls": [
+    "assert.ok(dv<=limit+1e-5,'unchanged world-hip velocity-step bound frame'+frame+' '+dv+' '+JSON.stringify(body.surfaceContact)+' previous '+JSON.stringify(lastContact))",
+    "assert.ok(gap.L>=-1e-4&&gap.R>=-1e-4,'actual skinned shoe/solid contact frame'+frame+' '+JSON.stringify(gap))",
+    "assert.ok(Math.min(gap.L,gap.R)<.004,'actual supporting shoe frame'+frame+' '+JSON.stringify(gap))",
+    "assert.ok(up.distanceTo(new THREE.Vector3(0,1,0))<1e-12,'capsule stays upright')",
+    "assert.ok(Math.abs(l-lengthsAtRest[side][i])<1e-8,'unchanged anatomical length')",
+    "assert.ok(upper.angleTo(lower)<Math.PI*.85,'anatomical knee')",
+    "assert.ok(bend.dot(fwd)>=-1e-7,'knee forward frame'+frame)",
+    "assert.ok(rad<.3,'no flip')",
+    "assert.ok(rad<=.12,'unchanged quiet .12 bound '+b.name+' frame'+frame+' rad'+rad+' '+JSON.stringify(diagnostic)+' previous '+JSON.stringify(lastContact))",
+    "assert.deepEqual(b.scale.toArray(),[1,1,1],'no bone stretch')"
+  ],
+  "missingOrChanged": [],
+  "additionalReadinessConditions": [
+    "original pre-update R complete frame/material",
+    "real free L finite landing with two actual stopped followups",
+    "independent ordinary absolute/private and coupled body conformance",
+    "raw declared target family applied once; zero fit/reach/solve repair",
+    "actual full-blend15-degree reserve",
+    "explicit original cold history/C2 limit"
+  ],
+  "passive": "guard formulas are unchanged; failures accumulate with firstsnapshot and all bounded rows, finalassertfails. This doesnot replace or weaken originalprefix."
+}

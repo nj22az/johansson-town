@@ -1,0 +1,19 @@
+{
+  "entry": "/workspace/johansson-onsen-clearance/probe-stationary-contact-preparation-v07.mjs",
+  "conservativeRegexStaticModules": 238,
+  "unresolved": [],
+  "queryImports": [
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/src/people/room-walk.js",
+      "specifier": "./navmesh.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js"
+    },
+    {
+      "from": "/workspace/nj22az.github.io/johansson-town/src/people/navmesh.js",
+      "specifier": "../world/layout.js?snappy=1",
+      "physical": "/workspace/nj22az.github.io/johansson-town/src/world/layout.js"
+    }
+  ],
+  "graphPhysicalInputs": 250,
+  "literalDynamicTargets": "Existing v06 graph superset is retained; literal import() targets are also traversed"
+}
