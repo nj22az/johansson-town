@@ -50,10 +50,11 @@ for(const spec of specs){
  sheet.getRange('A2').values=[[spec.title]];sheet.getRange('A2').format.font={name:'Arial',size:16,bold:true,color:'#29342F'};sheet.getRange('A2').format.rowHeight=30;
  sheet.getRange('A3').values=[['Johansson Town. Fictional records for 14 September 1988.']];sheet.getRange('A3').format.font={name:'Arial',size:11,italic:true,color:'#66706A'};
  sheet.getRange(`A4:${last}4`).format.borders={bottom:{style:'thin',color:'#A1A999'}};
- for(const [labelCell,label,valueCell,value] of spec.summaries){sheet.getRange(labelCell).values=[[label]];sheet.getRange(labelCell).format.font={name:'Arial',size:11,color:'#66706A'};sheet.getRange(valueCell)[typeof value==='string'?'formulas':'values']=[[value]];sheet.getRange(valueCell).format.font={name:'Arial',size:16,bold:true,color:'#29342F'};sheet.getRange(valueCell).setNumberFormat(value instanceof Date?'d mmm yyyy':label.includes('hours')?'0.00':'#,##0');}
+ // Store dates as native Excel serial numbers, so cached cells and formula inputs remain portable across exporters.
+ for(const [labelCell,label,valueCell,value] of spec.summaries){sheet.getRange(labelCell).values=[[label]];sheet.getRange(labelCell).format.font={name:'Arial',size:11,color:'#66706A'};sheet.getRange(valueCell)[typeof value==='string'?'formulas':'values']=[[serial(value)]];sheet.getRange(valueCell).format.font={name:'Arial',size:16,bold:true,color:'#29342F'};sheet.getRange(valueCell).setNumberFormat(value instanceof Date?'d mmm yyyy':label.includes('hours')?'0.00':'#,##0');}
  sheet.getRange('A8').values=[['Blue cells are editable. '+(spec.id==='berth-register'?'Use full dates and times. Stay hours calculate automatically.':spec.id==='warehouse-stock'?'Enter 0 for no stock. On hand and reorder quantities calculate automatically.':'Enter 0 for no hours. Add a closed date only when the job is finished.')]];sheet.getRange('A8').format.font={name:'Arial',size:11,italic:true,color:'#66706A'};
  sheet.getRange(`A9:${last}9`).values=[spec.columns.map(c=>c.label)];
- sheet.getRange(`A10:${last}${9+spec.rows.length}`).values=spec.rows;
+ sheet.getRange(`A10:${last}${9+spec.rows.length}`).values=spec.rows.map(row=>row.map(serial));
  for(let r=10;r<=29;r++)for(const [col,formula] of Object.entries(spec.formulas(r)))sheet.getRange(`${col}${r}`).formulas=[[formula]];
  const table=sheet.tables.add(`A9:${last}29`,true,spec.id.replaceAll('-','_'));table.showFilterButton=true;
  sheet.getRange(`A9:${last}9`).format={fill:'#42584E',font:{name:'Arial',size:11,bold:true,color:'#FFFFFF'},horizontalAlignment:'center',rowHeight:30,borders:{insideVertical:{style:'thin',color:'#FFFFFF'}}};

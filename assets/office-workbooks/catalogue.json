@@ -8,8 +8,8 @@
       "sheet": "Berth register",
       "description": "Vessel calls, berth assignments and scheduled time alongside.",
       "file": "berth-register.xlsx",
-      "bytes": 6648,
-      "sha256": "8b4990832584d959ef8f5d6cc602b3d3214fdcfacd4d9d2c1111b8cc7b9558b9",
+      "bytes": 6667,
+      "sha256": "caee5f5a5897fc07811d1573e98bc95051b03a735b851761b852b97175f45b64",
       "columns": [
         {
           "label": "Call ID",
@@ -200,8 +200,8 @@
       "sheet": "Stock ledger",
       "description": "Receipts, issues, stock on hand and reorder quantities.",
       "file": "warehouse-stock.xlsx",
-      "bytes": 7125,
-      "sha256": "c1d8cd868459e23f9b863fd345c3a36ff194145e29b9179dee53498c67631fc8",
+      "bytes": 7142,
+      "sha256": "c27cbbf5e7c08a9cde1e04e5b3ce473e7e7008523c167e37cbb2fcd71470904a",
       "columns": [
         {
           "label": "Stock code",
@@ -409,8 +409,8 @@
       "sheet": "Service log",
       "description": "Equipment jobs, assigned staff, due dates and remaining work.",
       "file": "service-work-log.xlsx",
-      "bytes": 7298,
-      "sha256": "fc7ca5c329aff309648879af37128600ed33d76b494e496b199a721ff58196ed",
+      "bytes": 7310,
+      "sha256": "21b9fa9526df8a88fbb8ed508b6be085768745873d184381e91d9982dabf4f0e",
       "columns": [
         {
           "label": "Job ID",
@@ -480,7 +480,7 @@
           "SV-002",
           "Harbour launch",
           "Check instrument panel",
-          "Kenji",
+          "Chin",
           32400,
           4,
           2.5,
@@ -504,7 +504,7 @@
           "SV-004",
           "Warehouse trolley",
           "Replace wheel bearing",
-          "Kenji",
+          "Chin",
           32402,
           3,
           0,
@@ -528,7 +528,7 @@
           "SV-006",
           "Quay hand pump",
           "Inspect seals",
-          "Kenji",
+          "Chin",
           32403,
           2.5,
           0,
