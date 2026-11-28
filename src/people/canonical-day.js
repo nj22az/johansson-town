@@ -20,6 +20,7 @@ import {kitahamaShopOnDuty,kitahamaShopOpen,DOOR_POINT as KITAHAMA_SHOP_DOOR} fr
 import {YUNTAKU} from '../commerce/higa-liquor.js';
 import {KISSA,KISSA_KEEPER,kissaVisitAt} from '../commerce/kissa-higa.js';
 import {EAST_QUAY} from '../world/okinawa/layout.js';
+import {WAREHOUSE_FITTINGS} from '../world/warehouse-layout.js';
 
 const HOME_TARGETS=new Map();
 const activeTarget=name=>{if(!HOME_TARGETS.has(name))HOME_TARGETS.set(name,activeResidentHome(name)?.target);return HOME_TARGETS.get(name);};
@@ -28,7 +29,7 @@ const minute=t=>{const [h,m]=t.split(':').map(Number);return h*60+m;};
 // a metre out in the lane. The old spot, [31, -41], is where the fish market's drinks machine has stood since the owner
 // moved it there (21 October 2026, quarters.js AUCTION_VENDING), so Kōji was sent into the machine.
 const ICE_DOOR=Object.freeze([EAST_QUAY.ice.minX-1,EAST_QUAY.ice.minZ+2.7]);
-const points={izakaya:IZAKAYA_DOOR,sakura:MARKET_THRESHOLD,market:MARKET_THRESHOLD,warehouse:[-9.7,-41.4],
+const points={izakaya:IZAKAYA_DOOR,sakura:MARKET_THRESHOLD,market:MARKET_THRESHOLD,warehouse:WAREHOUSE_FITTINGS.loading,
  school:[SCHOOL.genkan.x,SCHOOL.building.minZ-1.4],park:HARBOUR_PARK_STUDY[0],onsen:ONSEN_DOOR,
  port:[8,-38],ferry:[8,-38],office:[8,-38],koban:[5.05,20.3],
  'sato-ramen':RAMEN_DOOR,books:TOWN_DESTINATIONS.books,workshop:TOWN_DESTINATIONS.workshop,

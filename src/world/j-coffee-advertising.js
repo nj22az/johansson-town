@@ -1,11 +1,12 @@
 import * as THREE from '../../vendor/three.module.js';
 import {assetURL} from '../assets.js';
+import {WAREHOUSE} from './warehouse-layout.js';
 
 // Minato Drinks reaches the quay crews here, opposite the ferry apron. The
 // warehouse's blank south end carries the campaign; its working frontage stays clear.
 export const J_COFFEE_BANNER=Object.freeze({
  file:'graphics/advertising/j-coffee-island-banner.webp',
- width:5.1,height:1.7,position:Object.freeze([-13.6,2.65,-45.58]),yaw:Math.PI,
+ width:5.1,height:1.7,position:Object.freeze([WAREHOUSE.x,2.65,WAREHOUSE.z-WAREHOUSE.halfDepth-.08]),yaw:Math.PI,
 });
 let material;
 function bannerMaterial(){

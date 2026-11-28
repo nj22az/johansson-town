@@ -150,6 +150,7 @@ sakura-restroom.test.mjs
 rugged-head.test.mjs
 # The Harbour Warehouse inside: the bay, the walked mezzanine and stair, its stock and its surfaces.
 warehouse-port.test.mjs
+warehouse.test.mjs
 # The modular body kit, sculpted in Blender: limbs, torso lines, the foot and the shoes that are worn on it.
 body-kit.test.mjs
 # Vy and Tetsuo: heads sculpted in Blender, rigged, every expression.

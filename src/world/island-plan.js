@@ -1,6 +1,7 @@
 import {SHOPPING_LANE_ROUTES} from './shopping-lane-plan.js';
 import {routeFinder} from './plan-index.js';
 import {GARDEN,GARDEN_PATHS} from './garden-layout.js';
+import {WAREHOUSE_NORTH_WALK} from './warehouse-layout.js';
 
 /** Compact urban island. Archived rural modules are not part of the active world. */
 export const ISLAND=Object.freeze({name:'Johansson Island',mountain:{name:'Mount Aoba',x:66,z:198,height:14,radiusX:30,radiusZ:28},pond:{...GARDEN.pond,radius:GARDEN.pond.rx},village:{name:'Hoshizaki Fishing Village',x:132,z:190},lighthouse:{x:-54,z:204},viewpoint:{x:40,z:158}});
@@ -19,7 +20,9 @@ export const COAST_ROAD=[];
 /** Continuous pedestrian circuit; its harbour section uses the existing quay and seawall walk. */
 export const COAST_WALK=[
  [46.5,57],[46.5,76.5],[7.5,76.5],[7.5,92],[-23.5,92],[-23.5,75],[-37,75],[-37,57],[-36.5,48],[-36.7,30],[-36.7,15],[-36.7,-21.5],
- [-36.7,-27.5],[-24.5,-27.5],[-24.5,-38.5],[-19,-38.5],[-18.5,-35.85],[-8.5,-35.85],[-8.5,-36.5],
+ // Turn inland before the moved warehouse: the 2.4 m coastal walk shares the
+ // north return with Sakura, rather than cutting through the shed's corner.
+ [-36.7,-27.5],[-24.5,-27.5],[-24.5,-38.5],[-21.6,-38.5],[-21.6,WAREHOUSE_NORTH_WALK],[-8.5,WAREHOUSE_NORTH_WALK],[-8.5,-36.5],
  [0,-36.5],[20,-36.5],[20,-27],[31.8,-27],[31.8,-10],[43.6,-10],[43.6,40],
  [43.3,52],[43.3,57],[46.5,57],
 ];

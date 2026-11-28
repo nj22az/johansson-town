@@ -3,27 +3,16 @@ import {createKit,GRID,trs} from './okinawa/kit.js';
 import {buildShopDoor} from './shop-door.js';
 import {buildJCoffeeBanner} from './j-coffee-advertising.js';
 import {createLampGlow} from './light-pools.js';
+import {WAREHOUSE,WAREHOUSE_PLACE,WAREHOUSE_FITTINGS as FITTINGS,WAREHOUSE_PLOT,WAREHOUSE_DOOR_SOLID} from './warehouse-layout.js';
+export {WAREHOUSE,WAREHOUSE_PLACE} from './warehouse-layout.js';
 
-// Replaces the western fishing-gear shed. Source frontage is -Z; rotate it
-// towards the main street (+X), with its roof clear of the west service lane.
-// Its quay (south) end stood at z -47.9, over the west edge of the ferry's ramp landing (x -10.95, z -50 to -45.6); in
-// 2026-10 it was shortened by 2.5 m at that end (the creator: "the ramp shouldn't poke under the warehouse"), its
-// street end, doors and signs where they were. `halfDepth` is half its length along the quay's road (z).
-export const WAREHOUSE=Object.freeze({x:-13.6,z:-41.4,halfDepth:4.1,scale:.55,yaw:-Math.PI/2,groundY:.095,sourceMinY:-.022709667682647705});
-export const WAREHOUSE_PLACE=Object.freeze({
- id:'warehouse',title:'Harbour Warehouse',jp:"港倉庫",sub:'WESTERN QUAY',
- x:WAREHOUSE.x,z:WAREHOUSE.z,color:0x9a9588,accent:'#314d51',
- line:'Fishing gear, ice and quay stores · open at all hours.',
- door:Object.freeze([-8.6,0,-38.65]),exitPosition:Object.freeze([-8.6,0,-38.65]),entryFacing:Math.PI/2,
- directions:'Walk past Sakura Konbini towards the water. At the end of the main street, look left for the blue tin shed marked HARBOUR WAREHOUSE.',
-});
 export function warehouseColliders(){
  // Stable before and after streaming. Leave the main street, quay approach
  // and western service lane clear. The old imported loose props are gone;
  // their invisible colliders must not remain in front of the new kit shell.
- return [
-  {x:-13.64,z:WAREHOUSE.z,w:6.14,d:WAREHOUSE.halfDepth*2+.01,height:5.9},
- ].map(c=>({...c,warehouse:true}));
+ return [{...WAREHOUSE_PLOT,height:5.9},WAREHOUSE_DOOR_SOLID].map(p=>({
+  x:(p.minX+p.maxX)/2,z:(p.minZ+p.maxZ)/2,w:p.maxX-p.minX,d:p.maxZ-p.minZ,height:p.height,warehouse:true,
+ }));
 }
 /**
  * The warehouse itself, from the kit: a corrugated-tin shed on a block plinth, its
@@ -35,7 +24,7 @@ export function warehouseColliders(){
 export function buildWarehouseShell({shadows=false}={}){
  const holder=new THREE.Group();holder.name='Harbour Warehouse kit exterior';
  const kit=createKit({shadows});
- const cx=WAREHOUSE.x,cz=WAREHOUSE.z,hw=3.07,hd=WAREHOUSE.halfDepth,front=cx+hw,back=cx-hw,eave=4.2,rise=1.5;
+ const cx=WAREHOUSE.x,cz=WAREHOUSE.z,hw=WAREHOUSE.halfWidth,hd=WAREHOUSE.halfDepth,front=cx+hw,back=cx-hw,eave=4.2,rise=1.5;
  const tin=0x86a0aa,tinDark=0x6f8893,block=0xb9b5a8,rust=0x9a5a3a,trim=0x314d51,steel=0x8e979a;
  kit.block(back,front,0,1.0,cz-hd,cz+hd,block);
  kit.block(back+.06,front-.06,1.0,eave,cz-hd+.06,cz+hd-.06,tin);
@@ -48,8 +37,8 @@ export function buildWarehouseShell({shadows=false}={}){
  for(let z=cz-hd;z<=cz+hd;z+=.9)for(const s of [-1,1])kit.rod([cx,eave+rise+.02,z],[cx+s*(hw+.3),eave-.1,z],.025,tinDark);
  kit.box(.2,.12,hd*2+.4,cx,eave+rise+.04,cz,trim);
  // The roller shutter for the forklift, its box, and a person door's frame.
- // The shutter stays where it was before the quay end was shortened (z -43), its lamp 2.3 m north of it.
- const sz=-43;
+ // Its lamp stays 2.3 m north of the shutter as the complete frontage moves.
+ const sz=FITTINGS.shutterZ;
  kit.box(.06,3.3,3.64,front+.04,1.65,sz,0xa9b2b4,{finish:'metal'});
  for(let y=.15;y<3.3;y+=.12)kit.box(.02,.02,3.6,front+.08,y,sz,0x8e9699,{finish:'metal'});
  kit.box(.4,.4,3.9,front+.2,3.5,sz,0x8e9699,{finish:'metal'});
@@ -68,7 +57,7 @@ export function buildWarehouseShell({shadows=false}={}){
 
 function addStreetDoor(group){
  const {group:door}=buildShopDoor(group,{name:'warehouse-street-door',width:1.05,glass:false});
- door.position.set(-10.48,0,WAREHOUSE_PLACE.door[2]);door.rotation.y=Math.PI/2;return door;
+ door.position.set(...FITTINGS.streetDoor);door.rotation.y=Math.PI/2;return door;
 }
 
 export function buildWarehouse(world,options={}){
@@ -84,8 +73,8 @@ export function buildWarehouse(world,options={}){
  // The wall lamp's pool on the quay in front of the shutter and its halo (light-pools.js); harbour.js fades them.
  const lamp=shell.userData.lamp,glow=createLampGlow(group,[{head:lamp,ground:{x:lamp.x+1.1,y:0,z:lamp.z},radius:2.6,size:1.3}]);
  addStreetDoor(group);
- options.label?.('入口','ENTRANCE',[-10.12,2.85,WAREHOUSE_PLACE.door[2]],1.05,.38,Math.PI/2);
- const marker=new THREE.Object3D();marker.name='warehouse-entrance';marker.position.set(-9.45,1.25,WAREHOUSE_PLACE.door[2]);group.add(marker);
+ options.label?.('入口','ENTRANCE',FITTINGS.entranceLabel,1.05,.38,Math.PI/2);
+ const marker=new THREE.Object3D();marker.name='warehouse-entrance';marker.position.set(...FITTINGS.entranceMarker);group.add(marker);
  options.register?.(marker,'Enter Harbour Warehouse',()=>options.enter?.(WAREHOUSE_PLACE));
  // Built in code, so it is ready from the first frame; load() stays for the detail stream.
  const state={group,place:WAREHOUSE_PLACE,glow,loaded:true,status:'ready',load(){return Promise.resolve(true);}};

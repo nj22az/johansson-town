@@ -1,11 +1,12 @@
 import * as THREE from '../../../vendor/three.module.js';
-import {paint,trs} from './kit.js';
+import {createKit,paint,trs} from './kit.js';
 import {GROUND_LAYER} from '../ground-layers.js';
 import {fascia,iceMural,enamel,catchFlag,poster,vertical,clothBanner} from './signs.js';
 import {potPlant,OKINAWA_COLOURS as C} from './houses.js';
 import {buoys,bicycle} from './props.js';
 import {VENDING_MACHINE} from '../vending.js';
 import {sakuraOpenAt as rotaOpenAt,SAKURA_HOURS_TEXT,SAKURA_DAYS_TEXT} from '../../commerce/sakura-rota.js';
+import {WAREHOUSE,WAREHOUSE_FITTINGS} from '../warehouse-layout.js';
 
 /**
  * The buildings that were here before the quarters went up, brought up to the street
@@ -23,7 +24,7 @@ import {sakuraOpenAt as rotaOpenAt,SAKURA_HOURS_TEXT,SAKURA_DAYS_TEXT} from '../
 export function dressOldTown(kit,solid,{inspect,anchor,onAction,vending,group}){
  dressSakura(kit,solid,{inspect});
  const shutter=sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group});
- dressWarehouse(kit,solid,{inspect});
+ dressWarehouse(kit,solid,{inspect,group});
  dressOffice(kit,solid,{inspect});
  dressBookshop(kit,solid,{inspect});
  return {shutter};
@@ -382,11 +383,29 @@ function sakuraServiceStrip(kit){
  R.weeds.forEach(([x,z],i)=>{for(let k=0;k<3;k++){const a=k*2.1+i;kit.cyl(0,.028,.15+.04*((i+k)%2),x+Math.cos(a)*.04,R.top+.07,z+Math.sin(a)*.04,k%2?0x6f8c4f:0x7f9a5a,{segments:4,rx:Math.sin(a)*.3,rz:Math.cos(a)*.3});}});
 }
 
-function dressWarehouse(kit,solid,{inspect}){
+function dressWarehouse(kit,solid,{inspect,group}){
  // Its name on the street wall, big enough to read from the top of Main Street.
- const x=-10.52;
- kit.sign(fascia({jp:"Port warehouse",en:'Minato harbour warehouse · stores & ice',bg:'#e9e4d6',accent:'#314d51',ink:'#1f3336'}),3.8,.9,x+.5,4.55,-43.1,{ry:Math.PI/2,depth:.06,name:'warehouse sign'});
- kit.sign(enamel({jp:"Fisheries cooperative",en:'fisheries co-op',bg:'#1f5f94',ink:'#f4f0e4'}),.6,.9,x+.04,2,-40.2,{ry:Math.PI/2,depth:.02,name:'enamel sign'});
+ kit.sign(fascia({jp:"Port warehouse",en:'Minato harbour warehouse · stores & ice',bg:'#e9e4d6',accent:'#314d51',ink:'#1f3336'}),3.8,.9,...WAREHOUSE_FITTINGS.fasciaSign,{ry:Math.PI/2,depth:.06,name:'warehouse sign'});
+ kit.sign(enamel({jp:"Fisheries cooperative",en:'fisheries co-op',bg:'#1f5f94',ink:'#f4f0e4'}),.6,.9,...WAREHOUSE_FITTINGS.cooperativeSign,{ry:Math.PI/2,depth:.02,name:'warehouse co-op sign'});
+ // The projecting fascia has real steel brackets, above the shutter canopy:
+ // wall plates bear on two corrugations, arms butt into uprights, and the
+ // uprights' east faces meet the sign's rear face (JSY-STD-403, rules 2/4).
+ const front=WAREHOUSE.x+WAREHOUSE.halfWidth,steel=0x65747a;
+ const supports=new THREE.Group();supports.name='warehouse fascia supports';group.add(supports);
+ const brackets=createKit();
+ for(const z of WAREHOUSE_FITTINGS.fasciaSupportZ){
+  brackets.box(.04,.25,.14,front+.05,4.04,z,steel,{finish:'metal'});
+  brackets.box(.36,.05,.08,front+.25,4.06,z,steel,{finish:'metal'});
+  brackets.box(.05,.79,.08,front+.455,4.455,z,steel,{finish:'metal'});
+  brackets.rod([front+.07,3.98,z],[front+.43,4.38,z],.018,steel,{finish:'metal'});
+ }
+ brackets.finish(supports,'warehouse fascia supports');
+ // Four short studs carry the enamel off the corrugated wall. Its back stays
+ // 10 mm outside the rib tops; each stud reaches the tin and the sign's back.
+ const mounts=new THREE.Group();mounts.name='warehouse co-op sign mounts';group.add(mounts);
+ const studs=createKit(),[,cy,cz]=WAREHOUSE_FITTINGS.cooperativeSign;
+ for(const dy of [-.34,.34])for(const dz of [-.21,.21])studs.rod([front-.06,cy+dy,cz+dz],[front+.04,cy+dy,cz+dz],.012,steel,{finish:'metal'});
+ studs.finish(mounts,'warehouse co-op sign mounts');
  // (The floats in a net that hung here, over the ferry's apron, are gone: the creator, 2026-10-11, cleared the
  // ramp head of everything in the way.)
 

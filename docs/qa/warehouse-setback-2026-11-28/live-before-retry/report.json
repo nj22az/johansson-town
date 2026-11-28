@@ -1,0 +1,326 @@
+{
+  "runId": "warehouse-setback-2026-11-28T05-38-28-471Z",
+  "startedAt": "2026-11-28T05:38:28.472Z",
+  "scope": "Static actual-World warehouse/ramp clearance review",
+  "limits": "Published old placement compared with unpublished current source. Explicitly posed ferry and cameras; no unpaused motion or physical-device performance claim.",
+  "sourceIdentity": {
+    "mode": "source-modules",
+    "currentSourceSha256": "f2fa5aae7b9cf8e419c96cecfa4aeec142841fe84858e0936bed3b3dbb010a00",
+    "files": {
+      "index.html": "4d591185f4e91c1d04a10948de55a90ed2f0313c9fcd7bef38ffb13bda05f24b",
+      "vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "src/game.js": "949a901e5697e3731965a8a56714c8d5c4cc2e9d762f400dfcddfbaf6d19f339",
+      "src/island/play.js": "a5e35c74cc809e0793bb7c2091f80d398c207274708c0956e3a8257fce4fe810",
+      "src/island/ferry-player-walk.js": "86ba890068e23ecfc86768b3f64894bbc69552db3ae9a5630b605a438b2273aa",
+      "src/people/schedules.js": "fdbd2518e16a1c485399d0ed548c462bf7b5fef45e84bbb9fd035760ec990c34",
+      "src/people/residents.js": "44dcb4694bd075766457db09f35b4a2bcdf8d37679a7847ad54dc4a28af1763d",
+      "src/people/social.js": "5c637faebcde1cb01af0ccdf8c9cc899578c1dd5571cb58a6a6b5d5b45fe5bab",
+      "src/people/ferry-crew-aboard.js": "ef1ae1ff5d78a80a27b3a036a7ec4c07f01f159b4aa29f6c3487fd6f9baa15dd",
+      "src/people/master-commute.js": "9e4d31ebd5a6159d02ad8dbc07f9ed10e16742fd82ddc8cce83b0253daeb2c94",
+      "src/people/ferry-crew-walk.js": "ec0a75fa3ae09dbae2d1ba3526be543ccdf8673ab0a0aed22eebc17782038357",
+      "src/people/heading-turn.js": "6469a55107615e5580686f8da64a699e9b95b67fb18f34e15337632be3e641c7",
+      "src/people/neighbours.js": "282bde7c7a83d3fc272868ef68672ac64ce8cf43583078872cc776cad046a14f",
+      "src/people/ferry-gangway.js": "c6adebf94937c84c3e07d509f857481ef184711f3dfa216851c0e452a9b3d928",
+      "src/world/ferry.js": "1a06c0743d10cd5f2143c79039efbd4ae496a66775bc7c200e0c11c1eae983d3",
+      "src/world/ferry-model.js": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "src/world/ferry-interior.js": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "src/world/ferry-walk.js": "db369f5afce291711dc891171d2f752d667b5bad54f3e78b4618e501340025e9",
+      "src/world/ferry-ground-sample.js": "cebf5bb0a4ae686e3e1521dbecc12efb1ec5f456a797e5d5f69d488606a156f6",
+      "src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "src/avatars/animate.js": "6523f2b5645b05fb72811238bb028ebdf8d8e9e14deda881cc847c8eb27bbec2",
+      "src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "src/avatars/foot-ground.js": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "src/avatars/surface-foot-ground.js": "d99ae9c68b7f9e8074a60babedf0f9ed4e3e56bc164764dc3e47dc8e68e36974",
+      "src/render/kikkou-ids.js": "22d6a11a9abb2d7ab1389e345290a91940a6f63deaaf86f86dd37db559a100d8",
+      "tools/ferry-look-support.mjs": "24b3e61ad812c622ea7bbb4879ec1e527e81a163008164a8f72ca35174470397",
+      "tools/ferry-crew-look.mjs": "3d174676e470dfeb5e7b9bfcd7a138b36d12b96b9b3a028a6209e099ad103a62",
+      "tools/ferry-passenger-look.mjs": "ba9d5064cce290a28825d710e0caf91eedc830317470d3be058b12aef85d597a"
+    },
+    "runtime": null,
+    "sha256": "5999f2bce918ee248fb11566b71ef47811a442dfb7ff7a36b8ac0a4934d1f4c2",
+    "coverage": "Canonical authored JS source hash, explicit capture/entry/vendor files, and active runtime graph when requested; external model/texture assets are not exhaustively hashed."
+  },
+  "cases": [
+    {
+      "id": "live-before",
+      "url": "https://nj22az.github.io/johansson-town/",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "expectedBoot": "boot-B9lT_gMf.js",
+      "errors": [],
+      "requests": [],
+      "shots": [
+        {
+          "file": "overview.png",
+          "camera": {
+            "pos": [
+              -3,
+              12,
+              -55
+            ],
+            "at": [
+              -13.2,
+              1.8,
+              -42
+            ]
+          },
+          "lens": {
+            "position": [
+              -3,
+              12,
+              -55
+            ],
+            "rotation": [
+              -0.5530335526180427,
+              2.4763032257592577,
+              6.52354775156077e-17
+            ],
+            "quaternion": [
+              -0.08914857809339805,
+              0.909276662701381,
+              0.2580407520322086,
+              0.3141392238820497
+            ],
+            "distance": 3.1,
+            "ceiling": null,
+            "blocked": false
+          },
+          "rendererCounters": {
+            "programs": 148,
+            "calls": 18220,
+            "triangles": 18570042,
+            "geometries": 1134,
+            "textures": 225,
+            "releasedCanvases": 273
+          },
+          "counterLimit": "Raw audit counters may accumulate; not per-frame draw budgets."
+        },
+        {
+          "file": "ramp-level.png",
+          "camera": {
+            "pos": [
+              -7.7,
+              2.1,
+              -49
+            ],
+            "at": [
+              -13.5,
+              1.4,
+              -40.7
+            ]
+          },
+          "lens": {
+            "position": [
+              -7.7,
+              2.1,
+              -49
+            ],
+            "rotation": [
+              -0.06902114282780886,
+              2.5316757505127256,
+              -3.477727468378196e-18
+            ],
+            "quaternion": [
+              -0.010359864691557323,
+              0.9532914713046367,
+              0.032911700156739665,
+              0.30007476390760784
+            ],
+            "distance": 3.1,
+            "ceiling": null,
+            "blocked": false
+          },
+          "rendererCounters": {
+            "programs": 172,
+            "calls": 20345,
+            "triangles": 21057981,
+            "geometries": 1313,
+            "textures": 278,
+            "releasedCanvases": 277
+          },
+          "counterLimit": "Raw audit counters may accumulate; not per-frame draw budgets."
+        },
+        {
+          "file": "apron.png",
+          "camera": {
+            "pos": [
+              -2,
+              5.8,
+              -43.2
+            ],
+            "at": [
+              -13,
+              1.2,
+              -43
+            ]
+          },
+          "lens": {
+            "position": [
+              -2,
+              5.8,
+              -43.2
+            ],
+            "rotation": [
+              -0.3960226221427587,
+              1.5889761418678754,
+              -3.008399994212421e-17
+            ],
+            "quaternion": [
+              -0.13783181605750192,
+              0.6995629353909018,
+              0.1403606293125773,
+              0.6869592299755011
+            ],
+            "distance": 3.1,
+            "ceiling": null,
+            "blocked": false
+          },
+          "rendererCounters": {
+            "programs": 172,
+            "calls": 21570,
+            "triangles": 23015697,
+            "geometries": 1313,
+            "textures": 284,
+            "releasedCanvases": 277
+          },
+          "counterLimit": "Raw audit counters may accumulate; not per-frame draw budgets."
+        }
+      ],
+      "setup": {
+        "minutes": 500,
+        "ink": true,
+        "footing": {
+          "min": [
+            -16.800000047683717,
+            -0.47500001192092894,
+            -45.664999866485594
+          ],
+          "max": [
+            -10.399999952316284,
+            0.12500001192092897,
+            -37.1350001335144
+          ],
+          "centre": [
+            -13.600000000000001,
+            -0.175,
+            -41.4
+          ]
+        },
+        "door": [
+          -10.48,
+          0,
+          -38.65
+        ],
+        "marker": [
+          -9.45,
+          1.25,
+          -38.65
+        ],
+        "place": {
+          "id": "warehouse",
+          "title": "Harbour Warehouse",
+          "jp": "港倉庫",
+          "sub": "WESTERN QUAY",
+          "x": -13.6,
+          "z": -41.4,
+          "color": 10130824,
+          "accent": "#314d51",
+          "line": "Fishing gear, ice and quay stores · open at all hours.",
+          "door": [
+            -8.6,
+            0,
+            -38.65
+          ],
+          "exitPosition": [
+            -8.6,
+            0,
+            -38.65
+          ],
+          "entryFacing": 1.5707963267948966,
+          "directions": "Walk past Sakura Konbini towards the water. At the end of the main street, look left for the blue tin shed marked HARBOUR WAREHOUSE."
+        },
+        "approach": {
+          "x": -8.6,
+          "z": -38.65,
+          "y": 0.011999968439340591,
+          "radius": 0.28,
+          "room": null,
+          "bounds": false,
+          "staticBlocked": false,
+          "residentBlocked": false,
+          "solids": [],
+          "residents": [],
+          "route": {
+            "id": "quay",
+            "surface": "stone"
+          }
+        },
+        "ferry": {
+          "berth": "town",
+          "position": [
+            -8.64,
+            -0.5668170463019131,
+            -69.45
+          ],
+          "rotation": [
+            -0.0010759868236390425,
+            0,
+            0.005642015005090509,
+            "YXZ"
+          ]
+        },
+        "gpu": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "physicalDevice": false
+        },
+        "frozen": true
+      },
+      "passed": true
+    }
+  ],
+  "expectedCases": [
+    "live-before"
+  ],
+  "finalSourceIdentity": {
+    "mode": "source-modules",
+    "currentSourceSha256": "f2fa5aae7b9cf8e419c96cecfa4aeec142841fe84858e0936bed3b3dbb010a00",
+    "files": {
+      "index.html": "4d591185f4e91c1d04a10948de55a90ed2f0313c9fcd7bef38ffb13bda05f24b",
+      "vendor/three.module.js": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "src/game.js": "949a901e5697e3731965a8a56714c8d5c4cc2e9d762f400dfcddfbaf6d19f339",
+      "src/island/play.js": "a5e35c74cc809e0793bb7c2091f80d398c207274708c0956e3a8257fce4fe810",
+      "src/island/ferry-player-walk.js": "86ba890068e23ecfc86768b3f64894bbc69552db3ae9a5630b605a438b2273aa",
+      "src/people/schedules.js": "fdbd2518e16a1c485399d0ed548c462bf7b5fef45e84bbb9fd035760ec990c34",
+      "src/people/residents.js": "44dcb4694bd075766457db09f35b4a2bcdf8d37679a7847ad54dc4a28af1763d",
+      "src/people/social.js": "5c637faebcde1cb01af0ccdf8c9cc899578c1dd5571cb58a6a6b5d5b45fe5bab",
+      "src/people/ferry-crew-aboard.js": "ef1ae1ff5d78a80a27b3a036a7ec4c07f01f159b4aa29f6c3487fd6f9baa15dd",
+      "src/people/master-commute.js": "9e4d31ebd5a6159d02ad8dbc07f9ed10e16742fd82ddc8cce83b0253daeb2c94",
+      "src/people/ferry-crew-walk.js": "ec0a75fa3ae09dbae2d1ba3526be543ccdf8673ab0a0aed22eebc17782038357",
+      "src/people/heading-turn.js": "6469a55107615e5580686f8da64a699e9b95b67fb18f34e15337632be3e641c7",
+      "src/people/neighbours.js": "282bde7c7a83d3fc272868ef68672ac64ce8cf43583078872cc776cad046a14f",
+      "src/people/ferry-gangway.js": "c6adebf94937c84c3e07d509f857481ef184711f3dfa216851c0e452a9b3d928",
+      "src/world/ferry.js": "1a06c0743d10cd5f2143c79039efbd4ae496a66775bc7c200e0c11c1eae983d3",
+      "src/world/ferry-model.js": "46cdc9dde875341a47e7a12419663dd6959e2f2f505fda6f98cff17c8cc0dd2a",
+      "src/world/ferry-interior.js": "17eb755132df6c03d115d7d5c8f2c9f9ae40ede7235a7d023c74cae1472c0aa5",
+      "src/world/ferry-walk.js": "db369f5afce291711dc891171d2f752d667b5bad54f3e78b4618e501340025e9",
+      "src/world/ferry-ground-sample.js": "cebf5bb0a4ae686e3e1521dbecc12efb1ec5f456a797e5d5f69d488606a156f6",
+      "src/avatars/actors.js": "8c071b51a9a7d52fdf8716717726379b3ebe095fe50998ed6072faa8a735766d",
+      "src/avatars/animate.js": "6523f2b5645b05fb72811238bb028ebdf8d8e9e14deda881cc847c8eb27bbec2",
+      "src/avatars/build.js": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "src/avatars/foot-ground.js": "24f9cd108aafc31a721f7ee31303bf246ecf9121f38bc7817814dfd386a3c752",
+      "src/avatars/surface-foot-ground.js": "d99ae9c68b7f9e8074a60babedf0f9ed4e3e56bc164764dc3e47dc8e68e36974",
+      "src/render/kikkou-ids.js": "22d6a11a9abb2d7ab1389e345290a91940a6f63deaaf86f86dd37db559a100d8",
+      "tools/ferry-look-support.mjs": "24b3e61ad812c622ea7bbb4879ec1e527e81a163008164a8f72ca35174470397",
+      "tools/ferry-crew-look.mjs": "3d174676e470dfeb5e7b9bfcd7a138b36d12b96b9b3a028a6209e099ad103a62",
+      "tools/ferry-passenger-look.mjs": "ba9d5064cce290a28825d710e0caf91eedc830317470d3be058b12aef85d597a"
+    },
+    "runtime": null,
+    "sha256": "5999f2bce918ee248fb11566b71ef47811a442dfb7ff7a36b8ac0a4934d1f4c2",
+    "coverage": "Canonical authored JS source hash, explicit capture/entry/vendor files, and active runtime graph when requested; external model/texture assets are not exhaustively hashed."
+  },
+  "sourceStable": true,
+  "passed": true
+}

@@ -1,6 +1,7 @@
 import {townCalendarAt} from '../town-clock.js';
 import {rotaWeek} from '../people/ferry-crew.js';
 import {ACCOUNTS,SUPPLIERS} from './merchandising.js';
+import {WAREHOUSE_FITTINGS} from '../world/warehouse-layout.js';
 
 /**
  * Sakura Trading's delivery round (the owner, 22 October 2026: Higa Liquor closes, Sakura sells and supplies all the
@@ -25,7 +26,7 @@ export const TRADE_ROUND=Object.freeze({
  // Where he loads and where he leaves the empties: the depot's door in the Quay Warehouse (the canonical day's
  // 'warehouse' point, canonical-day.js; tests/higa-liquor-laundry.test.mjs holds the two the same), and the crate yard
  // across Main Street that Sakura Trading rents from Christina since her shop closed (lots.js).
- load:Object.freeze({place:'warehouse',at:Object.freeze([-9.7,-41.4]),what:'loading the round at Sakura Trading’s depot in the Quay Warehouse'}),
+ load:Object.freeze({place:'warehouse',at:WAREHOUSE_FITTINGS.loading,what:'loading the round at Sakura Trading’s depot in the Quay Warehouse'}),
  stops:Object.freeze([
   Object.freeze({account:'izakaya',days:Object.freeze([2,5]),at:'10:42',where:'Minato’s door',place:'izakaya',
    aboard:'Thao fetches it herself in Minato’s white kei truck on the way back from the market.'}),

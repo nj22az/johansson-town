@@ -6,6 +6,8 @@ import {KITAHAMA,KITAHAMA_LANES} from './kitahama-layout.js';
 import {NISHI,EAST_ROW,YARD_ROW,EAST_BACK} from './okinawa/layout.js';
 import {YARD_HOMES} from './yard-homes-layout.js';
 import {BOOKSHOP_WORKSHOP_PLOT} from './bookshop-workshop-layout.js';
+import {WAREHOUSE_PLOT,WAREHOUSE_NORTH_WALK} from './warehouse-layout.js';
+import {DOCK_WORKSHOP_PLOT} from './dock-workshop-layout.js';
 /** Measured public circulation. Plot boundaries include garden walls; a path behind
  * a house inside a closed garden does not count as its public walking circuit. */
 export const WALKING_STANDARD=Object.freeze({plotClear:2,coastClear:2.4,lane:3,offset:1.5,
@@ -29,10 +31,14 @@ const EAST_ROW_WALKS=Object.freeze({
  nakamura:{walkBounds:[EAST_ROW.minX-1.5,EAST_ROW.maxX+1.5,-15.285,-9.2+1.5],narrow:Object.freeze({
   south:narrow(.6,null,['nakamura-planter','nakamura-bench-table'],'1.37 m between the planter under Nakamura\u2019s south wall and the table at the shop end of its dessert bench (okinawa/quarters.js: "A usable park-side eating bench"; okinawa/nakamura-dressing.js), kept with the vacant counter by the owner\u2019s decision of 31 October 2026.')})},
 });
+// The moved warehouse and the workshop share their 2.29 m wall-to-wall lane.
+// The north return is shared with Sakura, centred in the 2.465 m wall gap so
+// its full walking width clears the warehouse's projecting corrugated metal.
+const WEST_QUAY_WALK=(DOCK_WORKSHOP_PLOT.x+DOCK_WORKSHOP_PLOT.width/2+WAREHOUSE_PLOT.minX)/2;
 export const TOWN_WALK_PLOTS=Object.freeze([
  {...plot('port-building',3.7,17,-46.9,-38.4),walkBounds:[2.2,18.5,-48,-36.9]},
- plot('warehouse',-16.71,-10.57,-45.505,-37.295),
- {...plot('dock-workshop',-29.4,-20.6,-47.4,-40),walkBounds:[-30.9,-19.1,-48.5,-38.5]},
+ {...WAREHOUSE_PLOT,walkBounds:[WEST_QUAY_WALK,WAREHOUSE_PLOT.maxX+1.5,WAREHOUSE_PLOT.minZ-1.5,WAREHOUSE_NORTH_WALK]},
+ {...plot('dock-workshop',-29.4,-20.6,-47.4,-40),walkBounds:[-30.9,WEST_QUAY_WALK,-48.5,-38.5]},
  plot('nishi-net-shed',-34.9,-27.4,-37.2,-29.9),
  // The auction shed and the ice plant keep to the quay: north of them is the east lawn's south return wall, and between
  // them the drinks machine (both narrow lanes, at their real widths).
@@ -46,7 +52,7 @@ export const TOWN_WALK_PLOTS=Object.freeze([
  plot('park-shrine',10.225,11.375,-35.025,-34.175),
  // A metre out on its west side, between it and the power compound's east fence 2.2 m away.
  {...plot('town-hall-bike-shed',34,37.1,25.3,28),walkBounds:[33,38.6,23.8,29.5]},
- {...plot('sakura',-20.2,-7.45,-34.43,-20.17),walkBounds:[-22.6,-4.35,-35.93,-18.67]},
+ {...plot('sakura',-20.2,-7.45,-34.43,-20.17),walkBounds:[-22.6,-4.35,WAREHOUSE_NORTH_WALK,-18.67]},
  {...plot('minato-and-ramen',-17.1,-7.8,-16.54,-6.1),walkBounds:[-18.6,-4.35,-18.04,-4.6]},
  // Minato Police Station (police-station-layout.js). Its circuit runs a metre out on the north, the plaza side clear of
  // the bench under the south wall, and on the Main Street footway 1.9 m out from the street face, past Mori's hibiscus
