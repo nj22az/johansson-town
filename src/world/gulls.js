@@ -39,7 +39,9 @@ function buildGull(i){
  // The bill: yellow, its tip red below and black above, as an umineko's is.
  head.add(mesh(paint(new THREE.ConeGeometry(.014,.07,8).rotateX(Math.PI/2).translate(0,0,.145),v=>v.z>.16?(v.y<0?RED:BLACK):YELLOW),'Gull bill'));
  const eyes=[];for(const s of [-1,1]){const eye=mesh(paint(new THREE.SphereGeometry(.009,6,5),()=>BLACK),'Gull eye');eye.position.set(s*.04,.025,.095);head.add(eye);eyes.push(eye);}
- const eye=new THREE.Object3D();eye.name='Gull observation eye';eye.position.set(0,.025,.105);head.add(eye);
+ // The observation point is the same visible right eye, including its small
+ // look-before-peck movement. Keep one actual eye throughout the whole trip.
+ const eye=eyes[1];
  const bill=new THREE.Object3D();bill.name='Gull food contact';bill.position.set(0,0,.18);head.add(bill);
  // The tail: white, a black band across it.
  body.add(mesh(paint(new THREE.BoxGeometry(.13,.014,.11).translate(0,.005,-.23),v=>v.z<-.255?BLACK:WHITE),'Gull tail'));

@@ -11,6 +11,7 @@ import {webShelves} from '../src/commerce/shop-stock.js';
 import {sakuraOpenAt} from '../src/commerce/sakura-rota.js';
 import {installDOM} from './fixtures.mjs';
 import {analyse,THRESHOLDS,JOINTS,EFFECTORS} from '../tools/animation-audit.mjs';
+import {createSeagullLens} from '../src/input/seagull-camera.js';
 
 // Feed actual 60Hz gull points into the unchanged published audit. Its 'head'
 // effector slot is used separately for the visible head centre and the bill;
@@ -137,7 +138,7 @@ test('the actual gull performance reaches the real counted sandwich and depletes
 });
 
 test('every counted sandwich position has clear actual geometry and prepared curved head and bill strokes',t=>{
- let sampled=0,heldSamples=0,maxNeckReach=0;const principleResults=[];
+ let sampled=0,heldSamples=0,maxNeckReach=0,minimumLensClearanceBound=.075;const principleResults=[],lensSamples={10:0,20:0,60:0};
  for(let count=1;count<=24;count++){
  const f=actualStockFixture(count),bird=f.gulls.birds[0],shell=buildSakuraShell();f.room.add(shell);for(const other of f.gulls.birds)other.elapsed=-10000;bird.elapsed=bird.life.phases.find(p=>p.id==='street-walk').to-1/120;
  // The builder merges its actual coloured triangles by fitting name. Inspect
@@ -146,13 +147,16 @@ test('every counted sandwich position has clear actual geometry and prepared cur
  f.room.updateWorldMatrix(true,true);for(const source of [shell,f.display.frontDoor.group])source.traverse(o=>{if(!o.isMesh||/^sakura-floor/.test(o.name))return;
   const g=o.geometry,p=g.attributes.position,indices=g.index,m=new THREE.Matrix4().copy(f.room.matrixWorld).invert().multiply(o.matrixWorld);
   for(let i=0;i<(indices?.count??p.count);i+=3){for(let j=0;j<3;j++)v[j].fromBufferAttribute(p,indices?indices.getX(i+j):i+j).applyMatrix4(m);
-   const triangle=new THREE.Triangle(...v.map(point=>point.clone()));triangles.push({name:o.name,triangle,bounds:new THREE.Box3().setFromPoints(v)});
+   const triangle=new THREE.Triangle(...v.map(point=>point.clone())),bounds=new THREE.Box3().setFromPoints(v);triangles.push({name:o.name,triangle,bounds,lensBounds:bounds.clone().expandByScalar(.075)});
   }
  });
  const birdMeshes=[];bird.root.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();birdMeshes.push(o);}});
  const inverse=new THREE.Matrix4(),matrix=new THREE.Matrix4(),envelope=new THREE.Box3(),box=new THREE.Box3(),heldBox=new THREE.Box3(),eye=new THREE.Vector3(),nearest=new THREE.Vector3(),peckRows=[],headMesh=bird.head.getObjectByName('Gull head');headMesh.geometry.computeBoundingBox();const headCentre=headMesh.geometry.boundingBox.getCenter(new THREE.Vector3());let flutterFrames=0,insideFrames=0;
- f.step();let began=false,finished=false;for(let i=0;i<20*130;i++){f.step(bird.state.id==='sakura-peck'?1/60:1/20);began||=!!bird.raid;if(began&&!bird.raid){finished=true;break;}if(!bird.observed.insideShop)continue;insideFrames++;
-  f.room.updateWorldMatrix(true,true);inverse.copy(f.room.matrixWorld).invert();envelope.setFromObject(bird.root).applyMatrix4(inverse).expandByScalar(.025);eye.copy(bird.observed.eye).applyMatrix4(inverse);
+ const lenses=[10,20,60].map(hz=>({hz,lens:createSeagullLens(),camera:new THREE.PerspectiveCamera(60,1.6,.025,250)}));for(const view of lenses)view.lens.apply(view.camera,bird.observed,0);
+ const lensPoint=new THREE.Vector3(),lensNear=new THREE.Vector3();let townTicks=0;
+ const advance=dt=>{for(let tick=0;tick<Math.round(dt*60);tick++){f.step(1/60);townTicks++;f.room.updateWorldMatrix(true,false);inverse.copy(f.room.matrixWorld).invert();for(const view of lenses){if(townTicks%(60/view.hz))continue;view.lens.apply(view.camera,bird.observed,1/view.hz);lensPoint.copy(view.camera.position).applyMatrix4(inverse);lensSamples[view.hz]++;for(const solid of triangles){if(!solid.lensBounds.containsPoint(lensPoint))continue;solid.triangle.closestPointToPoint(lensPoint,lensNear);const distance=lensPoint.distanceTo(lensNear);minimumLensClearanceBound=Math.min(minimumLensClearanceBound,distance);assert.ok(distance>.025,`slot${count-1} ${bird.state.id} townTick${townTicks}: actual${view.hz}Hz lens enters25mm of ${solid.name}, distance${distance} point${JSON.stringify(lensPoint.toArray())}`);}}}};
+ advance(1/60);let began=false,finished=false;for(let i=0;i<20*130;i++){advance(bird.state.id==='sakura-peck'?1/60:1/20);began||=!!bird.raid;if(began&&!bird.raid){finished=true;break;}if(!bird.observed.insideShop)continue;insideFrames++;
+  f.room.updateWorldMatrix(true,true);inverse.copy(f.room.matrixWorld).invert();envelope.setFromObject(bird.root).applyMatrix4(inverse).expandByScalar(.025);assert.equal(bird.eye,bird.eyes[1],'the camera and trajectory use the same actual visible right eye');assert.ok(bird.observed.eye.distanceTo(bird.eyes[1].getWorldPosition(new THREE.Vector3()))<1e-10,'actual shelf gaze, neck reach and shop frame preserve the visible-eye observation point');eye.copy(bird.observed.eye).applyMatrix4(inverse);
   const held=bird.raid?.held?bird.raid.object:null;if(held){heldBox.setFromObject(held,true).applyMatrix4(inverse).expandByScalar(-.0001);envelope.union(heldBox);heldSamples++;}
   sampled++;maxNeckReach=Math.max(maxNeckReach,bird.state.headReach||0);
   if(bird.state.id==='sakura-peck'){flutterFrames++;assert.equal(bird.state.kind,'flight');assert.equal(bird.shadow.visible,false);assert.ok(bird.legs.every(leg=>!leg.foot.userData.planted),'the open aisle is not an invented shelf support');assert.ok(Math.abs(bird.neck.scale.x*bird.neck.scale.y*bird.neck.scale.z-.034*.034*.065)<1e-10,'neck extension preserves its volume');
@@ -174,7 +178,7 @@ test('every counted sandwich position has clear actual geometry and prepared cur
  assert.ok(bird.eyes.every(eye=>Math.abs(eye.position.y-.025)<1e-12&&Math.abs(eye.position.z-.095)<1e-12),'non-peck eyes return to their original surface positions');f.display.dispose();
  }
  assert.ok(heldSamples>24*100,'every exact real package is followed through extraction and the aisle');
- t.diagnostic(JSON.stringify({cases:24,sampled,heldSamples,maxNeckReach,minimumDoorOpening:.65,eyeClearance:.025,method:'Actual shell/door triangles at20Hz, peck geometry/head/bill at60Hz; unchanged published anticipation/arcs audit for all real stock positions',thresholds:{anticipation:THRESHOLDS.anticipationRatio,depth:THRESHOLDS.anticipationDepthMin,arcs:THRESHOLDS.arcBands.comedy},principleResults}));
+ t.diagnostic(JSON.stringify({cases:24,sampled,heldSamples,maxNeckReach,minimumDoorOpening:.65,eyeClearance:.025,lensSamples,minimumLensClearanceBound,method:'Actual60Hz town/controller ticks; same drawn shell/door triangles and real createSeagullLens output at60Hz/20Hz/10Hz camera cadence, including the actual game100ms maximum frame step. Bird/package geometry sampled20Hz, peck/head/bill60Hz. Distances beyond75mm triangle bounds have that conservative lower bound; unchanged25mm lens/eye limit and published anticipation/arcs audit.',thresholds:{anticipation:THRESHOLDS.anticipationRatio,depth:THRESHOLDS.anticipationDepthMin,arcs:THRESHOLDS.arcBands.comedy},principleResults}));
 });
 
 test('four actual unopened nest reserves bound repeated theft without extra stock debits or hidden deletion',()=>{

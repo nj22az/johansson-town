@@ -1,0 +1,46 @@
+Negative-control old selector SHA256 34f79d87cae3e9ee607fed4f0e27d7cdfc2ceee57c40a9ee1006397b065a6612
+✔ a successful gull pickup removes one real shelf unit once, with no player charge or reward (3.106448ms)
+✔ closed, paused, stale-day and customer-taken packages never debit another shelf unit (0.469782ms)
+✔ depletion persists through saves and ordinary same-day updates; restocking retains its existing policy (1.986056ms)
+✔ the exact displayed sandwich body, flavour print and wrapper leave their counted slot, including the last unit (235.123983ms)
+✔ the real display adapter requires bill contact and keeps a failed visitor’s real exit available (73.014241ms)
+✖ the stationary street renderer removes the actual counted sandwich, print and wrapper at pickup (128.39775ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.021082
+
+✖ failing tests:
+
+test at tests/gull-theft.test.mjs:102:1
+✖ the stationary street renderer removes the actual counted sandwich, print and wrapper at pickup (128.39775ms)
+  AssertionError [ERR_ASSERTION]: the same stationary view must submit no ghost food, print or wrapper
+  + actual - expected
+  
+    [
+  +   24,
+  +   24,
+  +   24
+  -   23,
+  -   23,
+  -   23
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/nj22az.github.io/johansson-town/tests/gull-theft.test.mjs:120:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

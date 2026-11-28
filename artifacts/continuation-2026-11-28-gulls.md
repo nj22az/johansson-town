@@ -427,3 +427,247 @@ production+3/−14. Vy9.05 motion is physically identical to control but becomes
 earlier changes, still blocking. Existing squared contact easing is not a proven defect. All further solver variants
 stopped. Beer is source-reading official generator hold8.54→baked8.5333 and controls8.57/8.62→8.5667/8.6333 (14degree
 can-release breakdown over2samples), AUTO_CLAMPED component handles; local authored curve polish proposal only, no bake.
+
+## ACTIVE CAPTURE · checkpoint974d968
+
+Root committed selected source/generated runtime/QA notes at **974d968a28dbacfc84ac5823fcce6622e68d80bd** (unpublished;
+no push). Working tree then only untracked raw drink audit directories. Raw QA logs/patch context retain their original
+trailing whitespace; source-only diff check is clean. No artifact log was hand-edited to satisfy whitespace check.
+
+**RUNNING NOW:** root soleGPU/all-heavyCPU freeze, exec session **42501**:
+`PLAYWRIGHT_BROWSERS_PATH=/workspace/.playwright-cache GULL_CAPTURE_EXPECT_HEAD=974d968a28dbacfc84ac5823fcce6622e68d80bd node /workspace/gull-raid-runtime-look.mjs`
+Log **`/workspace/gull-raid-runtime-look-r3.log`**, output
+**`/workspace/johansson-checks/gull-raid-runtime-2026-11-28T08-54-45-629Z`**. Run outside sandbox bridge via approved
+require_escalated, with default TLS validation. LIVE-BEFORE already PASS, source compiled game starts, exact single
+fixture now admits real raid (clock fix works), phases approach→enter→aisle→shelf stock24. Root inspected actual PNGs
+0005/0011/0018: proper store entry, actual bright shop/fixtures, clearly visible sandwich packages; no final contact/debit
+or natural/phone result yet. Do not change imported source, HEAD or this running harness. Poll process/log and inspect
+new shelf/contact/card/natural video before accepting. All agents explicitly held; no other active Node/browser.
+
+Completed gull worker was woken for external-only supplemental `/workspace/gull-fish-runtime-look.mjs` +
+`/workspace/GULL-FISH-RUNTIME-PROTOCOL.md`, SHA1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d.
+**UNEXECUTED/syntax unchecked.** Fresh natural desktop and optional fresh phone story case each get one fixture before
+market-peck, no reset/retry. Actual same fish mesh/identity/ground/quaternion/sourceasset and player/save invariants;
+POV/frustum metrics honest even if low fish falls below lens clamp. Must inspect actual image before any camera change.
+Current stock harness remains unchanged SHA1727ea2d...; supplementary file cannot be imported as an autorunning module.
+
+CI worker finished outside-only native setup at `/workspace/webkit-native-prep/README.md`, plan/scripts/input hashes.
+No package index/archive download/extract/script execution yet.15 seeds; private workspace APT_CONFIG preserves exact
+signed snapshot/mirror/keyring/TLS, `/usr/bin/apt-get` avoids the system-writing wrapper. Two-phase plan resolves exact
+closure before downloading SHA-verified.debs; refuses core runtime replacement. Generated launcher overlay preserves
+official binary/bundle bytes, appends private lib paths, no validation skip. Root must review/execute only after capture
+resource release; exact WebKit/Xvfb tests remain pending.
+
+Beer remains source-read-only. Root accepted direction `/tmp/CAN-AUTHORED-C2-REVIEW-PROPOSAL.md` for after movie:
+first provenance-checked control/handle/derivative read (exclude overwritten baked BODY channels); then exact local
+official-generator patch8.4–8.9667 for root review before any bake. Independent sealed elbow.8 and actual clothing-mapped
+Vy pocket arc stay open. No canonical drink-can.blend/kit.json exists locally, so author prepares a source-only official
+inspection-mode option stopping before bake/export, not trusting unrelated blends. No command/patch during freeze.
+
+## 09:37 UTC · r3 ended; right-eye/roof fixes and water constraint
+
+**r3/session42501 CLOSED exit1**, all browser/server/observers restored. Raw source/asset/harness stable, LIVE-BEFORE
+PASS. Natural wallbudget240s expired during real retreat (roughly37.5 wallseconds/simsecond on SwiftShader); retained
+`...08-54-45-629Z/desktop/{case.json,report inparent,shio-trajectory.json,full-finalized-playwright.webm}`. First real
+unpaused pickup debits24→23(saved), zeroes all3 exact source matrices, same original3part object stays on actualbill;
+no product error. Natural interval/roofdrop/phone/fullreturn NOT complete; rawreport remainsfalse. No excerpt made.
+Root inspected pickup PNG: physical packet fills most lens. Subsequent retreat failure image/data remains packet-heavy.
+Next stock movie must keep same complete retreat criterion, set **GULL_NATURAL_TIMEOUT_MS=480000**, not retime actor or
+forceposes; may skip LIVE-BEFORE separately because r3 already verified current main298b027 with normalTLS.
+
+Root authorized fixed **actual visible right-eye** alias b.eye=eyes[1], removing empty cyclops marker, preserving
+head-forward/FOV/Hold/control/prefs/real actor. 27 original checks passed (`gull-right-eye-joint-r1.log`); then stronger
+actual damped lens vs drawn solids found real office roof clipping, not just a tolerance miss. At Shio office-flight
+t252.1333/u.936228 root7.443515, pitch.919rad(52.7deg), nine actualbill vertices entered Port roof7.25 by39.66mm.
+Physical start/end support-height pitch flare now uses the EXISTING1.2m wing-clearance contract, no route/time changes.
+Office final floor IS7.25, bodyHeight.12, finalroot7.37;7.21034 was penetratingbill, not a separate lower declaredfloor.
+
+**Final actualright-eye+flare27checks green**, sixfiles82.217s:
+`/workspace/gull-right-eye-flare-final-r1.log`, canonical sourcehash
+**c9c6ae0ccbaddf9de725bec32758d97eb08c8b26d8d7f82d8bb78c74b0aa36e8**. 10/20/60Hz real lenses on60Hz gull ticks clear
+925collider solids +1,280,882actual staticTown triangles/4,406instances,143,848 lenspoints/27,867,500exact trianglequeries;
+minsolid27.8241mm vs unchanged25mm. Allpart boxes clear34drawn office-roof triangles through arrival/rest/takeoff,
+30,498partsamples; final whole-foot corner rays independently land onactualroof7.25. Source motion bounds/stock unchanged.
+Source/tests DIRTY after974d968; runtime still c7d49375/boot-BWZbrhyi, intentionally STALE for currentc9 until new build.
+
+**Water is a real remaining issue; no product water/query patch yet.** Raw ShaderMaterial plane is invalid static oracle:
+Nagi raw9.86mm vs real displacedtriangle128.61mm at one precontactpoint. Corrected static oracle excludes only actually
+deformed water and checks it separately. Independent CPU reconstruction reads actual twoordinaryMesh geometries,
+world matrices, uniforms and production tickOcean(time); shader uses modelMatrix (no instanceMatrix in current two
+noninstanced draws), FrontSide, fragment only discards rotated uHole/uPits rectangles. Highest actually drawn overlapping
+grid at first60Hz transfer differs materially from old analytic SEA_LEVEL: bill belowtop38.58mmShio/166.92Nagi/7.59Sora/
+87.99Nami; actualeyes minimumNagi−101.75mm/Nami−22.17mm, lenses−100.48/−20.63. Not yetGPU/fragment acceptance.
+
+Root approved EXTERNAL gull-only sampler/prototype, model/controller source heldc9. Proposal uses two actual water
+geometries/current wave params and exact town time, barycentric highest valid upward front surface, sameXZ/6.8s curve,
+sin(pi*t)^4 vertical influence, same fish/actor/transfermidpoint; no globalocean/SEA_LEVEL/boats/beachchanges. Preserve
+**top+.020m original fish/bill-centre offset**;6mm is error aroundthat, not forcingcentreontotop0. Independent oracle
+cannot import production helper. Shader vertex calm depends on cameraPosition (14–42m distance), so camera-independent
+actor vs actualrenderLOD is a realconstraint: use fixed actualright-eye reference independentofmode, then quantify
+actual10/20/60Hz dampedcamera/reset-onentry and normal/farviewLOD. Entering observer must nevermovebird. IfPOV error>6mm,
+stop fordesignreview, don't loosen. Wholecatch actualeye/lens/body-water clearance +GPUPOV stillrequired. Prototype r1
+failed a harness attribution (first10Hz renderedpickup wasalready lifted~7mm); exact60Hz event.083mm/20Hzfirstobs.828mm.
+Auditor now separates exact60Hz transfer (6mmbound) from firstlater renderedpickup, no fakehold/extra lens updates.
+Artifacts `/workspace/gull-water-{contact-diagnostic-r1.json,prototype-r1.json,prototype-r1.log}`; owner FIRSTCPU.
+
+Root spawned **gull_eye_probe**, preparing outside `/workspace/gull-eye-readability-source.mjs` (not ready/run yet):
+quick SOURCE:true stepped desktop/phone freshcontext, one fixture each, realbook/realadapter24→23, actualeye lens only,
+stock-before~1.4 and firstrealpickup≥2s photos, no video/natural/fullrouteclaim or packet hiding/scaling/posedcamera.
+Must explicitly show dirtyc9source/runtimec7mismatch and actual source stable IDs, unchangedplayer/bag/yen. RootGPU
+next after beerreport. Original stock harness remains unchanged. This optical diagnostic avoids another long movie
+before confirming neweye readibility. Root showed final CAD drawing +Blenderpreview links to user incommentary.
+
+**Native WebKit setup:** mirror plan twice503 (normal+escalated, no approvalrejection), preserved oldworkspaceprep.
+Root TLS GET same exact pinned upstream snapshot succeeded200/140421bytes. Separate reproducibly generated
+`/workspace/webkit-native-upstream-prep` changes ONLY mirrorprefix→snapshot.debian.org, same20261117T190000Z/key/options.
+Signed PLAN PASS16new/0upgrade/0remove,9,811,816bytes,15seeds+gtk4-common; root reviewed/authorized fetch/extract+generated
+overlay. All16 archives SHA/sizeverified before/after, no maintainer/systeminstall,0systemdpkgchange. All6ldd targets
+resolve;7officialbrowser payload hashes unchanged. ONE normal headedblankWebKit/Xvfb launch FAILED beforebrowser/WebGL:
+Playwright1.61 missingDLOPENLibraries hardcodes /sbin/ldconfig -p(systemcache), ignoring real private libGLES2/LDpath.
+No validation skip, cache spoof, source change or further browserattempt. Official fullWebKit tests remain pending;
+supported systemprovisioning or GitHubCI after sourceguardgreen is cleanroute. Receipts/results inupstreamprep.
+No browser/displayprocess alive; CIworkerfinished. This is linkage/setup evidence, never WebKit acceptance.
+
+**Current resource assignments:** source c9held; gull FIRSTCPU externalwaterprototype only. Beer SECONDCPU+soleGPU
+justauthorized ONE syntax/versioncheck +pre-bake current-source reconstruction via external
+`/tmp/inspect-can-source-controls.py` (rootread/reviewed), fresh/tmp, exactofficial drink-can.py prefix beforebake/export,
+Johansson/include-secondary. Prefix invokes NodeChromiumexporter (needsGPU), writes onlybody.glb/kit.json/reportoutside;
+no motion/verify/blend/sheet/product writes. Declaredinputinventoryall src/tools/vendor/packages/fixturesmuststaystable.
+ChecksupportedBlender/bpyversion and capturecurrentconstructionprovenance, neverhistoricalpublishedhandles. Command
+and review `/tmp/CAN-CONTROL-INSPECTION-REVIEW.md`. Awaitactualsession/exit thenGPUreleasedtoquickeyeprobe.
+Beer official C2patch/bake stillNOTauthorized; read report first, preserve cues/events/contacts/endpoints.
+
+Onsen may prepare EXTERNAL realshoreapproach/entry hooks (notrunyet): usechildAPIproposal, actual movement/selfDistance
+and30Hzpartialbudgets, realpacecallback/metadata (not fixture-onlyfixedslowing), monotonicowner throughsettle. Send
+exacthooksforrootreview beforeproof. Its existing composed supported-footThuanpass/139mscoldcost remains separate.
+No productferry/helper/APIpatch applied. Main/remote unchanged; completeguard/unmergedbeerbranch/Tama/stage5/gatespersist.
+
+### 09:48 UTC · actual rendered shelf regression found and repaired
+
+The external quick source-eye probe completed desktop1280×800 and touch390×844, exit0, at
+`/workspace/johansson-checks/gull-eye-source-2026-11-28T09-40-40-951Z`. Source c9 remained stable; runtime c7 was
+explicitly older and was not executed. Each context used one real admission/stock24 fixture and original controller,
+then actual eye views at1.4s and first real tick after2s. Saved stock24→23, original three slot23 matrices collapsed,
+same actual three-part package attached to the bill, player/bag/wallet/prefs unchanged; readers restored. These facts
+alone **did not prove removal from the submitted render buffers**. Root inspected all four images: the contact views
+are legitimately close to full-size food, but the held package had a patterned overlapping surface.
+
+Root traced the actual defect to `createSectionInstances`: its packed draw matrix refreshed only when selected
+indices changed. The persistent street-mounted shop belongs to the town, so its selected original slot23 continued
+drawing after stock refresh had zeroed the real source buffer. It overlapped the newly carried package. Earlier
+source-matrix and saved-debit evidence must not be described as proof of visible shelf depletion.
+
+The authored renderer now refreshes its packed matrix when the source attribute identity/version changes as well
+as when selection changes. Static section anchors are unchanged. A new guarded `gull-theft.test.mjs` regression
+uses the real Sakura display, real theft transaction and actual `createTownSections` draw callback with a stationary
+camera: all three submitted food/print/wrapper counts must be24→23→0→normal next-day24, with original buffers restored
+after drawing and the copied held package retained. A read-only loader negative control on exact974d968 selector
+SHA34f79d87cae3e9ee607fed4f0e27d7cdfc2ceee57c40a9ee1006397b065a6612 fails the new test with actual24/24/24 vs
+required23/23/23 (`/workspace/gull-stock-render-regression-before-direct-r2.log`). Fixed source passes18/18 across
+gull-theft, render-stability and town-sections (`...after-direct.log`, isolation-none for explicit subtest output).
+Initial plain Node test subprocess output reported only file status; its earlier failure log is retained separately.
+No test was weakened or generated file edited. Current authored source hash after this fix is
+`c71e5997909185b7a7c6baa946818fa8973673b32e8f42d51dfa097b2cf701c8`; compiled runtime remains deliberately stale.
+
+Agent seagull_camera is adding passive **draw-time** source matrix/count capture to the external quick probe before
+root repeats desktop/phone images. No product water integration yet. Its external fixed-eye water prototype r4 and
+six hole/cull contracts pass; latest cache refinement contracts remain unrun. Actual existing ocean LOD is explicitly
+camera-dependent (ordinary/far differences−50.46…+124.61mm); prototype accuracy is for requested actual-eye POV,
+not every possible camera. No global ocean/boat/beach change.
+
+Beer reconstruction exited0 and closed Blender/exporter browser. Its stable report is current Blender4.3.2 source
+reconstruction, not recovered historical handles, with published motion/verify unchanged. Measured head/neck pitch
+and right IK-position acceleration breaks justify bounded investigation; an all-component C2 solve produced new
+counter-yaw and was rejected. Exact pitch-only proposal/physical dependency checks remain external, no bake approved.
+Onsen's exact external full-shore entry proposal was reviewed; root requested preservation of accumulated selfDistance
+on partial-then-blocked returns and explicit backward-phase limitation before its next CPU proof. No ferry product
+patch or proof run yet. GPU is reserved for the repeated shelf capture; other workers prepare text only.
+
+### 09:58 UTC · repeated source pickup draw and images pass; compiled trip still pending
+
+Root reviewed/syntax-checked the enhanced external probe SHA43a529106fc53826248fcbe16954fbe735a8045f8543cf9598bf5ebadfd9fcfc.
+It completed exit0 at `/workspace/johansson-checks/gull-eye-source-2026-11-28T09-54-21-310Z` (raw
+`/workspace/gull-eye-readability-source-r2.log`). HEAD974d968 and canonical authored sourcec71 remained stable; compiled
+runtime mismatch is explicit and no compiled boot was executed. Passive pre-original-render reads observe actual
+TownSections-installed packed matrices, distinguishing the real right-eye beauty view from Kikkou IDs, private sprites
+and auxiliary passes. Fresh desktop and phone captures each report three physical source counts24/24/24 at1.4s,
+23/23/23 at the first real tick after2s, and the same bill-held object's three parts1/1/1. Saved stock matches24→23,
+original slot23 is zeroed, no observer errors/overflow, unchanged player/bag/wallet/view prefs, all observers restored.
+Root inspected the new desktop and phone pickup PNGs: the patterned overlapping ghost surface is gone. The true eye is
+very close to a full-size package at contact; these frozen views do not accept full carry/retreat/roof animation or
+prove a distant shelf gap. The compiled full-trip/fixed-shelf capture remains required after an official rebuild.
+
+The18 focused stock/render/town-section checks were also rerun with ordinary Node process isolation and the permitted
+network environment, with full subtest reporting: `/workspace/gull-stock-render-regression-after-network.log`,18/18.
+The earlier sandbox-only run suppressed child test messages; isolation-none was diagnostic, not a replacement guard.
+Root applied the requested pinned Three.js Debug Profiler skill and read its debug playbook for this renderer defect.
+
+Refined external water contracts now pass11/11 at `/workspace/gull-water-prototype-contracts-r2.json`/`.log`, including
+position-version/drawRange/drift invalidation, transient geometry binding and hidden-ancestor scope. No product water
+patch yet. Agent is preparing an external exact diff, including attribute-identity invalidation and current ship-hole
+sweep separation. Bounded actual-eye POV scope is approved; other-view ocean LOD differences remain documented.
+
+Onsen hook diagnostics finished8/8 in17.7s, no product edit and231 input hashes stable. Handover/report/log and manifest
+are under `/workspace/johansson-onsen-clearance/ENTRY-HOOK-DIAGNOSTICS-HANDOVER.md` and its linked files. Both directions
+and both ports at60/30Hz produce10,734 bit-exact no-hook frames;180 ordinary animator frames exact. A real30Hz partial
+head slice moves4.630326mm: legacy speed.277820m/s vs actual whole-frame.138910; explicit selfDistance gives correct
+phase. Physical blockage and lost access after6.690251mm both retain that distance. These are API/clock diagnostics,
+not physical-entry acceptance. At09:58 root authorized ONE external real-shore Thuan entry-prefix physical proof with
+unchanged thresholds, exact prepared hooks, actual settle/reservation completion and then180 ordinary stopped frames.
+Full onward/stairs, running/manual, other bodies/phases/port still separate. Sourcec71 is held until that proof closes;
+water/beer remain external proposals. No process or GPU from the source probe remains.
+
+### 10:17 UTC · c71 compiled build; real shore and market-floor failures retained
+
+The official retention build completed13.49s with runtime/source.json=c71, boot-Dwr537pe.js and61JS files. Six integration
+files pass15 tests (`/workspace/gull-stock-cache-runtime-build-r2.log`, `...runtime-verified-r2.log`). Curated source shelf
+proof (four PNGs, exact harness/protocol, lossless raw report/draw records, negative-control and passing logs) is now in
+`docs/qa/gull-stock-render-2026-11-28/`, with authored README and original/compressed byte digests. It claims only its
+precise source snapshot scope, not the pending compiled full trip. Nothing was published.
+
+The ONE external real-shore Thuan entry-prefix run exited1 at frame36. A delimiter-only syntax preflight failure was
+retained separately before the physical case began. The physical case genuinely exceeds the unchanged quiet bound:
+left thigh0.131125rad>.12. Left swing→stance rebuild raises the ankle22.53mm; pelvis changes only+.607mm on flat shore.
+The frozen forecast uses takeoff size/cadence while the actual animator continues rising, then stance rebuilt the foot
+from a different current native orientation. The prior swing's stored contact is its old launch anchor, **not** the
+new landing witness. Raw log,232-input before/after-identical closure and all source bytes are archived under
+`/workspace/johansson-onsen-clearance/real-shore-entry-f36-archive/`. No full-shore proof passed, no retry or product
+patch occurred. A NEW external landing-offset helper/diff is prepared and syntax-checked only: preserve the actual final
+drawn foot frame, refit its0.371micrometre floor gap, capture a fresh landing contact and carry a fixed relative native
+rotation offset through stance. Existing helper/proof bytes remain unchanged. Partial activation/double blending still
+requires separate proof; no numerical bound, real cadence or size is relaxed.
+
+While the stock draw observer was prepared, root ran the independent supplemental compiled market-fish harness
+SHA1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d against matching c71/HEAD974. Command set phone=1
+and natural wall budget480000ms, preserving the same7.2s peck+0.8s departure target. Desktop completed that untouched
+natural interval but its final actual-geometry assertion failed; phone therefore did not run. Source/loaded assets
+stayed stable, page/network errors were empty, both passive observers restored and the context/browser closed.
+Raw `/workspace/johansson-checks/gull-fish-runtime-2026-11-28T10-08-42-195Z`, log `/workspace/gull-fish-runtime-look-r1.log`.
+The finalized13,181,950byte recording has SHA3b670f15b4b65e404c8fecd036cbe19aab05bae01275c846533e41ea963a8fec.
+
+This is a **real** support-height defect: the measured upward damp-floor triangle in `Okinawan quarter:matte|0|-2`
+spans x20.85…29.15,z−46.75…−45.2 at y0.16500000656. `washCorner` draws the wet patch as block(F,F+.005), but the gull
+uses bare AUCTION_FLOOR=.16; loose fish centre=.172 and actual minimum vertex=.161, penetrating4.0000065mm. Its full
+controller trajectory and floor vertices are retained. Root inspected neutral/posed/preparation/pickup/recovery PNGs;
+the fish is visible in actual pickup/recovery POV. These images do not accept the failed geometry or whole feature.
+Agent is preparing a SEPARATE external canonical damp-height/gull-support patch plus independent drawn fish/whole-foot
+checks, with no product edit or tolerance change. The existing c71 compiled stock proof remains separate and next.
+
+The compact actual-draw observer in `/workspace/gull-raid-runtime-look.mjs` is ready, syntax-checked and independently
+reviewed, SHA4c6043f0713e3e72f1bd5c0bdebd8fa75462a603a4087b0b37c4bb38d95c4ebb. It preserves every existing fixture,
+step/render/camera and the untouched natural interval, adds bounded packed physical counts/versions/UUIDs and true-eye
+beauty classification, requires actual natural24→23 plus the same held three parts, and saves raw draw evidence.
+Root reviewed the diff. Next run uses GULL_CAPTURE_EXPECT_HEAD for the actual checkpoint, GULL_NATURAL_TIMEOUT_MS=480000
+and GULL_CAPTURE_LIVE_BEFORE=0, referencing the prior independent normal-TLS live-main checks instead of repeating them.
+No full stock movie has run on c71 yet.
+
+Deferred water patch is external/unapplied. Independent static review found shader wavelength clamp and mirrored-world
+front-face contract gaps; the proposal now mirrors max(wavelength,.001), independently expects a240mm known crest for
+small/nonpositive wavelengths, and explicitly rejects nonpositive/nonfinite world determinants at bind/cache refresh.
+Nine tests are PREPARED UNRUN; prior measured r4 and contractr2 retain their original bytes. Current water patch
+SHA05ce8125d71b18c9a104be1792b2ae64a76e76f78b4d650bd40de9a4ea0a79c3. Actual-eye scope and other-view LOD limitation
+remain explicit. Beer unmodified early/final observer wrapper SHAd25684e92b32ff50bce5ca52ade779c68f163ff081fc9341bc4b849fbbff9aea
+was independently reviewed and root Python syntax-check passed; no reconstruction/guide/bake has run. Its source
+identity gate precedes the bounded pitch-only candidate, and temporary receipt scaffolding must not become a permanent
+default-off official generator. Source c71 remains held for compiled stock capture; ferry/water/market/beer candidates
+remain unaccepted external work. Full guard/publication, original booth branch, later polish/stage5 and owner gates persist.

@@ -140,8 +140,11 @@ export function createGullLife({home,frameOrigin,birdIndex=0}){
    if(p.kind==='flight'){const at=THREE.MathUtils.clamp(p.curve.getUtoTmapping(u),0,1)*(p.flightHeadings.length-1),lo=Math.floor(at);out.yaw=THREE.MathUtils.lerp(p.flightHeadings[lo],p.flightHeadings[Math.min(lo+1,p.flightHeadings.length-1)],gullEase(at-lo));}
    out.pitch=p.kind==='flight'?-Math.atan2(tangent.y,flat)*.8*gullEase(t/.1)*(1-gullEase((t-.9)/.1)):0;
    out.spread=p.kind==='flight'?1:0;
-   if(p.startSupport!==null&&(p.takeoffClear===null||u<p.takeoffClear))out.spread*=gullEase((out.position.y-p.startSupport-H)/GULL_LIFE.wingClearance);
-   if(p.endSupport!==null&&(p.landingClear===null||u>p.landingClear))out.spread*=gullEase((out.position.y-p.endSupport-H)/GULL_LIFE.wingClearance);
+   // Flare from actual support clearance, like the wings. A time-only flare
+   // can leave the bill pointed through a roof during quintic slow arrival;
+   // takeoff also keeps the tail upright until it has physically lifted clear.
+   if(p.startSupport!==null&&(p.takeoffClear===null||u<p.takeoffClear)){const clear=gullEase((out.position.y-p.startSupport-H)/GULL_LIFE.wingClearance);out.spread*=clear;out.pitch*=clear;}
+   if(p.endSupport!==null&&(p.landingClear===null||u>p.landingClear)){const clear=gullEase((out.position.y-p.endSupport-H)/GULL_LIFE.wingClearance);out.spread*=clear;out.pitch*=clear;}
    out.seaFish=!!p.seaFish;out.marketFish=!!p.marketFish;
   }else if(p.kind==='dive'){
    const half=t<.5?p.down:p.up,v=t<.5?t*2:t*2-1;half.getPoint(v,out.position);out.yaw=0;

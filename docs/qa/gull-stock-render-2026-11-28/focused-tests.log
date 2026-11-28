@@ -1,0 +1,26 @@
+✔ a successful gull pickup removes one real shelf unit once, with no player charge or reward (2.603898ms)
+✔ closed, paused, stale-day and customer-taken packages never debit another shelf unit (0.369745ms)
+✔ depletion persists through saves and ordinary same-day updates; restocking retains its existing policy (1.528924ms)
+✔ the exact displayed sandwich body, flavour print and wrapper leave their counted slot, including the last unit (247.940076ms)
+✔ the real display adapter requires bill contact and keeps a failed visitor’s real exit available (93.661451ms)
+✔ the stationary street renderer removes the actual counted sandwich, print and wrapper at pickup (128.688538ms)
+✔ packed town instances follow a replaced, updated or removed colour palette while stationary (2.797343ms)
+✔ a late instance palette is included without invalidating town sections (0.363977ms)
+✔ moving props seen through shop glazing keep live bounds and complete geometry (7.803191ms)
+✔ unsupported half-float colour buffers use safe targets and keep antialiasing (3.493078ms)
+✔ every failed post-processing pass restores the previous render target for plain fallback (1.963294ms)
+✔ large Retina buffers cannot bypass the render-target pixel ceiling (0.702766ms)
+✔ recovery caps real postprocess buffers and avoids MSAA allocations even on capable hardware (2.451494ms)
+✔ full phone effects use two bounded colour targets and never sample their own output (0.733341ms)
+✔ all effect toggles preserve the final colour conversion and screen output (1.493131ms)
+✔ boundaries retain nearby buildings and moving residents follow their section (3.26693ms)
+✔ town-wide instance batches submit only nearby instances and restore buffers (1.56059ms)
+✔ crossing the old 24 metre boundary does not drop the adjoining street (0.97051ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 746.911123

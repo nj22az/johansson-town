@@ -8,11 +8,34 @@ import {SAKURA_UPPER_ROOF} from '../src/world/sakura-roof-layout.js';
 import {createTown} from '../src/world/town.js';
 import {createIslandBusinesses} from '../src/world/businesses.js';
 import {installDOM} from './fixtures.mjs';
+import {createSeagullLens} from '../src/input/seagull-camera.js';
+import {PORT_BUILDING} from '../src/world/port-building.js';
 
 const angle=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
 let town;
 function actualTown(){if(!town){installDOM();town=createTown({scene:new THREE.Scene(),sites:createIslandBusinesses(),mobile:true,shadows:false,register(){},enter(){},onAction(){}});}return town;}
-test('the actual Sakura upper roof supports the nest and all four home roosts',()=>{
+
+// Actual static drawn triangles, including instance transforms. Small geometry
+// blocks are a broad phase only; candidate distances use the original world
+// triangles. Never confuse the town's walking colliders with these surfaces.
+function drawnTownLensQuery(world){
+ const excluded=new Set(world.people.map(person=>person.g)),topology=new WeakMap(),records=[],point=new THREE.Vector3(),instance=new THREE.Matrix4();let triangles=0,triangleQueries=0;
+ world.group.updateWorldMatrix(true,true);world.group.traverse(mesh=>{
+  if(!mesh.isMesh||mesh.isSkinnedMesh||!mesh.geometry?.attributes?.position||!(mesh.layers.mask&1))return;
+  for(let parent=mesh;parent;parent=parent.parent)if(!parent.visible||excluded.has(parent)||parent.userData.dynamicProp||parent.userData.gullId||parent.userData.gullFood)return;
+  // Raw Gerstner grids are not their rendered surface: see the retained
+  // displaced-water diagnostic. This oracle covers static solid triangles.
+  if(mesh.material?.uniforms?.uWaveAmp&&mesh.material.uniforms.uWaveDir)return;
+  const geometry=mesh.geometry,position=geometry.attributes.position,index=geometry.index;
+  let blocks=topology.get(geometry);if(!blocks){blocks=[];const start=geometry.drawRange.start,total=Math.min(index?.count??position.count,start+geometry.drawRange.count);
+   for(let first=start;first<total;first+=128*3){const end=Math.min(total,first+128*3),box=new THREE.Box3();for(let i=first;i<end;i++)box.expandByPoint(point.fromBufferAttribute(position,index?index.getX(i):i));blocks.push({first,end,box});}topology.set(geometry,blocks);
+  }
+  for(let i=0;i<(mesh.isInstancedMesh?mesh.count:1);i++){const matrix=mesh.matrixWorld.clone();if(mesh.isInstancedMesh){mesh.getMatrixAt(i,instance);if(Math.abs(instance.determinant())<1e-12)continue;matrix.multiply(instance);}geometry.computeBoundingBox();const bounds=geometry.boundingBox.clone().applyMatrix4(matrix),parts=blocks.map(block=>({...block,bounds:block.box.clone().applyMatrix4(matrix)}));records.push({name:mesh.name,geometry,index,position,matrix,bounds,blocks:parts});triangles+=blocks.reduce((n,b)=>n+(b.end-b.first)/3,0);}
+ });
+ const v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],triangle=new THREE.Triangle(),near=new THREE.Vector3();
+ return {records:records.length,triangles,get triangleQueries(){return triangleQueries;},distance(at){let bound=.075;for(const mesh of records){if(mesh.bounds.distanceToPoint(at)>.075)continue;for(const block of mesh.blocks){if(block.bounds.distanceToPoint(at)>.075)continue;for(let i=block.first;i+2<block.end;i+=3){for(let k=0;k<3;k++)v[k].fromBufferAttribute(mesh.position,mesh.index?mesh.index.getX(i+k):i+k).applyMatrix4(mesh.matrix);triangle.set(...v);triangle.closestPointToPoint(at,near);const d=at.distanceTo(near);triangleQueries++;bound=Math.min(bound,d);assert.ok(d>.025,`actual lens is within25mm of drawn town ${mesh.name}: ${d}m at${JSON.stringify(at.toArray())}`);}}}return bound;}};
+}
+test('actual Sakura and office roof triangles support the nest and every whole gull foot',()=>{
  const world=actualTown();
  const frame=world.group.getObjectByName(GULL_HOME.frame);assert.ok(frame);frame.updateWorldMatrix(true,true);
  assert.equal(SAKURA_UPPER_ROOF.slab.top,6.99,'the home is on the upper roof, not the shop slab at4.01m');
@@ -30,14 +53,25 @@ test('the actual Sakura upper roof supports the nest and all four home roosts',(
    assert.ok(hit&&Math.abs(hit.point.y-foot.min.y)<1e-5,bird.name+' whole webbed foot rests on real roof/cap triangles');
   }}
  }
+ // Independent static fixtures at office arrival and final rest. The standing
+ // contract must agree with the drawn upper roof, not an assumed interior/rim.
+ const office=world.group.getObjectByName('Minato Port Building'),rest=buildGulls({group:new THREE.Group()});
+ for(const end of [false,true]){for(const bird of rest.birds){const phase=bird.life.phases.find(p=>p.id==='office');bird.elapsed=phase.from+(end?phase.duration-1/600:0);}rest.update(0,720);
+  for(const bird of rest.birds)for(const leg of bird.legs){assert.equal(leg.foot.userData.planted,true);const foot=new THREE.Box3().setFromObject(leg.foot);for(const x of [foot.min.x,foot.max.x])for(const z of [foot.min.z,foot.max.z]){ray.set(new THREE.Vector3(x,foot.min.y+.03,z),down);const hit=ray.intersectObject(office,true).find(h=>h.face&&h.face.normal.clone().transformDirection(h.object.matrixWorld).y>.9&&h.point.y<=foot.min.y+.001);assert.ok(hit&&Math.abs(hit.point.y-foot.min.y)<1e-5,`${bird.name} ${end?'final':'arrival'} whole foot has real upward office-roof support`);assert.ok(Math.abs(hit.point.y-GULL_LIFE.office.top)<1e-8,'declared office support equals the actual drawn roof top');}}
+ }
 });
 
-test('actual gull bodies and observation eyes clear the assembled town, including the market eaves',t=>{
- const world=actualTown(),gulls=world.quietLife.gulls,box=new THREE.Box3(),seen=new Set();let samples=0;
+test('actual gull bodies, visible eyes and smoothed lenses clear the assembled town and drawn surfaces',t=>{
+ const world=actualTown(),gulls=world.quietLife.gulls,box=new THREE.Box3(),seen=new Set(),drawn=drawnTownLensQuery(world);let samples=0,minimumLensClearanceBound=.075;
  const solids=world.colliders.filter(c=>Number.isFinite(c.x)&&Number.isFinite(c.z)&&Number.isFinite(c.w)&&Number.isFinite(c.d));
+ const P=PORT_BUILDING,roofRegion=new THREE.Box3(new THREE.Vector3(P.office.minX-.061,P.ground+.3+P.upper-.001,P.office.minZ+.939),new THREE.Vector3(P.office.maxX-.439,GULL_LIFE.office.top+.001,P.office.maxZ-.539)),roofTriangles=[],meshBounds=new THREE.Box3(),partBounds=new THREE.Box3(),vertices=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],parts=new Map();let officePartSamples=0;
+ world.group.getObjectByName('Minato Port Building').traverse(mesh=>{if(!mesh.isMesh)return;const p=mesh.geometry.attributes.position,index=mesh.geometry.index;for(let i=0;i<(index?.count??p.count);i+=3){for(let k=0;k<3;k++)vertices[k].fromBufferAttribute(p,index?index.getX(i+k):i+k).applyMatrix4(mesh.matrixWorld);meshBounds.setFromPoints(vertices);if(meshBounds.intersectsBox(roofRegion))roofTriangles.push({triangle:new THREE.Triangle(...vertices.map(v=>v.clone())),bounds:meshBounds.clone()});}});assert.ok(roofTriangles.length>10,'actual drawn upper office roof triangles are inspected');
+ for(const bird of gulls.birds){const meshes=[];bird.root.traverse(mesh=>{if(mesh.isMesh){mesh.geometry.computeBoundingBox();meshes.push(mesh);}});parts.set(bird,meshes);}
+ const officeBody=bird=>{if(!['office-flight','office','home-flight'].includes(bird.state.id))return;meshBounds.setFromObject(bird.root);if(!meshBounds.intersectsBox(roofRegion))return;for(const mesh of parts.get(bird)){partBounds.copy(mesh.geometry.boundingBox).applyMatrix4(mesh.matrixWorld).expandByScalar(-.0001);for(const roof of roofTriangles)if(partBounds.intersectsBox(roof.bounds))assert.ok(!partBounds.intersectsTriangle(roof.triangle),`${bird.name} ${bird.state.id} u${bird.state.phase}: actual ${mesh.name} box enters actual upper office roof triangle`);officePartSamples++;}};
+ const views=gulls.birds.flatMap(bird=>[10,20,60].map(hz=>({bird,hz,lens:createSeagullLens(),camera:new THREE.PerspectiveCamera(60,1.6,.025,250)}))),lensSamples={10:0,20:0,60:0};for(const view of views)view.lens.apply(view.camera,view.bird.observed,0);
  for(let frame=0;frame<=Math.ceil((Math.max(...gulls.birds.map(b=>b.life.duration))+121)*20);frame++){
-  gulls.update(frame/20,720);
-  for(const b of gulls.birds){box.setFromObject(b.root);seen.add(b.id+':'+b.state.id);const eye=b.observed.eye;
+  const ticks=frame===0?[0]:[frame*3-2,frame*3-1,frame*3];for(const tick of ticks){gulls.update(tick/60,720);for(const bird of gulls.birds)officeBody(bird);for(const view of views){if(tick%(60/view.hz))continue;view.lens.apply(view.camera,view.bird.observed,tick?1/view.hz:0);const point=view.camera.position;lensSamples[view.hz]++;for(const c of solids){const lo=c.minY??0,hi=lo+(c.height??2.4),dx=Math.max(c.x-c.w/2-point.x,0,point.x-c.x-c.w/2),dy=Math.max(lo-point.y,0,point.y-hi),dz=Math.max(c.z-c.d/2-point.z,0,point.z-c.z-c.d/2);assert.ok(dx*dx+dy*dy+dz*dz>.025**2,`${view.bird.name} ${view.bird.state.id}: actual${view.hz}Hz lens enters25mm of town solid`);}minimumLensClearanceBound=Math.min(minimumLensClearanceBound,drawn.distance(point));}}
+  for(const b of gulls.birds){box.setFromObject(b.root);seen.add(b.id+':'+b.state.id);const eye=b.observed.eye;assert.equal(b.eye,b.eyes[1],'one fixed actual visible right eye owns the observation point');assert.ok(eye.distanceTo(b.eyes[1].getWorldPosition(new THREE.Vector3()))<1e-10,'observed eye is the actual visible-eye world position through flight, gaze and walking');
    for(const c of solids){const lo=c.minY??0,hi=lo+(c.height??2.4),x0=c.x-c.w/2,x1=c.x+c.w/2,z0=c.z-c.d/2,z1=c.z+c.d/2;
     if(box.max.y>lo+.001&&box.min.y<hi-.001&&box.max.x>x0+.001&&box.min.x<x1-.001&&box.max.z>z0+.001&&box.min.z<z1-.001)assert.fail(`${b.name} ${b.state.id} frame${frame}: actual drawn bird envelope crosses ${JSON.stringify(c)} bounds${JSON.stringify({min:box.min.toArray(),max:box.max.toArray()})}`);
     if(eye.y>lo+.001&&eye.y<hi-.001&&eye.x>x0-.025&&eye.x<x1+.025&&eye.z>z0-.025&&eye.z<z1+.025)assert.fail(`${b.name} ${b.state.id}: actual observation eye enters a solid`);
@@ -45,7 +79,7 @@ test('actual gull bodies and observation eyes clear the assembled town, includin
   }
  }
  for(const b of gulls.birds)for(const p of b.life.phases)assert.ok(seen.has(b.id+':'+p.id),'the whole actual route is checked for '+b.name+' '+p.id);
- t.diagnostic(JSON.stringify({samples,solids:solids.length,method:'Actual full drawn bird bounding envelope and head eye against town solids every50ms, all4 complete cycles'}));
+ t.diagnostic(JSON.stringify({samples,solids:solids.length,lensSamples,drawnStaticInstances:drawn.records,drawnStaticTriangles:drawn.triangles,actualTriangleQueries:drawn.triangleQueries,officeRoofTriangles:roofTriangles.length,officePartSamples,minimumLensClearanceBound,method:'All4 complete cycles with real60Hz controller ticks and actual createSeagullLens at10/20/60Hz cadence. Every actual bird-part box clears drawn upper office roof triangles at60Hz; existing full body/eye sampled20Hz. Lenses clear925 solids and actual visible static town triangles including instance transforms; animated people/props/private sprites excluded, Gerstner water separately reconstructed. Beyond75mm bounds is a conservative lower bound; unchanged25mm solid clearance.'}));
 });
 
 test('complete gull routes keep continuous body, heading and wing motion through every life beat',t=>{

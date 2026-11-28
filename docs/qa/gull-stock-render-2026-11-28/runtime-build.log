@@ -1,0 +1,51 @@
+Printed Sakura flyer with current catalogue prices.
+Indexed 65 town documents
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 715 modules transformed.
+rendering chunks...
+computing gzip size...
+runtime/.vite/manifest.json                     10.31 kB │ gzip:   1.48 kB
+runtime/audio-B0nqAOC4.js                        0.13 kB │ gzip:   0.13 kB
+runtime/sato-ramen-D43FRajt.js                   0.49 kB │ gzip:   0.32 kB
+runtime/ferry-engine-room-asset-3LdJzgVz.js      0.85 kB │ gzip:   0.54 kB
+runtime/preload-helper-PPVm8Dsz.js               1.23 kB │ gzip:   0.71 kB
+runtime/touch-ui-D34cMzo7.js                     2.41 kB │ gzip:   1.17 kB
+runtime/portraits-DEQvEEe-.js                    2.65 kB │ gzip:   1.49 kB
+runtime/webmcp-characters-BFg_p4W7.js            3.11 kB │ gzip:   1.44 kB
+runtime/friendship-NquQxH4p.js                   3.41 kB │ gzip:   1.74 kB
+runtime/title-menu-TXNL7h4-.js                   4.02 kB │ gzip:   1.93 kB
+runtime/boot-Dwr537pe.js                         4.72 kB │ gzip:   2.35 kB
+runtime/thuan-voice-Dz-XGNqd.js                  5.83 kB │ gzip:   2.80 kB
+runtime/studio-handoff-DLbggk33.js               6.10 kB │ gzip:   2.89 kB
+runtime/startup-recovery-BAUm7Puh.js             8.94 kB │ gzip:   4.29 kB
+runtime/hat-models-CgBbaac4.js                  10.06 kB │ gzip:   4.03 kB
+runtime/webmcp-CxSkO4VH.js                      15.82 kB │ gzip:   5.39 kB
+runtime/feed-ettLS2Fa.js                        25.77 kB │ gzip:  11.17 kB
+runtime/concert-Cq__Licq.js                     33.94 kB │ gzip:  13.92 kB
+runtime/scene-world-Ble4nGkM.js                 39.59 kB │ gzip:  16.45 kB
+runtime/ferry-ship-DHmixvPn.js                  42.09 kB │ gzip:  16.16 kB
+runtime/cast-xx9WpdgE.js                        51.44 kB │ gzip:  17.34 kB
+runtime/town-hall-hH28CTpv.js                   57.92 kB │ gzip:  24.12 kB
+runtime/storyteller-88umCJF9.js                 67.04 kB │ gzip:  23.86 kB
+runtime/actors-D7ySJIFb.js                      74.23 kB │ gzip:  28.68 kB
+runtime/fish-FGzWPebX.js                       131.83 kB │ gzip:  52.88 kB
+runtime/onsen-i4kP9Frt.js                      189.46 kB │ gzip:  74.38 kB
+runtime/sakura-interior-D9F7ymlk.js            193.62 kB │ gzip:  74.70 kB
+runtime/tree-design-data-iR1qvQBH.js           633.14 kB │ gzip: 363.81 kB
+runtime/staff-bench-DvtxR1ZY.js                665.97 kB │ gzip: 182.66 kB
+runtime/pixar-9PyBepJ3.js                      746.99 kB │ gzip: 406.55 kB
+runtime/compact-shops-W8Q09ZY3.js              836.62 kB │ gzip: 239.70 kB
+runtime/game-DJiGlfLE.js                     1,002.38 kB │ gzip: 390.26 kB
+runtime/spector.bundle-_JPoFEkN.js           1,199.20 kB │ gzip: 327.35 kB
+runtime/halloween-IrYwQxzd.js                1,292.86 kB │ gzip: 513.15 kB
+runtime/animate-DcquoxNg.js                  2,119.12 kB │ gzip: 672.99 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13.49s
+Pruned stale runtime chunks: 2
+Stylesheet hashes: base.css 71f517c5, context-controls.css f898462d, landing.css e66e3684, dual-controls.css 396f3a7b, tomodachi-ui.css 36c19e57, photo-mode.css 23db1895, quiet-ui.css 4a35d3c8, context-rail.css a4e11923, line-ui.css b7152428, title-screen.css 71529c27, studio-loading.css db8f07a7, town-directory.css 0815501d, ferry-operations.css 1625ed17, town-book.css 629dbe48, quiet-hud.css cc0b1ed3, creator/creator.css 8c337527, line-ui.css b7152428
+Published runtime entry points: boot-Dwr537pe.js audio-B0nqAOC4.js files: 61

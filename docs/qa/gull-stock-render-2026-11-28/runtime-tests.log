@@ -1,0 +1,23 @@
+✔ the shipped original nest is the Blender output of the completed CAD design, with a real roof-contact underside (33.990898ms)
+✔ nest mounting uses the actual Sakura storefront frame and remains a cartoon prop (1.891104ms)
+✔ a Look picks the thing at the prompt: the poster and its pins, not the wall, not the bench across the room (7.516083ms)
+✔ a Look goes to the viewer when it can show the thing, and to the words alone when it cannot (36.624379ms)
+✔ in a merged wall, a Look cuts out the poster's own triangles, not the far board in the same mesh (2.348046ms)
+✔ published runtime matches the current source rather than an older build (217.794136ms)
+✔ published page uses one compiled audio/boot graph with local hashed dependencies (127.703567ms)
+✔ every stylesheet link carries a hash of the file it points at (7.663089ms)
+✔ delivered chunks contain no retired combat handlers, menus, damage simulation or rewards (153.003973ms)
+✔ real shelf approaches admit a gull only when clear and reserve its brief low pickup for shoppers and player (227.905523ms)
+✔ late Sakura street mounting cannot expose interior lights before another simulation tick (332.09196ms)
+✔ gull lens follows actual translation without chase lag and smooths head turns with an upright horizon (8.434776ms)
+✔ observation preserves the original lens, preferences and exact prior sprite visibility (1.578002ms)
+✔ Hold view and reduced motion retain a static lens while the real gull keeps moving (0.422612ms)
+✔ Escape and an unavailable actor release observation and restore its ownership (0.392939ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2456.380173

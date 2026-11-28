@@ -8,6 +8,7 @@ import {sakuraOpenAt} from '../src/commerce/sakura-rota.js';
 import {buildSakuraInterior} from '../src/world/interiors/sakura-interior.js';
 import {createGullSakuraTheft} from '../src/people/gull-sakura-theft.js';
 import {GULL_HOME} from '../src/world/gull-home-layout.js';
+import {createTownSections} from '../src/render/town-sections.js';
 import {installDOM} from './fixtures.mjs';
 
 const openMinute=Array.from({length:14},(_,day)=>day*1440+600).find(sakuraOpenAt);
@@ -96,4 +97,31 @@ test('the real display adapter requires bill contact and keeps a failed visitorâ
  shop.streetMounted=false;room.add(gull);room.position.set(0,0,0);room.rotation.y=0;assert.equal(adapter.access(ticket).validFrame,true,'same interior frame can carry its admitted visitor');
  assert.ok(world.gullDoorTraffic()[0].distanceTo(visitors[0].local.clone().applyMatrix4(ticket.streetMatrix))<1e-8,'the outside leaves see the real frontage position through the room mapping');
  adapter.finish(ticket);display.dispose();
+});
+
+test('the stationary street renderer removes the actual counted sandwich, print and wrapper at pickup',()=>{
+ installDOM();globalThis.self=globalThis;
+ const scene=new THREE.Scene(),town=new THREE.Group(),room=new THREE.Group();scene.add(town);town.add(room);
+ room.position.set(-11.34,.18,-26.8);room.rotation.y=Math.PI/2;
+ const display=buildSakuraInterior({room,reg(){},action(){},exit(){}}),f=fixture();display.updateStock(f.state.sakura.stock);
+ const parts=['Sakura sandwich goods','Sakura sandwich packaging','Sakura sandwich clear wrapper'].map(name=>room.getObjectByName(name));
+ const originalBuffers=parts.map(mesh=>mesh.instanceMatrix),capacity=stockSpec('sandwich').capacity;
+ const view=createTownSections({mobile:true}),camera=new THREE.PerspectiveCamera(),position=room.position.clone(),matrix=new THREE.Matrix4();
+ let rendered;
+ const renderer={render(){rendered=parts.map(mesh=>{
+  let count=0;for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,matrix);if(matrix.determinant()!==0)count++;}
+  return count;
+ });}};
+ const draw=()=>{view.render({renderer,scene,camera,town,position});parts.forEach((mesh,i)=>assert.equal(mesh.instanceMatrix,originalBuffers[i],'the real source buffer is restored after drawing'));return rendered;};
+ try{
+  assert.deepEqual(draw(),[capacity,capacity,capacity]);
+  const ticket=f.theft.begin({birdId:'shio'}),unit=display.stockUnit('sandwich',ticket.slot),beforeBox=new THREE.Box3().setFromObject(unit,true);
+  assert.equal(f.theft.commit(ticket).ok,true);display.updateStock(f.state.sakura.stock);
+  assert.deepEqual(draw(),[capacity-1,capacity-1,capacity-1],'the same stationary view must submit no ghost food, print or wrapper');
+  assert.deepEqual(new THREE.Box3().setFromObject(unit,true).min.toArray(),beforeBox.min.toArray(),'the carried real package is retained');
+  for(let i=1;i<capacity;i++)assert.equal(f.theft.commit(f.theft.begin({birdId:'shio'})).ok,true);
+  display.updateStock(f.state.sakura.stock);assert.deepEqual(draw(),[0,0,0],'an empty shelf also stays visibly empty in the cached street draw');
+  webShelves(f.state,openMinute+1440);display.updateStock(f.state.sakura.stock);
+  assert.deepEqual(draw(),[capacity,capacity,capacity],'normal next-day restocking reaches the same cached renderer');
+ }finally{display.dispose();}
 });
