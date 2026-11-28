@@ -1,0 +1,54 @@
+{
+  "status": "READ_ONLY_NATIVE_CURVES_EXIT0_ALL4_INPUTS_STABLE_CANDIDATE_VALIDATION_READY",
+  "actualPoleSession": 14749,
+  "fourInputPins": {
+    "/tmp/read-native-can-control-curves.py": {
+      "sha256": "0e4a02fff0e1152a4825594bfcabef9105e2f091cef7975a3f4a1b4a803b68b6",
+      "bytes": 5381
+    },
+    "/usr/bin/blender": {
+      "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+      "bytes": 94967000
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "sha256": "f3c10e9f3f10d433d30e2b9f1d4d58717cdf29d6c4818ae601754d6f83097366",
+      "bytes": 5386615
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e",
+      "bytes": 5388468
+    }
+  },
+  "expectedCurveCoverage": [
+    "pose.bones[\"ik.L\"].location#0",
+    "pose.bones[\"ik.L\"].location#1",
+    "pose.bones[\"ik.L\"].location#2",
+    "pose.bones[\"ik.R\"].location#0",
+    "pose.bones[\"ik.R\"].location#1",
+    "pose.bones[\"ik.R\"].location#2",
+    "pose.bones[\"pole.L\"].location#0",
+    "pose.bones[\"pole.L\"].location#1",
+    "pose.bones[\"pole.L\"].location#2",
+    "pose.bones[\"pole.R\"].location#0",
+    "pose.bones[\"pole.R\"].location#1",
+    "pose.bones[\"pole.R\"].location#2"
+  ],
+  "unchangedTestsAndAudit": {
+    "tests/drink-can.test.mjs": "50229f3838c67d18278ea2c38f87fd30362e28e5255059f6821fbafe1176dac6",
+    "tests/drink-handoff.test.mjs": "e1001b896e5ddb17ec567c9e6a6a0d0c5c78d71d35003f31a0ec32e2194d870a",
+    "tests/drink-grip.test.mjs": "3aab00cbe3091c02c9e4125238010a7ae0d79a24f2c6027acc269dce4528588c",
+    "tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+  },
+  "changedControllers": [
+    "pose.bones[\"pole.R\"].location#0",
+    "pose.bones[\"pole.R\"].location#1",
+    "pose.bones[\"pole.R\"].location#2",
+    "pose.bones[\"ik.R\"].location#0",
+    "pose.bones[\"ik.R\"].location#1",
+    "pose.bones[\"ik.R\"].location#2",
+    "pose.bones[\"ik.R\"].rotation_quaternion#0",
+    "pose.bones[\"ik.R\"].rotation_quaternion#1",
+    "pose.bones[\"ik.R\"].rotation_quaternion#2",
+    "pose.bones[\"ik.R\"].rotation_quaternion#3"
+  ]
+}

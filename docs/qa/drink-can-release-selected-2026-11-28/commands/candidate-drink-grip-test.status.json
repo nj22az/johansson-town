@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/drink-grip.test.mjs"
+  ],
+  "cwd": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town",
+  "exit_code": 0,
+  "log": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-grip-test.txt"
+}

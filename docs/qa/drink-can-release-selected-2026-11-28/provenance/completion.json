@@ -1,0 +1,71 @@
+{
+  "status": "NORMAL_CANDIDATE_EXIT0_POSTCHECK_STABLE_PENDING_NATIVE_REVIEW",
+  "actualSession": 14702,
+  "exitCode": 0,
+  "candidateGeneratorSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+  "expectedOnlyGeneratedSourceChanges": {
+    "src/avatars/motions/drink-can.js": {
+      "before": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59",
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "bytes": 161390
+    },
+    "tests/drink-can.verify.json": {
+      "before": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9",
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "bytes": 85533
+    }
+  },
+  "outputs": {
+    "src/avatars/motions/drink-can.js": {
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c",
+      "bytes": 161390
+    },
+    "tests/drink-can.verify.json": {
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f",
+      "bytes": 85533
+    },
+    "output/drink-can-native/body.glb": {
+      "sha256": "5d00500a1fe87e0cc228dc55c53c574c22e9761bbee8bdcb90c8627f823f9c50",
+      "bytes": 12332708
+    },
+    "output/drink-can-native/kit.json": {
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951",
+      "bytes": 426849
+    },
+    "output/drink-can-native/drink-can.blend": {
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e",
+      "bytes": 5388468
+    }
+  },
+  "allOtherDeclaredSourceInputsStable": true,
+  "dependenciesStable": true,
+  "closedControlOutputsStable": true,
+  "liveOutputsGeneratorBaselineStable": true,
+  "glbKitIdentity": {
+    "literalGlbBytesEqual": false,
+    "jsonDifferences": [
+      {
+        "path": "$.materials[0].extras.garment.texture.uuid",
+        "control": "c9f134f6-db8a-40b7-80e1-e0659da8e18c",
+        "candidate": "630dd322-4b36-4188-8905-a29f397862af"
+      },
+      {
+        "path": "$.materials[0].extras.garment.texture.image",
+        "control": "e2d7a067-d77d-454a-87aa-a9d493671096",
+        "candidate": "2551b0ea-7def-4d28-a894-96a8fd3327bf"
+      }
+    ],
+    "nonJsonChunksEqual": true,
+    "nonJsonChunks": [
+      {
+        "type": 5130562,
+        "bytes": 12065420,
+        "sha256": "eeda1f13b3d6a05cc28d68eb8669a40cfac29463fc3a1ada94f1850885cffecd"
+      }
+    ],
+    "kitBytesEqual": true,
+    "onlyPreviouslyClassifiedNonMotionUuidExtras": true
+  },
+  "noTestsAuditOrRenderRun": true,
+  "readerNote": "Initial metadata reader incorrectly required verify membership in source-input loop; corrected separate verify-pin check, no generator/test rerun."
+}

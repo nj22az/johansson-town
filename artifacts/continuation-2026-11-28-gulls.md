@@ -1170,3 +1170,63 @@ inverse before later localToWorld/getWorldScale refreshed different branches. No
 render-equivalent transform pass, pre/post cache+sole evidence and unchanged local pose/private-history assertions.
 Strict floor.098/reach guards stay; no re-grounding, extra animation frame, source core/posture patch or physical prefix.
 Root/peer review+fresh pins required before ONE amended static proof. All original scope/publication gates remain.
+
+### 13:30 UTC · static05b passes; full prefix finds first-swing knee fault; tiny lip owner is traced
+
+NEW fixture-only a03 reviewed by root/peer: actual cached pre-decode uses getVertexPosition + stored mesh.matrixWorld
+with no getter/update, one normal scene.updateMatrixWorld(true), post caches/attached cancellation plus unchanged both
+rig locals/private histories, then original floor/reach checks. Runnerab99ea67…e05b8e9, entrya25587f7…7950e71,
+graph245eba13cc5…86b6e6. Root ran ONE `run-fixed-stance-v05b-a03.py`, session18328 CLOSED0 in2.20095s;262 input hashes/
+diffs stable. Before decoded minima BOTH.20465546726858191→post.09800000000000005; independent.09800000000000006.
+This numerically confirms stale skin-cache oracle, no physical re-grounding/source change. PlanD.3404831056671889m /
+P.040497670094602485m. Independently observed1800 rigid verts per L/R shoe; all484 retained strict15degree rows pass,
+flatL minimum margin0, flatR.135699mm, actualtiltL/R29.447/29.676mm. Five basis cases admit; actual Minato normal with
+cross-slope entity forward−Z explicitly rejects; six invalid requests reject. No contact/action/C2/anatomy proof.
+
+Root+peer then cleared ONE full original strict Thuan prefix, ONLY actor import04→05b, no other driver/controller/
+update/oracle/guard/coverage change. Runner e524f995a15556456a879d237f9e0d7a540494edf2ce97c921e755727bfea882, entry
+1780fbc5…4a5948b, graph243010d5b33…108e0ce. All54 original/all62 later assertion calls retained;236 actual reachable
+query-stripped modules covered. Original physical driver already refreshes initial/per-frame matrices before its real
+shoe oracle; a03 fixture stage was not added to motion. Root ran ONE `run-physical-shore-v05b.py`, session52655 CLOSED1
+in4.00275s;255 inputs unchanged/source+one-import driver stable. `physical-shore-v05b-run-01/` preserves log/integrity.
+
+FIRST FAILURE f37 on shore APPROACH, before ANY turn: kneeR quaternion step.14146145983192313rad exceeds unchanged.12.
+Previous f36 actual launch phase1.6163848; f37 phase1.6785534, self speed.404267m/s. R free swing is clamped to15degree
+reach, gap64.6micrometres; L fixed stance26.26degrees with exact full shoe. Full failing current rig/native/contact/
+matrices retained pre-guard; last ordinary frame logf36. Turn stage/candidate null. Original hip-velocity and geometry
+guards had passed before knee assertion; no whole prefix, turn, arrival/default or ferry acceptance. No retry/variant.
+Parent+peer are doing SAVED-DATA/source diagnosis only. `PHYSICAL-V05B-F37-SWING-SOURCE-DIAGNOSIS.md`: ordinary swing
+admits sole clearance only, then projects an unreachable free target to current reach; turn/rest paths instead reject.
+Quintic foot starts at zero world velocity while root keeps moving, without transient/native-history/reach admission.
+Startup standing restLanding is not automatically the steady-plan offset. Static484rows do not prove that anchor or
+free swing. Need actual swing+support/body admission/reserve, not quiet-guard loosening or relabelling a loaded foot.
+
+SELECTED release QA complete `docs/qa/drink-can-release-selected-2026-11-28/`:57files/1,384,248bytes,54exact artifacts.
+Root read README and verified all56 SHA256SUMS entries; peer content check clear, curator separately rechecked ORIGINAL
+2060 expected numeric pins/168deps/all copies+gzip/protected sources (not just a repinnable metadata dictionary).
+Status remains selected incremental repair, +3tuple failures still block overall acceptance; missing new passing ratio,
+all native/runtime tradeoffs and duplicate pole-history coupling are explicit. Large native assets remain external.
+
+ONE first-pull true-actor observer ran after root/peer 3window-hunk review: new harness44a6a47d…de28d3, unchanged c811
+194file graph/raw73945/0dd9, same public seed7/default lively438frame fixture, REUSED original raw40fc control, no raw
+rerun. Parent owns session47425 CLOSED0. ONE comparator4496457b…6f8e0c4 PASS992gates: whole7,896,625byte core40fc,
+all782 RNG values/hash and193 raw URL/hash/order exact, all source identities stable. Trace eligibilitySHA9781fe07…cd5e4eb,
+1733events =1727 eligible in43actual t6.25–6.95frames +6explicit adapter events on2approved boundary frames. Gates at
+`/tmp/can-production-actor-first-release-r1/{neutrality-comparison,trace-eligibility}.json`. No active process/GPU.
+
+Actual raw6.65 hand-step CAUSE FOUND: at t6.616667 terminal contact7.2238e-32 requests only2.8174e-40m point motion;
+stored aim==point and targetWrist==wrist exactly. Yet unscaled discretionary pole bias projects1.626mm across a healthy
+124mm elbow projection (76.77mm reach slack/68.77degree bend), adding.0101405rad local wrist rotation. At next t6.633333
+owner becomes exact0 and bring returns early, so that finite null-space pose disappears; final deltaomega peaks.702055
+at6.65 versus.195607 on the captured preterminal trajectory. Main/native/soft/actual adapter are not this discontinuity;
+no keyed fitter ran. This is loss of the previous tiny-positive-contact pose, not a new6.65 restoration. Old late-owner
+on*w correction/twist authority did not scale this separate additive bias term.
+
+Root approved PREPARING one minimal external retarget candidate, no test/replay yet: optional final bring biasWeight=1,
+multiply ONLY3mm term by it, ONLY terminal can call passes its existing contact. No threshold/skip/stable-mode/global
+bias removal/on²/world/twist/search change. Preserve SELECTED1f440/ed4 as implementation base; generated motion does
+not need another Blender bake. Full-contact equations unchanged is NOT proof all full-contact poses stay bit-exact:
+chosen-history effects must be measured. Proposed next gate is genuine selectedM-ed4 unobserved actor control plus
+patched actor A/B (new raw control needed; old40fc uses73945), then unchanged candidate24/official2moves if review clears.
+No live source/asset/baseline change or publication. Root also suggested source-only FK-reference rest-layout metadata
+from the official generator to solve the separate early linear-path/SLERP mismatch, no implementation authorized.

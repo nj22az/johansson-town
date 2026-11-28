@@ -1,0 +1,11 @@
+
+Animation principles audit: 2 moves on Vy, Johansson, Sverker (60 fps)
+
+move            register  ease  anticipation  arcs  overlap  twins  squash  volume
+--------------  --------  ----  ------------  ----  -------  -----  ------  ------
+DrinkCan        everyday  FAIL  ok            FAIL  ok       ok     -       ok    
+DrinkCanOpened  everyday  FAIL  ok            ok    FAIL     ok     -       ok    
+
+Passing (of the moves each check applies to): ease 0/2, anticipation 2/2, arcs 1/2, overlap 1/2, twins 2/2, squash 0/0, volume 2/2; every check: 0/2
+
+2 s; written to output/native-can-official-audit

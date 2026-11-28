@@ -1,0 +1,166 @@
+{
+  "status": "EXPLICIT_SOURCE_CANDIDATE_PREPARED_NOT_BAKED_OR_PROMOTED",
+  "baseGeneratorSha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2",
+  "candidateGeneratorSha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f",
+  "diffSha256": "f09ae8ce6c4f7f22698ccacdba196ffd0b7a98d14a2eb89009197e6d1ef61fd4",
+  "allASTExceptCANKEYSExact": true,
+  "controlPolygonPredictionOnly": {
+    "control": [
+      {
+        "nominal": 8.57,
+        "nativeIndex": 257,
+        "blenderFrame": 258,
+        "realizedSeconds": 8.566666666666666,
+        "tiltDegrees": 88,
+        "awayOverK": 0.006,
+        "sideOverK": -0.008,
+        "on2DepartureFactor": 0.3187329874476743,
+        "parameterPlanePredictedDepartureMM": [
+          2.0041930250709763,
+          -2.6722573667613014
+        ],
+        "parameterPlanePredictedDepartureNormMM": 3.3403217084516266
+      },
+      {
+        "nominal": 8.62,
+        "nativeIndex": 259,
+        "blenderFrame": 260,
+        "realizedSeconds": 8.633333333333333,
+        "tiltDegrees": 74,
+        "awayOverK": 0.03,
+        "sideOverK": -0.055,
+        "on2DepartureFactor": 0.6473549838992497,
+        "parameterPlanePredictedDepartureMM": [
+          20.35284069379241,
+          -37.31354127195275
+        ],
+        "parameterPlanePredictedDepartureNormMM": 42.50339382403026,
+        "controlPolygonSecant": {
+          "dt": 0.06666666666666643,
+          "gameFrames": 3.999999999999986,
+          "tiltRadiansPerSecond": -3.665191429188105,
+          "awayMPerSecond": 0.37728000000000134,
+          "sideMPerSecond": -0.7388400000000026,
+          "compositeParameterPlaneMPerSecond": 0.5880098382858631
+        }
+      },
+      {
+        "nominal": 8.82,
+        "nativeIndex": 265,
+        "blenderFrame": 266,
+        "realizedSeconds": 8.833333333333334,
+        "tiltDegrees": 40,
+        "awayOverK": 0.067,
+        "sideOverK": 0,
+        "on2DepartureFactor": 0.9973571689635646,
+        "parameterPlanePredictedDepartureMM": [
+          70.03043097594566,
+          0.0
+        ],
+        "parameterPlanePredictedDepartureNormMM": 70.03043097594566,
+        "controlPolygonSecant": {
+          "dt": 0.20000000000000107,
+          "gameFrames": 12.000000000000064,
+          "tiltRadiansPerSecond": -2.967059728390345,
+          "awayMPerSecond": 0.193879999999999,
+          "sideMPerSecond": 0.28819999999999846,
+          "compositeParameterPlaneMPerSecond": 0.31065106383590446
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "nominal": 8.57,
+        "nativeIndex": 257,
+        "blenderFrame": 258,
+        "realizedSeconds": 8.566666666666666,
+        "tiltDegrees": 88,
+        "awayOverK": 0.006,
+        "sideOverK": -0.008,
+        "on2DepartureFactor": 0.3187329874476743,
+        "parameterPlanePredictedDepartureMM": [
+          2.0041930250709763,
+          -2.6722573667613014
+        ],
+        "parameterPlanePredictedDepartureNormMM": 3.3403217084516266
+      },
+      {
+        "nominal": 8.62,
+        "nativeIndex": 259,
+        "blenderFrame": 260,
+        "realizedSeconds": 8.633333333333333,
+        "tiltDegrees": 76,
+        "awayOverK": 0.025,
+        "sideOverK": -0.025,
+        "on2DepartureFactor": 0.6473549838992497,
+        "parameterPlanePredictedDepartureMM": [
+          16.960700578160342,
+          -16.960700578160342
+        ],
+        "parameterPlanePredictedDepartureNormMM": 23.98605278498355,
+        "controlPolygonSecant": {
+          "dt": 0.06666666666666643,
+          "gameFrames": 3.999999999999986,
+          "tiltRadiansPerSecond": -3.1415926535898047,
+          "awayMPerSecond": 0.2986800000000011,
+          "sideMPerSecond": -0.267240000000001,
+          "compositeParameterPlaneMPerSecond": 0.3102704686365985
+        }
+      },
+      {
+        "nominal": 8.7,
+        "nativeIndex": 261,
+        "blenderFrame": 262,
+        "realizedSeconds": 8.7,
+        "tiltDegrees": 64,
+        "awayOverK": 0.035,
+        "sideOverK": -0.035,
+        "on2DepartureFactor": 0.8750127533748943,
+        "parameterPlanePredictedDepartureMM": [
+          32.09546779379112,
+          -32.09546779379112
+        ],
+        "parameterPlanePredictedDepartureNormMM": 45.38984584468829,
+        "controlPolygonSecant": {
+          "dt": 0.06666666666666643,
+          "gameFrames": 3.999999999999986,
+          "tiltRadiansPerSecond": -3.1415926535898047,
+          "awayMPerSecond": 0.15720000000000062,
+          "sideMPerSecond": -0.15720000000000062,
+          "compositeParameterPlaneMPerSecond": 0.3210568958955722
+        }
+      },
+      {
+        "nominal": 8.82,
+        "nativeIndex": 265,
+        "blenderFrame": 266,
+        "realizedSeconds": 8.833333333333334,
+        "tiltDegrees": 40,
+        "awayOverK": 0.067,
+        "sideOverK": 0,
+        "on2DepartureFactor": 0.9973571689635646,
+        "parameterPlanePredictedDepartureMM": [
+          70.03043097594566,
+          0.0
+        ],
+        "parameterPlanePredictedDepartureNormMM": 70.03043097594566,
+        "controlPolygonSecant": {
+          "dt": 0.13333333333333464,
+          "gameFrames": 8.000000000000078,
+          "tiltRadiansPerSecond": -3.141592653589763,
+          "awayMPerSecond": 0.2515199999999976,
+          "sideMPerSecond": 0.27509999999999735,
+          "compositeParameterPlaneMPerSecond": 0.3726813682692202
+        }
+      }
+    ],
+    "controlMaximumCompositeSecantMPerSecond": 0.5880098382858631,
+    "candidateMaximumCompositeSecantMPerSecond": 0.3726813682692202
+  },
+  "limits": [
+    "Authored key/control-polygon prediction in moving head-axis away/side coordinates, not Blender cubic, native IK/filter or runtime output.",
+    "Existing on^2 mapping is unchanged; actual contact/head/world geometry and all fixed strict/audit metrics remain gates.",
+    "One new nominal pole-settle sample8.7 is near-equal to every(.1) sample8.700000000000001 at same native261/Blender262; derived pole behavior must be reported, no hidden helper change.",
+    "Head/body/FK/cues/events/durations/runtime/baseline unchanged. All other source AST is exact."
+  ]
+}

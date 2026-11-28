@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "inputs": {
+    "/tmp/read-native-can-control-curves.py": {
+      "sha256": "0e4a02fff0e1152a4825594bfcabef9105e2f091cef7975a3f4a1b4a803b68b6",
+      "bytes": 5381
+    },
+    "/usr/bin/blender": {
+      "sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+      "bytes": 94967000
+    },
+    "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "sha256": "f3c10e9f3f10d433d30e2b9f1d4d58717cdf29d6c4818ae601754d6f83097366",
+      "bytes": 5386615
+    },
+    "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend": {
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e",
+      "bytes": 5388468
+    }
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 /usr/bin/blender --background --factory-startup --python-exit-code 1 --python /tmp/read-native-can-control-curves.py",
+  "operations": [
+    "open only two trusted saved blends with use_scripts=False/load_ui=False",
+    "read controller FCurve metadata/keys/handles and scalar evaluate at frames1..394",
+    "no frame_set, scene update, generation, export, save, render or Town module import",
+    "hash all four inputs before and after; fresh external output directory only"
+  ]
+}

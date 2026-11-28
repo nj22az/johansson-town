@@ -1,0 +1,867 @@
+{
+  "schema": "johansson-qa-bundle-v1",
+  "status": "SELECTED_INCREMENTAL_RELEASE_PENDING_FULL_PRINCIPLES_CURRENT_ACTOR_VISUAL",
+  "notLivePromotedPublishedOrOverallCompliant": true,
+  "selectedSource": {
+    "source": "/tmp/can-release-key-candidate-r1/drink-can.py",
+    "bytes": 71096,
+    "sha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f"
+  },
+  "selectedMotion": {
+    "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+    "bytes": 161390,
+    "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+  },
+  "selectedVerify": {
+    "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+    "bytes": 85533,
+    "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+  },
+  "preserveSelectedReleaseControlsInLaterEarlyAndVyFixes": true,
+  "reusedControlNotRerun": true,
+  "focusedValidation": {
+    "testsPassed": 24,
+    "suites": {
+      "drink-can": 9,
+      "drink-handoff": 11,
+      "drink-grip": 4
+    },
+    "officialPayloads": 42,
+    "officialFailTuplesControl": 8,
+    "officialFailTuplesCandidate": 8,
+    "statusTransitions": [],
+    "scopedFixedBaselineAdded": 3,
+    "scopedFixedBaselineRemoved": 5,
+    "specificJohanssonLateHandStartCriterionAbsentBothMoves": true,
+    "candidatePassingHandCriterionRatioAndPeakSerialized": false,
+    "segmentationChanged": true
+  },
+  "artifacts": [
+    {
+      "path": "source/selected-1f440-drink-can.py.gz",
+      "category": "exact SELECTED generator/source diff; not installed by curation",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 22919,
+      "storedSha256": "cc34cd073fde1c45afaa707e2a3f490aac7c0cbefb2ec9d5339afd35b2aa0661",
+      "original": {
+        "source": "/tmp/can-release-key-candidate-r1/drink-can.py",
+        "bytes": 71096,
+        "sha256": "1f440a2a84133c89192a11c407ce7ab35214f7faec5bbb103a7f08231fe45d6f"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "source/selected-1f440-drink-can.diff.gz",
+      "category": "exact SELECTED generator/source diff; not installed by curation",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 508,
+      "storedSha256": "59adbbda30f21ee7c48171e8878da0076eb93a0b49813e945d8a63beacc8cefa",
+      "original": {
+        "source": "/tmp/can-release-key-candidate-r1/drink-can.diff",
+        "bytes": 1427,
+        "sha256": "f09ae8ce6c4f7f22698ccacdba196ffd0b7a98d14a2eb89009197e6d1ef61fd4"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "source/proposal.json",
+      "category": "unaltered historical PREPARED/UNBAKED proposal",
+      "encoding": "exact copy",
+      "storedBytes": 6107,
+      "storedSha256": "56c3b013fb233e91a54e2ea5ef4738cef92ab89de262a961df9d9d1e08a33518",
+      "original": {
+        "source": "/tmp/can-release-key-candidate-r1/proposal.json",
+        "bytes": 6107,
+        "sha256": "56c3b013fb233e91a54e2ea5ef4738cef92ab89de262a961df9d9d1e08a33518"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "source/REVIEW.md",
+      "category": "unaltered historical PREPARED/UNBAKED proposal",
+      "encoding": "exact copy",
+      "storedBytes": 5384,
+      "storedSha256": "df79cd2212248b57245b0f6b7885fc18a5fa52e78397eb151311ef4372f872da",
+      "original": {
+        "source": "/tmp/can-release-key-candidate-r1/REVIEW.md",
+        "bytes": 5384,
+        "sha256": "df79cd2212248b57245b0f6b7885fc18a5fa52e78397eb151311ef4372f872da"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native/selected-ed4f-drink-can.js.gz",
+      "category": "exact selected generated motion",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 38775,
+      "storedSha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+        "bytes": 161390,
+        "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native/selected-cca730-drink-can.verify.json.gz",
+      "category": "exact selected generated verification data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 23684,
+      "storedSha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/tests/drink-can.verify.json",
+        "bytes": 85533,
+        "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/preflight.json",
+      "category": "exact original preparation/completion/query provenance",
+      "encoding": "exact copy",
+      "storedBytes": 109531,
+      "storedSha256": "28cbf0a5449c5e6ca36b824d77f38818bebc9e49d33437752e3b10ce3e7c0183",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/preflight.json",
+        "bytes": 109531,
+        "sha256": "28cbf0a5449c5e6ca36b824d77f38818bebc9e49d33437752e3b10ce3e7c0183"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/completion.json",
+      "category": "exact original preparation/completion/query provenance",
+      "encoding": "exact copy",
+      "storedBytes": 2686,
+      "storedSha256": "f0cb9917f8d2eaad40e63fdf3031bb08f8f4be1960412fc3145719ac34e32209",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/completion.json",
+        "bytes": 2686,
+        "sha256": "f0cb9917f8d2eaad40e63fdf3031bb08f8f4be1960412fc3145719ac34e32209"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/glb-input-identity.json",
+      "category": "exact original preparation/completion/query provenance",
+      "encoding": "exact copy",
+      "storedBytes": 719,
+      "storedSha256": "2435b2df0dd16a54a4beb1c95a4cec90a1b1b3728699d1d7483e3b9ef07b6a02",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/glb-input-identity.json",
+        "bytes": 719,
+        "sha256": "2435b2df0dd16a54a4beb1c95a4cec90a1b1b3728699d1d7483e3b9ef07b6a02"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/validation-preflight.json",
+      "category": "exact original preparation/completion/query provenance",
+      "encoding": "exact copy",
+      "storedBytes": 2359,
+      "storedSha256": "3c457bc2b2f4856da9f2cef3b75dc95b4557a70533db18829d3c29ca10478468",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/validation-preflight.json",
+        "bytes": 2359,
+        "sha256": "3c457bc2b2f4856da9f2cef3b75dc95b4557a70533db18829d3c29ca10478468"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/validation-completion.json",
+      "category": "exact original preparation/completion/query provenance",
+      "encoding": "exact copy",
+      "storedBytes": 2769,
+      "storedSha256": "ff4295711b42a7cdd6d21e15fcb0e208f56438acd9d7d1a627a34104da4e5e21",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/validation-completion.json",
+        "bytes": 2769,
+        "sha256": "ff4295711b42a7cdd6d21e15fcb0e208f56438acd9d7d1a627a34104da4e5e21"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/pole-query-protocol.json",
+      "category": "exact original preparation/completion/query provenance",
+      "encoding": "exact copy",
+      "storedBytes": 1361,
+      "storedSha256": "f3f0d8b991a98f91ecec3ee6cecf8eba595e01bc4f342a85302e0dda38430dd8",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/pole-query-protocol.json",
+        "bytes": 1361,
+        "sha256": "f3f0d8b991a98f91ecec3ee6cecf8eba595e01bc4f342a85302e0dda38430dd8"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/dependency-manifest.json.gz",
+      "category": "exact external copied-dependency inventory",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 9249,
+      "storedSha256": "760f3e2698ddd979ed06f22bf094cb0e6e0a85a28a40e483612b71523bc04230",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/dependencies/manifest.json",
+        "bytes": 32685,
+        "sha256": "40893852887513f637610820fc18a19063a4801fa53f412c840072d05bec709e"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "provenance/postcheck-source.py",
+      "category": "original native completion postcheck source, not run by curation",
+      "encoding": "exact copy",
+      "storedBytes": 5481,
+      "storedSha256": "e356854c03746d291c77755ee0d4381cea3ba8aa50fa44aa841e09cd1d2f60d7",
+      "original": {
+        "source": "/tmp/postcheck-can-release-key-bake.py",
+        "bytes": 5481,
+        "sha256": "e356854c03746d291c77755ee0d4381cea3ba8aa50fa44aa841e09cd1d2f60d7"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-numeric/report.json.gz",
+      "category": "exact saved numeric native A/B data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 120044,
+      "storedSha256": "0559a4511c8dc2d3c06ef2e921837983fd8ad967bc4f41e558b202ae9fe21c4a",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-numeric-ab-r1/report.json",
+        "bytes": 577491,
+        "sha256": "02cd4114199ff71f079ff8a6a2f4eb1ce1c4d8a638f6292ef22ded351fd9632d"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-numeric/native-details.json.gz",
+      "category": "exact saved numeric native A/B data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 123646,
+      "storedSha256": "81c890372d853fb76fd00b3db8f4781b09de46c820603f0d3497b4204ff5d536",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-numeric-ab-r1/native-details.json",
+        "bytes": 844447,
+        "sha256": "8ce9edc8c9e682e0c54ea6e460b9b52b48bda62f9846286afcf5e787169b1adb"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-numeric/release-stencil.json.gz",
+      "category": "exact saved numeric native A/B data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 108829,
+      "storedSha256": "e0adec5c8f871fd58d1f73f1590535c21fa898f6cc84906e661c1ccb4ff0fe3c",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-numeric-ab-r1/release-stencil.json",
+        "bytes": 618523,
+        "sha256": "d94ae4e50401958bfcd908b304ac9c748cae8f8f94896c99b022cac437ef928f"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-numeric/used-inputs.json.gz",
+      "category": "exact saved numeric native A/B data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 112630,
+      "storedSha256": "f49d2f685f13a4c30a6bfa0c867bfbb8e89441b6240f026304160fa8ce780a16",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-numeric-ab-r1/used-inputs.json",
+        "bytes": 456391,
+        "sha256": "ff7eda1b611a40968d10edff11e2c19c0d76f89cbe76a9b5107a1c2f093880fa"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-numeric/analysis-source.py",
+      "category": "exact native A/B numeric source",
+      "encoding": "exact copy",
+      "storedBytes": 19709,
+      "storedSha256": "c1ebda4391fa5582f23d8182031ad2000198d9e89433e187bfe310950c8afb99",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-numeric-ab-r1/analysis-source.py",
+        "bytes": 19709,
+        "sha256": "c1ebda4391fa5582f23d8182031ad2000198d9e89433e187bfe310950c8afb99"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-pole/report.json.gz",
+      "category": "exact single saved-blend curve-query data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 215810,
+      "storedSha256": "849ec18e6ac9f4c1885c96321fc3fdc8693d5c61e87c4b8bb87b9ce292e0392a",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-pole-curves-r1/report.json",
+        "bytes": 1967714,
+        "sha256": "0d124500b79707a70aee60955e11afa6ff923c8167fb4f47a5841855e2396c92"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-pole/control-curves.json.gz",
+      "category": "exact single saved-blend curve-query data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 103889,
+      "storedSha256": "adf8a37f05f795c4d77aeb69814dd0eb6efd8c25d37236c716af605c85dd41dc",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-pole-curves-r1/control-curves.json",
+        "bytes": 840787,
+        "sha256": "e1ee3cad592d72409e533d1a3e4aba456accd03d4fb9c1ec1ec921b095152aae"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-pole/candidate-curves.json.gz",
+      "category": "exact single saved-blend curve-query data",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 104289,
+      "storedSha256": "d5af21de469d85e3004e04e17c73db8964669f0d531e7f62c237eca4c0f83a38",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-pole-curves-r1/candidate-curves.json",
+        "bytes": 844027,
+        "sha256": "2f28520592e20d5f9852f6d90ddb913c373266cdbe41f552ac5ecf94c79828fd"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "native-pole/query-source.py",
+      "category": "original read-only saved native curve query source",
+      "encoding": "exact copy",
+      "storedBytes": 5381,
+      "storedSha256": "0e4a02fff0e1152a4825594bfcabef9105e2f091cef7975a3f4a1b4a803b68b6",
+      "original": {
+        "source": "/tmp/read-native-can-control-curves.py",
+        "bytes": 5381,
+        "sha256": "0e4a02fff0e1152a4825594bfcabef9105e2f091cef7975a3f4a1b4a803b68b6"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "focused-validation/REVIEW.md",
+      "category": "exact final focused-runtime review/comparison source",
+      "encoding": "exact copy",
+      "storedBytes": 4350,
+      "storedSha256": "bba57a7c175a45da62c736d4d67bfa0aaeb740da24ac13e142a9a94291b9815d",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-runtime-validation/REVIEW.md",
+        "bytes": 4350,
+        "sha256": "bba57a7c175a45da62c736d4d67bfa0aaeb740da24ac13e142a9a94291b9815d"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "focused-validation/official-audit-comparison-source.py",
+      "category": "exact final focused-runtime review/comparison source",
+      "encoding": "exact copy",
+      "storedBytes": 12392,
+      "storedSha256": "8dbf175b20c107a6f44c9e7497fcd37bf5bb31ca9dfea8ecc3c62f0efbaadd20",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-runtime-validation/official-audit-comparison-source.py",
+        "bytes": 12392,
+        "sha256": "8dbf175b20c107a6f44c9e7497fcd37bf5bb31ca9dfea8ecc3c62f0efbaadd20"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "focused-validation/official-audit-comparison.sha256",
+      "category": "exact final focused-runtime review/comparison source",
+      "encoding": "exact copy",
+      "storedBytes": 97,
+      "storedSha256": "eb30593779cb1d80d00a9d9ff8bc71f196200ed0f24acc6376907eba49426c44",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-runtime-validation/official-audit-comparison.sha256",
+        "bytes": 97,
+        "sha256": "eb30593779cb1d80d00a9d9ff8bc71f196200ed0f24acc6376907eba49426c44"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "focused-validation/official-audit-comparison.json.gz",
+      "category": "all42 exact comparison payloads, metadata and limits",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 8392,
+      "storedSha256": "d05db44d92ce37ddc560af0fc150998383760c48f2df37a32489f37d122fffc7",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/native-runtime-validation/official-audit-comparison.json",
+        "bytes": 97091,
+        "sha256": "3ac449855bfa1889dc12e93fb75bdd299851df5c9d606d7006d288d972acc4c2"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "focused-validation/selected-candidate-animation-audit.json",
+      "category": "complete original official audit payload; control is reused",
+      "encoding": "exact copy",
+      "storedBytes": 22227,
+      "storedSha256": "b2b652ce6e1b964d6abe0f7daccbc389218d33a74518329ca8bdba9123b9f88d",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+        "bytes": 22227,
+        "sha256": "b2b652ce6e1b964d6abe0f7daccbc389218d33a74518329ca8bdba9123b9f88d"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "focused-validation/reused-control-animation-audit.json",
+      "category": "complete original official audit payload; control is reused",
+      "encoding": "exact copy",
+      "storedBytes": 23058,
+      "storedSha256": "84a8d2a6a9cbbf297304ee52866d7896587c7d4280c79eaa6873f3a37eef7ccc",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/native-can-official-audit/animation-audit.json",
+        "bytes": 23058,
+        "sha256": "84a8d2a6a9cbbf297304ee52866d7896587c7d4280c79eaa6873f3a37eef7ccc"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "independent/REVIEW.md",
+      "category": "original independent saved native review/source",
+      "encoding": "exact copy",
+      "storedBytes": 4332,
+      "storedSha256": "e7cfee93d0606f26867c4e73755244c981152af23d104498390225031f60938d",
+      "original": {
+        "source": "/tmp/can-release-key-native-independent-r1/REVIEW.md",
+        "bytes": 4332,
+        "sha256": "e7cfee93d0606f26867c4e73755244c981152af23d104498390225031f60938d"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "independent/analysis.py",
+      "category": "original independent saved native review/source",
+      "encoding": "exact copy",
+      "storedBytes": 6541,
+      "storedSha256": "87624425ca8e826f5d89b898e246066bb0116fd0be013b99519ee9a8f26c83d1",
+      "original": {
+        "source": "/tmp/can-release-key-native-independent-r1/analysis.py",
+        "bytes": 6541,
+        "sha256": "87624425ca8e826f5d89b898e246066bb0116fd0be013b99519ee9a8f26c83d1"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "independent/report.json.gz",
+      "category": "complete independent native numeric report",
+      "encoding": "gzip lossless mtime0",
+      "storedBytes": 84690,
+      "storedSha256": "594e2f0c6d193a8c48abc1a5cee932578cf316328d20bf6c8cb247515e827c3a",
+      "original": {
+        "source": "/tmp/can-release-key-native-independent-r1/report.json",
+        "bytes": 474618,
+        "sha256": "13bbf796ac35d11e06bfdaa5c186933a7fdaeb8966851012b625e0660dadff99"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-drink-can-test.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 2089,
+      "storedSha256": "c324c37a1bc733bb5fa537bfb071d394c1f2fd87dd55075a432b69bab594ee45",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-can-test.txt",
+        "bytes": 2089,
+        "sha256": "c324c37a1bc733bb5fa537bfb071d394c1f2fd87dd55075a432b69bab594ee45"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-drink-can-test.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 317,
+      "storedSha256": "ce94e4f71b18606d684aa42179237f8f092b3da1352129230f6b912f501fb34b",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-can-test.status.json",
+        "bytes": 317,
+        "sha256": "ce94e4f71b18606d684aa42179237f8f092b3da1352129230f6b912f501fb34b"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-drink-handoff-test.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 2232,
+      "storedSha256": "a24a10f8d62cb91b6d7c8893607a05c2e6c2779340edb8ded057977667457b20",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-handoff-test.txt",
+        "bytes": 2232,
+        "sha256": "a24a10f8d62cb91b6d7c8893607a05c2e6c2779340edb8ded057977667457b20"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-drink-handoff-test.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 325,
+      "storedSha256": "c3c1863bb85fe64cea5acba1341f008a06a9da83a33b1c40aace49280ad6a3bc",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-handoff-test.status.json",
+        "bytes": 325,
+        "sha256": "c3c1863bb85fe64cea5acba1341f008a06a9da83a33b1c40aace49280ad6a3bc"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-drink-grip-test.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 533,
+      "storedSha256": "6a4850752d050affe357ab334af766148e38d40898c100a0d854b90266ae5f1b",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-grip-test.txt",
+        "bytes": 533,
+        "sha256": "6a4850752d050affe357ab334af766148e38d40898c100a0d854b90266ae5f1b"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-drink-grip-test.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 319,
+      "storedSha256": "9cef55c901182dfb158aa9f08db16ccf99f7d19adf4edfca48e67851a906be05",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-grip-test.status.json",
+        "bytes": 319,
+        "sha256": "9cef55c901182dfb158aa9f08db16ccf99f7d19adf4edfca48e67851a906be05"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-native-can-official-audit.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 605,
+      "storedSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-native-can-official-audit.txt",
+        "bytes": 605,
+        "sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-native-can-official-audit.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 401,
+      "storedSha256": "45191c755a9dd1a12867b5b3a67248d429f329f08310674ecbc95b270ec35d3f",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-native-can-official-audit.status.json",
+        "bytes": 401,
+        "sha256": "45191c755a9dd1a12867b5b3a67248d429f329f08310674ecbc95b270ec35d3f"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-drink-can-test.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 2091,
+      "storedSha256": "ddd4e956d55056b63d1e84f084d5b2597ee1a96fed5ccf0e523ac92718eba1e0",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.txt",
+        "bytes": 2091,
+        "sha256": "ddd4e956d55056b63d1e84f084d5b2597ee1a96fed5ccf0e523ac92718eba1e0"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-drink-can-test.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 214,
+      "storedSha256": "f2b7b5dd742d6fac956fcfea0a2158f5e8f92ea8e754aae931d5eaf527a029d3",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-can-test.status.json",
+        "bytes": 214,
+        "sha256": "f2b7b5dd742d6fac956fcfea0a2158f5e8f92ea8e754aae931d5eaf527a029d3"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-drink-handoff-test.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 2231,
+      "storedSha256": "65f926fd1b0350c0d2968cbe6e7969b2d9a2d8e8ed9bcbfe901d861937fea2a7",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.txt",
+        "bytes": 2231,
+        "sha256": "65f926fd1b0350c0d2968cbe6e7969b2d9a2d8e8ed9bcbfe901d861937fea2a7"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-drink-handoff-test.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 311,
+      "storedSha256": "7ba3cc6f7efe854d9e71e6036408df7a977d196da2c04550e7cbbd145d09f8a6",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-handoff-test.status.json",
+        "bytes": 311,
+        "sha256": "7ba3cc6f7efe854d9e71e6036408df7a977d196da2c04550e7cbbd145d09f8a6"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-drink-grip-test.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 532,
+      "storedSha256": "b43fd5d864692bcbe0612ecaa2bc412bae34b003536fdf0d00784f90cf11f96a",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.txt",
+        "bytes": 532,
+        "sha256": "b43fd5d864692bcbe0612ecaa2bc412bae34b003536fdf0d00784f90cf11f96a"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-drink-grip-test.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 305,
+      "storedSha256": "d675b32528a56e1baef973438c49c5ee780c041b27f023f416d9e2611cc1e63e",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-drink-grip-test.status.json",
+        "bytes": 305,
+        "sha256": "d675b32528a56e1baef973438c49c5ee780c041b27f023f416d9e2611cc1e63e"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-native-can-official-audit.txt",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 605,
+      "storedSha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native-can-official-audit.txt",
+        "bytes": 605,
+        "sha256": "061e9f558251850949b55521ad5caec80c6086568e160d6dfe35965941c47a07"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/control-native-can-official-audit.status.json",
+      "category": "exact command log/status; control reused, no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 387,
+      "storedSha256": "f6a971ae55041771f6e445d02029f0cb253707bffd9b8a920ab6f05aa0f5b590",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native-can-official-audit.status.json",
+        "bytes": 387,
+        "sha256": "f6a971ae55041771f6e445d02029f0cb253707bffd9b8a920ab6f05aa0f5b590"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/candidate-native.txt",
+      "category": "original native/query/environment/checkout transcript",
+      "encoding": "exact copy",
+      "storedBytes": 814,
+      "storedSha256": "3498f87347ce1e6167254d123882a32dad4e9e5e1f781e8bef2382747609648c",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-native.txt",
+        "bytes": 814,
+        "sha256": "3498f87347ce1e6167254d123882a32dad4e9e5e1f781e8bef2382747609648c"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/pole-query.txt",
+      "category": "original native/query/environment/checkout transcript",
+      "encoding": "exact copy",
+      "storedBytes": 848,
+      "storedSha256": "8fd4acda51fcd6b34a8b6e0b2f0e4e13ffe176bfc61855bf13bc203f88fee868",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/pole-query.txt",
+        "bytes": 848,
+        "sha256": "8fd4acda51fcd6b34a8b6e0b2f0e4e13ffe176bfc61855bf13bc203f88fee868"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/blender-version.txt",
+      "category": "original native/query/environment/checkout transcript",
+      "encoding": "exact copy",
+      "storedBytes": 14,
+      "storedSha256": "e8c2acc53fbac585a6becc0dbed623c375ac68a570efb4dba6d1ddcc59593ecc",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/blender-version.txt",
+        "bytes": 14,
+        "sha256": "e8c2acc53fbac585a6becc0dbed623c375ac68a570efb4dba6d1ddcc59593ecc"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/town-checkout.txt",
+      "category": "original native/query/environment/checkout transcript",
+      "encoding": "exact copy",
+      "storedBytes": 3415,
+      "storedSha256": "e3f60d7f12cc8a368c980258703659d3a15b2d2b77dbc3269283502762e10272",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/town-checkout.txt",
+        "bytes": 3415,
+        "sha256": "e3f60d7f12cc8a368c980258703659d3a15b2d2b77dbc3269283502762e10272"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/office-checkout.txt",
+      "category": "original native/query/environment/checkout transcript",
+      "encoding": "exact copy",
+      "storedBytes": 2594,
+      "storedSha256": "d5f7073ca6f25d6690e78fc744a8c4307e4093d01b0a902bc5ea6f83e44d28f6",
+      "original": {
+        "source": "/workspace/johansson-checks/can-release-key-bake-r1/logs/office-checkout.txt",
+        "bytes": 2594,
+        "sha256": "d5f7073ca6f25d6690e78fc744a8c4307e4093d01b0a902bc5ea6f83e44d28f6"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    },
+    {
+      "path": "commands/reused-control-native.txt",
+      "category": "original closed control bake transcript; no rerun",
+      "encoding": "exact copy",
+      "storedBytes": 808,
+      "storedSha256": "bcde0097f67c597015d38c710d4549f224d5ddccff654a43f6dfc127abf1d50f",
+      "original": {
+        "source": "/workspace/johansson-checks/can-native-bake-r1/logs/control-native.txt",
+        "bytes": 808,
+        "sha256": "bcde0097f67c597015d38c710d4549f224d5ddccff654a43f6dfc127abf1d50f"
+      },
+      "copyOrDecompressionVerifiedExact": true
+    }
+  ],
+  "externalPinnedEvidence": [
+    {
+      "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "5d00500a1fe87e0cc228dc55c53c574c22e9761bbee8bdcb90c8627f823f9c50"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388468,
+      "sha256": "97ac782b9044dcee457b9e50bec9433e41bfd6b92ee414410590f63bdd41579e"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "86d329db30e5f3849ae6ec0ae81662418b44a98343fa35c1f27b7be6e8245234"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5386615,
+      "sha256": "f3c10e9f3f10d433d30e2b9f1d4d58717cdf29d6c4818ae601754d6f83097366"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 161369,
+      "sha256": "435b133f2132cc775e229ad57a6bf5850e9e74f36cd4867bd4fde197bd32d117"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85540,
+      "sha256": "8b79481a0d2031b5b0747e6173fa370686fa526590bc155cc7ea492185829083"
+    },
+    {
+      "source": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/tools/blender/drink-can.py",
+      "bytes": 70894,
+      "sha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2"
+    },
+    {
+      "source": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-pitch-pilot-2026-11-28/manifest.json",
+      "bytes": 29125,
+      "sha256": "230a3412fb7883beb9e76e28a79d8e332aaad7e45a6bdd514d9dcf5aaeb47f06"
+    },
+    {
+      "source": "/workspace/nj22az.github.io/johansson-town/docs/qa/drink-can-pitch-pilot-2026-11-28/SHA256SUMS",
+      "bytes": 5446,
+      "sha256": "79900343217c398368a31e30827ac0398b8a7aa5a817b1aacff568d1d964341b"
+    },
+    {
+      "source": "/tmp/analyse-native-can-key-ab.py",
+      "bytes": 19709,
+      "sha256": "c1ebda4391fa5582f23d8182031ad2000198d9e89433e187bfe310950c8afb99"
+    }
+  ],
+  "externalFullInputInventory": {
+    "nativeNumericUsedInputs": "native-numeric/used-inputs.json.gz",
+    "savedPinsVerified": 2060,
+    "dependencyManifest": "provenance/dependency-manifest.json.gz",
+    "dependencyPinsVerified": 168,
+    "candidateTown": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town",
+    "closedControlTown": "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town",
+    "largeGlbBlendKitCopied": false
+  },
+  "protectedLiveBeforeAndAfter": {
+    "tools/blender/drink-can.py": {
+      "source": "/workspace/nj22az.github.io/johansson-town/tools/blender/drink-can.py",
+      "bytes": 70894,
+      "sha256": "0dd9d2db7e933752c534a5ca42bde4c43ab58d57cf4121f3a574c3d55cb59da2"
+    },
+    "src/avatars/motions/drink-can.js": {
+      "source": "/workspace/nj22az.github.io/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 161369,
+      "sha256": "73945f0be1dc72a62ebac0eda0c17d8bd7128629b3490d568489f7da0ecf1e59"
+    },
+    "tests/drink-can.verify.json": {
+      "source": "/workspace/nj22az.github.io/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85538,
+      "sha256": "14d66f7f8fdd0485ff2604443a9326489f279683a4887ec9a7d9f8c5e38349f9"
+    },
+    "tests/animation-principles.baseline.json": {
+      "source": "/workspace/nj22az.github.io/johansson-town/tests/animation-principles.baseline.json",
+      "bytes": 18019,
+      "sha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96"
+    }
+  },
+  "verification": {
+    "everyCopyOrDecompressedByteExact": true,
+    "allOriginalInputsStableBeforeAfter": true,
+    "all2060SavedNumericPinsMatchedBeforeAfter": true,
+    "all168DependencyPinsMatchedBeforeAfter": true,
+    "protectedLiveStableBeforeAfter": true,
+    "TownImportsOrReplay": false,
+    "TestsOrAudit": false,
+    "BlenderOrRender": false,
+    "stagingCommitOrPublication": false,
+    "initialMetadataReaderCorrection": "First curation attempt stopped before writes because status_rows is integer42 rather than an array; reader corrected to require exactly42. No evidence or validation process was rerun.",
+    "curationScript": {
+      "source": "/tmp/curate-can-release-selected-20261128.py",
+      "bytes": 19503,
+      "sha256": "4cf493fdcf4b86bae7198ff0e295ffc7ccd1287dcf6ade46da1839a0bbdb0897"
+    }
+  },
+  "readme": {
+    "path": "README.md",
+    "bytes": 5788,
+    "sha256": "41bc4b5ae0f89f0b268a67a1a50f0091de1ea7520215bfc6d9ae1bc9abd64a75"
+  },
+  "limits": [
+    "Selected incremental change, pending full principles/current selected actor/visual/guard validation.",
+    "Official42 statuses unchanged8FAIL; scoped fixed-baseline additions remain.",
+    "Passing specific late hand ratio/peak not serialized; no inferred after-metric.",
+    "Vy passing metrics worsen, later native extrema shift, spatial segmentation changes.",
+    "Target change and duplicate same-frame pole-history sample are coupled.",
+    "Unchanged73945 actor/first-pull diagnostics are excluded as candidate proof.",
+    "Historical PREPARED/UNBAKED headers preserved; completion receipts establish actual later runs."
+  ]
+}

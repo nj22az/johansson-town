@@ -1,0 +1,29 @@
+Measured drink handoff maxima: {"wristStep":0.02744227448031495,"jointTurn":0.2283298164166466,"angularStepChange":0.05694597678857519,"wristExcess":0.03877383954395763,"headTranslation":0,"clavicleStep":0}
+✔ the first authored coffee and hot-sake sip after a can reaches the lips on the same animator (1331.704665ms)
+ℹ Maximum first-sip rim error: 0.000mm
+✔ the real rendered can pose eases into coffee without a wrist snap after the adapter fits it (435.178193ms)
+ℹ Maximum entry wrist step: 26.332mm
+✔ interrupting the handoff returns from its current rendered pose, with no frozen or jumping wrist (191.836514ms)
+ℹ Maximum interrupted-release wrist step: 7.945mm
+✔ a bought-can gesture transfers ownership even when generic consumption is null (147.849901ms)
+✔ the ordinary coffee cycle keeps its authored arc and exact contact without the former elbow velocity step (761.196205ms)
+ℹ Maximum coffee-only angular step change: 0.0404030rad (former Sverker fault0.0611427rad)
+✔ interrupting a keyed can at the lips eases the actual wrist back to rest (172.351687ms)
+ℹ Maximum keyed-can release wrist step: 25.651mm
+✔ a second vessel after one Sit frame keeps the displayed pose and closes the extreme-body contact continuously (283.982309ms)
+ℹ Second-vessel maximum wrist step 13.064mm; final rim error 0.000mm
+✔ a displayed idle can keeps its actual source through keyed entry, the whole performance, fade-out and expiry (4591.917721ms)
+ℹ Whole keyed can maximum step 27.406mm; first displayed-source join 0.100mm; lip error 0.000mm
+✔ interrupting and restarting the same displayed can preserves the real intermediate pose (2307.660817ms)
+ℹ Interrupted/restarted can maximum step 29.488mm; source join 0.216mm
+✔ idle sealed and opened cans own only the right arm and leave ordinary acting and tab state alone (4117.124359ms)
+✔ full keyed can ownership preserves the original retarget independently of its actual cached source (9890.872069ms)
+ℹ 24 measured paired full-ownership poses and rim/lip comparisons; 24 strict2mm actual sources; 8 actual finger/ring comparisons
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25334.776406

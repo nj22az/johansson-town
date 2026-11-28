@@ -1,0 +1,6 @@
+{"report": "/workspace/johansson-checks/can-release-key-bake-r1/native-pole-curves-r1/report.json", "inputsStable": true, "changedControllerCurves": ["pose.bones[\"pole.R\"].location#0", "pose.bones[\"pole.R\"].location#1", "pose.bones[\"pole.R\"].location#2", "pose.bones[\"ik.R\"].location#0", "pose.bones[\"ik.R\"].location#1", "pose.bones[\"ik.R\"].location#2", "pose.bones[\"ik.R\"].rotation_quaternion#0", "pose.bones[\"ik.R\"].rotation_quaternion#1", "pose.bones[\"ik.R\"].rotation_quaternion#2", "pose.bones[\"ik.R\"].rotation_quaternion#3"]}
+Blender 4.3.2
+Read blend: "/workspace/johansson-checks/can-native-bake-r1/control-office/johansson-town/output/drink-can-native/drink-can.blend"
+Read blend: "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town/output/drink-can-native/drink-can.blend"
+
+Blender quit

@@ -1,0 +1,68 @@
+{
+  "status": "AUTHORIZED_CANDIDATE_FOCUSED_PASS_COMPLETED_INPUTS_STABLE_NOT_FULL_ACCEPTANCE",
+  "completedUTC": "2026-11-28T13:08:47.273617+00:00",
+  "all1021CandidateSourcePinsStable": true,
+  "allNativeOutputPinsStable": true,
+  "all168DependencyPinsStable": true,
+  "unchangedTestAndAuditToolPins": {
+    "tests/drink-can.test.mjs": "50229f3838c67d18278ea2c38f87fd30362e28e5255059f6821fbafe1176dac6",
+    "tests/drink-handoff.test.mjs": "e1001b896e5ddb17ec567c9e6a6a0d0c5c78d71d35003f31a0ec32e2194d870a",
+    "tests/drink-grip.test.mjs": "3aab00cbe3091c02c9e4125238010a7ae0d79a24f2c6027acc269dce4528588c",
+    "tools/animation-audit.mjs": "a8a064a6e13a0e25712b7ff76c1c5993697f9e65ed7880ebd002a909631a6810"
+  },
+  "fixedBaselineSha256": "47fd18dc69d2a754986cecb2e49c1716b0d6a13cdcb06f65be0a562c8f8bef96",
+  "protectedLiveGeneratorMotionVerifyBaselineStable": true,
+  "reusedClosedControl5OutputsStable": true,
+  "poleReaderAll4InputsStable": true,
+  "statuses": {
+    "drink-can-test": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-can.test.mjs"
+      ],
+      "cwd": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town",
+      "exit_code": 0,
+      "log": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-can-test.txt"
+    },
+    "drink-handoff-test": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-handoff.test.mjs"
+      ],
+      "cwd": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town",
+      "exit_code": 0,
+      "log": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-handoff-test.txt"
+    },
+    "drink-grip-test": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/drink-grip.test.mjs"
+      ],
+      "cwd": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town",
+      "exit_code": 0,
+      "log": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-drink-grip-test.txt"
+    },
+    "native-can-official-audit": {
+      "argv": [
+        "node",
+        "tools/animation-audit.mjs",
+        "--moves",
+        "DrinkCan,DrinkCanOpened",
+        "--out",
+        "output/native-can-official-audit",
+        "--quiet"
+      ],
+      "cwd": "/workspace/johansson-checks/can-release-key-bake-r1/candidate-office/johansson-town",
+      "exit_code": 0,
+      "log": "/workspace/johansson-checks/can-release-key-bake-r1/logs/candidate-native-can-official-audit.txt"
+    }
+  },
+  "candidateOfficialReportSha256": "b2b652ce6e1b964d6abe0f7daccbc389218d33a74518329ca8bdba9123b9f88d",
+  "noFullPrinciplesGuardRenderOrPublication": true
+}

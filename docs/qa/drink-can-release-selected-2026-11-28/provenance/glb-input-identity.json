@@ -1,0 +1,25 @@
+{
+  "literalGlbBytesEqual": false,
+  "jsonDifferences": [
+    {
+      "path": "$.materials[0].extras.garment.texture.uuid",
+      "control": "c9f134f6-db8a-40b7-80e1-e0659da8e18c",
+      "candidate": "630dd322-4b36-4188-8905-a29f397862af"
+    },
+    {
+      "path": "$.materials[0].extras.garment.texture.image",
+      "control": "e2d7a067-d77d-454a-87aa-a9d493671096",
+      "candidate": "2551b0ea-7def-4d28-a894-96a8fd3327bf"
+    }
+  ],
+  "nonJsonChunksEqual": true,
+  "nonJsonChunks": [
+    {
+      "type": 5130562,
+      "bytes": 12065420,
+      "sha256": "eeda1f13b3d6a05cc28d68eb8669a40cfac29463fc3a1ada94f1850885cffecd"
+    }
+  ],
+  "kitBytesEqual": true,
+  "onlyPreviouslyClassifiedNonMotionUuidExtras": true
+}
