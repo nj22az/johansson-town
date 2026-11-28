@@ -1,0 +1,10 @@
+phone-safe-angles opening compiled runtime
+phone-safe-angles waiting for compiled Start gate
+phone-safe-angles clicking Start
+phone-safe-angles real game running; loading actual nest/shop
+phone-safe-angles explicit sakura-approach stock24 requested0.00s
+phone-safe-angles explicit sakura-enter stock24 requested5.00s
+phone-safe-angles explicit sakura-aisle stock24 requested8.00s
+phone-safe-angles explicit sakura-shelf stock24 requested16.00s
+{"case":"phone-safe-angles","passed":true,"video":"phone-safe-angles/full-finalized-playwright.webm"}
+{"out":"/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z","passed":true,"localRuntimePassed":true,"liveBeforePassed":null,"sourceStable":true,"assetStable":true,"harnessStable":true,"visualReviewStillRequired":true}

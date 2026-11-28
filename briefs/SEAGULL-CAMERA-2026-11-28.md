@@ -141,3 +141,12 @@ official compiled boot-DAhJmbwB.js. Source21/21, gull regressions25/25, runtime 
 unchanged damp pad5mm above its old anchor and the route met a drain; corrected anchors use the real pad and clear the
 drain. Exact geometry comparison is byte-identical. New compiled market/sea camera checks remain pending. See the
 11:06 continuation entry for frozen inputs, limits and outstanding work.
+
+Current unpublished checkpoint011faa6 has shared perspective and truthful Ham/Tuna label words, official source/runtime
+945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251, boot-DRf7QIYq.js. The compiled sea desktop natural and
+fresh phone checkpoint captures pass real water/contact/eye/body/fish/clock checks. The new short phone fish and Sakura
+inspection captures also pass; real packed shelf counts24→23, same three-part bill package and one saved debit are
+verified again on this build. Root inspected the actual-eye and clear posed side/rear images. Attachment/context is
+accepted; very close food crops in true-eye views, and no whole-silhouette, continuous-film or hardware claim follows.
+Exact reports, selected images, capture tools and limits: [compiled food QA](../docs/qa/gull-food-runtime-2026-11-28/README.md).
+The earlier full stock-to-roof/return proof keeps its ownc71 identity; it is not relabeled as945. Main is untouched.

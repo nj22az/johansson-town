@@ -1,0 +1,25 @@
+desktop-natural opening compiled fish story
+desktop-natural NATURAL market-peck 0.016 heldfalse
+desktop-natural NATURAL market-peck 0.416 heldfalse
+desktop-natural NATURAL market-peck 0.816 heldfalse
+desktop-natural NATURAL market-peck 1.216 heldfalse
+desktop-natural NATURAL market-peck 1.516 heldfalse
+desktop-natural NATURAL market-peck 2.016 heldfalse
+desktop-natural NATURAL market-peck 2.416 heldfalse
+desktop-natural NATURAL market-peck 2.816 heldfalse
+desktop-natural NATURAL market-peck 3.116 heldfalse
+desktop-natural NATURAL market-peck 3.616 heldtrue
+desktop-natural NATURAL market-peck 4.016 heldtrue
+desktop-natural NATURAL market-peck 4.616 heldtrue
+desktop-natural NATURAL market-peck 5.016 heldtrue
+desktop-natural NATURAL market-peck 5.316 heldtrue
+desktop-natural NATURAL market-peck 5.716 heldtrue
+desktop-natural NATURAL market-peck 6.116 heldtrue
+desktop-natural NATURAL market-peck 6.516 heldtrue
+desktop-natural NATURAL market-peck 6.916 heldtrue
+desktop-natural NATURAL market-leave 0.116 heldtrue
+desktop-natural NATURAL market-leave 0.516 heldtrue
+{"case":"desktop-natural","passed":true}
+phone-stepped opening compiled fish story
+{"case":"phone-stepped","passed":true}
+{"out":"/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z","passed":true,"sourceStable":true,"visualInspectionRequired":true}

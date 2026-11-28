@@ -1,0 +1,89 @@
+[
+  {
+    "id": "sea-945",
+    "rawRoot": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z",
+    "head": "011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17",
+    "canonicalSource": "945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251",
+    "boot": "boot-DRf7QIYq.js",
+    "passed": true,
+    "sourceStable": true,
+    "assetsStable": true,
+    "harness": {
+      "self": "885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86",
+      "reader": "9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef"
+    },
+    "finalHarnessSha256": {
+      "self": "885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86",
+      "reader": "9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef"
+    },
+    "naturalCases": [
+      "desktop-natural"
+    ],
+    "cases": [
+      "desktop-natural",
+      "phone-stepped"
+    ]
+  },
+  {
+    "id": "fish-attachment-945",
+    "rawRoot": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z",
+    "head": "011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17",
+    "canonicalSource": "945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251",
+    "boot": "boot-DRf7QIYq.js",
+    "passed": true,
+    "sourceStable": true,
+    "assetsStable": true,
+    "harness": {
+      "file": "/workspace/gull-fish-attachment-runtime.mjs",
+      "sha256": "33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b",
+      "helperSha256": "bdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159"
+    },
+    "finalHarnessSha256": "33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b",
+    "naturalCases": [],
+    "cases": [
+      "phone-frozen-attachment"
+    ]
+  },
+  {
+    "id": "sandwich-945",
+    "rawRoot": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z",
+    "head": "011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17",
+    "canonicalSource": "945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251",
+    "boot": "boot-DRf7QIYq.js",
+    "passed": true,
+    "sourceStable": true,
+    "assetsStable": true,
+    "harness": {
+      "file": "/workspace/gull-sandwich-angles-runtime.mjs",
+      "sha256": "a84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f",
+      "safeHelperSha256": "bdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159"
+    },
+    "finalHarnessSha256": "a84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f",
+    "naturalCases": [],
+    "cases": [
+      "phone-safe-angles"
+    ]
+  },
+  {
+    "id": "prior-market-2a",
+    "rawRoot": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z",
+    "head": "48e44ec47316fb365bc1b5ede3e18b56d24e5f8c",
+    "canonicalSource": "2a562732e267db3c9e57b777eac1b16e68d5fe7d7425963d31808d88fec6cf8d",
+    "boot": "boot-DAhJmbwB.js",
+    "passed": true,
+    "sourceStable": true,
+    "assetsStable": true,
+    "harness": {
+      "file": "/workspace/gull-fish-runtime-look.mjs",
+      "sha256": "1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d"
+    },
+    "finalHarnessSha256": "1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d",
+    "naturalCases": [
+      "desktop-natural"
+    ],
+    "cases": [
+      "desktop-natural",
+      "phone-stepped"
+    ]
+  }
+]

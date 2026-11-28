@@ -1,0 +1,1941 @@
+{
+  "policy": "Exact original bytes copied or gzip-compressed without reformatting/editing. Every retained compressed output was decompressed and compared byte-for-byte; all raw source files and pinned movies/PNGs rehashed after curation. Archived original protocols retain historical pre-run wording; README gives completed scope.",
+  "retained": [
+    {
+      "source": {
+        "path": "/workspace/curate-gull-food-runtime.py",
+        "bytes": 9159,
+        "sha256": "56b051e87a1ae5a8ae713f68cd5b5f3ea7956f0917ac8f9be0b0352e235b1660"
+      },
+      "retained": "collect.py",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/collect.py",
+        "bytes": 9159,
+        "sha256": "56b051e87a1ae5a8ae713f68cd5b5f3ea7956f0917ac8f9be0b0352e235b1660"
+      },
+      "decompressedSha256": "56b051e87a1ae5a8ae713f68cd5b5f3ea7956f0917ac8f9be0b0352e235b1660",
+      "decompressedBytes": 9159
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/RESULTS.md",
+        "bytes": 2935,
+        "sha256": "917777a41b3940e06f7416db9a72edd99f1818db1798be59e8c23623460fbd6f"
+      },
+      "retained": "sea-945/RESULTS.md",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/RESULTS.md",
+        "bytes": 2935,
+        "sha256": "917777a41b3940e06f7416db9a72edd99f1818db1798be59e8c23623460fbd6f"
+      },
+      "decompressedSha256": "917777a41b3940e06f7416db9a72edd99f1818db1798be59e8c23623460fbd6f",
+      "decompressedBytes": 2935
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/case.json",
+        "bytes": 9480991,
+        "sha256": "d7a36bca26549e163a7a24cc5c09998a4ee10c50e9646137a65121a975660c56"
+      },
+      "retained": "sea-945/desktop-natural/case.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/case.json.gz",
+        "bytes": 188422,
+        "sha256": "ed4f41446d6cc7e4be922e86bd0de6a62502ca267cfdcb64790ac9e099ed64e7"
+      },
+      "decompressedSha256": "d7a36bca26549e163a7a24cc5c09998a4ee10c50e9646137a65121a975660c56",
+      "decompressedBytes": 9480991
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/console.json",
+        "bytes": 1589,
+        "sha256": "1816fbe123971cd32c692602d147afec052d3906d3710f7e73d3202152306e66"
+      },
+      "retained": "sea-945/desktop-natural/console.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/console.json.gz",
+        "bytes": 582,
+        "sha256": "c5fc98e7646149337b9b074c67bcb2935a43cefc38fe9d1b70aaf4d83a3b7d3b"
+      },
+      "decompressedSha256": "1816fbe123971cd32c692602d147afec052d3906d3710f7e73d3202152306e66",
+      "decompressedBytes": 1589
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/natural-approach-eye.png",
+        "bytes": 358392,
+        "sha256": "27d58a655f949fea37d3027d380f8003dea715a1b1732f1b13b1c1e0b332c45a"
+      },
+      "retained": "sea-945/desktop-natural/natural-approach-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/natural-approach-eye.png",
+        "bytes": 358392,
+        "sha256": "27d58a655f949fea37d3027d380f8003dea715a1b1732f1b13b1c1e0b332c45a"
+      },
+      "decompressedSha256": "27d58a655f949fea37d3027d380f8003dea715a1b1732f1b13b1c1e0b332c45a",
+      "decompressedBytes": 358392
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/natural-carry-eye.png",
+        "bytes": 414655,
+        "sha256": "689f3f8ab4e45b2e4b004cb8a2818088e8f766085c4c34ef7f191e299a8c782c"
+      },
+      "retained": "sea-945/desktop-natural/natural-carry-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/natural-carry-eye.png",
+        "bytes": 414655,
+        "sha256": "689f3f8ab4e45b2e4b004cb8a2818088e8f766085c4c34ef7f191e299a8c782c"
+      },
+      "decompressedSha256": "689f3f8ab4e45b2e4b004cb8a2818088e8f766085c4c34ef7f191e299a8c782c",
+      "decompressedBytes": 414655
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/natural-first-observed-pickup-eye.png",
+        "bytes": 167720,
+        "sha256": "9855b3cea829b01e40016aa186c9225fb3df4d97bdaa9d8b46a25b60cf8a53a3"
+      },
+      "retained": "sea-945/desktop-natural/natural-first-observed-pickup-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/natural-first-observed-pickup-eye.png",
+        "bytes": 167720,
+        "sha256": "9855b3cea829b01e40016aa186c9225fb3df4d97bdaa9d8b46a25b60cf8a53a3"
+      },
+      "decompressedSha256": "9855b3cea829b01e40016aa186c9225fb3df4d97bdaa9d8b46a25b60cf8a53a3",
+      "decompressedBytes": 167720
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/network.json",
+        "bytes": 68870,
+        "sha256": "adc79245eb66af5b96b11f30760782f9a3ad9e248603e1d5596147fd04bf1504"
+      },
+      "retained": "sea-945/desktop-natural/network.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/network.json.gz",
+        "bytes": 4060,
+        "sha256": "3da81eb7bd7b33926930a3827153b4ec7d0ac31d05fc8e5695e5006ea76fb0a5"
+      },
+      "decompressedSha256": "adc79245eb66af5b96b11f30760782f9a3ad9e248603e1d5596147fd04bf1504",
+      "decompressedBytes": 68870
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/saved-after.json",
+        "bytes": 102619,
+        "sha256": "09309490e2339e9840fd82cd6b6a4cea2b71df0d687ee7eb345e0eae11170b48"
+      },
+      "retained": "sea-945/desktop-natural/saved-after.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/saved-after.json.gz",
+        "bytes": 15410,
+        "sha256": "e1004fb7b6e52271603f27a1407fed7e4d84f829fd0134bf695cd7f004d16a10"
+      },
+      "decompressedSha256": "09309490e2339e9840fd82cd6b6a4cea2b71df0d687ee7eb345e0eae11170b48",
+      "decompressedBytes": 102619
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/saved-before.json",
+        "bytes": 102358,
+        "sha256": "b0487740951313fe394eb3bc27267678dcfe94ee43558cef0dc9f0593585d50d"
+      },
+      "retained": "sea-945/desktop-natural/saved-before.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/saved-before.json.gz",
+        "bytes": 15350,
+        "sha256": "cd07e8b3a36998fb0dbf5ffe4fe0b28e540a66117cab5182a8d2b475daec9dee"
+      },
+      "decompressedSha256": "b0487740951313fe394eb3bc27267678dcfe94ee43558cef0dc9f0593585d50d",
+      "decompressedBytes": 102358
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/sea-draw-evidence-final.json",
+        "bytes": 534193,
+        "sha256": "7b572cbadd2338f4f2198a4ac54ea59f62ead8dd9068a112d694b94597dd0222"
+      },
+      "retained": "sea-945/desktop-natural/sea-draw-evidence-final.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/sea-draw-evidence-final.json.gz",
+        "bytes": 80210,
+        "sha256": "7c8d3a80092114c7a6f4f77ca2d096b31d29865498661d77ba0664d9dd1d09e5"
+      },
+      "decompressedSha256": "7b572cbadd2338f4f2198a4ac54ea59f62ead8dd9068a112d694b94597dd0222",
+      "decompressedBytes": 534193
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/sea-draw-evidence.json",
+        "bytes": 534193,
+        "sha256": "7b572cbadd2338f4f2198a4ac54ea59f62ead8dd9068a112d694b94597dd0222"
+      },
+      "retained": "sea-945/desktop-natural/sea-draw-evidence.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/desktop-natural/sea-draw-evidence.json.gz",
+        "bytes": 80210,
+        "sha256": "7c8d3a80092114c7a6f4f77ca2d096b31d29865498661d77ba0664d9dd1d09e5"
+      },
+      "decompressedSha256": "7b572cbadd2338f4f2198a4ac54ea59f62ead8dd9068a112d694b94597dd0222",
+      "decompressedBytes": 534193
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/after-catch-eye.png",
+        "bytes": 135177,
+        "sha256": "ee07e5bbda939d81315a77008178b67609e366a76938e618f7c0926ef8958e12"
+      },
+      "retained": "sea-945/phone-stepped/after-catch-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/after-catch-eye.png",
+        "bytes": 135177,
+        "sha256": "ee07e5bbda939d81315a77008178b67609e366a76938e618f7c0926ef8958e12"
+      },
+      "decompressedSha256": "ee07e5bbda939d81315a77008178b67609e366a76938e618f7c0926ef8958e12",
+      "decompressedBytes": 135177
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/case.json",
+        "bytes": 255046,
+        "sha256": "062018390d19f747cd652876e230cabb36ee5439ffbaeb9c93818d938cbb9d1f"
+      },
+      "retained": "sea-945/phone-stepped/case.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/case.json.gz",
+        "bytes": 19201,
+        "sha256": "f88de94261896cc2e165d730950c9ad5b0a35670ec54251f47a853a6f52b812c"
+      },
+      "decompressedSha256": "062018390d19f747cd652876e230cabb36ee5439ffbaeb9c93818d938cbb9d1f",
+      "decompressedBytes": 255046
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/console.json",
+        "bytes": 1590,
+        "sha256": "f43e52cbc587d368be55316022cf2349a689c4f9411d0164d1b949a366c5a677"
+      },
+      "retained": "sea-945/phone-stepped/console.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/console.json.gz",
+        "bytes": 583,
+        "sha256": "49e87887a1792c190d2b54d10b3748b904827d78d42ca2c5d542fa3731de98ab"
+      },
+      "decompressedSha256": "f43e52cbc587d368be55316022cf2349a689c4f9411d0164d1b949a366c5a677",
+      "decompressedBytes": 1590
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/network.json",
+        "bytes": 68310,
+        "sha256": "7de442b25b7d3562cf9d34ab223d236b7f15bc7505a478110c63f39f7485f4c4"
+      },
+      "retained": "sea-945/phone-stepped/network.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/network.json.gz",
+        "bytes": 4027,
+        "sha256": "0fd7a1c0eeb52596e386c87517c87b5fa11acfc78d7bb696013f8f6f07364d76"
+      },
+      "decompressedSha256": "7de442b25b7d3562cf9d34ab223d236b7f15bc7505a478110c63f39f7485f4c4",
+      "decompressedBytes": 68310
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/phone-3-401s-eye.png",
+        "bytes": 49656,
+        "sha256": "d723cb01cbeae4f9e2a89a71c461cec8f9eb8607390b22b216b7e77c278b418a"
+      },
+      "retained": "sea-945/phone-stepped/phone-3-401s-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/phone-3-401s-eye.png",
+        "bytes": 49656,
+        "sha256": "d723cb01cbeae4f9e2a89a71c461cec8f9eb8607390b22b216b7e77c278b418a"
+      },
+      "decompressedSha256": "d723cb01cbeae4f9e2a89a71c461cec8f9eb8607390b22b216b7e77c278b418a",
+      "decompressedBytes": 49656
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/saved-after.json",
+        "bytes": 102358,
+        "sha256": "19a123fbfbddcc8863bc38696843cb7704051f262cd7e8f3303c65d4c61c5e0e"
+      },
+      "retained": "sea-945/phone-stepped/saved-after.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/saved-after.json.gz",
+        "bytes": 15354,
+        "sha256": "f06265f00997d5afeaad0bd0772250704a61f695ef28b75a14b2310f640721f8"
+      },
+      "decompressedSha256": "19a123fbfbddcc8863bc38696843cb7704051f262cd7e8f3303c65d4c61c5e0e",
+      "decompressedBytes": 102358
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/saved-before.json",
+        "bytes": 102358,
+        "sha256": "1b180d22f57a6614304a10a1ea46783f1bc5c3981e5e801e5e133072cc667f1d"
+      },
+      "retained": "sea-945/phone-stepped/saved-before.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/saved-before.json.gz",
+        "bytes": 15351,
+        "sha256": "2c0afbb1a09088a4a2811ddbac61f4421dd9883cb749c97e15fc3cf6b22cdcef"
+      },
+      "decompressedSha256": "1b180d22f57a6614304a10a1ea46783f1bc5c3981e5e801e5e133072cc667f1d",
+      "decompressedBytes": 102358
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/sea-draw-evidence-final.json",
+        "bytes": 255501,
+        "sha256": "630227921d4cac9b27e6ed8980b71293618c4b95644faa8793228e2c557aefcd"
+      },
+      "retained": "sea-945/phone-stepped/sea-draw-evidence-final.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/sea-draw-evidence-final.json.gz",
+        "bytes": 46735,
+        "sha256": "67e8d891b1098dd7c109259ee64eaccdddaf74225f35089ecf039fa068a97c57"
+      },
+      "decompressedSha256": "630227921d4cac9b27e6ed8980b71293618c4b95644faa8793228e2c557aefcd",
+      "decompressedBytes": 255501
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/sea-draw-evidence.json",
+        "bytes": 255501,
+        "sha256": "630227921d4cac9b27e6ed8980b71293618c4b95644faa8793228e2c557aefcd"
+      },
+      "retained": "sea-945/phone-stepped/sea-draw-evidence.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/phone-stepped/sea-draw-evidence.json.gz",
+        "bytes": 46735,
+        "sha256": "67e8d891b1098dd7c109259ee64eaccdddaf74225f35089ecf039fa068a97c57"
+      },
+      "decompressedSha256": "630227921d4cac9b27e6ed8980b71293618c4b95644faa8793228e2c557aefcd",
+      "decompressedBytes": 255501
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/report.json",
+        "bytes": 11006666,
+        "sha256": "0807afd947e6320710e65f16de3c9e76157dfb25079712ee125dd9422cedaf9e"
+      },
+      "retained": "sea-945/report.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/report.json.gz",
+        "bytes": 245227,
+        "sha256": "59743201711403d67e35c2ff88e60f28677c3fd5c251db206a3e1f664cc68ded"
+      },
+      "decompressedSha256": "0807afd947e6320710e65f16de3c9e76157dfb25079712ee125dd9422cedaf9e",
+      "decompressedBytes": 11006666
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-sea-runtime-look-r1.log",
+        "bytes": 1003,
+        "sha256": "6bef96e7e91ec2f264b126c87c1b0b184ccbfb76820918a07290e6fff26b771a"
+      },
+      "retained": "sea-945/capture.log",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sea-945/capture.log",
+        "bytes": 1003,
+        "sha256": "6bef96e7e91ec2f264b126c87c1b0b184ccbfb76820918a07290e6fff26b771a"
+      },
+      "decompressedSha256": "6bef96e7e91ec2f264b126c87c1b0b184ccbfb76820918a07290e6fff26b771a",
+      "decompressedBytes": 1003
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/RESULTS.md",
+        "bytes": 1674,
+        "sha256": "14dd008bd2f00edbec66ae7feee7616ab1e57a182a9bffb1cba4631ffe0f445b"
+      },
+      "retained": "fish-attachment-945/RESULTS.md",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/RESULTS.md",
+        "bytes": 1674,
+        "sha256": "14dd008bd2f00edbec66ae7feee7616ab1e57a182a9bffb1cba4631ffe0f445b"
+      },
+      "decompressedSha256": "14dd008bd2f00edbec66ae7feee7616ab1e57a182a9bffb1cba4631ffe0f445b",
+      "decompressedBytes": 1674
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/case.json",
+        "bytes": 317995,
+        "sha256": "f52874a86ce737d73e83f801071de21a3059f31b30183ab28c056968872e75b9"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/case.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/case.json.gz",
+        "bytes": 38161,
+        "sha256": "c15bdb7f0bb7da113b07462636c40f9b2667732e1c1e6042d434ed13194583c9"
+      },
+      "decompressedSha256": "f52874a86ce737d73e83f801071de21a3059f31b30183ab28c056968872e75b9",
+      "decompressedBytes": 317995
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/console.json",
+        "bytes": 1665,
+        "sha256": "c35dadbfe25f91aafad040bf5a7ebc5a82af0aee83c2e6501674974e339ce77d"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/console.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/console.json.gz",
+        "bytes": 615,
+        "sha256": "a844d081bb9c09f0d651be66a3f74cce43f28b2d71db5c3c7de7585e5e4e9e59"
+      },
+      "decompressedSha256": "c35dadbfe25f91aafad040bf5a7ebc5a82af0aee83c2e6501674974e339ce77d",
+      "decompressedBytes": 1665
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/network.json",
+        "bytes": 78824,
+        "sha256": "1d98304684d000921b44204e0dfbb35f055f3b2f788d9b35e9d068c68311dda2"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/network.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/network.json.gz",
+        "bytes": 4790,
+        "sha256": "1a6c3092f30f7e5f4f523732b1084e5b5dce8fb198dc67918fd3c7648c9f7da5"
+      },
+      "decompressedSha256": "1d98304684d000921b44204e0dfbb35f055f3b2f788d9b35e9d068c68311dda2",
+      "decompressedBytes": 78824
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-actual-eye.png",
+        "bytes": 35597,
+        "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/phone-contact-actual-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/phone-contact-actual-eye.png",
+        "bytes": 35597,
+        "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+      },
+      "decompressedSha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf",
+      "decompressedBytes": 35597
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-clear-rear-three-quarter.png",
+        "bytes": 109707,
+        "sha256": "4aab52af4d5e4eecfd73f3983d9466bc35e605364fd156a5a6f16bcf01d00eec"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/phone-contact-clear-rear-three-quarter.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/phone-contact-clear-rear-three-quarter.png",
+        "bytes": 109707,
+        "sha256": "4aab52af4d5e4eecfd73f3983d9466bc35e605364fd156a5a6f16bcf01d00eec"
+      },
+      "decompressedSha256": "4aab52af4d5e4eecfd73f3983d9466bc35e605364fd156a5a6f16bcf01d00eec",
+      "decompressedBytes": 109707
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-clear-side.png",
+        "bytes": 79373,
+        "sha256": "bae1658bf33266bf241c7f1238f6fbfb9d4f255fe410b70e0b48f1c35f4fdc79"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/phone-contact-clear-side.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/phone-contact-clear-side.png",
+        "bytes": 79373,
+        "sha256": "bae1658bf33266bf241c7f1238f6fbfb9d4f255fe410b70e0b48f1c35f4fdc79"
+      },
+      "decompressedSha256": "bae1658bf33266bf241c7f1238f6fbfb9d4f255fe410b70e0b48f1c35f4fdc79",
+      "decompressedBytes": 79373
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/saved-after.json",
+        "bytes": 102358,
+        "sha256": "cd6aaa289b068c057c1d2439937a4dbd45f23ca0b1270c5053d5d3f4523905a4"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/saved-after.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/saved-after.json.gz",
+        "bytes": 15351,
+        "sha256": "7f2fe8b0fcfbbdd3f446791d8f9d2ec61d95e623eb2bc979a35e029ebc51f4f6"
+      },
+      "decompressedSha256": "cd6aaa289b068c057c1d2439937a4dbd45f23ca0b1270c5053d5d3f4523905a4",
+      "decompressedBytes": 102358
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/saved-before.json",
+        "bytes": 102358,
+        "sha256": "b14b76e1c19a9246eb3868b54a1acb77acff39b14b06e8665d7a4bb266d2dd6e"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/saved-before.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/saved-before.json.gz",
+        "bytes": 15349,
+        "sha256": "ae4706ca85894f9b4165eddbc21f075d50271ffa18e6a13b6ba0511c2f1a3abe"
+      },
+      "decompressedSha256": "b14b76e1c19a9246eb3868b54a1acb77acff39b14b06e8665d7a4bb266d2dd6e",
+      "decompressedBytes": 102358
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/shio-fish-trajectory-final.json",
+        "bytes": 358480,
+        "sha256": "c5801ed4eacb8de3791bd8a8279ce1667b8f6de5e2ad68d1ce39348116755eb4"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/shio-fish-trajectory-final.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/shio-fish-trajectory-final.json.gz",
+        "bytes": 33166,
+        "sha256": "ade1f8a78c73ccf3fc4e77bca33f81493daacf6aab8d21173225b00945793da3"
+      },
+      "decompressedSha256": "c5801ed4eacb8de3791bd8a8279ce1667b8f6de5e2ad68d1ce39348116755eb4",
+      "decompressedBytes": 358480
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/shio-fish-trajectory.json",
+        "bytes": 358163,
+        "sha256": "f55426bc88b36ad1d16a7ec465c8395f3d9ccc50f5784b21dba1978875052a39"
+      },
+      "retained": "fish-attachment-945/phone-frozen-attachment/shio-fish-trajectory.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/phone-frozen-attachment/shio-fish-trajectory.json.gz",
+        "bytes": 33067,
+        "sha256": "25408f10b5f159a57623b5775a0e7d2e191d89e13e56f0bef368f8ba00557594"
+      },
+      "decompressedSha256": "f55426bc88b36ad1d16a7ec465c8395f3d9ccc50f5784b21dba1978875052a39",
+      "decompressedBytes": 358163
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/report.json",
+        "bytes": 419294,
+        "sha256": "54e5355f772508fdf7baa43410cae08116e0bef30b651885c9416e31de57f17d"
+      },
+      "retained": "fish-attachment-945/report.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/report.json.gz",
+        "bytes": 52207,
+        "sha256": "eac6d99082eb2637888beedbcf8538b78eb653358889e39968fa2a0eaeb2789e"
+      },
+      "decompressedSha256": "54e5355f772508fdf7baa43410cae08116e0bef30b651885c9416e31de57f17d",
+      "decompressedBytes": 419294
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-fish-attachment-runtime-r1.log",
+        "bytes": 259,
+        "sha256": "cf41fcab27c044840f934fe7cea4683d19b6a9f241c59f070e5b8ddcfef7fee5"
+      },
+      "retained": "fish-attachment-945/capture.log",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/fish-attachment-945/capture.log",
+        "bytes": 259,
+        "sha256": "cf41fcab27c044840f934fe7cea4683d19b6a9f241c59f070e5b8ddcfef7fee5"
+      },
+      "decompressedSha256": "cf41fcab27c044840f934fe7cea4683d19b6a9f241c59f070e5b8ddcfef7fee5",
+      "decompressedBytes": 259
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/RESULTS.md",
+        "bytes": 2122,
+        "sha256": "37644f01e257f98b03fed36b466ad4f798cfdd8500d773f2202d7acf093b3e8d"
+      },
+      "retained": "sandwich-945/RESULTS.md",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/RESULTS.md",
+        "bytes": 2122,
+        "sha256": "37644f01e257f98b03fed36b466ad4f798cfdd8500d773f2202d7acf093b3e8d"
+      },
+      "decompressedSha256": "37644f01e257f98b03fed36b466ad4f798cfdd8500d773f2202d7acf093b3e8d",
+      "decompressedBytes": 2122
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/actual-pickup-eye.png",
+        "bytes": 73996,
+        "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f"
+      },
+      "retained": "sandwich-945/phone-safe-angles/actual-pickup-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/actual-pickup-eye.png",
+        "bytes": 73996,
+        "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f"
+      },
+      "decompressedSha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f",
+      "decompressedBytes": 73996
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/case.json",
+        "bytes": 2031119,
+        "sha256": "841604718c4e30c311cd9d17d44eb05bcd5ae956ca00763cfd4e4b392e42f6bf"
+      },
+      "retained": "sandwich-945/phone-safe-angles/case.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/case.json.gz",
+        "bytes": 94695,
+        "sha256": "a4bd7f84449104564e9ea1fb7b1211f471a0e71b61b252a387055a400b218f58"
+      },
+      "decompressedSha256": "841604718c4e30c311cd9d17d44eb05bcd5ae956ca00763cfd4e4b392e42f6bf",
+      "decompressedBytes": 2031119
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/console.json",
+        "bytes": 1665,
+        "sha256": "a0be4d70bcd053b831be480d3c8f7c70b5984646d167299ff4a689fb7f6600af"
+      },
+      "retained": "sandwich-945/phone-safe-angles/console.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/console.json.gz",
+        "bytes": 613,
+        "sha256": "bc8b1e06bd35f15f88b58a70b06fea20766be263a943f38858cdf94269eef680"
+      },
+      "decompressedSha256": "a0be4d70bcd053b831be480d3c8f7c70b5984646d167299ff4a689fb7f6600af",
+      "decompressedBytes": 1665
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/draw-time-physical-counts.json",
+        "bytes": 146316,
+        "sha256": "ca03a8ecf3c6a541ae11da7815ec12f324ebdaf5dada2bfb3972cbf399dd126d"
+      },
+      "retained": "sandwich-945/phone-safe-angles/draw-time-physical-counts.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/draw-time-physical-counts.json.gz",
+        "bytes": 3983,
+        "sha256": "980ecff8b2ad3ee107ff00881fe15d3c7f47b701bf5d83e185cbbff9e12025fb"
+      },
+      "decompressedSha256": "ca03a8ecf3c6a541ae11da7815ec12f324ebdaf5dada2bfb3972cbf399dd126d",
+      "decompressedBytes": 146316
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/network.json",
+        "bytes": 81918,
+        "sha256": "8e9e813e0aea90e85dae8330cd365765f59004e5c7e3fd5dd9d4e917ef6542ee"
+      },
+      "retained": "sandwich-945/phone-safe-angles/network.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/network.json.gz",
+        "bytes": 4875,
+        "sha256": "cb216b7d0ffe07f3f2aa954f36f4b3ef467d687060a2be8e1b6faab6af40ad12"
+      },
+      "decompressedSha256": "8e9e813e0aea90e85dae8330cd365765f59004e5c7e3fd5dd9d4e917ef6542ee",
+      "decompressedBytes": 81918
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/safe-candidate-aisle-side.png",
+        "bytes": 235615,
+        "sha256": "9fc5db9b635ff21af077bd6ec6b4d834a3bab36d55a585ed73554a99431f1c49"
+      },
+      "retained": "sandwich-945/phone-safe-angles/safe-candidate-aisle-side.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/safe-candidate-aisle-side.png",
+        "bytes": 235615,
+        "sha256": "9fc5db9b635ff21af077bd6ec6b4d834a3bab36d55a585ed73554a99431f1c49"
+      },
+      "decompressedSha256": "9fc5db9b635ff21af077bd6ec6b4d834a3bab36d55a585ed73554a99431f1c49",
+      "decompressedBytes": 235615
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/safe-candidate-raised-aisle.png",
+        "bytes": 161334,
+        "sha256": "5596a4f25fe64965865cc7634c7beead1bf2085b94466dc5cdb23da763edac1b"
+      },
+      "retained": "sandwich-945/phone-safe-angles/safe-candidate-raised-aisle.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/safe-candidate-raised-aisle.png",
+        "bytes": 161334,
+        "sha256": "5596a4f25fe64965865cc7634c7beead1bf2085b94466dc5cdb23da763edac1b"
+      },
+      "decompressedSha256": "5596a4f25fe64965865cc7634c7beead1bf2085b94466dc5cdb23da763edac1b",
+      "decompressedBytes": 161334
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/safe-candidate-rear-three-quarter.png",
+        "bytes": 242656,
+        "sha256": "1dae4cb56bd68269d5bf8b579a7018779b2b25dbdba56c31771011fd4aac175a"
+      },
+      "retained": "sandwich-945/phone-safe-angles/safe-candidate-rear-three-quarter.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/safe-candidate-rear-three-quarter.png",
+        "bytes": 242656,
+        "sha256": "1dae4cb56bd68269d5bf8b579a7018779b2b25dbdba56c31771011fd4aac175a"
+      },
+      "decompressedSha256": "1dae4cb56bd68269d5bf8b579a7018779b2b25dbdba56c31771011fd4aac175a",
+      "decompressedBytes": 242656
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/saved-after.json",
+        "bytes": 102533,
+        "sha256": "15f237da4f98fe0098ad06447b41d598b5f6c810ba0f3b279ef84fd73180e763"
+      },
+      "retained": "sandwich-945/phone-safe-angles/saved-after.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/saved-after.json.gz",
+        "bytes": 15449,
+        "sha256": "bfab546a98dda934645c7052581e52525faaff5fbb1ce677df13cb0242b4b321"
+      },
+      "decompressedSha256": "15f237da4f98fe0098ad06447b41d598b5f6c810ba0f3b279ef84fd73180e763",
+      "decompressedBytes": 102533
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/saved-before.json",
+        "bytes": 102358,
+        "sha256": "8fbbe00a512dbb779bc84113f465b41ba4117fd159d2a96de7415a72912327e7"
+      },
+      "retained": "sandwich-945/phone-safe-angles/saved-before.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/saved-before.json.gz",
+        "bytes": 15351,
+        "sha256": "7e93ef8f9ad1b0e1d99d614d4500692d39ee387f3e70efa08b9101774aebb43e"
+      },
+      "decompressedSha256": "8fbbe00a512dbb779bc84113f465b41ba4117fd159d2a96de7415a72912327e7",
+      "decompressedBytes": 102358
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/shio-trajectory.json",
+        "bytes": 2392920,
+        "sha256": "ce7f8ebbe6a00d2a8e74edb4aedb25d49c7c4132cb3923252c87c8592907bfc1"
+      },
+      "retained": "sandwich-945/phone-safe-angles/shio-trajectory.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/shio-trajectory.json.gz",
+        "bytes": 624657,
+        "sha256": "b15fd507f2fae788b3e5e9133d4673169b1d1c3eaad42186f14dd8ee95656973"
+      },
+      "decompressedSha256": "ce7f8ebbe6a00d2a8e74edb4aedb25d49c7c4132cb3923252c87c8592907bfc1",
+      "decompressedBytes": 2392920
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/source-stocked-eye.png",
+        "bytes": 63575,
+        "sha256": "1dab39bfe6119baa9caaa9ecefa4bed1b31f4d587dedc258fd0dd71b52a55dbe"
+      },
+      "retained": "sandwich-945/phone-safe-angles/source-stocked-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/phone-safe-angles/source-stocked-eye.png",
+        "bytes": 63575,
+        "sha256": "1dab39bfe6119baa9caaa9ecefa4bed1b31f4d587dedc258fd0dd71b52a55dbe"
+      },
+      "decompressedSha256": "1dab39bfe6119baa9caaa9ecefa4bed1b31f4d587dedc258fd0dd71b52a55dbe",
+      "decompressedBytes": 63575
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/report.json",
+        "bytes": 2355739,
+        "sha256": "d142efbe302b3d78b7056050348c79783003b5507bdc2678ef55f35606025730"
+      },
+      "retained": "sandwich-945/report.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/report.json.gz",
+        "bytes": 115901,
+        "sha256": "fdc7af4618c2a27d56c30b4a6a918adb92510c53c0d9bad6c23c034dc414d1a1"
+      },
+      "decompressedSha256": "d142efbe302b3d78b7056050348c79783003b5507bdc2678ef55f35606025730",
+      "decompressedBytes": 2355739
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-sandwich-angles-runtime-r1.log",
+        "bytes": 795,
+        "sha256": "0db34eaf07a986be5feac3ff9e2ab9b18ab68eddc2fd3bb87e7a96d99985f9a7"
+      },
+      "retained": "sandwich-945/capture.log",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/sandwich-945/capture.log",
+        "bytes": 795,
+        "sha256": "0db34eaf07a986be5feac3ff9e2ab9b18ab68eddc2fd3bb87e7a96d99985f9a7"
+      },
+      "decompressedSha256": "0db34eaf07a986be5feac3ff9e2ab9b18ab68eddc2fd3bb87e7a96d99985f9a7",
+      "decompressedBytes": 795
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/case.json",
+        "bytes": 19220733,
+        "sha256": "fd1e9d7854a719bdbdc290448a178ed44554530e13a3a8caa0dad1ffa84970aa"
+      },
+      "retained": "prior-market-2a/desktop-natural/case.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/case.json.gz",
+        "bytes": 474434,
+        "sha256": "a2e4f247f1b4d9e44d1c4675c000058539931b8da5d520c64aae6b7e7a745c98"
+      },
+      "decompressedSha256": "fd1e9d7854a719bdbdc290448a178ed44554530e13a3a8caa0dad1ffa84970aa",
+      "decompressedBytes": 19220733
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/console.json",
+        "bytes": 1664,
+        "sha256": "050feabd429c2ae0cbe33118b762305985e484574afe9e79ebd1664dd4cd2b86"
+      },
+      "retained": "prior-market-2a/desktop-natural/console.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/console.json.gz",
+        "bytes": 611,
+        "sha256": "2b58ee9f782cf1593d4e05d58e5d62b90197b78ecb1e29cf8021fb75f816ddb2"
+      },
+      "decompressedSha256": "050feabd429c2ae0cbe33118b762305985e484574afe9e79ebd1664dd4cd2b86",
+      "decompressedBytes": 1664
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/natural-first-observed-fish-pickup-eye.png",
+        "bytes": 129792,
+        "sha256": "1f7ee2cc86d4e71ba0ece51a40c4139460ea982409b529a0e4d16baa7bda4b97"
+      },
+      "retained": "prior-market-2a/desktop-natural/natural-first-observed-fish-pickup-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/natural-first-observed-fish-pickup-eye.png",
+        "bytes": 129792,
+        "sha256": "1f7ee2cc86d4e71ba0ece51a40c4139460ea982409b529a0e4d16baa7bda4b97"
+      },
+      "decompressedSha256": "1f7ee2cc86d4e71ba0ece51a40c4139460ea982409b529a0e4d16baa7bda4b97",
+      "decompressedBytes": 129792
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/network.json",
+        "bytes": 79450,
+        "sha256": "2870d50347e6a6972b07a7eb005dfef332eda46fdb1d02949725d34ec10f175e"
+      },
+      "retained": "prior-market-2a/desktop-natural/network.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/network.json.gz",
+        "bytes": 4851,
+        "sha256": "eb5c9bffaa76c72d614e04377a1a7b6c22d77fea4fe80a6f701acb39c95066f6"
+      },
+      "decompressedSha256": "2870d50347e6a6972b07a7eb005dfef332eda46fdb1d02949725d34ec10f175e",
+      "decompressedBytes": 79450
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/saved-after.json",
+        "bytes": 102618,
+        "sha256": "c5e13f891d6901f0db420c6e794feb016ee922bf796b1a64857dc4fa2c43f5a6"
+      },
+      "retained": "prior-market-2a/desktop-natural/saved-after.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/saved-after.json.gz",
+        "bytes": 15410,
+        "sha256": "b4ac0d9ba691fc1d4e3f49a9d549974cc27f484df177f2cca047076ddf2be711"
+      },
+      "decompressedSha256": "c5e13f891d6901f0db420c6e794feb016ee922bf796b1a64857dc4fa2c43f5a6",
+      "decompressedBytes": 102618
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/saved-before.json",
+        "bytes": 102357,
+        "sha256": "e02aeaa820b01cf23f8b0ea98837177ea64c3b6a873a73380668e11e0d700ae2"
+      },
+      "retained": "prior-market-2a/desktop-natural/saved-before.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/saved-before.json.gz",
+        "bytes": 15351,
+        "sha256": "6b5c7d0f0c3b4781f7210637f110a00d64ce59a4e47d0a87f9c7d03b6bd7c7a9"
+      },
+      "decompressedSha256": "e02aeaa820b01cf23f8b0ea98837177ea64c3b6a873a73380668e11e0d700ae2",
+      "decompressedBytes": 102357
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/shio-fish-trajectory-final.json",
+        "bytes": 825525,
+        "sha256": "a5db25634f022b93c55a7ab4dd987d283d4ee0b13473a41812e73f285cc9eed9"
+      },
+      "retained": "prior-market-2a/desktop-natural/shio-fish-trajectory-final.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/shio-fish-trajectory-final.json.gz",
+        "bytes": 97190,
+        "sha256": "187dfd637bda29b61e27a9670bdac62cf826ab17cdc2d764e0b7556362087105"
+      },
+      "decompressedSha256": "a5db25634f022b93c55a7ab4dd987d283d4ee0b13473a41812e73f285cc9eed9",
+      "decompressedBytes": 825525
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/shio-fish-trajectory.json",
+        "bytes": 825208,
+        "sha256": "0783c57444276c08c651bd88dc79dfb34fbf5bdcdeb4c8301452b84f494cf955"
+      },
+      "retained": "prior-market-2a/desktop-natural/shio-fish-trajectory.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/desktop-natural/shio-fish-trajectory.json.gz",
+        "bytes": 97097,
+        "sha256": "5c08fa80fa502729284e17a065ba0007a1a62faab24db86394c6ae64246fc51b"
+      },
+      "decompressedSha256": "0783c57444276c08c651bd88dc79dfb34fbf5bdcdeb4c8301452b84f494cf955",
+      "decompressedBytes": 825208
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/case.json",
+        "bytes": 487260,
+        "sha256": "d2943236ceb2c63cec5e0696c2d2515c981a9b095d7f2e59f7c776a67465d387"
+      },
+      "retained": "prior-market-2a/phone-stepped/case.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/case.json.gz",
+        "bytes": 56388,
+        "sha256": "323d366630c2b4b7047f30ff095a9d19427aae05e9f7f5db6e3208cdb567578e"
+      },
+      "decompressedSha256": "d2943236ceb2c63cec5e0696c2d2515c981a9b095d7f2e59f7c776a67465d387",
+      "decompressedBytes": 487260
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/console.json",
+        "bytes": 1665,
+        "sha256": "3509109f4034ba70262a4d85f20d177f066416153d856f1ed13fed8ff8971764"
+      },
+      "retained": "prior-market-2a/phone-stepped/console.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/console.json.gz",
+        "bytes": 611,
+        "sha256": "f771edce219f74825c72c56e9d34b01259137dbad890c875d7f5fee3955ada3a"
+      },
+      "decompressedSha256": "3509109f4034ba70262a4d85f20d177f066416153d856f1ed13fed8ff8971764",
+      "decompressedBytes": 1665
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/network.json",
+        "bytes": 78802,
+        "sha256": "9fa4bd7137773eb9c5a16b3c47e43883e048642e43481b8deb68a0d79e41002f"
+      },
+      "retained": "prior-market-2a/phone-stepped/network.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/network.json.gz",
+        "bytes": 4726,
+        "sha256": "936c4f59e57c3c0d4d00e054d0317ab6c1afd1cd33b1b79521bf244c77273a8c"
+      },
+      "decompressedSha256": "9fa4bd7137773eb9c5a16b3c47e43883e048642e43481b8deb68a0d79e41002f",
+      "decompressedBytes": 78802
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-eye.png",
+        "bytes": 35597,
+        "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+      },
+      "retained": "prior-market-2a/phone-stepped/phone-contact-eye.png",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/phone-contact-eye.png",
+        "bytes": 35597,
+        "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+      },
+      "decompressedSha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf",
+      "decompressedBytes": 35597
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/saved-after.json",
+        "bytes": 100582,
+        "sha256": "1deb6eddf8f0278e47bc144b5a2732a4d3d2fc99c565a039e96e8778a963cdaa"
+      },
+      "retained": "prior-market-2a/phone-stepped/saved-after.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/saved-after.json.gz",
+        "bytes": 15319,
+        "sha256": "fe0395432785a165c4a8e21c2279608b0441fe41558e4d3032f386e55dda3bd7"
+      },
+      "decompressedSha256": "1deb6eddf8f0278e47bc144b5a2732a4d3d2fc99c565a039e96e8778a963cdaa",
+      "decompressedBytes": 100582
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/saved-before.json",
+        "bytes": 100582,
+        "sha256": "0808327cd80b124b197bd3b6c9d89fda15b16c6fa57b104dead8ec706e881ef0"
+      },
+      "retained": "prior-market-2a/phone-stepped/saved-before.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/saved-before.json.gz",
+        "bytes": 15316,
+        "sha256": "bbaae0a1536bda35ad4b811d8746113d13dd196296c2789faa97bebbd6dd2ac9"
+      },
+      "decompressedSha256": "0808327cd80b124b197bd3b6c9d89fda15b16c6fa57b104dead8ec706e881ef0",
+      "decompressedBytes": 100582
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/shio-fish-trajectory-final.json",
+        "bytes": 837895,
+        "sha256": "2e4235a4d4660d56c4d7d86a8257b4fbfaee13c986a16a33dbc3bae2ead26300"
+      },
+      "retained": "prior-market-2a/phone-stepped/shio-fish-trajectory-final.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/shio-fish-trajectory-final.json.gz",
+        "bytes": 98453,
+        "sha256": "22ff80e88fd250133ae8329c262a595c699a10434ec24b5db8b5b2783ac923d5"
+      },
+      "decompressedSha256": "2e4235a4d4660d56c4d7d86a8257b4fbfaee13c986a16a33dbc3bae2ead26300",
+      "decompressedBytes": 837895
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/shio-fish-trajectory.json",
+        "bytes": 837578,
+        "sha256": "6951b5f5eca34379cc983edebaa544cb07e74441ca6f154f6b8ba83ec8eac85b"
+      },
+      "retained": "prior-market-2a/phone-stepped/shio-fish-trajectory.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/phone-stepped/shio-fish-trajectory.json.gz",
+        "bytes": 98360,
+        "sha256": "6c6961de63004ef03e5f9ab8b91230066ce16c03fdcc78e0c351e0fd8f4ccf9b"
+      },
+      "decompressedSha256": "6951b5f5eca34379cc983edebaa544cb07e74441ca6f154f6b8ba83ec8eac85b",
+      "decompressedBytes": 837578
+    },
+    {
+      "source": {
+        "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/report.json",
+        "bytes": 22242463,
+        "sha256": "4fecfe4166afb51f5a01bb2382aa0fe7ad28366d2a3d55a3e728eefaf40bc04e"
+      },
+      "retained": "prior-market-2a/report.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/report.json.gz",
+        "bytes": 566899,
+        "sha256": "8ec881a433b11b99a7eb454f385cb2c169f8db35f606af1e87cd92b3b0b636b1"
+      },
+      "decompressedSha256": "4fecfe4166afb51f5a01bb2382aa0fe7ad28366d2a3d55a3e728eefaf40bc04e",
+      "decompressedBytes": 22242463
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-fish-runtime-look-r2.log",
+        "bytes": 1344,
+        "sha256": "4e27c52b0df336e9cc7290f53a65bb7d3143052c9b89f2ab79ab564305a4c2d9"
+      },
+      "retained": "prior-market-2a/capture.log",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/capture.log",
+        "bytes": 1344,
+        "sha256": "4e27c52b0df336e9cc7290f53a65bb7d3143052c9b89f2ab79ab564305a4c2d9"
+      },
+      "decompressedSha256": "4e27c52b0df336e9cc7290f53a65bb7d3143052c9b89f2ab79ab564305a4c2d9",
+      "decompressedBytes": 1344
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-sea-runtime-look.mjs",
+        "bytes": 20509,
+        "sha256": "885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86"
+      },
+      "retained": "harnesses/gull-sea-runtime-look.mjs",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/harnesses/gull-sea-runtime-look.mjs",
+        "bytes": 20509,
+        "sha256": "885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86"
+      },
+      "decompressedSha256": "885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86",
+      "decompressedBytes": 20509
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-sea-draw-reader.mjs",
+        "bytes": 14284,
+        "sha256": "9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef"
+      },
+      "retained": "harnesses/gull-sea-draw-reader.mjs",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/harnesses/gull-sea-draw-reader.mjs",
+        "bytes": 14284,
+        "sha256": "9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef"
+      },
+      "decompressedSha256": "9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef",
+      "decompressedBytes": 14284
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-fish-attachment-runtime.mjs",
+        "bytes": 33323,
+        "sha256": "33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b"
+      },
+      "retained": "harnesses/gull-fish-attachment-runtime.mjs",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/harnesses/gull-fish-attachment-runtime.mjs",
+        "bytes": 33323,
+        "sha256": "33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b"
+      },
+      "decompressedSha256": "33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b",
+      "decompressedBytes": 33323
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-sandwich-angles-runtime.mjs",
+        "bytes": 65830,
+        "sha256": "a84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f"
+      },
+      "retained": "harnesses/gull-sandwich-angles-runtime.mjs",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/harnesses/gull-sandwich-angles-runtime.mjs",
+        "bytes": 65830,
+        "sha256": "a84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f"
+      },
+      "decompressedSha256": "a84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f",
+      "decompressedBytes": 65830
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-safe-shop-view.mjs",
+        "bytes": 9669,
+        "sha256": "bdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159"
+      },
+      "retained": "harnesses/gull-safe-shop-view.mjs",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/harnesses/gull-safe-shop-view.mjs",
+        "bytes": 9669,
+        "sha256": "bdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159"
+      },
+      "decompressedSha256": "bdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159",
+      "decompressedBytes": 9669
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-fish-runtime-look.mjs",
+        "bytes": 33728,
+        "sha256": "1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d"
+      },
+      "retained": "harnesses/prior-market-gull-fish-runtime-look.mjs",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/harnesses/prior-market-gull-fish-runtime-look.mjs",
+        "bytes": 33728,
+        "sha256": "1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d"
+      },
+      "decompressedSha256": "1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d",
+      "decompressedBytes": 33728
+    },
+    {
+      "source": {
+        "path": "/workspace/GULL-SEA-SAFE-EXECUTABLE-PROTOCOL.md",
+        "bytes": 10653,
+        "sha256": "6eb60c6f331d6105fce795af3c13e44656f01c75f3f6e79a1e5eefe95ef4faca"
+      },
+      "retained": "protocols/ORIGINAL-SEA-SAFE-EXECUTABLE-PROTOCOL.md",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/protocols/ORIGINAL-SEA-SAFE-EXECUTABLE-PROTOCOL.md",
+        "bytes": 10653,
+        "sha256": "6eb60c6f331d6105fce795af3c13e44656f01c75f3f6e79a1e5eefe95ef4faca"
+      },
+      "decompressedSha256": "6eb60c6f331d6105fce795af3c13e44656f01c75f3f6e79a1e5eefe95ef4faca",
+      "decompressedBytes": 10653
+    },
+    {
+      "source": {
+        "path": "/workspace/GULL-FISH-RUNTIME-PROTOCOL.md",
+        "bytes": 6813,
+        "sha256": "f7b590e25ff1907ca8870fdb798c16e24e4cf7c8fd5137a6ce616361b8dfdeaa"
+      },
+      "retained": "protocols/ORIGINAL-MARKET-PROTOCOL.md",
+      "encoding": "byte-for-byte copy",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/protocols/ORIGINAL-MARKET-PROTOCOL.md",
+        "bytes": 6813,
+        "sha256": "f7b590e25ff1907ca8870fdb798c16e24e4cf7c8fd5137a6ce616361b8dfdeaa"
+      },
+      "decompressedSha256": "f7b590e25ff1907ca8870fdb798c16e24e4cf7c8fd5137a6ce616361b8dfdeaa",
+      "decompressedBytes": 6813
+    },
+    {
+      "source": {
+        "path": "/workspace/gull-fish-runtime-r2-preflight.json",
+        "bytes": 7746,
+        "sha256": "8af62081c9502ce2714d0841e2becf3230a52a2d8557f3f5855a0ce40789fd8b"
+      },
+      "retained": "prior-market-2a/preflight.json.gz",
+      "encoding": "gzip lossless; decompression equals exact source bytes",
+      "stored": {
+        "path": "/workspace/nj22az.github.io/johansson-town/docs/qa/gull-food-runtime-2026-11-28/prior-market-2a/preflight.json.gz",
+        "bytes": 4067,
+        "sha256": "e4186f06f66ec82ae271cab2ad670b964122eb84855f4deef40a8001192e4588"
+      },
+      "decompressedSha256": "8af62081c9502ce2714d0841e2becf3230a52a2d8557f3f5855a0ce40789fd8b",
+      "decompressedBytes": 7746
+    }
+  ],
+  "allOriginalsStable": true,
+  "checkedOriginalFiles": [
+    {
+      "path": "/workspace/GULL-FISH-RUNTIME-PROTOCOL.md",
+      "bytes": 6813,
+      "sha256": "f7b590e25ff1907ca8870fdb798c16e24e4cf7c8fd5137a6ce616361b8dfdeaa"
+    },
+    {
+      "path": "/workspace/GULL-SEA-SAFE-EXECUTABLE-PROTOCOL.md",
+      "bytes": 10653,
+      "sha256": "6eb60c6f331d6105fce795af3c13e44656f01c75f3f6e79a1e5eefe95ef4faca"
+    },
+    {
+      "path": "/workspace/curate-gull-food-runtime.py",
+      "bytes": 9159,
+      "sha256": "56b051e87a1ae5a8ae713f68cd5b5f3ea7956f0917ac8f9be0b0352e235b1660"
+    },
+    {
+      "path": "/workspace/gull-fish-attachment-runtime-r1.log",
+      "bytes": 259,
+      "sha256": "cf41fcab27c044840f934fe7cea4683d19b6a9f241c59f070e5b8ddcfef7fee5"
+    },
+    {
+      "path": "/workspace/gull-fish-attachment-runtime.mjs",
+      "bytes": 33323,
+      "sha256": "33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b"
+    },
+    {
+      "path": "/workspace/gull-fish-runtime-look-r2.log",
+      "bytes": 1344,
+      "sha256": "4e27c52b0df336e9cc7290f53a65bb7d3143052c9b89f2ab79ab564305a4c2d9"
+    },
+    {
+      "path": "/workspace/gull-fish-runtime-look.mjs",
+      "bytes": 33728,
+      "sha256": "1cd651bd0eb18e20e6e2f545debcf386af2e8ecd172011853d0c58487fdfc50d"
+    },
+    {
+      "path": "/workspace/gull-fish-runtime-r2-preflight.json",
+      "bytes": 7746,
+      "sha256": "8af62081c9502ce2714d0841e2becf3230a52a2d8557f3f5855a0ce40789fd8b"
+    },
+    {
+      "path": "/workspace/gull-safe-shop-view.mjs",
+      "bytes": 9669,
+      "sha256": "bdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159"
+    },
+    {
+      "path": "/workspace/gull-sandwich-angles-runtime-r1.log",
+      "bytes": 795,
+      "sha256": "0db34eaf07a986be5feac3ff9e2ab9b18ab68eddc2fd3bb87e7a96d99985f9a7"
+    },
+    {
+      "path": "/workspace/gull-sandwich-angles-runtime.mjs",
+      "bytes": 65830,
+      "sha256": "a84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f"
+    },
+    {
+      "path": "/workspace/gull-sea-draw-reader.mjs",
+      "bytes": 14284,
+      "sha256": "9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef"
+    },
+    {
+      "path": "/workspace/gull-sea-runtime-look-r1.log",
+      "bytes": 1003,
+      "sha256": "6bef96e7e91ec2f264b126c87c1b0b184ccbfb76820918a07290e6fff26b771a"
+    },
+    {
+      "path": "/workspace/gull-sea-runtime-look.mjs",
+      "bytes": 20509,
+      "sha256": "885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/RESULTS.md",
+      "bytes": 1674,
+      "sha256": "14dd008bd2f00edbec66ae7feee7616ab1e57a182a9bffb1cba4631ffe0f445b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/case.json",
+      "bytes": 317995,
+      "sha256": "f52874a86ce737d73e83f801071de21a3059f31b30183ab28c056968872e75b9"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/console.json",
+      "bytes": 1665,
+      "sha256": "c35dadbfe25f91aafad040bf5a7ebc5a82af0aee83c2e6501674974e339ce77d"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/finalized-full-playwright.webm",
+      "bytes": 1392420,
+      "sha256": "610888840698af1a7cf54200f417a9fea9339af82c56e1b0ada988bd742e52c3"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/initial-neutral-eye.png",
+      "bytes": 43942,
+      "sha256": "f6ac60e9c524cfd7d0d5f34bc846f6f86f3e0a9e49a61c6185ae4559dea3f754"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/network.json",
+      "bytes": 78824,
+      "sha256": "1d98304684d000921b44204e0dfbb35f055f3b2f788d9b35e9d068c68311dda2"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-actual-eye.png",
+      "bytes": 35597,
+      "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-clear-rear-three-quarter.png",
+      "bytes": 109707,
+      "sha256": "4aab52af4d5e4eecfd73f3983d9466bc35e605364fd156a5a6f16bcf01d00eec"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-clear-side.png",
+      "bytes": 79373,
+      "sha256": "bae1658bf33266bf241c7f1238f6fbfb9d4f255fe410b70e0b48f1c35f4fdc79"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-restored-actual-eye.png",
+      "bytes": 35597,
+      "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/saved-after.json",
+      "bytes": 102358,
+      "sha256": "cd6aaa289b068c057c1d2439937a4dbd45f23ca0b1270c5053d5d3f4523905a4"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/saved-before.json",
+      "bytes": 102358,
+      "sha256": "b14b76e1c19a9246eb3868b54a1acb77acff39b14b06e8665d7a4bb266d2dd6e"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/shio-fish-trajectory-final.json",
+      "bytes": 358480,
+      "sha256": "c5801ed4eacb8de3791bd8a8279ce1667b8f6de5e2ad68d1ce39348116755eb4"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/shio-fish-trajectory.json",
+      "bytes": 358163,
+      "sha256": "f55426bc88b36ad1d16a7ec465c8395f3d9ccc50f5784b21dba1978875052a39"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/report.json",
+      "bytes": 419294,
+      "sha256": "54e5355f772508fdf7baa43410cae08116e0bef30b651885c9416e31de57f17d"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/after-natural-recovery-eye.png",
+      "bytes": 212951,
+      "sha256": "0bddd7fd1db52fda2a0c0a062b01306c480b66dd22f16abd49c967ecf0eb6d87"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/case.json",
+      "bytes": 19220733,
+      "sha256": "fd1e9d7854a719bdbdc290448a178ed44554530e13a3a8caa0dad1ffa84970aa"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/console.json",
+      "bytes": 1664,
+      "sha256": "050feabd429c2ae0cbe33118b762305985e484574afe9e79ebd1664dd4cd2b86"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/finalized-full-playwright.webm",
+      "bytes": 11906350,
+      "sha256": "9fe034764f358bc832636b4a3da9e7639d19d1e70ca8dc6f6e5a011f7126db00"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/initial-neutral-eye.png",
+      "bytes": 157133,
+      "sha256": "df8bd5b894940d3a3acdafdaa33de8fc17787c3e68feef940305f7df1fc9ad11"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/natural-first-observed-fish-pickup-eye.png",
+      "bytes": 129792,
+      "sha256": "1f7ee2cc86d4e71ba0ece51a40c4139460ea982409b529a0e4d16baa7bda4b97"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/natural-preparation-eye.png",
+      "bytes": 184310,
+      "sha256": "04692a65f8728666809535dc4bb91ed178d5778a45e54c4414bcfe39fdf71fda"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/natural-recovery-eye.png",
+      "bytes": 135754,
+      "sha256": "652f7abb37d2d057a69a81dc83e15752f7619b08a8e9df457a0442d12dbb967a"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/network.json",
+      "bytes": 79450,
+      "sha256": "2870d50347e6a6972b07a7eb005dfef332eda46fdb1d02949725d34ec10f175e"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-after-natural-recovery-front.png",
+      "bytes": 553239,
+      "sha256": "333938dbc3bd079656137b7ef94670dbd3db9a4854a89e7e057ea10d6c6323ad"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-after-natural-recovery-side.png",
+      "bytes": 388859,
+      "sha256": "a7f2df128a9278f92da4f145e33d0a1c19a69748d88947fec9865096cdf88453"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-after-natural-recovery-three-quarter.png",
+      "bytes": 541379,
+      "sha256": "91218182cb09f336443501d2e14fdfe17b1938c8988ad26191a18ea003bf9bf7"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-initial-arrival-front.png",
+      "bytes": 498122,
+      "sha256": "8e403924eff6009ad36d418a6685f18fc4f79726ca8712ab56c26ab5764c5c06"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-initial-arrival-side.png",
+      "bytes": 362692,
+      "sha256": "576f9325495f84f72ed24b86123e8db2e08311d625f469a216ea4512c36493e0"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-initial-arrival-three-quarter.png",
+      "bytes": 530584,
+      "sha256": "300de37d84875e4654c80338a9ea2376061c014e9376dffd48f5c45a556c83b7"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/saved-after.json",
+      "bytes": 102618,
+      "sha256": "c5e13f891d6901f0db420c6e794feb016ee922bf796b1a64857dc4fa2c43f5a6"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/saved-before.json",
+      "bytes": 102357,
+      "sha256": "e02aeaa820b01cf23f8b0ea98837177ea64c3b6a873a73380668e11e0d700ae2"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/shio-fish-trajectory-final.json",
+      "bytes": 825525,
+      "sha256": "a5db25634f022b93c55a7ab4dd987d283d4ee0b13473a41812e73f285cc9eed9"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/shio-fish-trajectory.json",
+      "bytes": 825208,
+      "sha256": "0783c57444276c08c651bd88dc79dfb34fbf5bdcdeb4c8301452b84f494cf955"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/case.json",
+      "bytes": 487260,
+      "sha256": "d2943236ceb2c63cec5e0696c2d2515c981a9b095d7f2e59f7c776a67465d387"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/console.json",
+      "bytes": 1665,
+      "sha256": "3509109f4034ba70262a4d85f20d177f066416153d856f1ed13fed8ff8971764"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/finalized-full-playwright.webm",
+      "bytes": 1825155,
+      "sha256": "830d687b16ae7b7654ccb20944df533c1e1e0b0f76e25dea9c9700c855780db9"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/initial-neutral-eye.png",
+      "bytes": 43942,
+      "sha256": "f6ac60e9c524cfd7d0d5f34bc846f6f86f3e0a9e49a61c6185ae4559dea3f754"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/network.json",
+      "bytes": 78802,
+      "sha256": "9fa4bd7137773eb9c5a16b3c47e43883e048642e43481b8deb68a0d79e41002f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-eye.png",
+      "bytes": 35597,
+      "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-front.png",
+      "bytes": 99201,
+      "sha256": "59224979f2c407b3fa95bcca72f88a83ac03ee58f304f270beab175576ad42b2"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-side.png",
+      "bytes": 67604,
+      "sha256": "72149fb7343204566d67690fff2a6d9117791ac72b1b3f8b8bc5b51fdaa99f20"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-three-quarter.png",
+      "bytes": 115884,
+      "sha256": "a9422b205ca4a563edf742ca9c20ff5ee180d039ccf5d0ea48db677c99d87912"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-eye.png",
+      "bytes": 48609,
+      "sha256": "3a90540b068a4bff71f3a8db4868ba98ffa33e637e6789c2ac54ba13b4af707a"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-front.png",
+      "bytes": 99117,
+      "sha256": "16ca87ba957d20fe63cb7ad641aa857bc75114f6f08d96084783c61f38badf5b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-side.png",
+      "bytes": 67850,
+      "sha256": "0cd3757fc61deec28749ab116f54b7f1ddb2c6ca81cc8ee4c5c5a30b21ff89de"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-three-quarter.png",
+      "bytes": 115319,
+      "sha256": "c1f8a69e9ee4739af4766404f194a748a000d331620acac51af383d8981ec63b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-recovery-eye.png",
+      "bytes": 39120,
+      "sha256": "6e9b144b2fd3474efed69a85d84343dc56f3afd716616acd907ebd1b57022c73"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-recovery-three-quarter.png",
+      "bytes": 114222,
+      "sha256": "f256613656779190d86c6141801fedb19329f647aa41d8817fdc72576072aa80"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-settled-carry-eye.png",
+      "bytes": 50828,
+      "sha256": "a29df929ffad934689fc5edf52f4b44980112b69ac8158dc31c825bacc1fd3cc"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/saved-after.json",
+      "bytes": 100582,
+      "sha256": "1deb6eddf8f0278e47bc144b5a2732a4d3d2fc99c565a039e96e8778a963cdaa"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/saved-before.json",
+      "bytes": 100582,
+      "sha256": "0808327cd80b124b197bd3b6c9d89fda15b16c6fa57b104dead8ec706e881ef0"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/shio-fish-trajectory-final.json",
+      "bytes": 837895,
+      "sha256": "2e4235a4d4660d56c4d7d86a8257b4fbfaee13c986a16a33dbc3bae2ead26300"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/shio-fish-trajectory.json",
+      "bytes": 837578,
+      "sha256": "6951b5f5eca34379cc983edebaa544cb07e74441ca6f154f6b8ba83ec8eac85b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/report.json",
+      "bytes": 22242463,
+      "sha256": "4fecfe4166afb51f5a01bb2382aa0fe7ad28366d2a3d55a3e728eefaf40bc04e"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/RESULTS.md",
+      "bytes": 2122,
+      "sha256": "37644f01e257f98b03fed36b466ad4f798cfdd8500d773f2202d7acf093b3e8d"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/actual-pickup-eye.png",
+      "bytes": 73996,
+      "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/case.json",
+      "bytes": 2031119,
+      "sha256": "841604718c4e30c311cd9d17d44eb05bcd5ae956ca00763cfd4e4b392e42f6bf"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/console.json",
+      "bytes": 1665,
+      "sha256": "a0be4d70bcd053b831be480d3c8f7c70b5984646d167299ff4a689fb7f6600af"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/draw-time-physical-counts.json",
+      "bytes": 146316,
+      "sha256": "ca03a8ecf3c6a541ae11da7815ec12f324ebdaf5dada2bfb3972cbf399dd126d"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0001-sakura-approach.png",
+      "bytes": 200343,
+      "sha256": "9a35ae25df6d62a7076a64d4a01ae6512a1d7a292fd6458e3c5ac455d25cecb6"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0002-sakura-approach.png",
+      "bytes": 217538,
+      "sha256": "dace23cd8199a7af66354db5ee2f2eff7243aafc8954b9fb0050c6f7b7a94f4e"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0003-sakura-approach.png",
+      "bytes": 191125,
+      "sha256": "e0c28f87bb3a6569b39fbbd4d7e589d7cabc3d38da0f41e3ff696d3a77ea0483"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0004-sakura-approach.png",
+      "bytes": 207881,
+      "sha256": "e2308e81e6aeb74469550ed6d777052c7e5598af98786f548f4e9904b1fb99ed"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0005-sakura-approach.png",
+      "bytes": 185731,
+      "sha256": "cec017480458b78d0cd22f98d9820604eb05dfc0cb00f90be31b1cb885b589f8"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0006-sakura-enter.png",
+      "bytes": 187192,
+      "sha256": "5f67078306188e3906fc5da6626c533fc0cd8489121a6d60be59d14353dd68df"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0007-sakura-enter.png",
+      "bytes": 238736,
+      "sha256": "928d996ea972c8d1e18613a803a6a5856b7ad166761a35728ad0a35bb0dbebec"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0008-sakura-enter.png",
+      "bytes": 236110,
+      "sha256": "f500022496d11178d6ec8335d2ccbc5dd14bfa82e56b9cf9f85dcb46c2b2f062"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0009-sakura-aisle.png",
+      "bytes": 237153,
+      "sha256": "c5e7756e711fa217da03ed9e59fd36a91e6a338e60357722981434b941ac26c6"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0010-sakura-aisle.png",
+      "bytes": 251730,
+      "sha256": "8c758db5c2a568eada9671313f7376266a4b951f59761ee689435b0d2ed5c6a0"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0011-sakura-aisle.png",
+      "bytes": 213471,
+      "sha256": "fc52dfa3870e74bf8b0a5caf3f29e061affc8cd31538eb727230d14428e4f291"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0012-sakura-aisle.png",
+      "bytes": 185012,
+      "sha256": "a1bca514dc37090e67405d376afdd5fb5e1349faa5b02ca026ecd1f54a1be941"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0013-sakura-aisle.png",
+      "bytes": 165075,
+      "sha256": "6f58d58f721676a63ba7b2a2856046b2c1852ef304318eb8c70030e73d640f12"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0014-sakura-aisle.png",
+      "bytes": 108998,
+      "sha256": "a6f249780d8139209cf2d3b653de073c5203c0b1915e742ea2acd2762a0237c2"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0015-sakura-aisle.png",
+      "bytes": 99639,
+      "sha256": "70f5deecafdacde2994605d1ad477d70d986e8a1abeadbeca5a75170210f35ed"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0016-sakura-aisle.png",
+      "bytes": 72761,
+      "sha256": "18fbeeba5c2e642c8d51adb5ca412e8acdcbb380464d10e8d7661237c9eac81c"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0017-sakura-shelf.png",
+      "bytes": 66810,
+      "sha256": "94b7f85418077f49a17e8122776f2f86afc65ef06078b3d41466f7edb2fb0be2"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0018-sakura-shelf.png",
+      "bytes": 78849,
+      "sha256": "f58a06b75087b6763848fd240f61ad3c28d654080b9bcea810e99fa9ad1f65d9"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0019-sakura-shelf.png",
+      "bytes": 62163,
+      "sha256": "8837cdba175622a76e3c87990ee28e25a2c4feec7ea7830b46a53f9b2cc82ff4"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0020-sakura-shelf.png",
+      "bytes": 50031,
+      "sha256": "51a9f1227381302afd86da99fd116c40a52fe23c1578164a4649942b4c0078bb"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0021-sakura-peck.png",
+      "bytes": 48028,
+      "sha256": "af59362689f100cdbba2811a2128831b54ff811c43b46465c79d8a9747733312"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0022-sakura-peck.png",
+      "bytes": 63575,
+      "sha256": "1dab39bfe6119baa9caaa9ecefa4bed1b31f4d587dedc258fd0dd71b52a55dbe"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0023-sakura-peck.png",
+      "bytes": 74416,
+      "sha256": "6e1ba4183aa77aedee3214c7d935c38fd13a01305ef3fb9390fde598fc8e049b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0024-sakura-peck.png",
+      "bytes": 73996,
+      "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/full-finalized-playwright.webm",
+      "bytes": 4223894,
+      "sha256": "2de22a018dd347b99ada623666519877a9d5c5c4f8d463db4ac36a2efa441d5f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/network.json",
+      "bytes": 81918,
+      "sha256": "8e9e813e0aea90e85dae8330cd365765f59004e5c7e3fd5dd9d4e917ef6542ee"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/restored-actual-eye.png",
+      "bytes": 73996,
+      "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/safe-candidate-aisle-side.png",
+      "bytes": 235615,
+      "sha256": "9fc5db9b635ff21af077bd6ec6b4d834a3bab36d55a585ed73554a99431f1c49"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/safe-candidate-raised-aisle.png",
+      "bytes": 161334,
+      "sha256": "5596a4f25fe64965865cc7634c7beead1bf2085b94466dc5cdb23da763edac1b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/safe-candidate-rear-three-quarter.png",
+      "bytes": 242656,
+      "sha256": "1dae4cb56bd68269d5bf8b579a7018779b2b25dbdba56c31771011fd4aac175a"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/saved-after.json",
+      "bytes": 102533,
+      "sha256": "15f237da4f98fe0098ad06447b41d598b5f6c810ba0f3b279ef84fd73180e763"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/saved-before.json",
+      "bytes": 102358,
+      "sha256": "8fbbe00a512dbb779bc84113f465b41ba4117fd159d2a96de7415a72912327e7"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/shio-trajectory.json",
+      "bytes": 2392920,
+      "sha256": "ce7f8ebbe6a00d2a8e74edb4aedb25d49c7c4132cb3923252c87c8592907bfc1"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/source-stocked-eye.png",
+      "bytes": 63575,
+      "sha256": "1dab39bfe6119baa9caaa9ecefa4bed1b31f4d587dedc258fd0dd71b52a55dbe"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/report.json",
+      "bytes": 2355739,
+      "sha256": "d142efbe302b3d78b7056050348c79783003b5507bdc2678ef55f35606025730"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/RESULTS.md",
+      "bytes": 2935,
+      "sha256": "917777a41b3940e06f7416db9a72edd99f1818db1798be59e8c23623460fbd6f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/after-catch-eye.png",
+      "bytes": 445618,
+      "sha256": "bb3b5a1a80d90eeec10ffdc457d57bad6f6d3cd11c5b3e4311256eb0bd9ecb4b"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/case.json",
+      "bytes": 9480991,
+      "sha256": "d7a36bca26549e163a7a24cc5c09998a4ee10c50e9646137a65121a975660c56"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/console.json",
+      "bytes": 1589,
+      "sha256": "1816fbe123971cd32c692602d147afec052d3906d3710f7e73d3202152306e66"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/finalized-full-playwright.webm",
+      "bytes": 17378337,
+      "sha256": "d7358414ae709913f773def3a4c6fa82775802a2266608df9f5191d752e2eb2e"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/initial-eye.png",
+      "bytes": 398210,
+      "sha256": "a10ecd847c88730bb99ff694ab0420617c264e0f09d076830f9dc70732444115"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/natural-approach-eye.png",
+      "bytes": 358392,
+      "sha256": "27d58a655f949fea37d3027d380f8003dea715a1b1732f1b13b1c1e0b332c45a"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/natural-carry-eye.png",
+      "bytes": 414655,
+      "sha256": "689f3f8ab4e45b2e4b004cb8a2818088e8f766085c4c34ef7f191e299a8c782c"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/natural-first-observed-pickup-eye.png",
+      "bytes": 167720,
+      "sha256": "9855b3cea829b01e40016aa186c9225fb3df4d97bdaa9d8b46a25b60cf8a53a3"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/network.json",
+      "bytes": 68870,
+      "sha256": "adc79245eb66af5b96b11f30760782f9a3ad9e248603e1d5596147fd04bf1504"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/saved-after.json",
+      "bytes": 102619,
+      "sha256": "09309490e2339e9840fd82cd6b6a4cea2b71df0d687ee7eb345e0eae11170b48"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/saved-before.json",
+      "bytes": 102358,
+      "sha256": "b0487740951313fe394eb3bc27267678dcfe94ee43558cef0dc9f0593585d50d"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/sea-draw-evidence-final.json",
+      "bytes": 534193,
+      "sha256": "7b572cbadd2338f4f2198a4ac54ea59f62ead8dd9068a112d694b94597dd0222"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/sea-draw-evidence.json",
+      "bytes": 534193,
+      "sha256": "7b572cbadd2338f4f2198a4ac54ea59f62ead8dd9068a112d694b94597dd0222"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/after-catch-eye.png",
+      "bytes": 135177,
+      "sha256": "ee07e5bbda939d81315a77008178b67609e366a76938e618f7c0926ef8958e12"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/case.json",
+      "bytes": 255046,
+      "sha256": "062018390d19f747cd652876e230cabb36ee5439ffbaeb9c93818d938cbb9d1f"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/console.json",
+      "bytes": 1590,
+      "sha256": "f43e52cbc587d368be55316022cf2349a689c4f9411d0164d1b949a366c5a677"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/finalized-full-playwright.webm",
+      "bytes": 1437282,
+      "sha256": "0592e70f3a2268d7cb85bfa09effa526bd7cb63ff722fdac332739f292264cc8"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/initial-eye.png",
+      "bytes": 118677,
+      "sha256": "dd2490c293104a73e9e368ed74bcad232866bbb8d17ff0a1d9f4da94ee257167"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/network.json",
+      "bytes": 68310,
+      "sha256": "7de442b25b7d3562cf9d34ab223d236b7f15bc7505a478110c63f39f7485f4c4"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/phone-1-4s-eye.png",
+      "bytes": 106214,
+      "sha256": "d223f5a9e499245a37cc294db0abbdb0b5b85e7b44f1980d399ccefdf94e62e8"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/phone-3-401s-eye.png",
+      "bytes": 49656,
+      "sha256": "d723cb01cbeae4f9e2a89a71c461cec8f9eb8607390b22b216b7e77c278b418a"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/phone-5-8s-eye.png",
+      "bytes": 124297,
+      "sha256": "5961b2e8d16a6d4dcb4075a7273ed091850647ed47dc80020604af2c85d39287"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/saved-after.json",
+      "bytes": 102358,
+      "sha256": "19a123fbfbddcc8863bc38696843cb7704051f262cd7e8f3303c65d4c61c5e0e"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/saved-before.json",
+      "bytes": 102358,
+      "sha256": "1b180d22f57a6614304a10a1ea46783f1bc5c3981e5e801e5e133072cc667f1d"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/sea-draw-evidence-final.json",
+      "bytes": 255501,
+      "sha256": "630227921d4cac9b27e6ed8980b71293618c4b95644faa8793228e2c557aefcd"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/sea-draw-evidence.json",
+      "bytes": 255501,
+      "sha256": "630227921d4cac9b27e6ed8980b71293618c4b95644faa8793228e2c557aefcd"
+    },
+    {
+      "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/report.json",
+      "bytes": 11006666,
+      "sha256": "0807afd947e6320710e65f16de3c9e76157dfb25079712ee125dd9422cedaf9e"
+    }
+  ]
+}

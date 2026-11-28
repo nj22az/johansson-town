@@ -1,0 +1,426 @@
+[
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/after-catch-eye.png",
+    "bytes": 445618,
+    "sha256": "bb3b5a1a80d90eeec10ffdc457d57bad6f6d3cd11c5b3e4311256eb0bd9ecb4b",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/initial-eye.png",
+    "bytes": 398210,
+    "sha256": "a10ecd847c88730bb99ff694ab0420617c264e0f09d076830f9dc70732444115",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/initial-eye.png",
+    "bytes": 118677,
+    "sha256": "dd2490c293104a73e9e368ed74bcad232866bbb8d17ff0a1d9f4da94ee257167",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/phone-1-4s-eye.png",
+    "bytes": 106214,
+    "sha256": "d223f5a9e499245a37cc294db0abbdb0b5b85e7b44f1980d399ccefdf94e62e8",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/phone-5-8s-eye.png",
+    "bytes": 124297,
+    "sha256": "5961b2e8d16a6d4dcb4075a7273ed091850647ed47dc80020604af2c85d39287",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "fish-attachment-945",
+    "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/initial-neutral-eye.png",
+    "bytes": 43942,
+    "sha256": "f6ac60e9c524cfd7d0d5f34bc846f6f86f3e0a9e49a61c6185ae4559dea3f754",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "fish-attachment-945",
+    "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/phone-contact-restored-actual-eye.png",
+    "bytes": 35597,
+    "sha256": "263ba6d90710406a2fe514bed90c73d204504ff19c44c8fca90d198fcc3e80cf",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0001-sakura-approach.png",
+    "bytes": 200343,
+    "sha256": "9a35ae25df6d62a7076a64d4a01ae6512a1d7a292fd6458e3c5ac455d25cecb6",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0002-sakura-approach.png",
+    "bytes": 217538,
+    "sha256": "dace23cd8199a7af66354db5ee2f2eff7243aafc8954b9fb0050c6f7b7a94f4e",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0003-sakura-approach.png",
+    "bytes": 191125,
+    "sha256": "e0c28f87bb3a6569b39fbbd4d7e589d7cabc3d38da0f41e3ff696d3a77ea0483",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0004-sakura-approach.png",
+    "bytes": 207881,
+    "sha256": "e2308e81e6aeb74469550ed6d777052c7e5598af98786f548f4e9904b1fb99ed",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0005-sakura-approach.png",
+    "bytes": 185731,
+    "sha256": "cec017480458b78d0cd22f98d9820604eb05dfc0cb00f90be31b1cb885b589f8",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0006-sakura-enter.png",
+    "bytes": 187192,
+    "sha256": "5f67078306188e3906fc5da6626c533fc0cd8489121a6d60be59d14353dd68df",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0007-sakura-enter.png",
+    "bytes": 238736,
+    "sha256": "928d996ea972c8d1e18613a803a6a5856b7ad166761a35728ad0a35bb0dbebec",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0008-sakura-enter.png",
+    "bytes": 236110,
+    "sha256": "f500022496d11178d6ec8335d2ccbc5dd14bfa82e56b9cf9f85dcb46c2b2f062",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0009-sakura-aisle.png",
+    "bytes": 237153,
+    "sha256": "c5e7756e711fa217da03ed9e59fd36a91e6a338e60357722981434b941ac26c6",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0010-sakura-aisle.png",
+    "bytes": 251730,
+    "sha256": "8c758db5c2a568eada9671313f7376266a4b951f59761ee689435b0d2ed5c6a0",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0011-sakura-aisle.png",
+    "bytes": 213471,
+    "sha256": "fc52dfa3870e74bf8b0a5caf3f29e061affc8cd31538eb727230d14428e4f291",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0012-sakura-aisle.png",
+    "bytes": 185012,
+    "sha256": "a1bca514dc37090e67405d376afdd5fb5e1349faa5b02ca026ecd1f54a1be941",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0013-sakura-aisle.png",
+    "bytes": 165075,
+    "sha256": "6f58d58f721676a63ba7b2a2856046b2c1852ef304318eb8c70030e73d640f12",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0014-sakura-aisle.png",
+    "bytes": 108998,
+    "sha256": "a6f249780d8139209cf2d3b653de073c5203c0b1915e742ea2acd2762a0237c2",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0015-sakura-aisle.png",
+    "bytes": 99639,
+    "sha256": "70f5deecafdacde2994605d1ad477d70d986e8a1abeadbeca5a75170210f35ed",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0016-sakura-aisle.png",
+    "bytes": 72761,
+    "sha256": "18fbeeba5c2e642c8d51adb5ca412e8acdcbb380464d10e8d7661237c9eac81c",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0017-sakura-shelf.png",
+    "bytes": 66810,
+    "sha256": "94b7f85418077f49a17e8122776f2f86afc65ef06078b3d41466f7edb2fb0be2",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0018-sakura-shelf.png",
+    "bytes": 78849,
+    "sha256": "f58a06b75087b6763848fd240f61ad3c28d654080b9bcea810e99fa9ad1f65d9",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0019-sakura-shelf.png",
+    "bytes": 62163,
+    "sha256": "8837cdba175622a76e3c87990ee28e25a2c4feec7ea7830b46a53f9b2cc82ff4",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0020-sakura-shelf.png",
+    "bytes": 50031,
+    "sha256": "51a9f1227381302afd86da99fd116c40a52fe23c1578164a4649942b4c0078bb",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0021-sakura-peck.png",
+    "bytes": 48028,
+    "sha256": "af59362689f100cdbba2811a2128831b54ff811c43b46465c79d8a9747733312",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0022-sakura-peck.png",
+    "bytes": 63575,
+    "sha256": "1dab39bfe6119baa9caaa9ecefa4bed1b31f4d587dedc258fd0dd71b52a55dbe",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0023-sakura-peck.png",
+    "bytes": 74416,
+    "sha256": "6e1ba4183aa77aedee3214c7d935c38fd13a01305ef3fb9390fde598fc8e049b",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/frames/0024-sakura-peck.png",
+    "bytes": 73996,
+    "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/restored-actual-eye.png",
+    "bytes": 73996,
+    "sha256": "1e8fe8c9d97d3921a0df00d9e5985e539294106c4844c9e10b0e569782212f8f",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/after-natural-recovery-eye.png",
+    "bytes": 212951,
+    "sha256": "0bddd7fd1db52fda2a0c0a062b01306c480b66dd22f16abd49c967ecf0eb6d87",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/initial-neutral-eye.png",
+    "bytes": 157133,
+    "sha256": "df8bd5b894940d3a3acdafdaa33de8fc17787c3e68feef940305f7df1fc9ad11",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/natural-preparation-eye.png",
+    "bytes": 184310,
+    "sha256": "04692a65f8728666809535dc4bb91ed178d5778a45e54c4414bcfe39fdf71fda",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/natural-recovery-eye.png",
+    "bytes": 135754,
+    "sha256": "652f7abb37d2d057a69a81dc83e15752f7619b08a8e9df457a0442d12dbb967a",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-after-natural-recovery-front.png",
+    "bytes": 553239,
+    "sha256": "333938dbc3bd079656137b7ef94670dbd3db9a4854a89e7e057ea10d6c6323ad",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-after-natural-recovery-side.png",
+    "bytes": 388859,
+    "sha256": "a7f2df128a9278f92da4f145e33d0a1c19a69748d88947fec9865096cdf88453",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-after-natural-recovery-three-quarter.png",
+    "bytes": 541379,
+    "sha256": "91218182cb09f336443501d2e14fdfe17b1938c8988ad26191a18ea003bf9bf7",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-initial-arrival-front.png",
+    "bytes": 498122,
+    "sha256": "8e403924eff6009ad36d418a6685f18fc4f79726ca8712ab56c26ab5764c5c06",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-initial-arrival-side.png",
+    "bytes": 362692,
+    "sha256": "576f9325495f84f72ed24b86123e8db2e08311d625f469a216ea4512c36493e0",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/posed-initial-arrival-three-quarter.png",
+    "bytes": 530584,
+    "sha256": "300de37d84875e4654c80338a9ea2376061c014e9376dffd48f5c45a556c83b7",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/initial-neutral-eye.png",
+    "bytes": 43942,
+    "sha256": "f6ac60e9c524cfd7d0d5f34bc846f6f86f3e0a9e49a61c6185ae4559dea3f754",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-front.png",
+    "bytes": 99201,
+    "sha256": "59224979f2c407b3fa95bcca72f88a83ac03ee58f304f270beab175576ad42b2",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-side.png",
+    "bytes": 67604,
+    "sha256": "72149fb7343204566d67690fff2a6d9117791ac72b1b3f8b8bc5b51fdaa99f20",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-contact-three-quarter.png",
+    "bytes": 115884,
+    "sha256": "a9422b205ca4a563edf742ca9c20ff5ee180d039ccf5d0ea48db677c99d87912",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-eye.png",
+    "bytes": 48609,
+    "sha256": "3a90540b068a4bff71f3a8db4868ba98ffa33e637e6789c2ac54ba13b4af707a",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-front.png",
+    "bytes": 99117,
+    "sha256": "16ca87ba957d20fe63cb7ad641aa857bc75114f6f08d96084783c61f38badf5b",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-side.png",
+    "bytes": 67850,
+    "sha256": "0cd3757fc61deec28749ab116f54b7f1ddb2c6ca81cc8ee4c5c5a30b21ff89de",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-preparation-three-quarter.png",
+    "bytes": 115319,
+    "sha256": "c1f8a69e9ee4739af4766404f194a748a000d331620acac51af383d8981ec63b",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-recovery-eye.png",
+    "bytes": 39120,
+    "sha256": "6e9b144b2fd3474efed69a85d84343dc56f3afd716616acd907ebd1b57022c73",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-recovery-three-quarter.png",
+    "bytes": 114222,
+    "sha256": "f256613656779190d86c6141801fedb19329f647aa41d8817fdc72576072aa80",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/phone-settled-carry-eye.png",
+    "bytes": 50828,
+    "sha256": "a29df929ffad934689fc5edf52f4b44980112b69ac8158dc31c825bacc1fd3cc",
+    "retainedInRepository": false,
+    "meaning": "Unselected original PNG, pinned for full raw-case provenance"
+  }
+]

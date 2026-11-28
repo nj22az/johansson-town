@@ -801,3 +801,93 @@ then admitted physical shuffle. Exact native replay must include .32s mode fade,
 joint filtering, not the old approximate template. A lazy read-only native snapshot API is being prepared; no new
 physical proof or product patch has run. The f146 and stopped-return failures remain authoritative. Original all-body/
 manual/other-port beer-booth/Tama/stage5/full-guard/publication and owner-gated creatures/opengame queue remains open.
+
+### 11:40 UTC · unpublished checkpoint011faa6; actual compiled sea and visible fish attachment pass
+
+Root committed the reviewed gull water/market/shared perspective/label code, matching official runtime and two evidence
+bundles as011faa6ffd4ff0f51a3303b5f5a1f29c09b44c17. Main/remote are untouched. Current authored/runtime hash remains
+945b3c4aa55cc36ca00c64a5079a82d834fd61db41d07a7db9a70f3a128af251, boot-DRf7QIYq.js. Only the beer-owned brief and raw
+drink output directories remain dirty. Exact retained patch/diff QA snapshots are lossless deterministic gzip because
+literal blank diff-context lines trigger git whitespace checks; decompressed digests stay exact. No whitespace rule or
+test was weakened. Both bundles are committed; full guard/publication not claimed.
+
+ONE compiled sea run completed desktop natural then fresh phone stepped, session51990 exit0, source/assets/harness
+stable,0page errors: `/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z`, log
+`/workspace/gull-sea-runtime-look-r1.log`, RESULTS.md there. Held runner885eb172852fa6f1e23a2521c92295c57129c9d93d6c73b590c4d2971736ac86,
+independent reader9b2f1245e7aa334234a7f26ed118fc54c183d99e9a78984ecf21bd4a51f64fef and protocol6eb60c6f331d6105fce795af3c13e44656f01c75f3f6e79a1e5eefe95ef4faca.
+Every observed fish vertex requires real visible water and≥−1e−5m clearance; no missing query becomes Infinity. Actual
+draws read submitted geometry/current camera/uTime before original render, reject private layers and distinguish event
+time. Exact transfer3.415667s: bill20.262692mm above actual top, original+20mm error.262692mm, fish minimum9.262692mm.
+Desktop69beauty draws/141.022s genuinely unpaused, phone10stepped draws. Minimum actual fish clearance9mm both; eye
+86.324/84.973mm, lens87.179/86.506mm, noncontact body35.920/34.534mm; shader/gull time error0. Event reconstruction
+uses current simulation time and prior actual eye camera (aged83.333ms desktop/16.667ms phone), explicitly separate
+from draw-time evidence. Counterfactual normal/far LOD differences−53.914…+37.221mm remain, never alternative renders.
+Same fish identity/player/save/view state and observer restoration pass. Root inspected desktop approach/pickup/carry
+and phone contact/departure PNGs: actual-eye food is close and partly cropped, especially phone; this is not a claim of
+whole-fish framing or continuous-film viewing. No artificial POV/FOV/food-size change. The water/contact component passes.
+
+ONE short fresh-phone frozen fish attachment capture also passed, session25187 exit0, stable011faa6/945/DRf and assets,
+0errors: `/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z`, log
+`gull-fish-attachment-runtime-r1.log`. Runner33210dc7a14cef69dcbfc29e37fb5230351ae11ef0750c6bfdf12fb390fdf09b and common
+safe-helperbdbe57a03fcc34994ea8870c604ef5de3b5c258d83fe18fa6480300660a7f159 held. Both authored side/rear3q cameras
+pass≥25mm actual lens/near-corner clearance lower bound,0collider containment,0target-fitting/person ray hits,16,022
+actual triangles each. No callbacks during poses; exact lens/card restored. Actual contact3.615667s, bill distance0,
+actual fish/floor margin.9999935mm and no quaternion snap. Root viewed both PNGs: fish now visibly meets the displayed
+pixel bill, fixing the earlier side-view detachment. Side far-body/tail crops, so accept visible attachment, not full
+silhouette or continuous24Hz mouth-motion quality. Original successful4c/1cd full-trip harnesses remain immutable.
+
+At11:39 root authorized ONE short fresh-phone Sakura safe-angle capture, now soleGPU+CPU session54616, log
+`/workspace/gull-sandwich-angles-runtime-r1.log`. Held runnera84edbade9b0da84724027f215eb84520e893fd8d6287ca43b4f684257bd0c1f,
+same safe helper, explicit011faa6/945/DRf. It retains real24→23 packed food/print/wrapper counts, same original three-part
+package, one saved debit/player invariants and three finite-geometry/sightline checked camera-only poses. No natural or
+full-trip repeat, correction/search/actor move/world hiding. Root reviewed diff/syntax/hash; await result and images.
+
+Both normal native can bakes completed successfully in isolated proper Office/Town pairs: control session5673 then
+candidate13215, all Blender/exporter browsers closed. Expected isolated generated outputs only; live motion/verify and
+fixed baseline unchanged. Default candidate inline guide report reaches raw-bake-captured-guide-disabled, no errors or
+changed inputs. Fresh kits byte-identical15aec183…09951. GLBs differ only in two material-extra garment texture/image
+UUID strings; all other JSON and12,065,420binary bytes exact (`glb-input-identity.json`). Literal mismatch retained;
+generator/toon source does not use those extras. No historical5.x equivalence claimed.
+
+Read-only native A/B at `can-native-bake-r1/native-numeric-ab-r1/` completed. Source/choreography exact, only head/neck/
+right-arm change; spine/chest/left arm exact. Native downstream arrays extend beyond direct source interval (through281
+in reach/verification); no truncation. Full native offsets remain lip6.909624mm later sip11.2s, ring6.454061mm,
+pocket7.795807mm; wrist excess0. These are not2mm runtime-contact judgments. Guide improves initial head/neck release
+steps but raises later speed/velocity-step maxima. Actual native wristΔomega atf258 worsens.289915→.322314rad/s;
+headf260 .3137→.4607. Exact stencils retained, no fabricated native8.55s sample or C2 claim from rounded30Hz data.
+Candidate is unaccepted. Next, after Sakura closes, root selected unchanged isolated drink-can/handoff/grip suites and
+targeted official DrinkCan/DrinkCanOpened report for BOTH graphs with original fixed baseline. Commands prepared in
+`/tmp/NATIVE-CAN-VALIDATION-COMMANDS.md`; no runtime tests/audit/render started yet. Focused results do not replace full
+principles/mandatory guard before acceptance/publication. No source/key/baseline promotion or beer-booth merge.
+
+Ferry independent review01 of eight frozen parsed drafts found real blockers before execution: authored free-foot/
+half-cycle alternation, return reach/body admission, held→native C0-only angular rejoin, missing-action fallback,
+aligned-owner completion and fixed-dt/resumed-path assumptions. Findings and immutable snapshot in
+`/workspace/johansson-onsen-clearance/turn-source-review-01/`. Positive: actual drawn history is distinct and real neutral
+rest trajectories/common quintic scheduling are implemented. Revision02 is being prepared separately: full fixed shoe
+transform in actual support frame throughout quiet loaded stance, sequential supported neutral returns, authored R-first
+interval thenπalternation, exact stopped/native filter replay and admitted resumed path/cancellation ownership. No
+product edit or physical execution; original f36/f85/f146/.1822m/s failures remain authoritative. Original queue/gates persist.
+
+### 11:50 UTC · final Sakura supplement and compiled QA bundle complete
+
+Sakura session54616 CLOSED exit0/PASS, exact011faa6/945/DRf, stable source/assets/harness and0page errors. Raw
+`/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z`, RESULTS.md/log there as above.
+Actual eye-beauty packed food/print/wrapper counts24→23, original source parts/version1→2, slot23zero, exact same
+three-part unit on actual bill1/1/1, saved/live23 and one debit all pass. Three source-derived clear cameras retain
+≥25mm lower-bound lens/near-corner clearance,0containment/ray obstructions,25,888–26,212 real triangles each,0callbacks
+and exact lens/card/projection restoration. Root inspected all3PNGs: package meets pixel bill from aisle/rear, raised
+view shows wings/shop context. Pale small package blends with pale stock; no readable label/full natural-art claim.
+
+All gull GPU work is now CLOSED. Agent curated `docs/qa/gull-food-runtime-2026-11-28/README.md`,84files/6,061,256bytes,
+47lossless gzip outputs,15selected original PNGs and exact capture/helper/protocol snapshots;6external movies and53
+other PNGs pinned. Root read README and verified all83payload FILES.sha256 entries. Actual c71 full-stock,2a full-market,
+945 current compiled and52d isolated source evidence stay distinct. No existing harness/tool output was edited.
+
+Beer has ONE heavy CPU slot for the authorized focused control/candidate validation: unchanged can/handoff/grip files
+then official targeted DrinkCan/DrinkCanOpened report with original recorder and fixed baseline. Control can session8132
+closed0,9/9 in166.9s, and handoff96023 closed0,11/11 including24ownership pairs; control grip5346 is active. Diagnostic
+contact0.0mm across nine standing bodies is not a replacement for the complete suites, which passed as stated. No
+candidate runtime or audit result yet. No new generator, render, source/key/baseline change or promotion. Full principles/
+guard remain separate. Foot revision02 source preparation/review continues, no physical run; quiet fixed-stance anatomy
+is not guaranteed by reach/per-frame continuity alone, so absolute local and tibia-axis twist data will be exposed.

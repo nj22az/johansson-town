@@ -1,0 +1,62 @@
+[
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/desktop-natural/finalized-full-playwright.webm",
+    "bytes": 17378337,
+    "sha256": "d7358414ae709913f773def3a4c6fa82775802a2266608df9f5191d752e2eb2e",
+    "finalized": true,
+    "recordedIdentityVerified": true,
+    "retainedInRepository": false,
+    "meaning": "External finalized raw movie; pins establish bytes, not continuous human film review or hardware FPS."
+  },
+  {
+    "capture": "sea-945",
+    "path": "/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z/phone-stepped/finalized-full-playwright.webm",
+    "bytes": 1437282,
+    "sha256": "0592e70f3a2268d7cb85bfa09effa526bd7cb63ff722fdac332739f292264cc8",
+    "finalized": true,
+    "recordedIdentityVerified": true,
+    "retainedInRepository": false,
+    "meaning": "External finalized raw movie; pins establish bytes, not continuous human film review or hardware FPS."
+  },
+  {
+    "capture": "fish-attachment-945",
+    "path": "/workspace/johansson-checks/gull-fish-attachment-runtime-2026-11-28T11-37-10-458Z/phone-frozen-attachment/finalized-full-playwright.webm",
+    "bytes": 1392420,
+    "sha256": "610888840698af1a7cf54200f417a9fea9339af82c56e1b0ada988bd742e52c3",
+    "finalized": true,
+    "recordedIdentityVerified": true,
+    "retainedInRepository": false,
+    "meaning": "External finalized raw movie; pins establish bytes, not continuous human film review or hardware FPS."
+  },
+  {
+    "capture": "sandwich-945",
+    "path": "/workspace/johansson-checks/gull-sandwich-angles-runtime-2026-11-28T11-39-11-945Z/phone-safe-angles/full-finalized-playwright.webm",
+    "bytes": 4223894,
+    "sha256": "2de22a018dd347b99ada623666519877a9d5c5c4f8d463db4ac36a2efa441d5f",
+    "finalized": true,
+    "recordedIdentityVerified": true,
+    "retainedInRepository": false,
+    "meaning": "External finalized raw movie; pins establish bytes, not continuous human film review or hardware FPS."
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/desktop-natural/finalized-full-playwright.webm",
+    "bytes": 11906350,
+    "sha256": "9fe034764f358bc832636b4a3da9e7639d19d1e70ca8dc6f6e5a011f7126db00",
+    "finalized": true,
+    "recordedIdentityVerified": true,
+    "retainedInRepository": false,
+    "meaning": "External finalized raw movie; pins establish bytes, not continuous human film review or hardware FPS."
+  },
+  {
+    "capture": "prior-market-2a",
+    "path": "/workspace/johansson-checks/gull-fish-runtime-2026-11-28T11-03-57-362Z/phone-stepped/finalized-full-playwright.webm",
+    "bytes": 1825155,
+    "sha256": "830d687b16ae7b7654ccb20944df533c1e1e0b0f76e25dea9c9700c855780db9",
+    "finalized": true,
+    "recordedIdentityVerified": true,
+    "retainedInRepository": false,
+    "meaning": "External finalized raw movie; pins establish bytes, not continuous human film review or hardware FPS."
+  }
+]

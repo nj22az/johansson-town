@@ -1,0 +1,19 @@
+desktop-natural opening compiled sea catch
+desktop-natural NATURAL sea-catch 0.132 heldfalse
+desktop-natural NATURAL sea-catch 0.632 heldfalse
+desktop-natural NATURAL sea-catch 1.132 heldfalse
+desktop-natural NATURAL sea-catch 1.732 heldfalse
+desktop-natural NATURAL sea-catch 2.132 heldfalse
+desktop-natural NATURAL sea-catch 2.632 heldfalse
+desktop-natural NATURAL sea-catch 3.132 heldfalse
+desktop-natural NATURAL sea-catch 3.732 heldtrue
+desktop-natural NATURAL sea-catch 4.232 heldtrue
+desktop-natural NATURAL sea-catch 4.732 heldtrue
+desktop-natural NATURAL sea-catch 5.132 heldtrue
+desktop-natural NATURAL sea-catch 5.632 heldtrue
+desktop-natural NATURAL sea-catch 6.232 heldtrue
+desktop-natural NATURAL sea-catch 6.732 heldtrue
+{"case":"desktop-natural","passed":true}
+phone-stepped opening compiled sea catch
+{"case":"phone-stepped","passed":true}
+{"out":"/workspace/johansson-checks/gull-sea-runtime-2026-11-28T11-29-28-548Z","passed":true,"sourceStable":true,"visualInspectionRequired":true}
