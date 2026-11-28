@@ -1,0 +1,15 @@
+--- frozen-898/src/avatars/motion.js
++++ signed-zero-candidate/src/avatars/motion.js
+@@ -31,7 +31,11 @@
+  const p=value.provenance;
+  if(!exactKeys(p,['bodyName','generatorSha256','kitSha256','restOrigin'])||typeof p.bodyName!=='string'||!p.bodyName.length||
+     typeof p.generatorSha256!=='string'||typeof p.kitSha256!=='string'||!/^[a-f0-9]{64}$/.test(p.generatorSha256)||!/^[a-f0-9]{64}$/.test(p.kitSha256)||p.restOrigin!=='actual-armature-data-matrix_local-game-axes')fail('Invalid authored reference FK provenance.');
+- return JSON.parse(JSON.stringify(value));
++ return {version:value.version,frame:value.frame,units:value.units,k:value.k,
++  bones:Object.fromEntries(names.map(name=>{const b=bones[name];return [name,
++   {parent:b.parent,position:b.position.slice(),quaternion:b.quaternion.slice(),scale:b.scale.slice()}];})),
++  lowerLip:value.lowerLip.slice(),provenance:{bodyName:p.bodyName,generatorSha256:p.generatorSha256,
++   kitSha256:p.kitSha256,restOrigin:p.restOrigin}};
+ }
+ 
+ /**

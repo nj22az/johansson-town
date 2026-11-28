@@ -1,0 +1,29 @@
+{
+  "manifestSha256": "8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea",
+  "reviewInputPinsSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+  "reviewInputPinsBytes": 3133,
+  "fixtureSha256": "9ed27c06a4925549f25b83d54ac11e190d4b5647992c0c89e0fd6f3c04c3b48c",
+  "loadedSources": [
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motion.js",
+      "path": "src/avatars/motion.js",
+      "rawSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+      "servedSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/vendor/three.module.js",
+      "path": "vendor/three.module.js",
+      "rawSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "servedSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    {
+      "url": "file:///tmp/can-reference-validation-source-r1/originals/legacy-normalizer.mjs",
+      "path": "/tmp/can-reference-validation-source-r1/originals/legacy-normalizer.mjs",
+      "servedSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    }
+  ],
+  "sourceStable": true,
+  "error": null,
+  "scope": "Public format contract, pure source FK/pose arithmetic and invalid-before-mutation only; no model/actor/contact performance.",
+  "noActorModelReplayRendererOrContactClaim": true
+}

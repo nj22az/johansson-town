@@ -1,0 +1,461 @@
+{
+  "manifestSha256": "8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea",
+  "reviewInputPinsSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+  "reviewInputPinsBytes": 3133,
+  "fixtureSha256": "9ed27c06a4925549f25b83d54ac11e190d4b5647992c0c89e0fd6f3c04c3b48c",
+  "loadedSources": [
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motion.js",
+      "path": "src/avatars/motion.js",
+      "rawSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+      "servedSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/vendor/three.module.js",
+      "path": "vendor/three.module.js",
+      "rawSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977",
+      "servedSha256": "89074684ade72d694575eed82346b55cd11a48f06dc9e368f427d3858b220977"
+    },
+    {
+      "url": "file:///tmp/can-reference-validation-source-r1/originals/legacy-normalizer.mjs",
+      "path": "/tmp/can-reference-validation-source-r1/originals/legacy-normalizer.mjs",
+      "servedSha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/fixtures.mjs",
+      "path": "tests/fixtures.mjs",
+      "rawSha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234",
+      "servedSha256": "71bef4d798d7ea143431ef160b4d1a9c769904939bcf42626473dc59448eb234"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/drink-can.js",
+      "path": "src/avatars/drink-can.js",
+      "rawSha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+      "servedSha256": "d705298ea5e63f586aca5d2c007a89b0be3b900f46c8d085cf0e304c5e151c07"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "path": "src/avatars/motions/drink-can.js",
+      "rawSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0",
+      "servedSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/build.js",
+      "path": "src/avatars/build.js",
+      "rawSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a",
+      "servedSha256": "a8729c0698e5557545a2d3d22a1d23830e8e3d848689ee948ae5a65f798b820a"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/authored-skirt.js",
+      "path": "src/avatars/authored-skirt.js",
+      "rawSha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82",
+      "servedSha256": "c0f95ddd7ffd898a921d8d5fe75f90b367e43f3a14d2b8a57d405f0215c6dc82"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/authored-skirt-data.js",
+      "path": "src/avatars/authored-skirt-data.js",
+      "rawSha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e",
+      "servedSha256": "f9cc208c0f4b96680bd7eec1f0e0b38a51f25b213c67a8fe5d3c49679ce4859e"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/skirt-shape.js",
+      "path": "src/avatars/skirt-shape.js",
+      "rawSha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9",
+      "servedSha256": "df2bb0026d52b3ca6cb811517457c0c2b876b79463ce7c6c06d345043e15e4f9"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/long-fringe.js",
+      "path": "src/avatars/long-fringe.js",
+      "rawSha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05",
+      "servedSha256": "abe25522695ecbc5452d497360c217ff73c4b183d3cbddc3086180dd83ce0e05"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/swept-ponytail-mesh.js",
+      "path": "src/avatars/swept-ponytail-mesh.js",
+      "rawSha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194",
+      "servedSha256": "39eb6194779551ecede325ee3aebbc04fa27be1774ae6458ed589fa309aa6194"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/contrast-polo-mesh.js",
+      "path": "src/avatars/contrast-polo-mesh.js",
+      "rawSha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79",
+      "servedSha256": "4a0cd88ad85dca87b3b52a31cadd4a382c4a3e901bfb9edce7c7bdc8319bdf79"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/outfit-constants.js",
+      "path": "src/avatars/outfit-constants.js",
+      "rawSha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473",
+      "servedSha256": "36daaad9d051fdda74943742a556333e8f5d0bfa3141e5b294c9673178c16473"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/springs.js",
+      "path": "src/avatars/springs.js",
+      "rawSha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a",
+      "servedSha256": "cea9b724914859c6ca25829d4f53c1e0a2931a14082f2d4208b438eef069765a"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/police-data.js",
+      "path": "src/avatars/police-data.js",
+      "rawSha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd",
+      "servedSha256": "b57ec2f59bf4e1a2017bcc1cab3068ee7a0d7453844be107009f4c10db78ffdd"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/braid-path.js",
+      "path": "src/avatars/braid-path.js",
+      "rawSha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921",
+      "servedSha256": "607d7f56c1d8cbe651f50541985fff299c2e38ead3e9b73d687b2d0ebdb7d921"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/recipe.js",
+      "path": "src/avatars/recipe.js",
+      "rawSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd",
+      "servedSha256": "7f85aab1fb793fb89c4f140ce130dda5c9c7c14c8dfd4fd658d580dea0c918fd"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/head-profile.js",
+      "path": "src/avatars/head-profile.js",
+      "rawSha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8",
+      "servedSha256": "5c2746aa89fcd77524b30abcb0d05e1e2145c1949fc640db452fffc6208651d8"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/rugged-head.js",
+      "path": "src/avatars/sculpts/rugged-head.js",
+      "rawSha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133",
+      "servedSha256": "baca8111024157c627e9b083ffd16ac9a8ec339ca3ae4af9d59ae6539d673133"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/gentle-head.js",
+      "path": "src/avatars/sculpts/gentle-head.js",
+      "rawSha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b",
+      "servedSha256": "975dbdd4fe35c48e3b120258b835988d5f89c33127bebda6e152433e4c6f668b"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/child-head.js",
+      "path": "src/avatars/sculpts/child-head.js",
+      "rawSha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61",
+      "servedSha256": "733baf1e93fcba918d4c42054fd15d1bda2e19a9004ba22442d5128c2f7cfe61"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/lean-head.js",
+      "path": "src/avatars/sculpts/lean-head.js",
+      "rawSha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe",
+      "servedSha256": "748d28d93801f76ca1c2e7b7b4f47be1b65e8b6947acab693ad6ebb6700a48fe"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/serene-head.js",
+      "path": "src/avatars/sculpts/serene-head.js",
+      "rawSha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5",
+      "servedSha256": "dabe7cbcb29d8b0536f22b902bfd05f8439c09caccc9f29d2cd3a11f275ef7d5"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/kindly-head.js",
+      "path": "src/avatars/sculpts/kindly-head.js",
+      "rawSha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09",
+      "servedSha256": "fa29a2d58273e2d4d86d177c9e0852cc581ac816760471841cbc584335c48a09"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/burly-head.js",
+      "path": "src/avatars/sculpts/burly-head.js",
+      "rawSha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b",
+      "servedSha256": "129a5c06cee20b5899872c10617955c070f2cc2d380e9df3efca397cf4c4383b"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/broad-head.js",
+      "path": "src/avatars/sculpts/broad-head.js",
+      "rawSha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49",
+      "servedSha256": "674215d0cd48980857f4326b612abc3bbf6f369851a4c5d6ca362c9879a33a49"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/face.js",
+      "path": "src/avatars/face.js",
+      "rawSha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7",
+      "servedSha256": "ba09b10631a8f0c8fb9b55b0315cf3533722585d82978003867aed86d98b25b7"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/garment.js",
+      "path": "src/avatars/garment.js",
+      "rawSha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b",
+      "servedSha256": "34ecc597b0b9e8ebc849acdaf50bbb08136931a6ae68317c723c759dc0c4f00b"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/world/shopping-lane-plan.js",
+      "path": "src/world/shopping-lane-plan.js",
+      "rawSha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2",
+      "servedSha256": "e0dcf49f2fe2e9eb6deeb607dfa2e68fb7d2fc13abb934ca44fccc0962262aa2"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/vendor/BufferGeometryUtils.js",
+      "path": "vendor/BufferGeometryUtils.js",
+      "rawSha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922",
+      "servedSha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/face-objects.js",
+      "path": "src/avatars/face-objects.js",
+      "rawSha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52",
+      "servedSha256": "2b90b240051078f5353d2463099f34382228a4006a8101c1d12cc23aa06b4c52"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/eyes3d.js",
+      "path": "src/avatars/eyes3d.js",
+      "rawSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0",
+      "servedSha256": "80a591c2710db9faab72d6d6ea839f21c2aeb163ce26231b0bf8728536073fd0"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/render/cel.js",
+      "path": "src/render/cel.js",
+      "rawSha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f",
+      "servedSha256": "0daee046a3e5b8e7a2d77da9cbcc51f1b8411354dac754e148974a304017413f"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/render/world-uv.js",
+      "path": "src/render/world-uv.js",
+      "rawSha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51",
+      "servedSha256": "b57d18bd7fc66d69b27378d67a82d385f44fa15a534419cbf09b82ce340b7f51"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/figure-light.js",
+      "path": "src/avatars/figure-light.js",
+      "rawSha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae",
+      "servedSha256": "cd6133ad90a356789833e9e8f784ff6609777aff5e1ad790736ba4fb5128deae"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/pixar.js",
+      "path": "src/avatars/pixar.js",
+      "rawSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e",
+      "servedSha256": "e2068707938a3534693b8d8c6b780aa42d46093e2876940811e268f47361fa1e"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/vendor/GLTFLoader.js",
+      "path": "vendor/GLTFLoader.js",
+      "rawSha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42",
+      "servedSha256": "458b025b12213713958b07012b48aa5e84aebb562c92cfe53ea82d41bda2fd42"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/assets.js",
+      "path": "src/assets.js",
+      "rawSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063",
+      "servedSha256": "88257e683aebabbe6433d110a5f024fda70a7880d12c6226cb69b7ef55e7c063"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/pixar-skin.js",
+      "path": "src/avatars/pixar-skin.js",
+      "rawSha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574",
+      "servedSha256": "9da50d01402f8d339dbd6c500cbf64a2843bdbb7aaf2cdab4da6e35dfbc32574"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/face-features.js",
+      "path": "src/avatars/face-features.js",
+      "rawSha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359",
+      "servedSha256": "588055bb1afdc843a3a3fd840e915cc2c10188efba12faa649ac1cc72e8a1359"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/face-acting.js",
+      "path": "src/avatars/face-acting.js",
+      "rawSha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c",
+      "servedSha256": "480ad22b9837b60834c7ab7f6146eff6cb89abf29b8ba5ad37f02f891191bd6c"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/pixar-face.js",
+      "path": "src/avatars/pixar-face.js",
+      "rawSha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c",
+      "servedSha256": "edca2809db028d2c3e7c3b04db2baba69446540a87044bd7e1bb5d8e6e73b46c"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/beard-mesh.js",
+      "path": "src/avatars/beard-mesh.js",
+      "rawSha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889",
+      "servedSha256": "3e13ed00be48fff25e542ab26eaa8b186f034c1797c445573ded78a61dcb0889"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/body-kit.js",
+      "path": "src/avatars/sculpts/body-kit.js",
+      "rawSha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9",
+      "servedSha256": "2396f7f9614c348a9c2eac13170e1c1e6ccdda465ac23e3434e06ba44bc0a3b9"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/softbob-hair.js",
+      "path": "src/avatars/sculpts/softbob-hair.js",
+      "rawSha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1",
+      "servedSha256": "6cc4e5cdd91457f2de869f993c613ed9fcbab7bb19ae7b227ec611b9caa9b6f1"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/tiedback-hair.js",
+      "path": "src/avatars/sculpts/tiedback-hair.js",
+      "rawSha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210",
+      "servedSha256": "dd26671d5a7f91ee83d5543d2e9394da27b55870e5e61417c64bdbee537a9210"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/softwave-hair.js",
+      "path": "src/avatars/sculpts/softwave-hair.js",
+      "rawSha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae",
+      "servedSha256": "07d6534231fa6c9419b0d750bf2c34795428f943dc1f8e1b4afdf74e4b1d75ae"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/sculpts/sweptmop-hair.js",
+      "path": "src/avatars/sculpts/sweptmop-hair.js",
+      "rawSha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8",
+      "servedSha256": "92fb09878ebfac5043f8703d95c964e7a8625fcfd9f3a4622524ce6b06e4def8"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/pleated-skirt.js",
+      "path": "src/avatars/pleated-skirt.js",
+      "rawSha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb",
+      "servedSha256": "fb90371bf381601adfc07419b9d1b197e5d77f4550af4d729394791355dd3efb"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/towel-fit.js",
+      "path": "src/avatars/towel-fit.js",
+      "rawSha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e",
+      "servedSha256": "cde8db3df1009b861a3e3b480a4bdf5d1cbff2ae89e03cf6d81cdb198429ec0e"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/police-uniform.js",
+      "path": "src/avatars/police-uniform.js",
+      "rawSha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d",
+      "servedSha256": "f7515c07d2bec46891c78db2e418186d915b5c38afe802a54d6ca63c9cc72d0d"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/head-cover.js",
+      "path": "src/avatars/head-cover.js",
+      "rawSha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563",
+      "servedSha256": "ed364a91314e473548c5a8918d07d83769684e20dd25d33550d42b1ae3b1a563"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/kerchief.js",
+      "path": "src/avatars/kerchief.js",
+      "rawSha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8",
+      "servedSha256": "d4d9d59fe3251b8790f275d5ed5ab42518a0697dda8e4983c9e65bb88e7a3aa8"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/hat-assets.js",
+      "path": "src/avatars/hat-assets.js",
+      "rawSha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f",
+      "servedSha256": "d55e5e8b578a5a6fe327b94a0d304e9baa687852605f5ccc165465466bd8a68f"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/cast.js",
+      "path": "src/avatars/cast.js",
+      "rawSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0",
+      "servedSha256": "fc7e409f876a3feff577a0d311bb6056311843548794609230eba3ba077f27b0"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/thuan-studio-design.js",
+      "path": "src/avatars/thuan-studio-design.js",
+      "rawSha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e",
+      "servedSha256": "4d714e081e1fbfbf115f639eadbb3c060465cd1c5497972ac1f333d8b9503d5e"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/outfits.js",
+      "path": "src/avatars/outfits.js",
+      "rawSha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9",
+      "servedSha256": "f4279b8f4174fe13bd4f1e9672a8a7437a73239dd1b7e68546b1c105a269d6c9"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/wardrobe.js",
+      "path": "src/avatars/wardrobe.js",
+      "rawSha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8",
+      "servedSha256": "9948c79674ed040610c70470f382525adfa7a3afae020390bef301df6b916fa8"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/people/renamed.js",
+      "path": "src/people/renamed.js",
+      "rawSha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428",
+      "servedSha256": "65d63446f19f8212b8bc6088554cc0fe251753ae5086465609f3a0f5ea624428"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/people/roster.js",
+      "path": "src/people/roster.js",
+      "rawSha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329",
+      "servedSha256": "77ce4790fa0d6d03eb968d212bd73c0dfd65c1a9dc13456128eba95c4b955329"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/people/birthdays-data.js",
+      "path": "src/people/birthdays-data.js",
+      "rawSha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b",
+      "servedSha256": "91a47f9f7057f41ccdfa51beef6cb23d5cc3bc770e04537676ef9393cacb852b"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/people/profiles.js",
+      "path": "src/people/profiles.js",
+      "rawSha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d",
+      "servedSha256": "9bd59d5896bfe9dcec9fc42b34dabfd70531adc83dc2df4b66bf4b4fcf72f75d"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/people/resident-personalities.js",
+      "path": "src/people/resident-personalities.js",
+      "rawSha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498",
+      "servedSha256": "b46c1b22524ff8b043582e7a7db1924618defad8491a4a5b13b456e6daa52498"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/commerce/shop-stock.js",
+      "path": "src/commerce/shop-stock.js",
+      "rawSha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd",
+      "servedSha256": "f212ce348462a4439b337893bca28123b5eb80d6d7c8984e56e8cfeb184bfadd"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/commerce/catalogue.js",
+      "path": "src/commerce/catalogue.js",
+      "rawSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd",
+      "servedSha256": "577d95e63cf9b2213022c671bd80b35fc96fac8665b8ac800eea747722c01bfd"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/commerce/products-data.js",
+      "path": "src/commerce/products-data.js",
+      "rawSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af",
+      "servedSha256": "e0651aaf002c413a49670822effa35868793a80a34a256d0822dafe339f518af"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/personality.js",
+      "path": "src/avatars/personality.js",
+      "rawSha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132",
+      "servedSha256": "2d78c0bd495a977d8a3a36d2f3bca1478987734385cbd50a59493e2d92366132"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/looks.js",
+      "path": "src/avatars/looks.js",
+      "rawSha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73",
+      "servedSha256": "4a20d1f5cc962486489f7365b7b4b35d83cd276481142bd0637c30bf3883ed73"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/looks-data.js",
+      "path": "src/avatars/looks-data.js",
+      "rawSha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f",
+      "servedSha256": "a80fcd7ebcc006c047098f56e45d2caf139b5c2738e3aab58fa24bae5c98a36f"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/people/cast.js",
+      "path": "src/people/cast.js",
+      "rawSha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952",
+      "servedSha256": "4ced1847e086ef98855bf28897845d745a8ece40a022bc9ad4dcb83072bea952"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/consume.js",
+      "path": "src/avatars/consume.js",
+      "rawSha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a",
+      "servedSha256": "88e23ee85a65f55254b16d8ab6cf55ed846f45d66fd99b1545337bfe7aae828a"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/drinking/cycle.js",
+      "path": "src/drinking/cycle.js",
+      "rawSha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae",
+      "servedSha256": "5e173537f5d37b78b21c5323c3342a1e3ae3d2d98af2712c9dd544f735a53eae"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/open-can.js",
+      "path": "src/avatars/open-can.js",
+      "rawSha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc",
+      "servedSha256": "4e59abb3879061573832e5b986d37814550d44deb0ee882f695c9e158ea04edc"
+    },
+    {
+      "url": "file:///workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/story-props.js",
+      "path": "src/avatars/story-props.js",
+      "rawSha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4",
+      "servedSha256": "166db89566f12d88e511d9d3c5c829d567d8e46ebe0bd49e35a646b336e072b4"
+    }
+  ],
+  "sourceStable": true,
+  "error": null,
+  "scope": "Public format contract, pure source FK/pose arithmetic and invalid-before-mutation only; no model/actor/contact performance.",
+  "noActorModelReplayRendererOrContactClaim": true
+}

@@ -1,0 +1,168 @@
+{
+  "status": "EXACT_EXTERNAL_AND_SIBLING_REFERENCES_NOT_DUPLICATE_SOURCE_GRAPH",
+  "externalSourceGraph": {
+    "root": "/tmp/can-reference-validation-source-r1",
+    "manifest": {
+      "path": "/tmp/can-reference-validation-source-r1/manifest.json",
+      "bytes": 68803,
+      "sha256": "8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea"
+    },
+    "records": 194,
+    "copyPolicies": "Full raw/exposed source graph and actual-disk pin per record remain external; local manifest gzip retains every exact pin."
+  },
+  "priorUnrunSourceGraph": {
+    "root": "/tmp/can-reference-validation-unrun-898-r1",
+    "manifest": {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/manifest.json",
+      "bytes": 49774,
+      "sha256": "dce03ad1d098ce7d9961f0dcdbab59625accaf89215b19181d0123cb220e662a"
+    },
+    "records": 194
+  },
+  "priorUnrunTopLevelFiles": [
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/ORACLE-NOTES.md",
+      "bytes": 7818,
+      "sha256": "e75a8bc59dae0b58429c6a4a08122dd20f4f20caa22cc0eb00872ced74e45652"
+    },
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/fixture.mjs",
+      "bytes": 6062,
+      "sha256": "602b741cd13246a9c0c3330de1647b0cd744965c17afe60eac6e8685e77210ef"
+    },
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/format-legacy.test.mjs",
+      "bytes": 6560,
+      "sha256": "a78bd597d67675149754ad565a76caca3065fc403e69506974d3b5644d39de63"
+    },
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/manifest.json",
+      "bytes": 49774,
+      "sha256": "dce03ad1d098ce7d9961f0dcdbab59625accaf89215b19181d0123cb220e662a"
+    },
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/oracle.mjs",
+      "bytes": 12059,
+      "sha256": "0449f585dd0afda03dd6bfb4e7b5704b2e358d82228040b0cf7e47d8b8c3b62a"
+    },
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/private-exports.diff",
+      "bytes": 392,
+      "sha256": "e8dfc3e2df3d2d762555d8cc2bbc6365ce0321be226a47a1f83109c306ebaffe"
+    },
+    {
+      "path": "/tmp/can-reference-validation-unrun-898-r1/reference-math.test.mjs",
+      "bytes": 9932,
+      "sha256": "0db9a9d82753e5f802c13679e04a1cb473b54480119ec943b8d35afdf044febc"
+    }
+  ],
+  "siblingReferences": [
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/manifest.json",
+      "bytes": 39453,
+      "sha256": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/source-pins-r2.json",
+      "bytes": 5756,
+      "sha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/runtime-fdca2d7f.js.gz",
+      "bytes": 14303,
+      "sha256": "1a886187f20072df95aefc840d731f7ecf57aff38fe454316830ca04e6c424ba",
+      "decodedBytes": 40552,
+      "decodedSha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/normalizer-89884868.js.gz",
+      "bytes": 5406,
+      "sha256": "8f290f995675c7c0ab89e21e153c7bab49396a3c4d962c302062188ecbeee2ba",
+      "decodedBytes": 14091,
+      "decodedSha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/generated/metadata-motion-26609cea.js.gz",
+      "bytes": 39242,
+      "sha256": "629121ca10d3e3f566f8a7aeadcdc9b4951a924af03a8af5b3caea794a603f55",
+      "decodedBytes": 163450,
+      "decodedSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/postcheck/referenceFK.raw.json",
+      "bytes": 2045,
+      "sha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/postcheck/completion.json.gz",
+      "bytes": 291869,
+      "sha256": "fad7b5357486270eb61255c88bbd4fc0e4c2b4f9e053eea3afead1271ec60753",
+      "decodedBytes": 3311066,
+      "decodedSha256": "ff582c1137802585d0fdeec7862e97936e119b77f7f1976cbb60c0f5160f644b"
+    },
+    {
+      "file": "../drink-can-reference-rest-2026-11-28/manifest.json",
+      "bytes": 29826,
+      "sha256": "f83d406bb75e5251959ff948ac2208b1be45f22277550333389a7b6c7ae27445"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/manifest.json",
+      "bytes": 38869,
+      "sha256": "11e489faffa7a2302b3f85552f2b6bfd1d048e0773d90c555ce3ddeb83b1e121"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "bytes": 38775,
+      "sha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "decodedBytes": 161390,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "bytes": 23684,
+      "sha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "decodedBytes": 85533,
+      "decodedSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    }
+  ],
+  "nativeFiles": [
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/src/avatars/motions/drink-can.js",
+      "bytes": 163450,
+      "sha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/tests/drink-can.verify.json",
+      "bytes": 85533,
+      "sha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/kit.json",
+      "bytes": 426849,
+      "sha256": "15aec18341606dc939fffd5b55fea4f6273797a9401753cac0c444344cf09951"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/body.glb",
+      "bytes": 12332708,
+      "sha256": "525b9b408d46ce61b9f1fe6a8032db6a5a0cc3078d36ee818b7e53f0a40a53ec"
+    },
+    {
+      "path": "/workspace/johansson-checks/can-reference-metadata-bake-r2/candidate-office/johansson-town/output/drink-can-native/drink-can.blend",
+      "bytes": 5388686,
+      "sha256": "5d8c49185270c030924c9ac94e199a6f54341ac5fe9a15318c840d225be86f5d"
+    }
+  ],
+  "legacyOriginals": [
+    {
+      "path": "/tmp/can-reference-validation-source-r1/originals/legacy-normalizer.mjs",
+      "bytes": 11040,
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    {
+      "path": "/tmp/can-reference-validation-source-r1/originals/legacy-motion.js",
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    }
+  ],
+  "limits": "Hashing never loads native files into Blender or Three.js; source references do not establish motion acceptance."
+}

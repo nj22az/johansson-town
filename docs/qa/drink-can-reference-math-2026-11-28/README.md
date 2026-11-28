@@ -1,0 +1,31 @@
+# Format and source-reference identity — saved gate evidence
+
+The saved tool results record **22/22 format tests** and **2/2 pure reference tests**, both exit **0**, with no failed, skipped or pending tests. Both provenance records report stable source pins and no error. The numerical gate retains **1,921** sampled cases: maximum recorded reference difference **8.534839501805891e−16 m**, maximum computed bound **1.056060972863041e−12 m**, and **18,955** sampled joint quaternions with length not exactly one. The largest recorded condition is retained in `saved-record-review.json`.
+
+These are format and pure source-FK checks. They do **not** establish actual caller/body/contact performance, restCan's valid animated trajectory, whole legacy runtime equality, animation-principles compliance, rendered acceptance, the full CI guard or publication readiness. No Town module, test, numerical oracle, native exporter, checker, audit or renderer was rerun by this curator.
+
+## Exact sources and preserved preparation
+
+The executed fixture seal is **9bea6b6a…63265b1f**, source manifest **8243755e**, fixture **9ed27c06**, format **c24260dc**, math **8eab308c**, independent oracle **0449f585**, and original prepared protocol **ab98ba4b**. The saved per-gate initial seal files are byte-identical **3,133-byte** copies. Original preparation documents retain their historical UNRUN wording verbatim; the saved later results establish the two completed gates.
+
+The actual exported metadata motion is **26609cea**, from the [metadata-only archive](../drink-can-reference-metadata-2026-11-28/README.md). Runtime **fdca2d7f** was served as its entire unchanged source prefix plus only the private-function exports in `protocol/private-exports.diff`. Its exact ten already-computed Float32 quaternion outputs were shared with the hierarchy and independent oracle; none were resampled or normalized after interpolation. The fixture adds no actor or model build. The independent oracle uses row-major raw-quaternion matrices and partial-pivot homogeneous solves, while the source hierarchy uses Three.js Object3D transforms.
+
+The separate normalizer **65695918…eeedc525** changes only the validated `referenceFK` clone to explicit schema-shaped object and array copies. The real metadata has `root.position[2] = -0`; frozen **89884868** cloned it through JSON and would lose that sign. This defect was predicted in source review before any gate launch. The strict roundtrip assertion was retained. Generic props and metadata-absent normalization stay literal. `source/` preserves the exact new normalizer and narrow diff; the frozen 898 source remains a hash-pinned sibling reference.
+
+`prior-unrun-898/` preserves the earlier draft's manifest, fixture and tests, plus byte-derived diffs to the final executed files. Its full 194-file raw/exposed graph remains externally pinned. This earlier draft is a preserved **unrun preparation**, not a failed test attempt. Exact untouched legacy normalizer **85cc98ed** is resolved through only the declared parent/specifier mapping to the canonical pinned Three.js vendor file. The v1 format probe changes the version of the real legacy payload; it is explicitly a derived contract probe, not an independently authored v1 motion.
+
+## What the saved gates cover
+
+The format gate compares the complete normalized legacy v2 result to the old public normalizer, checks the derived v1 contract, exact new metadata roundtrip and clone detachment, and rejects malformed schema/boundary inputs. Format imports only three source URLs. The numerical gate imports 75 source URLs and covers native and Float32 knots, half-knots, thirds, fixed off-grid times and clamping through the actual sampler seam. It checks exact weight-one component copies, shared-sample nonmutation and detached reference consumers.
+
+The prospective budget was fixed before launch: gamma256 backward error, independent inverse-norm forward propagation, nonvacuous conditioning and a **1e−10 m** absolute source-reference ceiling. The test saves each raw error, bound, conditioning value and sample before its assertions. The maximum old linear-guide difference, **0.002852134237115639 m**, is recorded context; agreement with old rounded guides is not an assertion or a contact measurement.
+
+All six controlled public-entry rejection records remain exact: source reciprocal overflow, source produced-reference squared-domain failure, and target scaled-reference squared-domain failure, each through `restCan` and `playCanDrink`. Each records its actual source-site error and unchanged target bones/prop. These invalid-input checks do not prove the valid animated restCan trajectory.
+
+The original protocol prescribes format first, then math only after zero exit and stable pins. Root reports that order and math session **23989**; its saved result retains the initial running response and final exit zero. The individual receipt files do not independently encode the entire scheduling history. No failure was discarded or retried in this evidence bundle.
+
+## Durable bytes and external closure
+
+`results/` preserves both exact tool-result files, initial seals, provenance, the rejection record and the full **22,595,579-byte** grid as lossless gzip. `protocol/source-manifest.json.gz` retains every pin in the 194-file source closure, including actual-disk inputs distinct from the served normalizer. The complete raw/exposed graph stays external rather than being duplicated here. `EXTERNALS.json` pins that graph, the prior unrun graph, large native inputs and the [selected native archive](../drink-can-release-selected-2026-11-28/README.md) and [rest/source archive](../drink-can-reference-rest-2026-11-28/README.md). Sibling gzip references include both stored and decoded SHA256 values.
+
+`collect.py` only reads saved bytes/JSON, hashes, copies, produces source-text diffs, extracts saved fields and losslessly compresses. It never evaluates the oracle or recomputes FK. It verifies the final seal, current source closure, prior unrun copies and native inputs before and after curation. `manifest.json` maps every exact copy; `SHA256SUMS` covers the bundle. Product sources, generated assets, tests, baselines, other briefs and existing QA archives were not edited. No staging, commit, merge or publication was performed by this curator.

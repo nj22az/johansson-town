@@ -1,0 +1,41 @@
+{
+  "status": "INVALID_DATA_REJECTED_BEFORE_POSE_NOT_ACTOR_ACCEPTANCE",
+  "cases": [
+    {
+      "kind": "finite-k-reciprocal-overflow",
+      "entry": "restCan",
+      "message": "Unrepresentable authored reference FK: source k reciprocal",
+      "targetUnchanged": true
+    },
+    {
+      "kind": "finite-k-reciprocal-overflow",
+      "entry": "playCanDrink",
+      "message": "Unrepresentable authored reference FK: source k reciprocal",
+      "targetUnchanged": true
+    },
+    {
+      "kind": "finite-offset-squared-domain",
+      "entry": "restCan",
+      "message": "Unrepresentable authored reference FK: R produced reference",
+      "targetUnchanged": true
+    },
+    {
+      "kind": "finite-offset-squared-domain",
+      "entry": "playCanDrink",
+      "message": "Unrepresentable authored reference FK: R produced reference",
+      "targetUnchanged": true
+    },
+    {
+      "kind": "finite-target-k-squared-domain",
+      "entry": "restCan",
+      "message": "Unrepresentable scaled authored reference FK: R",
+      "targetUnchanged": true
+    },
+    {
+      "kind": "finite-target-k-squared-domain",
+      "entry": "playCanDrink",
+      "message": "Unrepresentable scaled authored reference FK: R",
+      "targetUnchanged": true
+    }
+  ]
+}

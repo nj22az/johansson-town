@@ -1,0 +1,41 @@
+--- prior-unrun-898/format-legacy.test.mjs
++++ final-executed/format-legacy.test.mjs
+@@ -4,7 +4,8 @@
+ //
+ // fixture.mjs contract, owned separately:
+ // - assert: node:assert/strict namespace;
+-// - actualFormat: ACTUAL normalizeMotion module89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1;
++// - actualFormat: signed-zero-only candidate65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525;
++//   frozen898 is preserved; the strict actual-metadata roundtrip assertion remains.
+ // - legacyFormat: ORIGINAL module85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e;
+ // - legacyMotion()/metadataMotion(): synchronous fresh structuredClone(raw), preserving -0.
+ // The fixture must pin actual modules/import isolation, olded4 payload, newM26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0,
+@@ -28,7 +29,8 @@
+  assert.deepStrictEqual(actualFormat.normalizeMotion(input),expected,'output mutation does not contaminate a subsequent normalization');
+ });
+ 
+-test('absent metadata preserves actual legacy version1 output too',()=>{
++test('version1 contract remains exact on the real legacy payload with version changed',()=>{
++ // A derived contract probe, not an independently authored version1 clip.
+  const input=legacyMotion();input.version=1;
+  const before=clone(input);
+  assert.deepStrictEqual(actualFormat.normalizeMotion(input),legacyFormat.normalizeMotion(clone(input)));
+@@ -63,6 +65,8 @@
+ // Mutate a fresh REAL exporter payload in one contract dimension per case. The
+ // oracle is the actual public normalizer rejecting it, not a copied validator.
+ const invalidCases=[
++ ['present null metadata',(m)=>{m.props.can.made.referenceFK=null;}],
++ ['present false metadata',(m)=>{m.props.can.made.referenceFK=false;}],
+  ['unsupported metadata version',(_m,r)=>{r.version=2;}],
+  ['metadata on version1 motion',(m)=>{m.version=1;}],
+  ['wrong coordinate frame',(_m,r)=>{r.frame='blender-z-up';}],
+@@ -70,6 +74,9 @@
+  ['missing required source bone',(_m,r)=>{delete r.bones.handR;}],
+  ['cyclic declared parents',(_m,r)=>{r.bones.chest.parent='head';}],
+  ['wrong noncyclic parent',(_m,r)=>{r.bones.shoulderR.parent='neck';}],
++ ['zero source k',(_m,r)=>{r.k=0;}],
++ ['negative source k',(_m,r)=>{r.k=-1;}],
++ ['nonfinite source k',(_m,r)=>{r.k=Infinity;}],
+  ['nonfinite source offset',(_m,r)=>{r.bones.handR.position[0]=Infinity;}],
+  ['nonfinite physical lip',(_m,r)=>{r.lowerLip[1]=NaN;}],
+  ['unsupported source scale',(_m,r)=>{r.bones.handR.scale=[1,2,1];}],

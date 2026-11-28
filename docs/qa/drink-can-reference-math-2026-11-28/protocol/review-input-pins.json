@@ -1,0 +1,70 @@
+{
+  "status": "FINAL_SOURCE_ONLY_FORMAT_REFERENCE_PROOF_UNRUN",
+  "files": {
+    "/tmp/can-reference-validation-source-r1/manifest.json": {
+      "bytes": 68803,
+      "sha256": "8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea"
+    },
+    "/tmp/can-reference-validation-source-r1/fixture.mjs": {
+      "bytes": 6568,
+      "sha256": "9ed27c06a4925549f25b83d54ac11e190d4b5647992c0c89e0fd6f3c04c3b48c"
+    },
+    "/tmp/can-reference-validation-source-r1/format-legacy.test.mjs": {
+      "bytes": 7007,
+      "sha256": "c24260dcfd46f9310c3b3c4925e1b1d1ac8127f5e42172f3c5585d05e756911f"
+    },
+    "/tmp/can-reference-validation-source-r1/reference-math.test.mjs": {
+      "bytes": 10109,
+      "sha256": "8eab308c760899ec069adcbe7ef698ccdc3220385171f670772f56b3819181f2"
+    },
+    "/tmp/can-reference-validation-source-r1/oracle.mjs": {
+      "bytes": 12059,
+      "sha256": "0449f585dd0afda03dd6bfb4e7b5704b2e358d82228040b0cf7e47d8b8c3b62a"
+    },
+    "/tmp/can-reference-validation-source-r1/ORACLE-NOTES.md": {
+      "bytes": 7818,
+      "sha256": "e75a8bc59dae0b58429c6a4a08122dd20f4f20caa22cc0eb00872ced74e45652"
+    },
+    "/tmp/can-reference-validation-source-r1/PROTOCOL.md": {
+      "bytes": 3695,
+      "sha256": "ab98ba4b04fc8f1f716ece3f0850a1d3a976c0a37728edaa3b759722f69dec84"
+    },
+    "/tmp/can-reference-validation-source-r1/private-exports.diff": {
+      "bytes": 392,
+      "sha256": "e8dfc3e2df3d2d762555d8cc2bbc6365ce0321be226a47a1f83109c306ebaffe"
+    },
+    "/tmp/can-reference-validation-source-r1/normalizer-signed-zero-r1/motion.js": {
+      "bytes": 14466,
+      "sha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525"
+    },
+    "/tmp/can-reference-validation-source-r1/normalizer-signed-zero-r1/normalizer.diff": {
+      "bytes": 1001,
+      "sha256": "01a0f729779daa4bd002132e5f20f0d92c6b75d674b1a8cc1721b46c620a000b"
+    },
+    "/tmp/can-reference-validation-source-r1/originals/legacy-normalizer.mjs": {
+      "bytes": 11040,
+      "sha256": "85cc98ed0867278df329f84c8d8c9b32f27e4044287d17193ece46715a2c7d1e"
+    },
+    "/tmp/can-reference-validation-source-r1/originals/legacy-motion.js": {
+      "bytes": 161390,
+      "sha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    }
+  },
+  "actualRawRuntimeSha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a",
+  "candidateNormalizerSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+  "sourceGraphRecords": 194,
+  "oldNativeAndR2SourcesUnchanged": true,
+  "noCandidateImportParseTestOrNumericalTrial": true,
+  "budget": {
+    "backwardError": "gamma256 with norm denominator",
+    "forwardError": "independent inverse infinity norm propagation",
+    "absoluteCeilingM": 1e-10
+  },
+  "sourceReviewCorrections": [
+    "Actual898 signed-zero clone corrected only in separate656 candidate; strictassert preserved.",
+    "Exact legacy85cc vendor import mapping.",
+    "Initial reviewfile bytes/hash retained and rechecked.",
+    "Public-entry target-scale arithmetic rejection case.",
+    "Version1 probe correctly labelled derived contract."
+  ]
+}

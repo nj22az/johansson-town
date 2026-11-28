@@ -1,0 +1,284 @@
+{
+  "status": "SAVED_FORMAT_AND_PURE_REFERENCE_GATES_ONLY",
+  "copies": [
+    {
+      "file": "protocol/PROTOCOL.md",
+      "source": "/tmp/can-reference-validation-source-r1/PROTOCOL.md",
+      "sourceBytes": 3695,
+      "sourceSha256": "ab98ba4b04fc8f1f716ece3f0850a1d3a976c0a37728edaa3b759722f69dec84",
+      "storedBytes": 3695,
+      "storedSha256": "ab98ba4b04fc8f1f716ece3f0850a1d3a976c0a37728edaa3b759722f69dec84",
+      "encoding": "identity"
+    },
+    {
+      "file": "protocol/review-input-pins.json",
+      "source": "/tmp/can-reference-validation-source-r1/review-input-pins.json",
+      "sourceBytes": 3133,
+      "sourceSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+      "storedBytes": 3133,
+      "storedSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+      "encoding": "identity"
+    },
+    {
+      "file": "protocol/private-exports.diff",
+      "source": "/tmp/can-reference-validation-source-r1/private-exports.diff",
+      "sourceBytes": 392,
+      "sourceSha256": "e8dfc3e2df3d2d762555d8cc2bbc6365ce0321be226a47a1f83109c306ebaffe",
+      "storedBytes": 392,
+      "storedSha256": "e8dfc3e2df3d2d762555d8cc2bbc6365ce0321be226a47a1f83109c306ebaffe",
+      "encoding": "identity"
+    },
+    {
+      "file": "protocol/source-manifest.json.gz",
+      "source": "/tmp/can-reference-validation-source-r1/manifest.json",
+      "sourceBytes": 68803,
+      "sourceSha256": "8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea",
+      "storedBytes": 14211,
+      "storedSha256": "5e03fc742d8a40190060f87b806ed6043b91b55ca3de16e2e62667287b74142e",
+      "encoding": "gzip"
+    },
+    {
+      "file": "proof/fixture.mjs",
+      "source": "/tmp/can-reference-validation-source-r1/fixture.mjs",
+      "sourceBytes": 6568,
+      "sourceSha256": "9ed27c06a4925549f25b83d54ac11e190d4b5647992c0c89e0fd6f3c04c3b48c",
+      "storedBytes": 6568,
+      "storedSha256": "9ed27c06a4925549f25b83d54ac11e190d4b5647992c0c89e0fd6f3c04c3b48c",
+      "encoding": "identity"
+    },
+    {
+      "file": "proof/format-legacy.test.mjs",
+      "source": "/tmp/can-reference-validation-source-r1/format-legacy.test.mjs",
+      "sourceBytes": 7007,
+      "sourceSha256": "c24260dcfd46f9310c3b3c4925e1b1d1ac8127f5e42172f3c5585d05e756911f",
+      "storedBytes": 7007,
+      "storedSha256": "c24260dcfd46f9310c3b3c4925e1b1d1ac8127f5e42172f3c5585d05e756911f",
+      "encoding": "identity"
+    },
+    {
+      "file": "proof/reference-math.test.mjs",
+      "source": "/tmp/can-reference-validation-source-r1/reference-math.test.mjs",
+      "sourceBytes": 10109,
+      "sourceSha256": "8eab308c760899ec069adcbe7ef698ccdc3220385171f670772f56b3819181f2",
+      "storedBytes": 10109,
+      "storedSha256": "8eab308c760899ec069adcbe7ef698ccdc3220385171f670772f56b3819181f2",
+      "encoding": "identity"
+    },
+    {
+      "file": "proof/oracle.mjs",
+      "source": "/tmp/can-reference-validation-source-r1/oracle.mjs",
+      "sourceBytes": 12059,
+      "sourceSha256": "0449f585dd0afda03dd6bfb4e7b5704b2e358d82228040b0cf7e47d8b8c3b62a",
+      "storedBytes": 12059,
+      "storedSha256": "0449f585dd0afda03dd6bfb4e7b5704b2e358d82228040b0cf7e47d8b8c3b62a",
+      "encoding": "identity"
+    },
+    {
+      "file": "proof/ORACLE-NOTES.md",
+      "source": "/tmp/can-reference-validation-source-r1/ORACLE-NOTES.md",
+      "sourceBytes": 7818,
+      "sourceSha256": "e75a8bc59dae0b58429c6a4a08122dd20f4f20caa22cc0eb00872ced74e45652",
+      "storedBytes": 7818,
+      "storedSha256": "e75a8bc59dae0b58429c6a4a08122dd20f4f20caa22cc0eb00872ced74e45652",
+      "encoding": "identity"
+    },
+    {
+      "file": "source/normalizer-65695918.js",
+      "source": "/tmp/can-reference-validation-source-r1/normalizer-signed-zero-r1/motion.js",
+      "sourceBytes": 14466,
+      "sourceSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+      "storedBytes": 14466,
+      "storedSha256": "65695918eae6f7a6874e1e419319cd748e47f217a86a01f6dd79ad80eeedc525",
+      "encoding": "identity"
+    },
+    {
+      "file": "source/signed-zero-only.diff",
+      "source": "/tmp/can-reference-validation-source-r1/normalizer-signed-zero-r1/normalizer.diff",
+      "sourceBytes": 1001,
+      "sourceSha256": "01a0f729779daa4bd002132e5f20f0d92c6b75d674b1a8cc1721b46c620a000b",
+      "storedBytes": 1001,
+      "storedSha256": "01a0f729779daa4bd002132e5f20f0d92c6b75d674b1a8cc1721b46c620a000b",
+      "encoding": "identity"
+    },
+    {
+      "file": "prior-unrun-898/manifest.json.gz",
+      "source": "/tmp/can-reference-validation-unrun-898-r1/manifest.json",
+      "sourceBytes": 49774,
+      "sourceSha256": "dce03ad1d098ce7d9961f0dcdbab59625accaf89215b19181d0123cb220e662a",
+      "storedBytes": 12856,
+      "storedSha256": "4a4aa9b48670cc128f78b69f4e6b24b52ab58e1de4288e659967449f69f49a07",
+      "encoding": "gzip"
+    },
+    {
+      "file": "prior-unrun-898/fixture.mjs",
+      "source": "/tmp/can-reference-validation-unrun-898-r1/fixture.mjs",
+      "sourceBytes": 6062,
+      "sourceSha256": "602b741cd13246a9c0c3330de1647b0cd744965c17afe60eac6e8685e77210ef",
+      "storedBytes": 6062,
+      "storedSha256": "602b741cd13246a9c0c3330de1647b0cd744965c17afe60eac6e8685e77210ef",
+      "encoding": "identity"
+    },
+    {
+      "file": "prior-unrun-898/format-legacy.test.mjs",
+      "source": "/tmp/can-reference-validation-unrun-898-r1/format-legacy.test.mjs",
+      "sourceBytes": 6560,
+      "sourceSha256": "a78bd597d67675149754ad565a76caca3065fc403e69506974d3b5644d39de63",
+      "storedBytes": 6560,
+      "storedSha256": "a78bd597d67675149754ad565a76caca3065fc403e69506974d3b5644d39de63",
+      "encoding": "identity"
+    },
+    {
+      "file": "prior-unrun-898/reference-math.test.mjs",
+      "source": "/tmp/can-reference-validation-unrun-898-r1/reference-math.test.mjs",
+      "sourceBytes": 9932,
+      "sourceSha256": "0db9a9d82753e5f802c13679e04a1cb473b54480119ec943b8d35afdf044febc",
+      "storedBytes": 9932,
+      "storedSha256": "0db9a9d82753e5f802c13679e04a1cb473b54480119ec943b8d35afdf044febc",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/format-legacy/tool-result.json",
+      "source": "/tmp/can-reference-validation-source-r1/root-format-tool-result.json",
+      "sourceBytes": 1864,
+      "sourceSha256": "d36de4e2c59bd1d0f33829c8a362bd3a4df290e0d00f0fa96d674d49e910fd58",
+      "storedBytes": 1864,
+      "storedSha256": "d36de4e2c59bd1d0f33829c8a362bd3a4df290e0d00f0fa96d674d49e910fd58",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/format-legacy/review-input-pins.json",
+      "source": "/tmp/can-reference-validation-source-r1/results/format-legacy/review-input-pins.json",
+      "sourceBytes": 3133,
+      "sourceSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+      "storedBytes": 3133,
+      "storedSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/format-legacy/provenance.json",
+      "source": "/tmp/can-reference-validation-source-r1/results/format-legacy/provenance.json",
+      "sourceBytes": 1578,
+      "sourceSha256": "abc894eff280b8cefdf4feb2f48dbf97c90b733d81315e5b66c74f0ee311143a",
+      "storedBytes": 1578,
+      "storedSha256": "abc894eff280b8cefdf4feb2f48dbf97c90b733d81315e5b66c74f0ee311143a",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/reference-math/tool-result.json",
+      "source": "/tmp/can-reference-validation-source-r1/root-math-tool-result.json",
+      "sourceBytes": 830,
+      "sourceSha256": "864187b82b00eff7adfa1038c9aa2324feb168765cda04b59eb9b31f74798d1a",
+      "storedBytes": 830,
+      "storedSha256": "864187b82b00eff7adfa1038c9aa2324feb168765cda04b59eb9b31f74798d1a",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/reference-math/review-input-pins.json",
+      "source": "/tmp/can-reference-validation-source-r1/results/reference-math/review-input-pins.json",
+      "sourceBytes": 3133,
+      "sourceSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+      "storedBytes": 3133,
+      "storedSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/reference-math/provenance.json",
+      "source": "/tmp/can-reference-validation-source-r1/results/reference-math/provenance.json",
+      "sourceBytes": 28574,
+      "sourceSha256": "f4ffa823994a3567bec6f598706f08057f69c8fea2bfe05f6a6b3e905bbdbe2f",
+      "storedBytes": 28574,
+      "storedSha256": "f4ffa823994a3567bec6f598706f08057f69c8fea2bfe05f6a6b3e905bbdbe2f",
+      "encoding": "identity"
+    },
+    {
+      "file": "results/reference-math/source-reference-grid.json.gz",
+      "source": "/tmp/can-reference-validation-source-r1/results/reference-math/source-reference-grid.json",
+      "sourceBytes": 22595579,
+      "sourceSha256": "37e4c340a4403cdec4ea1da1f844db7974ba35b5ab8935229d1678d6b6b4f0be",
+      "storedBytes": 1798965,
+      "storedSha256": "41ffaad35c9d87133642fc1633181dd5f19f350b21c10d8a68a250238c7411b2",
+      "encoding": "gzip"
+    },
+    {
+      "file": "results/reference-math/invalid-before-mutation.json",
+      "source": "/tmp/can-reference-validation-source-r1/results/reference-math/invalid-before-mutation.json",
+      "sourceBytes": 1253,
+      "sourceSha256": "50b7d0f360ed37cd6b51888aef0c07b2346ac4b2492590153d9e5fec96518315",
+      "storedBytes": 1253,
+      "storedSha256": "50b7d0f360ed37cd6b51888aef0c07b2346ac4b2492590153d9e5fec96518315",
+      "encoding": "identity"
+    }
+  ],
+  "protectedInputsRehashedBeforeAndAfter": 1011,
+  "siblingReferences": [
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/manifest.json",
+      "bytes": 39453,
+      "sha256": "c3d640f961064810547cb9466e8add066270502dafca2f5b5499f8b538675cba"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/source-pins-r2.json",
+      "bytes": 5756,
+      "sha256": "bed0029e22e55b17f125e404effdddeb0f63cbcf341701e308b94ef8a33eaa2f"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/runtime-fdca2d7f.js.gz",
+      "bytes": 14303,
+      "sha256": "1a886187f20072df95aefc840d731f7ecf57aff38fe454316830ca04e6c424ba",
+      "decodedBytes": 40552,
+      "decodedSha256": "fdca2d7fd9b14b1ba8f82887ed2775f09edda6ed79a75708071f17735b36b56a"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/source/normalizer-89884868.js.gz",
+      "bytes": 5406,
+      "sha256": "8f290f995675c7c0ab89e21e153c7bab49396a3c4d962c302062188ecbeee2ba",
+      "decodedBytes": 14091,
+      "decodedSha256": "89884868ae23f54ddc88965643b1139f48523cc29f902fa35cc413afeb5e72c1"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/generated/metadata-motion-26609cea.js.gz",
+      "bytes": 39242,
+      "sha256": "629121ca10d3e3f566f8a7aeadcdc9b4951a924af03a8af5b3caea794a603f55",
+      "decodedBytes": 163450,
+      "decodedSha256": "26609cea51ce8265a98c89493ac2d1cc73e28c9dbba145cf30b260dc9e0a15f0"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/postcheck/referenceFK.raw.json",
+      "bytes": 2045,
+      "sha256": "8efa0131c39e0b5c093cc0512864edea9525545f9e4b400b9fcebe62c57bdf5c"
+    },
+    {
+      "file": "../drink-can-reference-metadata-2026-11-28/postcheck/completion.json.gz",
+      "bytes": 291869,
+      "sha256": "fad7b5357486270eb61255c88bbd4fc0e4c2b4f9e053eea3afead1271ec60753",
+      "decodedBytes": 3311066,
+      "decodedSha256": "ff582c1137802585d0fdeec7862e97936e119b77f7f1976cbb60c0f5160f644b"
+    },
+    {
+      "file": "../drink-can-reference-rest-2026-11-28/manifest.json",
+      "bytes": 29826,
+      "sha256": "f83d406bb75e5251959ff948ac2208b1be45f22277550333389a7b6c7ae27445"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/manifest.json",
+      "bytes": 38869,
+      "sha256": "11e489faffa7a2302b3f85552f2b6bfd1d048e0773d90c555ce3ddeb83b1e121"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/native/selected-ed4f-drink-can.js.gz",
+      "bytes": 38775,
+      "sha256": "d63075c4de5a18d6aff075a5a139077bcf02166763df567e9c50e86ed9c95450",
+      "decodedBytes": 161390,
+      "decodedSha256": "ed4f734f00378e934bea0b9546df14ce6ef25fcdd0f338a1fc9744951afe534c"
+    },
+    {
+      "file": "../drink-can-release-selected-2026-11-28/native/selected-cca730-drink-can.verify.json.gz",
+      "bytes": 23684,
+      "sha256": "1a6029e36ceedc31a99d233d11a92b206281ebffebb14862592c982440e6fa17",
+      "decodedBytes": 85533,
+      "decodedSha256": "cca730eaf8f38150b1819fb088a46078ff93cdd512335e4fd14f5cb80a29780f"
+    }
+  ],
+  "externalGraphRecords": 194,
+  "priorUnrunGraphRecords": 194
+}

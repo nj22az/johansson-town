@@ -1,0 +1,28 @@
+--- prior-unrun-898/reference-math.test.mjs
++++ final-executed/reference-math.test.mjs
+@@ -118,19 +118,20 @@
+   {p:b.position.toArray(),q:b.quaternion.toArray(),s:b.scale.toArray(),matrix:b.matrix.toArray(),world:b.matrixWorld.toArray(),dirty:b.matrixWorldNeedsUpdate}])),
+   prop:{p:prop.position.toArray(),q:prop.quaternion.toArray(),s:prop.scale.toArray(),matrix:prop.matrix.toArray(),world:prop.matrixWorld.toArray(),dirty:prop.matrixWorldNeedsUpdate}});
+  try{
+-  for(const kind of ['finite-k-reciprocal-overflow','finite-offset-squared-domain']){
++  for(const kind of ['finite-k-reciprocal-overflow','finite-offset-squared-domain','finite-target-k-squared-domain']){
+    const rig=rigFor(THREE,meta),prop=new THREE.Group();rig.bones.handR.add(prop);rig.root.updateMatrixWorld(true);
+-   const before=snapshot(rig,prop),oldK=meta.k,oldPosition=meta.bones.handR.position;
++   const before=snapshot(rig,prop),oldK=meta.k,oldPosition=meta.bones.handR.position,oldTargetK=rig.measure.k;
+    try{
+     if(kind==='finite-k-reciprocal-overflow')meta.k=Number.MIN_VALUE;
+-    else meta.bones.handR.position=[Number.MAX_VALUE,...oldPosition.slice(1)];
++    else if(kind==='finite-offset-squared-domain')meta.bones.handR.position=[Number.MAX_VALUE,...oldPosition.slice(1)];
++    else rig.measure.k=Number.MAX_VALUE;
+     for(const [entry,call]of [['restCan',()=>runtime.restCan(rig,prop)],['playCanDrink',()=>runtime.playCanDrink(rig,prop,3.2,1)]]){
+      let message=null;
+-     assert.throws(()=>{try{call();}catch(e){message=e.message;throw e;}},/Unrepresentable authored reference FK/);
++     assert.throws(()=>{try{call();}catch(e){message=e.message;throw e;}},/Unrepresentable (?:scaled )?authored reference FK/);
+      assert.deepStrictEqual(snapshot(rig,prop),before,'Rejection precedes target pose/prop mutation');
+      results.cases.push({kind,entry,message,targetUnchanged:true});
+     }
+-   }finally{meta.k=oldK;meta.bones.handR.position=oldPosition;}
++   }finally{meta.k=oldK;meta.bones.handR.position=oldPosition;rig.measure.k=oldTargetK;}
+   }
+   results.status='INVALID_DATA_REJECTED_BEFORE_POSE_NOT_ACTOR_ACCEPTANCE';
+  }catch(error){results.error={name:error.name,message:error.message};throw error;}

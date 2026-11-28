@@ -1,0 +1,18 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "517ee1",
+      "wall_time_seconds": 1.00064189,
+      "session_id": 23989,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "5a8472",
+      "wall_time_seconds": 0.000028209,
+      "exit_code": 0,
+      "original_token_count": 116,
+      "output": "✔ actual shared Float32 Q bundle, posed hierarchy and independent homogeneous oracle agree (1100.699785ms)\nℹ {\"cases\":1921,\"maxError\":8.534839501805891e-16,\"maxBound\":1.056060972863041e-12,\"maxOldGuideResidual\":0.002852134237115639,\"nonunitSamples\":18955}\n✔ actual finite-domain errors reject before can bone or prop mutation (3.595927ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1495.766313\n"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+--- prior-unrun-898/fixture.mjs
++++ final-executed/fixture.mjs
+@@ -9,22 +9,24 @@
+ export {assert};
+ 
+ const BASE=dirname(fileURLToPath(import.meta.url)),SELF=fileURLToPath(import.meta.url),
+- MANIFEST_SHA='dce03ad1d098ce7d9961f0dcdbab59625accaf89215b19181d0123cb220e662a',
++ MANIFEST_SHA='8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea',
+  hash=b=>createHash('sha256').update(b).digest('hex'),manifestBytes=readFileSync(resolve(BASE,'manifest.json'));
+ assert.equal(hash(manifestBytes),MANIFEST_SHA);
+-const manifest=JSON.parse(manifestBytes),ROOT=manifest.root,loaded=[],
+- review=JSON.parse(readFileSync(resolve(BASE,'review-input-pins.json'))),
++const reviewPath=resolve(BASE,'review-input-pins.json'),reviewBytes=readFileSync(reviewPath),reviewSha256=hash(reviewBytes),
++ manifest=JSON.parse(manifestBytes),ROOT=manifest.root,loaded=[],review=JSON.parse(reviewBytes),
+  entry=basename(process.argv[1]||''),OUT=resolve(BASE,'results',entry.replace('.test.mjs',''));
+ assert.ok(['format-legacy.test.mjs','reference-math.test.mjs'].includes(entry),'Reviewed test entry required');
+ assert.ok(!existsSync(OUT),'Fresh proof output required; preserve first run');
+ mkdirSync(OUT,{recursive:true});
++writeFileSync(resolve(OUT,'review-input-pins.json'),reviewBytes); // Exact initial review bytes retained, not reconstructed.
+ function checkFile(path,want){assert.equal(hash(readFileSync(path)),want,'Unchanged input '+path);}
+ function assertInputs(){
++ checkFile(reviewPath,reviewSha256);
+  checkFile(resolve(BASE,'manifest.json'),MANIFEST_SHA);
+  for(const [rel,pin]of Object.entries(manifest.files)){
+   checkFile(resolve(BASE,'sources/raw',rel),pin.rawSha256);
+   checkFile(resolve(BASE,'sources/exposed',rel),pin.servedSha256);
+-  checkFile(resolve(ROOT,rel),pin.rawSha256);
++  checkFile(resolve(ROOT,rel),pin.diskInputSha256);
+  }
+  const raw=readFileSync(resolve(BASE,'sources/raw/src/avatars/drink-can.js')),
+   exposed=readFileSync(resolve(BASE,'sources/exposed/src/avatars/drink-can.js'));
+@@ -32,6 +34,8 @@
+  for(const [name,pin]of Object.entries(manifest.originals)){
+   checkFile(resolve(BASE,'originals',name),pin.sha256);checkFile(pin.source,pin.sha256);
+  }
++ checkFile(manifest.normalizerRevision.path,manifest.normalizerRevision.sha256);
++ checkFile(manifest.normalizerRevision.originalFrozenSource,manifest.normalizerRevision.originalSha256);
+  checkFile(manifest.postcheckReceipt,manifest.postcheckReceiptSha256);
+  checkFile(manifest.sourceProposalPins,manifest.sourceProposalPinsSha256);
+  for(const [path,sha]of Object.entries(manifest.nativeSourceOutputs))checkFile(path,sha);
+@@ -100,7 +104,7 @@
+ }
+ after(()=>{
+  let error=null;try{assertInputs();}catch(e){error={name:e.name,message:e.message};}
+- saveProof('provenance',{manifestSha256:MANIFEST_SHA,fixtureSha256:hash(readFileSync(SELF)),loadedSources:loaded,
++ saveProof('provenance',{manifestSha256:MANIFEST_SHA,reviewInputPinsSha256:reviewSha256,reviewInputPinsBytes:reviewBytes.length,fixtureSha256:hash(readFileSync(SELF)),loadedSources:loaded,
+   sourceStable:error===null,error,scope:manifest.scope,noActorModelReplayRendererOrContactClaim:true});
+  if(error)assert.fail(error.message);
+ });

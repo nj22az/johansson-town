@@ -629,3 +629,8 @@ Old linear guides differ by up to **2.852134 mm**; no old-guide equality was imp
 source/target arithmetic cases reject before bone or prop mutation; actual messages identify the rejection sites.
 Math provenance is source-stable with 75 loaded URLs. These are pure numerical/format proofs, not actual actor,
 contact, valid restCan trajectory or whole legacy-runtime equality. Those next gates are being prepared externally.
+
+The compact exact pure-gate archive is `docs/qa/drink-can-reference-math-2026-11-28/`: 32 files/2 MB. Root verified
+31 checksums, directly compared all 23 retained artifacts with their original bytes, and verified eleven sibling
+references. The 22,595,579-byte grid is lossless gzip; the full 194-file raw/exposed closure remains external and pinned.
+The original unrun `898` draft and its source corrections are preserved separately from the passing `656` results.

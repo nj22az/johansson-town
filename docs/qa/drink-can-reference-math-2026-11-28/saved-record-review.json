@@ -1,0 +1,46 @@
+{
+  "scope": "Saved-record inspection only; no oracle, test, runtime or checker was rerun.",
+  "initialSealSha256": "9bea6b6a772ec5f2708bb9fcde0c0f1e8a2e4ae6f44f6814b9aec60463265b1f",
+  "manifestSha256": "8243755efcebd8773f5377077c1d950a1c98518acd3c5c7b8fa5162cbde32bea",
+  "format": {
+    "loadedSourceRecords": 3,
+    "sourceStable": true,
+    "error": null
+  },
+  "math": {
+    "loadedSourceRecords": 75,
+    "sourceStable": true,
+    "error": null,
+    "status": "PURE_SOURCE_REFERENCE_IDENTITY_NOT_MOTION_ACCEPTANCE",
+    "savedSummary": {
+      "cases": 1921,
+      "maxError": 8.534839501805891e-16,
+      "maxBound": 1.056060972863041e-12,
+      "maxOldGuideResidual": 0.002852134237115639,
+      "nonunitSamples": 18955
+    },
+    "savedCaseRows": 1921,
+    "savedCertificates": 11526,
+    "maximumSavedCondition": 6.3916663422527025,
+    "savedBudget": {
+      "gamma256": 5.684341886081125e-14,
+      "sourceReferenceCeilingM": 1e-10
+    },
+    "rejectionStatus": "INVALID_DATA_REJECTED_BEFORE_POSE_NOT_ACTOR_ACCEPTANCE",
+    "savedRejectionCases": 6
+  },
+  "priorUnrun898": {
+    "root": "/tmp/can-reference-validation-unrun-898-r1",
+    "manifestSha256": "dce03ad1d098ce7d9961f0dcdbab59625accaf89215b19181d0123cb220e662a",
+    "rawAndExposedGraphRecords": 194,
+    "claim": "Preserved source-only draft, not a failed gate; signed-zero defect predicted before launch."
+  },
+  "externalGraphRecords": 194,
+  "sequence": "Root reports format first, stable zero exit, then math session23989; independent tool-result files do not encode the entire scheduling history.",
+  "limitations": [
+    "No actual caller/body/contact performance",
+    "No restCan valid animated trajectory",
+    "No whole legacy runtime equality",
+    "No full principles, guard, visual or publication acceptance"
+  ]
+}

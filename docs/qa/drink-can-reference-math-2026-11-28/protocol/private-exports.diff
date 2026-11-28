@@ -1,0 +1,6 @@
+--- actual-fdca/src/avatars/drink-can.js
++++ proof-exposure/src/avatars/drink-can.js
+@@ append only @@
++
++// Proof-only exports: the complete original source prefix is unchanged.
++export {samplePose as __proofSamplePose,sourceReference as __proofSourceReference,referenceForTarget as __proofReferenceForTarget,reachAt as __proofReachAt,poseAt as __proofPoseAt,pathAt as __proofLegacyPathAt};

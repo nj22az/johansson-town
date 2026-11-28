@@ -1,0 +1,11 @@
+{
+  "actualToolResults": [
+    {
+      "chunk_id": "a83e89",
+      "wall_time_seconds": 0.517946052,
+      "exit_code": 0,
+      "original_token_count": 412,
+      "output": "✔ absent metadata preserves the entire actual legacy v2 normalization contract (31.117589ms)\n✔ version1 contract remains exact on the real legacy payload with version changed (17.308724ms)\n✔ actual exported reference metadata roundtrips without changing any normalized old field (20.327093ms)\n✔ public format rejects present null metadata (5.434811ms)\n✔ public format rejects present false metadata (5.343196ms)\n✔ public format rejects unsupported metadata version (4.258087ms)\n✔ public format rejects metadata on version1 motion (4.569116ms)\n✔ public format rejects wrong coordinate frame (6.094915ms)\n✔ public format rejects wrong physical units (4.33456ms)\n✔ public format rejects missing required source bone (4.102377ms)\n✔ public format rejects cyclic declared parents (6.390039ms)\n✔ public format rejects wrong noncyclic parent (4.385124ms)\n✔ public format rejects zero source k (4.334029ms)\n✔ public format rejects negative source k (4.986211ms)\n✔ public format rejects nonfinite source k (4.825834ms)\n✔ public format rejects nonfinite source offset (4.478952ms)\n✔ public format rejects nonfinite physical lip (6.010059ms)\n✔ public format rejects unsupported source scale (5.228237ms)\n✔ public format rejects nonidentity source rest rotation (4.695662ms)\n✔ public format rejects invalid provenance digest (3.805865ms)\n✔ public format rejects missing declared legacy fallback (5.328545ms)\n✔ finite format values are not misreported as runtime arithmetic acceptance (3.459028ms)\nℹ tests 22\nℹ suites 0\nℹ pass 22\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 575.785776\n"
+    }
+  ]
+}
