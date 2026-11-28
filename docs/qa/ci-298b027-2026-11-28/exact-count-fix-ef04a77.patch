@@ -1,0 +1,21 @@
+commit ef04a77b4327cb8ee3799936477cede0fc6aa44e
+Author: Nils Johansson <nils.johansson@me.com>
+Date:   Sat Nov 28 01:35:20 2026 +0000
+
+    Give Johansson World its hand-drawn studio identity
+    
+    Add the approved studio logo to the title and workshop, an original CC0 ident, local Figtree typography and warm game menus. Restrict vending beer to Sakura's black machine and update the exact ferry asset check to the shipped H1-F2 geometry.
+
+diff --git a/tools/ferry-exploration-check.mjs b/tools/ferry-exploration-check.mjs
+index 2dbbe4c..8b88116 100644
+--- a/tools/ferry-exploration-check.mjs
++++ b/tools/ferry-exploration-check.mjs
+@@ -31,7 +31,7 @@ export async function checkFerryExploration({page,out,step,settleLoads,touch=tru
+    s.group.traverse(o=>{if(o.isMesh)groupMeshes++;});model?.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});
+    a.renderer.info.reset();a.render();return {loaded:s.loaded,error:s.error,meshes,groupMeshes,triangles,gpuError:a.renderer.getContext().getError(),render:a.renderInfo};
+   });
+-  assert.equal(asset.loaded,true);assert.equal(asset.error,null);assert.equal(asset.meshes,2);assert.equal(asset.groupMeshes,2);assert.equal(asset.triangles,80376);assert.equal(asset.gpuError,0);step('ferry Blender asset and interior rendering',{profile,...asset});
++  assert.equal(asset.loaded,true);assert.equal(asset.error,null);assert.equal(asset.meshes,2);assert.equal(asset.groupMeshes,2);assert.equal(asset.triangles,84864);assert.equal(asset.gpuError,0);step('ferry Blender asset and interior rendering',{profile,...asset});
+   const movement=await walk(600);assert.ok(movement.distance>.2&&movement.distance<.8,JSON.stringify(movement));await page.evaluate(()=>window.__JOHANSSON_AUDIT__.step(500));
+   assert.equal((await camera()).mode,'walk');await page.screenshot({path:resolve(out,'ferry-explore-'+profile+'.png')});step('ferry normal movement',{profile,...movement});
+   const beforeLook=await page.evaluate(()=>window.__JOHANSSON_AUDIT__.lens.rotation);

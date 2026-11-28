@@ -277,6 +277,7 @@ gulls.test.mjs
 # A real gull's island life, Sakura door/aisle clearances and exact saved sandwich package transfer.
 gulls-life.test.mjs
 gulls-sakura-raid.test.mjs
+gulls-food-motion.test.mjs
 gull-theft.test.mjs
 sakura-gull-occupancy.test.mjs
 # CAD-first Blender nest, parented pixel cards and the observer's camera ownership/reduced motion.

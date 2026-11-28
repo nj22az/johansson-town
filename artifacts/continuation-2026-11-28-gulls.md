@@ -215,3 +215,215 @@ helper/animator/caller pace integration yet; root owns those later hooks and rea
 Next: finish beer bounded row; safe local snapshot/remote merge preserving all work; complete real gull shop/movie and
 visible stock-removal capture, latest runtime later; continue foot/can defects then original handover order. No WIP beer
 merge, Tama sitting/shared perspective, creatures, stage5 or opengame audit started. Ask at explicit creature/audit gates.
+
+## Integration completed · latest active state, 28 November
+
+Current root HEAD **1f86341** on work branch. **5bb7e1b** is an explicit unpublished WIP checkpoint of all authored work,
+CAD/model/review evidence and still-unaccepted foot/can candidates. **a0c065a** merges **ef9e80d** (which contains live
+main298b027) into it; both source features and both pause guards are preserved. Generated conflict resolution: keep
+authored own index/SW logic, reset ONLY runtime index to complete origin/main tree, restore it, then official
+`npm run -s build:runtime`. No generated JSON/chunk was hand-edited. Build passes; new boot **boot-DEpyioKX.js**, 61 kept
+JS files including published retention input. Runtime package/Look viewer/camera/actual stock/occupancy pass5files,
+`/workspace/look-viewer-merge-verified-r2.log`; first focused Look/camera/occupancy3files also pass. Generated TownPapers
+service-work-log text refreshed Kenji→canonical Chin (Sverker retained), already in built hash; follow-up **1f86341**
+commits that official output + note. Working tree is clean except untracked raw drink audit/review output directories.
+Current runtime is a real matching integration build, NOT final publication. Restore latest complete origin/main runtime
+again before eventual final build after more source fixes, to retain the actually live graph, not this WIP graph.
+
+Merge-source conflicts combined both sides; added Look-viewer exclusion to seagull entry/controls and seagull exclusion
+to lookAt. All ferry, stock/camera and root lifecycle changes preserved. AGENTS unchanged upstream. The new one-repo
+document was read: it is only a plan with owner decisions pending; do not execute it. Shorter-neck experiment stays
+reverted. No push/main mutation/complete guard.
+
+**Beer production review4 now complete:** strict11/11 PASS, actual retained audit **+3/−14**, original1009 baseline
+unchanged, all15 recordings complete/stable/no unresolved. Same189 source/test/baseline +4external hashes stable across
+strict→audit. VyOpened anticipation really passes. Remaining sealedVy arc + Johansson ease both. Full-owner24pairs
+remain exact. Agent released first slot/freeze, now offered FIRST CPU for an archived-only next causal left-pocket/
+rim variant while keeping product imports held for upcoming gull movie. It will report its actual session.
+
+**Foot external samepath progress:** pole transport correction removes release quaternion jumps; retained real-floor
+vertical grounding at owned blend0 removes.7576mm deck penetration without changing callback-free/default animation.
+Latest full Thuan path passes all drawn contacts, lengths, both.12/.30 joints, anatomy and180frames of default release,
+but aggregate actual body velocity-step is7.427mm/frame atf77 vs unchanged4.626mm bound. External diagnosis/fix is next;
+do not call it accepted or activate product helper. Root offered SECOND CPU for precise f77 native-vs-candidate/world
+floor-owner diagnosis. Avoid changing healthy head compensation based on relative offsets. Performance~20ms/2kqueries
+still needs measured improvement after geometry/body acceptance. Product surface helper remains the old WIP version.
+
+**Gull upcoming runtime movie:** completed worker was woken with followup_task (works) to prepare only external
+`/workspace/gull-raid-runtime-look.mjs` + protocol, NO execution/product edits yet. It must verify explicit
+GULL_CAPTURE_EXPECT_HEAD (use1f86341/current chosen frozen head), runtime/current-source match, source/asset/network
+identities; real seagull book entry, actual complete raid/door/stock24→23/source-slot-zero/held3part/roofdrop/return,
+unchanged player/yen/bag. Explicit fixture may set elapsed to street-walk end and fill24once; actor/controller/adapter
+then remain real. Separate deterministic stepped pictures, short genuinely natural/unpaused peck/retreat video and
+explicit outside/silhouette pose; do not claim hardwareFPS/full unpaused278s route from forced stills. Root will reserve
+sole GPU, freeze all writers/jobs, run and inspect; include phone pickup still when practical. Accepted-input source
+evidence is pre-pocket/pre-merge and remains clearly scoped. All22 source gull/occupancy/stock checks are green.
+
+Current no GPU/browser; root may update non-imported docs. Product imports are held for movie while agents may do
+coordinated external archived probes in two slots. Do not silently end/abandon original ordered task at compaction.
+
+## 08:18 UTC continuation · movie setup and real clock handoff
+
+Movie r1 at `/workspace/johansson-checks/gull-raid-runtime-2026-11-28T08-04-26-496Z` failed before local page: Playwright
+ffmpeg1011 missing. Installed the official encoder only into `/workspace/.playwright-cache` (project Playwright1.61 CLI).
+Use `PLAYWRIGHT_BROWSERS_PATH=/workspace/.playwright-cache` for recording. System `/usr/bin/ffmpeg` remains the excerpt
+tool. No system dependency change or certificate bypass. Root applied cloud-environment-runtime skill for setup.
+
+Movie r2 at `/workspace/johansson-checks/gull-raid-runtime-2026-11-28T08-11-01-068Z` reached actual compiled gameplay,
+nest and shop with zero product errors, then honestly FAILED its single fixture admission. Actual gull update was called
+once with zero effective delta: `renderTitle` advances the same world with `titleElapsed`, but gameplay `elapsed` begins0
+and gulls' previousTime uses Math.max. This can freeze a bird until the new clock catches up. Do not hide it with a
+warmup/retry. Gull owner is repairing explicit backwards-clock epoch handoff: regression itself must not advance/seek,
+next positive step must advance normally; preserve ordinary duplicate-time constraints and add regression coverage.
+
+The same r2 harness wrongly treated same-origin `blob:http:` generated URLs as physical source files, causing assetStable
+false; preserve raw report. Fix protocol filtering and log generated blobs separately. Its excerpt finalizer also assumed
+`entry.natural` was an object when it was still the config boolean after early failure. Gull owner will fix those external
+harness defects, no corrective controller/adapter/pose override. Binding review found the peck's neutral0.6s hold is not
+opposite anticipation; genuine small preparation/curved head action is now being repaired against unchanged all24-slot
+drawn geometry checks. FIRST CPU to gull focused repairs/tests, no GPU.
+
+Independent **published main298b027 live retry PASS** outside sandbox network bridge with default TLS enabled:
+`/workspace/check-johansson-live-298b027.mjs`, log `/workspace/check-johansson-live-298b027-r1.log`, raw report/photos
+`/workspace/johansson-checks/live-298b027-2026-11-28T08-14-46-509Z`. Exact boot-BCHZBtF8.js, actual Start/gameplay,
+zero page/request/HTTP/console errors. Metadata has Tama on east quay and4 visible card flags. Root inspected photos:
+Tama is occluded by counter/person and overview gulls are not discernible, so **these photos are NOT visual animal
+acceptance**. Local609 parent-frame fix remains pending actual rebuilt feature view. Both sandbox live failures remain
+retained with ERR_CERT_AUTHORITY_INVALID; never disable certificate checking. GPU is free after live retry.
+
+Root reviewed `/workspace/johansson-onsen-clearance/animate-stopped-plan-proposal.patch` and approved EXTERNAL proof
+only (product animator/helper still unchanged): valid explicit plan metadata, continuous signed PI*actualspeed/span capped
+nominal rate, configured size, forced prepared walking; no-plan original expressions preserved. Onsen SECOND CPU now
+running external actual shared-walker stopped/settle proof session4578,216 imported source hashes. Explicit supported-foot
+admission is only a stopped/settle subset, not full shore-approach acceptance; original nominal stress failure stays.
+Monotonic route owner survives coordinate-walker done, then release()/settled before callback clear and180 exact default
+frames. Real running/manual/all-bodies/ports proof, production integration and performance remain pending.
+
+Beer remains process/product frozen until CPU released. Latest no-bias archived evidence is only a hypothesis: both
+Johansson final wrist discontinuities at raw8.55 between native8.533333 hold and8.566667 release, lip owner0.868796;
+native delta has not yet been measured. No bake/baseline promotion. Current product remains production review4 lip-owner
+only, strict11 PASS and audit+3/-14. Raw no-terminal-nudge+3/-15 remains diagnostic only.
+
+Current imported source writers: gull owner only. Root must wait for repaired source/tests, then freeze all writers and
+heavy CPU jobs, restore the complete live origin/main runtime graph and run official build again, commit chosen WIP
+head, then rerun the real movie with matching expected head. No root push/main publication/full guard yet.
+
+## 08:39 UTC continuation · proofs and remaining source repairs
+
+Root curated the independent live-load report, unchanged harness and three inspected images into
+`docs/qa/live-298b027-2026-11-28/`; its README explicitly says animals are not visually accepted from occluded/overview
+photos. CI read-only report/metadata/exact-count proof are now in `docs/qa/ci-298b027-2026-11-28/`. The full five logs and
+four verified ZIPs remain outside repo at `/workspace/ci-triage-298b027/`. Main guard job passed1,046/0fail, but four browser
+jobs stopped at stale80,376 vs actual84,864; exact correction already in branch. Later four real WebKit profiles remain
+unrun. These docs are untracked pending the next chosen local checkpoint, not publication.
+
+**Gull source writer still active, FIRST CPU; no GPU.** The epoch fix now stores a regressed timestamp without advancing
+and keeps accumulated motionTime for wings/breath, avoiding a wing phase pop. Life8/8 green:
+`/workspace/gull-epoch-repair-life-r19.log`, includes title-high→game0→first positive tick/repeated timestamp tests.
+Sakura peck repair r1 failed a real56% counter ratio; r2 fixes actual timing and passes raid8/8,
+`/workspace/gull-peck-repair-r2.log`. All48 actual head/bill anticipation cases:17.1–21.1mm depth,39.3–46.4% duration;
+applicable published comedy arcs32.8–33.4%;24slots18,672 geometry frames/9,336 held package frames, unchanged limits.
+Raw short-stroke recovery then measured50.7% even though the published10cm audit rightly says N/A. Agent is fixing
+independent head/bill lateral amplitudes (via small actual yaw + headSide) instead of accepting the overcurve. Original
+physical/audit thresholds unchanged; all source results need final rerun after new fish changes.
+
+Root found the base market-peck and swallow also lacked immediate eye/counter timing; a peer confirmed. New pre-fix
+fish regression report `/workspace/gull-fish-contact-before-repair.log` genuinely fails2/2: loose tail already enters
+auction floor6.19mm; sea pickup rotates1.6446rad in one frame. Gull owner is repairing actual static tail thickness and
+orientation transfer (hold floor orientation until bill lift, ease sea regrip), plus measured counter/arc profiles. Market
+protocol preserves7.2s phase and exact3.6s fish contact/crouch25mm/pitch; deliberately starts after existing≤.65s landing
+settle, eyes1.25s, torso counter1.4–1.9(up8mm max), head1.533–2.033; main2.033–3.317 /2.167–3.45, hold3.45–3.75,
+staggered recovery≤6.7. Swallow eyes.8s, body/down-nod counter.95–1.45/head1.083–1.583, up main1.583–2.883 /
+1.717–3.017, hold through original midpoint disappearance; slower8frame stagger+≥.5s settle. Exact real eye/bill/head,
+hip-origin enclosure within actual body and mesh-floor/quaternion/contact checks are required. Do not call all new gull
+animation accepted before these pass and actual runtime inspection.
+
+Root approved external harness PHONE stepped story-pose extension: actual preparation~.45s front/3q/side, actual eye
+stock-before~1.4s, first real debit tick~2.001s contact hold front/3q/side, optional actual recovery~3s. Audit camera only,
+same actual bird/card/package; restore exact eye lens/visibility and verify zero simulation advance for each posed angle.
+60ms frozen render-cache refresh is declared because pixelSprite draws24Hz. Desktop natural peck interval stays untouched.
+No extra elapsed fixture, retry, controller override or forced bird pose. New build/recording still pending.
+
+**Foot physical stopped proof now genuinely PASS1/1**, source remains external/unaccepted:
+`/workspace/johansson-onsen-clearance/physical-thuan-stopped-settle-report.json`.216 imports stable; actual shared walker
+requested1.1, realmax.399617m/s vs cap.399623; exact distance/phaseerror0. Arrivalf754, callback held21settleframes to775,
+then180 exact defaultframes. Actual geometry≥−2.74nm, joint peaks thigh.08819/knee.11290/ankle.11487rad and world-hip
+velocity-step2.47281mm vs unchanged4.62629mm. Only supported-foot Minato Thuan stopped boarding, NOT full shore approach,
+production reservation/carry, walk-away/manual/all-body/both-port acceptance. Product old helper/animator still inactive.
+
+Actual sampler work dominates. External AABB patch uses world row-sum transformed original1e−6 local tolerance and an
+invalid-input guard;285,183 callbacks exact across12 transformedbothport poses, incl159,375 tolerance neighbors and2,016
+invalid combinations. Injected stopped full proof also passes bit-identical physics; helper mid22.176→18.548ms, callback
+19.656→16.048ms; firstframe139ms/11,323queries still too heavy. Stage microprofile102,083queries:48.15%floorBelow,
+45.21%shore,6.65%faces; shore costs almost all groundHeight rather than routeAt. Root approved external allocation-free
+heightOn triangle arithmetic (identical formula/precedence); exact855,360 floorAt/floorBelow +285,183 callbacks pass,
+11,811 saved warm queries exact. Median interleaved query batch mid15.64→12.28ms, shore10.30→8.12, deck8.95→6.03;
+not full-frame/FPS claims. No product sampler/walk edit yet.
+
+Warm helper exact XZ duplication18–61% (XYZ17–56%) per invocation; each repeated key returned the same support. Onsen
+SECOND CPU currently approved external terrain-height-only exact XZ memo composed with AABB/allocation-free (no full
+result cache, no quantization): distinguish signedzero, null/offroute or exact height, clear EVERY prepare and cached
+factory retrieval. Must prove changing terrain with unchanged ship pose, full exact corpus, replay timing, then one
+composed full stopped proof before root promotion. Diff `ferry-ground-sample-terrain-memo-proposal.patch` reviewed.
+Narrow production API draft at PRODUCTION-SURFACE-API-RECOMMENDATION.md; actual sharedwalker `moved/used` can overstate
+speed2× at30Hz segment breaks, so real phase must use moved/dt or explicit selfDistance, excluding platform carry.
+
+**Beer product still lip-owner-only, strict11 pass / actual retained audit+3−14**. Archived no-bias+3−15 is diagnostic.
+Native→mainR→terminal raw8.55 hand vector velocity-step .289799→.303055→.536478rad/s; pole trackers a0/ease1. First
+reach stays.303, world-hand restoration raises.515 before twist, twist only to.536. Therefore no blind native bake.
+Approved archived partial shortest-arc plane transport+candidate reset/world restore is REJECTED: all1,140 contacts,
+24pair/24strictsource/8ring controls pass, but partial→exact1 boundary19.9mrad/5.7mm and new Opened4.6 end-edge66.1%.
+At4.5833 contact.982855 differs2.890mrad; exact4.6contact1 snaps back to control. Raw8.55 actual Δω worsens .536478→
+.540778; a relative audit disappearance alone is not a repair. No product/baseline/key change.
+
+Beer's orthogonal frozen-state replay prep (transport-only/base-reset-only/forced-world restore) is paused to prioritize
+recovering actual vectors for a separate possible duplicate target weighting: main rim lip+A, target lip+(1−on)A,
+then on blend algebraically gives lip+(1−on²)A. Saved events have actualrim/target/on/mouth but omit physicalLip/madeOff;
+reviewer must prove invariant head-local lip from exact-on1 samples or request one tiny truthful state read. No blind
+single-target variant authorized yet. Permanent24pair oracle is independent CURRENT no-source retarget, not a frozen
+historical implementation: legitimate correction on both paths may change motion while keeping ownership invariant.
+
+Current chosen HEAD is still1f86341; source dirty only gull owner + drink brief/root notes/new QA docs. No GPU/recording
+running. Source runtime is now intentionally stale until gull repairs finalize; do not run matching-runtime acceptance
+against it. Root must finish source tests → freeze/imports/CPU → retained-main official build → selected local WIP commit
+→ real movie. All original scope/explicit creature and opengame gates persist. No publication/full guard.
+
+Local later-WebKit dependency inspection only: no `xvfb-run`/`Xvfb` on PATH, no WebKit in known browser caches; workspace
+cache currently only official ffmpeg1011. `/usr/local/bin/cloud-agent-packages` absent; system GTK3/GStreamer/enchant/avif
+exist, GTK4/WebKit not listed. No WebKit dependency install or fallback smoke run was performed. Honor exact official
+WebKit/Xvfb profiles later; Chromium evidence is separately labelled, never call it Safari/WebKit acceptance.
+
+## Matching rebuilt gull source candidate · ready to record
+
+Gull owner completed/froze27checks across6files, final log `/workspace/gull-repairs-joint-final-r1.log`. All source fish,
+Sakura independent head/bill arcs, epoch and unchanged geometry/contacts pass. Canonical sourcehash
+**c7d49375230c57210942bb403dcb5cc0dd2b23c84bcd23cacaf31105b8847248**. Root registered new food-motion test in
+`tests/ci-guard.txt`, restored complete origin/main runtime (only runtime), ran official build13.33s, new
+**boot-BWZbrhyi.js**/61JS files. Six runtime/Look/camera/nest/light/occupancy files pass in2.89s, log
+`/workspace/gull-repairs-runtime-verified-r1.log`. Curated raw source/build/integration/failing measurements copied into
+`docs/qa/gull-motion-2026-11-28/source/`. No complete guard/publication/visual acceptance. Root is selecting a local
+unpublished checkpoint before capture; all agents acknowledge source/heavyCPU/GPU freeze. Foot optimizations/helper/API
+remain external; no product ferry edit was installed in this build. No product can or native-key edit either.
+
+External current stock harness syntax passes; SHA1727ea2dd9785d814131efe76fafffc4529fe5b75d1d01cd4509194ce13151db.
+Agent is preparing only a separate external market-fish runtime harness while root records; no browser or source edits.
+It may use separate fresh desktop-natural/phone-stepped contexts with one declared fixture each, no retries/resets.
+
+Official WebKit2311 Debian13 browser download now succeeded (first CDN interrupted; built-in retry succeeded) under
+`/workspace/.playwright-cache`. Host still lacks7libs +Xvfb; no WebKit launched. Root setup process exited before freeze.
+CI agent prepares only workspace-local signed-snapshot APT/dpkg extraction and a reproducibly generated launcher overlay
+(official MiniBrowser launcher discards LD_LIBRARY_PATH). No downloads/native install/overlay execution yet; do not alter
+system files/CA/sudo or use Chromium as WebKit substitute. `apt-cache` lacks indexes; configured wrapper rewrites /etc,
+so proposed user-level APT_CONFIG must retain identical signed mirror sources/trusted Debian keys with workspace state.
+
+Final external sampler AABB+allocationfree+exact terrainmemo stopped proof PASS1/1,35.4s,219hashes stable and all physics
+metrics bit-identical. Mid helper22.176→12.267ms (~45%less), sampler9.915ms; cold140.7ms/11,323queries still explicit.
+API proposal external only; unsupported BowWalk decreasing phase must be gated/proved, quiet route modifiers/tipsy remain
+future cases. Real production must use moved/dt or selfDistance, not moved/used at30Hz partial segment budgets.
+
+Single-target terminal-can archived experiment also REJECTED: strict1,140contacts/24pairs pass, but actual Johansson8.55
+vector-step worsens .54135→.63712 despite an audit edge classification disappearing; retained row stays+3/−13 rather than
+production+3/−14. Vy9.05 motion is physically identical to control but becomes an audit-visible longer segment after
+earlier changes, still blocking. Existing squared contact easing is not a proven defect. All further solver variants
+stopped. Beer is source-reading official generator hold8.54→baked8.5333 and controls8.57/8.62→8.5667/8.6333 (14degree
+can-release breakdown over2samples), AUTO_CLAMPED component handles; local authored curve polish proposal only, no bake.

@@ -26,6 +26,47 @@ const V=p=>new THREE.Vector3(...p);
 const H=GULL_LIFE.bodyHeight;
 export const GULL_BILL_TIP=Object.freeze([0,.035,.32]);
 
+// The visible head centre is .06m ahead of its joint; the bill contact is .18m.
+// Two small offsets give each point its own organic arc instead of overbending
+// the shorter head stroke to the bill's larger travel. Both are zero at contact.
+export function gullHeadArc(out,headHeight,billHeight,q,side=1){
+ const envelope=Math.sin(Math.PI*q)**2,head=side*headHeight*envelope,bill=side*billHeight*envelope;
+ out.headYaw=Math.asin(THREE.MathUtils.clamp((bill-head)/.12,-.95,.95));
+ out.headSide=1.5*head-.5*bill;
+}
+const headPoint=(pitch,crouch,point)=>V(point).applyAxisAngle(new THREE.Vector3(1,0,0),pitch).add(new THREE.Vector3(0,.035-crouch,.14));
+const headArcs=(fromPitch,fromCrouch,toPitch,toCrouch)=>[[0,.01,.06],[0,0,.18]].map(point=>headPoint(fromPitch,fromCrouch,point).distanceTo(headPoint(toPitch,toCrouch,point))/3);
+
+function fishPeckPose(out,seconds,angle){
+ // Comedy: finish the landing first, then eyes, an upward counter and the
+ // downward peck. Torso/head are8game frames apart; contact is held at3.6s.
+ const before=-.16,up=-.008,down=.025,main=headArcs(before,up,angle,down),back=headArcs(angle,down,0,0);
+ out.eyeLook=gullEase((seconds-1.25)/.1)*(1-gullEase((seconds-6.2)/.5));
+ const bodyPrepare=gullEase((seconds-1.4)/.5),headPrepare=gullEase((seconds-1.533333333333)/.5);
+ out.crouch=up*bodyPrepare;out.headPitch=before*headPrepare;out.preparation=seconds>=1.4&&seconds<2.033333333333;
+ if(seconds>=1.9)out.crouch=THREE.MathUtils.lerp(up,down,gullEase((seconds-1.9)/1.416666666667));
+ if(seconds>=2.033333333333){const q=gullEase((seconds-2.033333333333)/1.416666666667);out.headPitch=THREE.MathUtils.lerp(before,angle,q);gullHeadArc(out,...main,q);}
+ if(seconds>=3.75)out.crouch=down*(1-gullEase((seconds-3.75)/2.2));
+ if(seconds>=3.883333333333){const q=1-gullEase((seconds-3.883333333333)/2.2);out.headPitch=angle*q;gullHeadArc(out,...back,q,-1);}
+ if(seconds>=6.083333333333){const settle=Math.sin(Math.PI*THREE.MathUtils.clamp((seconds-6.083333333333)/.616666666667,0,1))**2;out.headPitch=-.012*settle;out.crouch=-.001*settle;out.headSide=.001*settle;}
+}
+
+function fishSwallowPose(out,seconds,duration){
+ // Everyday: a small down preparation before looking up to swallow. Keep the
+ // original midpoint disappearance, then let the head follow the torso home.
+ const before=.18,down=.006,up=-.006,angle=-.6,main=headArcs(before,down,angle,up),back=headArcs(angle,up,0,0),release=duration*.5;
+ out.eyeLook=gullEase((seconds-.8)/.1)*(1-gullEase((seconds-(duration-.8))/.5));
+ out.crouch=down*gullEase((seconds-.95)/.45);out.headPitch=before*gullEase((seconds-1.083333333333)/.45);out.preparation=seconds>=.95&&seconds<1.533333333333;
+ if(seconds>=1.4)out.crouch=THREE.MathUtils.lerp(down,up,gullEase((seconds-1.4)/1.483333333333));
+ if(seconds>=1.533333333333){const q=gullEase((seconds-1.533333333333)/1.483333333333);out.headPitch=THREE.MathUtils.lerp(before,angle,q);gullHeadArc(out,...main,q);}
+ out.swallowProgress=gullEase((seconds-1.533333333333)/(release-1.533333333333));
+ const recovery=duration-release-.8;
+ if(seconds>=release)out.crouch=up*(1-gullEase((seconds-release)/recovery));
+ if(seconds>=release+.133333333333){const q=1-gullEase((seconds-release-.133333333333)/recovery);out.headPitch=angle*q;gullHeadArc(out,...back,q,-1);}
+ const settleAt=release+.133333333333+recovery;
+ if(seconds>=settleAt){const settle=Math.sin(Math.PI*THREE.MathUtils.clamp((seconds-settleAt)/(duration-settleAt),0,1))**2;out.headPitch=.012*settle;out.crouch=.001*settle;out.headSide=-.001*settle;}
+}
+
 /** One reproducible route for one existing bird. Coordinates are real world metres.
  * Sampling does not mutate world objects, use randomness or depend on playback order.
  */
@@ -93,7 +134,7 @@ export function createGullLife({home,frameOrigin,birdIndex=0}){
  const peckAngle=Math.asin((H+.035-.025-.012)/.18),marketFishZ=marketStand.z+.14+.18*Math.cos(peckAngle);
  function sample(elapsed,out={},waveTime=elapsed){
   const time=elapsed<0?0:elapsed%duration,p=phases.find(p=>time<p.to)||phases.at(-1),t=THREE.MathUtils.clamp((time-p.from)/p.duration,0,1),u=gullEase(t);
-  out.position??=new THREE.Vector3();out.id=p.id;out.activity=p.activity;out.kind=p.kind;out.phase=t;out.time=time;out.duration=p.duration;out.support=p.support||null;out.preparation=p.preparation||false;out.walkDistance=p.kind==='walk'?p.length*u:0;out.spread=0;out.pitch=0;out.bank=0;out.crouch=0;out.headPitch=0;out.headYaw=0;out.bodyLean=0;out.headReach=0;out.hover=false;out.hoverRamp=null;out.seaFish=false;out.marketFish=false;out.swallow=null;out.fishContact=false;
+  out.position??=new THREE.Vector3();out.id=p.id;out.activity=p.activity;out.kind=p.kind;out.phase=t;out.time=time;out.duration=p.duration;out.support=p.support||null;out.preparation=p.preparation||false;out.walkDistance=p.kind==='walk'?p.length*u:0;out.spread=0;out.pitch=0;out.bank=0;out.crouch=0;out.headPitch=0;out.headYaw=0;out.bodyLean=0;out.headReach=0;out.headSide=0;out.eyeLook=0;out.hover=false;out.hoverRamp=null;out.seaFish=false;out.marketFish=false;out.swallow=null;out.swallowProgress=0;out.fishContact=false;
   if(p.curve){gullPointAt(p.curve,u,out.position);gullTangentAt(p.curve,u,tangent);const flat=Math.hypot(tangent.x,tangent.z),at=u*512,lo=Math.floor(at),yaw=THREE.MathUtils.lerp(p.headings[lo],p.headings[Math.min(512,lo+1)],at-lo);
    out.yaw=p.startYaw===null?yaw:THREE.MathUtils.lerp(p.startYaw,yaw,gullEase(t/.13));if(p.endHeading!==null)out.yaw=THREE.MathUtils.lerp(out.yaw,p.endHeading,gullEase((t-.87)/.13));
    if(p.kind==='flight'){const at=THREE.MathUtils.clamp(p.curve.getUtoTmapping(u),0,1)*(p.flightHeadings.length-1),lo=Math.floor(at);out.yaw=THREE.MathUtils.lerp(p.flightHeadings[lo],p.flightHeadings[Math.min(lo+1,p.flightHeadings.length-1)],gullEase(at-lo));}
@@ -109,8 +150,8 @@ export function createGullLife({home,frameOrigin,birdIndex=0}){
   }else{out.position.copy(p.point);out.yaw=p.yaw;
    out.marketFish=!!p.marketFish;
    if(p.preparation){out.crouch=.025*Math.sin(Math.PI*t)**2;out.headYaw=.18*Math.sin(Math.PI*t);}
-   if(p.peck){const w=gullEase((t-.16)/.18)*(1-gullEase((t-.54)/.2));out.headPitch=peckAngle*w;out.crouch=.025*w;out.marketFish=t>=.5;out.fishContact=Math.abs(t-.5)<1e-8;}
-   if(p.swallow){out.swallow=p.swallow;const w=gullEase(t/.18)*(1-gullEase((t-.38)/.22));out.headPitch=-.45*w;out.seaFish=p.swallow==='sea'&&t<.5;out.marketFish=p.swallow==='market'&&t<.5;}
+   if(p.peck){fishPeckPose(out,t*p.duration,peckAngle);out.marketFish=t>=.5;out.fishContact=Math.abs(t-.5)<1e-8;}
+   if(p.swallow){out.swallow=p.swallow;fishSwallowPose(out,t*p.duration,p.duration);out.seaFish=p.swallow==='sea'&&t<.5;out.marketFish=p.swallow==='market'&&t<.5;}
   }
   if(p.kind==='walk')out.position.y=groundHeight(out.position.x,out.position.z)+H;
   if(p.support==='market')out.position.y=AUCTION_FLOOR+H;

@@ -1,8 +1,8 @@
 import * as THREE from '../../vendor/three.module.js';
 import {groundHeight} from './layout.js';
 import {GULL_HOME} from './gull-home-layout.js';
-import {GULL_LIFE,gullEase,gullPointAt} from './gull-life.js';
-import {CHILLER} from './interiors/sakura-layout.js';
+import {GULL_LIFE,gullEase,gullPointAt,gullHeadArc} from './gull-life.js';
+import {CHILLER,SAKURA_SHELVES} from './interiors/sakura-layout.js';
 
 const V=p=>p?.clone?.()||new THREE.Vector3(...p),UP=new THREE.Vector3(0,1,0);
 const yawBetween=(a,b,w)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*w;
@@ -22,6 +22,15 @@ export function createGullSakuraRaid({bird,ticket,adapter,world,start}){
  // the last exposed pack is in the deeper row. The gull extends its drawn neck
  // to reach that pack; its torso does not enter the shelves.
  const pickupX=Math.max(contact.x+.34,CHILLER.x1-.035),reachDistance=pickupX-contact.x-(.14+.18*Math.cos(angle)),pickup=new THREE.Vector3(pickupX,shelf+H,contact.z),aisleHeight=2.1,aisle=new THREE.Vector3(-5.3,aisleHeight,contact.z);
+ // Quiet comic reach: an actual counter-pose, then a lateral curve toward the
+ // middle of the real bay. Each visible point gets a third of its own chord;
+ // the short head path must not borrow the bill's larger arc.
+ const preparePitch=-.07,prepareReach=-.018,axis=new THREE.Vector3(1,0,0),joint=(pitch,reach,point)=>V(point).applyAxisAngle(axis,pitch).add(new THREE.Vector3(0,.035,.14+reach));
+ const headRest=joint(0,0,[0,.01,.06]),billRest=joint(0,0,[0,0,.18]),headPrepared=joint(preparePitch,prepareReach,[0,.01,.06]),billPrepared=joint(preparePitch,prepareReach,[0,0,.18]),headContact=joint(angle,reachDistance,[0,.01,.06]),billContact=joint(angle,reachDistance,[0,0,.18]);
+ const reachArc=[headPrepared.distanceTo(headContact)/3,billPrepared.distanceTo(billContact)/3],returnArc=[headRest.distanceTo(headContact)/3,billRest.distanceTo(billContact)/3],arcSide=Math.sign(SAKURA_SHELVES.sandwich.z-contact.z)||1;
+ // A long reach gets a slightly longer thought than a pack at the front. The
+ // prepared story pose and exact2s transfer stay shared across the real case.
+ const reachStart=.45+.05*gullEase((headPrepared.distanceTo(headContact)-.075)/.125);
  const localDoor=new THREE.Vector3(0,H,3.91),insideDoor=new THREE.Vector3(0,H,3.2),insideAir=new THREE.Vector3(0,1.1,3.2);
  const doorWorld=localDoor.clone().applyMatrix4(shop.matrixWorld),outward=new THREE.Vector3(0,0,1).transformDirection(shop.matrixWorld),outside=doorWorld.clone().addScaledVector(outward,.95);
  outside.y=groundHeight(outside.x,outside.z)+H;
@@ -76,7 +85,7 @@ export function createGullSakuraRaid({bird,ticket,adapter,world,start}){
   const local=out.position.clone();if(p.space==='shop'){shop.updateWorldMatrix(true,false);const useStreet=p.crossing&&!inside;out.position.applyMatrix4(useStreet?streetMatrix:shop.matrixWorld);yaw+=useStreet?streetYaw:frameYawNow();}
   if(p.crossing==='in'&&local.z<3.91&&sameFrame())reparent(true);
   if(p.crossing==='out'&&local.z>3.91&&sameFrame())reparent(false);
-  out.id=p.id;out.activity=p.activity;out.kind=p.curve||p.hover?'flight':'rest';out.phase=u;out.duration=p.duration||1;out.yaw=yaw;out.pitch=0;out.bank=0;out.spread=p.spread;out.crouch=0;out.headPitch=0;out.headYaw=0;out.bodyLean=0;out.headReach=0;out.seaFish=false;out.marketFish=false;out.swallow=null;out.foodAt={};out.walkDistance=0;out.support=null;out.preparation=false;out.hover=!!p.hover;out.hoverRamp=p.wait==='pickup'?gullEase(elapsed/.6):null;
+  out.id=p.id;out.activity=p.activity;out.kind=p.curve||p.hover?'flight':'rest';out.phase=u;out.duration=p.duration||1;out.yaw=yaw;out.pitch=0;out.bank=0;out.spread=p.spread;out.crouch=0;out.headPitch=0;out.headYaw=0;out.bodyLean=0;out.headReach=0;out.headSide=0;out.eyeLook=0;out.seaFish=false;out.marketFish=false;out.swallow=null;out.foodAt={};out.walkDistance=0;out.support=null;out.preparation=false;out.hover=!!p.hover;out.hoverRamp=p.wait==='pickup'?gullEase(elapsed/.6):null;
   if(p.landing)out.spread*=1-gullEase((u-.65)/.35);if(p.takeoff)out.spread*=gullEase(u/.35);
   const phaseIndex=phases.indexOf(p),prior=phases[phaseIndex-1],beforeSpread=p.incomingSpread??(prior?.hover||prior?.curve&&!prior.landing?prior.spread:0);
   if(p.curve)out.spread=THREE.MathUtils.lerp(beforeSpread,out.spread,gullEase(u/.15));
@@ -85,7 +94,13 @@ export function createGullSakuraRaid({bird,ticket,adapter,world,start}){
    if(p.id==='sakura-approach'||p.id==='sakura-carry-home'||p.id==='sakura-return')out.spread*=gullEase((out.position.y-first.y)/GULL_LIFE.wingClearance);
    if(p.landing)out.spread*=gullEase((out.position.y-last.y)/GULL_LIFE.wingClearance);
   }
-  if(p.peck){const reach=gullEase((u-.15)/.35)*(1-gullEase((u-.65)/.3));out.headPitch=angle*reach;out.headReach=reachDistance*reach;}
+  if(p.peck){const t=u*p.duration;out.eyeLook=gullEase(t/.1)*(1-gullEase((t-3.5)/.5));
+   if(t<reachStart){const q=gullEase((t-.1)/.35);out.headPitch=preparePitch*q;out.headReach=prepareReach*q;out.preparation=t>=.1;}
+   else if(t<1.7){const q=gullEase((t-reachStart)/(1.7-reachStart));out.headPitch=THREE.MathUtils.lerp(preparePitch,angle,q);out.headReach=THREE.MathUtils.lerp(prepareReach,reachDistance,q);gullHeadArc(out,...reachArc,q,arcSide);}
+   else if(t<=2.15){out.headPitch=angle;out.headReach=reachDistance;}
+   else if(t<3.5){const q=1-gullEase((t-2.15)/1.35);out.headPitch=angle*q;out.headReach=reachDistance*q;gullHeadArc(out,...returnArc,q,-arcSide);}
+   else{const settle=Math.sin(Math.PI*(t-3.5)/.5)**2;out.headPitch=-.012*settle;out.headReach=-.002*settle;out.headSide=arcSide*returnArc[0]*.08*settle;}
+  }
   if(p.drop)out.headYaw=.12*Math.sin(Math.PI*u);
   if(!object&&p.id==='sakura-retreat')out.activity='Backing away from the sandwich chiller empty-beaked';
   if(!object&&p.id==='sakura-carry-home')out.activity='Returning to Sakura’s roof empty-beaked';

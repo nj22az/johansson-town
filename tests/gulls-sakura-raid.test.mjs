@@ -10,6 +10,22 @@ import {restoreSakura} from '../src/commerce/sakura-economy.js';
 import {webShelves} from '../src/commerce/shop-stock.js';
 import {sakuraOpenAt} from '../src/commerce/sakura-rota.js';
 import {installDOM} from './fixtures.mjs';
+import {analyse,THRESHOLDS,JOINTS,EFFECTORS} from '../tools/animation-audit.mjs';
+
+// Feed actual 60Hz gull points into the unchanged published audit. Its 'head'
+// effector slot is used separately for the visible head centre and the bill;
+// other humanoid effectors remain still and no humanoid overlap claim is made.
+function peckPrinciples(rows,key){
+ const pre=30,tail=30,n=pre+rows.length+tail,rec={move:'SakuraGullPeck',body:'actual Shio '+key,register:'comedy',fps:60,n,start:pre,end:pre+rows.length-1,held:false,measure:{k:1,H:.3},joints:{},eff:{},scale:{body:new Float64Array(n).fill(1)},squashY:new Float64Array(n)};
+ for(const name of JOINTS){const q=new Float64Array(n*4);for(let i=0;i<n;i++)q[i*4+3]=1;rec.joints[name]=q;}
+ for(const name of EFFECTORS)rec.eff[name]=new Float64Array(n*3);
+ for(let i=0;i<n;i++){const row=rows[Math.max(0,Math.min(rows.length-1,i-pre))];row[key].toArray(rec.eff.head,i*3);row.headQ.toArray(rec.joints.head,i*4);}
+ return analyse(rec).checks;
+}
+function rawPeckArcs(rows,key){
+ const near=t=>rows.reduce((a,b)=>Math.abs(b.t-t)<Math.abs(a.t-t)?b:a),stroke=(from,to,start,end)=>{const A=near(start)[key],B=near(end)[key],delta=B.clone().sub(A),chord=delta.length(),axis=delta.clone().normalize();let deviation=0;for(const row of rows.filter(r=>r.t>=from&&r.t<=to)){const v=row[key].clone().sub(A);deviation=Math.max(deviation,v.addScaledVector(axis,-v.dot(axis)).length());}return {chord,deviation,ratio:deviation/chord};};
+ return {main:stroke(.5,1.7,.475,1.9),recovery:stroke(2.15,3.5,2.05,3.5)};
+}
 
 function fixture({available=true}={}){
  const group=new THREE.Group(),scene=new THREE.Group();scene.add(group);const shop=new THREE.Group();group.add(shop);shop.position.set(-11.34,.18,-26.8);shop.rotation.y=Math.PI/2;shop.updateWorldMatrix(true,true);
@@ -120,8 +136,8 @@ test('the actual gull performance reaches the real counted sandwich and depletes
  const dropped=group.children.filter(o=>o.userData.gullTheftId);assert.equal(dropped.length,1,'one extracted real package remains beside the nest');assert.equal(dropped[0].children.length,3,'body, flavour print and clear wrapper stay together');assert.equal(bird.root.parent,group);display.dispose();
 });
 
-test('every counted sandwich position has a clear actual body, eye and exact package extraction',t=>{
- let sampled=0,heldSamples=0,maxNeckReach=0;
+test('every counted sandwich position has clear actual geometry and prepared curved head and bill strokes',t=>{
+ let sampled=0,heldSamples=0,maxNeckReach=0;const principleResults=[];
  for(let count=1;count<=24;count++){
  const f=actualStockFixture(count),bird=f.gulls.birds[0],shell=buildSakuraShell();f.room.add(shell);for(const other of f.gulls.birds)other.elapsed=-10000;bird.elapsed=bird.life.phases.find(p=>p.id==='street-walk').to-1/120;
  // The builder merges its actual coloured triangles by fitting name. Inspect
@@ -134,12 +150,16 @@ test('every counted sandwich position has a clear actual body, eye and exact pac
   }
  });
  const birdMeshes=[];bird.root.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();birdMeshes.push(o);}});
- const inverse=new THREE.Matrix4(),matrix=new THREE.Matrix4(),envelope=new THREE.Box3(),box=new THREE.Box3(),heldBox=new THREE.Box3(),eye=new THREE.Vector3(),nearest=new THREE.Vector3();let flutterFrames=0,insideFrames=0;
- f.step();let began=false,finished=false;for(let i=0;i<20*130;i++){f.step(1/20);began||=!!bird.raid;if(began&&!bird.raid){finished=true;break;}if(!bird.observed.insideShop)continue;insideFrames++;
+ const inverse=new THREE.Matrix4(),matrix=new THREE.Matrix4(),envelope=new THREE.Box3(),box=new THREE.Box3(),heldBox=new THREE.Box3(),eye=new THREE.Vector3(),nearest=new THREE.Vector3(),peckRows=[],headMesh=bird.head.getObjectByName('Gull head');headMesh.geometry.computeBoundingBox();const headCentre=headMesh.geometry.boundingBox.getCenter(new THREE.Vector3());let flutterFrames=0,insideFrames=0;
+ f.step();let began=false,finished=false;for(let i=0;i<20*130;i++){f.step(bird.state.id==='sakura-peck'?1/60:1/20);began||=!!bird.raid;if(began&&!bird.raid){finished=true;break;}if(!bird.observed.insideShop)continue;insideFrames++;
   f.room.updateWorldMatrix(true,true);inverse.copy(f.room.matrixWorld).invert();envelope.setFromObject(bird.root).applyMatrix4(inverse).expandByScalar(.025);eye.copy(bird.observed.eye).applyMatrix4(inverse);
   const held=bird.raid?.held?bird.raid.object:null;if(held){heldBox.setFromObject(held,true).applyMatrix4(inverse).expandByScalar(-.0001);envelope.union(heldBox);heldSamples++;}
   sampled++;maxNeckReach=Math.max(maxNeckReach,bird.state.headReach||0);
-  if(bird.state.id==='sakura-peck'){flutterFrames++;assert.equal(bird.state.kind,'flight');assert.equal(bird.shadow.visible,false);assert.ok(bird.legs.every(leg=>!leg.foot.userData.planted),'the open aisle is not an invented shelf support');assert.ok(Math.abs(bird.neck.scale.x*bird.neck.scale.y*bird.neck.scale.z-.034*.034*.065)<1e-10,'neck extension preserves its volume');}
+  if(bird.state.id==='sakura-peck'){flutterFrames++;assert.equal(bird.state.kind,'flight');assert.equal(bird.shadow.visible,false);assert.ok(bird.legs.every(leg=>!leg.foot.userData.planted),'the open aisle is not an invented shelf support');assert.ok(Math.abs(bird.neck.scale.x*bird.neck.scale.y*bird.neck.scale.z-.034*.034*.065)<1e-10,'neck extension preserves its volume');
+   const head=headMesh.localToWorld(headCentre.clone()),bill=bird.bill.getWorldPosition(new THREE.Vector3());peckRows.push({t:bird.state.phase*4,head,bill,headQ:bird.head.quaternion.clone(),eyeLook:bird.state.eyeLook,eyes:bird.eyes.map(eye=>eye.position.clone())});
+   assert.ok(f.room.worldToLocal(bill.clone()).x>=bird.raid.ticket.contactLocal.x-1e-5,'the curved bill never passes through the original package front before transfer');
+   for(const visibleEye of bird.eyes)assert.ok(visibleEye.position.distanceTo(headCentre)<=.058+1e-6,'the actual dark eyes stay on the head surface');
+  }
   for(const solid of triangles){if(!envelope.intersectsBox(solid.bounds))continue;
    for(const mesh of birdMeshes){matrix.multiplyMatrices(inverse,mesh.matrixWorld);box.copy(mesh.geometry.boundingBox).applyMatrix4(matrix).expandByScalar(-.0001);
     assert.ok(!box.intersectsTriangle(solid.triangle),`slot${count-1} ${bird.state.id} frame${i}: actual ${mesh.name} enters ${solid.name} triangle ${JSON.stringify(solid.triangle)} box${JSON.stringify({min:box.min,max:box.max})}`);
@@ -148,10 +168,13 @@ test('every counted sandwich position has a clear actual body, eye and exact pac
    solid.triangle.closestPointToPoint(eye,nearest);assert.ok(eye.distanceTo(nearest)>.025,'the actual first-person eye clears drawn fittings');
   }
  }
- assert.ok(insideFrames>300&&flutterFrames>50&&finished,'the full actual doorway/aisle/chiller/exit is sampled');assert.equal(f.state.sakura.stock.sandwich.shelf,count-1);assert.equal(f.state.sakura.gullThefts.length,1);f.display.dispose();
+ assert.ok(insideFrames>300&&flutterFrames>200&&finished,'the full actual doorway/aisle/chiller/exit is sampled with peck at60Hz');assert.equal(f.state.sakura.stock.sandwich.shelf,count-1);assert.equal(f.state.sakura.gullThefts.length,1);
+ for(const key of ['head','bill']){const checks=peckPrinciples(peckRows,key),rawArcs=rawPeckArcs(peckRows,key);assert.equal(checks.anticipation.result,'pass',`slot${count-1} ${key} anticipation: ${JSON.stringify(checks.anticipation)}`);assert.ok(['pass','n/a'].includes(checks.arcs.result),`slot${count-1} ${key} arcs: ${JSON.stringify(checks.arcs)}`);for(const [stroke,arc]of Object.entries(rawArcs))assert.ok(arc.ratio>=THRESHOLDS.arcBands.comedy[0]&&arc.ratio<=THRESHOLDS.arcBands.comedy[1],`slot${count-1} ${key} full ${stroke} arc ${arc.ratio}, including short visible paths below the audit travel floor`);principleResults.push({slot:count-1,effector:key,anticipation:checks.anticipation,arcs:checks.arcs,rawArcs});}
+ const firstHead=peckRows[0].head,eyeFirst=peckRows.find(row=>row.eyeLook>1e-5),headFirst=peckRows.find(row=>row.head.distanceTo(firstHead)>1e-7);assert.ok(headFirst.t-eyeFirst.t>=6/60-1e-6&&headFirst.t-eyeFirst.t<=10/60+1e-6,'real eyes lead the actual visible head by6–10 game frames');
+ assert.ok(bird.eyes.every(eye=>Math.abs(eye.position.y-.025)<1e-12&&Math.abs(eye.position.z-.095)<1e-12),'non-peck eyes return to their original surface positions');f.display.dispose();
  }
  assert.ok(heldSamples>24*100,'every exact real package is followed through extraction and the aisle');
- t.diagnostic(JSON.stringify({cases:24,sampled,heldSamples,maxNeckReach,minimumDoorOpening:.65,eyeClearance:.025,method:'Actual shell/door triangles against each drawn body-part and exact held body/print/wrapper envelope at20Hz, all real stock-unit positions'}));
+ t.diagnostic(JSON.stringify({cases:24,sampled,heldSamples,maxNeckReach,minimumDoorOpening:.65,eyeClearance:.025,method:'Actual shell/door triangles at20Hz, peck geometry/head/bill at60Hz; unchanged published anticipation/arcs audit for all real stock positions',thresholds:{anticipation:THRESHOLDS.anticipationRatio,depth:THRESHOLDS.anticipationDepthMin,arcs:THRESHOLDS.arcBands.comedy},principleResults}));
 });
 
 test('four actual unopened nest reserves bound repeated theft without extra stock debits or hidden deletion',()=>{

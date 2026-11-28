@@ -1,0 +1,117 @@
+{
+  "url": "https://nj22az.github.io/johansson-town/",
+  "expectedMain": "298b027816502c47033d3c3e076cffa75e36b664",
+  "expectedBoot": "boot-BCHZBtF8.js",
+  "pagesRun": 46120207308,
+  "engine": "Chromium / SwiftShader desktop emulation",
+  "certificateValidation": "Default Chromium TLS verification; not disabled",
+  "physicalDevice": false,
+  "errors": [],
+  "failedRequests": [],
+  "httpFailures": [],
+  "console": [
+    {
+      "type": "warning",
+      "text": "Service Worker registration blocked by Playwright"
+    },
+    {
+      "type": "info",
+      "text": "Johansson Town: WebMCP is not available in this browser. Human controls remain unchanged; window.__JOHANSSON_AGENT_API__ is available to compatible browser-agent bridges."
+    },
+    {
+      "type": "info",
+      "text": "Johansson Town stability checks passed {ok: true, failures: Array(0), colliders: 623, characterCount: 9, streetInteractions: 7}"
+    }
+  ],
+  "steps": [
+    "Exact published runtime entered real gameplay",
+    "Actual Tama and four gull pixel cards captured at the east quay"
+  ],
+  "animals": {
+    "tama": {
+      "state": {
+        "spot": "counter",
+        "route": null,
+        "leg": 0,
+        "along": 0,
+        "mode": "settled",
+        "since": 0.15,
+        "yaw": -1.9477874452256718,
+        "x": 24.4,
+        "z": -39.85,
+        "stride": 0,
+        "pose": {
+          "height": 0.107,
+          "pitch": -0.45,
+          "front": 0.08,
+          "hind": 0.75,
+          "head": 0,
+          "tail": 0.6,
+          "tailCurl": 0.35,
+          "lie": 0
+        },
+        "from": null,
+        "to": "sit",
+        "blend": 1,
+        "tailSwing": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "y": 0.05999999865889549,
+        "minutes": 480.0008333333334,
+        "walkW": 0,
+        "tailPhase": 0.16500000000000004
+      },
+      "position": [
+        24.4,
+        0.05999999865889549,
+        -39.85
+      ],
+      "card": "Tama, drawn"
+    },
+    "gulls": [
+      {
+        "position": [
+          30.999966312508597,
+          8.00159249960171,
+          -38.98250000893229
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      },
+      {
+        "position": [
+          3.964068455969004,
+          8.104365516171216,
+          -29.265514637883783
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      },
+      {
+        "position": [
+          -10.711617921438929,
+          7.790370881610383,
+          -43.440890921131704
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      },
+      {
+        "position": [
+          22.99297330711245,
+          8.31349791793207,
+          -46.716525922946936
+        ],
+        "card": "Harbour gull, drawn",
+        "visible": true
+      }
+    ]
+  },
+  "passed": true
+}

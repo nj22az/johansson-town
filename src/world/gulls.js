@@ -38,7 +38,7 @@ function buildGull(i){
  head.add(mesh(paint(new THREE.SphereGeometry(.058,14,10).translate(0,.01,.06),()=>WHITE),'Gull head'));
  // The bill: yellow, its tip red below and black above, as an umineko's is.
  head.add(mesh(paint(new THREE.ConeGeometry(.014,.07,8).rotateX(Math.PI/2).translate(0,0,.145),v=>v.z>.16?(v.y<0?RED:BLACK):YELLOW),'Gull bill'));
- for(const s of [-1,1]){const eye=mesh(paint(new THREE.SphereGeometry(.009,6,5),()=>BLACK),'Gull eye');eye.position.set(s*.04,.025,.095);head.add(eye);}
+ const eyes=[];for(const s of [-1,1]){const eye=mesh(paint(new THREE.SphereGeometry(.009,6,5),()=>BLACK),'Gull eye');eye.position.set(s*.04,.025,.095);head.add(eye);eyes.push(eye);}
  const eye=new THREE.Object3D();eye.name='Gull observation eye';eye.position.set(0,.025,.105);head.add(eye);
  const bill=new THREE.Object3D();bill.name='Gull food contact';bill.position.set(0,0,.18);head.add(bill);
  // The tail: white, a black band across it.
@@ -61,7 +61,7 @@ function buildGull(i){
   foot.add(mesh(paint(new THREE.BoxGeometry(.045,.012,.06).translate(0,0,.015),()=>YELLOW),'Gull webbed foot'));
   legs.push({side,upper,lower,foot});
  }
- return {root,body,neck,head,eye,bill,wings,legs};
+ return {root,body,neck,head,eyes,eye,bill,wings,legs};
 }
 
 /** The gulls over the harbour. `update(time)` each frame (seconds). */
@@ -69,7 +69,7 @@ export function buildGulls(world){
  const F=GULLS.flap,birds=[],frame=world.group.getObjectByName(GULL_HOME.frame),fallback=new THREE.Object3D();
  fallback.position.fromArray(GULL_HOME.fixtureFrame.position);fallback.rotation.y=GULL_HOME.fixtureFrame.yaw;fallback.updateMatrixWorld(true);
  const homeFrame=frame||fallback;homeFrame.updateWorldMatrix(true,false);const frameOrigin=homeFrame.getWorldPosition(new THREE.Vector3());
- const foodGeometry=new THREE.SphereGeometry(1,10,7).scale(.055,.011,.019),tailGeometry=new THREE.ConeGeometry(.021,.04,3).rotateZ(Math.PI/2).translate(-.064,0,0);
+ const foodGeometry=new THREE.SphereGeometry(1,10,7).scale(.055,.011,.019),tailGeometry=new THREE.ConeGeometry(.021,.04,3).rotateZ(Math.PI/2).scale(1,.5,1).translate(-.064,0,0);
  const fishMaterial=new THREE.MeshStandardMaterial({color:0xba6361,roughness:.75}),fishTailMaterial=new THREE.MeshStandardMaterial({color:0x6b4f68,roughness:.8});
  const makeFish=(name)=>{const fish=new THREE.Group();fish.name=name;fish.userData.dynamicProp=true;fish.userData.gullFood=true;
   fish.add(new THREE.Mesh(foodGeometry,fishMaterial),new THREE.Mesh(tailGeometry,fishTailMaterial));fish.traverse(o=>o.layers.set(0));world.group.add(fish);return fish;};
@@ -81,8 +81,8 @@ export function buildGulls(world){
   shadow.userData.gullId=identity.id;
   const observed={...identity,activity:'Resting at Sakura',phase:'home',position:new THREE.Vector3(),eye:new THREE.Vector3(),forward:new THREE.Vector3(0,0,1),velocity:new THREE.Vector3(),card:drawn.card,home:GULL_HOME.name,heldFish:false,heldSandwich:false,insideShop:false,insideSakura:false};
   const visitor={birdId:identity.id,world:new THREE.Vector3(),local:new THREE.Vector3(),exteriorWorld:new THREE.Vector3(),inside:false,crossing:false,active:false,reserving:false,pickupPocket:null,pickupRadius:0};
-  birds.push({...b,...identity,drawn,life,elapsed:-i*40,launchDelay:i*40,cycle:0,raidTried:-1,raid:null,nestReserve:null,visitor,state:{},observed,shadow,phase:i*1.8,nightRest:false,bank:0,flapEnvelope:0,worldYaw:life.homeYaw,previous:new THREE.Vector3(),seaFish:makeFish(identity.name+' sea catch'),marketFish:makeFish(identity.name+' spare market gurukun')});}
- let previousTime=null,first=true,theftAdapter=null;
+  birds.push({...b,...identity,drawn,life,elapsed:-i*40,launchDelay:i*40,cycle:0,raidTried:-1,raid:null,nestReserve:null,visitor,state:{},observed,shadow,phase:i*1.8,nightRest:false,bank:0,flapEnvelope:0,foodLift:{sea:null,market:null},worldYaw:life.homeYaw,previous:new THREE.Vector3(),seaFish:makeFish(identity.name+' sea catch'),marketFish:makeFish(identity.name+' spare market gurukun')});}
+ let previousTime=null,motionTime=0,first=true,theftAdapter=null;
  const q=new THREE.Quaternion(),tip=new THREE.Vector3();
  function footPose(b,state){
   const flight=state.kind==='flight'||state.kind==='dive',fold=flight?gullEase(state.spread):0,H=GULL_LIFE.bodyHeight;
@@ -117,7 +117,9 @@ export function buildGulls(world){
   }
  }
  function update(time,minutes=null){
-  const dt=previousTime===null?0:THREE.MathUtils.clamp(time-previousTime,0,.1);previousTime=previousTime===null?time:Math.max(previousTime,time);
+  // Title preview and gameplay have separate time origins. A regression starts
+  // a new epoch without advancing this call; the next positive step then moves.
+  const dt=previousTime===null?0:THREE.MathUtils.clamp(time-previousTime,0,.1);previousTime=time;motionTime+=dt;
   const m=Number.isFinite(minutes)?((minutes%1440)+1440)%1440:null,night=m!==null&&(m<360||m>=1140);
   for(const b of birds){
    if(first&&night){b.elapsed=0;b.nightRest=true;}
@@ -136,10 +138,11 @@ export function buildGulls(world){
    const turn=dt?Math.atan2(Math.sin(s.yaw-b.worldYaw),Math.cos(s.yaw-b.worldYaw))/dt:0;b.worldYaw=s.yaw;b.root.getWorldPosition(b.previous);
    const at=s.position.clone();b.root.position.copy(b.root.parent?b.root.parent.worldToLocal(at):at);const yawQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.yaw);b.root.quaternion.copy(b.root.parent?b.root.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(yawQ):yawQ);
    const bank=s.kind==='flight'?THREE.MathUtils.clamp(-turn*.13,-.25,.25)*s.spread:0;b.bank+=(bank-b.bank)*(1-Math.exp(-dt*5));
-   b.body.rotation.set(s.pitch,0,b.bank);b.head.rotation.set(s.headPitch,s.headYaw,0);const reach=s.headReach||0,neckLength=.065+reach/2,neckRadius=.034*Math.sqrt(.065/neckLength);b.head.position.z=.14+reach;b.neck.position.z=.14+reach/2;b.neck.scale.set(neckRadius,neckRadius,neckLength);
+   b.body.rotation.set(s.pitch,0,b.bank);b.head.rotation.set(s.headPitch,s.headYaw,0);const reach=s.headReach||0,side=s.headSide||0,neckDirection=new THREE.Vector3(side,0,.13+reach),neckLength=neckDirection.length()/2,neckRadius=.034*Math.sqrt(.065/neckLength);b.head.position.set(side,.035,.14+reach);b.neck.position.set(side/2,.025,.14+reach/2);b.neck.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),neckDirection.normalize());b.neck.scale.set(neckRadius,neckRadius,neckLength);
+   for(const eye of b.eyes){eye.position.y=.025-.001*(s.eyeLook||0);eye.position.z=.095+.004*(s.eyeLook||0);}
    // Flapping in bursts and gliding between them, eased from one to the other.
-   const c=((time+b.phase*3.1)%F.cycle+F.cycle)%F.cycle,w=smooth(c/F.ease)*(1-smooth((c-F.flapping)/F.ease));
-   const beat=(time+b.phase)*F.hz*Math.PI*2;
+   const c=((motionTime+b.phase*3.1)%F.cycle+F.cycle)%F.cycle,w=smooth(c/F.ease)*(1-smooth((c-F.flapping)/F.ease));
+   const beat=(motionTime+b.phase)*F.hz*Math.PI*2;
    const flying=s.kind==='flight'||s.kind==='dive',gate=s.hoverRamp??gullEase(s.phase/.08)*(1-gullEase((s.phase-.92)/.08)),targetFlap=flying&&s.kind!=='dive'?(s.hover?1:w)*gate:0;
    // A high wait can end at any wingbeat. Ease its actual flight effort into
    // the next action instead of snapping an active wing to a phase's zero.
@@ -148,7 +151,7 @@ export function buildGulls(world){
    // working while the torso holds its height; this is no unsupported shelf perch.
    b.body.position.y=(s.hover?0:flap*.012*Math.sin(beat+Math.PI/2))-s.crouch;b.body.position.z=s.bodyLean||0;
    // A quiet breath does not move planted feet. Landing compression preserves volume.
-   const settle=s.kind==='rest'?Math.sin(Math.PI*Math.min(1,s.phase*s.duration/.65))**2*.025:0,breath=s.id==='home'?Math.sin((time+b.phase)/4.8*Math.PI*2)*.008:0,sy=1-settle+breath;
+   const settle=s.kind==='rest'?Math.sin(Math.PI*Math.min(1,s.phase*s.duration/.65))**2*.025:0,breath=s.id==='home'?Math.sin((motionTime+b.phase)/4.8*Math.PI*2)*.008:0,sy=1-settle+breath;
    b.body.scale.set(1/Math.sqrt(sy),sy,1/Math.sqrt(sy));
    for(const g of b.wings){
     g.inner.rotation.y=g.side*(1-s.spread)*1.12;g.outer.rotation.y=g.side*(1-s.spread)*1.4;
@@ -163,10 +166,14 @@ export function buildGulls(world){
    b.shadow.visible=s.kind==='rest'||s.kind==='walk';const shadowAt=b.observed.position.clone();shadowAt.y-=GULL_LIFE.bodyHeight-.004;b.shadow.position.copy(b.shadow.parent?b.shadow.parent.worldToLocal(shadowAt):shadowAt);
    const food=(object,kind,held)=>{
     object.visible=held||kind==='sea'&&s.id==='sea-catch'&&s.phase<.5||kind==='market'&&['market-flight','market-walk','market-peck'].includes(s.id)&&!held;
-    if(!object.visible)return;
-    if(held){b.bill.getWorldPosition(object.position);b.bill.getWorldQuaternion(object.quaternion);
-     if(s.swallow===kind)object.position.addScaledVector(new THREE.Vector3(0,0,1).applyQuaternion(object.quaternion),-.09*gullEase((s.phase-.12)/.38));
-     object.rotateY(Math.PI/2);}
+    if(!held)b.foodLift[kind]=null;if(!object.visible)return;
+    if(held){b.bill.getWorldPosition(object.position);const billQ=b.bill.getWorldQuaternion(new THREE.Quaternion()),target=billQ.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2));
+     if(s.swallow===kind)object.position.addScaledVector(new THREE.Vector3(0,0,1).applyQuaternion(billQ),-.09*(s.swallowProgress??0));
+     // Keep the actual fish flat at pickup; turn it in the bill only after the
+     // tail has lifted clear of the water/floor. The same object changes grip.
+     const surface=s.foodAt[kind]?.[1]??object.position.y;if(b.foodLift[kind]===null&&object.position.y>=surface+.08)b.foodLift[kind]=0;
+     if(b.foodLift[kind]!==null)b.foodLift[kind]+=dt;
+     object.quaternion.identity().slerp(target,gullEase((b.foodLift[kind]??0)/.6));}
     else{object.position.fromArray(s.foodAt[kind]);object.quaternion.identity();}
    };
    food(b.seaFish,'sea',s.seaFish);food(b.marketFish,'market',s.marketFish);

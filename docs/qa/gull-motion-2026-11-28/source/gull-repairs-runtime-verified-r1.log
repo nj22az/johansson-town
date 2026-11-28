@@ -1,0 +1,14 @@
+✔ tests/gull-nest.test.mjs (165.514046ms)
+✔ tests/look-viewer.test.mjs (1396.617901ms)
+✔ tests/runtime-package.test.mjs (540.194165ms)
+✔ tests/sakura-gull-occupancy.test.mjs (1533.239976ms)
+✔ tests/sakura-light-transitions.test.mjs (1471.542526ms)
+✔ tests/seagull-camera.test.mjs (146.480251ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2889.576476

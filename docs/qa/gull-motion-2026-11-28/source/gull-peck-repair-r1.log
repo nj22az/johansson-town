@@ -1,0 +1,40 @@
+✔ one continuous real bird waits for doors, takes one exact unit and drops it before returning (566.969266ms)
+ℹ {"maxTravel":0.04753583807558127,"maxTurn":0.012271278173873551,"maxWing":0.1378665569207725,"method":"Actual world root quaternion/position and inner/outer wing quaternions at60Hz through the complete shop/drop/return excursion"}
+✔ a real blocked shutter denies entry and admitted visitors wait for safe egress after closure (177.115161ms)
+✔ a lost stock race exits empty with no stuck doorway or duplicate attempt (194.598422ms)
+✔ the powered high wait is bounded, clears continuously and reserves only the actual low pickup (486.661839ms)
+✔ the actual gull follows the persistent shop during room reparenting and waits for an aligned exit (130.563297ms)
+✔ the actual gull performance reaches the real counted sandwich and depletes its saved stock once (434.542097ms)
+✖ every counted sandwich position has clear actual geometry and prepared curved head and bill strokes (4044.606647ms)
+✔ four actual unopened nest reserves bound repeated theft without extra stock debits or hidden deletion (694.623493ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6737.202472
+
+✖ failing tests:
+
+test at tests/gulls-sakura-raid.test.mjs:135:1
+✖ every counted sandwich position has clear actual geometry and prepared curved head and bill strokes (4044.606647ms)
+  AssertionError [ERR_ASSERTION]: slot6 head anticipation: {"result":"fail","why":"counter-movement 56% of the action (30-50%)","effector":"head","from":0.217,"travel":0.081,"action":0.867,"depth":0.0167,"depthShare":0.206,"anticipation":0.483,"ratio":0.558}
+  
+  'fail' !== 'pass'
+  
+      at TestContext.<anonymous> (file:///workspace/nj22az.github.io/johansson-town/tests/gulls-sakura-raid.test.mjs:168:85)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'fail',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

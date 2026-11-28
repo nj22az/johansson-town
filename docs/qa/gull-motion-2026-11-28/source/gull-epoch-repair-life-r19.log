@@ -1,0 +1,18 @@
+✔ the actual Sakura upper roof supports the nest and all four home roosts (3449.555767ms)
+✔ actual gull bodies and observation eyes clear the assembled town, including the market eaves (2630.091855ms)
+ℹ {"samples":31968,"solids":925,"method":"Actual full drawn bird bounding envelope and head eye against town solids every50ms, all4 complete cycles"}
+✔ complete gull routes keep continuous body, heading and wing motion through every life beat (1106.072745ms)
+ℹ {"duration":278.15368263837195,"maxTravel":0.09799991099138305,"maxTurn":0.09190023625850009,"maxWing":0.13786655690601438,"stanceFrames":2013,"swings":1037}
+✔ each catch transfers one real food prop at the actual bill, with no layer duplication or inventory mutation (36.446928ms)
+✔ clock changes finish an airborne route home; observing preserves the actor and camera-neutral API (538.10982ms)
+✔ dawn preserves the four existing identities and staggered departures after a night at home (156.872407ms)
+✔ title-to-game time origin regression holds one frame then advances, without a wing phase pop (21.175709ms)
+✔ the first real gameplay tick can start one gull visit after a high title time (19.166343ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7965.318596

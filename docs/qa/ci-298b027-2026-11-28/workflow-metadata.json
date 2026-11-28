@@ -1,0 +1,460 @@
+{
+  "jobs": {
+    "jobs": [
+      {
+        "id": 140902837279,
+        "name": "iphone-startup",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 46120207295,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install iPhone simulation tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "iPhone WebKit startup, reload, rotation and room entry",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 140902837437,
+        "name": "ferry-exploration (desktop)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 46120207295,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install WebKit exploration tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Real engine-room exploration on fresh iPad and desktop contexts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 140902837495,
+        "name": "guard",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46120207295,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Guard tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 140902837517,
+        "name": "ferry-exploration (ipad-landscape)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 46120207295,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install WebKit exploration tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Real engine-room exploration on fresh iPad and desktop contexts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 140902837579,
+        "name": "ferry-exploration (ipad-portrait)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 46120207295,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install WebKit exploration tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Real engine-room exploration on fresh iPad and desktop contexts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15253980994,
+        "name": "iphone-startup",
+        "size_in_bytes": 10629051,
+        "url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253980994",
+        "archive_download_url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253980994/zip",
+        "expired": false,
+        "created_at": "2026-11-28T07:18:09Z",
+        "expires_at": "2027-02-26T07:13:34Z",
+        "updated_at": "2026-11-28T07:18:09Z",
+        "digest": "sha256:bf13248b657f84dbd642e138d0553f1020775d65bfbb3b5a39aa31b02cdb146c",
+        "workflow_run": {
+          "id": 46120207295,
+          "repository_id": 1448841783,
+          "head_repository_id": 1448841783,
+          "head_branch": "main",
+          "head_sha": "298b027816502c47033d3c3e076cffa75e36b664"
+        }
+      },
+      {
+        "id": 15253871100,
+        "name": "ferry-exploration-ipad-portrait",
+        "size_in_bytes": 7506261,
+        "url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253871100",
+        "archive_download_url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253871100/zip",
+        "expired": false,
+        "created_at": "2026-11-28T07:17:06Z",
+        "expires_at": "2027-02-26T07:13:34Z",
+        "updated_at": "2026-11-28T07:17:06Z",
+        "digest": "sha256:f251ccfd15d0047bb32f675f0f09cce7bf9250f26e74b10d2c7a1af8b824cf06",
+        "workflow_run": {
+          "id": 46120207295,
+          "repository_id": 1448841783,
+          "head_repository_id": 1448841783,
+          "head_branch": "main",
+          "head_sha": "298b027816502c47033d3c3e076cffa75e36b664"
+        }
+      },
+      {
+        "id": 15253811145,
+        "name": "ferry-exploration-ipad-landscape",
+        "size_in_bytes": 8404951,
+        "url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253811145",
+        "archive_download_url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253811145/zip",
+        "expired": false,
+        "created_at": "2026-11-28T07:16:40Z",
+        "expires_at": "2027-02-26T07:13:34Z",
+        "updated_at": "2026-11-28T07:16:40Z",
+        "digest": "sha256:a261f69f3b82aa3da4f8d953eee677f3428870dcd84db90e1308f348571c4cf4",
+        "workflow_run": {
+          "id": 46120207295,
+          "repository_id": 1448841783,
+          "head_repository_id": 1448841783,
+          "head_branch": "main",
+          "head_sha": "298b027816502c47033d3c3e076cffa75e36b664"
+        }
+      },
+      {
+        "id": 15253562052,
+        "name": "ferry-exploration-desktop",
+        "size_in_bytes": 7031834,
+        "url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253562052",
+        "archive_download_url": "https://api.github.com/repos/nj22az/johansson-town/actions/artifacts/15253562052/zip",
+        "expired": false,
+        "created_at": "2026-11-28T07:17:16Z",
+        "expires_at": "2027-02-26T07:13:34Z",
+        "updated_at": "2026-11-28T07:17:16Z",
+        "digest": "sha256:107cf86ed41546e3e58f485363303d5d80bd17c43382cb3f6678ed94fa84e3c9",
+        "workflow_run": {
+          "id": 46120207295,
+          "repository_id": 1448841783,
+          "head_repository_id": 1448841783,
+          "head_branch": "main",
+          "head_sha": "298b027816502c47033d3c3e076cffa75e36b664"
+        }
+      }
+    ]
+  }
+}

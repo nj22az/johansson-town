@@ -107,3 +107,16 @@ test('dawn preserves the four existing identities and staggered departures after
  for(let f=60*25+1;f<=60*65;f++)gulls.update(f/60,420);
  assert.equal(gulls.birds[1].state.id,'island-flight','Nagi follows on a later trip');assert.ok(gulls.birds.slice(2).every(b=>b.state.id==='home'));assert.deepEqual(gulls.birds.map(b=>b.root.uuid),ids,'waking never replaces an actor');
 });
+
+test('title-to-game time origin regression holds one frame then advances, without a wing phase pop',()=>{
+ const gulls=buildGulls({group:new THREE.Group()}),bird=gulls.birds[0];bird.elapsed=bird.life.phases.find(p=>p.id==='island-flight').from+10;gulls.update(40,720);
+ const elapsed=bird.elapsed,position=bird.root.position.clone(),wings=bird.wings.flatMap(w=>[w.inner.quaternion.clone(),w.outer.quaternion.clone()]);
+ gulls.update(0,720);assert.equal(bird.elapsed,elapsed,'the regression call does not advance the route');assert.ok(bird.root.position.distanceTo(position)<1e-10);bird.wings.flatMap(w=>[w.inner,w.outer]).forEach((w,i)=>assert.ok(w.quaternion.angleTo(wings[i])<1e-7,'animation phase stays continuous across clock origins'));
+ gulls.update(1/60,720);assert.ok(Math.abs(bird.elapsed-elapsed-1/60)<1e-10,'the first positive gameplay tick resumes immediately');const next=bird.elapsed;gulls.update(1/60,720);assert.equal(bird.elapsed,next,'same timestamp still cannot advance');
+ gulls.update(-10,720);assert.equal(bird.elapsed,next,'another lower epoch starts without advancing');gulls.update(-10+1/60,720);assert.ok(Math.abs(bird.elapsed-next-1/60)<1e-10);
+});
+
+test('the first real gameplay tick can start one gull visit after a high title time',()=>{
+ const gulls=buildGulls({group:new THREE.Group()}),bird=gulls.birds[0];gulls.update(45,720);gulls.update(0,720);let attempts=0;gulls.setSakuraTheftAdapter({beginRaid(){attempts++;return null;}});bird.elapsed=bird.life.phases.find(p=>p.id==='street-walk').to-.001;
+ gulls.update(1/60,720);assert.equal(attempts,1,'the actual positive tick crosses the authored trigger once');gulls.update(1/60,720);assert.equal(attempts,1,'a repeated render cannot retry the claim');
+});

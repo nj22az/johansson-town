@@ -1,0 +1,14 @@
+✔ tests/gull-theft.test.mjs (656.250427ms)
+✔ tests/gulls-food-motion.test.mjs (1465.951089ms)
+✔ tests/gulls-life.test.mjs (9260.872318ms)
+✔ tests/gulls-sakura-raid.test.mjs (16128.447947ms)
+✔ tests/gulls.test.mjs (1117.023838ms)
+✔ tests/sakura-gull-occupancy.test.mjs (1275.119203ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29915.728188

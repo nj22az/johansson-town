@@ -1,0 +1,19 @@
+{
+  "file": "assets/models/ferry-engine-room/minato-engine-room-h1-f2.glb",
+  "bytes": 3745628,
+  "sha256": "2e36d9e9e2e29b826d6c162218356c783ab8965ff9c5e107d28be0f410867b1b",
+  "primitiveCounts": [
+    {
+      "mesh": "Cube.883",
+      "triangles": 35456
+    },
+    {
+      "mesh": "Cube.883",
+      "triangles": 49408
+    }
+  ],
+  "totalTriangles": 84864,
+  "published298b027ByteIdentical": true,
+  "currentHead": "1f8634111718319ff77ade77bae92d976e558a8e",
+  "currentExactAssertionBlame": "ef04a77 (Nils Johansson 2026-11-28 01:35:20 +0000 34)   assert.equal(asset.loaded,true);assert.equal(asset.error,null);assert.equal(asset.meshes,2);assert.equal(asset.groupMeshes,2);assert.equal(asset.triangles,84864);assert.equal(asset.gpuError,0);step('ferry Blender asset and interior rendering',{profile,...asset});"
+}

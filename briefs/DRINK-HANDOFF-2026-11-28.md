@@ -252,3 +252,84 @@ numeric arrays before analysis so the remaining source/key/pocket/contact contri
 comparator is byte-for-byte preserved. Any needed authored key change must go through `tools/blender/drink-can.py`;
 no generated keys have been edited by hand. Final all-body compatibility, official ratchet and actual motion review
 remain required before publication.
+
+The subsequent live-source contact-owner repair uses the existing widened lip approach (`on * w`) for the terminal
+rim solve. The main wrist path already owns the near-mouth body/socket guide; applying that guide again had distorted
+Vy's opened-can counter-movement before the lip approach began. Frozen review-4 passes the permanent **11/11** handoff
+suite and removes that addition: Vy's anticipation/action ratio is **0.474**, below the unchanged 0.5 limit. The actual
+caller row is now **three additions / fourteen removals** against the same 1,009-tuple baseline. The remaining additions
+are Vy's sealed-can arc and Johansson's ease on both can gestures. All fifteen records are retained; the 189 source,
+test and baseline hashes plus four external inputs stayed unchanged across the strict run and audit. This is
+pre-integration evidence; the later `1f86341` integration preserved these motion sources but is not itself covered by
+that run. No publication or baseline promotion has occurred.
+
+Archived-only measurements isolate the remaining runtime causes without changing the product or generated motion.
+Removing the terminal lip pass's auxiliary three-millimetre pole bias preserves **all 1,140** strict contact samples
+(1,044 lip, 96 ring) and all **24** full-ownership pairs. It reduces Johansson's raw-6.65 velocity step from about
+**0.70** to **0.196 rad/s**, but its retained row is still blocked at **three additions / fifteen removals**. That
+no-bias variant has not been promoted. Its other status changes do not, by themselves, prove a smaller physical error.
+
+The sealed and opened Johansson residuals coincide at raw clip **8.55 s**. A read-only comparison of identical native
+and retained final quaternion windows measures native hand velocity-vector change **0.289799 rad/s**, versus the
+no-bias final **0.536478 / 0.536446 rad/s**. A single targeted archived stage capture reproduces both complete saved
+recording hashes exactly, with stable source bytes and 1,548 events. At 8.55, the main arm fit gives **0.303055 rad/s**;
+wrist shaping leaves it unchanged. In the terminal pass, restoring the owned world-hand orientation after the first
+reach raises the local wrist change to **0.515028** before twist; its first and final twist decompositions then raise
+it to **0.531908** and **0.536478**. The actual world-hand orientation is preserved. The initial rim residual is
+**8.663 mm**, causing **7.527 mm** wrist travel. Both pole trackers remain at zero angle, full ease and zero velocity,
+so neither a discrete pole choice nor wrist softening explains this event. The native curve has a directional turn,
+but this local evidence does not establish a native audit failure.
+
+The next approved experiment is archive-only: during a partial terminal contact, transport the measured main-arm
+elbow plane by the shortest rotation from its old shoulder-to-wrist line to the corrected line, and evaluate contact
+trials from one captured source pose. This geometric proposal is not yet measured or accepted. It must preserve actual
+rim/world-hand constraints, anatomical limits, contact-boundary continuity and all twenty-four independent ownership
+pairs before any product change. The original full-contact path, native keys, official audit and baseline remain
+unchanged. The exact stage evidence is under
+`output/drink-audit-caller-comparison/review-3/pole-stage-trace-lip-owner-2/late-rim-no-bias/`; the native/final comparison
+is `/tmp/native-can-q-window-8.55-comparison.json`.
+
+Vy's left pocket remains separate. The world wrist goal's arc ratio is **0.495123** before clothing-contact adaptation;
+the current late pocket offset raises it to **0.614878**, and the final actual hand ratio is **0.623071**. A two-anchor
+similarity prototype reduces the guided world ratio to **0.531117**, which still fails and is not accepted. No pocket,
+body, garment, threshold or generated key has been moved to conceal that result.
+
+That partial-plane experiment is now **rejected**. It retains all 1,140 contacts, twenty-four ownership pairs and the
+whole-case motion/anatomy bounds, but does not repair the measured ease. At 8.55 the velocity-vector change worsens
+from **0.536478** to **0.540778 rad/s**. Its hard partial/full-contact branch also adds a real join at raw **4.6 s**:
+the preceding partial-contact pose is **0.002890 rad** from the control, then the exact-full frame returns to it. The
+before-lip positional residual does not vanish there (**6.269 mm** before, **6.464 mm** at full contact). Final wrist
+speed becomes **0.406659 → 0.567372 → 0.148819 rad/s**, versus the control's **0.411565 → 0.411557 → 0.148819**.
+This is a physical rejoin, not just changed audit segmentation. The variant combines pole transport, resetting each
+trial's base pose and restoring world orientation during point-refinement calls, so the next diagnostic separates those
+three effects using saved/frozen states. It is not a product change, accepted repair, new bake or baseline update.
+
+Two independent physical-vector checks subsequently establish the current terminal pass's squared contact easing.
+This algebra alone does not prove a motion bug. At raw 8.55, mouth ownership and all keyed level weights are exactly one,
+while the existing lip approach weight
+is **0.868796438**. Write the actual physical lip as `L` and the authored rim offset as `O`: the main path already puts
+the actual rim at `L + O`; the terminal target is `L + (1 - on) * O`, then its own `on` blend produces
+`L + (1 - on * on) * O`. The extra approach weighting leaves **2.444949 mm** rather than the single approach's
+**1.308304 mm**, a difference of **1.13665 mm**. These geometric values are established from actual saved source/target vectors, not inferred
+from cue names. At full contact both formulas coincide and reach the lip.
+
+The independent saved-data recovery uses 345 exact-full-contact targets to calibrate one invariant head-local lip
+offset, with maximum **17.64 nm** residual and unchanged geometry hashes. A separate read builds only three static
+archived states, reproduces their measured arm/world quaternions, rim and head before reading the original private
+physical helpers, and passes every reconstruction control within **3.4e-10**. It invokes no animator update or audit
+replay. Frozen inputs, raw/evaluated modules and vectors are retained under `physical-vector-read/` beside the stage
+evidence; the independent proof is `/tmp/can-terminal-target-algebra.json`. The subsequent single-target archived
+experiment removes only the terminal authored offset, retaining `on * w`, the true physical lip and the existing solver,
+pole behavior and native keys. It starts from the validated production lip-owner control, not the rejected transport
+or the separate no-bias diagnostic.
+
+That single-target experiment is also **rejected**. All 1,140 contacts, twenty-four ownership pairs and broad motion/
+anatomy limits pass, but Johansson's actual raw-8.55 velocity-vector change worsens from **0.541346** to
+**0.637121 rad/s** (opened: **0.541301 → 0.637089**), with speed **0.64099 → 0.77399 rad/s**. A disappearing audit
+start-edge classification therefore does not establish a physical improvement. The row remains at three additions
+and loses one removal: with the unchanged generic cases, **three additions / thirteen removals**. Vy sealed also exposes
+a late hand end-edge and vector-step failure through changed stroke segmentation. At raw 9.033/9.05, contact is zero
+and the candidate/control poses and velocity changes are exactly identical; the earlier candidate movement joins the
+old six-frame short run to a longer significant run. The same late values become subject to the significant-stroke
+rules, and remain failures. No product correction is accepted from algebra alone. Further runtime solver variants are
+paused in favour of read-only diagnosis of the official generator's hold/release curves and left-pocket arc.
