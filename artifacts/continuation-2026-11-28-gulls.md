@@ -984,3 +984,48 @@ turn_contract_review are reviewing the time-indexed resume/rest, full-owner retu
 ownership and explicit static-support scope. Parent spotted cumulative floating elapsed can add an endpoint tick;
 an unapplied integer tick amendment is being prepared separately. No physical run authorized, no product promotion,
 no anatomy/visual/all-body acceptance. All original failures remain retained. All GPU jobs remain closed.
+
+### 12:43 UTC · first physical04 run fails before a walking frame; can release source isolated
+
+The accepted integer turn/rest tick correction and passive pre-guard/throwing-update snapshot are frozen separately
+at `turn-source-review-04/manifest.json` under the external ferry workspace; frozen03 is untouched. Root and independent
+reviewer checked all236 live/archive hashes, exact3clock hunks, pure cached support/native readers, and all54 original /
+62 revision03 assertion calls. Runner8786fe9efa13cf0f9cc0cbfca5e2bea69ba89f83f0520c401036a7f29e7e3dff, graph
+6449f4dfb7a44fdc51ebc113913f6f1c627463841795aac8b0c79a3b8575d1aa, helper97b9236e…e179. Static review is
+`PHYSICAL-AMENDMENT-V04-STATIC-REVIEW.md`. Root ran ONE exact `run-physical-shore-v04.py`, session28850 CLOSED exit1 in
+2.325s;242 before/after inputs unchanged. Results `physical-shore-v04-run-01/{integrity.json,physical-prefix.log}` and
+console `physical-shore-v04-console.log`. It fails BEFORE ANY WALKING FRAME in prepareSurface: original body-derived
+route cap assertion sees plan===null. Failure snapshot is correctly null; no turn, supported return or contact proof ran.
+
+No retry, guard relaxation or product change. The fixed-v02 planner now places a neutral rigid shoe while retaining
+the old animated-sole-derived hip profile/40degree preferred posture. The earlier native conformance used the old
+stopped/rolling planner and did not validate new fixed-plan feasibility. Constructors/gait constants remain unchanged.
+Exact flat/slope quadratic or shared-stride rejection is not captured yet. Parent is preparing one small old-rolling /
+new-fixed pure-planner diagnostic with actual Thuan/ramp inputs before any proposed posture or geometry change.
+Cancellation's deferred-completion continuation gap remains separately queued; no cancellation acceptance claim.
+
+Actual neutral opened-can trace offline analysis now identifies the late physical source. At raw8.55 local handR
+vector angular-velocity-step is .289799 authored→.303024 main→.516318 at FIRST terminal world-orientation restoration
+→.539347 first twist→.541325 final. Terminal keeps hand-in-chest orientation within1.053e-9rad; Rarm after terminal,
+animator and real actor are exactly equal, with no actual fitter during the43-frame release. Deleting restoration would
+change the can's authored orientation. Target reconstruction respects manual prop.matrix and matches cached chest to
+3.47e-18; final rim/wrist satisfy existing weighted target within1.5e-7mm. Body/socket adaptation on Johansson is0.
+Existing terminal correction3.134→7.527mm between8.533/8.55 follows changing target/error, not contact derivative:
+Δerror contribution .19785m/s versus .01144m/s opposing Δcontact. These vector norms are not additive budgets.
+
+Original CANKEYS8.57→8.62 (realized8.5667→8.6333) move side−.008k→−.055k, away.006k→.03k and tilt88→74degrees while
+the widened owner is still strong. Physical native departure3.767→9.972→16.203mm at8.533/8.55/8.5667 requires sharper
+local wrist counter-rotation. The late arm is nonsingular (25–45mm slack,39–52degree bend). A minimal explicit authored
+CAN-release proposal is authorized as source-only, preserving head/body/FK/cues/full contacts; no bake/runtime variant
+yet. Composite madeRimOff/contact mapping is being reconciled before source retiming; no contact algebra change.
+
+Independent early saved-data analysis also finds interpolation mismatch: pathAt linearly interpolates wrist reach,
+poseAt SLERPs native joints. At.816667 desired chest-relative midpoint chord error .000825944mm versus native FK
+.377483580mm (.783333:.000582033/.240867933mm), corresponding to small-knot/larger-midpoint reach corrections. This is
+separate archived corrected-caller evidence, not another genuine actor take. No replacement interpolant/bias guard is
+accepted. Independent report `/tmp/can-production-actor-local-stage-review-r1/REVIEW.md`; actual target rows under
+`/tmp/can-production-actor-causal-r1/offline-causal/target-geometry.json`.
+
+Tama source-only preparation `/tmp/tama-sitting-source-proposal.md` identifies a rigid198mm rear capsule that merely
+rotates/shrinks; a real folded sit needs a rear joint/paw chain and supported entry/exit, not more whole-leg rotation.
+No Tama edit/render or new creature began. Original queue, source945/DRf and publication hold remain unchanged.
