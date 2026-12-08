@@ -39,18 +39,19 @@ function haloTexture(){
  * @param {THREE.Object3D} parent
  * @param {{x:number,y:number,z:number,radius?:number}[]} spots ground points, world units of `parent`
  * @param {{color?:number,strength?:number}} [options]
+ * update(glow, boost): glow 0..1 by the clock; boost multiplies the pool's strength (1.5 on a wet street).
  */
-export function createLightPools(parent,spots,{color=0xffc68a,strength=.5}={}){
+export function createLightPools(parent,spots,{color=0xffc68a,strength=.5,name='Lamp light pool'}={}){
  const material=new THREE.MeshBasicMaterial({map:poolTexture(),color,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false});
- const group=new THREE.Group();group.name='Lamp light pools';
+ const group=new THREE.Group();group.name=name+'s';
  for(const spot of spots){
   const pool=new THREE.Mesh(new THREE.CircleGeometry(spot.radius??2.4,32),material);
-  pool.rotation.x=-Math.PI/2;pool.position.set(spot.x,spot.y+.06,spot.z);pool.renderOrder=3;pool.name='Lamp light pool';
+  pool.rotation.x=-Math.PI/2;pool.position.set(spot.x,spot.y+.06,spot.z);pool.renderOrder=3;pool.name=name;
   pool.userData.lightPool=true;pool.raycast=()=>{};pool.userData.dynamicProp=true;pool.castShadow=pool.receiveShadow=false;
   group.add(pool);
  }
  group.visible=false;parent.add(group);
- return {group,material,update(glow){const g=Math.max(0,Math.min(1,glow||0));material.opacity=g*strength;group.visible=g>.02;}};
+ return {group,material,update(glow,boost=1){const g=Math.max(0,Math.min(1,glow||0));material.opacity=Math.min(1,g*strength*boost);group.visible=g>.02;}};
 }
 
 /**
@@ -80,5 +81,6 @@ export function createLampHalos(parent,heads,{color=0xffc48a,strength=.8}={}){
 export function createLampGlow(parent,lamps,{pool={},halo={}}={}){
  const pools=createLightPools(parent,lamps.map(l=>({...l.ground,radius:l.radius})),pool);
  const halos=createLampHalos(parent,lamps.map(l=>({...l.head,size:l.size})),halo);
- return {pools,halos,update(glow){pools.update(glow);halos.update(glow);}};
+ // `boost` brightens the pools on wet ground (wet-ground.js), where the light on the street is what reads.
+ return {pools,halos,update(glow,boost=1){pools.update(glow,boost);halos.update(glow);}};
 }

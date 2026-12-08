@@ -12,6 +12,7 @@ import {GROUND_CLASSES,GROUND_EDGE} from './ground-standard.js';
 import {partitionPlan,layerTop,laidAt} from './ground-plan.js';
 import {paintedAsphalt,paintedConcrete,paintedPaving,paintedGrit,paintedTurf} from '../render/toy-surfaces.js';
 import {applyWorldUV} from '../render/world-uv.js';
+import {createWetGround} from './wet-ground.js';
 
 /** How a class is finished: its painted picture (near-neutral, so the rulebook's colour sets the tone) and its scale. */
 const FINISH={
@@ -103,7 +104,7 @@ function box(list,[x0,y0,z0],[x1,y1,z1],colour){slab(list,x0,x1,z0,z1,()=>y1,y0,
 
 /**
  * The ground of one or more plans, laid as one mesh per class and per edge.
- * @returns {{group:THREE.Group,meshes:Map<string,THREE.Mesh>,setRain:(wet:boolean)=>void}}
+ * @returns {{group:THREE.Group,meshes:Map<string,THREE.Mesh>,wetGround:object,setRain:(wet:boolean)=>void}}
  */
 export function buildGround(parent,plans,{shadows=false,name='Ground'}={}){
  const group=new THREE.Group();group.name=name;parent.add(group);
@@ -151,5 +152,8 @@ export function buildGround(parent,plans,{shadows=false,name='Ground'}={}){
   mesh.name=name+' paint';mesh.renderOrder=1;mesh.receiveShadow=true;mesh.userData.walkSurface=false;mesh.userData.groundMarking=true;
   group.add(mesh);meshes.set('paint',mesh);
  }
- return {group,meshes,setRain(wet){for(const id of ['road','lane','quay','pavers','concrete']){const m=materials.get(id);if(m)m.roughness=wet?.32:FINISH[id].roughness;}}};
+ // The wet sheet over the paved classes (wet-ground.js), laid on the first rain.
+ const PAVED=['road','lane','quay','pavers','concrete'];
+ const wetGround=createWetGround(group,PAVED.map(id=>meshes.get(id)).filter(Boolean),{name:name+' when wet'});
+ return {group,meshes,wetGround,setRain(wet){for(const id of PAVED){const m=materials.get(id);if(m)m.roughness=wet?.32:FINISH[id].roughness;}wetGround.setWet(!!wet);}};
 }

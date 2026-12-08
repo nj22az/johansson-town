@@ -33,7 +33,8 @@ import {buildStaffBench} from './staff-bench.js';
 import {batchStaticProps} from '../render/static-props.js';
 import {WORLD_CAST} from '../people/residents.js';
 import {izakayaOpen} from '../people/social.js';
-import {OUTER_PIER,QUAY_SOUTH,groundHeight} from './layout.js?snappy=1';
+import {OUTER_PIER,QUAY_SOUTH,groundHeight,activeRoutes} from './layout.js?snappy=1';
+import {buildWayfindingPosts} from './wayfinding-posts.js';
 import {MINATO_BERTH,CARGO_BERTH} from './minato-berth.js';
 import {buildStreetFurniture} from './street-furniture.js';
 import {ishiganto,stopMarking,roadSign,edgeLines} from './road-standards.js';
@@ -66,7 +67,8 @@ import {buildOkinawaQuarters} from './okinawa/quarters.js';
 import {buildHalloween} from './halloween.js';
 import {createFerryRun} from './ferry.js';
 import {windowGlow,lanternGlow,poolGlow} from '../render/dusk.js';
-import {createLampGlow} from './light-pools.js';
+import {createLampGlow,createLightPools} from './light-pools.js';
+import {setWetSky} from './wet-ground.js';
 import {setWindowLight} from '../render/window-interior.js';
 import {isOceanMaterial,tickOcean} from './ocean.js';
 
@@ -392,10 +394,21 @@ export function createTown(options){
    // its head, on the lamps' own clock. Decals and sprites, no lights (light-pools.js).
    const poleLamps=[];world.group.traverse(o=>{for(const p of o.userData.powerNetwork?.nodes||[])if(p.lamp)poleLamps.push({head:p.lamp,ground:{x:p.lamp.x,y:p.y||0,z:p.lamp.z},radius:3,size:1.6});});
    world.lampPools=createLampGlow(world.group,poleLamps,{pool:{strength:.65}});
-   (world.hourly??=[]).push(minutes=>{const glow=windowGlow(minutes);setWindowLight(glow,minutes);for(const m of glass)m.emissiveIntensity=glow*.75;for(const m of lamps)m.emissiveIntensity=.1+glow*1.6;world.lampPools.update(poolGlow(minutes));});}
+   // Warm light on the step of every shop that is open after dark (the driving-towns skill: "pool light on the shop
+   // threshold"): one pool at each business's door, on while it is open and the lamps are lit, brighter on a wet street.
+   // (Not the office or the warehouse: isOpen keeps them open round the clock, but nobody is at their door at night.)
+   // Each pool belongs to its business (placeId), like the rest of what the business puts on its lot.
+   world.doorPools=(options.sites||[]).filter(site=>Array.isArray(site.door)&&!['office','warehouse'].includes(site.id)).map(site=>{const [x,,z]=site.door;
+    const own=new THREE.Group();own.name='Doorway light: '+site.id;own.userData.placeId=site.id;world.group.add(own);
+    return {site,pools:createLightPools(own,[{x,y:groundHeight(x,z),z,radius:1.9}],{color:0xffd59c,strength:.5,name:'Doorway light pool'})};});
+   // Signposts where nothing in sight named the way at a fork (wayfinding-posts.js; tools/wayfinding-audit.mjs).
+   world.signposts=buildWayfindingPosts(world.group,{routes:activeRoutes(),sites:options.sites||[],landmarks:world.landmarks||[],colliders:world.colliders,heightAt:groundHeight});
+   const WET_BOOST=1.5;
+   (world.hourly??=[]).push(minutes=>{const glow=windowGlow(minutes),pool=poolGlow(minutes),boost=world.wet?WET_BOOST:1;setWindowLight(glow,minutes);setWetSky(glow);for(const m of glass)m.emissiveIntensity=glow*.75;for(const m of lamps)m.emissiveIntensity=.1+glow*1.6;world.lampPools.update(pool,boost);
+    for(const d of world.doorPools)d.pools.update(isOpen(d.site,minutes)?pool:0,boost);});}
   world.isOpen=isOpen;world.updateHours=minutes=>{for(const fn of world.hourly||[])fn(minutes);for(const {mesh,id} of districts.shutters){const open=isOpen(options.sites.find(s=>s.id===id),minutes);mesh.position.y=1.3;mesh.visible=false;mesh.userData.closed=!open;}const glow=windowGlow(minutes);for(const m of districts.windows)m.material.emissiveIntensity=.02+glow*.78;};
   const setBridgeRain=world.setRain.bind(world);
-  world.setRain=value=>{setBridgeRain(value);world.policeStation?.dressing?.setRain(value);if(world.ferry?.ferry)world.ferry.ferry.userData.bridgeRain=!!value;};
+  world.setRain=value=>{world.wet=!!value;setBridgeRain(value);world.quarterGround?.setRain(value);world.policeStation?.dressing?.setRain(value);if(world.ferry?.ferry)world.ferry.ferry.userData.bridgeRain=!!value;};
   let normalTick=-1;
   const staticProps=batchStaticProps(world.group);
   world.beats=createLivingProps(world,factory);

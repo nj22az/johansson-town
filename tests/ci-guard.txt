@@ -256,3 +256,6 @@ gulls.test.mjs
 # A Look holds the thing itself up big: the meshes at the prompt and the rest of their group, not the room (about 1 s).
 look-viewer.test.mjs
 window-evenings.test.mjs
+wet-streets.test.mjs
+wayfinding.test.mjs
+ride-through.test.mjs
