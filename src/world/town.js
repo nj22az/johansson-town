@@ -392,7 +392,7 @@ export function createTown(options){
    // its head, on the lamps' own clock. Decals and sprites, no lights (light-pools.js).
    const poleLamps=[];world.group.traverse(o=>{for(const p of o.userData.powerNetwork?.nodes||[])if(p.lamp)poleLamps.push({head:p.lamp,ground:{x:p.lamp.x,y:p.y||0,z:p.lamp.z},radius:3,size:1.6});});
    world.lampPools=createLampGlow(world.group,poleLamps,{pool:{strength:.65}});
-   (world.hourly??=[]).push(minutes=>{const glow=windowGlow(minutes);setWindowLight(glow);for(const m of glass)m.emissiveIntensity=glow*.75;for(const m of lamps)m.emissiveIntensity=.1+glow*1.6;world.lampPools.update(poolGlow(minutes));});}
+   (world.hourly??=[]).push(minutes=>{const glow=windowGlow(minutes);setWindowLight(glow,minutes);for(const m of glass)m.emissiveIntensity=glow*.75;for(const m of lamps)m.emissiveIntensity=.1+glow*1.6;world.lampPools.update(poolGlow(minutes));});}
   world.isOpen=isOpen;world.updateHours=minutes=>{for(const fn of world.hourly||[])fn(minutes);for(const {mesh,id} of districts.shutters){const open=isOpen(options.sites.find(s=>s.id===id),minutes);mesh.position.y=1.3;mesh.visible=false;mesh.userData.closed=!open;}const glow=windowGlow(minutes);for(const m of districts.windows)m.material.emissiveIntensity=.02+glow*.78;};
   const setBridgeRain=world.setRain.bind(world);
   world.setRain=value=>{setBridgeRain(value);world.policeStation?.dressing?.setRain(value);if(world.ferry?.ferry)world.ferry.ferry.userData.bridgeRain=!!value;};

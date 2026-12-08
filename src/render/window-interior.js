@@ -21,7 +21,33 @@ import * as THREE from '../../vendor/three.module.js';
  */
 export const WINDOW_ROOM=Object.freeze({depth:3,storey:2.8,sill:.95});
 
-const shared={glow:{value:0},daylight:{value:1},sky:{value:new THREE.Color(0xbcd4dc)}};
+const shared={glow:{value:0},daylight:{value:1},sky:{value:new THREE.Color(0xbcd4dc)},hour:{value:-1}};
+
+/**
+ * When the town's other windows (the ones no home table owns) put their lights on and off.
+ *
+ * They used to light all at once with the dusk glow and stay lit until morning, so the town
+ * switched on like one sign. Now each pane keeps its own evening: on somewhere between a
+ * quarter past five and half past seven, off between half past nine and one, a tenth of
+ * them up all night, and a quarter of the households up before dawn. The pane's own hash
+ * picks its times, so a window keeps its habits night after night, and across a street the
+ * lit ones vary, which keeps roofs and the skyline readable (the driving-towns skill:
+ * "vary which windows are lit"). Hours are the town clock's, 0..24.
+ */
+export const WINDOW_EVENING=Object.freeze({on:Object.freeze([17.25,19.5]),off:Object.freeze([21.5,25]),owl:.1,early:.25,wake:Object.freeze([4.5,6.25]),dawn:7});
+const E=WINDOW_EVENING,f=v=>Number(v).toFixed(3);
+/**
+ * Whether a pane with hash seeds `a` and `b` (0..1) has its light on at `hour` (0..24). The
+ * window shader runs the same sum; tests read it here.
+ */
+export function paneLitAt(hour,a,b){
+ const hs=hour<12?hour+24:hour;
+ const on=E.on[0]+a*(E.on[1]-E.on[0]);
+ const off=b<E.owl?24+E.dawn:E.off[0]+(b-E.owl)/(1-E.owl)*(E.off[1]-E.off[0]);
+ if(hs>=on&&hs<off)return true;
+ const early=((a*9.1)%1)<E.early,wake=E.wake[0]+((b*7.3)%1)*(E.wake[1]-E.wake[0]);
+ return early&&hour>=wake&&hour<E.dawn;
+}
 /**
  * Homes whose lights follow the people in them (world/home-lights.js). Each is a box in
  * world space and a level: 1 somebody is in and up, 0 nobody (or asleep), between for a
@@ -43,8 +69,10 @@ export function homeLightLevel(slot){return homeA[slot]?.w;}
 export function clearHomeLights(){for(const v of homeA)v.set(0,0,0,-1);}
 const materials=new Set();
 
-/** Sets every window material's light: `glow` 0 by day to 1 at night (town-clock windowGlow). */
-export function setWindowLight(glow){
+/** Sets every window material's light: `glow` 0 by day to 1 at night (town-clock windowGlow), and the town minute
+ * each pane's own evening is read against (WINDOW_EVENING); without one, every occupied pane is lit all night. */
+export function setWindowLight(glow,minutes){
+ shared.hour.value=Number.isFinite(minutes)?(((minutes%1440)+1440)%1440)/60:-1;
  const g=Math.max(0,Math.min(1,glow||0));
  shared.glow.value=g;shared.daylight.value=1-g*.85;
  shared.sky.value.setRGB(.74-g*.6,.83-g*.62,.86-g*.55,THREE.SRGBColorSpace);
@@ -56,7 +84,7 @@ export function windowInteriorMaterial({name='window interior'}={}){
  material.name=name;
  material.userData.windowInterior=true;
  material.onBeforeCompile=shader=>{
-  shader.uniforms.uGlow=shared.glow;shader.uniforms.uDaylight=shared.daylight;shader.uniforms.uSky=shared.sky;shader.uniforms.uHomeA=shared.homeA;shader.uniforms.uHomeB=shared.homeB;
+  shader.uniforms.uGlow=shared.glow;shader.uniforms.uHour=shared.hour;shader.uniforms.uDaylight=shared.daylight;shader.uniforms.uSky=shared.sky;shader.uniforms.uHomeA=shared.homeA;shader.uniforms.uHomeB=shared.homeB;
   shader.vertexShader=shader.vertexShader
    .replace('#include <common>',`#include <common>
 attribute vec3 winMin;
@@ -78,6 +106,17 @@ vWinMax=(modelMatrix*vec4(winMax,1.0)).xyz;`);
   shader.fragmentShader=shader.fragmentShader
    .replace('#include <common>',`#include <common>
 uniform float uGlow;
+uniform float uHour;
+// The pane's own evening (WINDOW_EVENING, paneLitAt): -1 for the hour means no clock, so lit all night.
+float paneLit(float a,float b){
+ if(uHour<0.)return 1.;
+ float hs=uHour<12.?uHour+24.:uHour;
+ float on=${f(E.on[0])}+a*${f(E.on[1]-E.on[0])};
+ float off=b<${f(E.owl)}?${f(24+E.dawn)}:${f(E.off[0])}+(b-${f(E.owl)})/${f(1-E.owl)}*${f(E.off[1]-E.off[0])};
+ if(hs>=on&&hs<off)return 1.;
+ float wake=${f(E.wake[0])}+fract(b*7.3)*${f(E.wake[1]-E.wake[0])};
+ return (fract(a*9.1)<${f(E.early)}&&uHour>=wake&&uHour<${f(E.dawn)})?1.:0.;
+}
 uniform float uDaylight;
 uniform vec3 uSky;
 uniform vec4 uHomeA[${HOME_LIGHT_SLOTS}];
@@ -110,7 +149,7 @@ vec3 windowRoom(){
  // either side of them, so the cell is offset well away from any boundary.
  vec3 cell=floor(centre*3.1+.437);
  float seed=wHash(cell+.5);
- float seed2=wHash(cell.zxy+7.1),seed3=wHash(cell.yzx+3.7);
+ float seed2=wHash(cell.zxy+7.1),seed3=wHash(cell.yzx+3.7),seed4=wHash(cell.yxz+11.3),seed5=wHash(cell.zyx+5.9);
  // The room: a little wider than its window, floor below the sill, a storey high.
  float margin=clamp(width*.35,.35,1.1),rA=tLo-margin,rB=tHi+margin;
  float floorY=lo.y-clamp(lo.y-floor(lo.y/${WINDOW_ROOM.storey.toFixed(2)})*${WINDOW_ROOM.storey.toFixed(2)},0.,${WINDOW_ROOM.sill.toFixed(2)});
@@ -120,7 +159,7 @@ vec3 windowRoom(){
  float gu=clamp((pt-tLo)/max(width,.01),0.,1.),gv=clamp((vIWorld.y-lo.y)/max(size.y,.01),0.,1.);
  float inward=-out_*va;
  // Daylight inside is dimmer than out; at night most rooms have the light on.
- float lit=homeLit(centre,step(.22,seed3));
+ float lit=homeLit(centre,step(.22,seed3)*paneLit(seed4,seed5));
  float night=uGlow;
  vec3 lamp=mix(vec3(1.),wLin(vec3(1.,.82,.58))*1.25,night)*lit;
  float level=mix(.62*uDaylight+.08,0.,night)+night*1.0;
@@ -186,7 +225,7 @@ vec3 windowRoom(){
 }`)
    .replace('vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor = vec4( windowRoom(), opacity );');
  };
- material.customProgramCacheKey=()=>'window-interior-2';
+ material.customProgramCacheKey=()=>'window-interior-3';
  materials.add(material);
  return material;
 }
