@@ -35,8 +35,8 @@
     "file": "ferry-ship-DRFqjhtp.js",
     "name": "ferry-ship"
   },
-  "_fish-D_TaSAU4.js": {
-    "file": "fish-D_TaSAU4.js",
+  "_fish-CEPHkv18.js": {
+    "file": "fish-CEPHkv18.js",
     "name": "fish",
     "imports": [
       "_staff-bench-Cqc7ygUJ.js",
@@ -52,21 +52,21 @@
       "src/world/ferry-engine-room-asset.js"
     ]
   },
-  "_friendship-5KmlPjh1.js": {
-    "file": "friendship-5KmlPjh1.js",
+  "_friendship-DRFFJNC5.js": {
+    "file": "friendship-DRFFJNC5.js",
     "name": "friendship",
     "imports": [
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_cast-gNe2eEYc.js"
     ]
   },
-  "_halloween-Lxla8Br2.js": {
-    "file": "halloween-Lxla8Br2.js",
+  "_halloween-DSKgyWTs.js": {
+    "file": "halloween-DSKgyWTs.js",
     "name": "halloween",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-De1NBtov.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_animate-DmQFmuxP.js",
       "_cast-gNe2eEYc.js",
       "_actors-CW1FibSx.js",
@@ -89,15 +89,15 @@
       "_animate-DmQFmuxP.js"
     ]
   },
-  "_onsen-HNVg-S_H.js": {
-    "file": "onsen-HNVg-S_H.js",
+  "_onsen-ihQpv27n.js": {
+    "file": "onsen-ihQpv27n.js",
     "name": "onsen",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-De1NBtov.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_animate-DmQFmuxP.js",
-      "_halloween-Lxla8Br2.js"
+      "_halloween-DSKgyWTs.js"
     ]
   },
   "_pixar-CuO0RSV5.js": {
@@ -112,15 +112,15 @@
     "file": "preload-helper-PPVm8Dsz.js",
     "name": "preload-helper"
   },
-  "_sakura-interior-2wBthnxL.js": {
-    "file": "sakura-interior-2wBthnxL.js",
+  "_sakura-interior-tGwzrIwL.js": {
+    "file": "sakura-interior-tGwzrIwL.js",
     "name": "sakura-interior",
     "isDynamicEntry": true,
     "imports": [
-      "_halloween-Lxla8Br2.js",
+      "_halloween-DSKgyWTs.js",
       "_compact-shops-De1NBtov.js",
       "_cast-gNe2eEYc.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_actors-CW1FibSx.js",
       "_hat-models-BGnvVSmM.js"
     ]
@@ -197,7 +197,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-B64ZZo4Y.js",
+    "file": "boot-YBmT_uat.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -214,7 +214,7 @@
     ]
   },
   "src/feed/mount.js": {
-    "file": "feed-B2E3mZOR.js",
+    "file": "feed-xLM5dC2c.js",
     "name": "feed",
     "src": "src/feed/mount.js",
     "isEntry": true,
@@ -234,26 +234,26 @@
     ]
   },
   "src/game.js?snappy=1": {
-    "file": "game-CErUpKWj.js",
+    "file": "game-DCxw0n-O.js",
     "name": "game",
     "src": "src/game.js?snappy=1",
     "isDynamicEntry": true,
     "imports": [
       "_preload-helper-PPVm8Dsz.js",
-      "_halloween-Lxla8Br2.js",
+      "_halloween-DSKgyWTs.js",
       "_ferry-ship-DRFqjhtp.js",
       "_compact-shops-De1NBtov.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_cast-gNe2eEYc.js",
       "_staff-bench-Cqc7ygUJ.js",
       "_actors-CW1FibSx.js",
       "_startup-recovery-BAUm7Puh.js",
       "_animate-DmQFmuxP.js",
       "_pixar-CuO0RSV5.js",
-      "_onsen-HNVg-S_H.js",
-      "_sakura-interior-2wBthnxL.js",
+      "_onsen-ihQpv27n.js",
+      "_sakura-interior-tGwzrIwL.js",
       "src/world/interiors/sato-ramen.js",
-      "_friendship-5KmlPjh1.js",
+      "_friendship-DRFFJNC5.js",
       "src/world/interiors/town-hall.js",
       "_studio-handoff-CwzfE7Dq.js",
       "_harbour-park-plan-W1RAhF3M.js",
@@ -280,16 +280,16 @@
     ]
   },
   "src/scene/scene-world.js": {
-    "file": "scene-world-B_pOarrq.js",
+    "file": "scene-world-KUOlBA8Z.js",
     "name": "scene-world",
     "src": "src/scene/scene-world.js",
     "isDynamicEntry": true,
     "imports": [
       "_preload-helper-PPVm8Dsz.js",
       "_compact-shops-De1NBtov.js",
-      "_halloween-Lxla8Br2.js",
+      "_halloween-DSKgyWTs.js",
       "_staff-bench-Cqc7ygUJ.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_actors-CW1FibSx.js",
       "_animate-DmQFmuxP.js",
       "_pixar-CuO0RSV5.js",
@@ -300,15 +300,15 @@
       "_hat-models-BGnvVSmM.js"
     ],
     "dynamicImports": [
-      "_sakura-interior-2wBthnxL.js",
-      "_halloween-Lxla8Br2.js",
+      "_sakura-interior-tGwzrIwL.js",
+      "_halloween-DSKgyWTs.js",
       "src/world/interiors/sato-ramen.js",
       "_actors-CW1FibSx.js",
       "_compact-shops-De1NBtov.js",
       "_compact-shops-De1NBtov.js",
       "_compact-shops-De1NBtov.js",
       "_compact-shops-De1NBtov.js",
-      "_onsen-HNVg-S_H.js",
+      "_onsen-ihQpv27n.js",
       "src/world/interiors/town-hall.js"
     ]
   },
@@ -322,14 +322,14 @@
     ]
   },
   "src/world/interiors/sato-ramen.js": {
-    "file": "sato-ramen-cC2xtY1E.js",
+    "file": "sato-ramen-hfpJmkLO.js",
     "name": "sato-ramen",
     "src": "src/world/interiors/sato-ramen.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-De1NBtov.js",
-      "_halloween-Lxla8Br2.js",
-      "_fish-D_TaSAU4.js",
+      "_halloween-DSKgyWTs.js",
+      "_fish-CEPHkv18.js",
       "_staff-bench-Cqc7ygUJ.js",
       "_cast-gNe2eEYc.js",
       "_harbour-park-plan-W1RAhF3M.js",
@@ -343,15 +343,15 @@
     ]
   },
   "src/world/interiors/town-hall.js": {
-    "file": "town-hall-BjEv9sDW.js",
+    "file": "town-hall-CQZpoA-E.js",
     "name": "town-hall",
     "src": "src/world/interiors/town-hall.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-De1NBtov.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_animate-DmQFmuxP.js",
-      "_halloween-Lxla8Br2.js",
+      "_halloween-DSKgyWTs.js",
       "_staff-bench-Cqc7ygUJ.js",
       "_ferry-ship-DRFqjhtp.js",
       "_preload-helper-PPVm8Dsz.js",
@@ -370,18 +370,18 @@
     "isDynamicEntry": true
   },
   "title-menu.js": {
-    "file": "title-menu-DT46xGTP.js",
+    "file": "title-menu-B4Vo9c7C.js",
     "name": "title-menu",
     "src": "title-menu.js",
     "isEntry": true,
     "imports": [
       "_staff-bench-Cqc7ygUJ.js",
-      "_friendship-5KmlPjh1.js",
+      "_friendship-DRFFJNC5.js",
       "_compact-shops-De1NBtov.js",
       "_cast-gNe2eEYc.js",
       "_harbour-park-plan-W1RAhF3M.js",
       "_preload-helper-PPVm8Dsz.js",
-      "_fish-D_TaSAU4.js",
+      "_fish-CEPHkv18.js",
       "_ferry-ship-DRFqjhtp.js"
     ]
   },

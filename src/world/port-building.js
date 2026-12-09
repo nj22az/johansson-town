@@ -102,13 +102,11 @@ export function buildPortBuilding({parent,label=()=>{},shadows=false,register,on
  kit.block(T.minX,T.maxX,G+.3,shaft,T.minZ,T.maxZ,CREAM,'plaster');
  kit.block(T.minX-.06,T.maxX+.06,shaft,shaft+.2,T.minZ-.06,T.maxZ+.06,TEAL);
  for(const y of [4.6,5.9])for(const [x,z,ry] of [[T.minX-.03,tz,Math.PI/2],[tx,T.minZ-.03,0]])kit.box(.32,.9,.05,x,y,z,GLASS,{ry,finish:'window'});
- for(const [z,face] of [[T.minZ-.04,-1],[T.maxZ+.04,1]]){
-  const y=shaft-.75;
-  kit.cyl(.82,.82,.06,tx,y,z,0x2b3436,{segments:24,rx:Math.PI/2});
-  kit.cyl(.74,.74,.07,tx,y,z+face*.01,0xf6f1e2,{segments:24,rx:Math.PI/2,finish:'glow'});
-  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;kit.box(.05,i%3?.1:.18,.02,tx+Math.sin(a)*.62,y+Math.cos(a)*.62,z+face*.05,0x2b3436,{rz:-a});}
-  kit.box(.06,.42,.02,tx+.12,y+.16,z+face*.06,0x2b3436,{rz:-.62});
-  kit.box(.06,.58,.02,tx-.08,y+.27,z+face*.065,0x2b3436,{rz:.3});
+ const clockFaces=[[T.minZ-.04,-1],[T.maxZ+.04,1]],clockY=shaft-.75;
+ for(const [z,face] of clockFaces){
+  kit.cyl(.82,.82,.06,tx,clockY,z,0x2b3436,{segments:24,rx:Math.PI/2});
+  kit.cyl(.74,.74,.07,tx,clockY,z+face*.01,0xf6f1e2,{segments:24,rx:Math.PI/2,finish:'glow'});
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;kit.box(.05,i%3?.1:.18,.02,tx+Math.sin(a)*.62,clockY+Math.cos(a)*.62,z+face*.05,0x2b3436,{rz:-a});}
  }
  kit.block(T.minX-.15,T.maxX+.15,shaft+.2,shaft+.32,T.minZ-.15,T.maxZ+.15,SLAB);
  for(const [x,z] of [[T.minX,T.minZ],[T.maxX,T.minZ],[T.maxX,T.maxZ],[T.minX,T.maxZ]])kit.box(.16,1.25,.16,x+(x<tx?.07:-.07),shaft+.95,z+(z<tz?.07:-.07),CREAM);
@@ -131,9 +129,38 @@ export function buildPortBuilding({parent,label=()=>{},shadows=false,register,on
  // The timetable, on the pier between the tower and the glass.
  kit.sign(poster({title:'Timetable',lines:PORT_TIMETABLE_POSTER,band:'#2b5a78',bg:'#f3ecd8'}),.62,.86,wx-.04,1.55,-44.98,{ry:-Math.PI/2,name:'Ferry timetable'});
  kit.finish(group,'Port building shell');
+ const setClock=clockHands(group,{x:tx,y:clockY,faces:clockFaces});
 
  // Names: the terminal over the canopy, to the pier; tickets over the doors.
  label('Minato Port Terminal','MINATO PORT TERMINAL',[H.minX-.05,G+.6,-42.4],3.4,.5,-Math.PI/2,'#e7dcc0','#2b5a78',true);
  label('Tickets','TICKETS · WAITING HALL',[wx-.06,2.62,doorZ],1.5,.24,-Math.PI/2,'#2b5a78','#f3ecd8');
- return {group};
+ return {group,setClock};
+}
+
+/**
+ * The tower's hands, one pair on each face, kept out of the merged shell so they can turn.
+ * They follow the town clock (minutes since midnight), as the school's do: the minute hand
+ * sweeps and the hour hand creeps with it, linear, because a clock is a mechanism.
+ */
+function clockHands(group,{x,y,faces}){
+ const ink=new THREE.MeshStandardMaterial({color:0x2b3436,roughness:.6});
+ const pairs=faces.map(([z,face])=>{
+  const hand=(length,width,lift,name)=>{
+   const pivot=new THREE.Group();pivot.name=name;pivot.position.set(x,y,z+face*lift);
+   const m=new THREE.Mesh(new THREE.BoxGeometry(width,length,.02),ink);m.position.y=length/2-.08;m.name=name;pivot.add(m);
+   group.add(pivot);return pivot;
+  };
+  const hour=hand(.42,.07,.065,'Port clock hour hand'),minute=hand(.6,.05,.075,'Port clock minute hand');
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.03,12),ink);cap.rotation.x=Math.PI/2;cap.position.set(x,y,z+face*.085);cap.name='Port clock boss';group.add(cap);
+  // Turning about +z is anticlockwise seen from +z (the town face), clockwise seen from -z (the sea).
+  return {hour,minute,sign:-face};
+ });
+ let shown=null;
+ return minutes=>{
+  if(!Number.isFinite(minutes))return;
+  const m=((minutes%1440)+1440)%1440;
+  if(shown!==null&&Math.abs(m-shown)<1/60)return;shown=m;
+  const mAngle=(m%60)/60*Math.PI*2,hAngle=((m/60)%12)/12*Math.PI*2;
+  for(const p of pairs){p.minute.rotation.z=p.sign*mAngle;p.hour.rotation.z=p.sign*hAngle;}
+ };
 }
