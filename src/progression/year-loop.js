@@ -7,8 +7,9 @@ import {relationshipsNextYear} from '../people/relationships.js';
  *
  * A save remembers which real year it is living (loopYear) and how many times its year has started over (loops).
  */
-// The pocket album is kept as the decorating is: the photos are the player's own work.
-export const YEAR_KEEPS=Object.freeze(['friendship','inventory','yen','homeDecor','avatarRecipe','sound','radioStation','pocketAlbum','pocketTaken','pocketSeen','concert']);
+// The pocket album is kept as the decorating is: the photos are the player's own work. So is island play (src/play/):
+// the stamp card, Kukuru and its keepsakes stay with the player across the year's turn.
+export const YEAR_KEEPS=Object.freeze(['friendship','inventory','yen','homeDecor','avatarRecipe','sound','radioStation','pocketAlbum','pocketTaken','pocketSeen','concert','play']);
 // A friendship's per-day marks belong to the old year's days.
 const DAY_MARKS=['talkDay','giftDay','giftsToday','wantDoneDay'];
 
