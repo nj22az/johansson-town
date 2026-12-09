@@ -4,6 +4,15 @@
 
 Read the repository's [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md). Their working discipline applies here.
 
+## Owner's decision — 9 December 2026: the ferry waiting hall is drawn in CAD and built in Blender
+
+The owner: "draw in cad the ferry waiting hall, and rebuild it in Blender, dont just resculpt it needs to be rebuilt".
+The Port Terminal's waiting hall is revision W1 (`art/port-hall/README.md`): one measured plan
+(`src/world/interiors/port-hall-plan.js`) drives the CAD set (`art/port-hall/cad/PH-W1.pdf`/`.dxf`), the Blender build
+(`tools/blender/build-port-hall-w1.py` → `assets/models/port-hall/minato-port-hall-w1.glb`) and the game's seats,
+colliders, signs and its working wall clock. Change the hall in the plan and rebuild all three; do not hand-edit the
+room in `port-hall.js` again.
+
 ## Owner's decision — 28 November 2026: the Kikkou line on the whole World
 
 The owner: "How about the blahaj kikkou outlines you made in Sakura I want it one the whole world, it's in the izikaya too".

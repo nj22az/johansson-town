@@ -1,0 +1,31 @@
+{
+  "revision": "W1",
+  "units": "mm",
+  "sheets": [
+    "PH-W1-01",
+    "PH-W1-02",
+    "PH-W1-03"
+  ],
+  "views": [
+    "PLAN",
+    "RCP",
+    "ELEV-A",
+    "ELEV-B",
+    "ELEV-C",
+    "ELEV-D",
+    "DETAIL-COUNTER",
+    "DETAIL-SEAT"
+  ],
+  "dxf_errors": 0,
+  "dxf_fixes": 0,
+  "room_mm": [
+    9000,
+    7000,
+    3200.0
+  ],
+  "risers": 20,
+  "rise_mm": 175.0,
+  "going_mm": 250.0,
+  "seats": 10,
+  "colliders": 6
+}
