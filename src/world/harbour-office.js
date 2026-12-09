@@ -17,5 +17,5 @@ export function buildHarbourOffice({parent,site,register,enter,label,shadows,onA
  // On the island it is also the harbour master's home: he sleeps behind the screen
  // (office-workplace.js), and walking in at night finds him there.
  Object.assign(site,{homeOwner:'Sverker',homeOwners:['Sverker'],ownRoom:true,homeLayouts:{'Sverker':OFFICE_HOME_LAYOUT}});
- return {id:site.id,lod:group,entrance,shutter:door.pane,source:'Quay office',nearTriangles:0,farTriangles:0,collider:{x:O.x,z:(PORT_BUILDING.office.minZ+PORT_BUILDING.office.maxZ)/2,w:O.width,d:PORT_BUILDING.office.maxZ-PORT_BUILDING.office.minZ,height:6.8},colliders:portBuildingColliders(),port,update:door.update};
+ return {id:site.id,lod:group,entrance,shutter:door.pane,source:'Quay office',nearTriangles:0,farTriangles:0,collider:{x:O.x,z:(PORT_BUILDING.office.minZ+PORT_BUILDING.office.maxZ)/2,w:O.width,d:PORT_BUILDING.office.maxZ-PORT_BUILDING.office.minZ,height:6.8},colliders:portBuildingColliders(),port,setClock:port.setClock,update:door.update};
 }
