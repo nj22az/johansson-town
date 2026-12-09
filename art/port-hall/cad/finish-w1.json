@@ -1,0 +1,113 @@
+{
+ "revision": "W1",
+ "materials": {
+  "plaster": {
+   "hex": "#d8cfba",
+   "roughness": 0.88,
+   "metallic": 0,
+   "where": "Rendered walls, bulkhead, partitions, pier wall head"
+  },
+  "concrete": {
+   "hex": "#a8a08f",
+   "roughness": 0.93,
+   "metallic": 0,
+   "where": "Columns, pilasters and downstand beams, board-marked"
+  },
+  "soffit": {
+   "hex": "#e2dccd",
+   "roughness": 0.92,
+   "metallic": 0,
+   "where": "Slab soffit, distempered off-white"
+  },
+  "terrazzo": {
+   "hex": "#b1a796",
+   "roughness": 0.42,
+   "metallic": 0,
+   "where": "Floor: cream terrazzo, brass strips at 1,000 centres (in the texture)"
+  },
+  "brass": {
+   "hex": "#b8964a",
+   "roughness": 0.35,
+   "metallic": 0.9,
+   "where": "Clock bezel, door kick plates and threshold, handles"
+  },
+  "dado": {
+   "hex": "#7b8174",
+   "roughness": 0.3,
+   "metallic": 0,
+   "where": "Glazed 150 mm tiles to 1,000 on every wall"
+  },
+  "aluminium": {
+   "hex": "#b8bec0",
+   "roughness": 0.4,
+   "metallic": 0.85,
+   "where": "Window and door frames, screen posts, handrail"
+  },
+  "plywood": {
+   "hex": "#9a724c",
+   "roughness": 0.7,
+   "metallic": 0,
+   "where": "Counter front panels, stair treads, shelves"
+  },
+  "counter-top": {
+   "hex": "#6f5138",
+   "roughness": 0.45,
+   "metallic": 0,
+   "where": "Counter top, worn hardwood"
+  },
+  "steel": {
+   "hex": "#9caaa4",
+   "roughness": 0.52,
+   "metallic": 0.35,
+   "where": "Seat beams and legs, stair stringer, fan rods"
+  },
+  "kick": {
+   "hex": "#2b3436",
+   "roughness": 0.6,
+   "metallic": 0.2,
+   "where": "Counter kick plate, stair nosings, seat feet"
+  },
+  "seat-orange": {
+   "hex": "#b65f35",
+   "roughness": 0.38,
+   "metallic": 0,
+   "where": "Moulded seats, row 1"
+  },
+  "seat-olive": {
+   "hex": "#65694a",
+   "roughness": 0.38,
+   "metallic": 0,
+   "where": "Moulded seats, row 2"
+  },
+  "clock-face": {
+   "hex": "#f6f1e2",
+   "roughness": 0.5,
+   "metallic": 0,
+   "where": "Clock dial and batten diffusers"
+  },
+  "ink": {
+   "hex": "#2b3436",
+   "roughness": 0.6,
+   "metallic": 0,
+   "where": "Clock numerals, board frame"
+  },
+  "door-leaf": {
+   "hex": "#74563b",
+   "roughness": 0.6,
+   "metallic": 0,
+   "where": "Staff door and Harbour Office door"
+  }
+ },
+ "edge_detail": {
+  "bevel_max": 0.012,
+  "bevel_fraction_of_smallest_dimension": 0.12,
+  "bevel_segments": 2,
+  "minimum_dimension": 0.03
+ },
+ "budget": {
+  "triangles": 60000,
+  "bytes": 2000000,
+  "materials": 17,
+  "textures": "three JPEG (terrazzo 512, dado tiles 256, plywood 256)"
+ }
+}

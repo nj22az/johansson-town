@@ -1,0 +1,64 @@
+{
+  "revision": "W1",
+  "workflow": "CAD PH-W1 \u2192 Blender",
+  "source": "art/port-hall/cad/design-w1.json",
+  "editable_objects": 418,
+  "collections": [
+    "ceiling",
+    "clock",
+    "counter",
+    "doors",
+    "finishes",
+    "fittings",
+    "floor",
+    "seating",
+    "stair",
+    "structure",
+    "windows"
+  ],
+  "bevelled_objects": 118,
+  "outward_faces_checked": 8512,
+  "outward_faces_failed": 0,
+  "runtime_file": "minato-port-hall-w1.glb",
+  "runtime_bytes": 822844,
+  "runtime_triangles": 25480,
+  "runtime_primitives": 17,
+  "runtime_materials": [
+    "aluminium",
+    "batten diffuser",
+    "brass",
+    "clock-face",
+    "concrete",
+    "counter-top",
+    "dado",
+    "door-leaf",
+    "ink",
+    "kick",
+    "plaster",
+    "plywood",
+    "seat-olive",
+    "seat-orange",
+    "soffit",
+    "steel",
+    "terrazzo"
+  ],
+  "textures": [
+    "terrazzo.png",
+    "dado-tiles.png",
+    "plywood.png"
+  ],
+  "renders": [
+    "from-the-doors.jpg",
+    "to-the-pier.jpg",
+    "stair-and-seats.jpg",
+    "counter-close.jpg"
+  ],
+  "cameras": [
+    "from-the-doors",
+    "to-the-pier",
+    "stair-and-seats",
+    "counter-close"
+  ],
+  "tonemapping": "AgX",
+  "blend": "Minato_Port_Hall_W1.blend"
+}

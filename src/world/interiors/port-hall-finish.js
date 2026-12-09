@@ -29,38 +29,29 @@ export function paintHallConcrete(ctx,w,h){
  for(let y=h/4;y<h;y+=h/4){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
 }
 
-/** Shared geometry/materials keep the small architectural fittings inexpensive. */
-export function finishPortHall({group,w,d,h,box,panel}){
- const F=PORT_HALL_FINISH,hw=w/2,hd=d/2;
- const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');if(ctx)paintHallConcrete(ctx,256,256);
- const concreteTexture=new THREE.CanvasTexture(canvas);concreteTexture.colorSpace=THREE.SRGBColorSpace;
- const concrete=new THREE.MeshStandardMaterial({color:0xffffff,map:concreteTexture,roughness:.94});
- for(const x of [-hw+.08,hw-.08])for(const z of [-2.6,.15,2.7])box('Exposed concrete pier',[.16,h,.2],[x,h/2,z],concrete);
- for(const z of [-2.6,.15,2.7])box('Concrete ceiling crossbeam',[w,.17,.18],[0,h-.085,z],concrete);
- box('Concrete ceiling spine',[.18,.17,d],[0,h-.085,0],concrete);
-
- const steel=new THREE.MeshStandardMaterial({color:F.metal,roughness:.52,metalness:.35});
+/** The live fittings of the W1 hall (port-hall-plan.js): the two caged fans, turning from scene time, and the travel
+ * poster. Concrete, the telephone and the bin are the Blender model's now (assets/models/port-hall/). */
+export function finishPortHall({group,h,panel,plan}){
+ const steel=new THREE.MeshStandardMaterial({color:PORT_HALL_FINISH.metal,roughness:.52,metalness:.35});
  const bladeMaterial=new THREE.MeshStandardMaterial({color:0x82948a,roughness:.65,metalness:.15});
  const fanBlade=new THREE.BoxGeometry(.23,.015,.075),fanHub=new THREE.CylinderGeometry(.045,.045,.06,8),cageGeometry=new THREE.SphereGeometry(.29,12,6);
  const cageMaterial=new THREE.MeshStandardMaterial({color:0xaaa99a,wireframe:true,roughness:.65});
  const fans=[];
- for(const z of [-1.4,1.7]){
-  const fan=new THREE.Group();fan.name='Caged terminal fan';fan.position.set(0,h-.43,z);group.add(fan);
-  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.25,6),steel);rod.position.y=.17;fan.add(rod);
+ for(const [x,z] of plan.fans){
+  const fan=new THREE.Group();fan.name='Caged terminal fan';fan.position.set(x,h-plan.fanDrop,z);group.add(fan);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,plan.fanDrop-.02,6),steel);rod.position.y=(plan.fanDrop-.02)/2;fan.add(rod);
   const cage=new THREE.Mesh(cageGeometry,cageMaterial);cage.scale.y=.4;fan.add(cage);
   const blades=new THREE.Group();blades.name='Terminal fan blades';fan.add(blades);fans.push(blades);
   const hub=new THREE.Mesh(fanHub,steel);blades.add(hub);
   for(let i=0;i<3;i++){const pivot=new THREE.Group();pivot.rotation.y=i*Math.PI*2/3;const blade=new THREE.Mesh(fanBlade,bladeMaterial);blade.position.x=.14;pivot.add(blade);blades.add(pivot);}
  }
- // A practical handset and a small bin by the entrance; neither narrows the central doorway.
- box('Public telephone cabinet',[.13,.42,.28],[-hw+.12,1.45,2.55],0x414c44);
- box('Public telephone handset',[.08,.26,.065],[-hw+.21,1.45,2.55],0x202820);
- panel('Public telephone plate',.34,.13,[-hw+.035,1.83,2.55],Math.PI/2,(x,cw,ch)=>{x.fillStyle='#eee5cf';x.fillRect(0,0,cw,ch);x.fillStyle='#344139';x.textAlign='center';x.textBaseline='middle';x.font=`700 ${ch*.5}px sans-serif`;x.fillText('公衆電話',cw/2,ch/2);},256);
- const bin=new THREE.Mesh(new THREE.CylinderGeometry(.16,.13,.45,12),new THREE.MeshStandardMaterial({color:0x727b70,roughness:.8}));bin.name='Terminal litter bin';bin.position.set(-hw+.22,.225,1.95);group.add(bin);
- panel('Island travel poster',.5,.72,[2.65,1.75,-hd+.015],0,(x,cw,ch)=>{
+ const P=plan.poster,hw=plan.room.w/2;
+ panel('Island travel poster',P.w,P.h,[hw-.012,P.y,P.z],-Math.PI/2,(x,cw,ch)=>{
   x.fillStyle='#eee5cf';x.fillRect(0,0,cw,ch);x.fillStyle='#73b7bf';x.fillRect(cw*.07,ch*.07,cw*.86,ch*.65);x.fillStyle='#2c8e87';x.fillRect(cw*.07,ch*.45,cw*.86,ch*.27);
   x.fillStyle='#f6f0e0';x.beginPath();x.moveTo(cw*.18,ch*.49);x.lineTo(cw*.82,ch*.49);x.lineTo(cw*.73,ch*.58);x.lineTo(cw*.25,ch*.58);x.closePath();x.fill();x.fillRect(cw*.32,ch*.4,cw*.32,ch*.09);
   x.fillStyle='#33463e';x.textAlign='center';x.font=`700 ${ch*.055}px sans-serif`;x.fillText('北野島へ',cw/2,ch*.83);x.font=`600 ${ch*.032}px sans-serif`;x.fillText('KITANO-JIMA',cw/2,ch*.91);
  },256);
+ const T=plan.telephone;
+ panel('Public telephone plate',.34,.13,[T.x,1.72,T.z+.006],0,(x,cw,ch)=>{x.fillStyle='#eee5cf';x.fillRect(0,0,cw,ch);x.fillStyle='#344139';x.textAlign='center';x.textBaseline='middle';x.font=`700 ${ch*.5}px sans-serif`;x.fillText('公衆電話',cw/2,ch/2);},256);
  return {tick(time){fans.forEach((fan,i)=>{fan.rotation.y=time*(5.2+i*.3);});}};
 }
