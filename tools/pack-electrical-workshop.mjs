@@ -26,36 +26,41 @@ installDOM();
 await MeshoptSimplifier.ready;
 
 const ERROR=.006,CREASE=40*Math.PI/180,LIFT=.15;// the dock room's ceiling is 2.75 m, the library's 2.6 m
-// Left out (the owner, 9 December 2026: "the room should be traversable ... not have junk everywere"): the library's
-// door, and everything it kept on the floor between the benches: the pallet truck, the floor toolbox, the cable coils,
-// the cable drum, the extension lead and the cable reel whose lead crossed the floor. What stays stands on a bench, a shelf, a wall or against one.
-const SKIP=new Set(['C-DOR-01','P-PLT-01','P-TBX-01','P-CCL-01','P-CDR-01','P-EXL-01','E-CRD-01']);
-// The tool trolley and what lies on it are parked against the west wall, beside the rework bench, out of the aisle.
-const TROLLEY=new Set(['B-TRL-01','P-LAP-01','S-STR-01','S-CRP-01']),PARK={from:[2.52,2.22],to:[-3.9,1.55],turn:-90};
-// Which wall each placed model belongs to, in the library room's own coordinates (bx along its x, by along its y).
+// The library room (rev D, 7.2 x 5.4 m, the owner's bigger, clear-floored land workshop) into the dock room (8.4 x 7 m):
+// each half keeps its distance from its own walls, so the four walls meet the dock room's four walls and the open floor
+// between them grows by 1.2 m and 1.6 m. The library's north (window) wall is the dock room's back wall, its door wall
+// the street wall.
+const LIB={w:7.2,d:5.4};
+const mapX=bx=>bx<LIB.w/2?bx-4.2:bx-(LIB.w-4.2),mapZ=by=>by<LIB.d/2?3.5-by:(LIB.d-3.5)-by;
+// Left out: the library's own door (the dock room keeps its street door) and what stood on the floor: the cable drum on
+// its stand and the cable reel by the main bench (the owner, 9 December 2026: "the room should be traversable ... not have junk everywere").
+const SKIP=new Set(['C-DOR-01','P-CDR-01','P-PLT-01','P-TBX-01','P-EXL-01','E-CRD-01']);
 function cluster({tag,pos:[bx,by,bz]}){
- if(tag==='B-CHR-01')return 'west';// the rework bench's chair
  if((bz>2.3&&bx>.8)||tag==='V-LUM-01')return 'ceiling';
- if(bx>3.9)return 'east';
- if(by<.6)return 'street';
- if(bx<.8)return 'west';
- if(by>=2.3)return 'back';
- return 'floor';
+ if(bx>6.6)return 'east';if(bx<.8)return 'west';if(by<.7)return 'street';if(by>4.2)return 'back';return 'floor';
 }
-// Library (three.js: x = bx, z = -by) to dock room, per wall group.
-const SHIFT={back:[-2.1,0,-.1],west:[-4.2,0,1.8],east:[0,0,1.7],street:[.8,0,3.5],floor:[-2.1,0,1.7],ceiling:[-2.1,LIFT,1.7]};
-// What the dock room adds: the Form 3D printer's bench (Chin's, by the street window), two more shelving units in the
-// back-left corner, and three more luminaires so the bigger room is lit end to end. The back-right corner is left for
-// the frequency converter and transformer (src/workshop/electrical-workshop.js buildGridConverter).
-const EXTRA=[
- {tag:'B-WB-01',i:'form3d',at:[-3.2,0,3.05],rotY:180,group:'form3d',note:'Chin’s Form 3D bench'},
- {tag:'B-SHF-01',i:'x0',at:[-3.6,0,-3.28],rotY:0,group:'back'},
- {tag:'B-SHF-01',i:'x1',at:[-2.6,0,-3.28],rotY:0,group:'back'},
- {tag:'V-LUM-01',i:'x0',at:[-3.1,1.74+LIFT,-1.6],rotY:90,group:'ceiling'},
- {tag:'V-LUM-01',i:'x1',at:[3.1,1.74+LIFT,-1.2],rotY:90,group:'ceiling'},
- {tag:'V-LUM-01',i:'x2',at:[-.1,1.74+LIFT,2.2],rotY:0,group:'ceiling'},
-];
-
+// Storage (the owner: "have proper shelves for all equipment no one keeps everything on the table like that"): the
+// benches keep their working set; everything else goes on steel instrument shelving, labelled by level.
+//  - main bench: the scope, its probe, the board, the boards under work, the wrist strap, the handheld meter, the mug,
+//    and the bench instruments on its riser shelf; the logic analyser, current probe, thermal camera and LCR meter go up.
+//  - HV bench: isolation transformer, variac, lamp limiter, power rail and the differential probe; the clamp meter,
+//    installation tester and two-pole tester go on the rack by the HV bench.
+//  - rework bench: station, microscope, holder, fume extractor, magnifier, reels; the ultrasonic cleaner and the hot-air
+//    station are put away. The cable reel and the drum are not kept in the room.
+const STORE=new Map(Object.entries({
+ 'T-LGA-01#0':'rack-back','T-PRB-03#0':'rack-back','T-TIC-01#0':'rack-back','T-LCR-01#0':'rack-back',
+ 'T-CLM-01#0':'rack-east','T-IRT-01#0':'rack-east','T-VPT-01#0':'rack-east',
+ 'S-UCL-01#0':'rack-east','S-HAR-01#0':'rack-east',
+}));
+// Steel instrument shelving, built here: uprights, five shelves with a lip, a level label strip. at = centre on the floor.
+const RACKS={
+ 'rack-back':{title:'Instrument shelving 1000 (back wall, by the HV bench)',at:[3.62,0,-3.27],rotY:0,w:1.0,d:.44,levels:[.12,.56,1.0,1.44,1.88]},
+ 'rack-east':{title:'Instrument shelving 1600 (east wall)',at:[3.97,0,-.05],rotY:-90,w:1.6,d:.44,levels:[.12,.56,1.0,1.44,1.88]},
+ // Chin's Form 3D printer in a rack of its own (the owner: "The 3d printer in a rack too"): printer at bench height on the
+ // middle shelf, its prints and filament below, on the street wall right of the door.
+ 'rack-printer':{title:'Printer rack 1200 (Chin’s Form 3D printer)',at:[2.62,0,3.18],rotY:180,w:1.2,d:.62,levels:[.1,.468,.888,1.95]},
+};
+const EXTRA=[];
 const layout=JSON.parse(await readFile(layoutPath,'utf8'));
 const loader=new GLTFLoader(),templates=new Map(),meta=new Map(),sourceHash={};
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -72,9 +77,25 @@ const colourOf=m=>{const c=(m.color||new THREE.Color(1,1,1)).clone();if(m.emissi
 const glassy=m=>(m.transparent&&m.opacity<.6)||(m.transmission??0)>.4;
 
 /** One placed model, baked to the dock room: world matrix, vertex colours, simplified, creased. */
+function rackGeometry(rack){
+ const parts=[],add=(size,pos,colour)=>{const g=new THREE.BoxGeometry(...size).toNonIndexed();g.deleteAttribute('uv');g.translate(...pos);const col=new THREE.Color(colour),rgb=new Float32Array(g.attributes.position.count*3);for(let i=0;i<rgb.length;i+=3)col.toArray(rgb,i);g.setAttribute('color',new THREE.BufferAttribute(rgb,3));parts.push(g);};
+ const {w,d,levels}=rack,top=levels.at(-1)+.04,STEEL=0x55606a,SHELF=0x9aa5ab,LIP=0x7d878d,LABEL=0xe8e2cf;
+ for(const sx of [-1,1])for(const sz of [-1,1])add([.035,top,.035],[sx*(w/2-.018),top/2,sz*(d/2-.018)],STEEL);
+ for(const y of levels){add([w,.022,d],[0,y+.011,0],SHELF);add([w,.05,.012],[0,y+.01,d/2-.006],LIP);add([w*.6,.022,.004],[0,y+.012,d/2+.002],LABEL);}
+ for(const sx of [-1,1])add([.012,top*.9,d-.05],[sx*(w/2-.018),top*.48,0],0x6a747c);// side bracing
+ add([w-.04,top*.9,.01],[0,top*.48,-d/2+.006],0x6a747c);// back panel
+ // Stock that real shelving carries: archive boxes on the bottom board, small blue parts bins along the top board.
+ const boxes=Math.floor((w-.06)/.34),bins=Math.floor((w-.06)/.16);
+ for(let i=0;i<boxes;i++){const x=-w/2+.05+.17+i*.34;add([.3,.26,Math.min(.36,d-.08)],[x,levels[0]+.022+.13,-.02],i%3===1?0xb8956a:0xc9a877);add([.1,.06,.004],[x,levels[0]+.022+.16,Math.min(.36,d-.08)/2-.018],LABEL);}
+ const ty=levels.at(-1)+.022;
+ for(let i=0;i<bins;i++){const x=-w/2+.04+.08+i*.16;add([.14,.11,.26],[x,ty+.055,-.02],i%4===3?0xd8b13a:0x2f6fae);add([.09,.035,.004],[x,ty+.07,.112],LABEL);}
+ const m=new THREE.Matrix4().compose(new THREE.Vector3(...rack.at),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(rack.rotY)),new THREE.Vector3(1,1,1));
+ const g=mergeGeometries(parts,false);g.applyMatrix4(m);g.computeVertexNormals();return mergeVertices(g,1e-6);
+}
 async function bake(item){
+ if(item.rack){const g=rackGeometry(RACKS[item.rack]);return {merged:g,before:g.index.count/3,after:g.index.count/3,glass:0};}
  const scene=await template(item.tag);scene.updateMatrixWorld(true);
- const place=new THREE.Matrix4().compose(new THREE.Vector3(...item.at),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(item.rotY)),new THREE.Vector3(1,1,1));
+ const place=new THREE.Matrix4().compose(new THREE.Vector3(...(item.at||[0,0,0])),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(item.rotY)),new THREE.Vector3(1,1,1));
  const pieces=[];let before=0,after=0,glass=0;
  scene.traverse(mesh=>{
   if(!mesh.isMesh)return;
@@ -101,20 +122,32 @@ async function bake(item){
  });
  assert.ok(pieces.length,item.tag+' has geometry');
  const merged=mergeVertices(mergeGeometries(pieces,false),1e-6);
+ if(item.fit){// stood on its shelf: bottom on the board, centred on its slot
+  const box=new THREE.Box3().setFromBufferAttribute(merged.attributes.position),c=box.getCenter(new THREE.Vector3());
+  merged.translate(item.fit.x-c.x,item.fit.y-box.min.y,item.fit.z-c.z);
+ }
  return {merged,before,after,glass};
 }
 
-const placed=[];
+const placed=[],stored=new Map(Object.keys(RACKS).map(k=>[k,[]]));
 for(const it of layout.items){
  if(SKIP.has(it.tag))continue;
- if(TROLLEY.has(it.tag)){
-  // Library (x = bx, z = -by) about the trolley's centre, turned, then set down at its parking place.
-  const a=THREE.MathUtils.degToRad(PARK.turn),rx=it.pos[0]-PARK.from[0],rz=-(it.pos[1]-PARK.from[1]),c=Math.cos(a),s=Math.sin(a);
-  placed.push({tag:it.tag,i:String(it.i),group:'west',at:[+(PARK.to[0]+rx*c+rz*s).toFixed(4),+it.pos[2].toFixed(4),+(PARK.to[1]-rx*s+rz*c).toFixed(4)],rotY:it.rotZ+PARK.turn});
-  continue;
+ const key=it.tag+'#'+it.i;if(STORE.has(key)){stored.get(STORE.get(key)).push(it);continue;}
+ const group=cluster(it),lift=group==='ceiling'?LIFT:0;
+ placed.push({tag:it.tag,i:String(it.i),group,at:[+mapX(it.pos[0]).toFixed(4),+(it.pos[2]+lift).toFixed(4),+mapZ(it.pos[1]).toFixed(4)],rotY:it.rotZ});
+}
+// Stored things, front to the room, packed left to right from eye level (1.00 m), then 1.44, 0.56; heavy ones low.
+for(const [id,rack] of Object.entries(RACKS)){
+ placed.push({rack:id,tag:'X-SHV-01',i:id,group:'storage',title:rack.title});
+ const order=[2,3,1],used=rack.levels.map(()=>0),a=THREE.MathUtils.degToRad(rack.rotY),c=Math.cos(a),sn=Math.sin(a);
+ for(const it of stored.get(id)){
+  const size=JSON.parse(await readFile(`${modelsDir}/${it.tag}/${it.tag}.json`,'utf8')).size_m,width=size[0]+.05,tall=size[2];
+  const heavy=it.tag==='E-CRD-01',levels=heavy?[1]:order;let level=-1;
+  for(const l of [...levels].sort((p,q)=>used[p]-used[q])){const gap=(rack.levels[l+1]??2.3)-rack.levels[l]-.04;if(used[l]+width<=rack.w-.04&&tall<gap){level=l;break;}}
+  assert.ok(level>=0,it.tag+' fits on '+id);
+  const u=-rack.w/2+.02+used[level]+width/2;used[level]+=width;
+  placed.push({tag:it.tag,i:String(it.i),group:'storage',fit:{x:rack.at[0]+u*c,y:rack.levels[level]+.02,z:rack.at[2]-u*sn},rotY:rack.rotY,on:id});
  }
- const group=cluster(it),[dx,dy,dz]=SHIFT[group];
- placed.push({tag:it.tag,i:String(it.i),group,at:[+(it.pos[0]+dx).toFixed(4),+(it.pos[2]+dy).toFixed(4),+(-it.pos[1]+dz).toFixed(4)],rotY:it.rotZ});
 }
 placed.push(...EXTRA);
 
@@ -141,11 +174,11 @@ for(const item of placed){
  const va=(array,extra={})=>{accessors.push({bufferView:append(array,34962,4*array.BYTES_PER_ELEMENT),componentType:TYPE.get(array.constructor),count:unique,type:'VEC3',...extra});return accessors.length-1;};
  const POSITION=va(qp,{normalized:true,min:qmin,max:qmax}),NORMAL=va(qn,{normalized:true}),COLOR_0=va(qc,{normalized:true});
  accessors.push({bufferView:append(index,34963),componentType:TYPE.get(index.constructor),count:index.length,type:'SCALAR'});
- const id=item.tag+(item.i==='0'?'':'#'+item.i),title=meta.get(item.tag).title;
+ const id=item.rack?'X-SHV-01#'+item.rack:item.tag+(item.i==='0'?'':'#'+item.i),title=item.title||meta.get(item.tag).title;
  meshes.push({name:id,primitives:[{attributes:{POSITION,NORMAL,COLOR_0},indices:accessors.length-1,material:0}]});
  nodes.push({name:id,mesh:meshes.length-1,translation:centre.toArray().map(v=>+v.toFixed(5)),scale:[half,half,half],extras:{tag:item.tag,title}});
  const r=v=>+v.toFixed(3);
- items.push({id,tag:item.tag,title,group:item.group,min:bounds.min.toArray().map(r),max:bounds.max.toArray().map(r)});
+ items.push({id,tag:item.tag,title,group:item.group,...(item.on?{on:item.on}:{}),min:bounds.min.toArray().map(r),max:bounds.max.toArray().map(r)});
  sourceTriangles+=before;triangles+=after;vertices+=unique;
  if(glass)console.log(id,'glass parts left out:',glass);
 }

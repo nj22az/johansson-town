@@ -1,3 +1,4 @@
+import {ELECTRICAL_WORKSHOP} from '../../workshop/electrical-workshop.js';
 import {ITEMS} from '../../../content-data.js';
 import {makeContentObject} from '../../../content-items.js';
 
@@ -9,10 +10,10 @@ const positions={
  form3d:{keychain:{pos:[-1.97,.96,-.87]},model:{pos:[-.54,.99,-.87],scale:.30,upright:true},stepwise:{pos:[.93,.96,-.99]},github:{pos:[1.23,.96,-1.10],scale:.18},etsy:{pos:[1.97,.96,-.91],scale:.18}},
  office:{cv:{pos:[1.95,1.145,-2.64],scale:.32},linkedin:{pos:[-.12,.97,-2.70],scale:.28}},
 };
-// Since 9 December 2026 the workshop's things lie either side of the Form 3D printer on Chin's bench by the window, the
-// last on the bench's instrument shelf (src/workshop/electrical-workshop.js ELECTRICAL_WORKSHOP.form3d; top 0.9075 m).
-const DOCK_SPOTS=[[-3.93,null,2.8],[-3.93,null,3.12],[-2.5,1.39,3.3],[-2.47,null,2.8],[-2.47,null,3.12]];
-const dockContent=Object.fromEntries(Object.entries(positions.form3d).map(([id,p],i)=>{const [x,y,z]=DOCK_SPOTS[i%DOCK_SPOTS.length];return [id,{...p,pos:[x,y??p.pos[1]+.01,z]}];}));
+// Since 9 December 2026 the workshop's things lie on the lower shelf of the Form 3D printer's rack, under the printer
+// (src/workshop/electrical-workshop.js ELECTRICAL_WORKSHOP.form3d; the shelf board's top is 0.49 m).
+const DOCK_SPOTS=[-.46,-.23,0,.23,.46];
+const dockContent=Object.fromEntries(Object.entries(positions.form3d).map(([id,p],i)=>[id,{...p,pos:[ELECTRICAL_WORKSHOP.form3d.x+DOCK_SPOTS[i%DOCK_SPOTS.length],.49+(p.pos[1]-.9),ELECTRICAL_WORKSHOP.form3d.z]}]));
 export const BUSINESS_CONTENT=Object.freeze(positions);
 export const COMBINED_CONTENT=Object.freeze({
  ...Object.fromEntries(['book','book2','book3','book4','book5','book6'].map((id,i)=>[id,{pos:[-3.84,1.60,-1.4+i*.18],upright:true}])),

@@ -167,7 +167,7 @@
     {
       "revision": 2,
       "note": "Refit as the owner’s Swedish-standard electrical workshop (9 December 2026)",
-      "source": "894c6609856b672dd385bee34c9acf29556707126c98db054bc79038fe9962b2",
+      "source": "756cd419c3e5fc96b7a215c6846d9476e5f7d7e2dc1bdd5c8c446ea6975d6e88",
       "layout": {
         "objects": [
           {
@@ -209,7 +209,7 @@
           {
             "id": "form3d-bench",
             "asset": "form3d-bench",
-            "name": "Chin’s Form 3D printer on its bench",
+            "name": "Chin’s Form 3D printer in its rack",
             "position": [
               0,
               0,
@@ -247,7 +247,7 @@
             "asset": "star-port",
             "name": "Star Port arcade cabinet",
             "position": [
-              -1.65,
+              -0.98,
               0,
               3.21
             ],

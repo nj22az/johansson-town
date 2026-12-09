@@ -91,18 +91,18 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   // 1997 bench: his library's models, packed by tools/pack-electrical-workshop.mjs (src/workshop/electrical-workshop.js).
   begin('electrical-workshop');
   electrical=buildElectricalWorkshop({room,collider,reg,action});
-  anchor([-.3,1.0,-2.85],'Complete the airport radio service','island-repair');
-  anchor([1.2,1.25,-3.05],'Tune workshop radio','radio','Workshop radio','Tetsuo has restored the tuner on the instrument shelf. Harbour weather and late-night music come through clearly, at fifty cycles a second.','Tetsuo');
-  anchor([4.0,1.5,.95],'Read the electrical safety checklist','read','Workshop safety checklist','Before work on anything: disconnect it, secure it against reconnection (lock and tag), prove it dead with a tested tester (live, dead, live), earth and short-circuit it where needed, and screen off live parts nearby. In Swedish, in Japanese and in Tetsuo’s pencil: the same five steps.');
+  anchor([-2.1,1.0,-2.85],'Complete the airport radio service','island-repair');
+  anchor([-2.6,1.4,-3.15],'Tune workshop radio','radio','Workshop radio','Tetsuo has restored the tuner on the instrument shelf. Harbour weather and late-night music come through clearly, at fifty cycles a second.','Tetsuo');
+  anchor([4.0,1.5,2.0],'Read the electrical safety checklist','read','Workshop safety checklist','Before work on anything: disconnect it, secure it against reconnection (lock and tag), prove it dead with a tested tester (live, dead, live), earth and short-circuit it where needed, and screen off live parts nearby. In Swedish, in Japanese and in Tetsuo’s pencil: the same five steps.');
   finish();begin('form3d-bench');
-  // Chin's Form 3D printer keeps its job, on a bench of the library's by the street window.
+  // Chin's Form 3D printer keeps its job, in its own rack on the street wall right of the door.
   workshop=buildWorkshopMachine({room,x:ELECTRICAL_WORKSHOP.form3d.x,z:ELECTRICAL_WORKSHOP.form3d.printerZ});workshop.group.rotation.y=Math.PI;
   anchor([ELECTRICAL_WORKSHOP.form3d.x,1.25,ELECTRICAL_WORKSHOP.form3d.printerZ-.35],'Use Form 3D printer','workshop','Form 3D printer',null,'Chin');
   finish();begin('grid-converter');
   buildGridConverter({room,collider,reg,action});
   finish();begin('star-port');
-  box('Star Port cabinet',[.60,1.48,.47],[-1.65,.74,hd-.29],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[-1.65,1.09,hd-.545],0x344f57);
-  const arcade=anchor([-1.65,1,hd-.57],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
+  box('Star Port cabinet',[.60,1.48,.47],[-.98,.74,hd-.29],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[-.98,1.09,hd-.545],0x344f57);
+  const arcade=anchor([-.98,1,hd-.57],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
   finish();begin('workshop-sign');
   board('CHIN & TETSUO ELECTRICAL','SWEDISH STANDARD · 400/230 V 50 Hz',[0,2.52,-hd+.08],3.65);
  }

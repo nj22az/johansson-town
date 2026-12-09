@@ -5,9 +5,9 @@ export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studi
 export const WORKSHOP_OBJECTS=Object.freeze({
  'workshop-shell':{name:'Room shell, door and lights',position:[0,0,0],locked:true},
  'electrical-workshop':{name:'The electrical workshop: benches, instruments, board and services',position:[0,0,0],locked:true},
- 'form3d-bench':{name:'Chin’s Form 3D printer on its bench',position:[0,0,0],locked:true},
+ 'form3d-bench':{name:'Chin’s Form 3D printer in its rack',position:[0,0,0],locked:true},
  'grid-converter':{name:'Frequency converter and step-up transformer',position:[0,0,0],locked:true},
- 'star-port':{name:'Star Port arcade cabinet',position:[-1.65,0,3.21]},
+ 'star-port':{name:'Star Port arcade cabinet',position:[-.98,0,3.21]},
  'workshop-sign':{name:'Workshop name board',position:[0,0,0],locked:true},
 });
 export const nativeObject=id=>({id,asset:id,name:WORKSHOP_OBJECTS[id].name,position:[...WORKSHOP_OBJECTS[id].position],rotation:[0,0,0],scale:1,visible:true,support:WORKSHOP_OBJECTS[id].locked?'attached':'resting'});
