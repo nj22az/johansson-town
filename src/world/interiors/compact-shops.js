@@ -5,9 +5,7 @@ import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import {addBookshopDetail} from './bookshop-detail.js';
 import {DOCK_WORKSHOP_ROOM} from '../dock-workshop-layout.js';
 import {buildWorkshopMachine} from '../../workshop/machine.js';
-import {buildMotorBench,MOTOR_BENCH,MOTOR_NOTE} from '../../workshop/motor-bench.js';
-import {buildTetsuoBench} from '../../workshop/tetsuo-bench.js';
-import {buildChinWall} from '../../workshop/chin-wall.js';
+import {buildElectricalWorkshop,buildGridConverter,ELECTRICAL_WORKSHOP} from '../../workshop/electrical-workshop.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {createMaterials} from '../../render/materials.js';
 import {buildShopDoor} from '../shop-door.js';
@@ -18,7 +16,7 @@ import {BOOKSHOP_WORKSHOP_ROOM} from '../bookshop-workshop-layout.js';
 // Each business owns its room layout and furniture.
 // Furniture and approaches are authored together; there is no generic room shell.
 export function buildCompactShop({site,room,reg:register,collider:addCollider,action,exit,studioLayout=undefined}){
- let workshop=null,tetsuo=null,chin=null,motor=null;const owned=[],workshopObjects=new Map();
+ let workshop=null,electrical=null;const owned=[],workshopObjects=new Map();
  const nativeLayout=site.industrialWorkshop?(studioLayout===undefined?WORKSHOP_PUBLICATION.layout:studioLayout):null;
  let active=null;
  const collider=(...args)=>{if(active)active.solids.push(args);else addCollider(...args);};
@@ -60,7 +58,7 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
  box('Street window',[.96,1.1,.025],[windowX,1.75,hd-.065],glass);
  for(const dx of [-.46,0,.46])box('Window joinery',[.04,1.1,.04],[windowX+dx,1.75,hd-.09],dark);
  const lamp=new THREE.MeshStandardMaterial({color:0xf3e4bd,emissive:0xffd69b,emissiveIntensity:.8});
- // The workshop has twin-tube fittings of its own (tetsuo-bench.js).
+ // The workshop has the library's LED luminaires of its own (electrical-workshop.js).
  if(!site.industrialWorkshop)for(const x of [-w*.25,w*.25])box('Ceiling strip',[.14,.055,Math.min(1.1,d*.5)],[x,2.7,0],lamp);
  room.add(new THREE.HemisphereLight(0xffead0,0x777465,1.35));const light=new THREE.PointLight(0xffdba4,1.35,8,2);light.position.set(0,2.35,0);room.add(light);
 
@@ -89,36 +87,26 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   // The name board hangs from the ceiling over the aisle, facing the door: the back wall is books.
   board('FRONT-ROW BOOKS','THE TOWN PAPER · READING COPIES',[0,2.42,-1.4],2.6);
  }else if(site.industrialWorkshop){
-  // Chin's half of the back wall (fabrication and the Form 3D printer); Tetsuo's electrical bench is the other half.
-  begin('fabrication-bench');
-  bench('Chin’s fabrication bench',-2.05,-hd+.32,3.95,.54);
-  workshop=buildWorkshopMachine({room,x:-1.24,z:-hd+.32});
-  anchor([-1.24,1.25,-hd+.58],'Use Form 3D printer','workshop','Form 3D printer',null,'Chin');
-  finish();begin('electrical-bench');
-  tetsuo=buildTetsuoBench({room,collider,reg,action});
-  anchor([-.1,1.0,-hd+.6],'Complete the airport radio service','island-repair');
-  anchor([2.92,1.15,-3.05],'Tune workshop radio','radio','Workshop radio','Tetsuo has restored the tuner. Harbour weather and late-night music come through clearly.','Tetsuo');
-  anchor([3.95,1.2,-2.66],'Read the electrical safety checklist','read','Workshop safety checklist','Isolate the bench at its switch, lock it and hang the tag, prove it dead with the tester (live, dead, live), and record the test before anything goes back into service.');
-  finish();begin('pattern-table');
-  bench('Pattern and calculation table',3.2,.3,.7,2.6);
-  finish();begin('chin-wall');
-  box('Tool board',[1.8,.38,.06],[-1.02,2.05,-hd+.08],dark);
-  for(let i=0;i<5;i++){box('Hanging hand tool',[.04,.31,.07],[-1.65+i*.29,2.02,-hd+.13],0x8b9994);box('Tool grip',[.07,.11,.07],[-1.65+i*.29,2.14,-hd+.13],0x7b4e38);}
-  // Chin's west wall (chin-wall.js): his tool board, parts, the outboard on its stand, the job board and the poster of
-  // Jonsson, the chief's kneeling-mechanic sculpture that stood on this floor until 20 October 2026 (the owner: "Maybe the
-  // Johnson mechanical statue should go; maybe he can be used for a poster in the workshop"). The floor is clear again.
-  chin=buildChinWall({room,collider,reg,action});
-  finish();begin('motor-bench');
-  // The site's IEC 90L pump motor (/motor-90l/) on Tetsuo's test bench, rating plate to the door.
-  motor=buildMotorBench({room,collider});
-  anchor([MOTOR_BENCH.x,1.05,MOTOR_BENCH.z+.18],'Look at the pump motor','motor-bench','Pump motor on the test bench',MOTOR_NOTE,'Tetsuo');
+  // The owner's Swedish-standard electrical workshop (9 December 2026), replacing Chin's fabrication wall and Tetsuo's
+  // 1997 bench: his library's models, packed by tools/pack-electrical-workshop.mjs (src/workshop/electrical-workshop.js).
+  begin('electrical-workshop');
+  electrical=buildElectricalWorkshop({room,collider,reg,action});
+  anchor([-2.1,1.0,-2.85],'Complete the airport radio service','island-repair');
+  anchor([-2.6,1.4,-3.15],'Tune workshop radio','radio','Workshop radio','Tetsuo has restored the tuner on the instrument shelf. Harbour weather and late-night music come through clearly, at fifty cycles a second.','Tetsuo');
+  anchor([4.0,1.5,2.0],'Read the electrical safety checklist','read','Workshop safety checklist','Before work on anything: disconnect it, secure it against reconnection (lock and tag), prove it dead with a tested tester (live, dead, live), earth and short-circuit it where needed, and screen off live parts nearby. In Swedish, in Japanese and in Tetsuo’s pencil: the same five steps.');
+  finish();begin('form3d-bench');
+  // Chin's Form 3D printer keeps its job, in its own rack on the street wall right of the door.
+  workshop=buildWorkshopMachine({room,x:ELECTRICAL_WORKSHOP.form3d.x,z:ELECTRICAL_WORKSHOP.form3d.printerZ});workshop.group.rotation.y=Math.PI;
+  anchor([ELECTRICAL_WORKSHOP.form3d.x,1.25,ELECTRICAL_WORKSHOP.form3d.printerZ-.35],'Use Form 3D printer','workshop','Form 3D printer',null,'Chin');
+  finish();begin('grid-converter');
+  buildGridConverter({room,collider,reg,action});
   finish();begin('star-port');
-  box('Star Port cabinet',[.60,1.48,.47],[-1.65,.74,hd-.29],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[-1.65,1.09,hd-.545],0x344f57);
-  const arcade=anchor([-1.65,1,hd-.57],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
+  box('Star Port cabinet',[.60,1.48,.47],[-.98,.74,hd-.29],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[-.98,1.09,hd-.545],0x344f57);
+  const arcade=anchor([-.98,1,hd-.57],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
   finish();begin('workshop-sign');
-  board('CHIN & TETSUO REPAIRS','ELECTRICAL · INSTRUMENTS · FORM 3D',[0,2.52,-hd+.08],3.65);
+  board('CHIN & TETSUO ELECTRICAL','SWEDISH STANDARD · 400/230 V 50 Hz',[0,2.52,-hd+.08],3.65);
  }
  finish();
  if(site.industrialWorkshop&&studioLayout===undefined)addPublishedWorkshopProps({room,collider:addCollider});
- return {...layout,workshopObjects,ready:motor?.ready||Promise.resolve(true),compact:true,workshop,tetsuo,chin,owned,ownedUpdate:dt=>{owned.forEach(actor=>actor.update(dt));tetsuo?.update(dt);},dispose:()=>{owned.forEach(actor=>actor.dispose());tetsuo?.dispose();chin?.dispose();}};
+ return {...layout,workshopObjects,ready:electrical?.ready||Promise.resolve(true),compact:true,workshop,electrical,owned,ownedUpdate:dt=>{owned.forEach(actor=>actor.update(dt));},dispose:()=>{owned.forEach(actor=>actor.dispose());electrical?.dispose();}};
 }

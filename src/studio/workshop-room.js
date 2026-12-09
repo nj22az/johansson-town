@@ -17,7 +17,7 @@ export async function buildWorkshopDraft(p){
  const api=buildCompactShop({site:{...DOCK_WORKSHOP,id:'form3d'},room,collider,reg:(o,label)=>{prompts.push({object:o,label});},action(){},exit(){},studioLayout:workshopLayout(p)});
  room.studioDispose=()=>{api.workshop?.dispose();api.dispose();};
  try{
-  const motorReady=await api.ready;if(p.objects.some(o=>o.id==='motor-bench'&&o.visible)&&motorReady!==true)throw Error('The pump motor model could not load.');
+  const modelsReady=await api.ready;if(p.objects.some(o=>o.id==='electrical-workshop'&&o.visible)&&modelsReady!==true)throw Error('The electrical workshop models could not load.');
   buildBusinessContent({site:{...DOCK_WORKSHOP,id:'form3d'},room,register:(object,label)=>prompts.push({object,label}),onInspect(){},onAction(){}});
   // The collision records carry the same owners and transformed rectangles as World's callback.
   colliders.length=0;for(const {colliders:cs} of api.workshopObjects.values())colliders.push(...cs);
