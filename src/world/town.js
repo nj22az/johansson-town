@@ -440,7 +440,7 @@ export function createTown(options){
      for(const p of world.people)if(p.g.visible&&!p.g.userData.indoors&&!p.g.userData.playerControlled)doorTraffic.push(p.g.position);
      for(const door of world.shopDoors)door.update(dt,doorTraffic);
     }
-    for(const shop of world.harbourShops)shop.update(true,day);
+    for(const shop of world.harbourShops){shop.update(true,day);shop.setClock?.(minutes);}
     baseUpdate(dt,time,day,minutes);
     for(const l of street.lights)l.intensity=THREE.MathUtils.damp(l.intensity,(1-day)*1.55,4,dt);
     street.glow.update(poolGlow(minutes));
