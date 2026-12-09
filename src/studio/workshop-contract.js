@@ -1,13 +1,12 @@
 /** The first native World room adapter. Stable assembly identities; no game state or DOM. */
 export const WORKSHOP_ID='dock-workshop';
-export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studio/workshop-room.js','src/world/interiors/workshop-props.js','src/world/interiors/compact-shops.js','src/world/interiors/business-content.js','src/world/dock-workshop-layout.js','src/workshop/tetsuo-bench.js','src/workshop/chin-wall.js','src/workshop/motor-bench.js','src/workshop/machine.js','assets/models/props/motor-90l-display.glb'];
+export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studio/workshop-room.js','src/world/interiors/workshop-props.js','src/world/interiors/compact-shops.js','src/world/interiors/business-content.js','src/world/dock-workshop-layout.js','src/workshop/electrical-workshop.js','src/workshop/electrical-workshop-items.js','src/workshop/machine.js','assets/models/workshop/electrical-workshop.glb'];
+// Since 9 December 2026 the room is the owner's Swedish-standard electrical workshop (src/workshop/electrical-workshop.js).
 export const WORKSHOP_OBJECTS=Object.freeze({
  'workshop-shell':{name:'Room shell, door and lights',position:[0,0,0],locked:true},
- 'fabrication-bench':{name:'Chin’s fabrication bench and printer',position:[0,0,0],locked:true},
- 'electrical-bench':{name:'Tetsuo’s working electrical corner',position:[0,0,0],locked:true},
- 'chin-wall':{name:'Chin’s tools, parts and outboard',position:[0,0,0],locked:true},
- 'pattern-table':{name:'Pattern and calculation table',position:[3.2,0,.3]},
- 'motor-bench':{name:'Pump motor and test bench',position:[1.75,0,.85]},
+ 'electrical-workshop':{name:'The electrical workshop: benches, instruments, board and services',position:[0,0,0],locked:true},
+ 'form3d-bench':{name:'Chin’s Form 3D printer on its bench',position:[0,0,0],locked:true},
+ 'grid-converter':{name:'Frequency converter and step-up transformer',position:[0,0,0],locked:true},
  'star-port':{name:'Star Port arcade cabinet',position:[-1.65,0,3.21]},
  'workshop-sign':{name:'Workshop name board',position:[0,0,0],locked:true},
 });

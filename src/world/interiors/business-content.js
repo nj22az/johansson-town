@@ -9,7 +9,10 @@ const positions={
  form3d:{keychain:{pos:[-1.97,.96,-.87]},model:{pos:[-.54,.99,-.87],scale:.30,upright:true},stepwise:{pos:[.93,.96,-.99]},github:{pos:[1.23,.96,-1.10],scale:.18},etsy:{pos:[1.97,.96,-.91],scale:.18}},
  office:{cv:{pos:[1.95,1.145,-2.64],scale:.32},linkedin:{pos:[-.12,.97,-2.70],scale:.28}},
 };
-const dockContent=Object.fromEntries(Object.entries(positions.form3d).map(([id,p],i)=>[id,{...p,pos:[3.2,p.pos[1],-.8+i*.525]}]));
+// Since 9 December 2026 the workshop's things lie either side of the Form 3D printer on Chin's bench by the window, the
+// last on the bench's instrument shelf (src/workshop/electrical-workshop.js ELECTRICAL_WORKSHOP.form3d; top 0.9075 m).
+const DOCK_SPOTS=[[-3.93,null,2.8],[-3.93,null,3.12],[-2.5,1.39,3.3],[-2.47,null,2.8],[-2.47,null,3.12]];
+const dockContent=Object.fromEntries(Object.entries(positions.form3d).map(([id,p],i)=>{const [x,y,z]=DOCK_SPOTS[i%DOCK_SPOTS.length];return [id,{...p,pos:[x,y??p.pos[1]+.01,z]}];}));
 export const BUSINESS_CONTENT=Object.freeze(positions);
 export const COMBINED_CONTENT=Object.freeze({
  ...Object.fromEntries(['book','book2','book3','book4','book5','book6'].map((id,i)=>[id,{pos:[-3.84,1.60,-1.4+i*.18],upright:true}])),
@@ -23,10 +26,9 @@ export const BUSINESS_CONTENT_CATALOGUE=ITEMS.map(item=>{
 export function buildBusinessContent({site,room,register,onInspect,onAction}){
  const entries=site.bookshop?Object.fromEntries(Object.entries(COMBINED_CONTENT).filter(([id])=>Object.hasOwn(positions.frontrow,id))):site.industrialWorkshop?dockContent:positions[site.id]||{},objects=new Map();
  for(const [id,placement] of Object.entries(entries)){
-  const table=site.industrialWorkshop?room.getObjectByName('world-room:pattern-table'):null;if(table&&!table.visible)continue;
   const original=ITEMS.find(item=>item.id===id);if(!original)continue;
   const item={...original,place:site.title,pos:placement.pos},object=makeContentObject(item,{pageScale:.5});
-  object.position.set(...placement.pos);object.rotation.x=placement.upright?0:-Math.PI/2+.12;object.scale.setScalar(placement.scale??.24);if(table){object.position.x-=3.2;object.position.z-=.3;table.add(object);}else room.add(object);
+  object.position.set(...placement.pos);object.rotation.x=placement.upright?0:-Math.PI/2+.12;object.scale.setScalar(placement.scale??.24);room.add(object);
   object.userData.npcInteraction=false;register(object,id==='stepwise'&&onAction?'Use StepWise calculator':'Lift '+item.title,()=>id==='stepwise'&&onAction?onAction('stepwise'):onInspect(item),true);objects.set(id,object);
  }
  return {items:BUSINESS_CONTENT_CATALOGUE,objects};
