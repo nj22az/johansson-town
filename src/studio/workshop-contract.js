@@ -1,6 +1,6 @@
 /** The first native World room adapter. Stable assembly identities; no game state or DOM. */
 export const WORKSHOP_ID='dock-workshop';
-export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studio/workshop-room.js','src/world/interiors/workshop-props.js','src/world/interiors/compact-shops.js','src/world/interiors/business-content.js','src/world/dock-workshop-layout.js','src/workshop/electrical-workshop.js','src/workshop/electrical-workshop-items.js','src/workshop/machine.js','assets/models/workshop/electrical-workshop.glb'];
+export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studio/workshop-room.js','src/world/interiors/workshop-props.js','src/world/interiors/compact-shops.js','src/world/interiors/business-content.js','src/world/dock-workshop-layout.js','src/workshop/electrical-workshop.js','src/workshop/electrical-workshop-items.js','src/workshop/workshop-lived-in.js','src/workshop/machine.js','assets/models/workshop/electrical-workshop.glb','assets/models/workshop/workshop-lived-in.glb','assets/graphics/workshop/workshop-wall.webp','assets/graphics/workshop/workshop-floor.webp','assets/graphics/workshop/workshop-ceiling.webp'];
 // Since 9 December 2026 the room is the owner's Swedish-standard electrical workshop (src/workshop/electrical-workshop.js).
 export const WORKSHOP_OBJECTS=Object.freeze({
  'workshop-shell':{name:'Room shell, door and lights',position:[0,0,0],locked:true},

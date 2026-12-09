@@ -6,6 +6,7 @@ import {addBookshopDetail} from './bookshop-detail.js';
 import {DOCK_WORKSHOP_ROOM} from '../dock-workshop-layout.js';
 import {buildWorkshopMachine} from '../../workshop/machine.js';
 import {buildElectricalWorkshop,buildGridConverter,ELECTRICAL_WORKSHOP} from '../../workshop/electrical-workshop.js';
+import {buildWorkshopLivedIn,applyWorkshopSurfaces,WORKSHOP_LIVED_IN,CONSOLE_NOTE} from '../../workshop/workshop-lived-in.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {createMaterials} from '../../render/materials.js';
 import {buildShopDoor} from '../shop-door.js';
@@ -16,7 +17,7 @@ import {BOOKSHOP_WORKSHOP_ROOM} from '../bookshop-workshop-layout.js';
 // Each business owns its room layout and furniture.
 // Furniture and approaches are authored together; there is no generic room shell.
 export function buildCompactShop({site,room,reg:register,collider:addCollider,action,exit,studioLayout=undefined}){
- let workshop=null,electrical=null;const owned=[],workshopObjects=new Map();
+ let workshop=null,electrical=null,livedIn=null;const owned=[],workshopObjects=new Map();
  const nativeLayout=site.industrialWorkshop?(studioLayout===undefined?WORKSHOP_PUBLICATION.layout:studioLayout):null;
  let active=null;
  const collider=(...args)=>{if(active)active.solids.push(args);else addCollider(...args);};
@@ -60,7 +61,9 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
  const lamp=new THREE.MeshStandardMaterial({color:0xf3e4bd,emissive:0xffd69b,emissiveIntensity:.8});
  // The workshop has the library's LED luminaires of its own (electrical-workshop.js).
  if(!site.industrialWorkshop)for(const x of [-w*.25,w*.25])box('Ceiling strip',[.14,.055,Math.min(1.1,d*.5)],[x,2.7,0],lamp);
- room.add(new THREE.HemisphereLight(0xffead0,0x777465,1.35));const light=new THREE.PointLight(0xffdba4,1.35,8,2);light.position.set(0,2.35,0);room.add(light);
+ room.add(new THREE.HemisphereLight(0xffead0,0x777465,1.35));const light=new THREE.PointLight(0xffdba4,site.industrialWorkshop?.55:1.35,8,2);light.position.set(0,2.35,0);room.add(light);
+ // The workshop's paint, floor and ceiling tiles are baked in Blender (workshop-lived-in.js); the luminaires light it, so the room lamp is low.
+ if(site.industrialWorkshop)applyWorkshopSurfaces(room,{width:w,depth:d});
 
  finish();
  if(site.bookshop){
@@ -91,6 +94,8 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   // 1997 bench: his library's models, packed by tools/pack-electrical-workshop.mjs (src/workshop/electrical-workshop.js).
   begin('electrical-workshop');
   electrical=buildElectricalWorkshop({room,collider,reg,action});
+  livedIn=buildWorkshopLivedIn({room,collider});
+  anchor([WORKSHOP_LIVED_IN.consoles.x,WORKSHOP_LIVED_IN.consoles.y,WORKSHOP_LIVED_IN.consoles.z],'Look at the console repairs','read',CONSOLE_NOTE.title,CONSOLE_NOTE.text,CONSOLE_NOTE.worker);
   anchor([-2.1,1.0,-2.85],'Complete the airport radio service','island-repair');
   anchor([-2.6,1.4,-3.15],'Tune workshop radio','radio','Workshop radio','Tetsuo has restored the tuner on the instrument shelf. Harbour weather and late-night music come through clearly, at fifty cycles a second.','Tetsuo');
   anchor([4.0,1.5,2.0],'Read the electrical safety checklist','read','Workshop safety checklist','Before work on anything: disconnect it, secure it against reconnection (lock and tag), prove it dead with a tested tester (live, dead, live), earth and short-circuit it where needed, and screen off live parts nearby. In Swedish, in Japanese and in Tetsuo’s pencil: the same five steps.');
@@ -104,9 +109,9 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   box('Star Port cabinet',[.60,1.48,.47],[-.98,.74,hd-.29],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[-.98,1.09,hd-.545],0x344f57);
   const arcade=anchor([-.98,1,hd-.57],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
   finish();begin('workshop-sign');
-  board('CHIN & TETSUO ELECTRICAL','SWEDISH STANDARD · 400/230 V 50 Hz',[0,2.52,-hd+.08],3.65);
+  board('CHIN & TETSUO ELECTRICAL','SWEDISH STANDARD · 400/230 V 50 Hz',[0,2.2,-hd+.3],3.65);
  }
  finish();
  if(site.industrialWorkshop&&studioLayout===undefined)addPublishedWorkshopProps({room,collider:addCollider});
- return {...layout,workshopObjects,ready:electrical?.ready||Promise.resolve(true),compact:true,workshop,electrical,owned,ownedUpdate:dt=>{owned.forEach(actor=>actor.update(dt));},dispose:()=>{owned.forEach(actor=>actor.dispose());electrical?.dispose();}};
+ return {...layout,workshopObjects,ready:electrical?Promise.all([electrical.ready,livedIn?.ready]).then(([a])=>a):Promise.resolve(true),livedIn,compact:true,workshop,electrical,owned,ownedUpdate:dt=>{owned.forEach(actor=>actor.update(dt));},dispose:()=>{owned.forEach(actor=>actor.dispose());electrical?.dispose();}};
 }
