@@ -1,0 +1,211 @@
+/* The island game loop's HUD (src/play/play-hud.js): the objective chip and level badge at the top right, reward
+   toasts under them, a level-up or keepsake card that comes and goes by itself, and the island journal (stamp card,
+   errands, keepsakes).
+
+   It keeps to the quiet HUD (quiet-hud.css; the owner, 20 October 2026: "this nice picture is almost ruined by the
+   ui"): the same translucent cream surfaces and tokens, dimmed by html.hud-idle and gone in html.hud-photo. Colours are
+   the brand's (brand/brand.json): ink #263d39, green #16815e, cream #f5f5ec, the interface green #06c755 for marks.
+   Load it after quiet-hud.css so the --hud-* tokens are defined (each has a fallback here too).
+
+   Where things sit, clear of the existing HUD (index.html):
+   - The place chip is top left; the town book button is top right with a mouse and bottom right on touch; the touch
+     stick is bottom left, Jump bottom right, the action pill bottom centre; captions sit under the place chip on
+     touch (top + 44px) and above the pill with a mouse; #waypoint is at about top + 102px on the left.
+   - So the strip takes the top right (left of the book button with a mouse), and on a narrow portrait screen drops to
+     a second row on the right. Toasts stack under the strip; cards sit at the upper centre.
+
+   Motion (docs/ANIMATION-STANDARD.md, "The game's screens": 100–400 ms from a small fixed scale, ease out arriving,
+   ease in leaving, reduced motion respected, nothing makes the player wait). The scale is timing-calibration's:
+   fast 150 ms, normal 250 ms (toast and journal entrance; notifications-toasts 200–300 ms, modals-dialogs 250–350 ms),
+   slow 350 ms (a card, the bar filling), exit 200 ms (toast exit 150–250 ms, modal exit 200 ms). Calm register (section
+   2): no overshoot or bounce, small travel. src/play/play-hud.js PLAY_MOTION holds the same numbers for its timers. */
+:root{
+ --play-ink:#263d39;
+ --play-green:#16815e;
+ --play-cream:#f5f5ec;
+ --play-mark:#06c755;
+ --play-surface:var(--hud-surface,rgb(245 245 236 / .82));
+ --play-surface-strong:var(--hud-surface-strong,rgb(245 245 236 / .96));
+ --play-edge:var(--hud-edge,rgb(255 255 255 / .55));
+ --play-font:var(--hud-font,var(--line-font,system-ui,sans-serif));
+ --play-top:var(--hud-top,max(16px,env(safe-area-inset-top)));
+ --play-right:max(16px,env(safe-area-inset-right));
+ --play-fast:150ms;
+ --play-normal:250ms;
+ --play-slow:350ms;
+ --play-exit:200ms;
+ --play-ease-out:cubic-bezier(0,0,.2,1);
+ --play-ease-in:cubic-bezier(.4,0,1,1);
+}
+
+/* ---------- the strip: objective chip and level badge ---------- */
+.play-hud .play-strip{position:fixed;z-index:10;top:var(--play-top);right:calc(var(--play-right) + 52px);display:flex;align-items:center;justify-content:flex-end;gap:8px;
+ max-width:min(560px,calc(100vw - 260px - env(safe-area-inset-left) - env(safe-area-inset-right)));pointer-events:none;
+ opacity:var(--hud-dim,1);transition:opacity var(--hud-fade,180ms) ease;font-family:var(--play-font);color:var(--play-ink)}
+.play-hud :is(.play-objective,.play-badge){box-sizing:border-box;height:32px;border:1px solid var(--play-edge);border-radius:16px;background:var(--play-surface);color:var(--play-ink);
+ -webkit-backdrop-filter:var(--hud-blur,blur(14px) saturate(1.3));backdrop-filter:var(--hud-blur,blur(14px) saturate(1.3));box-shadow:none}
+.play-hud .play-objective{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:0 8px 0 10px;font:600 13px/1 var(--play-font)}
+.play-hud .play-objective[hidden]{display:none}
+.play-hud .play-objective-icon{flex:none;display:grid;place-items:center;width:18px;height:18px;color:var(--play-green)}
+.play-hud :is(.play-objective-icon,.play-compass,.play-toast-icon,.play-keepsake-icon,.play-journal-close) svg{display:block;width:100%;height:100%}
+.play-hud .play-objective-text{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.play-hud .play-objective-distance{flex:none;color:#4a5b57;font-variant-numeric:tabular-nums}
+.play-hud .play-objective-distance[hidden]{display:none}
+/* The arrow turns with the player every frame, so it has no transition: an eased lag would read as drift. */
+.play-hud .play-compass{flex:none;display:grid;place-items:center;width:18px;height:18px;color:var(--play-green);transform-origin:50% 50%}
+.play-hud .play-compass[hidden]{display:none}
+
+.play-hud .play-badge{position:relative;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:6px;padding:0 12px 3px;pointer-events:auto;cursor:pointer;
+ font:700 13px/1 var(--play-font);letter-spacing:.01em;flex:none;-webkit-tap-highlight-color:transparent;transition:background var(--play-fast) var(--play-ease-out)}
+/* A 32-high pill in a 44-point target, like the title's Studio link. */
+.play-hud .play-badge::after{content:"";position:absolute;inset:-6px -2px}
+.play-hud .play-badge:hover{background:var(--play-surface-strong)}
+.play-hud .play-badge:focus-visible{outline:2px solid var(--play-green);outline-offset:2px}
+.play-hud .play-badge-level{color:var(--play-green);font-weight:800}
+.play-hud .play-badge-title{max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.play-hud .play-bar{display:block;height:3px;border-radius:2px;background:rgb(38 61 57 / .14);overflow:hidden}
+.play-hud .play-badge .play-bar{position:absolute;left:12px;right:12px;bottom:4px}
+.play-hud .play-bar-fill{display:block;height:100%;border-radius:inherit;background:var(--play-green);transform-origin:left center;transform:scaleX(0);
+ transition:transform var(--play-slow) var(--play-ease-out)}
+
+/* With a mouse, captions sit at the bottom, so the top right is the strip's own. On touch the book button is at the
+   bottom right, so the strip goes to the corner. */
+@media(pointer:coarse){.play-hud .play-strip{right:var(--play-right)}}
+/* A narrow portrait screen: the place chip needs the top row, so the strip drops to a second row on the right, and the
+   title gives way to the level. Captions on touch appear at that height: the strip steps aside while one is up. */
+@media(max-width:600px){
+ .play-hud .play-strip{top:calc(var(--play-top) + 40px);right:var(--play-right);max-width:calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+ .play-hud .play-badge-title{display:none}
+ .play-hud .play-badge{grid-template-columns:auto}
+}
+@media(max-width:600px) and (pointer:coarse){body:has(#subtitle.on) .play-hud .play-strip{opacity:0}}
+/* A short landscape phone: no room for long objectives beside the chip. */
+@media(max-height:500px){.play-hud .play-strip{max-width:min(460px,calc(100vw - 240px))}.play-hud .play-badge-title{max-width:110px}}
+
+/* ---------- toasts ---------- */
+.play-hud .play-toasts{position:fixed;z-index:10;top:calc(var(--play-top) + 44px);right:var(--play-right);display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+ width:min(320px,calc(100vw - 32px));pointer-events:none;font-family:var(--play-font)}
+@media(max-width:600px){.play-hud .play-toasts{top:calc(var(--play-top) + 84px)}}
+.play-hud .play-toast{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 14px 8px 10px;box-sizing:border-box;border:1px solid var(--play-edge);border-radius:18px;
+ background:var(--play-surface-strong);color:var(--play-ink);-webkit-backdrop-filter:var(--hud-blur,blur(14px) saturate(1.3));backdrop-filter:var(--hud-blur,blur(14px) saturate(1.3));
+ font:700 14px/1.3 var(--play-font);box-shadow:0 4px 20px #263d3912;
+ animation:play-arrive var(--play-normal) var(--play-ease-out) both}
+.play-hud .play-toast-icon{flex:none;width:18px;height:18px;color:var(--play-green)}
+.play-hud .play-toast.leaving{animation:play-leave var(--play-exit) var(--play-ease-in) both}
+
+/* ---------- cards: level-up and keepsake ---------- */
+.play-hud .play-cards{position:fixed;z-index:11;left:50%;top:max(18%,calc(var(--play-top) + 88px));transform:translateX(-50%);width:min(340px,calc(100vw - 32px));pointer-events:none;font-family:var(--play-font)}
+@media(max-height:500px){.play-hud .play-cards{top:calc(var(--play-top) + 8px);width:min(320px,calc(100vw - 520px));min-width:260px}}
+.play-hud .play-card{position:relative;box-sizing:border-box;padding:18px 20px 16px;border:1px solid #263d3920;border-radius:18px;background:var(--play-cream);color:var(--play-ink);
+ box-shadow:0 4px 20px #263d3920;text-align:center;pointer-events:auto;cursor:pointer;
+ animation:play-arrive var(--play-slow) var(--play-ease-out) both}
+.play-hud .play-card.leaving{animation:play-leave var(--play-exit) var(--play-ease-in) both;pointer-events:none}
+.play-hud .play-card-kicker{margin:0 0 4px;color:var(--play-green);font:800 12px/1.3 var(--play-font);letter-spacing:.08em;text-transform:uppercase}
+.play-hud .play-card-title{margin:0;font:800 22px/1.25 var(--play-font);color:var(--play-ink)}
+.play-hud .play-card-text{margin:6px 0 0;font:400 14px/1.45 var(--play-font)}
+.play-hud .play-card-unlocks{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #263d3918;text-align:left;display:grid;gap:6px}
+.play-hud .play-card-unlocks li{display:grid;gap:1px;font:400 13px/1.35 var(--play-font)}
+.play-hud .play-card-unlocks b{font-weight:700;color:var(--play-green)}
+.play-hud .play-card-ok{margin-top:12px;min-height:44px;min-width:88px;padding:0 18px;border:0;border-radius:14px;background:var(--play-green);color:#fff;font:700 15px/1 var(--play-font);cursor:pointer}
+.play-hud .play-card-ok:focus-visible{outline:3px solid var(--play-green);outline-offset:3px}
+
+/* ---------- the journal ---------- */
+.play-hud .play-journal-backdrop{position:fixed;z-index:20;inset:0;display:grid;place-items:center;box-sizing:border-box;
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ background:rgb(38 61 57 / .32);pointer-events:auto;font-family:var(--play-font);
+ animation:play-fade-in var(--play-exit) var(--play-ease-out) both}
+.play-hud .play-journal-backdrop[hidden]{display:none}
+.play-hud.journal-leaving .play-journal-backdrop{animation:play-fade-out var(--play-exit) var(--play-ease-in) both;pointer-events:none}
+.play-hud .play-journal{display:flex;flex-direction:column;width:min(640px,100%);max-height:100%;box-sizing:border-box;border:1px solid #263d3920;border-radius:18px;
+ background:var(--play-cream);color:var(--play-ink);box-shadow:0 4px 20px #263d3920;overflow:hidden;
+ animation:play-arrive var(--play-normal) var(--play-ease-out) both}
+.play-hud.journal-leaving .play-journal{animation:play-leave var(--play-exit) var(--play-ease-in) both}
+.play-hud .play-journal-head{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 10px}
+.play-hud .play-journal-heading{flex:1;min-width:0}
+.play-hud .play-journal-title{margin:0;font:800 22px/1.25 var(--play-font);color:var(--play-ink)}
+.play-hud .play-journal-level{margin:4px 0 8px;font:600 14px/1.4 var(--play-font);color:var(--play-green)}
+.play-hud .play-bar-wide{height:6px;border-radius:3px}
+.play-hud .play-journal-close{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1px solid #263d3920;border-radius:14px;background:var(--play-cream);color:var(--play-ink);cursor:pointer}
+.play-hud .play-tabs{display:flex;gap:6px;padding:0 18px 10px;border-bottom:1px solid #263d3918;overflow-x:auto}
+.play-hud .play-tab{flex:none;min-height:44px;padding:0 16px;border:1px solid #263d3920;border-radius:14px;background:transparent;color:var(--play-ink);font:700 14px/1 var(--play-font);cursor:pointer;
+ transition:background var(--play-fast) var(--play-ease-out),color var(--play-fast) var(--play-ease-out)}
+.play-hud .play-tab[aria-selected=true]{background:var(--play-green);border-color:var(--play-green);color:#fff}
+.play-hud :is(.play-tab,.play-journal-close,.play-accept):focus-visible{outline:3px solid var(--play-green);outline-offset:2px}
+.play-hud .play-journal-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 18px;-webkit-overflow-scrolling:touch}
+.play-hud .play-page[hidden]{display:none}
+.play-hud .play-page-summary{margin:0 0 12px;font:400 14px/1.45 var(--play-font);color:#4a5b57}
+
+.play-hud .play-quarter{margin:0 0 16px}
+.play-hud .play-quarter-title{margin:0 0 8px;font:700 15px/1.3 var(--play-font);color:var(--play-ink)}
+.play-hud .play-quarter.complete .play-quarter-title{color:var(--play-green)}
+.play-hud .play-stamp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px}
+.play-hud .play-stamp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.play-hud .play-stamp-face{display:grid;place-items:center;width:64px;height:64px;border:2px dashed rgb(38 61 57 / .28);border-radius:50%;box-sizing:border-box;overflow:hidden}
+.play-hud .play-stamp.collected .play-stamp-face{border:2px solid var(--play-green);background:#fff}
+.play-hud .play-stamp-face canvas{display:block;position:static;inset:auto;width:64px;height:64px;touch-action:auto}
+.play-hud .play-stamp-name{font:600 11px/1.3 var(--play-font);color:#4a5b57;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.play-hud .play-stamp.collected .play-stamp-name{color:var(--play-ink)}
+
+.play-hud :is(.play-errands,.play-keepsakes){list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.play-hud .play-errand,.play-hud .play-keepsake{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #263d3918;border-radius:14px;background:#fff}
+.play-hud .play-errand-text,.play-hud .play-keepsake>div{flex:1;min-width:0;display:grid;gap:2px}
+.play-hud :is(.play-errand-text,.play-keepsake) b{font:700 15px/1.3 var(--play-font)}
+.play-hud :is(.play-errand-text,.play-keepsake) span{font:400 13px/1.4 var(--play-font);color:#4a5b57}
+.play-hud .play-accept{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--play-green);color:#fff;font:700 15px/1 var(--play-font);cursor:pointer}
+.play-hud .play-accept:hover{background:#126c4f}
+.play-hud .play-errand-state{flex:none;font:700 13px/1 var(--play-font);color:var(--play-green)}
+.play-hud .play-errand-done{opacity:.7}
+.play-hud .play-keepsake-icon{flex:none;width:24px;height:24px;color:rgb(38 61 57 / .3)}
+.play-hud .play-keepsake.earned .play-keepsake-icon{color:var(--play-green)}
+.play-hud .play-keepsake:not(.earned) b{color:#4a5b57}
+@media(max-height:500px){
+ .play-hud .play-journal-head{padding:12px 14px 6px}
+ .play-hud .play-journal-title{font-size:18px}
+ .play-hud .play-tabs{padding:0 14px 8px}
+ .play-hud .play-journal-body{padding:10px 14px 14px}
+}
+
+/* ---------- motion ---------- */
+@keyframes play-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes play-leave{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-4px)}}
+@keyframes play-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes play-fade-out{from{opacity:1}to{opacity:0}}
+
+/* ---------- the quiet HUD's states ---------- */
+/* Idle: the strip fades with the rest, slowly, and comes back quickly (quiet-hud.css's timings). Rewards still show. */
+html.hud-idle .play-hud .play-strip{transition-duration:.9s}
+/* Photo mode: nothing but the picture. */
+html.hud-photo .play-hud :is(.play-strip,.play-toasts,.play-cards){visibility:hidden}
+html.hud-photo .play-hud :is(.play-strip,.play-toasts,.play-cards) *{pointer-events:none!important}
+/* A conversation, the town book or another window has the screen: the strip steps back. */
+:is(body.conversation-open,body.town-menu-open) .play-hud .play-strip,
+body:has(#activity:not(.hidden),#directory:not(.hidden),#cameraPanel:not([hidden]),#photoStudio:not([hidden])) .play-hud .play-strip{opacity:0;pointer-events:none}
+body:has(#activity:not(.hidden),#directory:not(.hidden)) .play-hud .play-strip *{pointer-events:none}
+body.conversation-open .play-hud .play-toasts{opacity:0}
+
+@media(prefers-reduced-motion:reduce){
+ .play-hud *,.play-hud .play-strip{animation:none!important;transition:none!important}
+}
+.play-hud.play-reduced *,.play-hud.play-reduced .play-strip{animation:none!important;transition:none!important}
+
+/* Stamp card covers (progress.js UNLOCKS): the journal's top edge and tabs take the cover's colour. */
+.play-hud .play-journal[data-cover]{border-top:8px solid var(--play-cover,#16815e)}
+.play-hud .play-journal[data-cover="cover-sea-glass"]{--play-cover:#8ec5c0}
+.play-hud .play-journal[data-cover="cover-pandanus"]{--play-cover:#7a9a4a}
+.play-hud .play-journal[data-cover="cover-hibiscus"]{--play-cover:#c8414b}
+.play-hud .play-journal[data-cover="cover-harbour"]{--play-cover:#24456b}
+.play-hud .play-journal[data-cover="cover-sunset"]{--play-cover:#e0a33a}
+.play-hud .play-journal[data-cover="cover-coral"]{--play-cover:#e88a7d}
+.play-hud .play-journal[data-cover="cover-bingata"]{--play-cover:#d9a320;border-top-style:double;border-top-width:10px}
+.play-hud .play-journal[data-cover="cover-lantern"]{--play-cover:#d7832f}
+.play-hud .play-journal[data-cover="cover-treasure"]{--play-cover:#b8902d;border-top-style:double;border-top-width:10px}
+
+/* The head and the tabs keep their height; only the page scrolls (a phone held landscape is about 390 px tall). */
+.play-hud .play-journal-head,.play-hud .play-tabs{flex:none}
+@media (max-height:480px){
+ .play-hud .play-journal-head{padding:12px 14px 6px}
+ .play-hud .play-journal-title{font-size:18px}
+ .play-hud .play-journal-level{margin:2px 0 6px}
+ .play-hud .play-tabs{padding:0 14px 8px}
+ .play-hud .play-tab{min-height:38px}
+}

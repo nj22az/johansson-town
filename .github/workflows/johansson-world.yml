@@ -95,7 +95,9 @@ jobs:
           if-no-files-found: warn
   guard:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 14 min 38 s on main on 9 December 2026 (runs for #6 and #7), of the 15 it had: island play's five suites tipped it
+    # over. The same margin the iPhone and iPad checks were given.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:

@@ -259,3 +259,8 @@ window-evenings.test.mjs
 wet-streets.test.mjs
 wayfinding.test.mjs
 ride-through.test.mjs
+play-stamps.test.mjs
+play-errands.test.mjs
+play-progress.test.mjs
+play-juice.test.mjs
+play-index.test.mjs

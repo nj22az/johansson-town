@@ -90,8 +90,12 @@ const boot=async(reload=false,natural=false)=>{
  if(report.steps.length){
   await settleLoads();
  }
+ // tv-youtube=0: the izakaya television's real YouTube player (izakaya-tv-youtube.js, 27 November 2026) keeps
+ // pinging youtube-nocookie.com while it plays, so the page never reaches networkidle and settleLoads times out
+ // after the Izakaya visit. The overlay has its own tests (izakaya-tv-youtube.test.mjs, tv-overlay-shots.mjs);
+ // here the tube shows its still and the rooms, doors and resource lifetimes are checked as before.
  if(reload)await page.reload({waitUntil:'domcontentloaded'});
- else await page.goto(`http://127.0.0.1:${server.address().port}/johansson-town/${natural?'':'?audit&spawn=ferry&cinematic=off'}`,{waitUntil:'domcontentloaded'});
+ else await page.goto(`http://127.0.0.1:${server.address().port}/johansson-town/${natural?'':'?audit&spawn=ferry&cinematic=off&tv-youtube=0'}`,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__JOHANSSON_LOADING__?.snapshot().ready||window.__JOHANSSON_LOADING__?.snapshot().error,null,{timeout:240000});
  const ready=await state();assert.equal(ready.loading?.error,null,JSON.stringify(ready));
  await page.locator('#enter').tap();

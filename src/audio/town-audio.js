@@ -156,6 +156,8 @@ function updateScape(player,{minutes,rain,inside,paused,ferry}){
  }
 }
 export const townAudio={
+  /** The town's AudioContext once sound is unlocked, else null (island play's chimes share it: src/play/juice.js). */
+  get context(){return ctx;},
   stopSpeech(){speechRequest++;if(speech){try{speech.source.stop();}catch{}speech=null;}},
   async speak(id){
     this.stopSpeech();if(!enabled||!ctx||!id||!/^[a-z0-9-]+$/.test(id))return;
