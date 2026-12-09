@@ -11,11 +11,9 @@ const scenery=new Set(['src/world/ferry-boards.js','src/play/stamps.js','src/wor
  // The names painted on the fishing and cargo boats' bows, Sakura's shelf talkers (each with its English line), the face
  // glyph table (an open-mouthed 口 is a drawing, not a word) and the quay's painted signs.
  'src/world/harbour-boats.js','src/world/interiors/sakura-shelf-edge.js','src/avatars/face.js','src/world/quay-dressing.js',
- // The labels on Tetsuo's bench kit (分電盤, 感電注意, the parts drawers), each item's `jp` beside its English `en`.
- 'src/workshop/tetsuo-bench.js',
- // Chin's wall: the bins' katakana labels, the outboard's decal, the 消火器 sign, Sakura Trading's calendar and the poster's
- // fair line, each item's `jp` beside its English `en`.
- 'src/workshop/chin-wall.js',
+ // The electrical workshop's supply corner: its plates in Swedish and Japanese (周波数変換器, 昇圧変圧器, 引込口), each beside
+ // its Swedish and English line; the room is a Swedish workshop in Minato.
+ 'src/workshop/electrical-workshop.js',
  // The printed headings of Sakura's papers (納品書, 請求書 …), each shown beside its English title.
  'src/commerce/paperwork.js',
  // Sakura's small office: each thing's `jp` beside its English name, and the calendar, rota, plate and TV's printed headings.

@@ -9,7 +9,6 @@ import {FLYER_ITEM,FLYER_PATH,FLYER_PAPER,collectSakuraFlyer} from './src/commer
 import {WOODLAND_POSTER} from './src/world/woodland-poster.js';
 import {restoreIsland} from './src/island/services.js';
 import {HOUSE_SAVE,restoreHouseState} from './src/world/johansson-house.js';
-import {MOTOR_LINKS} from './src/workshop/motor-bench.js';
 import {playerRecipe} from './src/avatars/actors.js';
 import {BUDGET,WEB_PURSE} from './src/edition.js';
 import {encodeRecipe} from './src/avatars/recipe.js';
@@ -1241,11 +1240,6 @@ export function createActivities({say,onLook=null,onLaundry=()=>{},onKaraoke=nul
   function inspect(name,detail){if(name==='Convex traffic mirror'){note('Traffic mirror: Tama was behind me. No cat when I turned.');say('A ginger shape in the mirror. Behind you: only the street.',5);}// (the thing itself, held up big, when the game can show it: ui/look-viewer.js; the words alone otherwise)
     const words=detail||'A thumb-sized clean patch marks the part everybody touches.';if(onLook?.(name,words))return;show(name,words,[['Close',close]]);}
   function read(name,detail){if(/harbour notice/i.test(String(name))&&hasDailyQuest(state,'notice')&&!isDailyDone(state,'notice')){markDailyDone(state,'notice');save();say(NOTICE_NUDGE,6);}show(name,detail||'One corner is pinned with a bent brass tack. Read the complete dispatch at the Field Notes rack.',[['Put it back',close]]);}
-  // Links out to the full motor model and Erik's routine in a new tab, so the town keeps its place.
-  function motorBench(name,detail){
-    const open=href=>()=>window.open(href,'_blank','noopener');
-    show(name,detail,[['See the full strip-down',open(MOTOR_LINKS.stripDown)],['Watch Erik’s routine',open(MOTOR_LINKS.routine)],['Close',close]]);
-  }
   function operate(name,detail){
     // On the web the machines are display pieces (edition.js `machinery`): what they are, nothing to work.
     if(!BUDGET.machinery){show(name,detail||'A working machine from the late 1980s.',[['Leave',close]]);return;}
@@ -1515,7 +1509,6 @@ export function createActivities({say,onLook=null,onLaundry=()=>{},onKaraoke=nul
       // A broadcast is watched, not filed: the set is switched off, nothing goes in the archive.
       case 'watch':show(name,String(detail||''),[['Switch it off',close]]);break;
       case 'youtube-watch':youtubeViewer(name||'Minato television',detail);break;
-      case 'motor-bench':motorBench(name,detail);break;
       case 'read':if(typeof detail==='string')fileDocument(state,{type:'Notice',title:name,text:detail,source:'notice:'+name,organisation:'Community Hall'},getMinutes());save();read(name,detail);break;
       case 'machine':operate(name,detail);break;
       case 'store-table':tableService();break;
