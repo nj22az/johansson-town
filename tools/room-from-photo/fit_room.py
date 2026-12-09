@@ -185,7 +185,7 @@ def fit(work):
             high = facing & (q[:, 1] > floor + 1.6) & (q[:, 1] < ceiling - 0.1)
             if cand:
                 pos = max(c_ * sgn for c_, _ in cand) * sgn
-            if high.sum() > max(300, 0.003 * len(q)):
+            if cand and high.sum() > max(300, 0.003 * len(q)):   # only to refine a wall that passed wide()
                 hv = q[high, ax]; hv = hv[(hv - cam[ax]) * sgn > 0.3]
                 if cand:
                     hv = hv[np.abs(hv - pos) < 0.8]

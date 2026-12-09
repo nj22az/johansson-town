@@ -24,9 +24,22 @@ ap.add_argument('work'); ap.add_argument('--name', default='room'); ap.add_argum
 ap.add_argument('--depth', type=float); ap.add_argument('--height', type=float); ap.add_argument('--soften', type=float, default=0.15)
 ap.add_argument('--relief', action='store_true'); ap.add_argument('--render', action='store_true')
 ap.add_argument('--no-ceiling', action='store_true')
+ap.add_argument('--scale', type=float, default=1.0, help='one photo cannot know true scale: e.g. 0.83 if a tatami reads 1.1 m')
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 work = Path(a.work).resolve(); R = json.loads((work / 'room.json').read_text())
 
+def _scale(r, k):
+    if k == 1.0:
+        return r
+    r['size'] = {a_: v * k for a_, v in r['size'].items()}
+    for o in r['openings']:
+        for f in ('along', 'width', 'sill', 'height'):
+            o[f] *= k
+    for p in r['pieces']:
+        p['centre'] = [v * k for v in p['centre']]; p['size'] = [v * k for v in p['size']]
+    r['camera']['position'] = [v * k for v in r['camera']['position']]
+    return r
+R = _scale(R, a.scale)
 W, D, H = R['size']['width_x'], R['size']['depth_z'], R['size']['height_y']
 x0, x1, z0, z1 = -W / 2, W / 2, -D / 2, D / 2
 notes = []
@@ -171,13 +184,13 @@ if a.relief:
 audit = {'name': a.name, 'glb': glb.name, 'triangles': tris, 'materials': len(M), 'size_m': [round(W, 3), round(H, 3), round(D, 3)],
          'pieces': [{'name': p['name'], 'kind_guess': p['kind'], 'size': p['size']} for p in R['pieces']],
          'openings': R['openings'], 'unseen_walls': [k for k, w in wl.items() if not w['seen']],
-         'ceiling_seen': R['ceiling']['seen'], 'notes': notes, 'relief_triangles': relief_tris}
+         'ceiling_seen': R['ceiling']['seen'], 'notes': notes, 'scale': a.scale, 'relief_triangles': relief_tris}
 
 if a.render:
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.device = 'CPU'; sc.render.resolution_x, sc.render.resolution_y = 640, int(640 / R['camera']['aspect'])
     sc.view_settings.view_transform = 'Standard'
     world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True; world.node_tree.nodes['Background'].inputs[1].default_value = 0.35
-    lamp = bpy.data.objects.new('lamp', bpy.data.lights.new('lamp', 'POINT')); lamp.data.energy = 250; lamp.location = loc((0, H - 0.3, 0)); sc.collection.objects.link(lamp)
+    lamp = bpy.data.objects.new('lamp', bpy.data.lights.new('lamp', 'POINT')); lamp.data.energy = 250; lamp.location = loc((R['camera']['position'][0] - cx, H - 0.25, R['camera']['position'][2] - cz)); sc.collection.objects.link(lamp)   # over the photo's camera: never inside a piece
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.sensor_fit = 'VERTICAL'; cam.data.angle = math.radians(R['camera']['fov_y_deg'])
     shots = []

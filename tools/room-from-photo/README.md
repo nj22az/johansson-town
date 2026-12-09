@@ -25,7 +25,7 @@ python3 tools/room-from-photo/build_room.py out/my-room --name my-room --relief 
 ```
 
 `build_room.py` options: `--width/--depth` give the true size where the wall behind the camera was not seen (the seen
-wall stays put), `--height`, `--soften 0.15` (how far colours are calmed toward the World's cream), `--no-ceiling`.
+wall stays put), `--height`, `--soften 0.15` (how far colours are calmed toward the World's cream), `--no-ceiling`, `--scale` (a single photo's metric scale can be 15–25% off: if a tatami reads 1.1 m, pass 0.83).
 `--relief` also writes `<name>-photo-relief.glb`, the photo as a coloured depth surface, to lay over the blockout and
 check it. It is a reference, not a game asset.
 
@@ -45,6 +45,11 @@ through the window.
   properly in Blender or with the Meshy route (`docs/qa/kissaten-meshy/`), at the boxes' sizes.
 - One photo sees two or three walls. The rest are placed just past the farthest point seen and flagged
   `seen: false`; pass `--width/--depth` if you know the room.
+- Scale: the depth model's metres can be 15–25% off. Check one known size (a tatami is about 0.9 x 1.8 m, a door
+  about 0.8 x 2.0 m, a table top about 0.72 m high) and pass `--scale`.
+- Clutter standing off the walls (curtains, plants, a lamp beside a cabinet) can merge into one big piece. Delete or
+  split it in the `.blend`; the photo relief shows what is what.
+- Glass is read as a surface, so windows can come out narrower than they are.
 - The room is assumed square-cornered. Sloped ceilings, bay windows and round rooms come out as boxes.
 - The game asset carries no photo texture, by design (flat cartoon look; real rooms are recorded, not copied).
 
