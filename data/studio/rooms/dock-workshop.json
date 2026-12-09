@@ -2,7 +2,7 @@
   "format": "johansson-world-room-history",
   "version": 1,
   "room": "dock-workshop",
-  "revision": 2,
+  "revision": 3,
   "releases": [
     {
       "revision": 0,
@@ -167,7 +167,126 @@
     {
       "revision": 2,
       "note": "Refit as the owner’s Swedish-standard electrical workshop (9 December 2026)",
-      "source": "756cd419c3e5fc96b7a215c6846d9476e5f7d7e2dc1bdd5c8c446ea6975d6e88",
+      "source": "3fa0e9eddfeb246aab5f79e8520c2493a8cc9cf21d33ec33fd12fe6808160196",
+      "layout": {
+        "objects": [
+          {
+            "id": "workshop-shell",
+            "asset": "workshop-shell",
+            "name": "Room shell, door and lights",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "visible": true,
+            "support": "attached"
+          },
+          {
+            "id": "electrical-workshop",
+            "asset": "electrical-workshop",
+            "name": "The electrical workshop: benches, instruments, board and services",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "visible": true,
+            "support": "attached"
+          },
+          {
+            "id": "form3d-bench",
+            "asset": "form3d-bench",
+            "name": "Chin’s Form 3D printer in its rack",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "visible": true,
+            "support": "attached"
+          },
+          {
+            "id": "grid-converter",
+            "asset": "grid-converter",
+            "name": "Frequency converter and step-up transformer",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "visible": true,
+            "support": "attached"
+          },
+          {
+            "id": "star-port",
+            "asset": "star-port",
+            "name": "Star Port arcade cabinet",
+            "position": [
+              -0.98,
+              0,
+              3.21
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "visible": true,
+            "support": "resting"
+          },
+          {
+            "id": "workshop-sign",
+            "asset": "workshop-sign",
+            "name": "Workshop name board",
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": 1,
+            "visible": true,
+            "support": "attached"
+          }
+        ],
+        "assets": {},
+        "colliders": []
+      }
+    },
+    {
+      "revision": 3,
+      "note": "Lived-in pass: Blender-built console repair bench, wall details and baked surfaces (9 December 2026)",
+      "source": "6a33014d675647c05a61449207c30b0689f1a6eee0c2fb4fad6c1c4d6383dbe1",
       "layout": {
         "objects": [
           {
