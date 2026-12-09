@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+
+// The Blender builder writes the runtime GLB's triangle count here; checking against it keeps this smoke test in step with each rebuild.
+const engineRoomAudit=JSON.parse(readFileSync(new URL('../docs/qa/ferry-engine-room-h1/blender-finish-audit.json',import.meta.url),'utf8'));
 
 /** Real rendered-game checks shared by phone, fresh iPad contexts and desktop. */
 export async function checkFerryExploration({page,out,step,settleLoads,touch=true,profile='phone'}){
@@ -31,7 +35,7 @@ export async function checkFerryExploration({page,out,step,settleLoads,touch=tru
    s.group.traverse(o=>{if(o.isMesh)groupMeshes++;});model?.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});
    a.renderer.info.reset();a.render();return {loaded:s.loaded,error:s.error,meshes,groupMeshes,triangles,gpuError:a.renderer.getContext().getError(),render:a.renderInfo};
   });
-  assert.equal(asset.loaded,true);assert.equal(asset.error,null);assert.equal(asset.meshes,2);assert.equal(asset.groupMeshes,2);assert.equal(asset.triangles,80376);assert.equal(asset.gpuError,0);step('ferry Blender asset and interior rendering',{profile,...asset});
+  assert.equal(asset.loaded,true);assert.equal(asset.error,null);assert.equal(asset.meshes,2);assert.equal(asset.groupMeshes,2);assert.equal(asset.triangles,engineRoomAudit.runtime_triangles);assert.equal(asset.gpuError,0);step('ferry Blender asset and interior rendering',{profile,...asset});
   const movement=await walk(600);assert.ok(movement.distance>.2&&movement.distance<.8,JSON.stringify(movement));await page.evaluate(()=>window.__JOHANSSON_AUDIT__.step(500));
   assert.equal((await camera()).mode,'walk');await page.screenshot({path:resolve(out,'ferry-explore-'+profile+'.png')});step('ferry normal movement',{profile,...movement});
   const beforeLook=await page.evaluate(()=>window.__JOHANSSON_AUDIT__.lens.rotation);
