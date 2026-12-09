@@ -16,7 +16,9 @@ photo.jpg ──read_photo.py (MoGe-2)──▶ read.npz ──fit_room.py (nump
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install torch torchvision pillow numpy bpy        # bpy 5.x wheels need Python 3.13; or run build_room.py with Blender
-pip install git+https://github.com/microsoft/MoGe.git
+pip install opencv-python-headless scipy trimesh huggingface-hub
+pip install --no-deps git+https://github.com/microsoft/MoGe.git   # MoGe 3's flex-gemm/triton have no Mac build; MoGe-2 doesn't need them
+pip install "utils3d_moge @ git+https://github.com/EasternJournalist/utils3d-moge.git@62f09d58509485564e24d5d9f6aac9ee9ebc0c37"
 python3 tools/room-from-photo/read_photo.py my-room.jpg out/my-room          # ~1.3 GB weights, once
 python3 tools/room-from-photo/fit_room.py out/my-room
 python3 tools/room-from-photo/build_room.py out/my-room --name my-room --relief --render
@@ -28,8 +30,10 @@ wall stays put), `--height`, `--soften 0.15` (how far colours are calmed toward 
 check it. It is a reference, not a game asset.
 
 Self-test (no model needed, only `bpy`): `python3 tools/room-from-photo/selftest.py` builds synthetic rooms with known
-sizes, reads them from a camera with model-like depth error, and checks the fit (pieces within 12 cm, window within
-10 cm, ceiling height within 8 cm).
+sizes, reads them from a camera with model-like depth error, and checks the fit: pieces within 12 cm (20 cm in the
+cluttered room, whose read is bent by 4%), windows within 10 cm, ceiling height within 8 cm. The cluttered room has
+furniture touching along the walls, a sofa side that must not pass for a wall, a pendant lamp and a building seen
+through the window.
 
 ## What it is good for, and what not
 

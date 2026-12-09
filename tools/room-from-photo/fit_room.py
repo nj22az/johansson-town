@@ -18,6 +18,7 @@ CELL = 0.05            # piece occupancy grid, metres
 SHELL_TOL = 0.07       # a point this close to a shell plane belongs to it
 MIN_PIECE_AREA = 0.04  # m², footprint
 MIN_PIECE_PTS = 150
+STEP_SPLIT = 0.45      # a top that steps by more than this splits a piece
 
 
 def unit(v):
@@ -90,7 +91,7 @@ def components(grid):
 def guess_kind(size, bottom):
     w, h, d = size; top = bottom + h; area = w * d
     if bottom > 0.35:
-        return 'wall-hung'
+        return 'hanging' if bottom > 1.4 else 'on or above something'
     if h > 1.2:
         return 'tall storage'
     if 0.6 <= top <= 0.95 and h < 0.95 and max(w, d) > 0.6:
@@ -169,14 +170,35 @@ def fit(work):
                 band = facing & (np.abs(q[:, ax] - c_) < 0.04)
                 if band.sum() < max(200, 0.004 * len(q)):
                     return False
-                o = q[band, other]; return np.percentile(o, 95) - np.percentile(o, 5) > 0.45
+                o = q[band, other]; y = q[band, 1]
+                # and tall: it reaches well up the room (a sofa's side or a low cabinet's does not)
+                if not (np.percentile(o, 95) - np.percentile(o, 5) > 0.45 and np.percentile(y, 98) - floor > 1.5):
+                    return False
+                # and it stands on this room's floor: a building seen through a window starts at the sill
+                near_floor = upf & (np.abs(q[:, ax] - c_) < 0.5) & (np.abs(q[:, 1] - floor) < 0.1)
+                y2 = np.percentile(y, 2) - floor          # (seen through a window it may even go below the floor)
+                return near_floor.sum() > 30 or -0.15 < y2 < 0.5
             cand = [(c_, s) for c_, s in cand if wide(c_)]
             pct = float(np.percentile(allq[:, ax], 99.5 if sgn > 0 else 0.5))
+            # up high (above most furniture, below the ceiling) what faces in is nearly all wall: where a depth model
+            # bends the wall (spreading it over tens of centimetres), the outer part of that band is the wall
+            high = facing & (q[:, 1] > floor + 1.6) & (q[:, 1] < ceiling - 0.1)
             if cand:
-                pos = max(cand, key=lambda t: (t[0] * sgn) if t[1] > 0.1 else -1e9)[0] if any(s > 0.1 for _, s in cand) else max(cand, key=lambda t: t[1])[0]
-                walls[nm + side] = {'pos': pos, 'seen': True}
+                pos = max(c_ * sgn for c_, _ in cand) * sgn
+            if high.sum() > max(300, 0.003 * len(q)):
+                hv = q[high, ax]; hv = hv[(hv - cam[ax]) * sgn > 0.3]
+                if cand:
+                    hv = hv[np.abs(hv - pos) < 0.8]
+                if len(hv) > 300:
+                    outer = float(np.percentile(hv, 80 if sgn > 0 else 20))
+                    if not cand or (outer - pos) * sgn > 0.1:
+                        pos = outer; cand = cand or [(pos, 0)]
+            if cand:
+                band = facing & (np.abs(q[:, ax] - pos) < 0.4)
+                mad = float(np.median(np.abs(q[band, ax] - pos))) if band.sum() > 50 else 0.0
+                walls[nm + side] = {'pos': pos, 'seen': True, 'tol': float(np.clip(2.5 * mad, SHELL_TOL, 0.25))}
             else:
-                walls[nm + side] = {'pos': (max(pct, cam[ax] + 0.6) if sgn > 0 else min(pct, cam[ax] - 0.6)), 'seen': False}
+                walls[nm + side] = {'pos': (max(pct, cam[ax] + 0.6) if sgn > 0 else min(pct, cam[ax] - 0.6)), 'seen': False, 'tol': SHELL_TOL}
 
     x0, x1 = walls['xmin']['pos'], walls['xmax']['pos']; z0, z1 = walls['zmin']['pos'], walls['zmax']['pos']
     cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
@@ -188,9 +210,13 @@ def fit(work):
 
     Q = allq + shift
     planes = {'floor': (1, 0.0), 'ceiling': (1, H_), 'xmin': (0, -W_ / 2), 'xmax': (0, W_ / 2), 'zmin': (2, -D_ / 2), 'zmax': (2, D_ / 2)}
-    on = {k: np.abs(Q[:, a] - v) < SHELL_TOL for k, (a, v) in planes.items()}
-    inside = (Q[:, 0] > -W_ / 2 + SHELL_TOL) & (Q[:, 0] < W_ / 2 - SHELL_TOL) & (Q[:, 2] > -D_ / 2 + SHELL_TOL) & \
-             (Q[:, 2] < D_ / 2 - SHELL_TOL) & (Q[:, 1] > SHELL_TOL * 0.6) & (Q[:, 1] < H_ - SHELL_TOL)
+    tol = {k: walls[k]['tol'] if k in walls else SHELL_TOL for k in planes}
+    fb = upf & (np.abs(q[:, 1] - floor) < 0.3)
+    if fb.sum() > 50:     # a bent floor: widen its band as for the walls
+        tol['floor'] = float(np.clip(2.5 * np.median(np.abs(q[fb, 1] - floor)), SHELL_TOL, 0.2))
+    on = {k: np.abs(Q[:, a] - v) < tol[k] for k, (a, v) in planes.items()}
+    inside = (Q[:, 0] > -W_ / 2 + tol['xmin']) & (Q[:, 0] < W_ / 2 - tol['xmax']) & (Q[:, 2] > -D_ / 2 + tol['zmin']) & \
+             (Q[:, 2] < D_ / 2 - tol['zmax']) & (Q[:, 1] > SHELL_TOL * 0.6) & (Q[:, 1] < H_ - SHELL_TOL)
 
     surf = {}
     for k in planes:
@@ -224,50 +250,120 @@ def fit(work):
             u0, u1 = uu.min() + xs.min() * g, uu.min() + (xs.max() + 1) * g
             v0, v1 = vv.min() + ys.min() * g, vv.min() + (ys.max() + 1) * g
             v0 = max(v0, 0.0); v1 = min(v1, H_)
+            half = (W_ if ua == 0 else D_) / 2          # an opening stays within its wall
+            u0, u1 = max(u0, -half), min(u1, half)
             if (u1 - u0) < 0.3 or (v1 - v0) < 0.3:
                 continue
             openings.append({'wall': k, 'kind': 'door' if v0 < 0.15 else 'window',
                              'along': round((u0 + u1) / 2, 3), 'width': round(u1 - u0, 3),
                              'sill': round(v0, 3), 'height': round(v1 - v0, 3)})
 
-    # ---- pieces: what is inside the room and on no shell plane, as footprint components
+    # ---- pieces: what is inside the room and on no shell plane.
+    # 1) 3-D voxel components, so a pendant lamp over a table or a shelf above a desk stays apart from what is below it;
+    # 2) each component's footprint is split where its top steps by more than STEP_SPLIT, so a bookcase standing against
+    #    a low shelf, or a television on it, become pieces of their own (a sofa's back and seat, 0.4 m, stay one).
     shell_any = np.zeros(len(Q), bool)
     for k in planes:
         shell_any |= on[k]
     fp = inside & ~shell_any
     pts = Q[fp]; cols = allc[fp]
-    pieces = []
+    raw = []
     if len(pts) > MIN_PIECE_PTS:
-        gx = np.floor((pts[:, 0] + W_ / 2) / CELL).astype(int); gz = np.floor((pts[:, 2] + D_ / 2) / CELL).astype(int)
-        Gx, Gz = gx.max() + 1, gz.max() + 1
-        cnt = np.zeros((Gz, Gx), np.int32); np.add.at(cnt, (gz, gx), 1)
-        occ = cnt >= 3
-        # close one-cell gaps so a table top and its legs stay one piece
-        occ2 = occ.copy(); occ2[1:] |= occ[:-1]; occ2[:-1] |= occ[1:]; occ2[:, 1:] |= occ[:, :-1]; occ2[:, :-1] |= occ[:, 1:]
-        lab, nl = components(occ2)
-        pl = lab[gz, gx]
-        for i in range(1, nl + 1):
-            s_ = pl == i
-            if s_.sum() < MIN_PIECE_PTS:
+        vox = np.floor((pts - pts.min(0)) / CELL).astype(np.int64)
+        keys, inv, cnt = np.unique(vox, axis=0, return_inverse=True, return_counts=True)
+        inv = inv.reshape(-1)
+        keep = cnt >= 2
+        kid = {tuple(k): i for i, k in enumerate(keys) if keep[i]}
+        vlab = -np.ones(len(keys), np.int64); nlab = 0
+        offs = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dy, dz) != (0, 0, 0)]
+        for k0, i0 in kid.items():
+            if vlab[i0] >= 0:
                 continue
-            pp = pts[s_]
-            lo = np.percentile(pp, 2, 0); hi = np.percentile(pp, 98, 0)
-            # rest it on the floor if its underside is hidden near the floor (most furniture)
-            bottom = 0.0 if lo[1] < 0.3 else float(lo[1])
-            if bottom > 0:
+            vlab[i0] = nlab; stack = [k0]
+            while stack:
+                x, y, z_ = stack.pop()
+                for dx, dy, dz in offs:
+                    j = kid.get((x + dx, y + dy, z_ + dz))
+                    if j is not None and vlab[j] < 0:
+                        vlab[j] = nlab; stack.append((x + dx, y + dy, z_ + dz))
+            nlab += 1
+        plab = vlab[inv]
+        for li in range(nlab):
+            sel_ = plab == li
+            if sel_.sum() < MIN_PIECE_PTS:
+                continue
+            pp = pts[sel_]; cc = cols[sel_]
+            gx = np.floor((pp[:, 0] - pp[:, 0].min()) / CELL).astype(int); gz = np.floor((pp[:, 2] - pp[:, 2].min()) / CELL).astype(int)
+            top = np.full((gz.max() + 1, gx.max() + 1), np.nan); np.fmax.at(top, (gz, gx), pp[:, 1])
+            seg = -np.ones(top.shape, int); ns = 0
+            for y0, x0 in zip(*np.nonzero(np.isfinite(top))):
+                if seg[y0, x0] >= 0:
+                    continue
+                seg[y0, x0] = ns; stack = [(y0, x0)]
+                while stack:
+                    y, x = stack.pop()
+                    for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                        if 0 <= yy < top.shape[0] and 0 <= xx < top.shape[1] and seg[yy, xx] < 0 and np.isfinite(top[yy, xx]) \
+                                and abs(top[yy, xx] - top[y, x]) < STEP_SPLIT:
+                            seg[yy, xx] = ns; stack.append((yy, xx))
+                ns += 1
+            ps = seg[gz, gx]
+            for si in range(ns):
+                s2 = ps == si
+                if s2.sum() >= MIN_PIECE_PTS // 2:
+                    raw.append((pp[s2], cc[s2]))
+
+    boxes = []; pieces = []
+    for pp, cc in raw:
+        lo = np.percentile(pp, 2, 0); hi = np.percentile(pp, 98, 0)
+        if (hi[0] - lo[0]) * (hi[2] - lo[2]) < MIN_PIECE_AREA or hi[1] - lo[1] < 0.03:
+            continue
+        boxes.append([lo, hi, cc, len(pp)])
+    def overlap(a_, b_):
+        return min(a_[1][0], b_[1][0]) - max(a_[0][0], b_[0][0]) > 0.05 and min(a_[1][2], b_[1][2]) - max(a_[0][2], b_[0][2]) > 0.05
+    for bx in boxes:
+        lo, hi = bx[0], bx[1]
+        bottom = 0.0 if lo[1] < 0.3 else float(lo[1])
+        if bottom > 0:
+            # resting on another piece (a television on a shelf)? Then it keeps its own bottom.
+            rests = any(o is not bx and overlap(bx, o) and abs(o[1][1] - lo[1]) < 0.15 for o in boxes)
+            # or hanging above another piece (a lamp over a table), or from the ceiling
+            rests |= any(o is not bx and overlap(bx, o) and o[1][1] < lo[1] - 0.15 for o in boxes) or hi[1] > H_ - 0.1
+            if not rests:
                 # hung, or standing with its foot hidden? Hung if the floor under its footprint is seen
                 fl_ = on['floor'] & (Q[:, 0] > lo[0] + 0.05) & (Q[:, 0] < hi[0] - 0.05) & (Q[:, 2] > lo[2] + 0.05) & (Q[:, 2] < hi[2] - 0.05)
                 fc = np.unique(np.floor(Q[fl_][:, [0, 2]] / CELL).astype(int), axis=0) if fl_.any() else np.zeros((0, 2))
                 cells = max(1.0, (hi[0] - lo[0] - 0.1) * (hi[2] - lo[2] - 0.1) / CELL ** 2)
                 if len(fc) / cells < 0.3:
                     bottom = 0.0
-            size = [float(hi[0] - lo[0]), float(hi[1] - bottom), float(hi[2] - lo[2])]
-            if size[0] * size[2] < MIN_PIECE_AREA or size[1] < 0.05:
-                continue
-            centre = [float((lo[0] + hi[0]) / 2), bottom + size[1] / 2, float((lo[2] + hi[2]) / 2)]
-            pieces.append({'name': f'piece-{len(pieces) + 1:02d}', 'kind': guess_kind(size, bottom),
-                           'centre': [round(v, 3) for v in centre], 'size': [round(v, 3) for v in size],
-                           'colour': hexcol(np.median(cols[s_], 0)), 'points': int(s_.sum())})
+        bx.append(bottom)
+    def rgbdist(a_, hexs):
+        return 1e9 if not hexs else float(np.linalg.norm(np.median(a_, 0) - [int(hexs[i:i + 2], 16) for i in (1, 3, 5)]))
+    for lo, hi, cc, npts, bottom in boxes:
+        # a bend in the floor or a wall that the shell bands did not take in: thin against the floor, or floor to
+        # ceiling against a wall, and the colour of that surface
+        if bottom == 0.0 and hi[1] < 0.15 and rgbdist(cc, surf['floor']) < 40:
+            continue
+        if hi[1] > H_ - 0.15 and any(rgbdist(cc, surf[k]) < 40 and abs(lim - (lo[a] if lim < 0 else hi[a])) < 0.4
+                                     for k, (a, lim) in planes.items() if k not in ('floor', 'ceiling')):
+            continue
+        # seen from the front only: a piece whose back is near a wall goes back to the wall
+        if bottom == 0.0:
+            reach = 0.6 if hi[1] > 1.2 else 0.3          # tall storage nearly always stands against a wall
+            thin = 0 if hi[0] - lo[0] < hi[2] - lo[2] else 2  # only its depth, and only when we saw little more than its face
+            for ax, lim in ((0, W_ / 2), (2, D_ / 2)):
+                if ax != thin or hi[ax] - lo[ax] > 0.3:
+                    continue
+                if 0 < lo[ax] + lim < reach:
+                    lo[ax] = -lim
+                if 0 < lim - hi[ax] < reach:
+                    hi[ax] = lim
+        size = [float(hi[0] - lo[0]), float(hi[1] - bottom), float(hi[2] - lo[2])]
+        if size[1] < 0.05:
+            continue
+        centre = [float((lo[0] + hi[0]) / 2), bottom + size[1] / 2, float((lo[2] + hi[2]) / 2)]
+        pieces.append({'name': '', 'kind': guess_kind(size, bottom), 'centre': [round(v, 3) for v in centre],
+                       'size': [round(v, 3) for v in size], 'colour': hexcol(np.median(cc, 0)), 'points': int(npts)})
     pieces.sort(key=lambda r: -r['size'][0] * r['size'][2])
     for i, r in enumerate(pieces):
         r['name'] = f'piece-{i + 1:02d}'

@@ -1,7 +1,9 @@
 """Read one room photo with MoGe-2: metric point map, normals, mask and field of view -> <work_dir>/read.npz.
 
 Run:  python3 tools/room-from-photo/read_photo.py <photo.jpg> <work_dir> [--model Ruicheng/moge-2-vitl-normal] [--max-side 1280]
-Needs: pip install torch torchvision pillow numpy  and  pip install git+https://github.com/microsoft/MoGe.git
+Needs: pip install torch torchvision pillow numpy opencv-python-headless scipy trimesh huggingface-hub
+       pip install --no-deps git+https://github.com/microsoft/MoGe.git   (MoGe 3 pulls flex-gemm/triton, no Mac build;
+       MoGe-2 does not need them) and the utils3d_moge commit its pyproject pins (README)
 Device: Apple GPU (mps) on a Mac, CUDA when present, else CPU (slow but works: about a minute per photo).
 The weights (about 1.3 GB, MIT licence) download once from Hugging Face into its usual cache.
 
@@ -30,7 +32,7 @@ rgb = np.asarray(im)
 model = MoGeModel.from_pretrained(a.model).to(dev).eval()
 x = torch.tensor(rgb / 255, dtype=torch.float32, device=dev).permute(2, 0, 1)
 with torch.no_grad():
-    o = model.infer(x)
+    o = model.infer(x, use_fp16=dev.type == 'cuda')   # half precision breaks on Apple's mps
 o = {k: v.float().cpu().numpy() if torch.is_tensor(v) else v for k, v in o.items()}
 pts, mask, K = o['points'], o['mask'].astype(bool), o['intrinsics']
 normal = o.get('normal')
