@@ -5,6 +5,8 @@ import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import {addBookshopDetail} from './bookshop-detail.js';
 import {DOCK_WORKSHOP_ROOM} from '../dock-workshop-layout.js';
 import {buildWorkshopMachine} from '../../workshop/machine.js';
+import {buildDockWorkshopShell,buildWorkshopNameBoard} from '../../workshop/dock-workshop-shell.js';
+import {DOCK_WORKSHOP_PLAN} from '../../workshop/dock-workshop-plan.js';
 import {buildElectricalWorkshop,buildGridConverter,ELECTRICAL_WORKSHOP} from '../../workshop/electrical-workshop.js';
 import {buildWorkshopLivedIn,applyWorkshopSurfaces,WORKSHOP_LIVED_IN,CONSOLE_NOTE} from '../../workshop/workshop-lived-in.js';
 import * as THREE from '../../../vendor/three.module.js';
@@ -42,7 +44,12 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   const m=signPlate(new THREE.MeshBasicMaterial({map:t}),width,.44,{name:'Sign: '+title});m.position.set(...pos);room.add(m);}
  function bench(name,x,z,width,depth=.48,top=.9){box(name,[width,.10,depth],[x,top-.05,z],wood,true);for(const dx of [-width/2+.08,width/2-.08])box(name+' leg',[.07,top-.10,depth-.10],[x+dx,(top-.10)/2,z],dark);}
  function chair(x,z,yaw=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;room.add(g);const part=(size,pos)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...size),wood);m.position.set(...pos);g.add(m);};part([.43,.08,.43],[0,FURNITURE_HEIGHTS.seat-.04,0]);part([.43,.45,.06],[0,FURNITURE_HEIGHTS.seat+.22,.19]);for(const dx of [-.16,.16])for(const dz of [-.16,.16])part([.045,FURNITURE_HEIGHTS.seat-.08,.045],[dx,(FURNITURE_HEIGHTS.seat-.08)/2,dz]);collider(x,z,.48,.48,.96);return g;}
- box(site.industrialWorkshop?'Workshop concrete floor':'Fitted timber floor',[w+.16,.12,d+.16],[0,-.06,0],floor);
+ // The dock workshop is built from its measured DW-2 plan (src/workshop/dock-workshop-plan.js): real wall openings,
+ // the window over the sink with nothing in front of it. The bookshop keeps its own simple shell.
+ let dockShell=null;
+ if(site.industrialWorkshop)dockShell=buildDockWorkshopShell({room,surfaces});
+ else{
+ box('Fitted timber floor',[w+.16,.12,d+.16],[0,-.06,0],floor);
  box('Plaster rear wall',[w+.16,2.75,.12],[0,1.375,-hd-.06],plaster);
  for(const x of [-hw-.06,hw+.06])box('Side wall',[.12,2.75,d+.24],[x,1.375,0],plaster);
  for(const [a,b] of [[-hw,doorX-.52],[doorX+.52,hw]])if(b>a)box('Street wall',[b-a,2.75,.12],[(a+b)/2,1.375,hd+.06],plaster);
@@ -50,18 +57,19 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
  box('Timber ceiling',[w+.16,.12,d+.16],[0,2.81,0],plaster);
  for(const z of [-hd,hd])box('Wall skirting',[w,.14,.08],[0,.1,z],dark);
  for(const x of [-hw,hw])box('Wall skirting',[.08,.14,d],[x,.1,0],dark);
- const door=buildShopDoor(room,{name:site.id+'-inside-door',width:1.0});door.group.position.set(doorX,0,hd-.02);door.group.rotation.y=Math.PI;
- anchor(layout.exit,'Exit to '+(site.bookshop?'Main Street':'the street'),'exit');
  // A small illuminated shop window gives the front wall a clear street orientation.
  const windowX=doorX<0?Math.min(hw-.65,doorX+2):Math.max(-hw+.65,doorX-1.8);
  box('Window surround',[1.08,1.22,.06],[windowX,1.75,hd-.02],dark);
  const glass=new THREE.MeshStandardMaterial({color:0x73887e,emissive:0xc7ae76,emissiveIntensity:.2,roughness:.5});
  box('Street window',[.96,1.1,.025],[windowX,1.75,hd-.065],glass);
  for(const dx of [-.46,0,.46])box('Window joinery',[.04,1.1,.04],[windowX+dx,1.75,hd-.09],dark);
+ }
+ const door=buildShopDoor(room,{name:site.id+'-inside-door',width:1.0});door.group.position.set(doorX,0,hd-.02);door.group.rotation.y=Math.PI;door.group.userData.dockShell=!!dockShell;
+ anchor(layout.exit,'Exit to '+(site.bookshop?'Main Street':'the street'),'exit');
  const lamp=new THREE.MeshStandardMaterial({color:0xf3e4bd,emissive:0xffd69b,emissiveIntensity:.8});
  // The workshop has the library's LED luminaires of its own (electrical-workshop.js).
  if(!site.industrialWorkshop)for(const x of [-w*.25,w*.25])box('Ceiling strip',[.14,.055,Math.min(1.1,d*.5)],[x,2.7,0],lamp);
- room.add(new THREE.HemisphereLight(0xffead0,0x777465,1.35));const light=new THREE.PointLight(0xffdba4,site.industrialWorkshop?.55:1.35,8,2);light.position.set(0,2.35,0);room.add(light);
+ room.add(new THREE.HemisphereLight(0xffead0,0x777465,1.35));const light=new THREE.PointLight(0xffdba4,site.industrialWorkshop?.85:1.35,8,2);light.position.set(0,2.35,0);room.add(light);
  // The workshop's paint, floor and ceiling tiles are baked in Blender (workshop-lived-in.js); the luminaires light it, so the room lamp is low.
  if(site.industrialWorkshop)applyWorkshopSurfaces(room,{width:w,depth:d});
 
@@ -106,10 +114,11 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   finish();begin('grid-converter');
   buildGridConverter({room,collider,reg,action});
   finish();begin('star-port');
-  box('Star Port cabinet',[.60,1.48,.47],[-.98,.74,hd-.29],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[-.98,1.09,hd-.545],0x344f57);
-  const arcade=anchor([-.98,1,hd-.57],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
+  const sp=DOCK_WORKSHOP_PLAN.starPort;box('Star Port cabinet',[sp.w,sp.h,sp.d],[sp.x,sp.h/2,sp.z],0x4b414d,true);box('Star Port screen',[.46,.43,.028],[sp.x,1.09,sp.z-.255],0x344f57);
+  const arcade=anchor([sp.x,1,sp.z-.28],'Play Star Port','arcade','Star Port');arcade.userData.npcInteraction=false;
   finish();begin('workshop-sign');
-  board('CHIN & TETSUO ELECTRICAL','SWEDISH STANDARD · 400/230 V 50 Hz',[0,2.2,-hd+.3],3.65);
+  // The enamelled name board S1 (DW-2): in proportion, on standoffs, clear of the shelves, tray and luminaires.
+ buildWorkshopNameBoard({room});
  }
  finish();
  if(site.industrialWorkshop&&studioLayout===undefined)addPublishedWorkshopProps({room,collider:addCollider});

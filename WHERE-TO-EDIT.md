@@ -22,3 +22,16 @@ World's own code.
 - **Which typeface really draws a word**: `node tools/font-audit.mjs`.
 - A stylesheet's `?h=` stamp in `index.html` is the first eight hex digits of the file's SHA-256
   (`scripts/build-runtime.mjs` sets it; set it by hand when only a stylesheet changed).
+
+## The dock workshop (Chin & Tetsuo's electrical workshop, DW-2)
+
+- **Walls, door, window, name board**: one plan, [`src/workshop/dock-workshop-plan.js`](src/workshop/dock-workshop-plan.js);
+  the shell and board are built from it by `src/workshop/dock-workshop-shell.js`, the shed's street front by
+  `src/world/dock-workshop.js`. Move the window or the board there, never in the builders.
+- **Nothing in front of a window, in the door's swing or across the board**: `tests/dock-workshop-dw2.test.mjs` checks
+  every fitting (library models, the Blender details, the code-built pieces; `tools/dock-workshop-items.mjs`) against
+  the plan's clear zones. After moving anything: `node tools/export-dock-workshop-plan.mjs` and
+  `python tools/dock-workshop-cad-dw2.py` redraw the CAD sheet (`art/dock-workshop/cad/DW-2.pdf/.dxf`).
+- **The Blender details** (console bench, cork board, kettle on the sill, poster, exit sign):
+  `python tools/blender/workshop_lived_in.py` (PyPI bpy), authored in room coordinates.
+- **Pictures in the running game**: `node tools/dock-workshop-shots.mjs [--source] [out-dir]`.
