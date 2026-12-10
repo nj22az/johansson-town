@@ -14,6 +14,8 @@ const scenery=new Set(['src/world/ferry-boards.js','src/play/stamps.js','src/wor
  // The electrical workshop's supply corner: its plates in Swedish and Japanese (周波数変換器, 昇圧変圧器, 引込口), each beside
  // its Swedish and English line; the room is a Swedish workshop in Minato.
  'src/workshop/electrical-workshop.js',
+ // The dock workshop's name boards (DW-2), inside and on the shed: チン＆テツオ電気 painted beside CHIN & TETSUO.
+ 'src/workshop/dock-workshop-shell.js','src/world/dock-workshop.js',
  // The printed headings of Sakura's papers (納品書, 請求書 …), each shown beside its English title.
  'src/commerce/paperwork.js',
  // Sakura's small office: each thing's `jp` beside its English name, and the calendar, rota, plate and TV's printed headings.
