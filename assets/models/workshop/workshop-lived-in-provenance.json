@@ -1,11 +1,13 @@
 {
  "file": "workshop-lived-in.glb",
- "sha256": "3da041d2e9fedf66ea627e3bd3f1bdd7ec529ebcef0c7578d862b62793f897ab",
- "bytes": 453644,
- "triangles": 3838,
+ "sha256": "acc9f66f505fe8f7320e3c5c932b13ff7294a8c40a68652960e8e4c1897dd20d",
+ "bytes": 449500,
+ "triangles": 3778,
  "objects": [
   "LW-console-bench",
+  "LW-socket-drop",
   "LW-trunking",
+  "LW-board-drop",
   "LW-corkboard",
   "LW-clock",
   "LW-coat-hooks",
@@ -14,7 +16,7 @@
   "LW-poster",
   "LW-exit-sign"
  ],
- "builder": "tools/blender/workshop_lived_in.py + workshop_print_atlas.py (Blender 5.3.1, headless bpy)",
- "sourceSha256": "e62149440abd90d2b31a4ee23cc11f4a8601aa30611b9182680d5e03dfb5055e",
+ "builder": "tools/blender/workshop_lived_in.py + workshop_print_atlas.py (Blender 5.3.0, headless bpy)",
+ "sourceSha256": "7d7b56a22dc4cebb546457bf138c4697f3ad241b0340a920c6b8cd84bba8c7ad",
  "brands": "Tanuki 16, Hoshizora SX, Gekko 8, Minato Pocket, Ume Vision: invented for Johansson World"
 }

@@ -4,7 +4,7 @@
 
 Writes assets/models/workshop/workshop-lived-in.glb: the retro console repair bench (invented brands only:
 Tanuki 16, Hoshizora SX, Gekko 8, Minato Pocket, Ume Vision), the cork board, calendar, clock, coat hooks,
-whiteboard, kitchenette shelf, safety poster, exit sign and the cable trunking. Every object is one mesh with
+whiteboard, the kitchenette on the window sill, safety poster, exit sign and the cable trunking. Every object is one mesh with
 at most two materials: 'paint' (vertex colours) and 'print' (one Pillow atlas, workshop_print_atlas.py).
 Geometry is authored in the game's room coordinates (metres, Y up, the street wall at +Z) and turned to
 Blender's Z-up only when the mesh is made, so the glTF export lands back in room space unchanged.
@@ -243,7 +243,7 @@ def build(A):
     b.plane((0.88, sy - 0.045, zb + 0.282), 0.045, 0.07, '+z', 'tag1', A, angle=0.18)
     b.box((1.10, sy + 0.012, zb + 0.14), (0.14, 0.022, 0.06), GEKKO_DARK)                 # its dead pad 2
     # wall socket on a trunking drop beside the bench, the CRT plugged in
-    t = new('LW-trunking')
+    t = new('LW-socket-drop')
     t.box((1.42, 1.99, zb + 0.022), (0.06, 0.52, 0.04), WHITE)
     t.box((1.42, 1.68, zb + 0.03), (0.09, 0.16, 0.06), WHITE)
     for k in range(2):
@@ -253,11 +253,13 @@ def build(A):
     # ===== cable trunking along the top of three walls, and the drop into the distribution board =====
     # The converter's cable tray (electrical-workshop.js) runs the back and east walls at 2.25 m; the west wall gets
     # white trunking just under the ceiling, and drops come down from the tray to the board and the console bench socket.
+    t = new('LW-trunking')
     yT = 2.25
     yW = 2.55  # above the extract fan and the clock
     t.box((-4.178, yW, 0), (0.044, 0.06, 7.0), WHITE)
     for z in (-2.5, -0.5, 1.5):
         t.box((-4.17, yW, z), (0.05, 0.07, 0.012), 0xd5d3cc)
+    t = new('LW-board-drop')  # its own mesh, so each piece of trunking has a box of its own in the DW-2 clash check
     t.box((4.178, (yT + 1.73) / 2, 2.35), (0.044, yT - 1.73, 0.06), WHITE)
     # ===== west wall: cork board, calendar, clock, coat hooks =====
     W = -4.20
@@ -312,37 +314,38 @@ def build(A):
     for z, y, col in ((1.86, 1.60, 0xd03030), (0.96, 1.18, 0x2f6fae)):
         wb.cyl((E - 0.03, y, z), 0.014, 0.012, col, axis='x', n=10)
 
-    # ===== street wall: kitchenette shelf over the sink, the safety poster, light switch, exit sign =====
+    # ===== street wall: the window sill over the sink, the safety poster, exit sign =====
+    # DW-2 (src/workshop/dock-workshop-plan.js): the window W1 is over the sink, so the kitchenette shelf that hung there
+    # is gone and its kettle, tins, mugs and pothos stand on the window's deep sill instead (sill top 1.28 m, front edge
+    # 0.14 m into the room), all under the 22 cm the clear zone allows; the paper towel stays on the wall beside it.
     S = 3.50
     k = new('LW-kitchenette')
-    k.box((1.25, 1.52, S - 0.10), (1.0, 0.025, 0.20), BEECH[0])
-    for x in (0.82, 1.68):
-        k.box((x, 1.47, S - 0.06), (0.02, 0.08, 0.12), STEEL)
-    ky = 1.5325
-    k.cyl((0.88, ky + 0.09, S - 0.10), 0.07, 0.18, WHITE, n=18, r2=0.06, cap_colour=0xd8d8d2)  # kettle
-    k.box((0.80, ky + 0.12, S - 0.10), (0.06, 0.025, 0.025), WHITE, rot_y=0)
-    k.box((0.955, ky + 0.10, S - 0.10), (0.02, 0.12, 0.03), 0x2a2a2a)
-    k.cyl((0.88, ky + 0.01, S - 0.10), 0.075, 0.02, 0x2a2a2a, n=18)
-    k.cyl((1.06, ky + 0.07, S - 0.10), 0.05, 0.14, 0x2f4f3c, n=16, cap_colour=0xc8c8c0)
-    k.plane((1.06, ky + 0.07, S - 0.152), 0.085, 0.034, '-z', 'lbl_kaffe', A)
-    k.box((1.20, ky + 0.06, S - 0.10), (0.09, 0.12, 0.07), 0xc8e6c8)
-    k.plane((1.20, ky + 0.07, S - 0.1355), 0.085, 0.034, '-z', 'lbl_tea', A)
+    ky = 1.28
+    kz = S - 0.07
+    k.cyl((0.88, ky + 0.09, kz), 0.065, 0.18, WHITE, n=18, r2=0.055, cap_colour=0xd8d8d2)  # kettle
+    k.box((0.80, ky + 0.12, kz), (0.06, 0.025, 0.025), WHITE, rot_y=0)
+    k.box((0.95, ky + 0.10, kz), (0.02, 0.12, 0.03), 0x2a2a2a)
+    k.cyl((0.88, ky + 0.01, kz), 0.07, 0.02, 0x2a2a2a, n=18)
+    k.cyl((1.05, ky + 0.07, kz), 0.05, 0.14, 0x2f4f3c, n=16, cap_colour=0xc8c8c0)
+    k.plane((1.05, ky + 0.07, kz - 0.052), 0.085, 0.034, '-z', 'lbl_kaffe', A)
+    k.box((1.17, ky + 0.06, kz), (0.09, 0.12, 0.07), 0xc8e6c8)
+    k.plane((1.17, ky + 0.07, kz - 0.0355), 0.085, 0.034, '-z', 'lbl_tea', A)
     for i, col in enumerate((0xd8a52a, 0xffffff, 0xb03a2e)):
-        mx = 1.33 + i * 0.10
-        k.cyl((mx, ky + 0.048, S - 0.10), 0.038, 0.095, col, n=14, cap_colour=0x2a2a2a if i == 1 else col)
-        k.box((mx + 0.043, ky + 0.05, S - 0.10), (0.014, 0.055, 0.012), col)
-    k.cyl((1.64, ky + 0.05, S - 0.10), 0.05, 0.10, 0xb5643c, n=14, r2=0.06, cap_colour=0x4a3020)  # pothos
-    for i, (dx, dy, dz, r) in enumerate([(0, .13, 0, .05), (-.05, .10, .02, .04), (.05, .10, -.01, .04), (-.06, .05, .03, .035),
+        mx = 1.29 + i * 0.09
+        k.cyl((mx, ky + 0.048, kz), 0.036, 0.095, col, n=14, cap_colour=0x2a2a2a if i == 1 else col)
+        k.box((mx + 0.041, ky + 0.05, kz), (0.014, 0.055, 0.012), col)
+    k.cyl((1.55, ky + 0.05, kz), 0.05, 0.10, 0xb5643c, n=14, r2=0.06, cap_colour=0x4a3020)  # pothos
+    for i, (dx, dy, dz, r) in enumerate([(0, .12, 0, .045), (-.05, .10, .02, .04), (.05, .10, -.01, .04), (-.06, .05, .03, .035),
                                          (.06, .04, .02, .035), (-.08, -.03, .04, .03), (.08, -.07, .03, .03), (-.07, -.12, .05, .025)]):
-        k.cyl((1.64 + dx, ky + 0.06 + dy, S - 0.10 + dz), r, r * 1.4, [0x3f8f3a, 0x55a548, 0x2f7a30][i % 3], n=10)  # trailing pothos
+        k.cyl((1.55 + dx, ky + 0.05 + dy, kz + dz - 0.02), r, r * 1.4, [0x3f8f3a, 0x55a548, 0x2f7a30][i % 3], n=10)  # trailing pothos
     k.cyl((1.86, 1.30, S - 0.08), 0.055, 0.24, WHITE, axis='x', n=16, cap_colour=0xe0ddd5)  # paper towel
     k.box((1.86, 1.36, S - 0.02), (0.28, 0.02, 0.04), STEEL)
     p = new('LW-poster')
-    p.plane((-0.93, 1.61, S - 0.004), 0.36, 0.52, '-z', 'poster', A)
-    p.box((-0.68, 1.10, S - 0.008), (0.08, 0.08, 0.016), WHITE)
-    p.box((-0.68, 1.10, S - 0.018), (0.03, 0.045, 0.008), 0xe6e4dc)
+    # Over the Star Port cabinet (x -1.06, 1.48 m tall), not behind it; the light switch is built with the shell.
+    p.plane((-1.06, 1.97, S - 0.004), 0.36, 0.52, '-z', 'poster', A)
     x = new('LW-exit-sign')
-    ex, ey, ez = -0.30, 2.42, 3.30  # hung just inside the door, clear of the front luminaire
+    # Hung over the door, beyond the reach of its leaf (DW-2 keeps 0.95 m in front of the door clear).
+    ex, ey, ez = 0.0, 2.47, 2.45
     x.box((ex, ey, ez), (0.46, 0.17, 0.05), WHITE)
     x.plane((ex, ey, ez - 0.0255), 0.42, 0.15, '-z', 'exit', A)
     x.plane((ex, ey, ez + 0.0255), 0.42, 0.15, '+z', 'exit', A)
