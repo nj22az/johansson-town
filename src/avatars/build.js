@@ -807,9 +807,15 @@ function addHair(list,recipe,m){
   // The cap's own field, laid out the way part() lays out its triangles (one vertex per corner, in index order).
   const hf=cap.userData.hairField,index=cap.index;
   // (A sculpted bob has a gloss: a paler band on the crown, as a cartoon draws shining hair.)
-  const gloss=SCULPTED_HAIR.has(style)?'#'+new THREE.Color(c).lerp(new THREE.Color('#fff4e0'),.26).getHexString():null;
-  // (Along the cap's own rings and columns, so its edges are clean.)
-  const capColour=gloss?p=>{const y=(p.y-(m.headY+cy))/S[1],a=Math.atan2(p.x,p.z);return Math.abs(y-.54)<.04&&a>-1.3&&a<.7?gloss:c;}:c;
+  // Break the sheen at the part, with a second short reflection at the temple.
+  const shine=SCULPTED_HAIR.has(style)||style==='braids'||style==='longbraids';
+  const gloss='#'+new THREE.Color(c).lerp(new THREE.Color('#ffe3cb'),.17).getHexString();
+  const capColour=shine?p=>{
+   const y=(p.y-(m.headY+cy))/S[1],a=side*Math.atan2(p.x,p.z);
+   const band=style==='softbob'?.54:.79;
+   const lit=(a>-.99&&a<-.36)||(a>-.29&&a<.05)||(a>.37&&a<.67);
+   return lit&&Math.abs(y-band+.028*Math.sin(a*6))<.045?gloss:c;
+  }:c;
   const piece=part(list,cap,'head',capColour,M(cx,m.headY+cy,0,0,0,0,...S));
   // Hair that rises from nothing at its edge (a cropped horseshoe) is inked only where it stands off the head, as a
   // beard is: an outline along its rooted edge would be a hard line across the temple.
@@ -1488,7 +1494,8 @@ function addBody(list,recipe,m,swim=false){
 
  // Arms: one soft piece from shoulder to wrist, bending at the elbow; a sleeve over the
  // top that rounds into the shoulder; a round hand.
- const longSleeve=!swim&&SLEEVED_LONG.includes(o.top);
+ // Vy’s white helper shirt has fitted cuffs. Keep her regular school outfit unchanged.
+ const longSleeve=!swim&&(SLEEVED_LONG.includes(o.top)||(recipe.name==='Vy'&&o.top==='shirt'));
  const coveredSleeve=!swim&&!tank&&!running&&o.top!=='sundress';
  const armT=m.upper/(m.upper+m.fore);
  for(const s of ['L','R']){
@@ -2248,7 +2255,7 @@ function beardShell(m,faceSize){
  for(let i=0;i<nrm.count;i++){n.fromBufferAttribute(nrm,i);n.lerp(toward,THREE.MathUtils.smoothstep(n.z,-.35,.45)*.7).normalize();nrm.setXYZ(i,n.x,n.y,n.z);}
  const material=celFrom(new THREE.MeshStandardMaterial({map:texture,transparent:true,alphaTest:.04}),{bands:'soft3'});
  material.depthWrite=false;
- const mesh=new THREE.Mesh(g,material);mesh.name='Shimanchu painted beard';mesh.renderOrder=1;mesh.castShadow=false;mesh.receiveShadow=true;
+ const mesh=new THREE.Mesh(g,material);mesh.name='Shimanchu painted beard';mesh.renderOrder=1;mesh.castShadow=false;mesh.receiveShadow=false;
  return {mesh,canvas,ctx,texture};
 }
 
@@ -2430,7 +2437,10 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
  let swimBody=null,towelBody=null,towelOutline=null,alternativeBody=null,alternativeOutline=null,alternativeKey=null,afterbathBody=null,afterbathOutline=null;
  let swimOutline=null;
  const face=buildHead(recipe,m,faceSize);
- face.head.castShadow=shadows;face.head.receiveShadow=true;
+ // A shadow map resolving the face against its own surface leaves a lattice
+ // across cheeks in close-ups. The toon ramp still shades the head and it
+ // still casts onto the collar. Keep the ink and painted eyes on the same ramp.
+ face.head.castShadow=shadows;face.head.receiveShadow=false;
  bones.head.add(face.head);
  const faceObjects=buildFaceObjects(recipe,m,{shadows});bones.head.add(faceObjects);
  const eyes=eyes3d&&!pixar?buildEyes3d(recipe,m):null;if(eyes)bones.head.add(eyes.mesh);

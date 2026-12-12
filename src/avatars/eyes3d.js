@@ -188,6 +188,10 @@ vec4 eyesPaint(vec2 deep){
    iris=mix(iris,uEyeIris*.4,smoothstep(.8,.97,di));
    iris=mix(iris,uEyeIris*.45+vec3(.3,.19,.06),E_warmIris*.55*(1.-smoothstep(E_pupil,E_pupil+.3,di)));
    iris=mix(iris,uEyeInk*.7,E_warmIris*.45*smoothstep(.84,1.,di));
+   // A narrow lower crescent of reflected light follows the iris under
+   // the lid. Keep the pupil and limbal ring dark even in full daylight.
+   float crescent=(1.-smoothstep(.06,.17,abs(di-.71)))*(1.-smoothstep(.14,.41,g));
+   iris+=vec3(.28,.155,.069)*crescent*min(1.,E_highlight);
    iris=mix(iris,uEyeInk*.55,eyeCover((E_pupil-di)*min(ir.x,ir.y),w));
    inside=mix(inside,iris,eyeCover(eyeEllipse(q,ic,ir),w));
    if(E_lidShadow>0.)inside*=mix(vec3(1.),vec3(.8,.65,.6),E_lidShadow*smoothstep(L.x-E_ry*.5,L.x-.3,p.y));
@@ -320,7 +324,7 @@ export function rigEyes(geometry,{iris,style,own=null,drawn=null,cel=true,make=(
  material.userData.figureLight=true;   // (the figure's floor is in its own shader: figure-light.js)
  material.customProgramCacheKey=cel?()=>baseKey()+':eyes3d-v5:'+nearer:()=>'eyes3d-v4:smooth:'+nearer;
  // First of the see-through things, so glasses' lenses (and a painted beard) are drawn over the eyes, not under them.
- const mesh=make(geometry,material);mesh.name='Shimanchu eyes';mesh.castShadow=false;mesh.receiveShadow=true;mesh.visible=false;mesh.renderOrder=-1;
+ const mesh=make(geometry,material);mesh.name='Shimanchu eyes';mesh.castShadow=false;mesh.receiveShadow=false;mesh.visible=false;mesh.renderOrder=-1;
  const shapes=new Map();
  const eyes3d={mesh,showing:false,
   /** Follow a face state ({expression, blink, look, gaze, blinkLeft, blinkRight}); true while the discs draw the eyes. */
