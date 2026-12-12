@@ -42,3 +42,7 @@ Sign off each route's art separately from runtime correctness. Keep a visually r
 - The station's 128×128 swatches reuse a unit cube UV across differently scaled walls and beams. Use metre-scaled coordinates for physical material grain; keep signage decals on their existing independent aspect-ratio mapping.
 - Shiosaki lies outside the existing near-shore field used around Minato and Kitano. Add a sector-aware shore mask only where there is exposed shallow shoreline; the dredged passenger quay should stay visually deep. Do not blanket the ocean or ship a new global water shader without a paired comparison.
 - A manual safe-mode choice can persist between visits. Review presets in clean contexts, and record active ink instead of inferring the renderer from the requested preset.
+
+## First candidate
+
+Shiosaki's approach is the first place the workflow is applied: the harbour and fish-lane signs use metre-proportioned panels and uniform text fitting, the fish counter has a real lane-facing recess, the station materials tile in world metres, and the station's major members cast or receive sun shadows in full graphics. Sign mounts, pedestrian collision, schedules, ticket actions, and the cast were retained. This is not a redesign of every district; full World art remains unapproved.

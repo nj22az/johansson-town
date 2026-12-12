@@ -1,4 +1,6 @@
 import * as THREE from '../../vendor/three.module.js';
+import {applyWorldUV} from '../render/world-uv.js';
+import {signRaster} from '../render/sign-layout.js';
 
 // A fictional coastal terminal, not a reconstruction of a real 1990s Okinawan railway.
 export const MAINLAND_STATION_NAME='Shiosaki Station';
@@ -25,15 +27,12 @@ export function mainlandTrainAt(minutes){
 }
 
 /** Raster and panel share their physical aspect ratio; type is fitted uniformly. */
-export function stationSignRaster(w,h){
- const H=192;
- return {width:Math.max(1,Math.round(H*w/h)),height:H};
-}
+export const stationSignRaster=signRaster;
 
 /** Geometry, clearances and inspection points all share the same local datum. World colliders
  * receive the translation rather than inheriting the model transform. Interaction reach is
  * distinct from decoration and never climbs the roof, steps onto the track or grants progress. */
-export function buildMainlandStation({parent,colliders=[],register=()=>{},origin=[0,0,0],state={}}={}){
+export function buildMainlandStation({parent,colliders=[],register=()=>{},origin=[0,0,0],state={},shadows=false}={}){
  const group=new THREE.Group();group.name=MAINLAND_STATION_NAME;group.position.set(...origin);parent?.add(group);
  const batches=new Map(),paint=new Map(),solids=[],textures=[],moving=[];
  const [ox,oy,oz]=origin;
@@ -79,7 +78,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    }
   }
   const t=new THREE.CanvasTexture(c);t.name='Shiosaki '+kind+' paint';t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
-  if(kind==='roof')t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  if(kind!=='glass')t.wrapS=t.wrapT=THREE.RepeatWrapping;
   textures.push(t);swatches.set(kind,t);return t;
  }
  const swatchByTone=new Map([[palette.lime,'plaster'],[palette.plinth,'aggregate'],[palette.floor,'aggregate'],[palette.stone,'aggregate'],
@@ -88,16 +87,25 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const key=hex+(glow?'!':'');
   if(!paint.has(key)){
    const kind=swatchByTone.get(hex),map=kind?swatch(kind):null;
-   paint.set(key,new THREE.MeshStandardMaterial({color:hex,map,roughness:kind==='glass'?.64:.91,
-    ...(glow?{emissive:hex,emissiveIntensity:.42}:{})}));
+   const mat=new THREE.MeshStandardMaterial({color:hex,map,roughness:kind==='glass'?.64:.91,
+    ...(glow?{emissive:hex,emissiveIntensity:.42}:{})});
+   const metres={plaster:2.5,aggregate:1.55,roof:2.0,timber:1.6}[kind];
+   if(map&&metres)applyWorldUV(mat,metres);
+   paint.set(key,mat);
   }
   return paint.get(key);
  };
  const cube=new THREE.BoxGeometry(), cyl=new THREE.CylinderGeometry(.5,.5,1,10);
+ // Only architectural materials opt in; small bolts, sign faces and seat
+ // slats neither cast nor multiply submissions in the sun shadow pass.
+ const primaryCaster=new Set([palette.steel,palette.rib,palette.lime]);
+ const receiver=new Set([palette.stone,palette.floor,palette.lime,palette.plinth,palette.soffit,...pavers]);
  const rotate=new THREE.Quaternion(), euler=new THREE.Euler(), matrix=new THREE.Matrix4(), pos=new THREE.Vector3(), scale=new THREE.Vector3();
  function inst(mat,geometry,p,s,r=[0,0,0]){
-  const key=mat.uuid+geometry.uuid;
-  if(!batches.has(key))batches.set(key,{mat,geometry,matrices:[]});
+  const casts=shadows&&primaryCaster.has(mat.color.getHex())&&s[1]>=1.1;
+  const receives=shadows&&receiver.has(mat.color.getHex());
+  const key=mat.uuid+geometry.uuid+':'+Number(casts)+Number(receives);
+  if(!batches.has(key))batches.set(key,{mat,geometry,casts,receives,matrices:[]});
   batches.get(key).matrices.push(new THREE.Matrix4().compose(pos.set(...p),rotate.setFromEuler(euler.set(...r)),scale.set(...s)));
  }
  function collider(id,x,z,w,d,y=0,h=1.2,yaw=0){
@@ -151,7 +159,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   };
   const make=(shape,depth,tone,start,name)=>{
    const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false});
-   const mesh=new THREE.Mesh(geo,mk(palette[tone]));mesh.position.set(cx,0,start);mesh.name=name;group.add(mesh);
+   const mesh=new THREE.Mesh(geo,mk(palette[tone]));mesh.position.set(cx,0,start);mesh.name=name;mesh.castShadow=shadows&&tone==='roof';group.add(mesh);
   };
   make(profile(),d,'roof',z-d/2,'Standing-seam aluminium shell');
   for(const e of [-1,1])make(profile(.036),.105,'rib',z+e*(d/2+.015)-.052,'Curved folded-metal fascia');
@@ -470,8 +478,8 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-4.62,-3.3,3.3,4.62])for(const z of [-.78,.78]){
   const wheel=new THREE.Mesh(wheelGeo,mk(palette.rail));wheel.rotation.x=Math.PI/2;wheel.position.set(x,.31,z);run.add(wheel);
  }
- for(const {mat,geometry,matrices} of batches.values()){
-  const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;
+ for(const {mat,geometry,matrices,casts,receives} of batches.values()){
+  const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;m.castShadow=casts;m.receiveShadow=receives;
   matrices.forEach((v,i)=>m.setMatrixAt(i,v));m.instanceMatrix.needsUpdate=true;group.add(m);
  }
  let purchased=state.purchased===true,validated=purchased&&state.validated===true,openness=validated?1:0,train=mainlandTrainAt(0),lastSign='',lastMinute=0;
