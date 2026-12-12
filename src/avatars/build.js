@@ -884,6 +884,21 @@ function addHair(list,recipe,m){
    part(list,new THREE.TubeGeometry(curve,8,R*.012,4,false),'head',i===1?dark:c);
   }
  }
+ // The two sweeps frame Thao's face from the front while the low bun stays visible in profile.
+ if(style==='tiedback'&&recipe.name==='Thao')for(const side of [-1,1]){
+  const curve=new THREE.CatmullRomCurve3([
+   [-.12,.8,.50],[side*.39,.79,.64],[side*.75,.47,.59],
+   [side*.90,.04,.45],[side*.98,-.38,.29],[side*.79,side>0?-.69:-.6,.19]
+  ].map(([x,y,z])=>new THREE.Vector3(x*S[0],m.headCentre+y*S[1],z*S[2])));
+  const lock=new THREE.TubeGeometry(curve,22,R*.18,9,false),pos=lock.attributes.position;
+  const v=new THREE.Vector3();
+  for(let i=0;i<pos.count;i++){
+   const t=Math.floor(i/10)/22,centre=curve.getPointAt(t);
+   v.fromBufferAttribute(pos,i).sub(centre).multiplyScalar((1-.96*t**5)*(.5+.5*THREE.MathUtils.smoothstep(t,0,.24))).add(centre);
+   pos.setXYZ(i,v.x,v.y,v.z);
+  }
+  lock.computeVertexNormals();part(list,lock,'head',c);
+ }
  if(style==='sidepart'||style==='braids'){ball(list,R*.34,at(side*R*.5,cy+R*.62,R*.62),'head',c,[1.4,.55,.7],10,6);}
  if(FRINGE_ROLL[style]){const {y,z,r,scale}=FRINGE_ROLL[style];ball(list,R*r,at(0,cy+R*y,R*z),'head',c,scale,10,6);}
  // Hair is tucked under full hats, while fringes, braids and tails stay below them.
@@ -2595,7 +2610,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    if(pixarSkin){Object.assign(s,n);pixarSkin.update(n);return false;}
    // Rigged eyes follow every call (a gaze, a blink: no repaint); the canvas leaves out the eyes they draw.
    const skipEyes=!!eyes?.update(n);
-   const key=skipEyes?n.expression+'|3d|'+(n.talk>.5?1:0):n.expression+'|'+(n.blink>.5?1:0)+'|'+(n.talk>.5?1:0)+'|'+Math.round(n.look[0]*2)+','+Math.round(n.look[1]*2);
+   const key=(n.syllable||'')+'|'+(n.accent||0)+'|'+(skipEyes?n.expression+'|3d|'+(n.talk>.5?1:0):n.expression+'|'+(n.blink>.5?1:0)+'|'+(n.talk>.5?1:0)+'|'+Math.round(n.look[0]*2)+','+Math.round(n.look[1]*2));
    if(skipEyes)Object.assign(s,n);
    if(key===avatar.faceKey)return false;
    avatar.faceKey=key;Object.assign(s,n);

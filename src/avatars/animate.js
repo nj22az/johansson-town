@@ -1,3 +1,4 @@
+import {createLineReading} from './minato-faces.js';
 import * as THREE from '../../vendor/three.module.js';
 import {poseAvatarOnBicycle} from './bicycle-pose.js';
 import {bicycleRiderFit} from '../world/bicycle-fit.js';
@@ -545,6 +546,7 @@ export const EMOTION_GESTURE=Object.freeze({happy:'Hop',laugh:'Laugh',sad:'Slump
  */
 export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bowDepth=1,initialTime}={}){
  const {bones,measure:m}=avatar;
+ const readLine=avatar.pixar?null:createLineReading(avatar.recipe.name);
  const groundFeet=createFootGrounder(avatar),groundLying=createLieGrounder(avatar);
  const supportSeat=createSeatSupport(avatar),findUnderside=createUndersideFinder(avatar),findSoles=createSoleFinder(avatar);
  const style=bodyLanguage(avatar.recipe?.profile||{},avatar.recipe?.name);
@@ -565,7 +567,7 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
  const listen=style.listen,tiltSide=individual()<.5?-1:1,habits=[style.quirk,['ScratchHead','HairTuck','HeelRock','ChinTap','CollarTug'][Math.floor(individual()*5)]];
  const between=([a,b])=>a+random()*(b-a);
  let nodIn=between(listen.nodEvery),nodT=-1,quirkIn=between(listen.quirkEvery),beatCool=0,awayIn=2,awayT=0,awaySide=1,attention=0;
- const gazeWorld=new THREE.Vector3();let gazeWeight=0,hadGaze=false;
+ const gazeWorld=new THREE.Vector3();let gazeWeight=0,eyeWeight=0,hadGaze=false;
  const current=Object.fromEntries(JOINTS.map(j=>[j,new THREE.Vector3()]));
  // Over a duty belt the arms start out over the kit, so the first frames do not ease them out through it from the body's rest pose.
  if(clear){current.shoulderL.z=.13+clear;current.shoulderR.z=-.13-clear;}
@@ -1402,6 +1404,10 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   // Lighthouse keeper nods.
   if(expression!==lastExpression){lastExpression=expression;const g=style.feel[expression]||EMOTION_GESTURE[expression];if(g&&!s.seated&&!moving&&!gesture&&!STORY_POSES.has(s.pose))beat(g);}
   const talking=!!s.talking;
+  const delivery=readLine?.(dt,talking&&!s.sleeping&&!consumption);
+  if(delivery&&!gesture&&!moving&&(!s.pose||s.pose==='Idle')&&!s.riding&&!s.airborne&&!s.sleeping&&!consumption){
+   add('head',delivery.nod,0,delivery.tilt);
+  }
   if(lively){
    const free=!moving&&!s.seated&&!s.riding&&!s.airborne&&!s.sleeping&&!s.carrying&&!consumption&&(!s.pose||s.pose==='Idle')&&!s.heldProp;
    // Starting to say something, after a pause: the hands go with the words.
@@ -1486,9 +1492,14 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    gazeWeight+=((wantGaze?reach:0)-gazeWeight)*(1-Math.exp(-dt*6));
    const w=gazeWeight,turn=THREE.MathUtils.clamp(yaw,-1.35,1.35),tilt=THREE.MathUtils.clamp(pitch,-.45,.4);
    add('head',tilt*.8*w,turn*.62*w,0);add('chest',tilt*.15*w,turn*.3*w,0);
-   if(w>.5)eyes=[THREE.MathUtils.clamp((yaw-turn*.62)*1.6,-1,1),THREE.MathUtils.clamp(tilt*.5,-.6,.6)];
+   // The pupils find the other person before the shoulders finish turning.
+   if(readLine){
+    eyeWeight+=((wantGaze?reach:0)-eyeWeight)*(1-Math.exp(-dt*24));
+    eyes=[THREE.MathUtils.clamp((yaw-turn*.62*w)*1.6,-1,1)*eyeWeight,
+     THREE.MathUtils.clamp(tilt*(1-.5*w),-.6,.6)*eyeWeight];
+   }else if(w>.5)eyes=[THREE.MathUtils.clamp((yaw-turn*.62)*1.6,-1,1),THREE.MathUtils.clamp(tilt*.5,-.6,.6)];
    // Holding someone's eye, a quiet listener now and then looks off for a moment.
-   if(eyes&&conversing){awayIn-=dt;if(awayIn<=0&&awayT<=0){if(random()<listen.glanceAway){awayT=.5+random()*.5;awaySide=random()<.5?-1:1;}awayIn=1.5+random()*2.5;}
+   if(eyes&&conversing&&w>.5){awayIn-=dt;if(awayIn<=0&&awayT<=0){if(random()<listen.glanceAway){awayT=.5+random()*.5;awaySide=random()<.5?-1:1;}awayIn=1.5+random()*2.5;}
     if(awayT>0){awayT-=dt;eyes=[awaySide*.75,.35];}}
   }
   // Knocked out flat on the back: arms and legs flung out, a knee up, the head lolling.
@@ -1671,7 +1682,8 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   // A blink closes in a frame or two, holds, and opens a little slower (rigged eyes draw every step; the painted ones
   // are shut while it is past half, about the 0.13 s they always were).
   let blink=0;if(blinkT>=0){blinkT+=dt;blink=blinkT<.04?blinkT/.04:blinkT<.11?1:Math.max(0,1-(blinkT-.11)/.06);if(blinkT>=.17)blinkT=-1;}
-  if(s.talking){talkT-=dt;if(talkT<=0){talkT=.09+Math.random()*.12;talkOpen=talkOpen?0:(Math.random()<.8?1:0);}}else talkOpen=0;
+  if(delivery)talkOpen=delivery.syllable?1:0;
+  else if(s.talking){talkT-=dt;if(talkT<=0){talkT=.09+Math.random()*.12;talkOpen=talkOpen?0:(Math.random()<.8?1:0);}}else talkOpen=0;
   glanceIn-=dt;if(glanceIn<=0){glanceIn=1.2+Math.random()*3;glance=Math.random()<.45?[0,0]:[(Math.random()-.5)*1.6,(Math.random()-.5)*.8];}
   let face=s.sleeping?'sleep':expression;
   // (drinking a can, the face as it was animated: the eyes on the can, shut for the deep swallows, a breath out, content)
@@ -1689,7 +1701,7 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   }
   // (drinking a glass of beer: the eyes on it, shut on the draught, the breath out after, content: drink-beer.js beerFace)
   let beerLook=null;if(beerCue){const f=beerFace(beerCue,beerCue.style,face);blink=Math.max(blink,f.blink);talkOpen=Math.max(talkOpen,f.talk);if(['neutral','smile','content'].includes(face))face=f.expression;beerLook=f.look;}
-  avatar.paintFace({expression:face,blink,talk:talkOpen,look:canCue&&canCue.look*canCue.w>.15?[0,1]:beerLook||s.look||(headToW>.5?[0,0]:null)||eyes||gestureEyes||(face==='thinking'?[1,-1]:glance)});
+  avatar.paintFace({expression:face,blink,talk:talkOpen,syllable:delivery?.syllable,accent:delivery?.accent,look:canCue&&canCue.look*canCue.w>.15?[0,1]:beerLook||s.look||(headToW>.5?[0,0]:null)||eyes||gestureEyes||(face==='thinking'?[1,-1]:glance)});
  }
 
  /**

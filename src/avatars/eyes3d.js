@@ -1,3 +1,4 @@
+import {cartoonFace} from './minato-faces.js';
 import * as THREE from '../../vendor/three.module.js';
 import {faceLayout,eyesOf} from './face.js';
 import {faceObjectPoint} from './face-objects.js';
@@ -254,7 +255,9 @@ const GRID=[10,12];
 /** The eye drawn with this head in Blender, for a recipe whose eyes are 'drawn' (null for a creator's style). */
 export const drawnEye=(recipe,m)=>recipe.eyes.style==='drawn'?m?.profile?.sculpt?.eye||null:null;
 export function buildEyes3d(recipe,m){
- const drawn=drawnEye(recipe,m),L=faceLayout(recipe),rest=eyeShape(recipe.eyes.style,'open',null,drawn);
+ const L=faceLayout(recipe);
+ recipe=cartoonFace(recipe);
+ const drawn=drawnEye(recipe,m),rest=eyeShape(recipe.eyes.style,'open',null,drawn);
  const pos=[],nrm=[],local=[],index=[];
  const toward=new THREE.Vector3(0,.4,.92).normalize(),a=new THREE.Vector3(),b=new THREE.Vector3(),n=new THREE.Vector3();
  for(const side of [-1,1]){

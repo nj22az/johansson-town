@@ -1,3 +1,4 @@
+import {cartoonFace} from './minato-faces.js';
 import {headProfile} from './head-profile.js';
 /**
  * Faces, painted. A face is flat shapes on the front of a round head -- which is what
@@ -24,7 +25,8 @@ function shade(hex,k){
 export const mouthWidth=w=>w<=.5?.65+w*.7:1+(w-.5)*1.4;
 
 /** Where the parts sit, in canvas units, from the recipe's sliders. */
-export function faceLayout(recipe){
+export function faceLayout(input){
+ const recipe=cartoonFace(input);
  const e=recipe.eyes,b=recipe.brows,n=recipe.nose,m=recipe.mouth,g=recipe.glasses||{},f=recipe.facial||{},spot=recipe.moleSpot||{};
  const eyeY=104+(e.height-.5)*-56,spread=38+(e.spacing-.5)*36,eyeS=1.16+e.size*.8;
  return {
@@ -151,9 +153,10 @@ export function eyesOf(state={}){
 export function drawFace(ctx,recipe,state={}){
  const size=state.size||256,k=size/256;
  const baseMood=MOOD[state.expression]||MOOD.neutral;
- const mood={...baseMood,browLift:baseMood.browLift+(state.actingBrow||0)*12};
+ const mood={...baseMood,browLift:baseMood.browLift+(state.actingBrow||0)*12+(state.accent||0)*3};
  if(state.actingSmile>.35&&['neutral','calm','content'].includes(state.expression))mood.mouth='smile';
  const L=faceLayout(recipe),skin=recipe.body.skin,line='#2b2623';
+ recipe=cartoonFace(recipe);
  ctx.canvas.__skin=skin;
  ctx.save();ctx.setTransform(k,0,0,k,0,0);
  ctx.fillStyle=skin;ctx.fillRect(0,0,256,256);
@@ -198,7 +201,7 @@ export function drawFace(ctx,recipe,state={}){
  // A painted beard sits under the lips, a painted moustache over the top one. In 3D the beard is on its own shell round the
  // jaw (drawBeardShell), which reaches the chin's outline and the sideburns as the face's canvas cannot.
  if(!state.objects)drawFacialPaint(ctx,L,recipe.facial,'beard');
- drawMouth(ctx,L.mouthX,L.mouthY+(mood.mouthDY||0),L.mouthS,recipe.mouth,mood.mouth,state.talk||0,line,L.mouthW);
+ drawMouth(ctx,L.mouthX,L.mouthY+(mood.mouthDY||0),L.mouthS,recipe.mouth,mood.mouth,state.talk||0,line,L.mouthW,state.syllable);
  drawFacialPaint(ctx,L,recipe.facial,'moustache');
  drawMarks(ctx,L,skin,fx.filter(f=>!UNDER_MARKS.has(f)),mood.mouthDY||0);
  if(!state.objects){drawFacialHair(ctx,L,recipe.facial);drawGlasses(ctx,L,recipe.glasses);}
@@ -631,7 +634,7 @@ function drawNose(ctx,x,y,s,style,skin,line){
  ctx.restore();
 }
 
-function drawMouth(ctx,x,y,s,mouth,moodMouth,talk,line,width=1){
+function drawMouth(ctx,x,y,s,mouth,moodMouth,talk,line,width=1,syllable){
  ctx.save();ctx.translate(x,y);ctx.scale(s*width,s);
  const lips=mouth.colour,lipstick=!NATURAL_LIPS.includes(lips.toLowerCase());
  ctx.strokeStyle=lipstick?lips:line;ctx.lineWidth=lipstick?3.6:3.4;ctx.lineCap='round';
@@ -644,7 +647,11 @@ function drawMouth(ctx,x,y,s,mouth,moodMouth,talk,line,width=1){
  const shape=talk>.5?'talk':moodMouth||mouth.style;
  ctx.beginPath();
  switch(shape){
-  case 'talk':{const big=['grin','laugh','o','jawdrop','wail'].includes(moodMouth);open(big?19:12,(big?13:7)+talk*3,big?6:2);break;}
+  case 'talk':{
+   if(syllable==='round'){ctx.fillStyle=inside;ctx.ellipse(0,4,7,9,0,0,TAU);ctx.fill();ctx.stroke();break;}
+   if(syllable==='narrow'){open(12,4,2);break;}
+   if(syllable==='wide'){open(16,12,4);break;}
+   const big=['grin','laugh','o','jawdrop','wail'].includes(moodMouth);open(big?19:12,(big?13:7)+talk*3,big?6:2);break;}
   case 'grin':open(24,15,5);break;
   case 'laugh':open(28,23,7);break;
   case 'o':ctx.fillStyle=inside;ctx.ellipse(0,3,13,20,0,0,TAU);ctx.fill();ctx.stroke();break;
