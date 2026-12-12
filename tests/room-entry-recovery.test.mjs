@@ -136,3 +136,19 @@ test('quick doors are silent and slow captions yield to a newer line',async()=>{
   assert.equal(c.subtitleTimer,newer?4:0);
  }
 });
+
+test('the public door waits for the shutter while the shop interior keeps its exit',async()=>{
+ const {sakuraOpenAt}=await import('../src/commerce/sakura-rota.js');
+ const {kitahamaShopOpen}=await import('../src/world/okinawa/kitahama-shop.js');
+ const {shopDoorNotice}=await import('../src/commerce/shop-hours.js');
+ const shop={id:'market'},mart={id:'kitahama-shop'},shutter={open:0},entered=[],lines=[];
+ const c={minutes:540,shopDoorNotice,sakuraShop:{display:{shutter}},
+  world:{isOpen:(s,m)=>s===shop?sakuraOpenAt(m):kitahamaShopOpen(m)},
+  say:t=>lines.push(t),enterRoom:s=>entered.push(s),crossThreshold:fn=>fn()};
+ vm.runInNewContext(between('function publicDoorOpen(','function doorNearby('),c);
+ c.enterFromStreet(shop);assert.equal(entered.length,0);
+ shutter.open=1;c.enterFromStreet(shop);assert.deepEqual(entered,[shop]);
+ c.minutes=1230;c.enterFromStreet(shop);assert.equal(entered.length,1);assert.match(lines.at(-1),/Johansson Mart/);
+ c.enterFromStreet(mart);assert.deepEqual(entered,[shop,mart]);
+ c.minutes=1260;c.enterFromStreet(mart);assert.equal(entered.length,2);
+});

@@ -18,7 +18,12 @@ export const SAKURA_HOURS=Object.freeze({open:540,till:1200,close:1230});
 export const SAKURA_DAY_SHIFT=Object.freeze([SAKURA_HOURS.open,SAKURA_HOURS.close]);
 export const isWeekend=minutes=>{const w=townCalendarAt(minutes).weekday;return w===0||w===6;};
 /** Saturday, the shop's closing day (the owner, 22 October 2026). */
-export const sakuraClosedDay=minutes=>townCalendarAt(minutes).weekday===6;
+let checkedDay,closed;
+export function sakuraClosedDay(minutes){
+ const day=Math.floor(minutes/1440);
+ if(day!==checkedDay){checkedDay=day;closed=townCalendarAt(minutes).weekday===6;}
+ return closed;
+}
 export const sakuraDayShift=minutes=>{const m=minute(minutes);return !sakuraClosedDay(minutes)&&m>=SAKURA_DAY_SHIFT[0]&&m<SAKURA_DAY_SHIFT[1];};
 /** Whether the shop is open at this minute: the day shift, Sunday to Friday. */
 export const sakuraOpenAt=sakuraDayShift;
@@ -37,3 +42,5 @@ export const onSakuraShift=(name,minutes)=>!!name&&sakuraClerkAt(minutes)===name
 export const SAKURA_HOURS_TEXT='9:00–20:30';
 /** The days, as the signs print them. */
 export const SAKURA_DAYS_TEXT='closed Saturdays';
+
+export const SAKURA_TILL_NOTICE='The till is closed. Shop hours are '+SAKURA_HOURS_TEXT+', Sunday to Friday. Sales end at 20:00.';

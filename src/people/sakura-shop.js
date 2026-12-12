@@ -1,7 +1,7 @@
 import {fixtureGain} from '../audio/sakura-foley.js';
 import {createSakuraRound} from './sakura-round.js';
 import {createCheckoutFeedback} from '../world/interiors/sakura-checkout.js';
-import {sakuraClerkAt} from '../commerce/sakura-rota.js';
+import {sakuraClerkAt,sakuraClosedDay,sakuraOpenAt} from '../commerce/sakura-rota.js';
 import * as THREE from '../../vendor/three.module.js';
 import {circleHitsRect} from '../../physics.js?snappy=1';
 import {buildSakuraInterior} from '../world/interiors/sakura-interior.js';
@@ -43,7 +43,7 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
   return world.people.some(p=>p!==excluded&&p.g.userData.inMarket&&p.g.visible&&Math.hypot(p.g.position.x-x,p.g.position.z-z)<r+(p===person?layout.clearance:.35));
  };
  let backRoomsFetched=false,lastDt=1/60;
- const display=buildSakuraInterior({room:group,reg,action,exit,foley:(kind,x,z)=>{
+ const display=buildSakuraInterior({room:group,streetShutter:world.quarters?.shutter,reg,action,exit,foley:(kind,x,z)=>{
   if(isInside())townAudio.handleItem(kind,fixtureGain(getPlayerPosition(),x,z));
  },stair:dir=>stair(dir)});display.updateStock(state.sakura.stock);
  const checkout=createCheckoutFeedback({drawer:display.cashDrawer,
@@ -106,7 +106,7 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
  let strip=null;
  const updateLighting=minutes=>{
   display.updateLighting(minutes);display.smallOffice?.setWeather(getRain());
-  for(const lamp of strip?.children||[])lamp.intensity=lamp.userData.openIntensity*fluorescent(minutes);
+  for(const lamp of strip?.children||[])lamp.intensity=lamp.userData.openIntensity*(sakuraClosedDay(minutes)?.6:fluorescent(minutes));
  };
  (world.hourly||(world.hourly=[])).push(updateLighting);
  updateLighting(getMinutes());
@@ -138,6 +138,7 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
   */
  let standIn=null,standKey='';
  const windowView=on=>{
+  display.shutter.group.visible=!on;
   if(on){
    const key=JSON.stringify(state.sakura.stock)+'/'+Math.floor(getMinutes()/1440);
    if(key!==standKey||!standIn){standIn?.dispose();standIn=createStandIn(group,{name:'Sakura window stand-in',keepInstances:true,keepLive:o=>!!(o.userData?.name||o.userData?.character)});group.add(standIn.group);standKey=key;}
@@ -156,7 +157,7 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
    group.visible=true;showPeople(true);display.updateStock(state.sakura.stock);
    syncLightVisibility(true);
    // The door chime: a bright little arpeggio of our own as the automatic door opens.
-   if(!quiet&&performance.now()>=nextChime){
+   if(!quiet&&sakuraOpenAt(getMinutes())&&performance.now()>=nextChime){
     townAudio.bells([[1319,0],[1568,.13],[2093,.26],[1760,.44],[2093,.57],[2637,.72]],.18);
     nextChime=performance.now()+15000;
    }
@@ -202,6 +203,6 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
    checkout.update(dt,!!isInside());display.refrigerator.update(dt);display.updateStock(state.sakura.stock);
    // The office door opens for whoever is in the shop and near it: the player, Thuan, anyone borrowed in; the restroom's too.
    // The front door, from inside, opens the same way (the street side has its own).
-   if(display.officeDoor){const points=[];if(isInside()){const p=getPlayerPosition();points.push([p.x,p.z]);}for(const other of world.people)if(other.g.parent===group)points.push([other.g.position.x,other.g.position.z]);display.officeDoor.update(dt,points);display.frontDoor?.update(dt,points);display.restroomDoor?.update(dt,points);}},
+   if(display.officeDoor){const points=[];if(isInside()){const p=getPlayerPosition();if(p)points.push([p.x,p.z]);}for(const other of world.people)if(other.g.parent===group)points.push([other.g.position.x,other.g.position.z]);display.officeDoor.update(dt,points);display.frontDoor?.update(dt,display.shutter.open===1&&sakuraOpenAt(getMinutes())?points:[]);display.restroomDoor?.update(dt,points);}},
  };
 }

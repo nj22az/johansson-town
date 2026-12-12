@@ -74,7 +74,7 @@ function buildRoom(s){
   player:new THREE.Object3D(),clearRoom:noop,reg:(o,label)=>{labels.push(label);prompts.push({o,label});},roomColliders:colliders,
   roomCollider:(x,z,w,d,height=2.8,minY=0)=>{const c={x,z,w,d,height,minY};colliders.push(c);return c;},
   activities:{state:{},action:noop,save:noop,unreadPost:0,post:noop},islandPlay:null,leaveRoom:noop,crossThreshold:noop,enterRoom:noop,takeNahaBoat:noop,
-  takeSakuraStair:noop,evacuateSakuraOffice:noop,sleepUntilMorning:noop,playerRecipe:()=>null,hands:{},say:noop,weatherMode:'fixed',newsOn:()=>false,
+  inspectStock:noop,takeSakuraStair:noop,evacuateSakuraOffice:noop,sleepUntilMorning:noop,playerRecipe:()=>null,hands:{},say:noop,weatherMode:'fixed',newsOn:()=>false,
   box:(size,pos,color,parent)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshBasicMaterial());m.position.set(...pos);parent.add(m);return m;},
   // Sakura is a live shop the game keeps (people/sakura-shop.js); its room is SAKURA_LAYOUT's, its solids that layout's.
   sakuraShop:{layout:SAKURA_LAYOUT,colliders:SAKURA_LAYOUT.colliders}};

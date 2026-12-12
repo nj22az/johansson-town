@@ -1,3 +1,5 @@
+import {buildInsideShutter} from './sakura-shutter.js';
+import {sakuraClosedDay} from '../../commerce/sakura-rota.js';
 import {heldModel,counterPrints} from './sakura-pickup.js';
 import {readyIllustrations} from './sakura-illustrations.js';
 import {sakuraCarton} from './sakura-carton.js';
@@ -106,8 +108,9 @@ function dressBackbar(room,anchor,action,materials){
  const look=SAKURA_BACKBAR.find(p=>p.id==='osusume');
  if(look)anchor([look.x-.15,1.2,look.z],'Buy from the till counter',()=>action('sakura-counter-goods'));
 }
-export function buildSakuraInterior({room,reg,action,exit,foley,stair=()=>{}}){
+export function buildSakuraInterior({room,reg,action,exit,foley,streetShutter,stair=()=>{}}){
  const layout={...SAKURA_LAYOUT,colliders:[...SAKURA_LAYOUT.colliders]},unitPositions=new Map(),unitApproaches=new Map(),batches=[],materials=shopProductMaterials(),dummy=new THREE.Object3D(),zero=new THREE.Matrix4().makeScale(0,0,0);
+ const shutter=buildInsideShutter(room,streetShutter);
  const refrigerator=createShopRefrigerator(room,reg,foley);
  const advertising=createStoreAdvertising({room,reg,action,posterSpecs:[]});
  const anchor=(pos,label,fn)=>{const o=new THREE.Object3D();o.position.set(...pos);room.add(o);reg(o,label,fn,true);return o;};
@@ -215,7 +218,7 @@ export function buildSakuraInterior({room,reg,action,exit,foley,stair=()=>{}}){
  // the glass is for seeing in, and for the paper decorations that change with the season.
  hangWallPosters(room,{anchor,action});
  buildMedicineShelf(room,action);
- anchor([5.55,1.35,2.3],'Ask Thuan for something from the medicine shelf',()=>action('sakura-medicine'));
+ anchor([5.55,1.35,2.3],'Ask about the medicine shelf',()=>action('sakura-medicine'));
  const decorations=createWindowDecorations(room);
  // The ledger lives on Thuan's desk in the small office behind the till (sakura-small-office.js); the counter carries
  // the hot case, the oden and the bell (sakura-cheer.js).
@@ -230,7 +233,7 @@ export function buildSakuraInterior({room,reg,action,exit,foley,stair=()=>{}}){
  const smallOffice=buildSakuraSmallOffice(room,{anchor,action});
  // The stair from the stockroom: five treads up into the dark; the office upstairs is a room of its own (sakura-stairs.js).
  const stairFoot=buildSakuraStairFoot({room,reg,go:dir=>stair(dir)});layout.colliders.push(...stairFoot.colliders);
- anchor([4.50,1.2,.6],'Ring service bell',()=>action('resident','Thuan'));
+ anchor([4.50,1.2,.6],'Ring service bell',()=>action('sakura-bell'));
  dressBackbar(room,anchor,action,materials);
  anchor([4.5,1.2,2.35],'Browse mail-order catalogue',()=>action('store-catalogue'));
  anchor(layout.exit,'Exit to street',exit);
@@ -246,14 +249,14 @@ export function buildSakuraInterior({room,reg,action,exit,foley,stair=()=>{}}){
  const updateLighting=minutes=>{
   // The decorations and the magazine rack follow the town calendar, looked at once an hour.
   decorations.refresh(townCalendarAt(minutes).date);magazineRack?.refresh(townCalendarAt(minutes).date);
-  warmer.setHours(minutes);
-  lightLevel=fluorescent(minutes);fill.intensity=1.7*lightLevel;smallOffice.setHours(minutes);
+  shutter.sync(minutes);warmer.setHours(minutes);
+  lightLevel=sakuraClosedDay(minutes)?.6:fluorescent(minutes);fill.intensity=1.7*lightLevel;smallOffice.setHours(minutes);
   for(const tube of tubes)for(const mat of Array.isArray(tube.material)?tube.material:[tube.material]){
    mat.emissive.set(PALETTE.sakuraTube);mat.emissiveIntensity=lightLevel;
   }
  };
  let mounted=false,disposed=false,last='';
- return {smallOffice,stir:warmer.stir,dispose:()=>{disposed=true;life.dispose();smallOffice.dispose();},cashDrawer:equipment.getObjectByName('Sakura cash drawer'),officeDoor:life.officeDoor,frontDoor:life.frontDoor,restroomDoor:life.restroomDoor,loadBackRooms:life.loadBackRooms,layout,unitPositions,unitApproaches,refrigerator,updateLighting,decorations,tick:(time,minutes,dt)=>{decorations.tick(time);warmer.tick(time);life.tick(time);smallOffice.tick(time,minutes,dt);},accessShelf:id=>refrigerator.open(SAKURA_SHELVES[id]?.fridge),advertising:ads,ready:async()=>{const [ok]=await Promise.all([preloadSakuraInterior(),life.ready,capStand.ready,preloadTradePosters(),readyIllustrations()]);if(disposed)return false;if(ok&&!mounted){
+ return {shutter,smallOffice,stir:warmer.stir,dispose:()=>{disposed=true;shutter.dispose();life.dispose();smallOffice.dispose();},cashDrawer:equipment.getObjectByName('Sakura cash drawer'),officeDoor:life.officeDoor,frontDoor:life.frontDoor,restroomDoor:life.restroomDoor,loadBackRooms:life.loadBackRooms,layout,unitPositions,unitApproaches,refrigerator,updateLighting,decorations,tick:(time,minutes,dt)=>{decorations.tick(time);warmer.tick(time);life.tick(time);smallOffice.tick(time,minutes,dt);},accessShelf:id=>refrigerator.open(SAKURA_SHELVES[id]?.fridge),advertising:ads,ready:async()=>{const [ok]=await Promise.all([preloadSakuraInterior(),life.ready,capStand.ready,preloadTradePosters(),readyIllustrations()]);if(disposed)return false;if(ok&&!mounted){
    const interior=model.clone(true);
    interior.traverse(o=>{if(o.isMesh&&o.name==='sakura-light'){
     const prepare=m=>{const mat=m.clone();mat.emissive.set(PALETTE.sakuraTube);mat.emissiveIntensity=lightLevel;return mat;};

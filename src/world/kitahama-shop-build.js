@@ -1,3 +1,4 @@
+import {shopDoorNotice} from '../commerce/shop-hours.js';
 import * as THREE from '../../vendor/three.module.js';
 import {GLTFLoader} from '../../vendor/GLTFLoader.js';
 import {assetURL} from '../assets.js';
@@ -77,7 +78,7 @@ export function buildKitahamaShop({world,group=world.group,register,onAction,ent
  };
  registerDetail(world,{id:'kitahama-shop',priority:1,x:WORLD[0]+OU/2,z:WORLD[1]+OV/2,radius:60,load:async()=>(await loadKitahamaShopModels())&&place()});
  // What can be read from the street: the hours on the door, and the machines.
- const anchor=(u,v,h,label,fn)=>{const a=new THREE.Object3D();const [x,z]=at(u,v);a.position.set(x,SHOP_PAD_TOP+h,z);a.userData.placeId='kitahama-shop';group.add(a);register?.(a,label,fn);};
+ const anchor=(u,v,h,label,fn)=>{const a=new THREE.Object3D();const [x,z]=at(u,v);a.position.set(x,SHOP_PAD_TOP+h,z);a.userData.placeId='kitahama-shop';group.add(a);register?.(a,label,fn);return a;};
  const door=OPENINGS.find(o=>o.id==='D1'),[dx,dz]=at((door.from+door.to)/2,0);
  // The shop as a place you go into (game.js roomShell 'kitahama-shop'): its door on the lane, its front glazing on the
  // real street (interiors/kitahama-shop-room.js).
@@ -87,14 +88,17 @@ export function buildKitahamaShop({world,group=world.group,register,onAction,ent
   door:[dx,0,dz-.45],exitPosition:[dx,0,dz-.45],approachPosition:[dx,0,dz-1.2],entryFacing:Math.PI,
   streetFrontage:kitahamaShopFrontage(WORLD,SHOP_PAD_TOP)};
  sites?.push(site);
- anchor((door.from+door.to)/2,-.5,1.3,'Go into Johansson Mart',()=>{
+ const entrance=anchor((door.from+door.to)/2,-.5,1.3,'Go into Johansson Mart',()=>{
   if(kitahamaShopOpen(minutes))return enter?.(site);
-  onAction?.('read',SHOP.name+' · '+SHOP.branchEnglish,'The hours on the door: '+HOURS.signEnglish+'\n\nShut. Christina keeps the till here when Sakura is shut: weekday evenings and Saturdays.');
+  onAction?.('read',SHOP.name+' · '+SHOP.branchEnglish,shopDoorNotice(site.id,minutes));
  });
  const vm=OUTSIDE.find(o=>o.id==='X1');
  anchor((vm.min[0]+vm.max[0])/2,vm.min[1]-.4,1.1,'Look at the drinks machines',()=>onAction?.('read','Minato Drinks · Kitahama',
   'Two machines against the shop’s front wall: tea, water, milk coffee and sports drinks, cold all night. Minato Drinks rents the corner, as it rents Sakura’s wall.'));
- return {root,site,isBuilt:()=>built,isOpen:()=>kitahamaShopOpen(minutes),update(value){if(Number.isFinite(value))minutes=value;},load:async()=>(await loadKitahamaShopModels())&&place()};
+ return {root,site,isBuilt:()=>built,isOpen:()=>kitahamaShopOpen(minutes),update(value){
+  if(Number.isFinite(value))minutes=value;
+  if(entrance.userData.hit)entrance.userData.hit.label=kitahamaShopOpen(minutes)?'Go into Johansson Mart':'Johansson Mart · Check opening hours';
+ },load:async()=>(await loadKitahamaShopModels())&&place()};
 }
 
 /** The fittings' boxes on the island, for later batches (walking in, the keeper at the till). */

@@ -106,3 +106,16 @@ test('portal caches release private indices on exit without disposing borrowed s
  assert.equal(released,10);view.dispose();assert.equal(released,10,'Disposal is idempotent');
  assert.equal(geometry.attributes.position,position);
 });
+
+test('Johansson Mart looks out through the off-centre front pane, facing south',async()=>{
+ const {kitahamaShopFrontage}=await import('../src/world/interiors/kitahama-shop-room.js');
+ const frontage=kitahamaShopFrontage([30,60],.2),scene=new THREE.Scene(),town=new THREE.Group(),room=new THREE.Group();
+ scene.add(town,room);town.visible=false;
+ const camera=new THREE.PerspectiveCamera(42,1,.05,100);
+ camera.position.set(-frontage.span.minX-.3,1.45,.95);
+ const view=createShopStreetView(),renderer={render(){},clearDepth(){},clippingPlanes:[]};
+ const draw=()=>view.render({renderer,scene,camera,town,room,frontage});
+ draw();assert.equal(view.stats.passes,1);
+ camera.rotation.y=Math.PI;draw();assert.equal(view.stats.passes,0);
+ view.dispose();
+});

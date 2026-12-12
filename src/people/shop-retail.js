@@ -1,8 +1,8 @@
 import {shoppingList,tillChat} from './sakura-regulars.js';
-import {sakuraClerkAt} from '../commerce/sakura-rota.js';
+import {sakuraClerkAt,sakuraTillOpen} from '../commerce/sakura-rota.js';
 import * as THREE from '../../vendor/three.module.js';
 
-import {SHOP_STOCK,stockSpec,takeShopStock,returnShopStock,restockItem,depletedShelf,closingDay,closingStockPending,closingPreparationPending,SOLD_OUT} from '../commerce/shop-stock.js';
+import {SHOP_STOCK,stockSpec,takeShopStock,returnShopStock,restockItem,depletedShelf,closingDay,closingStockPending,closingPreparationPending,soldOutNotice} from '../commerce/shop-stock.js';
 import {recordSakuraSale,shopEntry,advanceDeliveries} from '../commerce/sakura-economy.js';
 import {BUDGET} from '../edition.js';
 import {createRoomWalk} from './room-walk.js';
@@ -58,7 +58,7 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
   for(const id of list.reverse()){const index=rotation.findIndex(item=>item.id===id);if(index>0)rotation.unshift(rotation.splice(index,1)[0]);}
   return rotation.filter(item=>ledger.account(person.profile.name,getMinutes()).yen>=item.cost);
  }
- function soldOut(person,record){finish(person,record);const clerk=world.people.find(p=>p.profile.name===sakuraClerkAt(getMinutes()));if(clerk)clerk.g.userData.residentSpeech={text:SOLD_OUT,until:getMinutes()+5,nearby:true};}
+ function soldOut(person,record){finish(person,record);const clerk=world.people.find(p=>p.profile.name===sakuraClerkAt(getMinutes()));if(clerk)clerk.g.userData.residentSpeech={text:soldOutNotice(getMinutes()),until:getMinutes()+5,nearby:true};}
  /**
   * The till queue (world/interiors/sakura-queue.js): the paying spot and the next spot a metre back, taken in the
   * order people join; a paid customer keeps the paying spot until they turn away; whoever finds both taken browses an
@@ -71,7 +71,7 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
   places=assignSakuraQueue(entries);
  }
  function update(dt){
-  const minutes=getMinutes(),open=true;if(BUDGET.trade)advanceDeliveries(state,minutes);queuePlaces();
+  const minutes=getMinutes(),open=sakuraTillOpen(minutes);if(BUDGET.trade)advanceDeliveries(state,minutes);queuePlaces();
   for(const person of world.people){
    if(person.profile.name===sakuraClerkAt(minutes))continue;const account=ledger.account(person.profile.name,minutes),record=account.shopping,previous=customers.get(person);
    if(previous&&previous!==record)finish(person,previous);
@@ -110,7 +110,7 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
  }
  function work(){
   if(activeJob)return activeJob;
-  const minutes=getMinutes(),minute=minutes%1440,open=minute>=540&&minute<1200;
+  const minutes=getMinutes(),open=sakuraTillOpen(minutes);
   // The customer on the paying spot: the one the queue has put first (assignSakuraQueue).
   const waiting=open&&[...customers].find(([p,record])=>record.phase==='queue'&&!record.paid&&places.get(p.profile.name)?.kind==='queue'&&places.get(p.profile.name).index===0);
   if(waiting){const [customer,record]=waiting;activeJob={type:'checkout',chat:tillChat(customer.profile.name,record.item,Math.floor(minutes/1440)),customer,record,ready:()=>record.atCounter,position:layout.staff,yaw:layout.staffYaw};return activeJob;}
@@ -131,7 +131,7 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
   if(job!==activeJob)return;const minutes=getMinutes();
   if(job.type==='checkout'){
    const {customer,record}=job,item=stockSpec(record.item);
-   if(!record.finished&&record.picked&&!record.paid&&customer.g.userData.inMarket&&ledger.purchase(customer.profile.name,minutes,'shop-goods',item.id,item.cost)){
+   if(sakuraTillOpen(minutes)&&!record.finished&&record.picked&&!record.paid&&customer.g.userData.inMarket&&ledger.purchase(customer.profile.name,minutes,'shop-goods',item.id,item.cost)){
     record.paid=true;record.phase='paid';record.timer=2;
     recordSakuraSale(state,item.cost,'goods-'+Math.floor(minutes/1440)+'-'+customer.profile.name,{minute:minutes,item:item.name,buyer:customer.profile.name,unitCost:item.unitCost});
     if(job.chatStarted&&!customer.g.userData.playerConversation){

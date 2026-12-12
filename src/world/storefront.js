@@ -143,6 +143,12 @@ export function buildStorefront({parent,site,register,enter,label,placement,span
  const [ax,az]=localToWorld(x,z,yaw,scale,doorX,.85);
  const anchor=new THREE.Object3D();anchor.position.set(ax,1.2,az);parent.add(anchor);register?.(anchor,'Enter '+site.title,()=>enter(site));
  const door=buildSlidingDoor({group,doorX,width:DOOR,glazing,box});
+ if(site.id==='market'){
+  door.sakura=true;
+  door.setEntrance=open=>{
+   if(anchor.userData.hit)anchor.userData.hit.label=open?'Enter '+site.title:'Sakura · Check opening hours';
+  };
+ }
  site.shopDoor=door;
  // Where you stand to come in, and which way you are facing when you do. The shopfront
  // faces along its own +z, so the placement yaw is the heading of somebody walking in

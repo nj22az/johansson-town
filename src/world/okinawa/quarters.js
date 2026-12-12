@@ -128,7 +128,7 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
   for(const machine of vendings)machine.userData.night?.(glow);   // the drinks machines' light on the pavement
   // their beer buttons dark from eleven at night to five in the morning (販売中止), the soft drinks still selling
   {const beer=beerOnSale(minutes);for(const machine of vendings)if(machine.userData.beerSelling!==beer)machine.userData.beerOnSale?.(beer);}
-  old.shutter.update(minutes);
+  old.shutter.update(minutes,0); // Clock jumps only. updateLife drives the motor once per frame.
   // The kissaten's way in opening or shutting: the residents' routes are searched again (game.js, neighbours.replan).
   if(higa.update(minutes))world.passagesChanged=true;
   for(const p of kissaPrompts)p.visible=higa.shutterSolid.minY>100;

@@ -5,7 +5,7 @@ import {buildPaths} from './ground-paths.js';
 import {coastWalkGround,topOf} from './ground-plan-coast.js';
 import {quarterPlans} from './ground-plan-quarters.js';
 import {onIslandLand} from './coastal-ground.js';
-import {isWeekend} from '../commerce/sakura-rota.js';
+import {isWeekend,sakuraOpenAt} from '../commerce/sakura-rota.js';
 import {createKitano} from './kitano-on-demand.js';
 
 import {buildQuietLife} from './quiet-life.js';
@@ -350,7 +350,7 @@ export function createTown(options){
    shadows:options.shadows,register:options.register,onAction:options.onAction});
   const originalSites=[...options.sites],districts=buildDistricts(world,options);
   world.islandLandscape=buildIslandLandscape({world,register:options.register,onAction:options.onAction,mobile:options.mobile});addCoastalRoadPaint(world);world.powerNetwork=buildTownPower(world,{fast:options.desktop,register:options.register,onAction:options.onAction,shadows:options.shadows});world.quietLife=buildQuietLife(world);world.tama=buildTama(world,{register:options.register,onAction:options.onAction});
-  const isOpen=(site,minutes)=>{if(!site)return false;if(['office','warehouse','bus-station','ferry-terminal'].includes(site.id))return true;const h=((minutes%1440)+1440)%1440;if(site.id==='izakaya')return izakayaOpen(h);if(site.industrialWorkshop)return h>=540&&h<1140;if(site.id==='market')return true;if(site.id==='kitahama-shop')return kitahamaShopOpen(minutes);if(site.id==='frontrow'&&isWeekend(minutes))return false;const close=site.id==='frontrow'?1110:site.id==='sento'||site.id==='ramen'?1260:1140;return h>=540&&h<close;};
+  const isOpen=(site,minutes)=>{if(!site)return false;if(['office','warehouse','bus-station','ferry-terminal'].includes(site.id))return true;const h=((minutes%1440)+1440)%1440;if(site.id==='izakaya')return izakayaOpen(h);if(site.industrialWorkshop)return h>=540&&h<1140;if(site.id==='market')return sakuraOpenAt(minutes);if(site.id==='kitahama-shop')return kitahamaShopOpen(minutes);if(site.id==='frontrow'&&isWeekend(minutes))return false;const close=site.id==='frontrow'?1110:site.id==='sento'||site.id==='ramen'?1260:1140;return h>=540&&h<close;};
   for(const profile of WORLD_CAST){
    const spawn=profile.work;
    let p=world.people.find(p=>p.g.userData.name===profile.name);if(!p){const g=new THREE.Group();g.userData.name=profile.name;g.position.set(spawn[0],groundHeight(...spawn),spawn[1]);world.group.add(g);p={g,x:g.position.x,z:g.position.z,index:world.people.length,legs:[],arms:[]};world.people.push(p);options.register(g,'Talk to '+profile.name,()=>options.onAction('resident',profile.name));}p.profile=profile;p.g.position.set(spawn[0],groundHeight(...spawn),spawn[1]);
@@ -407,7 +407,7 @@ export function createTown(options){
    const WET_BOOST=1.5;
    (world.hourly??=[]).push(minutes=>{const glow=windowGlow(minutes),pool=poolGlow(minutes),boost=world.wet?WET_BOOST:1;setWindowLight(glow,minutes);setWetSky(glow);for(const m of glass)m.emissiveIntensity=glow*.75;for(const m of lamps)m.emissiveIntensity=.1+glow*1.6;world.lampPools.update(pool,boost);
     for(const d of world.doorPools)d.pools.update(isOpen(d.site,minutes)?pool:0,boost);});}
-  world.isOpen=isOpen;world.updateHours=minutes=>{for(const fn of world.hourly||[])fn(minutes);for(const {mesh,id} of districts.shutters){const open=isOpen(options.sites.find(s=>s.id===id),minutes);mesh.position.y=1.3;mesh.visible=false;mesh.userData.closed=!open;}const glow=windowGlow(minutes);for(const m of districts.windows)m.material.emissiveIntensity=.02+glow*.78;};
+  world.isOpen=isOpen;world.updateHours=minutes=>{world.kitahamaShop?.update(minutes);for(const fn of world.hourly||[])fn(minutes);for(const {mesh,id} of districts.shutters){const open=isOpen(options.sites.find(s=>s.id===id),minutes);mesh.position.y=1.3;mesh.visible=false;mesh.userData.closed=!open;}const glow=windowGlow(minutes);for(const m of districts.windows)m.material.emissiveIntensity=.02+glow*.78;};
   const setBridgeRain=world.setRain.bind(world);
   world.setRain=value=>{world.wet=!!value;setBridgeRain(value);world.quarterGround?.setRain(value);world.policeStation?.dressing?.setRain(value);if(world.ferry?.ferry)world.ferry.ferry.userData.bridgeRain=!!value;};
   let normalTick=-1;
@@ -423,6 +423,7 @@ export function createTown(options){
   // repainting the shed TV or updating the ocean's geometry.
   world.updateLife=(dt,time,day,minutes=1002)=>{
     world.minutes=minutes;
+    world.quarters?.shutter?.update(minutes,dt);
     world.portShed?.advance(dt,minutes);
     world.airportIsland?.update(dt,minutes,day,options.getPlayerPosition?.());
     world.oilJetty?.update(dt,minutes,time);
@@ -433,7 +434,7 @@ export function createTown(options){
     world.updateHours(minutes);world.updateDiningStreet?.(day);
     swayCloth(cloth,time);
     world.quietLife?.update(time);world.tama?.tick(dt,time,minutes);world.eastLawn?.tick?.(time,minutes);world.beachLife?.tick(dt,options.getPlayerPosition?.(),time);world.beachCorner?.tick(dt,options.getPlayerPosition?.());world.portShed?.tick(dt,minutes,{advanceLife:false});world.homeLights?.update(minutes);world.onsen?.tick(time);world.school?.tick(time,minutes,options.getPlayerPosition?.());
-    world.docklandsLife?.update(time,minutes);world.shoppingLane?.update(world.weather,minutes);world.blueCoral?.update(minutes);world.kitahamaShop?.update(minutes);world.park?.update(time);
+    world.docklandsLife?.update(time,minutes);world.shoppingLane?.update(world.weather,minutes);world.blueCoral?.update(minutes);world.park?.update(time);
     world.busStation?.update(minutes,day);world.tunnel?.update?.(day);
     // The shop doors open for whoever walks up to them. Everybody who is outdoors
     // counts, so a customer arriving is a door opening rather than a person ending.
@@ -441,7 +442,10 @@ export function createTown(options){
      doorTraffic.length=0;
      const here=options.getPlayerPosition?.();if(here)doorTraffic.push(here);
      for(const p of world.people)if(p.g.visible&&!p.g.userData.indoors&&!p.g.userData.playerControlled)doorTraffic.push(p.g.position);
-     for(const door of world.shopDoors)door.update(dt,doorTraffic);
+     for(const door of world.shopDoors){
+      const shut=door.sakura&&(!sakuraOpenAt(minutes)||world.quarters?.shutter?.open<1);
+      door.setEntrance?.(!shut);door.update(dt,shut?[]:doorTraffic);
+     }
     }
     for(const shop of world.harbourShops){shop.update(true,day);shop.setClock?.(minutes);}
     baseUpdate(dt,time,day,minutes);

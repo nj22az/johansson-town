@@ -96,3 +96,13 @@ test('local calendar dates survive timezone, midnight, DST, leap-day and year ch
   assert.equal(result.status,0,TZ+': '+result.stderr);
  }
 });
+
+test('checking a closed shop points to the other till only while it is trading',async()=>{
+ const {shopDoorNotice}=await import('../src/commerce/shop-hours.js');
+ const sat=2*1440,sun=3*1440;
+ assert.match(shopDoorNotice('market',sat+720),/Johansson Mart/);
+ assert.match(shopDoorNotice('market',1230),/Johansson Mart/);
+ assert.doesNotMatch(shopDoorNotice('market',sat+1260),/Johansson Mart/);
+ assert.match(shopDoorNotice('kitahama-shop',sun+1199),/Sakura Shōten/);
+ assert.doesNotMatch(shopDoorNotice('kitahama-shop',sun+1200),/Sakura Shōten/);
+});

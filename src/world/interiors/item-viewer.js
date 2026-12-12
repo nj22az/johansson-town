@@ -220,7 +220,7 @@ export function createItemViewer({onClose=()=>{},foley=()=>{}}={}){
   const spec=stockSpec(id)||{},brand=STORE_BRANDS[id==='bun'?'buns':id]||{};
   held=choice.model?choice.model():buildPack(id,{renderer,...choice});
   const order=choice.snackId&&data.onOrder;
-  $('.iv-buy').hidden=!!choice.model&&!order;
+  $('.iv-buy').hidden=(!!choice.model&&!order)||data.canBuy?.()===false;
   $('.iv-read').hidden=!!choice.model;
   raised=reduced?.matches?1:0;
   restPitch=choice.snackId==='oden' ? .85 : choice.snackId ? .55 : .12;

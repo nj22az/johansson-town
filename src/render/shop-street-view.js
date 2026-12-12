@@ -57,7 +57,13 @@ export function createShopStreetView(){
  // pass's clipping left there: bare sky, and the sea cut into teeth by the wrong window's planes.
  const glazingOf=(frontage,box)=>{
   const frontZ=frontage.interiorZ??6.3,S=frontage.span||SAKURA_SPAN;box.min.set(S.minX,S.minY,frontZ-.05);box.max.set(S.maxX,S.maxY,frontZ+.05);
-  if(frontage.interiorOrigin){const centre=new THREE.Vector3(...frontage.interiorOrigin),half=new THREE.Vector3((S.maxX-S.minX)/2,(S.maxY-S.minY)/2,.05);if(frontage.interiorYaw)half.set(.05,half.y,(S.maxX-S.minX)/2);centre.y+=(S.minY+S.maxY)/2;box.set(centre.clone().sub(half),centre.clone().add(half));}
+  if(frontage.interiorOrigin){
+   // The Mart's front faces -z and its origin is a corner. Rotate the
+   // actual span, including its offset, just as we do for the view camera.
+   box.min.set(S.minX,S.minY,-.05);box.max.set(S.maxX,S.maxY,.05);
+   box.applyMatrix4(matrix.makeRotationY(frontage.interiorYaw||0));
+   box.translate(new THREE.Vector3(...frontage.interiorOrigin));
+  }
   return box;
  };
  return {stats,dispose,invalidate(){dispose();},render({renderer,scene,camera,town,room,frontage}){

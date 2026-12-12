@@ -114,3 +114,30 @@ test('the open stockroom door leaves the entire framed harbour print visible fro
  }
  shop.dispose();
 });
+
+test('Saturday closes every counter service and Sunday puts Nhung behind the till',()=>{
+ installDOM();let minutes=2*1440+600;
+ const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>minutes,
+  getSocialContext:()=>({inside:'market',thuanAvailable:true})});
+ const body=()=>document.querySelector('#activityBody').firstChild.textContent;
+ for(const kind of ['sakura-medicine','sakura-counter-goods','sakura-hot-snacks','sakura-bell']){
+  acts.action(kind);assert.match(body(),/till is closed/,kind);acts.close();
+ }
+ minutes+=1440;
+ for(const kind of ['sakura-medicine','sakura-counter-goods']){
+  acts.action(kind);assert.match(body(),/^Nhung:/);acts.close();
+ }
+});
+
+test('closing leaves cans in your bag and Friday stock notices skip Saturday',async()=>{
+ const {soldOutNotice}=await import('../src/commerce/shop-stock.js');
+ const {EMPTY_CAN,CAN_REFUND}=await import('../src/commerce/vending-catalogue.js');
+ installDOM();let minutes=2*1440+600;
+ const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>minutes});
+ acts.state.inventory=[EMPTY_CAN];const yen=acts.state.yen;
+ acts.action('recycle-cans');
+ assert.deepEqual(acts.state.inventory,[EMPTY_CAN]);assert.equal(acts.state.yen,yen);
+ acts.close();minutes+=1440;acts.action('recycle-cans');
+ assert.deepEqual(acts.state.inventory,[]);assert.equal(acts.state.yen,yen+CAN_REFUND);
+ assert.match(soldOutNotice(1440+600),/Sunday/);
+});

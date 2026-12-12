@@ -142,6 +142,7 @@ import {createWalkSurface} from './world/walk-surface.js';
 import {COAST_BOUNDS} from './world/island-coast.js';
 import {createNeighbours} from './people/neighbours.js';
 import {sakuraClerkAt} from './commerce/sakura-rota.js';
+import {shopDoorNotice} from './commerce/shop-hours.js';
 import {createFerryCrewAboard} from './people/ferry-crew-aboard.js';
 import {drawTownMap} from './world/map.js?snappy=1';
 import {residentCards,canonicalHomeSites} from './people/home-directory.js';
@@ -292,7 +293,7 @@ function signTex(a,b,accent='#9b4035'){const c=document.createElement('canvas');
 const townSections=createTownSections({mobile});window.__JOHANSSON_SECTIONS__=townSections.stats;
 const shopStreetView=createShopStreetView();window.__JOHANSSON_SHOP_VIEW__=shopStreetView.stats;
 /** Rooms that look out on the real street through their front: Sakura's glass, Minato's door and window. */
-function streetFrontageOf(site){if(site?.officePortals)return {portals:site.officePortals};if(!site?.streetFrontage)return null;if(site.id==='market')return {...site.streetFrontage,interiorZ:sakuraShop.layout.frontZ};return site.id==='izakaya'||site.id==='ramen'?site.streetFrontage:null;}
+function streetFrontageOf(site){if(site?.officePortals)return {portals:site.officePortals};if(!site?.streetFrontage)return null;if(site.id==='market')return sakuraShop.display.shutter.open===0?null:{...site.streetFrontage,interiorZ:sakuraShop.layout.frontZ};return site.id==='izakaya'||site.id==='ramen'||site.id==='kitahama-shop'?site.streetFrontage:null;}
 const town=new THREE.Group(),room=new THREE.Group();scene.add(town,room);room.visible=false;
 
 // The drawn look, after Sakura Crossing (Kenton-GMI, MIT): quantised light with
@@ -800,7 +801,7 @@ function advanceWeather(){
  loadingProgress?.start('town');
  await paintLoading();
  launchReport.stage('Building town');
- const world=createTown({scene:town,desktop:!!window.johanssonDesktop,sites:SITES,mobile,shadows,kitano:'distant',maxAnisotropy:renderer.capabilities.getMaxAnisotropy(),register:reg,enter:s=>crossThreshold(()=>enterRoom(s)),getPlayerPosition:()=>current?null:player.position,onAction:(...args)=>{if(args[0]==='homework'){activities.action('read','Vy’s homework',homeworkNote(activities.state));return;}
+ const world=createTown({scene:town,desktop:!!window.johanssonDesktop,sites:SITES,mobile,shadows,kitano:'distant',maxAnisotropy:renderer.capabilities.getMaxAnisotropy(),register:reg,enter:enterFromStreet,getPlayerPosition:()=>current?null:player.position,onAction:(...args)=>{if(args[0]==='homework'){activities.action('read','Vy’s homework',homeworkNote(activities.state));return;}
  if(islandPlay?.action(...args))return;if(args[0]==='dessert-menu'){const closed=()=>activities.action('read','Nakamura is closed',BLUE_CORAL.closedNotice),open=()=>BLUE_CORAL.staffed&&world.blueCoral?.isOpen();if(!open()){closed();return;}activities.menu(args[1],'The dessert counter is open.',[...args[2].map(p=>[p.title+' · ¥'+p.cost,()=>open()?activities.action('buy',p.title,p):closed()]),['Keep walking',activities.close]]);return;}if(args[0]==='ferry-ladder'){ferryLadder(args[1]);return;}if(args[0]==='plant'){plantStation(args[1]);return;}if(args[0]==='resident'){const person=world.people.find(p=>p.g.userData.name===args[1]);if(person?.g.userData.sleeping){say(args[1]+' is sleeping. You can stay and watch the morning routine.',4);return;}if(person?.g.userData.waking||person?.g.userData.roomTransition){say(args[1]+' is '+person.g.userData.activity+'.',3);return;}if(person){person.g.userData.facePlayerUntil=performance.now()+1600;characters?.gesture(person.g);}}if(args[1]==='Convex traffic mirror')world.beats?.mirror();activities.action(...args);}});
  // Colliders by where they are, for the camera, walking and residents (collider-grid.js).
  const colliderGrid=createColliderGrid(world.colliders);
@@ -1422,6 +1423,19 @@ function roomShell(s){
  */
 const DOOR_REACH=2.4;
 /** The nearest building whose door you are standing at, or null. */
+// The public entrance follows the shop's hours. Returning downstairs or
+// leaving after closing does not require the public entrance to be open.
+function publicDoorOpen(site){
+ if(site.id==='market')return world.isOpen(site,minutes)&&sakuraShop.display.shutter.open===1;
+ return site.id!=='kitahama-shop'||world.isOpen(site,minutes);
+}
+function enterFromStreet(site){
+ if(!publicDoorOpen(site)){
+  say(shopDoorNotice(site.id,minutes),6);
+  return;
+ }
+ return crossThreshold(()=>enterRoom(site));
+}
 function doorNearby(){
  if(current)return null;
  const p=player.position;let best=null,bestD=DOOR_REACH;
@@ -1429,7 +1443,7 @@ function doorNearby(){
  for(const s of [...SITES,...(world.landmarks||[]).filter(l=>Number.isFinite(l.entryFacing))]){
   const d=s.approachPosition||s.door;if(!d)continue;
   const dist=Math.hypot(p.x-d[0],p.z-(d[2]??d[1]));
-  if(dist<bestD){best=s;bestD=dist;}
+  if(dist<bestD&&publicDoorOpen(s)){best=s;bestD=dist;}
  }
  return best;
 }
@@ -1991,7 +2005,7 @@ function setTime({updateHours=true}={}){
  return day;
 }
 $('#exitRoomButton').onclick=()=>{if(current?.id==='sakura-office'){takeSakuraStair('down');return;}crossThreshold(async()=>leaveNearbyDoor());};
-$('#enterBuildingButton').onclick=()=>{const s=doorSite;if(s&&!current&&!roomLoading)void crossThreshold(()=>enterRoom(s));};
+$('#enterBuildingButton').onclick=()=>{const s=doorSite;if(s&&!current&&!roomLoading)void enterFromStreet(s);};
 function syncView(){
  document.body.classList.remove('diorama');camera.fov=cameraControls.settings.fov;camera.updateProjectionMatrix();
  room.traverse(o=>{if(o.userData.cutaway)o.layers.set(0);});
@@ -2378,7 +2392,7 @@ const contextRail=createContextRail({onAction:(id,event)=>{
  else if(id==='stayAboardButton')islandPlay?.stayAboard();
  // In the tap's own handler, so Safari lets the TV's sound start (izakaya-tv-youtube.js toggleListen).
  else if(id==='tvButton'){if(seated&&tvControls?.listen)izakayaTV?.toggleListen?.();else izakayaTV?.watch?.();}
- else if(id==='enterBuildingButton'){const site=doorSite;if(site&&!current)completion=crossThreshold(()=>enterRoom(site));}
+ else if(id==='enterBuildingButton'){const site=doorSite;if(site&&!current)completion=enterFromStreet(site);}
  else if(id==='exitRoomButton'){if(current)completion=crossThreshold(async()=>leaveNearbyDoor());}
  else if(id==='orderButton')activities.action(Number.isInteger(parkSeat?.ramenSeatId)?'store-table':'izakaya-table');
  else if(id==='eatButton'){

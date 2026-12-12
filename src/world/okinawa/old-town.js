@@ -5,7 +5,7 @@ import {fascia,iceMural,enamel,catchFlag,poster,vertical,clothBanner} from './si
 import {potPlant,OKINAWA_COLOURS as C} from './houses.js';
 import {buoys,bicycle} from './props.js';
 import {VENDING_MACHINE} from '../vending.js';
-import {sakuraOpenAt as rotaOpenAt,SAKURA_HOURS_TEXT,SAKURA_DAYS_TEXT} from '../../commerce/sakura-rota.js';
+import {sakuraOpenAt as rotaOpenAt,SAKURA_HOURS_TEXT,SAKURA_TILL_NOTICE,sakuraTillOpen} from '../../commerce/sakura-rota.js';
 
 /**
  * The buildings that were here before the quarters went up, brought up to the street
@@ -50,7 +50,7 @@ function shutterTexture(){
 /**
  * Sakura's shopfront, after Sakura Crossing's 青空商店 (shop.js): the red-and-white
  * awning built as geometry stripes so the banding stays crisp under the cel pass, the
- * roller shutter that rolls into its drum when the shop opens and comes down at eight,
+ * roller shutter that rolls into its drum when the shop opens and comes down at half past eight,
  * the two vending machines, the drink crates, a trestle of fruit, the bin, the flags,
  * and the wall services -- meter, pipes, the camera and its warning plate.
  *
@@ -75,13 +75,15 @@ function sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group}){
  curtain.name='Sakura roller shutter';curtain.userData.dynamicProp=true;curtain.receiveShadow=true;group.add(curtain);
  const rail=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,width),new THREE.MeshStandardMaterial({color:0x6d7478,roughness:.5,metalness:.4}));
  rail.userData.dynamicProp=true;group.add(rail);
- let open=1;
+ const watchers=new Set();
+ let open=1,initial=true;
  const setShutter=o=>{
   open=o;const shown=Math.max(.02,1-o);
   curtain.scale.y=shown;curtain.position.y=.05+SH-SH*shown/2;
   tex.repeat.set(1,shown);tex.offset.set(0,0);
   rail.position.set(front+.2,.05+SH-SH*shown,(S.minZ+S.maxZ)/2);
   curtain.visible=shown>.03;
+  for(const notify of watchers)notify(open);
  };
  setShutter(1);
  // The vending pair at the south end of the frontage, with a bin between them and the door.
@@ -118,9 +120,9 @@ function sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group}){
   for(let i=0;i<5;i++){const a=i*Math.PI*2/5,sx=front+.34+Math.cos(a)*.1,sz=z+Math.sin(a)*.1;kit.cyl(.012,.012,.5,sx,.6,sz,0x547545,{segments:5});kit.sphere(.08-(i%2)*.012,sx,.88+(i%2)*.06+j*.03,sz,tone,{detail:0,sy:j?.88:1});}
  }
  kit.sign(enamel({jp:"Flowers",en:'BOUQUETS ¥250',bg:'#efe7ce',ink:'#376a51'}),.34,.26,front+.02,1.15,tz+1.35,{ry:Math.PI/2,depth:.01,name:'flower bucket sign'});
- anchor(front+.95,1,tz+1.35,'Buy a bouquet · ¥250',()=>sakuraOpenAt(clock)
+ anchor(front+.95,1,tz+1.35,'Buy a bouquet · ¥250',()=>sakuraTillOpen(clock)
   ?onAction?.('buy','Rainflower bouquet',{cost:250,item:'Rainflower bouquet',text:'Island-grown stems from the buckets by Sakura’s door, wrapped in brown paper at the till. Thuan cuts them the way Mrs Kinjō taught her. A little colour for a home, a dinner table or someone you care about.'})
-  :onAction?.('read','Sakura is closed','The bouquets are sold in the shop’s hours, '+SAKURA_HOURS_TEXT+', '+SAKURA_DAYS_TEXT+'. The buckets stay out by the door.'));
+  :onAction?.('read','Sakura bouquets',SAKURA_TILL_NOTICE));
  // At the two corners of the frontage, so they mark the shop without standing in front
  // of its window.
  // One flag: Blue Coral is served at Nakamura's counter beside Harbour Park.
@@ -143,9 +145,18 @@ function sakuraShopfront(kit,solid,{inspect,anchor,onAction,vending,group}){
  kit.box(.3,.004,.4,front+2.2,.012,-24.6,0xf4f1ea,{ry:.7});kit.box(.3,.004,.4,front+3.1,.012,-23.9,0xe8e2d0,{ry:-1.1});
  return {
   set:setShutter,
+  observe(notify){watchers.add(notify);notify(open);return ()=>watchers.delete(notify);},
   get open(){return open;},
   /** Follows the rota: up at nine, down at half past eight, taking a few seconds to move. */
-  update(minutes,dt=1/60,{snap=false}={}){clock=minutes;const want=sakuraOpenAt(minutes)?1:0;if(snap){setShutter(want);return;}const step=dt/2.5;if(open!==want)setShutter(Math.abs(want-open)<=step?want:open+Math.sign(want-open)*step);},
+  update(minutes,dt=1/60,{snap=false}={}){
+   const jump=initial||Math.abs(minutes-clock)>2;
+   initial=false;clock=minutes;
+   const want=sakuraOpenAt(minutes)?1:0;
+   if(snap||jump){setShutter(want);return;}
+   if(dt<=0||open===want)return;
+   const step=dt/2.5;
+   setShutter(Math.abs(want-open)<=step?want:open+Math.sign(want-open)*step);
+  },
  };
 }
 

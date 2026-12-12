@@ -161,3 +161,31 @@ test('each Kitahama gate tells its own story and the bell rings where it hangs',
  const bell=labels.find(l=>l.label==='Read the wind chime').o.position;
  assert.ok(Math.hypot(GATE_CHIME.x-bell.x,GATE_CHIME.z-bell.z)<.35);
 });
+
+test('both sides of Sakura share a motor, including Saturdays, time jumps and the closing half-hour',async()=>{
+ const {world,labels,actions}=await town(),motor=world.quarters.shutter;
+ const flowers=labels.find(l=>l.label.includes('Buy a bouquet'));
+ world.updateHours(1199);flowers.fn();assert.equal(actions.at(-1)[0],'buy');
+ world.updateHours(1200);flowers.fn();assert.equal(actions.at(-1)[0],'read');
+ const {buildInsideShutter}=await import('../src/world/interiors/sakura-shutter.js');
+ const room=new THREE.Group(),inside=buildInsideShutter(room,motor);
+ const slats=room.getObjectByName('Sakura inner slats'),rail=room.getObjectByName('Sakura shutter foot');
+ const market={id:'market'},mart={id:'kitahama-shop'};
+ world.updateHours(1200);
+ assert.ok(world.isOpen(market,1200));assert.equal(inside.open,1);
+ world.updateHours(1229.99);motor.update(1230,1.25);
+ assert.equal(inside.open,.5);assert.equal(inside.open,motor.open);
+ const midCount=slats.geometry.drawRange.count;
+ world.updateHours(1230);assert.equal(inside.open,.5,'a lighting refresh cannot move the motor');
+ motor.update(1230,1.25);
+ assert.equal(inside.open,0);assert.ok(slats.visible);
+ assert.ok(slats.geometry.drawRange.count>midCount);
+ assert.ok(Math.abs(rail.position.y-.05)<1e-6);
+ assert.equal(world.isOpen(market,1230),false);
+ assert.equal(world.isOpen(mart,1230),true);
+ const saturday=2*1440+720,sunday=3*1440+720;
+ world.updateHours(sunday);assert.equal(inside.open,1);assert.equal(slats.visible,false);
+ world.updateHours(saturday);assert.equal(inside.open,0);assert.equal(world.isOpen(market,saturday),false);
+ assert.ok(world.isOpen(mart,saturday));assert.equal(world.isOpen(mart,sunday),false);
+ inside.dispose();motor.update(sunday,0,{snap:true});assert.equal(inside.open,0);
+});

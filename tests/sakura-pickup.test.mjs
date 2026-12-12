@@ -130,3 +130,17 @@ test('comments change with the clerk, the day’s recommendation and the basket'
  minutes=2*1440+600;const saturday=inspect(chips);
  assert.equal(saturday.canTalk(),false);assert.equal(saturday.liftLine,null);
 });
+
+test('a packet stays inspectable at closing without a late sale or a lost basket',()=>{
+ installDOM();let item,minutes=1199;
+ const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>minutes,
+  getSocialContext:()=>({inside:'market',thuanAvailable:true}),onInspectShopGood:data=>{item=data;}});
+ const tea=SHOP_STOCK.find(s=>s.id==='tea');
+ acts.action('store-item',tea.name,tea);
+ assert.ok(item.canBuy());item.onBuy();
+ const before=[...acts.state.konbini.basket];assert.equal(before.length,1);
+ minutes=1200;assert.equal(item.canBuy(),false);item.onBuy();
+ assert.deepEqual(acts.state.konbini.basket,before);
+ minutes=1230;item=null;acts.action('store-item',tea.name,tea);
+ assert.equal(item.productId,'tea');assert.equal(item.canBuy(),false);
+});

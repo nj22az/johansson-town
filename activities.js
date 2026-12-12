@@ -17,7 +17,8 @@ import {restoreArchive,seedArchive,fileDocument,retainArchive} from './src/offic
 import {createArchiveView} from './src/office/archive-ui.js';
 import {isWorkshopSite} from './src/world/businesses.js';
 import {ferryTimetableText} from './src/world/ferry-timetable.js';
-import {sakuraClerkAt} from './src/commerce/sakura-rota.js';
+import {soldOutNotice} from './src/commerce/shop-stock.js';
+import {sakuraClerkAt,SAKURA_TILL_NOTICE} from './src/commerce/sakura-rota.js';
 import {createRamenTicketMachine} from './src/people/ramen-ticket.js';
 import {cleanConcert} from './src/music/songs.js';
 import {createIzakayaPlay} from './src/people/izakaya-play.js';
@@ -481,7 +482,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     const edible=(special?.kind==='food'||!!hotSnack)&&state.inventory.includes(item);
     const spec=GROCERY_ITEMS.find(g=>g.name===item),find=TOWN_FINDS.find(f=>f.name===item);
     const text=model?'A model you printed on the Form 3. Thuan would put it by the till.'
-      :item===EMPTY_CAN?`Empty. The recycling box by Sakura’s door takes cans: Thuan gives ¥${CAN_REFUND} a can.`
+      :item===EMPTY_CAN?`Empty. The recycling box by Sakura’s door takes cans. The clerk gives ¥${CAN_REFUND} a can.`
       :special?`${special.note}. From the board at Sakura.`
       :hotSnack?hotSnack.line
       :spec?spec.text:find?`Worth ¥${find.price} back at Sakura’s till.`
@@ -500,6 +501,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
    */
   function recycleCans(){
     const n=state.inventory.filter(i=>i===EMPTY_CAN).length,clerk=sakuraClerkAt(getMinutes());
+    if(!sakuraHoursOpen(getMinutes()))return receipt('Recycling box',SAKURA_TILL_NOTICE+' Keep your cans for a refund.');
     if(!n){receipt('Recycling box','A blue box with a round hole in the lid, for empty cans. '+clerk+' gives ¥'+CAN_REFUND+' a can, from the till.');return;}
     state.inventory=state.inventory.filter(i=>i!==EMPTY_CAN);
     // From the till when it has it; a few coins from her own purse when it does not.
@@ -687,7 +689,6 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     const birthday=birthdayOn('Thuan',getMinutes())?"It’s my birthday!\nYou remembered! Or one of my sisters told you. Either way, you came, and that is the best present."
       :birthdayOn('Johansson',getMinutes())?"Happy birthday, Johansson!\nDid you think I would forget? The whole island knows by now. I may have told them.":null;
     const title=onsenBath?'Thuan · Umi-no-yu':ramenVisit?'Thuan · Ramen break':offDuty?'Thuan · After hours':'Thuan · Heart of Sakura';
-    const openHotCase=topic==='hot-case';if(openHotCase)topic=null;
     if(topic){show(title,replies[topic],[['Tell me something else',()=>thuanConversation()],['See you soon, Thuan',close]]);return;}
     // A conversation, not a menu. Two pieces of small talk at a time, rotated so the
     // next time you stop by she has something else to say, and the shop's paperwork
@@ -711,15 +712,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     // the paperwork, which she fetches from the back office rather than keeping it out.
     const back=['Back to Thuan',()=>thuanConversation()];
     const onDutyHere=getSocialContext().inside==='market'&&!offDuty&&!ramenVisit&&!onsenBath;
-    const hotCase=()=>show(title,"Would you like some hot snack?\nFresh from the hot case — what would you like?",[
-      ...HOT_SNACKS.map(snack=>[`${snack.jp} ${snack.name} · ¥${snack.cost}`,()=>{
-        const result=buyHotSnack(state,snack.id,getMinutes(),getSocialContext().thuanAvailable!==false);
-        if(!result.ok){show(title,result.message,[back]);return;}
-        save();note('Bought '+snack.name.toLowerCase()+' from Sakura’s hot case.');
-        characterControl()?.feel?.('Thuan','happy',6);tone(880,.08);
-        show(title,"Here you are!\n"+result.message+'\n\n'+snack.name+' is in your bag.',[['Another one',hotCase],back],{mood:'happy'});
-      },state.yen<snack.cost,'Could I have '+snack.name.toLowerCase()+', please?']),
-      back]);
+    const hotCase=()=>sakuraHotCase(title,back);
     const recommend=()=>{
       const pick=thuanRecommends(state,Math.floor(getMinutes()/1440));
       if(!pick){show(title,'The shelves are nearly bare today. Come back after the delivery!',[back]);return;}
@@ -746,11 +739,6 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       ['The shop side of things',paperwork],
       back,
     ]);
-    if(openHotCase){
-      if(onDutyHere&&getSocialContext().thuanAvailable!==false)hotCase();
-      else show('Sakura Shōten · Hot case',sakuraHoursOpen(getMinutes())?SAKURA_AWAY_MESSAGE:'The hot case is dark. Thuan switches it on at nine.',[['Close',close]]);
-      return;
-    }
     // Umi-no-yu: ask her along after work. She goes straight from locking up.
     const today=Math.floor(getMinutes()/1440),thuanProfile=PROFILES.find(p=>p.name==='Thuan');
     const onsenAsked=Number.isFinite(state.onsenDate)&&state.onsenDate>=today;
@@ -1036,10 +1024,23 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   // Thuan reaches it down and tells you how many to take.
   // Everything Thuan sells from behind the counter goes through one till: the hours, her
   // being there, the yen, the bag, and a line in the shop ledger like any shelf sale.
+  function sakuraHotCase(title='Sakura Shōten · Hot case',back=['Close',close]){
+    const closed=sakuraTillClosed();
+    if(closed)return show(title,closed,[back]);
+    const clerk=sakuraClerkAt(getMinutes());
+    return show(title,"Fresh from the hot case. What would you like?",[
+      ...HOT_SNACKS.map(snack=>[`${snack.jp} ${snack.name} · ¥${snack.cost}`,()=>{
+        const result=buyHotSnack(state,snack.id,getMinutes(),getSocialContext().thuanAvailable!==false);
+        if(!result.ok){show(title,result.message,[back]);return;}
+        save();note('Bought '+snack.name.toLowerCase()+' from Sakura’s hot case.');
+        characterControl()?.feel?.(clerk,'happy',6);tone(880,.08);
+        show(title,"Here you are!\n"+result.message+'\n\n'+snack.name+' is in your bag.',[['Another one',()=>sakuraHotCase(title,back)],back],{mood:'happy'});
+      },state.yen<snack.cost,'Could I have '+snack.name.toLowerCase()+', please?']),
+      back]);
+  }
   function sakuraTillClosed(){
-    const m=((getMinutes()%1440)+1440)%1440;
-    if(m<540||m>=1200)return 'The till is closed. Thuan returns at 09:00.';
-    if(getSocialContext().thuanAvailable===false)return 'Thuan is away from the counter for a bit.';
+    if(!sakuraHoursOpen(getMinutes()))return SAKURA_TILL_NOTICE;
+    if(getSocialContext().thuanAvailable===false)return SAKURA_AWAY_MESSAGE;
     return null;
   }
   function sellAtTill(name,price,unitCost=Math.round(price*.65)){
@@ -1055,9 +1056,10 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     if(closed){show('Medicine shelf',closed,[['Back',close]]);return;}
     // Every box on the shelf, not a selection of them.
     const items=[...MEDICINES,STAMINA_DRINK];
-    show("Medicine · Medicine shelf",'Thuan: "What do you need? If it is more than a cold, my sister is at the clinic: nine to twelve and two to five."',[
+    const clerk=sakuraClerkAt(getMinutes());
+    show("Medicine · Medicine shelf",clerk==='Nhung'?'Nhung: "Tell me what’s bothering you first."':'Thuan: "What do you need? If it is more than a cold, my sister is at the clinic: nine to twelve and two to five."',[
       ...items.map(item=>[`${item.jp}${item.sub?' '+item.sub:''} · ¥${item.price.toLocaleString('en-GB')}`,()=>{const result=sellAtTill(item.en,item.price);if(!result.ok){receipt(item.jp,result.message);return;}onTime(2);
-        receipt(item.jp,item.en+' is in your bag. Thuan writes the dose on the box in marker, the way she does for everyone.');}]),
+        receipt(item.jp,item.en+' is in your bag. '+clerk+' writes the dose on the box in marker.');}]),
       ['Nothing, thank you',close]]);
   }
   // The small things on the till cabinet: phone cards, stamps, ferry tickets, gum, matches.
@@ -1075,7 +1077,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     const closed=sakuraTillClosed();
     if(closed){show('Till counter',closed,[['Back',close]]);return;}
     // The bottles are here since Higa Liquor closed (the owner, 22 October 2026; konbini.js SAKURA_BOTTLES).
-    show("In front of the cash register · At the till",'Thuan: "Cards, stamps, ferry tickets, and the bottles from the back since the Higas closed. The gum is the only thing here anyone buys on impulse."',[
+    show("In front of the cash register · At the till",sakuraClerkAt(getMinutes())+': "Cards, stamps, ferry tickets, and the bottles from the back since the Higas closed. The gum is the only thing here anyone buys on impulse."',[
       ...COUNTER_GOODS.map(item=>[`${item.jp} · ¥${item.price.toLocaleString('en-GB')}`,()=>{const result=sellAtTill(item.en,item.price,item.unitCost);
         receipt(item.jp,result.ok?item.en+' is in your bag.':result.message);}]),
       ...SAKURA_BOTTLES.map(p=>[`${p.name} · ¥${p.cost}`,()=>{const result=sellAtTill(p.item,p.cost,p.unitCost);if(!result.ok){receipt(p.name,result.message);return;}onTime(2);receipt('Sakura Shōten',p.text);}]),
@@ -1333,6 +1335,14 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     bun:'Mind the first bite. The steam sneaks out through that little twist.',
   });
   function storeItem(item){
+    const canBuy=()=>sakuraHoursOpen(getMinutes());
+    const basket=()=>{
+      if(!canBuy())return receipt('Sakura Shōten',SAKURA_TILL_NOTICE);
+      const result=addToBasket(state,item);save();
+      receipt(result.ok?'Basket':'Sakura Shōten',result.ok
+        ?result.message+' '+basketLines(state).reduce((n,l)=>n+l.count,0)+' item(s), ¥'+basketTotal(state)+'. Pay at the counter.'
+        :result.message);
+    };
     // Prefer the Field-book orbit when the game wired an inspector; tests keep the dialogue path.
     if(typeof onInspectShopGood==='function'){
       if(item.selection?.length===0)return receipt('Sakura Shōten',item.name+' is sold out.');
@@ -1348,13 +1358,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       onInspectShopGood({
         kind:'shop-good',selection:item.selection,index:item.index,cooler:item.cooler,id:'shop-'+item.id,productId:item.id,title:name+' · ¥'+item.cost,caption,
         clerk,liftLine:present?liftLine:null,staffPick:present&&pick,basketCount:count,
-        canTalk:()=>present,
-        onBuy:()=>{
-          const result=addToBasket(state,item);save();
-          receipt(result.ok?'Basket':'Sakura Shōten',result.ok
-            ?result.message+' '+basketLines(state).reduce((n,l)=>n+l.count,0)+' item(s), ¥'+basketTotal(state)+'. Pay at the counter.'
-            :result.message);
-        },
+        canTalk:()=>present&&sakuraClerkAt(getMinutes())===clerk,canBuy,onBuy:basket,
         onTalk:()=>{action('resident',clerk);},
       });
       return;
@@ -1362,14 +1366,9 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     const available=state.sakura.stock[item.id]?.shelf||0;
     const held=state.konbini.basket.filter(id=>id===item.id).length;
     const carrying=state.konbini.basket.length;
-    const note=available?'On shelf: '+available+(held?' · in your basket: '+held:''):'Thuan: Sorry, we’ve sold out. Please come back tomorrow.';
+    const note=available?'On shelf: '+available+(held?' · in your basket: '+held:'') :soldOutNotice(getMinutes());
     show(item.jp+' · '+item.name,item.text+'\n\n'+note,[
-      [`Into the basket · ¥${item.cost}`,()=>{
-        const result=addToBasket(state,item);save();
-        receipt(result.ok?'Basket':'Sakura Shōten',result.ok
-          ?result.message+' '+basketLines(state).reduce((n,l)=>n+l.count,0)+' item(s), ¥'+basketTotal(state)+'. Pay at the counter.'
-          :result.message);
-      },!available],
+      ...(canBuy()?[[`Into the basket · ¥${item.cost}`,basket,!available]]:[]),
       ...(carrying?[[`Take ¥${basketTotal(state)} to the counter`,konbiniCounter]]:[]),
       ...(realShop.enabled&&SHOPIFY_CONFIG.products[item.id]?[['View real-world product',()=>realProduct(item)]]:[]),
       ['Put it back',close]]);
@@ -1380,10 +1379,11 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   // a bag, the stamp card, then cash and change.
   let counterWarm=null,counterBag=null;
   function konbiniCounter(){
+    if(!sakuraHoursOpen(getMinutes()))return receipt('Sakura Shōten',SAKURA_TILL_NOTICE);
     const lines=basketLines(state);
     if(!lines.length){receipt('Sakura Shōten','Your basket is empty.');return;}
     // Same presence gate as Form 3 sell: posted hours alone must not ring an empty till.
-    if(getSocialContext().thuanAvailable===false&&sakuraHoursOpen(getMinutes())){
+    if(getSocialContext().thuanAvailable===false){
       receipt('Sakura Shōten',SAKURA_AWAY_MESSAGE);return;
     }
     const listing=lines.map(l=>`${l.jp} ${l.name}${l.count>1?' ×'+l.count:''} · ¥${l.cost*l.count}`).join('\n');
@@ -1505,7 +1505,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       case 'inspect-stock':{
         const data={...detail,section:name};
         if(detail.selection?.some(entry=>entry.snackId)){
-          if(!onInspectShopGood){thuanConversation('hot-case');break;}
+          if(!onInspectShopGood){sakuraHotCase();break;}
           data.onOrder=id=>{
             const context=getSocialContext();
             const result=buyHotSnack(state,id,getMinutes(),context.inside==='market'&&context.thuanAvailable!==false);
@@ -1521,7 +1521,13 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       case 'shop-ledger':shopLedger();break;
       case 'magazine-rack':magazineRack();break;
       case 'trade-poster':tradePoster(name);break;
-      case 'sakura-hot-snacks':thuanConversation('hot-case');break;
+      case 'sakura-bell':{
+        const closed=sakuraTillClosed();
+        if(closed)receipt('Sakura Shōten',closed);
+        else action('resident',sakuraClerkAt(getMinutes()));
+        break;
+      }
+      case 'sakura-hot-snacks':sakuraHotCase();break;
       case 'store-catalogue':show('Thuan’s mail-order book',realShop.enabled?'Real-world products. Current prices and Shopify checkout are shown separately from town yen.':'A pink ribbon marks the next page. Thuan is still preparing the mail-order selection.',[...STORE_ITEMS.filter(i=>realShop.enabled&&SHOPIFY_CONFIG.products[i.id]).map(i=>[i.name,()=>realProduct(i)]),['Close',close]]);break;
       case 'travel-progress':show('Earn your town shortcuts',travelStatusText(state),[['Back to exploring',close]]);break;
       case 'vending':vending();break;

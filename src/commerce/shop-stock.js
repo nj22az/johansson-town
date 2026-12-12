@@ -1,3 +1,4 @@
+import {sakuraClosedDay,SAKURA_HOURS} from './sakura-rota.js';
 import {GROCERY_ITEMS} from './catalogue.js';
 import {PRODUCTS,PRODUCT_BY_ID} from './products-data.js';
 
@@ -133,9 +134,15 @@ export function applyStorageOutcome(state,minutes,outcome,expectedPlayer='player
  * for the rest of that trading day (the shelf counts in the save), and every shelf is full again when the shop next
  * opens at 9:00. Returns true when it refilled them.
  */
-export const openingDay=minutes=>{const day=Math.floor(minutes/1440),m=((minutes%1440)+1440)%1440;return m>=540?day:day-1;};
+export function openingDay(minutes){
+ const day=Math.floor((minutes-SAKURA_HOURS.open)/1440);
+ // A Friday gap survives Saturday and the early hours of Sunday.
+ return sakuraClosedDay(day*1440+SAKURA_HOURS.open)?day-1:day;
+}
 export function webShelves(state,minutes){
  const shop=state?.sakura;if(!shop||!Number.isFinite(minutes))return false;
  const day=openingDay(minutes);if(shop.shelvesDay===day)return false;
  shop.stock=restoreShopStock(null);shop.shelvesDay=day;return true;
 }
+
+export const soldOutNotice=minutes=>sakuraClosedDay(minutes+1440)?'Sold out. Please come back on Sunday.':SOLD_OUT;

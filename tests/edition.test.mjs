@@ -74,3 +74,16 @@ test('the web greeting is one short line, for every temperament and moment',()=>
    for(const day of [0,1,7]){const line=shortGreeting({speaker,temper,situation,day});assert.ok(line.text.length>0&&line.text.length<=SHORT_GREETING,speaker+' '+temper+' '+JSON.stringify(situation)+': '+line.text);assert.doesNotMatch(line.text,/\n|\{/);}
  assert.ok(SITUATIONS.length>3);
 });
+
+test('Sakura carries the Friday shelf gaps across her closed Saturday',()=>{
+ const state={sakura:{stock:restoreShopStock(null),shelvesDay:1}};
+ takeShopStock(state,'tea');
+ const count=state.sakura.stock.tea.shelf;
+ for(const time of [1440+1230,2*1440+540,2*1440+1200,3*1440+539]){
+  assert.equal(openingDay(time),1);
+  assert.equal(webShelves(state,time),false);
+  assert.equal(state.sakura.stock.tea.shelf,count);
+ }
+ assert.equal(webShelves(state,3*1440+540),true);
+ assert.equal(state.sakura.stock.tea.shelf,count+1);
+});
