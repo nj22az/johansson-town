@@ -48,8 +48,11 @@ export function paintedPaving(size=256){
 }
 
 /**
- * Lawn: near white, so the material's tint sets the green, with broad soft patches and
- * a faint diagonal mowing weave rather than photographed blades and bare earth.
+ * Lawn: near white, so the material's tint sets the green, with broad soft patches,
+ * mowing stripes and a faint diagonal weave rather than photographed blades and bare
+ * earth. The patch contrast is what stops a park lawn reading as one flat saturated
+ * plane at gameplay distance (island audit, 11 December 2026): sun-dried warm patches
+ * and deeper green hollows, still anime-clean.
  */
 export function paintedTurf(size=256){
  if(cache.has('turf'))return cache.get('turf');
@@ -63,10 +66,14 @@ export function paintedTurf(size=256){
   const u=x/size,v=y/size;
   const patch=smooth(u,v,4,1)*.6+smooth(u,v,8,2)*.4;
   const weave=Math.sin((u+v)*Math.PI*8)*.5+.5;
+  // Mowing stripes: a mower's pass and back, soft-edged so they read as care, not a chequerboard.
+  const stripe=Math.sin(u*Math.PI*4)*.5+.5;
   const blade=hash(x,y,5);
-  const light=196+patch*20+weave*7+(blade>.93?10:0)-(blade<.05?9:0);
+  const light=178+patch*38+weave*6+stripe*9+(blade>.93?12:0)-(blade<.05?11:0);
+  // Where the patch runs dry the green warms (more red, less blue); in the hollows it cools.
+  const dry=Math.max(0,patch-.62)*90,cool=Math.max(0,.38-patch)*40;
   const i=(y*size+x)*4;
-  data[i]=Math.round(light*.97);data[i+1]=Math.round(Math.min(255,light));data[i+2]=Math.round(light*.9);data[i+3]=255;
+  data[i]=Math.round(Math.min(255,light*.96+dry));data[i+1]=Math.round(Math.min(255,light));data[i+2]=Math.round(Math.max(0,light*.88-dry*.7+cool));data[i+3]=255;
  }
  return finish('turf',data,size);
 }
@@ -122,6 +129,50 @@ export function paintedConcrete(size=256){
 }
 
 /**
+ * Quay concrete, painted: the working harbour's own finish, heavier than a footway's.
+ * One tile is 8 m — sixteen 2 m bays, each poured its own day and so its own tone,
+ * saw-cut joints between them, salt mottling, a few soft oil and rust stains where
+ * boats and trucks work, and tyre scuffs arcing through. At a 2 m repeat the old
+ * concrete read as huge pale slabs with nothing on them (island audit, 11 December
+ * 2026); the bay-to-bay tone change is the break an anime background painter would
+ * put in, kept clean rather than grungy. Near-neutral, so the rulebook's quay
+ * colour sets the grey. Tiles seamlessly: stains and scuffs wrap.
+ */
+export function paintedQuay(size=512){
+ if(cache.has('quay'))return cache.get('quay');
+ const data=new Uint8Array(size*size*4);
+ // Soft stains in tile space [u, v, radius, strength, warm]: oil by a berth, rust
+ // weeping from a fitting, a pale salt bloom. Drawn with wrap so the tile seams.
+ const stains=[[.18,.3,.09,26,0],[.66,.78,.07,20,.5],[.84,.22,.055,30,.8],[.42,.58,.11,-12,0],[.05,.86,.06,18,.3],[.55,.08,.05,22,0]];
+ const wrapDist=(a,b)=>{const d=Math.abs(a-b);return Math.min(d,1-d);};
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=x/size,v=y/size;
+  // The bay this pixel was poured in, and its tone.
+  const bayX=Math.floor(u*4),bayY=Math.floor(v*4),bayTone=(hash(bayX,bayY,23)-.5)*17;
+  const fu=u*4-bayX,fv=v*4-bayY,edge=Math.min(fu,1-fu,fv,1-fv);
+  const joint=1-THREE.MathUtils.smoothstep(edge,.006,.02);
+  // A wider, darker expansion joint down the tile's middle lines (every 4 m).
+  const exp=Math.min(wrapDist(u,.5),wrapDist(v,.5)),expansion=1-THREE.MathUtils.smoothstep(exp,.002,.008);
+  const mottle=(Math.sin(u*23.1+Math.sin(v*13.7)*1.9)+Math.sin(v*19.3+u*7.9))*2.6;
+  const crack=(Math.abs(v-.31-Math.sin(u*31)*.012)<.0016&&u>.55&&u<.83)||(Math.abs(u-.72-Math.sin(v*27)*.01)<.0016&&v>.08&&v<.34)?-30:0;
+  let stain=0,warm=0;
+  for(const [su,sv,r,strength,w] of stains){
+   const d=Math.hypot(wrapDist(u,su),wrapDist(v,sv)),fall=Math.max(0,1-d/r);
+   stain-=strength*fall*fall;warm+=w*strength*fall*fall;
+  }
+  // Two tyre scuffs arcing through the tile, as a truck turning on the quay leaves.
+  const scuff=(cx,cy,rad)=>{const d=Math.abs(Math.hypot(wrapDist(u,cx),wrapDist(v,cy))-rad);return Math.max(0,1-d/.012)*-13;};
+  const speck=(hash(x,y,29)-.5)*9+(hash(x>>2,y>>2,31)-.5)*7;
+  const light=224+bayTone+mottle+speck+crack+stain+scuff(.12,.95,.34)+scuff(.92,.1,.28)-joint*52-expansion*34;
+  const i=(y*size+x)*4;
+  data[i]=Math.round(THREE.MathUtils.clamp(light+warm*.55,0,255));
+  data[i+1]=Math.round(THREE.MathUtils.clamp(light+warm*.18,0,255));
+  data[i+2]=Math.round(THREE.MathUtils.clamp(light-3-warm*.3,0,255));data[i+3]=255;
+ }
+ return finish('quay',data,size);
+}
+
+/**
  * Crushed stone and coral, raked, painted: near-white grit with darker and paler grains and the soft streaks a rake
  * leaves, for the ground generator's loose classes (world/ground-build.js: Nishi-machi's coral yards, Kitahama's coral
  * pads, the school's rolled paths, the grove's gravel). Near-neutral, so the rulebook's colour sets the tone
@@ -132,10 +183,12 @@ export function paintedGrit(size=256){
  const data=new Uint8Array(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const u=x/size,v=y/size;
-  const rake=Math.sin((v+Math.sin(u*Math.PI*2)*.015)*Math.PI*36)*2.2;
-  const g=hash(x,y,13),grain=g>.94?-26:g>.88?-12:g<.05?9:0;
-  const mottle=(Math.sin(u*Math.PI*4+Math.cos(v*Math.PI*2)*1.3)+Math.sin(v*Math.PI*6))*2.4;
-  const light=228+rake+grain+mottle+(hash(x>>1,y>>1,17)-.5)*8;
+  const rake=Math.sin((v+Math.sin(u*Math.PI*2)*.015)*Math.PI*36)*3.4;
+  const g=hash(x,y,13),grain=g>.94?-38:g>.88?-18:g<.05?14:0;
+  const mottle=(Math.sin(u*Math.PI*4+Math.cos(v*Math.PI*2)*1.3)+Math.sin(v*Math.PI*6))*4.2;
+  // A few larger pale and dark stones among the grit, so a rolled park path is not one flat sand plane.
+  const stone=hash(x>>2,y>>2,19),stones=stone>.93?-24:stone<.06?18:0;
+  const light=220+rake+grain+mottle+stones+(hash(x>>1,y>>1,17)-.5)*11;
   const i=(y*size+x)*4;
   data[i]=Math.round(THREE.MathUtils.clamp(light,0,255));data[i+1]=Math.round(THREE.MathUtils.clamp(light-1,0,255));data[i+2]=Math.round(THREE.MathUtils.clamp(light-4,0,255));data[i+3]=255;
  }

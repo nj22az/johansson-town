@@ -17,7 +17,7 @@ import {MINATO_BERTH,QUAY_FISHING_BOAT} from './minato-berth.js';
 import {MAIN_ROAD,MAIN_SERVICE_COURT,MAIN_LOADING_APRON,MAIN_PARKING_LAYBY,SHOP_CROSSING_Z} from './main-road.js';
 import {edgeLines,zebraCrossing,tactileStrip,roadSign,roadEndPosts,roadPaintMaterial} from './road-standards.js';
 import {createLampGlow} from './light-pools.js';
-import {buildStreetLamps,STREET_LAMP_PLACEMENTS} from './street-lamps.js';
+import {addQuayLamp,buildStreetLamps,STREET_LAMP_PLACEMENTS} from './street-lamps.js';
 import {createHarbourInstances} from '../render/harbour-instances.js';
 import {addHorizon} from './horizon.js';
 import {createHarbourBasin,tickOcean,setOceanWeather,SEA_LEVEL} from './ocean.js';
@@ -99,8 +99,8 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
     const draw=ctx=>{ctx.fillStyle=bg;ctx.fillRect(0,0,W,256);ctx.strokeStyle=fg;ctx.lineWidth=8;ctx.strokeRect(12,12,W-24,232);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=fg;ctx.font='800 136px "Yu Gothic",system-ui';signText(ctx,japaneseSign(text),W/2,104,W-68,136);ctx.font='700 32px system-ui';signText(ctx,sub,W/2,206,W-68,32);};
     const canvas=document.createElement('canvas');canvas.width=W;canvas.height=256;draw(canvas.getContext('2d'));
     const tex=releaseAfterUpload(new THREE.CanvasTexture(canvas),draw);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(maxAnisotropy,8);
-    const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:glow?.55:.05});
-    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height),mat);mesh.position.set(...p);mesh.rotation.y=angle;mesh.castShadow=false;mesh.receiveShadow=false;group.add(mesh);
+    const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:glow?.55:.05,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height),mat);mesh.position.set(...p);mesh.rotation.y=angle;mesh.castShadow=false;mesh.receiveShadow=false;mesh.renderOrder=2;group.add(mesh);
     // A plain panel behind it. These used to be double-sided, so walking round one —
     // the bus-station board stands square across the tunnel road — showed the lettering
     // through the back of the sign, reversed.
@@ -114,10 +114,8 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
   function anchor(p,label,action){const a=new THREE.Object3D();a.position.set(...p);group.add(a);register(a,label,action);return a;}
   function obstacle(x,z,w,d){colliders.push({x,z,w,d});}
   function lantern(x,z){
-    const lm=material(0xf0a65c,null,.12),m=new THREE.Mesh(new THREE.SphereGeometry(.25,12,10),lm);m.scale.set(.8,1.4,.8);m.position.set(x,2.55,z);m.castShadow=false;group.add(m);lamps.push(m);box([.26,.05,.26],[x,2.91,z],0x3c3430);
-    if(shadows){const light=new THREE.PointLight(0xffb96e,0,8,2);light.position.set(x,2.55,z);group.add(light);lampLights.push(light);}
-    // The pool on the quay under it and the halo round it (light-pools.js): what says "lit" from along the quay.
-    lampSpots.push({head:{x,y:2.55,z},ground:{x,y:0,z},radius:3,size:1.6});
+    addQuayLamp(group,lamps,lampSpots,{x,z,shadows});
+    if(shadows){const light=new THREE.PointLight(0xffb96e,0,8,2);light.position.set(x,3.4,z);group.add(light);lampLights.push(light);}
   }
   function glassPanel(x,y,z,w,h,angle){
     const mat=new THREE.MeshPhysicalMaterial({color:0x355662,roughness:.40,metalness:.02,clearcoat:.12,clearcoatRoughness:.18,emissive:0xdba978,emissiveIntensity:.16});
@@ -263,9 +261,14 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
 
   // A cast bollard bolted through a steel base plate on the kerb, the paint worn bright round its neck where the lines run.
   function bollard(x,z){
-    directCyl(.22,.48,[x,.35,z],0x2f3c3f,group,[0,0,0],true,12);directCyl(.31,.12,[x,.61,z],0x2f3c3f);obstacle(x,z,.48,.48);
-    box([.62,.04,.5],[x,.3,z],0x4c5355);box([.03,.03,.03],[x-.25,.335,z-.19],0x23292b);box([.03,.03,.03],[x+.25,.335,z+.19],0x23292b);
-    const worn=directMesh(new THREE.TorusGeometry(.222,.018,6,18),material(0x8b8f8a),group,[x,.5,z],[Math.PI/2,0,0]);worn.castShadow=false;
+    // A cast bollard with a domed head (no flat top for a line to chafe on), a painted
+    // white band so it reads at night, and four anchor bolts through its base plate.
+    directCyl(.22,.48,[x,.35,z],0x2f3c3f,group,[0,0,0],true,14);directCyl(.31,.12,[x,.61,z],0x2f3c3f);obstacle(x,z,.48,.48);
+    const dome=directMesh(new THREE.SphereGeometry(.29,16,10),material(0x36444a),group,[x,.66,z],[0,0,0],[1,.48,1]);
+    directCyl(.228,.075,[x,.43,z],0xe8e2d2);
+    box([.62,.04,.5],[x,.3,z],0x4c5355);
+    for(const dx of [-.25,.25])for(const dz of [-.19,.19])box([.035,.035,.035],[x+dx,.335,z+dz],0x23292b);
+    const worn=directMesh(new THREE.TorusGeometry(.222,.018,6,18),material(0x8b8f8a),group,[x,.52,z],[Math.PI/2,0,0]);worn.castShadow=false;
   }
   // On the coping, as on any quay, not 1.2 m back from it where they closed the lane in front of the sheds.
   // (The one at x -10 moved 2.3 m west in 2026-10: the ferry's ramp landing is there now.)
@@ -295,7 +298,7 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
   // The ice cabinet stands against the waiting hall's wall, not across the pavement (it left 1 m).
   directBox([1.15,1.55,.85],[8,.88,-39.1],0xd8d8cc,group,[0,0,0],true);label("Ice",'ICE',[8,1.85,-38.65],.78,.5,0,'#dde1d7','#37636a');obstacle(8,-39.1,1.2,.9);
 
-  for(const [x,z] of [[-17.1,-48],[17.6,-47.6]]){cyl(.11,4,[x,2.1,z],0x4b5655);box([1.1,.1,.18],[x,3.8,z],0x4b5655);lantern(x,z);}
+  for(const [x,z] of [[-17.1,-48],[17.6,-47.6]])lantern(x,z);
 
   // The quay's working dressing (quay-dressing.js): tyres hung on chains down the face (none at x −7 since 2026-10: the
   // ferry's ramp lands there), the scuppers through the kerb, the cargo staging bay, the fuel point, the fishing boat's
@@ -310,7 +313,16 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
   anchor([0,1,-47.1],'Cast a fishing line',()=>onAction('fishing'));
 
   // The waiting hall supplies the east-side seating; this west bench leaves the roll-on lane clear.
-  for(const x of [27]){box([1.8,.14,.6],[x,.62,18],0x8d7652,[0,0,0],'wood');for(const dx of [-.65,.65])box([.12,.6,.4],[x+dx,.31,18],0x465355);obstacle(x,18,1.9,.7);const seat=anchor([x,1,17.1],'Sit on the quay bench',()=>onAction('seat','Quay bench','A place to rest while the boats come and go.'));seat.userData.seat=benchSeat({id:'quay-bench',position:[x,0,18],stand:[x,0,17.1],surfaceY:.69,eyeY:1.39,yaw:0,pitch:0},{length:1.8,front:.3});}
+  for(const x of [27]){
+   // A harbour bench as the town would buy it: wood slats on cast-concrete ends,
+   // plain steel back stays. No cast-iron scrollwork — 1990s Okinawa, not Victoriana.
+   for(let i=0;i<4;i++)box([1.8,.055,.115],[x,.66,17.79+i*.14],0x8d7652,[0,0,0],'wood');
+   for(let i=0;i<3;i++)box([1.8,.11,.045],[x,.86+i*.17,18.30+i*.035],0x8d7652,[-.18,0,0],'wood');
+   for(const dx of [-.78,.78]){
+    box([.14,.62,.52],[x+dx,.31,18],0xb3aea0);
+    beam([x+dx,.60,18.20],[x+dx,1.24,18.40],.032,0x6e7a7c);
+   }
+   obstacle(x,18,1.9,.7);const seat=anchor([x,1,17.1],'Sit on the quay bench',()=>onAction('seat','Quay bench','A place to rest while the boats come and go.'));seat.userData.seat=benchSeat({id:'quay-bench',position:[x,0,18],stand:[x,0,17.1],surfaceY:.69,eyeY:1.39,yaw:0,pitch:0},{length:1.8,front:.3});}
 
 
   // The inshore fishing boat alongside the main quay east of the pier (minato-berth.js QUAY_FISHING_BOAT), starboard

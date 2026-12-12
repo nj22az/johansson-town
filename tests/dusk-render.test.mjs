@@ -22,21 +22,23 @@ test('Minato lanterns and sign still change on the visible cel materials after b
   for(const mesh of facade.lanterns){
    assert.equal(mesh.layers.mask,1,'Clock-driven lanterns must remain rendered');
    assert.equal(mesh.userData.renderBatch,undefined,'No frozen static clone');
-   const mat=Array.isArray(mesh.material)?mesh.material[4]:mesh.material;
-   assert.equal(mat.type,'MeshToonMaterial');
-   assert.equal(mat.emissiveIntensity,.35+c.lanternGlow*1.35);
+   for(const mat of mesh.userData.minatoSign?mesh.material.slice(0,2):[mesh.material]){
+    assert.equal(mat.type,'MeshToonMaterial');
+    assert.equal(mat.emissiveIntensity,.3+c.lanternGlow*1.05);
+    if(mesh.userData.minatoSign)assert.ok(mat.map,'the broad face carries lettering');
+   }
   }
  }
  facade.lit(false,0,1);
- for(const mesh of facade.lanterns)assert.equal((Array.isArray(mesh.material)?mesh.material[4]:mesh.material).emissiveIntensity,0);
+ for(const mesh of facade.lanterns)for(const mat of mesh.userData.minatoSign?mesh.material.slice(0,2):[mesh.material])assert.equal(mat.emissiveIntensity,0);
 });
 
 test('world updates keep Harbour Park animation and existing harbour lights on the same dusk clock',()=>{
  installDOM();const world=createTown({scene:new THREE.Scene(),sites:createBusinesses(),mobile:false,shadows:true,register(){},onAction(){},enter(){},getPlayerPosition:()=>new THREE.Vector3()});
  applyCelShading(world.group);
  const globes=[];let points=0;
- world.group.traverse(o=>{if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters.radius===.25)globes.push(o);if(o.isPointLight)points++;});
- assert.ok(globes.length>0);
+ world.group.traverse(o=>{if(o.isMesh&&o.userData.quayLens)globes.push(o);if(o.isPointLight)points++;});
+ assert.ok(globes.length>=6,'quay and outer pier have twin lenses');
  const parkLamps=[];world.park.group.traverse(o=>{if(o.isMesh&&o.material?.userData?.kitFinish==='lamp')parkLamps.push(o);});assert.ok(parkLamps.length,'Park lamps are present after cel conversion');
  assert.equal(world.eastLawn.garden.retired,true);
  let previousFish=world.park.fish.map(f=>f.position.toArray()),elapsed=0;

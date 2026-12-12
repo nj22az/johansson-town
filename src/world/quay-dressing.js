@@ -43,6 +43,42 @@ export const QUAY_DRESSING=Object.freeze({
  /** Drainage slots through the kerb every few metres, and the stain each leaves down the face; none across the pier's
   *  root, where the kerb is cut away (harbour.js), the one by it on the short length between the ramp and the pier. */
  scuppers:Object.freeze([-17.5,-13,-4.9,6,10.5,16].map(x=>Object.freeze({x}))),
+ /** Life rings on posts where people fall in: the west quay by the island boats, and halfway down the pier.
+  *  White ring, red segments, a 救命浮環 plate -- the co-op replaces the rope every spring. */
+ lifeRings:Object.freeze([
+  Object.freeze({x:-16.8,z:-48.85,ry:0,why:'for anyone off the west quay where the island boats lie'}),
+  Object.freeze({x:3.7,z:-58,ry:Math.PI/2,outerPier:true,why:'halfway down the pier, where the cargo boat’s crew work the edge'}),
+ ]),
+ /** Steel ladders down the quay face to the water, grab rails over the kerb: how a swimmer, or a deckhand
+  *  off a boat at low water, gets back up. Clear of the tyres, scuppers and bollards. */
+ ladders:Object.freeze([
+  Object.freeze({x:-10.5,why:'west of the ramp, below the warehouse walk'}),
+  Object.freeze({x:12.2,why:'east of the pier root, by the fishing boat’s bow'}),
+ ]),
+ /**
+  * The breaks in the bare concrete (island audit, 11 December 2026: the quay and pier
+  * read as huge pale slabs). Paint and wear only — nothing solid, nothing a foot or a
+  * wheel meets: the worn white safety line a working quay paints inside its kerb
+  * (broken where the ferry ramp lands and at the pier's root, and worn through in
+  * places), cast-iron drain grates inland of each scupper, the tyre scuffs where
+  * trucks turn off the driveway, oil spots where they wait, and on the pier the
+  * edge lines and expansion joints of its deck. Paint in the rulebook's colours
+  * (ground-standard.js GROUND_EDGE.paint).
+  */
+ ground:Object.freeze({
+  safetyLine:Object.freeze({z:-48.35,width:.12,segments:Object.freeze([[-18,-15.2],[-14.6,-11.3],[4.5,7.8],[8.4,12.6],[13.1,18]].map(s=>Object.freeze(s))),
+   why:'the line deckhands and walkers keep inside, worn where the work crosses it'}),
+  drains:Object.freeze([-17.5,-13,6,10.5,16].map(x=>Object.freeze({x,z:-48.62,why:'the grate the quay washes into, inland of its scupper'}))),
+  scuffs:Object.freeze([
+   Object.freeze({x:-2.6,z:-45.8,ry:.5,len:2.6}),Object.freeze({x:-.8,z:-46.6,ry:.28,len:2.2}),
+   Object.freeze({x:2.4,z:-45.4,ry:-.42,len:2.4}),Object.freeze({x:5.8,z:-47.2,ry:-.18,len:1.9}),
+   Object.freeze({x:-7.4,z:-44.6,ry:.72,len:2.0})].map(s=>Object.freeze({...s,why:'a tyre turning on the concrete'}))),
+  oil:Object.freeze([[-3.4,-43.9,.34],[1.8,-44.8,.26],[7.2,-46.1,.3],[-12.8,-47.4,.24]].map(([x,z,r])=>Object.freeze({x,z,r,why:'where a truck waits with its engine running'}))),
+  pier:Object.freeze({
+   edgeLines:Object.freeze([-3.55,3.55].map(x=>Object.freeze({x,fromZ:-51,toZ:-85,why:'the pier deck’s worn edge line, inside the bitts'}))),
+   joints:Object.freeze([-56,-62,-68,-74,-80].map(z=>Object.freeze({z,why:'an expansion joint across the pier deck'}))),
+  }),
+ }),
 });
 
 const PIER_TOP=OUTER_PIER.height,KERB_TOP=.28;
@@ -53,6 +89,7 @@ export function quayDressingSolids(){
  out.push({id:'quay-pallet-truck',x:S.truck.x,z:S.truck.z+.1,w:.55,d:1.15,height:PIER_TOP+1.15,outerPier:true});
  out.push({id:'quay-sign-staging',x:S.sign.x,z:S.sign.z,w:.18,d:.18,height:PIER_TOP+2,outerPier:true});
  out.push({id:'quay-fuel-box',x:D.fuel.x,z:D.fuel.z,w:.75,d:.36,height:1,kerb:true});
+ for(const [i,r] of D.lifeRings.entries())out.push({id:'quay-life-ring-'+i,x:r.x,z:r.z,w:.22,d:.22,height:(r.outerPier?PIER_TOP:0)+1.55,outerPier:!!r.outerPier});
  return out;
 }
 
@@ -72,6 +109,46 @@ export function buildQuayDressing({parent,label,shadows=false}){
  }
  // Scuppers: a dark slot through the kerb at its foot, and the green-black stain down the face below each.
  for(const s of D.scuppers){kit.box(.32,.07,.57,s.x,.135,-49.28,0x23282a);kit.streak(s.x,-.06,MAIN_QUAY_FACE-.004,.3,.42,0x4a5248,'-z');}
+ // The ground breaks: paint and wear on the concrete, in the rulebook's paint colours.
+ {const G=D.ground,paintWhite=0xf2efe6;
+  for(const [x0,x1] of G.safetyLine.segments)kit.streak((x0+x1)/2,TOP+.004,G.safetyLine.z,x1-x0,G.safetyLine.width,paintWhite,'y');
+  // Drain grates: a cast frame let flush into the quay, its slots dark, a damp stain trailing to the scupper.
+  for(const d of G.drains){
+   kit.box(.54,.014,.36,d.x,TOP+.007,d.z,0x3d4345,'metal');
+   for(let i=-2;i<=2;i++)kit.box(.07,.006,.28,d.x+i*.1,TOP+.016,d.z,0x1e2426,'metal');
+   kit.streak(d.x,TOP+.003,d.z-.32,.34,.3,0x5d6a5e,'y');
+  }
+  for(const s of G.scuffs)kit.box(s.len,.004,.1,s.x,TOP+.003,s.z,0x4c4a44,'wear',{ry:s.ry});
+  for(const o of G.oil)kit.cyl(o.r*.82,o.r*.9,.004,o.x,TOP+.002,o.z,0x6f6a5e,'wear',{segments:14});
+  // The pier deck: edge lines worn into dashes, and the dark line of each expansion joint.
+  for(const line of G.pier.edgeLines)for(let z=line.fromZ;z>line.toZ;z-=3.4)kit.streak(line.x,PIER_TOP+.004,z-1.35,.11,2.7,paintWhite,'y');
+  for(const j of G.pier.joints)kit.streak(0,PIER_TOP+.003,j.z,7.7,.07,0x55534c,'y');
+ }
+ // Life rings: a galvanised post, the ring hung on a peg, red segments over white, rope round it.
+ for(const r of D.lifeRings){
+  const base=r.outerPier?PIER_TOP:TOP,face=Math.sin(r.ry),side=Math.cos(r.ry);
+  kit.cyl(.04,.05,1.5,r.x,base+.75,r.z,galv,'metal',{segments:8});
+  kit.cyl(.09,.11,.12,r.x,base+.06,r.z,0xa9a497,'paint',{segments:8});
+  const cx=r.x+face*.09,cz=r.z+side*.09,cy=base+1.18;
+  kit.torus(.3,.085,cx,cy,cz,0xf2efe4,'paint',{ry:r.ry,radial:6,tubular:20});
+  for(const a of [.6,2.2,3.8,5.4]){
+   const lx=cx+Math.cos(a)*.3*side,lz=cz-Math.cos(a)*.3*face,ly=cy+Math.sin(a)*.3;
+   kit.box(.17,.17,.19,lx,ly,lz,0xc23a2c,'paint',{ry:r.ry,rz:0});
+  }
+  kit.rod([r.x,base+1.42,r.z],[cx,base+1.42,cz],.02,galv,'metal');
+ }
+ // Quay ladders: two rails and rungs down the face into the water, grab rails bending over the kerb.
+ for(const l of D.ladders){
+  const z=MAIN_QUAY_FACE-.13;
+  for(const dx of [-.21,.21]){
+   kit.rod([l.x+dx,.78,z+.34],[l.x+dx,.78,z],.028,galv,'metal');
+   kit.rod([l.x+dx,.78,z],[l.x+dx,-1.05,z],.028,galv,'metal');
+   kit.rod([l.x+dx,.3,z+.02],[l.x+dx,.3,z+.3],.02,galv,'metal');
+  }
+  for(let y=.42;y>=-.95;y-=.27)kit.cyl(.02,.02,.42,l.x,y,z,galv,'metal',{rz:Math.PI/2,segments:6});
+  // Algae and rust where the ladder meets the water.
+  kit.streak(l.x,-.62,MAIN_QUAY_FACE-.004,.62,.5,0x4a5a48,'-z');
+ }
  // The staging bay on the pier: yellow lines, the two pallets with their loads, the pallet truck, the sign on its post.
  const T=PIER_TOP,line=(x0,x1,z0,z1)=>kit.streak((x0+x1)/2,T+.004,(z0+z1)/2,x1-x0,z1-z0,yellow,'y');
  line(S.minX,S.maxX,S.minZ,S.minZ+.08);line(S.minX,S.maxX,S.maxZ-.08,S.maxZ);line(S.minX,S.minX+.08,S.minZ+.08,S.maxZ-.08);line(S.maxX-.08,S.maxX,S.minZ+.08,S.maxZ-.08);
@@ -88,7 +165,7 @@ export function buildQuayDressing({parent,label,shadows=false}){
   for(const dx of [-.17,.17])kit.box(.16,.08,.9,t.x+dx,T+.05,t.z-.1,yellow,'metal');kit.box(.5,.25,.18,t.x,T+.15,t.z+.4,yellow,'metal');
   kit.rod([t.x,T+.25,t.z+.42],[t.x,T+1.05,t.z+.62],.025,iron);kit.rod([t.x-.14,T+1.08,t.z+.63],[t.x+.14,T+1.08,t.z+.63],.025,iron);
   for(const dx of [-.12,.12])kit.cyl(.08,.08,.06,t.x+dx,T+.08,t.z+.4,iron,'rubber',{rz:Math.PI/2});}
- kit.cyl(.04,.04,2,S.sign.x,T+1,S.sign.z,galv,'metal',{segments:8});
+ kit.cyl(.04,.04,1.5,S.sign.x,T+.75,S.sign.z,galv,'metal',{segments:8});
  // The fuel box on the kerb: grey steel, a red lid band, its hose on a reel on the east side, the nozzle in its holster.
  {const F=D.fuel,y=KERB_TOP;kit.box(.45,.62,.32,F.x,y+.31,F.z,0x9fa29b,'metal');kit.box(.47,.08,.34,F.x,y+.59,F.z,0xc23a2c);
   kit.cyl(.2,.2,.12,F.x+.31,y+.34,F.z,0x3d4548,'metal',{rz:Math.PI/2,segments:12});
@@ -97,8 +174,9 @@ export function buildQuayDressing({parent,label,shadows=false}){
  kit.finish(shadows);cargo.finish(shadows);
  const group=kit.group;group.add(cargo.group);parent.add(group);
  // Signs, in Japanese: what a bay or a pump is for (English is spoken, not painted).
- label?.(S.sign.jp,S.sign.sub,[S.sign.x,PIER_TOP+1.75,S.sign.z+.05],.9,.5,0,'#f2efe4','#b8463a');
+ label?.(S.sign.jp,S.sign.sub,[S.sign.x,PIER_TOP+1.75,S.sign.z+.015],.9,.5,0,'#f2efe4','#b8463a',false,true);
  label?.(D.fuel.sign.jp,D.fuel.sign.sub,[D.fuel.x,KERB_TOP+.34,D.fuel.z+.18],.4,.24,0,'#f2efe4','#b8463a');
+ for(const r of D.lifeRings)label?.('救命浮環','LIFE RING',[r.x+Math.sin(r.ry)*.06,(r.outerPier?PIER_TOP:0)+.62,r.z+Math.cos(r.ry)*.06],.42,.2,r.ry,'#f2efe4','#b8463a');
  const colliders=quayDressingSolids();
  // Rain lies in the hollows by the scuppers (harbour.js shows them only when it rains).
  const puddles=D.scuppers.filter((_,i)=>i%2===0).map(s=>[s.x+.25,-48.7,.55,.3,0]);

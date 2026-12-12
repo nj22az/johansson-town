@@ -83,7 +83,8 @@ test('the new streets are batched into a handful of meshes and light up at night
  // 120k before Kitahama and the detailed distribution poles; the residential quarter's
  // seven walled houses, flats and park add about 45k.
  // Fumoto's four walled houses, store, square, windbreak and seven poles add about 40k.
- assert.ok(triangles<240000,'The quarters are '+Math.round(triangles)+' triangles');
+ // Budget for the extended Kitahama pole line, pipe stack and market dressing.
+ assert.ok(triangles<=250000,'The quarters are '+Math.round(triangles)+' triangles');
  world.updateHours(13*60);
  const day=q.materials.glow.emissiveIntensity;
  world.updateHours(21*60);

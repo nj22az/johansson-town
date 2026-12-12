@@ -2,7 +2,7 @@ import * as THREE from '../../vendor/three.module.js';
 import {benchSeat} from './seat-slots.js';
 import {HARBOUR_BENCH_DIMENSIONS} from './harbour-bench-dimensions.js';
 import {PARK,PARK_BENCH,parkBenchGeometry,TURF_TINT} from './park-layout.js';
-import {HARBOUR_PARK_MAIN,HARBOUR_PARK_EXTENSION,HARBOUR_PARK_ENTRY,HARBOUR_POND,HARBOUR_CHERRY,HARBOUR_SHRINE,HARBOUR_PARK_SEATS,HARBOUR_PARK_PATHS} from './harbour-park-plan.js';
+import {HARBOUR_PARK_MAIN,HARBOUR_PARK_EXTENSION,HARBOUR_PARK_ENTRY,HARBOUR_POND,HARBOUR_CHERRY,HARBOUR_SHRINE,HARBOUR_PARK_SEATS,HARBOUR_PARK_PATHS,inHarbourPark,harbourPondAt,parkPathAt} from './harbour-park-plan.js';
 import {HARBOUR_PARK_BEDS,PARK_PLANTS,HARBOUR_POND_PADS,HARBOUR_SHADE_TREE,PARK_GUIDE_BOARD,plantInFlower,bedNow} from './harbour-park-garden.js';
 import {onsenOpen} from './onsen-layout.js';
 import {broadleaf} from './okinawa/trees.js';
@@ -124,6 +124,7 @@ export function buildPark(world,options={}){
  shadeBench.userData.seat=benchSeat({position:[third.x,0,third.z-.08],stand:[third.stand[0],0,third.stand[1]],surfaceY:.46,eyeY:1.21,yaw:third.yaw,pitch:0},{length:2.08,front:.15});
  anchor(shade.x,shade.z-2.1,'Look up into the gajumaru','inspect','Gajumaru',HARBOUR_SHADE_TREE.why);
  for(const [x,z] of LAMP_POSITIONS){kit.cyl(.07,.1,.16,x,.08,z,0x8a8979,{segments:8});kit.cyl(.04,.05,2.55,x,1.4,z,0x35584c,{segments:8});kit.sphere(.16,x,2.77,z,0xfff4dc,{finish:'lamp'});world.colliders.push({id:'park-lamp',x,z,w:.2,d:.2,height:2.93,park:true});}
+ lawnBreaks(kit);
  // The pond's edge is the pond's (its stones, reeds and lily pads, at the water): a kit of its own, never read as ground.
  const pondKit=createKit({shadows});pondEdge(pondKit,HARBOUR_POND);pondKit.finish(group,'Harbour Park pond edge');
  const {materials}=kit.finish(group,'Harbour Park furnishings');
@@ -232,6 +233,33 @@ function shadeTree(kit,world){
  for(let i=0;i<9;i++){const a=i/9*Math.PI*2+r.next()*.3,rad=.62+r.next()*.22;kit.rod([T.x+Math.cos(a)*rad*.8,3.1,T.z+Math.sin(a)*rad*.8],[T.x+Math.cos(a)*rad,.02,T.z+Math.sin(a)*rad],.022,0x7a6a56,{segments:4});}
  world.colliders.push({id:'gajumaru-roots',x:T.x,z:T.z,w:1.9,d:1.9,height:3.2,park:true});
  return T;
+}
+/**
+ * The breaks in the lawn (island audit, 11 December 2026: flat saturated grass and a
+ * flat sand path). Grass tufts where the mower cannot reach along the walks' edges,
+ * worn earth where feet actually go — in front of the benches, at the gate, on the
+ * shrine approach — and clover dots in the sward. Nothing solid; the walks stay clear.
+ */
+function lawnBreaks(kit){
+ const r=rng(41),greens=[0x4e8a3e,0x5da047,0x6fae4e];
+ for(const route of HARBOUR_PARK_PATHS)for(let i=1;i<route.points.length;i++){
+  const [ax,az]=route.points[i-1],[bx,bz]=route.points[i],len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len;
+  for(let d=.7;d<len;d+=1.6){
+   const side=(Math.floor(d*3)+i)%2?1:-1,off=route.width/2+.24+r.next()*.15;
+   const x=ax+ux*d-uz*off*side,z=az+uz*d+ux*off*side;
+   if(!inHarbourPark(x,z)||harbourPondAt(x,z,.4))continue;
+   for(let b=0;b<2;b++)kit.cyl(.002,.062,.1+r.next()*.05,x+(r.next()-.5)*.09,.09,z+(r.next()-.5)*.09,r.pick(greens),{segments:5,rz:(r.next()-.5)*.35});
+  }
+ }
+ // Worn earth: flattened, dry, where the town stands and sits.
+ for(const [x,z,sx,sz] of [[9.7,-29.8,1.3,.8],[26,-34.1,1.5,.7],[27.4,-8.2,1.4,.7],[6.4,-20.9,1.1,.9],[10.8,-33.6,.9,.7],[20.3,-35.6,1,.8]])
+  kit.sphere(.5,x,GROUND_LAYER.grass+.002,z,0x93a05e,{sx,sy:.03,sz});
+ // Clover in flower, scattered through the sward away from the walks.
+ for(let i=0;i<70;i++){
+  const x=6+r.next()*25,z=-35+r.next()*29;
+  if(!inHarbourPark(x,z)||harbourPondAt(x,z,.3)||parkPathAt(x,z,.25))continue;
+  kit.sphere(.028,x,GROUND_LAYER.grass+.035,z,i%3?0xf4f1e2:0xf2d06b,{detail:0});
+ }
 }
 /** A slatted park bench facing `seat.yaw` (0 faces −z, π faces +z), its back on the far side. */
 function slattedBench(kit,seat){

@@ -28,9 +28,8 @@ export function utilityPole(kit,x,z,{h=9.8,face=0,transformer=true,lamp=false,gu
  const concrete=0xc9c5bc,steel=0x8e979a,porcelain=0xf2f0ea,black=0x2b2a30;
  kit.at(x,z,face,()=>{
   origin=kit.point(0,0,0);east=kit.point(1,0,0);
-  // Tapered shaft in three courses (a pole is spun concrete, not a cylinder), base, cap.
-  kit.cyl(.12,.15,h*.5,0,h*.75,0,concrete,{segments:7});
-  kit.cyl(.15,.18,h*.5,0,h*.25,0,concrete,{segments:7});
+  // Tapered shaft (a pole is spun concrete, not a cylinder), base, cap.
+  kit.cyl(.12,.18,h,0,h*.5,0,concrete,{segments:7,open:true});
   kit.cyl(.13,.13,.08,0,h+.04,0,0xb7b2a8,{segments:7});
   kit.cyl(.24,.26,.22,0,.11,0,0xb7b2a8,{segments:7});
   // High voltage: the crossarm, its two braces, three pin insulators.
@@ -38,8 +37,8 @@ export function utilityPole(kit,x,z,{h=9.8,face=0,transformer=true,lamp=false,gu
   kit.box(2.1,.1,.1,0,hv,0,0x6f7579);
   for(const s of [-1,1])kit.rod([0,hv-.55,0],[s*.7,hv-.03,0],.025,steel);
   for(const i of [-1,0,1]){
-   kit.cyl(.06,.085,.18,i*.9,hv+.14,0,porcelain,{segments:6});
-   kit.cyl(.09,.09,.04,i*.9,hv+.1,0,porcelain,{segments:8});
+   kit.cyl(.06,.085,.18,i*.9,hv+.14,0,porcelain,{segments:5});
+   kit.cyl(.09,.09,.04,i*.9,hv+.1,0,porcelain,{segments:5});
    anchors.push(kit.point(i*.9,hv+.22,0));
   }
   // Transformer: two cans on a bracket, each with a cutout fuse on the arm above.
@@ -49,7 +48,7 @@ export function utilityPole(kit,x,z,{h=9.8,face=0,transformer=true,lamp=false,gu
    for(const dx of [-.42,.42]){
     kit.cyl(.24,.24,.78,dx,ty+.25,.42,0x9aa3a6,{segments:8});
     kit.cyl(.26,.26,.05,dx,ty+.66,.42,0x7d8588,{segments:8});
-    for(const b of [-.09,.09])kit.cyl(.03,.03,.16,dx+b,ty+.76,.42,porcelain,{segments:6});
+    for(const b of [-.09,.09])kit.cyl(.03,.03,.16,dx+b,ty+.76,.42,porcelain,{segments:5});
     kit.box(.07,.34,.07,dx,hv-.5,.18,0x5b6164);
     kit.rod([dx,hv-.32,.18],[dx*.5,hv+.18,0],.008,black);
     kit.rod([dx+.09,ty+.82,.42],[dx,hv-.66,.18],.008,black);
@@ -58,7 +57,7 @@ export function utilityPole(kit,x,z,{h=9.8,face=0,transformer=true,lamp=false,gu
   // Low voltage: three spool insulators racked up the side facing the street.
   const lv=h-3.55;
   kit.box(.06,.95,.08,0,lv,.16,steel);
-  for(const k of [0,1,2]){const y=lv+.35-k*.35;kit.cyl(.065,.065,.12,0,y,.27,porcelain,{segments:8,rx:Math.PI/2});}
+  for(const k of [0,1,2]){const y=lv+.35-k*.35;kit.cyl(.065,.065,.12,0,y,.27,porcelain,{segments:6,rx:Math.PI/2});}
   // Telephone: one thick black cable lower down, with its closure box.
   // (Left off where the street side is lined with trees: anchors[3] stays empty.)
   if(tel){
@@ -125,6 +124,27 @@ export const spanWire=(a,b,i,sag)=>[a.anchors[i].toArray(),b.anchors[i].toArray(
 /** A cable from a pole down to the eave of a house: the service drop. */
 export function serviceDrop(kit,pole,to){if(plan){plan.drops.push({pole,to});return;}kit.wire(pole.anchors[pole.anchors.length-1].toArray(),to,.25,.014,0x2b2a30);}
 
+/**
+ * A curve mirror (カーブミラー) for a blind corner: galvanised post with a
+ * reflective band, orange rim and hood, convex face turned ry (the way it
+ * looks). Every Japanese neighbourhood lane has one where a wall hides the
+ * cross traffic; Minato's lanes are no different.
+ */
+export function curveMirror(kit,x,z,{ry=0}={}){
+ kit.at(x,z,ry,()=>{
+  kit.cyl(.045,.055,2.6,0,1.3,0,0x8e979a,{segments:10,finish:'metal'});
+  kit.cyl(.09,.11,.14,0,.07,0,0xa9a497,{segments:10});
+  kit.cyl(.052,.052,.22,0,1.05,0,0xd8d3c4,{segments:10,finish:'gloss'});
+  kit.rod([0,2.42,-.06],[0,2.62,.1],.03,0x6d7478,{finish:'metal'});
+  // Rim and back shell, then the convex face proud of the rim, hood over the top.
+  kit.cyl(.42,.42,.07,0,2.68,0,0xd86a28,{segments:24,rx:Math.PI/2,finish:'gloss'});
+  kit.sphere(.38,0,2.68,.015,0xbcd4dc,{sz:.32,detail:2,finish:'gloss'});
+  kit.box(.92,.05,.34,0,3.12,.08,0xd86a28,{rx:-.28,finish:'gloss'});
+ });
+ let solid;kit.at(x,z,ry,()=>{solid=kit.rect(-.16,.16,-.16,.16,2.9,'curve-mirror');});
+ return solid;
+}
+
 /** A parked bicycle on its centre stand, front along local +x: the town's one model (parked-bicycle.js). */
 export {bicycle,PARKED_BICYCLE} from './parked-bicycle.js';
 
@@ -157,14 +177,45 @@ export function gasBottles(kit,x,z,{ry=0}={}){
  return solid;
 }
 
-/** The blue plastic fish crates a harbour street has everywhere, stacked; `y` is what they stand on. */
+/**
+ * The blue plastic fish crates a harbour street has everywhere, stacked; `y` is what
+ * they stand on. Moulded crates, not blue slabs (island audit, 11 December 2026):
+ * varied sun-faded blues, stiffening ribs, a strengthening band, handhold slots, the
+ * odd paper label, each crate set down a touch askew, and the top crate open with its
+ * dark inside showing. Footprint unchanged.
+ */
 export function fishCrates(kit,x,z,{ry=0,rows=2,cols=2,height=3,seed=11,y=0}={}){
- const r=rng(seed);
+ const r=rng(seed),blues=[0x2f6fb8,0x3a7cc2,0x2a62a4,0x4a8ac4,0x5b93c6];
  kit.at(x,z,ry,()=>{
+  // Thin face details use two triangles each. Keep the rim in relief.
+  const patch=new THREE.PlaneGeometry(1,1);
+  function decal(w,h,x,y,z,angle,colour){
+   const matrix=new THREE.Matrix4().makeRotationY(angle);
+   matrix.scale(new THREE.Vector3(w,h,1));matrix.setPosition(x,y,z);
+   kit.add(patch,matrix,colour);
+  }
   for(let c=0;c<cols;c++)for(let q=0;q<rows;q++){
    const n=1+Math.floor(r.next()*height);
-   for(let k=0;k<n;k++)kit.box(.62,.26,.42,c*.66,y+.13+k*.27,q*.46,k%2?0x2f6fb8:0x3a7cc2);
+   for(let k=0;k<n;k++){
+    const cx=c*.66+(r.next()-.5)*.025,cz=q*.46+(r.next()-.5)*.025,cy=y+.13+k*.27,turn=(r.next()-.5)*.05;
+    const blue=r.pick(blues),rib=new THREE.Color(blue).lerp(new THREE.Color(0x1c2a33),.16).getHex();
+    kit.at(cx,cz,turn,()=>{
+     kit.box(.62,.26,.42,0,cy,0,blue);
+     for(const s of [-1,1]){
+      for(let i=-2;i<=2;i++)decal(.032,.2,i*.115,cy,s*.212,s>0?0:Math.PI,rib);
+      kit.box(.6,.028,.011,0,cy+.02,s*.211,rib);
+      decal(.15,.04,s*.312,cy+.07,0,s*Math.PI/2,0x1d3a52);
+     }
+     // The open top: rim strips round a dark inside, on the top crate of the stack.
+     if(k===n-1){
+      kit.box(.54,.012,.34,0,cy+.128,0,0x22455f);
+      for(const s of [-1,1]){kit.box(.63,.025,.035,0,cy+.132,s*.2,blue);kit.box(.035,.025,.37,s*.3,cy+.132,0,blue);}
+     }
+     if(r.next()<.45){decal(.17,.07,-.13,cy+.01,.219,0,0xf4f1e6);decal(.17,.017,-.13,cy+.037,.221,0,0xb8463a);}
+    });
+   }
   }
+  patch.dispose();
  });
  let solid;kit.at(x,z,ry,()=>{solid=kit.rect(-.35,cols*.66-.3,-.25,rows*.46-.2,1,'fish-crates');});
  return solid;

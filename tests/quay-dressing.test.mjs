@@ -50,3 +50,31 @@ test('tyres hang on the face where boats lie, below the coping, the fishing boat
  // Her side stays off the tyres' faces: no part of her hull inside them.
  assert.ok(QB.z+QB.beam/2<MAIN_QUAY_FACE-.2+.03,'her beam leaves room for the tyre');
 });
+
+test('the ground breaks are paint and wear only: off the ramp landing and the pier mouth, every piece with its reason',()=>{
+ const G=QUAY_DRESSING.ground,L=MINATO_BERTH.landing;
+ assert.ok(G.safetyLine.why&&G.pier.edgeLines.every(l=>l.why)&&G.pier.joints.every(j=>j.why));
+ for(const [x0,x1] of G.safetyLine.segments){
+  assert.ok(x1<=L.minX||x0>=L.maxX,'safety line off the ferry ramp landing');
+  assert.ok(x1<=-4.3||x0>=4.3,'safety line clear of the pier mouth');
+  assert.ok(G.safetyLine.z>-49.005,'safety line inland of the kerb');
+ }
+ for(const d of G.drains){assert.ok(d.why);assert.ok(QUAY_DRESSING.scuppers.some(s=>s.x===d.x),'a grate inland of its scupper');}
+ for(const s of [...G.scuffs,...G.oil])assert.ok(s.why);
+ // Nothing of the ground breaks is solid.
+ assert.ok(!solids.some(s=>/safety|drain|scuff|oil|joint/.test(s.id)),'paint and wear add no colliders');
+});
+
+test('life rings and quay ladders: safety furniture where people meet the water, clear of the working edge',()=>{
+ const D=QUAY_DRESSING;
+ assert.equal(D.lifeRings.length,2);assert.equal(D.ladders.length,2);
+ for(const r of D.lifeRings)assert.ok(r.why,'life ring says why');
+ for(const l of D.ladders){
+  assert.ok(l.why,'ladder says why');
+  for(const t of D.tyres)assert.ok(Math.abs(l.x-t.x)>1.2,'ladder clear of the tyres');
+  for(const s of D.scuppers)assert.ok(Math.abs(l.x-s.x)>1.2,'ladder clear of the scuppers');
+  for(const bx of [-15,5,10,15])assert.ok(Math.abs(l.x-bx)>1.2,'ladder clear of the bollards');
+ }
+ const rings=solids.filter(s=>s.id.startsWith('quay-life-ring'));
+ assert.equal(rings.length,2,'both life-ring posts are solid');
+});

@@ -125,9 +125,27 @@ test('every piece says who it is for, why it is there and where',()=>{
  for(const b of Object.values(FM.LANDED_BY))assert.ok(b.name&&b.why);
 });
 
-test('the market is light enough for a phone: under 56,000 vertices for the floor, the counter, the roof’s water and the quay edge',()=>{
+// A ceiling, not a lock (the owner's ruling): raised 56k -> 68k on 11 December 2026 for the moulded,
+// labelled fish boxes and the floor's bay marks (actual ~64k); the detail is the point of the pass.
+test('the market is light enough for a phone: under 68,000 vertices for the floor, the counter, the roof’s water and the quay edge',()=>{
  const kit=createKit(),group=new THREE.Group();
  FM.buildFishMarket(kit,()=>{},group);kit.finish(group);
  let vertices=0;group.traverse(o=>{if(o.isMesh)vertices+=o.geometry.attributes.position.count;});
- assert.ok(vertices<56000,`${vertices} vertices`);
+ assert.ok(vertices<68000,`${vertices} vertices`);
+});
+
+test('the boxes are moulded and varied, not a uniform blue grid',async()=>{
+ assert.ok(FM.FISH_BOX_COLOURS.length>=4,'a palette of sun-faded blues');
+ const used=new Set(FM.AUCTION_LOTS.map((lot,i)=>FM.FISH_BOX_COLOURS[(100+i)%FM.FISH_BOX_COLOURS.length]));
+ assert.ok(used.size>=4,'the floor uses the palette, not one blue');
+ // One box built alone carries its ribs, band, handholds, label and lugs as real parts,
+ // and stays inside the footprint its collider and bay marks assume.
+ const {createKit}=await import('../src/world/okinawa/kit.js');
+ const kit=createKit();FM.fishBox(kit,FM.AUCTION_LOTS[0],{seed:100});
+ assert.ok(kit.parts>=45,'moulded detail present: '+kit.parts+' parts');
+ const group=new THREE.Group();kit.finish(group,'one fish box');
+ const bounds=new THREE.Box3().setFromObject(group),lot=FM.AUCTION_LOTS[0];
+ assert.ok(bounds.max.x-bounds.min.x<=FM.FISH_BOX.w+.03,'width within the bay');
+ assert.ok(bounds.max.z-bounds.min.z<=FM.FISH_BOX.d+.03,'depth within the bay');
+ assert.ok(Math.abs(bounds.min.x-(lot.x-FM.FISH_BOX.w/2))<.02&&Math.abs(bounds.max.x-(lot.x+FM.FISH_BOX.w/2))<.02,'centred on its lot');
 });

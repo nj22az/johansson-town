@@ -130,8 +130,8 @@ export function createKit({shadows=false}={}){
  function block(x0,x1,y0,y1,z0,z1,hex,finish='matte'){
   return box(x1-x0,y1-y0,z1-z0,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,hex,{finish});
  }
- function cyl(rTop,rBottom,h,x,y,z,hex,{segments=10,finish='matte',rx=0,ry=0,rz=0}={}){
-  const g=shared(`cyl:${rTop}:${rBottom}:${segments}`,()=>new THREE.CylinderGeometry(rTop,rBottom,1,segments));
+ function cyl(rTop,rBottom,h,x,y,z,hex,{segments=10,open=false,finish='matte',rx=0,ry=0,rz=0}={}){
+  const g=shared(`cyl:${rTop}:${rBottom}:${segments}:${open}`,()=>new THREE.CylinderGeometry(rTop,rBottom,1,segments,1,open));
   return add(g,trs(x,y,z,rx,ry,rz,1,h,1),hex,finish);
  }
  /** A cylinder from point a to point b. */
@@ -185,7 +185,10 @@ export function createKit({shadows=false}={}){
   */
  function wire(a,b,sag=.4,r=.02,hex=0x2b2a30){
   const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),dist=av.distanceTo(bv);
-  const g=new THREE.TubeGeometry(sagCurve(av,bv,sag*Math.min(1.6,dist/14)),10,r,3,false);
+  // The maximum chord error of a parabolic span is sag / segments².
+  const drop=sag*Math.min(1.6,dist/14);
+  const steps=Math.max(3,Math.min(10,Math.ceil(Math.sqrt(Math.abs(drop)/.02))));
+  const g=new THREE.TubeGeometry(sagCurve(av,bv,drop),steps,r,3,false);
   add(g,frame?frame.clone().invert():new THREE.Matrix4(),hex,'thin');g.dispose();
  }
 

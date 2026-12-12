@@ -154,3 +154,38 @@ export function buildStreetLamps({parent,colliders=[],shadows=false,mobile=false
   road:MAIN_ROAD,
  };
 }
+
+// Galvanised quay pole with two caged sodium floods. Batch the steel and
+// concrete together and keep only the lenses live on the harbour clock.
+export function addQuayLamp(parent,heads,spots,{x=0,z,y=0,height=4.1,reach=.78,shadows=false}){
+ const group=new THREE.Group(),kit=createKit({shadows});
+ group.position.set(x,y,z);group.name='Quay floodlights';parent.add(group);
+ const zinc=0x9aa4a6,steel=0x687579,cage=0x3c4245;
+ kit.cyl(.28,.31,.16,0,.08,0,0xb3aea0);
+ kit.cyl(.20,.22,.06,0,.19,0,steel);
+ kit.cyl(.07,.12,height-.22,0,(height+.22)/2,0,zinc,{segments:12});
+ for(const dx of [-.12,.12])for(const dz of [-.12,.12])kit.cyl(.022,.022,.05,dx,.24,dz,cage,{segments:6});
+ kit.box(.19,.28,.12,0,1.9,-.127,steel);
+ kit.rod([0,2,-.12],[0,height-.18,-.07],.018,cage);
+ kit.cyl(.036,.036,reach*2+.38,0,height-.18,0,zinc,{rz:Math.PI/2});
+ const glass=sharedMaterials().glass;
+ for(const side of [-1,1]){
+  const dx=side*reach,h=height-.52;
+  kit.rod([0,h-.3,0],[dx*.8,height-.18,0],.024,steel);
+  kit.cyl(.028,.028,.34,dx,h+.17,0,steel);
+  kit.box(.46,.19,.3,dx,h,0,steel);
+  kit.box(.5,.036,.34,dx,h+.106,0,zinc);
+  for(const dz of [-.158,.158])kit.box(.5,.096,.028,dx,h-.065,dz,zinc,{rx:Math.sign(dz)*.4});
+  for(const offset of [-.16,0,.16]){
+   const hoop=new THREE.TorusGeometry(.141,.009,4,10,Math.PI);
+   hoop.rotateZ(Math.PI);hoop.rotateY(Math.PI/2);
+   kit.add(hoop,new THREE.Matrix4().makeTranslation(dx+offset,h-.095,0),cage);hoop.dispose();
+  }
+  for(const dz of [-.10,.10])kit.cyl(.009,.009,.36,dx,h-.194,dz,cage,{rz:Math.PI/2,segments:5});
+  const lens=new THREE.Mesh(new THREE.SphereGeometry(.21,12,8),glass);
+  lens.position.set(dx,h-.095,0);lens.scale.set(1,.29,.62);
+  lens.userData.dynamicProp=true;lens.userData.quayLens=true;group.add(lens);heads.push(lens);
+  spots.push({head:{x:x+dx,y:y+h-.13,z},ground:{x:x+dx,y,z},radius:3,size:1.45});
+ }
+ kit.finish(group,'Quay steel');
+}

@@ -70,10 +70,10 @@ function norenTexture(){
  */
 function chochinTexture(word,lit=false){
  const c=document.createElement('canvas');c.width=256;c.height=256;const ctx=c.getContext('2d');
- ctx.fillStyle=lit?'#ffac5c':'#b8392a';ctx.fillRect(0,0,256,256);
+ ctx.fillStyle=lit?'#f28c3c':'#b8392a';ctx.fillRect(0,0,256,256);
  ctx.strokeStyle=lit?'rgba(120,40,10,.4)':'rgba(60,20,14,.35)';ctx.lineWidth=2;
  for(let y=10;y<256;y+=14){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(256,y);ctx.stroke();}
- ctx.fillStyle=lit?'#3a1c0c':'#1c1410';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillStyle=lit?'#1c0d04':'#1c1410';ctx.textAlign='center';ctx.textBaseline='middle';
  const chars=[...japaneseSign(word)],size=Math.min(62,200/chars.length);
  ctx.font=`bold ${size}px "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif`;
  // u=0 faces the street, so the front word straddles the seam; the back one is at u=.5.
@@ -218,11 +218,14 @@ export function buildMinatoFacade({parent,shadows=false,anisotropy=4,colliders=[
   const cloth=new THREE.MeshStandardMaterial({map,roughness:.95,side:THREE.DoubleSide});
   const panelW=(doorWidth+.3)/3-.035;
   for(const [i,offset] of [-1,0,1].entries()){
-   const panel=new THREE.Mesh(new THREE.PlaneGeometry(panelW,.62),cloth);
-   panel.position.set(offset*(panelW+.035),doorHeight-.39,0);
-   // A cloth hangs from a pole, so it is not flat: each panel leans out a little.
+   const panelGeo=new THREE.PlaneGeometry(panelW,.62);panelGeo.translate(0,-.31,0);
+   const panel=new THREE.Mesh(panelGeo,cloth);
+   panel.position.set(offset*(panelW+.035),doorHeight-.08,0);
+   // A cloth hangs from a pole, so it is not flat: each panel leans out a little,
+   // and sways from that pole in the sea breeze (cloth-sway.js), phase-offset
+   // along the row so the movement travels instead of swinging as one board.
    panel.rotation.x=-.05-i%2*.02;
-   panel.userData.staticProp=true;noren.add(panel);
+   panel.userData.clothSway={phase:i*.9};noren.add(panel);
    const uv=panel.geometry.attributes.uv;
    for(let v=0;v<uv.count;v++)uv.setX(v,(uv.getX(v)+i)/3);
    uv.needsUpdate=true;
@@ -330,28 +333,53 @@ export function buildMinatoFacade({parent,shadows=false,anisotropy=4,colliders=[
  // ---- kanban, menu and the clutter of a working bar ---------------------------------
  {
   const map=kanbanTexture();
+  // The lettering belongs on the broad faces (+-x, read along the pavement), not the
+  // narrow street edge: it used to sit there, so the board showed a gold strip at dusk.
+  const face=new THREE.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:0,roughness:.85});
   const board=new THREE.Mesh(new THREE.BoxGeometry(.1,2.3,.58),
-   [paint(0x2b1d17),paint(0x2b1d17),paint(0x2b1d17),paint(0x2b1d17),
-    new THREE.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:0,roughness:.85}),
-    paint(0x2b1d17)]);
+   [face,face,paint(0x2b1d17),paint(0x2b1d17),paint(0x2b1d17),paint(0x2b1d17)]);
   board.position.set(southX+.19,2.05,front+.34);board.castShadow=!!shadows;board.userData.staticProp=true;group.add(board);
   board.userData.minatoSign=true;lanterns.push(board);
   painted([.09,2.2,.09],[southX+.2,1.1,front+.62],0x33281d);
  }
  {
   const map=menuTexture();
-  const menu=new THREE.Mesh(new THREE.PlaneGeometry(.52,.72),new THREE.MeshStandardMaterial({map,roughness:.9}));
-  menu.position.set(cheekHalf+.36,1.42,front+.02);menu.userData.staticProp=true;group.add(menu);
+  painted([.6,.8,.04],[cheekHalf+.36,1.42,front+.01],0x3a2c20);
+  const menu=new THREE.Mesh(new THREE.PlaneGeometry(.52,.72),
+   new THREE.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.12,roughness:.9}));
+  menu.position.set(cheekHalf+.36,1.42,front+.035);menu.userData.staticProp=true;group.add(menu);
  }
- // Beer crates by the north cheek, stacked the way an empties stack actually is.
- for(const [i,[x,y,z,turn]] of [[-2.35,.16,front+.34,.05],[-2.3,.48,front+.32,-.09],[-1.9,.16,front+.4,.22]].entries()){
-  const crate=painted([.44,.3,.34],[x,y,z],i%2?0x5c4a33:0x4d3f2d);crate.rotation.y=turn;
- }
- // A bottle case, and two bottles that never made it back into it.
+ // Beer crates by the north cheek: 1990s moulded-plastic cases, slatted sides and a
+ // hand hole, stacked the way an empties stack actually is. Plain boxes read as
+ // cardboard in every screenshot; the slats are what say "crate".
+ const beerCrate=(x,y,z,turn,colour,full)=>{
+  const crate=new THREE.Group();crate.position.set(x,y,z);crate.rotation.y=turn;group.add(crate);
+  const part=(size,pos)=>painted(size,pos,colour,{roughness:.75},crate);
+  part([.46,.03,.36],[0,-.135,0]);
+  for(const sz of [-1,1])for(let k=0;k<3;k++)part([.46,.045,.025],[0,-.09+k*.09,sz*.17]);
+  for(const sx of [-1,1])for(let k=0;k<3;k++)part([.025,.045,.36],[sx*.22,-.09+k*.09,0]);
+  for(const sx of [-1,1])for(const sz of [-1,1])part([.04,.3,.04],[sx*.21,0,sz*.16]);
+  part([.48,.035,.38],[0,.145,0]);
+  if(full)for(let ix=0;ix<4;ix++)for(let iz=0;iz<3;iz++){
+   const neck=new THREE.Mesh(new THREE.CylinderGeometry(.016,.03,.12,7),paint(0x4a3a20,{roughness:.4}));
+   neck.position.set(-.16+ix*.105,.19,-.11+iz*.11);neck.userData.staticProp=true;crate.add(neck);
+  }
+ };
+ beerCrate(-2.35,.16,front+.34,.05,0x2e4a66,false);
+ beerCrate(-2.3,.48,front+.32,-.09,0x37536e,true);
+ beerCrate(-1.9,.16,front+.4,.22,0x5c5142,false);
+ // A bottle case, and two bottles that never made it back into it: shoulder, neck,
+ // cap and a paper label, not green pegs.
  painted([.4,.26,.3],[-2.72,.13,front+.3],0x3e5044).rotation.y=-.14;
  for(const [x,z] of [[-2.62,front+.56],[-2.44,front+.52]]){
-  const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.037,.041,.26,7),paint(0x3b4a2c,{roughness:.45}));
-  bottle.position.set(x,.13,z);bottle.userData.staticProp=true;group.add(bottle);
+  const bottle=new THREE.Group();bottle.position.set(x,0,z);group.add(bottle);
+  const glassM=paint(0x3b4a2c,{roughness:.35});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.04,.042,.19,10),glassM);body.position.y=.095;bottle.add(body);
+  const shoulder=new THREE.Mesh(new THREE.CylinderGeometry(.014,.04,.05,10),glassM);shoulder.position.y=.215;bottle.add(shoulder);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.06,8),glassM);neck.position.y=.27;bottle.add(neck);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,.018,8),paint(0xb8a888,{roughness:.4,metalness:.5}));cap.position.y=.305;bottle.add(cap);
+  const label=new THREE.Mesh(new THREE.CylinderGeometry(.043,.043,.09,10,1,true),paint(0xe6dcc0,{roughness:.9}));label.position.y=.1;bottle.add(label);
+  bottle.traverse(o=>{o.userData.staticProp=true;});
  }
  // ---- Sato Ramen ------------------------------------------------------------------
  // The single-storey corner shop against the alley flank, open at lunch while the bar is
@@ -391,14 +419,15 @@ export function buildMinatoFacade({parent,shadows=false,anisotropy=4,colliders=[
  sx.font='bold 20px sans-serif';sx.fillText('SATO RAMEN · LUNCH 11:00–14:00',256,108);
  const signTex=new THREE.CanvasTexture(signCanvas);signTex.colorSpace=THREE.SRGBColorSpace;
  const board=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshStandardMaterial({map:signTex,emissiveMap:signTex,emissive:0xffffff,emissiveIntensity:0,roughness:.8}));
- board.position.set(AMX,2.85,AZ1+.02);board.userData.ramenGlow=true;board.name='Sato Ramen sign';ramen.add(board);
+ board.position.set(AMX,2.92,AZ1+.17);board.userData.ramenGlow=true;board.name='Sato Ramen sign';ramen.add(board);
  // The noren: red, ラーメン in white, out while Mrs Sato is open.
  const norenCanvas=document.createElement('canvas');norenCanvas.width=256;norenCanvas.height=160;const nx=norenCanvas.getContext('2d');
  nx.fillStyle='#9c2b22';nx.fillRect(0,0,256,160);nx.fillStyle='#f4ead2';nx.textAlign='center';nx.textBaseline='middle';nx.font='bold 56px serif';nx.fillText("Ramen",128,80);
  nx.fillStyle='#9c2b22';nx.fillRect(126,0,4,160);
  const norenTex=new THREE.CanvasTexture(norenCanvas);norenTex.colorSpace=THREE.SRGBColorSpace;
- const ramenNoren=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.75),new THREE.MeshStandardMaterial({map:norenTex,side:THREE.DoubleSide,roughness:.9}));
- ramenNoren.position.set(AD,1.8,AZ1+.12);ramenNoren.name='Sato Ramen noren';ramen.add(ramenNoren);
+ const ramenGeo=new THREE.PlaneGeometry(1.2,.75);ramenGeo.translate(0,-.375,0);
+ const ramenNoren=new THREE.Mesh(ramenGeo,new THREE.MeshStandardMaterial({map:norenTex,side:THREE.DoubleSide,roughness:.9}));
+ ramenNoren.position.set(AD,2.175,AZ1+.12);ramenNoren.name='Sato Ramen noren';ramenNoren.userData.clothSway={phase:2.1};ramen.add(ramenNoren);
  // A menu board on the pavement, and the kitchen's vent up the alley flank with its cap.
  const aframe=rbox([.5,.8,.08],[AX1-.55,.42,AZ1+.55],0x3b2a1e,{roughness:.8});aframe.rotation.x=-.12;
  const menuCanvas=document.createElement('canvas');menuCanvas.width=128;menuCanvas.height=192;const mx=menuCanvas.getContext('2d');
@@ -440,10 +469,10 @@ export function buildMinatoFacade({parent,shadows=false,anisotropy=4,colliders=[
   const paper=lantern==null?dusk:THREE.MathUtils.clamp(lantern,0,1);
   const glow=open?.12+dusk*.95:dusk*.06;
   group.traverse(o=>{if(o.userData.minatoGlow)o.material.emissiveIntensity=glow;});
-  const lanternI=open?.35+paper*1.35:0;
+  const lanternI=open?.3+paper*1.05:0;
   for(const item of lanterns){
-   const mat=Array.isArray(item.material)?item.material[4]:item.material;
-   if(mat)mat.emissiveIntensity=lanternI;
+   if(item.userData.minatoSign){for(const i of [0,1])item.material[i].emissiveIntensity=lanternI;}
+   else item.material.emissiveIntensity=lanternI;
   }
   // The halos and the pool show as the daylight goes (dusk.js poolGlow), not the moment the paper is switched on.
   lanternGlowFx.update(open?paper*Math.pow(dusk,1.5):0);

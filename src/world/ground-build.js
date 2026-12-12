@@ -10,7 +10,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import {GROUND_CLASSES,GROUND_EDGE} from './ground-standard.js';
 import {partitionPlan,layerTop,laidAt} from './ground-plan.js';
-import {paintedAsphalt,paintedConcrete,paintedPaving,paintedGrit,paintedTurf} from '../render/toy-surfaces.js';
+import {paintedAsphalt,paintedConcrete,paintedQuay,paintedPaving,paintedGrit,paintedTurf} from '../render/toy-surfaces.js';
 import {applyWorldUV} from '../render/world-uv.js';
 import {createWetGround} from './wet-ground.js';
 
@@ -20,7 +20,8 @@ const FINISH={
  lane:{map:paintedAsphalt,metres:4,roughness:.9},
  pavers:{map:paintedPaving,metres:3,roughness:.95},
  concrete:{map:paintedConcrete,metres:2,roughness:.94},
- quay:{map:paintedConcrete,metres:2,roughness:.95},
+ // The quay's own heavier finish (toy-surfaces.js paintedQuay): sixteen 2 m bays to the 8 m tile.
+ quay:{map:paintedQuay,metres:8,roughness:.95},
  // The loose classes (step 3: Nishi-machi's coral yards, Kitahama's pads, the school's rolled paths, the grove).
  'coral-sand':{map:paintedGrit,metres:2.4,roughness:1},
  'park-path':{map:paintedGrit,metres:2,roughness:1},

@@ -107,12 +107,12 @@ export function buildSakuraCorners(room,{anchor,action}={}){
   const R=SAKURA_ISLANDS[id],z0=R.z-R.d/2,z1=R.z+R.d/2;
   // Not where an end cap stands against the gondola: its own back board covers the end.
   const capped=z=>[SAKURA_ISLANDS.endcap,...FRONT_ENDCAPS].some(E=>Math.abs(R.x-E.x)<E.w/2+.1&&Math.abs(z-E.z)<E.d/2+.25);
-  if(!capped(z1))prints.push(place(printed(cell,R.w-.12,.25),R.x,1.23,z1+.06,0));
-  if(!capped(z0))prints.push(place(printed(cell,R.w-.12,.25),R.x,1.23,z0-.06,Math.PI));
+  if(!capped(z1))prints.push(place(printed(cell,R.w-.12,.25),R.x,1.24,z1+.095,0));
+  if(!capped(z0))prints.push(place(printed(cell,R.w-.12,.25),R.x,1.24,z0-.095,Math.PI));
  }
  // The end caps' header boards (sakura-shell.js buildFrontEndcaps), lettered.
- for(const [E,cell] of [[FRONT_ENDCAPS[0],'endRamen'],[FRONT_ENDCAPS[1],'endCrisps']])prints.push(place(printed(cell,E.w-.16,.24),E.x,1.34,E.z-E.d/2+.064,0));
- {const E=SAKURA_ISLANDS.endcap;prints.push(place(printed('endCurry',E.w-.16,.26),E.x,1.36,E.z+E.d/2-.064,Math.PI));}
+ for(const [E,cell] of [[FRONT_ENDCAPS[0],'endRamen'],[FRONT_ENDCAPS[1],'endCrisps']])prints.push(place(printed(cell,E.w-.16,.24),E.x,1.34,E.z-E.d/2+.095,0));
+ {const E=SAKURA_ISLANDS.endcap;prints.push(place(printed('endCurry',E.w-.16,.26),E.x,1.36,E.z+E.d/2-.095,Math.PI));}
  // Window posters, taped inside the glass and facing the shop, clear of the magazine rack.
  const glass=3.86;
  for(const [cell,x,y] of [['posterLottery',-1.75,1.62],['posterIce',1.45,1.6],['posterParcel',2.45,1.62],['posterSummer',-6.25,1.66]]){
@@ -145,7 +145,7 @@ export function buildSakuraCorners(room,{anchor,action}={}){
  box(.06,.025,.4,4.565,FURNITURE_HEIGHTS.serviceCounter+.012,.74,0xe9e4d8);
  [0x2aa36b,0xf0c419,0xe8553e,0x3b7dd8,0xf2f2f2,0x8e44ad,0x2aa36b,0xe8553e].forEach((hex,i)=>box(.045,.03,.042,4.565,FURNITURE_HEIGHTS.serviceCounter+.035,.57+i*.048,hex));
  const group=new THREE.Group();group.name='Sakura corners';room.add(group);
- const signs=new THREE.Mesh(mergeGeometries(prints),new THREE.MeshBasicMaterial({map:sheet(),toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}));signs.name='Sakura aisle cards, window posters and cash corner prints';group.add(signs);
+ const signs=new THREE.Mesh(mergeGeometries(prints),new THREE.MeshBasicMaterial({map:sheet(),toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}));signs.name='Sakura aisle cards, window posters and cash corner prints';signs.renderOrder=2;group.add(signs);
  const body=new THREE.Mesh(mergeGeometries(solids),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.1}));body.name='Sakura cash corner';group.add(body);
  [...prints,...solids].forEach(g=>g.dispose());
  if(anchor&&action){

@@ -84,7 +84,7 @@ export function buildWarehouse(world,options={}){
  // The wall lamp's pool on the quay in front of the shutter and its halo (light-pools.js); harbour.js fades them.
  const lamp=shell.userData.lamp,glow=createLampGlow(group,[{head:lamp,ground:{x:lamp.x+1.1,y:0,z:lamp.z},radius:2.6,size:1.3}]);
  addStreetDoor(group);
- options.label?.('入口','ENTRANCE',[-10.12,2.85,WAREHOUSE_PLACE.door[2]],1.05,.38,Math.PI/2);
+ options.label?.('入口','ENTRANCE',[-10.44,2.72,WAREHOUSE_PLACE.door[2]],1.05,.38,Math.PI/2);
  const marker=new THREE.Object3D();marker.name='warehouse-entrance';marker.position.set(-9.45,1.25,WAREHOUSE_PLACE.door[2]);group.add(marker);
  options.register?.(marker,'Enter Harbour Warehouse',()=>options.enter?.(WAREHOUSE_PLACE));
  // Built in code, so it is ready from the first frame; load() stays for the detail stream.

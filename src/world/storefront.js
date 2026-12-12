@@ -209,6 +209,7 @@ function hangNoren(group,x,y,z){
  ctx.font='700 80px "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';ctx.fillText('さくら',256,64);
  ctx.font='600 22px sans-serif';ctx.fillText('SAKURA SHŌTEN',256,116);
  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2.0,.56),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true}));
- mesh.position.set(x,y,z);mesh.userData.banner=true;mesh.name='Sakura noren';group.add(mesh);
+ const geo=new THREE.PlaneGeometry(2.0,.56);geo.translate(0,-.28,0);
+ const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true}));
+ mesh.position.set(x,y+.28,z);mesh.userData.banner=true;mesh.userData.clothSway={phase:4.2};mesh.name='Sakura noren';group.add(mesh);
 }

@@ -76,3 +76,19 @@ test('one mesh a class, in the rulebook\'s colour; one for each kind of edge',()
  let up=0;for(let i=0;i<pos.count;i+=3){a.fromBufferAttribute(pos,i);b.fromBufferAttribute(pos,i+1);c.fromBufferAttribute(pos,i+2);if(b.sub(a).cross(c.sub(a)).y>0)up++;}
  assert.ok(up>0);
 });
+
+test('the quay finish breaks the slab: sixteen bays of differing tone, joints darker than the bays',async()=>{
+ const {paintedQuay,paintedTurf}=await import('../src/render/toy-surfaces.js');
+ const quay=paintedQuay(),data=quay.image.data,size=quay.image.width;
+ assert.equal(size,512);
+ const lum=(x,y)=>data[(y*size+x)*4];
+ // Bay centres differ from one another (each bay poured its own day).
+ const centres=[];for(let by=0;by<4;by++)for(let bx=0;bx<4;bx++)centres.push(lum(bx*128+64,by*128+64));
+ assert.ok(Math.max(...centres)-Math.min(...centres)>=6,'bay tones differ: '+centres.join(','));
+ // A joint line is plainly darker than the bay beside it.
+ assert.ok(lum(128,64)<lum(160,64)-15,'saw-cut joint reads');
+ // The lawn's patches vary enough not to read as one flat plane.
+ const turf=paintedTurf(),td=turf.image.data,ts=turf.image.width;let lo=255,hi=0;
+ for(let i=0;i<td.length;i+=4*37){lo=Math.min(lo,td[i+1]);hi=Math.max(hi,td[i+1]);}
+ assert.ok(hi-lo>=35,'turf patch range '+lo+'..'+hi);
+});

@@ -30,6 +30,7 @@ import {dressOldTown} from './old-town.js';
 import {buildStreetLots} from './lots.js';
 import {buildLotDressing} from './lot-dressing.js';
 import {buildLaneEdges} from './lane-edges.js';
+import {buildNeighbourhoodLane} from './neighbourhood-lane.js';
 
 
 import {MAIN_ROAD} from '../main-road.js';
@@ -97,7 +98,7 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
  (world.hourly??=[]).push(minutes=>{fishMarket.wares.visible=fishCounterOpen(minutes);});
  buildWires(kit,solid);
  // Kitahama stands on the island's ground, below the old town's datum.
- kit.at(0,0,0,()=>buildKitahama(kit,solid,{anchor,inspect,onAction,vending:(x,z,ry)=>vending(x,z,ry,(KITAHAMA.y||0)+GROUND_LAYER.lane)}),KITAHAMA.y);
+ kit.at(0,0,0,()=>buildKitahama(kit,solid,{anchor,inspect,onAction,group,vending:(x,z,ry)=>vending(x,z,ry,(KITAHAMA.y||0)+GROUND_LAYER.lane)}),KITAHAMA.y);
  // What stands where the surplus houses stood (lots.js), and the gutter-and-weed edge every Kitahama lane has (lane-edges.js).
  buildStreetLots(kit,solid,{anchor,onAction});
  // What the cleared lots are now (lots.js CLEARED_LOTS dressing): gardens, parking, the bicycle shed, the cane, the drinks corner.
@@ -139,6 +140,15 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
 
 /* ------------------------------ Nishi-machi ------------------------------ */
 
+/** A cast quay bollard: domed head, painted white band, base plate and anchor bolts (not a flat-topped cylinder). */
+function castBollard(kit,x,z){
+ kit.box(.5,.04,.5,x,.08,z,0x4c5355,{finish:'metal'});
+ for(const dx of [-.19,.19])for(const dz of [-.19,.19])kit.box(.035,.035,.035,x+dx,.11,z+dz,0x23292b);
+ kit.cyl(.16,.2,.42,x,.24,z,0x3a3f42,{segments:12});
+ kit.cyl(.175,.19,.07,x,.34,z,0xe8e2d2,{segments:12});
+ kit.cyl(.24,.24,.08,x,.47,z,0x3a3f42,{segments:12});
+ kit.sphere(.23,x,.51,z,0x424a4e,{sy:.5});
+}
 function buildNishiGround(kit,solid){
  // The quarter's ground (the coral yards, the lanes and the walk, their gutters) is laid by the ground generator from
  // its plan (ground-plan-quarters.js, step 3 of the ground plan).
@@ -155,7 +165,7 @@ function buildNishiGround(kit,solid){
  // and left 2.6 m of the shore's grass for a quay wall beside the pier (2026-10-19).
  const PIER_GAP=[SHED_WALKWAY.minX,SHED_WALKWAY.maxX];
  for(const [x0,x1] of [[Q.minX-.6,PIER_GAP[0]],[PIER_GAP[1],Q.maxX]])solid({id:'west-quay-edge',x:(x0+x1)/2,z:Q.minZ-.25,w:x1-x0,d:.3,height:.4});
- for(const x of [-33.8]){kit.cyl(.16,.2,.42,x,.24,Q.minZ+.35,0x3a3f42,{segments:10});kit.cyl(.24,.24,.08,x,.47,Q.minZ+.35,0x3a3f42,{segments:10});solid({id:'bollard',x,z:Q.minZ+.35,w:.45,d:.45,height:.5});}
+ for(const x of [-33.8]){castBollard(kit,x,Q.minZ+.35);solid({id:'bollard',x,z:Q.minZ+.35,w:.45,d:.45,height:.5});}
  // The north end opens into the residential street; no bank across the walk.
 
 }
@@ -502,7 +512,7 @@ function buildEastQuay(kit,solid,{group,anchor,inspect,onAction,vending,getMinut
  solid({id:'east-quay-edge',x:(Q.minX+Q.maxX)/2,z:Q.minZ-.25,w:Q.maxX-Q.minX+.4,d:.3,height:.4});
  // The bollard; the tyres hung on the face and the line coiled beside it are the fish market's (fish-market.js QUAY_EDGE).
  {const {x,z}=QUAY_EDGE.bollard;
-  kit.cyl(.16,.2,.42,x,.24,z,0x3a3f42,{segments:10});kit.cyl(.24,.24,.08,x,.47,z,0x3a3f42,{segments:10});
+  castBollard(kit,x,z);
   solid({id:'bollard',x,z,w:.45,d:.45,height:.5});
  }
  // The auction shed: open sides, a painted floor, a steel roof on H-section columns.
@@ -688,6 +698,8 @@ function buildKitahama(kit,solid,ctx){
   serviceDrop(kit,near,kit.point(door[0]+1.5,2.6,p.gate==='north'?p.minZ+3.2:p.maxZ-3.2).toArray());}
  // The residential quarter to the west: flats, park, rubbish point, poles (kitahama-quarter.js).
  buildKitahamaQuarter(kit,solid,ctx,{across});
+ // The walk home: pole line, edge lines, manholes, school-route sign, chalk and the concrete pipes.
+ buildNeighbourhoodLane(kit,solid,{...ctx,across});
 }
 
 /** What the nameplates say when you stop to read one. */

@@ -153,7 +153,14 @@ export const FISH_MARKET_PIECES=Object.freeze([
  {id:'coil',who:'the boats that lie here',why:'The spare mooring line, coiled by the bollard it is made fast to.',where:'Beside the bollard.'},
 ].map(Object.freeze));
 
-const ICE=0xdfeef0,CHIP=[0xf3f8f8,0xcfe3e6],BOX=0x2f6fb8,BOX_LIP=0x3a7cc2,PAPER=0xf4f1e6,STEEL=0xb8c0c2,DARK=new THREE.Color(0x1c2a33),WHITE=new THREE.Color(0xffffff);
+const ICE=0xdfeef0,CHIP=[0xf3f8f8,0xcfe3e6],PAPER=0xf4f1e6,STEEL=0xb8c0c2,DARK=new THREE.Color(0x1c2a33),WHITE=new THREE.Color(0xffffff);
+/**
+ * The co-op's boxes as they actually accumulate: bought in batches over years, sun-faded
+ * at different rates, so a floor of lots is never one uniform blue (island audit,
+ * 11 December 2026: a uniform blue grid). Each lot draws its box from this palette.
+ */
+export const FISH_BOX_COLOURS=Object.freeze([0x2f6fb8,0x3a7cc2,0x2a62a4,0x4a8ac4,0x3574b0,0x5b93c6]);
+const shade=(hex,toward,amount)=>new THREE.Color(hex).lerp(toward,amount).getHex();
 const OCTA=new THREE.OctahedronGeometry(1);
 const TAIL=(()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,-1,0,-.5,-.62,0,0, 0,0,0,-.62,0,0,-1,0,.5],3));g.computeVertexNormals();return g;})();
 const torus=new Map(),ring=(r,t)=>{const k=r+':'+t;if(!torus.has(k))torus.set(k,new THREE.TorusGeometry(r,t,5,14));return torus.get(k);};
@@ -192,16 +199,39 @@ function layFish(kit,id,count,x,y,z,w,d,seed){
  }
 }
 
-/** A hollow co-op box on the floor at (x,z): its base, four walls under a lighter lip, a bed of ice and the lot's fish. */
+/**
+ * A hollow co-op box on the floor at (x,z): its base, four walls under a lighter lip, a
+ * bed of ice and the lot's fish. Moulded as a real fish box is — vertical stiffening
+ * ribs, a strengthening band, handhold slots in the ends, drain holes low on the front,
+ * stacking lugs on the lip — and labelled with the co-op's paper label, so the wall
+ * facing the buyers is not one flat blue slab. Footprint and height unchanged.
+ */
 export function fishBox(kit,lot,{y=F,seed=1}={}){
  const B=FISH_BOX,{x,z}=lot,inW=B.w-2*B.wall,inD=B.d-2*B.wall,wallH=B.h-B.base-B.lip;
- kit.box(B.w,B.base,B.d,x,y+B.base/2,z,BOX);
+ const box=FISH_BOX_COLOURS[Math.abs(seed)%FISH_BOX_COLOURS.length];
+ const lip=shade(box,WHITE,.16),rib=shade(box,DARK,.14),slot=shade(box,DARK,.55);
+ kit.box(B.w,B.base,B.d,x,y+B.base/2,z,box);
+ // The inset plinth the box stands and stacks on.
+ kit.box(B.w-.06,.025,B.d-.06,x,y+.0125,z,rib);
  for(const s of [-1,1]){
-  kit.box(B.w,wallH,B.wall,x,y+B.base+wallH/2,z+s*(B.d-B.wall)/2,BOX);
-  kit.box(B.wall,wallH,inD,x+s*(B.w-B.wall)/2,y+B.base+wallH/2,z,BOX);
-  kit.box(B.w,B.lip,B.wall+.01,x,y+B.h-B.lip/2,z+s*(B.d-B.wall-.01)/2,BOX_LIP);
-  kit.box(B.wall+.01,B.lip,inD-.02,x+s*(B.w-B.wall-.01)/2,y+B.h-B.lip/2,z,BOX_LIP);
+  kit.box(B.w,wallH,B.wall,x,y+B.base+wallH/2,z+s*(B.d-B.wall)/2,box);
+  kit.box(B.wall,wallH,inD,x+s*(B.w-B.wall)/2,y+B.base+wallH/2,z,box);
+  kit.box(B.w,B.lip,B.wall+.01,x,y+B.h-B.lip/2,z+s*(B.d-B.wall-.01)/2,lip);
+  kit.box(B.wall+.01,B.lip,inD-.02,x+s*(B.w-B.wall-.01)/2,y+B.h-B.lip/2,z,lip);
+  // Stiffening ribs down the long walls and the ends, and the band that ties them.
+  for(let i=-1;i<=1;i++)kit.box(.04,wallH-.02,.014,x+i*.19,y+B.base+wallH/2,z+s*(B.d/2+.003),rib);
+  kit.box(B.w-.02,.03,.012,x,y+B.base+wallH*.52,z+s*(B.d/2+.002),lip);
+  // The handhold slot in each end, dark inside.
+  kit.box(.01,.045,.17,x+s*(B.w/2+.004),y+B.h-.075,z,slot);
+  // Stacking lugs on the lip's corners.
+  if(s>0)for(const sx of [-1,1])kit.box(.07,.018,.07,x+sx*(B.w/2-.045),y+B.h+.004,z+s*(B.d/2-.045),lip);
  }
+ // Drain holes low on the front wall, where the meltwater leaves.
+ for(const i of [-.5,.5])kit.box(.028,.028,.008,x+i*.22,y+B.base+.035,z+B.d/2+.004,slot);
+ // The co-op's label on the front wall: paper, its red band, two ruled lines for the lot.
+ kit.box(.21,.085,.006,x-.15,y+B.base+wallH*.55,z+B.d/2+.008,PAPER);
+ kit.box(.21,.02,.007,x-.15,y+B.base+wallH*.55+.032,z+B.d/2+.008,0xb8463a);
+ for(const dy of [-.014])kit.box(.16,.008,.007,x-.15,y+B.base+wallH*.55+dy,z+B.d/2+.008,0x5c6a72);
  const iceTop=y+B.base+B.ice;
  kit.box(inW-.004,B.ice,inD-.004,x,y+B.base+B.ice/2,z,ICE);
  layFish(kit,lot.fish,lot.count,x,iceTop,z,inW-.04,inD-.04,seed);
@@ -303,13 +333,20 @@ function lamps(kit){
 
 /** Polystyrene boxes packed for the buyers: lidded, a paper slip on top for whose they are. */
 function packedBoxes(kit,solid){
- const P=SHED_KIT.packed,h=.25,lid=.03;
- for(const s of P.stacks)for(let k=0;k<s.high;k++){
-  const y=F+k*(h+lid);
-  kit.box(.6,h,.4,P.x,y+h/2,s.z,0xf1efe8);
+ const P=SHED_KIT.packed,h=.25,lid=.03,tints=[0xf1efe8,0xece9df,0xf4f1e9];
+ P.stacks.forEach((s,si)=>{for(let k=0;k<s.high;k++){
+  const y=F+k*(h+lid),body=tints[(si+k)%tints.length];
+  kit.box(.6,h,.4,P.x,y+h/2,s.z,body);
   kit.box(.6,lid,.4,P.x,y+h+lid/2,s.z,0xe6e3da);
-  if(k===s.high-1)kit.box(.12,.004,.08,P.x+.1,y+h+lid+.002,s.z,0xf2df8a);
- }
+  // The lid's groove, the tape cross that seals it, handhold slots and the buyer's label.
+  kit.box(.612,.012,.412,P.x,y+h-.012,s.z,0xd8d3c4);
+  kit.box(.09,.006,.41,P.x,y+h+lid+.002,s.z,0xc9b98a);
+  kit.box(.61,.006,.09,P.x,y+h+lid+.002,s.z,0xc9b98a);
+  for(const sx of [-1,1])kit.box(.008,.04,.15,P.x+sx*.302,y+h-.07,s.z,0xb9b2a0);
+  kit.box(.17,.075,.006,P.x-.13,y+h*.52,s.z+.202,PAPER);
+  kit.box(.17,.018,.007,P.x-.13,y+h*.52+.028,s.z+.202,0x2f6f8a);
+  if(k===s.high-1)kit.box(.12,.004,.08,P.x+.14,y+h+lid+.006,s.z+.08,0xf2df8a);
+ }});
  const zs=P.stacks.map(s=>s.z);
  solid({id:'packed-fish-boxes',x:P.x,z:(Math.min(...zs)+Math.max(...zs))/2,w:.64,d:Math.max(...zs)-Math.min(...zs)+.44,height:.62});
 }
@@ -424,7 +461,26 @@ function quayEdge(kit,solid){
  * Builds it all into the quarter's kit (and the dials and the counter's wares into `group`). Returns the wares, so the
  * quarter can put them out while the counter is open.
  */
+/**
+ * The breaks in the auction floor's painted slab: the worn white corner marks of each
+ * lot's bay, as a market paints them so the buyers know where one lot ends and the
+ * next begins, and the walk line down the landward side the buyers stand behind.
+ * Paint only, a few millimetres proud, in the rulebook's paint white.
+ */
+function floorMarks(kit){
+ const paint=0xf2efe6,y=F+.004;
+ for(const lot of AUCTION_LOTS){
+  const hx=FISH_BOX.w/2+.14,hz=FISH_BOX.d/2+.14,arm=.22;
+  for(const sx of [-1,1])for(const sz of [1]){
+   kit.box(arm,.004,.045,lot.x+sx*(hx-arm/2),y,lot.z+sz*hz,paint);
+   kit.box(.045,.004,arm,lot.x+sx*hx,y,lot.z+sz*(hz-arm/2),paint);
+  }
+ }
+ // The buyers' line along the landward row, worn through where the counter stands.
+ for(const [x0,x1] of [[S.minX+.3,20.9],[23.7,S.maxX-.3]])kit.box(x1-x0,.004,.09,(x0+x1)/2,y,S.maxZ-.18,paint);
+}
 export function buildFishMarket(kit,solid,group){
+ floorMarks(kit);
  AUCTION_LOTS.forEach((lot,i)=>fishBox(kit,lot,{seed:100+i}));
  for(const c of catchColliders())solid(c);
  platformScale(kit,group,solid);

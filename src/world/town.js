@@ -31,6 +31,8 @@ import {buildPark,parkFoliage,preloadPark} from './park.js?snappy=1';
 import {buildIzakaya} from './izakaya.js?snappy=1';
 import {buildStaffBench} from './staff-bench.js';
 import {batchStaticProps} from '../render/static-props.js';
+import {addQuayLamp} from './street-lamps.js';
+import {collectCloth,swayCloth} from './cloth-sway.js';
 import {WORLD_CAST} from '../people/residents.js';
 import {izakayaOpen} from '../people/social.js';
 import {OUTER_PIER,QUAY_SOUTH,groundHeight,activeRoutes} from './layout.js?snappy=1';
@@ -135,6 +137,10 @@ function addWalkablePier(world,options,factory){
   // that keep a line from riding up, painted black.
   for(const {x,z} of [...B.bitts,...CARGO_BERTH.bitts]){
     factory.cylinder(group,.19,.46,[x,OUTER_PIER.height+.23,z],0x262c2e,14);factory.cylinder(group,.27,.08,[x,OUTER_PIER.height+.5,z],0x262c2e,14);
+    // A domed head and the bright band where lines run, not a flat top.
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(.255,14,9),factory.material(null,0x2e3638));
+    dome.position.set(x,OUTER_PIER.height+.53,z);dome.scale.set(1,.46,1);dome.castShadow=options.shadows;dome.receiveShadow=true;dome.userData.staticProp=true;group.add(dome);
+    factory.cylinder(group,.198,.06,[x,OUTER_PIER.height+.36,z],0x8b8f8a,14);
     factory.box(group,[.13,.05,.62],[x,OUTER_PIER.height+.44,z],0x262c2e);colliders.push({x,z,w:.56,d:.64});
   }
   // The ladder in its recess in the face, from the deck's edge to below low water.
@@ -164,13 +170,7 @@ function addWalkablePier(world,options,factory){
    for(let i=0;i<4;i++){const arc=new THREE.Mesh(new THREE.TorusGeometry(.3,.07,8,10,Math.PI/2),factory.material(null,i%2?0xf1ece0:0xd9542e,.8,0));arc.rotation.z=i*Math.PI/2;arc.castShadow=false;arc.userData.staticProp=true;buoy.add(arc);}}
 
   const lamps=[],lampSpots=[];
-  for(const z of B.lamps){
-    factory.cylinder(group,.07,3.1,[0,1.65,z],steel,10);
-    factory.box(group,[.68,.12,.24],[0,3.05,z],steel);
-    const lampMat=factory.material(null,0xd9ad68,.78,0,0xd9ad68,.32),lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,.20),lampMat);lamp.position.set(0,2.88,z);lamp.castShadow=false;lamp.userData.dynamicProp=true;group.add(lamp);lamps.push(lamp);
-    // Its pool on the pier deck and its halo (light-pools.js), with the quay's other lamps.
-    lampSpots.push({head:{x:0,y:2.88,z},ground:{x:0,y:OUTER_PIER.height,z},radius:3,size:1.4});
-  }
+  for(const z of B.lamps)addQuayLamp(group,lamps,lampSpots,{z,y:OUTER_PIER.height,height:3.55,reach:.72,shadows:options.shadows});
   const glow=createLampGlow(group,lampSpots);
 
   anchor(group,[A.fishing[0],1,A.fishing[1]],'Fish from the outer pier',()=>options.onAction?.('fishing'),options.register);
@@ -382,7 +382,8 @@ export function createTown(options){
   // (QUAY_SOUTH): the quay's kerb is cut away across the pier's root (harbour.js), so that last strip is walked on and
   // seen, and the deck covers it rather than leaving the block's top a step below it.
   const deckFrom=OUTER_PIER.z-OUTER_PIER.length/2,deckTo=Math.max(QUAY_SOUTH,OUTER_PIER.z+OUTER_PIER.length/2);
-  const pierSurface=new THREE.Mesh(new THREE.PlaneGeometry(OUTER_PIER.width-.5,deckTo-deckFrom),surfaces.worldMaterial('concrete',GROUND.concrete,2));
+  // The pier deck is quay concrete, in the quay's own finish and colour (ground-build.js), not a footway's.
+  const pierSurface=new THREE.Mesh(new THREE.PlaneGeometry(OUTER_PIER.width-.5,deckTo-deckFrom),groundMaterial('quay'));
   pierSurface.name='pier-concrete-surface';pierSurface.rotation.x=-Math.PI/2; pierSurface.position.set(OUTER_PIER.x,OUTER_PIER.height,(deckFrom+deckTo)/2);pierSurface.receiveShadow=true;world.group.add(pierSurface);
   // Every kit building's window glass and lamps follow the clock, not only the quarters':
   // the town hall, Kitahama and the island homes used to stay dark all night.
@@ -410,6 +411,7 @@ export function createTown(options){
   const setBridgeRain=world.setRain.bind(world);
   world.setRain=value=>{world.wet=!!value;setBridgeRain(value);world.quarterGround?.setRain(value);world.policeStation?.dressing?.setRain(value);if(world.ferry?.ferry)world.ferry.ferry.userData.bridgeRain=!!value;};
   let normalTick=-1;
+  const cloth=collectCloth(world.group);world.cloth=cloth;
   const staticProps=batchStaticProps(world.group);
   world.beats=createLivingProps(world,factory);
   if(sea?.material&&!isOceanMaterial(sea.material)){sea.material.flatShading=false;sea.material.dithering=true;sea.material.needsUpdate=true;}
@@ -429,6 +431,7 @@ export function createTown(options){
   world.update=(dt,time,day,minutes=1002)=>{
     world.updateLife(dt,time,day,minutes);
     world.updateHours(minutes);world.updateDiningStreet?.(day);
+    swayCloth(cloth,time);
     world.quietLife?.update(time);world.tama?.tick(dt,time,minutes);world.eastLawn?.tick?.(time,minutes);world.beachLife?.tick(dt,options.getPlayerPosition?.(),time);world.beachCorner?.tick(dt,options.getPlayerPosition?.());world.portShed?.tick(dt,minutes,{advanceLife:false});world.homeLights?.update(minutes);world.onsen?.tick(time);world.school?.tick(time,minutes,options.getPlayerPosition?.());
     world.docklandsLife?.update(time,minutes);world.shoppingLane?.update(world.weather,minutes);world.blueCoral?.update(minutes);world.kitahamaShop?.update(minutes);world.park?.update(time);
     world.busStation?.update(minutes,day);world.tunnel?.update?.(day);
