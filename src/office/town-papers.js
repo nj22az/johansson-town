@@ -138,7 +138,7 @@ export const TOWN_PAPERS=[
     "type": "Notice",
     "title": "Sakura decorations store",
     "organisation": "Town Services",
-    "text": "The festival lanterns, the New Year pine frames, vases, ribbon and wrapping for the bouquets sold at the door, and the shop’s spare shelf parts. Sakura has supplied the town’s flowers and decorations since Mrs Kinjō retired.",
+    "text": "Thuan keeps the paper cutouts between the festival lanterns, above the ribbon and vases. The shisa with the bell goes in the window for Christmas. The morning after, she swaps it for a daruma and paper rice cakes. Sakura has supplied the town’s flowers and decorations since Mrs Kinjō retired.",
     "source": "notice:Sakura decorations store"
   },
   {

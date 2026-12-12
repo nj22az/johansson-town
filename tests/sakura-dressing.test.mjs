@@ -69,3 +69,48 @@ test('the medicine cabinet clears the wall rather than flickering on its inner f
  assert.ok(bounds.max.x<wallFace-.05,'Medicine packaging must clear the wall');
  assert.ok(bounds.min.z>=MEDICINE_SHELF.minZ&&bounds.max.z<=MEDICINE_SHELF.maxZ,'All facings fit the shortened display');
 });
+
+test('Christmas cutouts trade places with the New Year set on the town date',async()=>{
+ installDOM();
+ const {buildSakuraOfficeRoom}=await import('../src/world/interiors/sakura-office-room.js');
+ const room=new THREE.Group(),decor=createWindowDecorations(room);
+ const office=buildSakuraOfficeRoom({room,reg(){},action(){}});
+ const storage=room.getObjectByName('Sakura seasonal storage');
+ for(const [month,day,theme] of [[11,20,'aki'],[11,21,'winter'],[12,25,'winter'],[12,26,'new-year'],[1,1,'new-year']]){
+  const time=Date.UTC(2026,month-1,day,12)/60000;
+  office.tick(0,time);
+  decor.refresh(new Date(2026,month-1,day));
+  assert.equal(decor.season,theme);
+  const holiday=theme==='winter';
+  assert.equal(storage.userData.stored,holiday?'new-year':'christmas');
+  for(const name of ['santa-shisa','lucky-cat','shortcake','hibiscus-tree']){
+   assert.equal(!!decor.group.getObjectByName('Window '+name),holiday);
+   assert.equal(!!storage.getObjectByName('Stored '+name),!holiday);
+  }
+  decor.tick(1.7);decor.group.updateMatrixWorld(true);
+  decor.group.traverse(o=>{
+   if(o.geometry?.type==='PlaneGeometry'){
+    const box=new THREE.Box3().setFromObject(o);
+    assert.ok(box.min.y>1.9&&box.max.y<2.5&&box.max.z<3.91,'cutout clears heads, transom and glass');
+   }
+  });
+ }
+});
+
+test('the open stockroom door leaves the entire framed harbour print visible from the aisle',async()=>{
+ installDOM();
+ const {buildSakuraInterior}=await import('../src/world/interiors/sakura-interior.js');
+ const room=new THREE.Group(),shop=buildSakuraInterior({room,reg(){},action(){},exit(){}});
+ await shop.ready();
+ room.updateMatrixWorld(true);
+ const print=room.getObjectByName('Welcome home to Minato'),door=room.getObjectByName('sakura-door');
+ const bounds=new THREE.Box3().setFromObject(print);
+ for(const from of [new THREE.Vector3(2.45,1.52,-2.36),new THREE.Vector3(4.1,1.42,-2.08)]){
+  for(const z of [bounds.min.z,bounds.max.z]){
+   const delta=new THREE.Vector3(print.position.x,print.position.y,z).sub(from);
+   const ray=new THREE.Raycaster(from,delta.clone().normalize(),0,delta.length());
+   assert.equal(ray.intersectObject(door).length,0);
+  }
+ }
+ shop.dispose();
+});

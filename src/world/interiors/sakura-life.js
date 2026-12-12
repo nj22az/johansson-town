@@ -1,3 +1,4 @@
+import {illustrate} from './sakura-illustrations.js';
 import {SAKURA_ISLANDS} from './sakura-shell.js';
 import {FRONT_ENDCAPS} from './sakura-layout.js';
 import {refreshSakuraPrint} from './sakura-print.js';
@@ -123,12 +124,7 @@ function buildShopFloor(parent,anchor,action){
  // A little screen-printed ferry scene on the long wall beside the till.
  // Reuse the shop's existing mascot for the hand-lettered aisle cards.
  const ink='#213f4d',paper='#fff1cd',red='#bc4438';
- const card=(w,h,draw)=>{
-  const t=canvasTex(w,h,draw);
-  refreshSakuraPrint(t,draw,'港町さくら商店おかえりなさい毎日のくらしおやつの時間いただきます');
-  return t;
- };
- const sea=card(960,480,(c,w,h)=>{
+ const sea=canvasTex(960,480,(c,w,h)=>{
   const rect=(x,y,a,b,col)=>{c.fillStyle=col;c.fillRect(x,y,a,b);};
   const disc=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();};
   rect(0,0,w,h,paper);rect(14,14,932,452,'#ffc079');disc(730,187,115,'#ffe9ac');
@@ -144,21 +140,26 @@ function buildShopFloor(parent,anchor,action){
   text(c,'おかえりなさい',257,75,54,ink);
   rect(101,371,758,70,paper);text(c,'港町  •  SAKURA SHŌTEN  •  さくら商店',480,407,36,red);
  });
- box(.04,1.05,2.06,4.54,1.56,-2.61,0x855536,'Ferry print frame');
- print(sea,2,1,4.511,1.56,-2.61,-Math.PI/2,'Welcome home to Minato');
- anchor([4.1,1.42,-2.61],'Look at the ferry print',()=>action('inspect','Welcome home','Thuan knows which boat it is by the sound of the engine. When the late one comes in, she can put the kettle on and have a cup ready by the time the crew reach the shop.'));
+ illustrate(sea,'minato',[2,692,1250,560]);
+ // The stockroom door rests open up to z -2.97. Leave room to see
+ // the whole print from the cooler as well as standing in front of it.
+ const centre=-2.08;
+ box(.04,.735,1.43,4.54,1.56,centre,0x855536,'Ferry print frame');
+ print(sea,1.38,.69,4.511,1.56,centre,-Math.PI/2,'Welcome home to Minato');
+ anchor([4.1,1.42,centre],'Look at the ferry print',()=>action('inspect','Welcome home','Thuan knows which boat it is by the sound of the engine. When the late one comes in, she can put the kettle on and have a cup ready by the time the crew reach the shop.'));
  for(const [id,title,sub,colour] of [
   ['east','毎日のくらし','DAILY ESSENTIALS','#267d8d'],
   ['middle','おやつの時間','SNACK TIME',red],
   ['west','いただきます','PANTRY','#a4472a']]){
   const R=SAKURA_ISLANDS[id],z=R.z+R.d/2;
   if([SAKURA_ISLANDS.endcap,...FRONT_ENDCAPS].some(E=>Math.abs(R.x-E.x)<E.w/2+.1&&Math.abs(z-E.z)<E.d/2+.25))continue;
-  const art=card(400,464,(c,w,h)=>{
+  const art=canvasTex(400,464,(c,w,h)=>{
    c.fillStyle=paper;c.fillRect(0,0,w,h);c.fillStyle=colour;c.fillRect(10,10,w-20,h-20);
    for(let i=0;i<20;i++){c.fillStyle='#ffda89';c.beginPath();c.arc(38+((i*71)%323),110+((i*97)%245),6,0,2*Math.PI);c.fill();}
    text(c,title,200,58,43,paper);drawJagabo(c,200,224,1.21);
    text(c,sub,200,403,30,paper);
   });
+  if(id==='east')illustrate(art,'minato',[2,2,620,681]);
   const w=Math.min(.64,R.w-.15);
   print(art,w,w*1.16,R.x,.632,z+.012,0,'Jaga-bo aisle print');
   for(const s of [-1,1])box(.095,.031,.006,R.x+s*(w/2-.055),.63+w*.58,z+.018,0xf5dfaa,'Paper tape').rotation.z=s*.28;

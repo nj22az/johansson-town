@@ -1,3 +1,4 @@
+import {illustrate} from './sakura-illustrations.js';
 import {buildCounterCards} from './sakura-counter-cards.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import * as THREE from '../../../vendor/three.module.js';
@@ -81,11 +82,12 @@ function buildCheer(room){
   const tex=sign(256,256,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);ctx.fillStyle=hex;ctx.beginPath();ctx.arc(w/2,h/2,w/2-4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(w/2,h/2,w/2-22,0,Math.PI*2);ctx.fill();
    const fit=(s,size,room)=>{ctx.font=`bold ${size}px ${MARU}`;while(size>14&&ctx.measureText(s).width>room){size-=1;ctx.font=`bold ${size}px ${MARU}`;}return size;};
    signText(ctx,jp,w/2,h*.45,fit(jp,54,w-80),hex);signText(ctx,en,w/2,h*.68,fit(en,30,w-110),'#3b3f55');});
+  illustrate(tex,'minato',[632,2,620,681]);
   // Hung high enough to clear a grown-up's eye line: at 2.05 m they sat in your face.
   // Back to back, facing up and down the aisle: crossed cards cut through each other's
   // lettering, and a double-sided one reads backwards from behind.
-  for(const [yaw,dz] of [[0,.004],[Math.PI,-.004]])card(room,tex,.36,.36,x,2.27,z+dz,yaw,'Sakura hanging POP',THREE.FrontSide).material.alphaTest=.5;
-  add(room,new THREE.CylinderGeometry(.003,.003,.5,4),string,x,2.7,z,'Sakura POP thread');
+  for(const [yaw,dz] of [[0,.004],[Math.PI,-.004]])card(room,tex,.36,.396,x,2.27,z+dz,yaw,'Sakura hanging POP',THREE.FrontSide).material.alphaTest=.5;
+  add(room,new THREE.CylinderGeometry(.003,.003,.482,4),string,x,2.709,z,'Sakura POP thread');
  }
  // Welcome mat inside the door, and paw-print stickers from the door to the till.
  const matTex=sign(512,256,(ctx,w,h)=>{ctx.fillStyle='#12685e';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff';ctx.lineWidth=12;ctx.strokeRect(14,14,w-28,h-28);signText(ctx,"いらっしゃいませ",w/2,h*.43,52,'#ffffff');signText(ctx,'SAKURA SHOP',w/2,h*.75,30,'#ffe28a');});

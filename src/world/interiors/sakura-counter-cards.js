@@ -1,7 +1,8 @@
+import {illustrate} from './sakura-illustrations.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
 import {SAKURA_COUNTER} from './sakura-shell.js';
-import {SAKURA_FONT,refreshSakuraPrint} from './sakura-print.js';
+import {SAKURA_FONT} from './sakura-print.js';
 
 // Screen-printed cards clipped to the veneer bays below the till, hot case
 // and oden pot. One strip of artwork shared by all three.
@@ -53,13 +54,13 @@ function paint(ctx){
  });
 }
 export function buildCounterCards(room){
- const c=document.createElement('canvas');c.width=1152;c.height=448;paint(c.getContext('2d'));
+ const c=document.createElement('canvas');c.width=1152;c.height=768;const ctx=c.getContext('2d');ctx.save();ctx.scale(1,c.height/448);paint(ctx);ctx.restore();
  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
- refreshSakuraPrint(map,paint,'船のきっぷ肉まんおでん');
+ illustrate(map,'counter',[0,0,1536,1024]);
  const {x0,z0,z1,bay,top}=SAKURA_COUNTER,width=(z1-z0)/Math.round((z1-z0)/bay);
  const panels=cards.map(([slot],i)=>{
-  const g=new THREE.PlaneGeometry(.39,.455),uv=g.attributes.uv;
-  for(let j=0;j<uv.count;j++)uv.setX(j,(i+uv.getX(j))/3);
+  const g=new THREE.PlaneGeometry(.25,.50),uv=g.attributes.uv;
+  for(let j=0;j<uv.count;j++)uv.setX(j,(i+.006+.988*uv.getX(j))/3);
   return g.rotateY(-Math.PI/2).translate(x0-.018,(top+.06)/2,z0+width*(slot+.5));
  });
  const m=new THREE.Mesh(mergeGeometries(panels),new THREE.MeshBasicMaterial({map,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3}));

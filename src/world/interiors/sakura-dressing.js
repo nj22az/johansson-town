@@ -1,3 +1,4 @@
+import {illustrate} from './sakura-illustrations.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
 import {getPosterMaterial,POSTER_SPECS} from './store-advertising.js';
@@ -14,7 +15,7 @@ import {getPosterMaterial,POSTER_SPECS} from './store-advertising.js';
  *  - Paper decorations hanging in the front windows, changed with the season by the real
  *    calendar: sakura in April, carp streamers in May, teru-teru bōzu in the rains,
  *    tanabata strips and wind chimes in summer, moon-viewing rabbits in September, maple
- *    and persimmons in autumn, stars and snowflakes in December, and New Year in January.
+ *    and persimmons in autumn, Christmas cutouts from 21 November through 25 December, and New Year in January.
  */
 const GOTHIC='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif';
 const SERIF='"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';
@@ -229,7 +230,7 @@ export function hangWallPosters(room,{anchor,action}){
 /** Which decorations hang in which month. */
 export function seasonFor(date=new Date()){
  const m=date.getMonth()+1,d=date.getDate();
- if(m===1)return {id:'new-year',title:'New Year',shapes:['kagami','ume','daruma']};
+ if(m===1||(m===12&&d>=26))return {id:'new-year',title:'New Year',shapes:['kagami','ume','daruma']};
  if(m===2)return {id:'ume',title:'Plum blossom',shapes:['ume','oni','ume']};
  if(m===3)return {id:'hina',title:'Hinamatsuri',shapes:['hina','momo','sakura']};
  if(m===4)return {id:'sakura',title:'Cherry blossom',shapes:['sakura','sakura','chick']};
@@ -239,8 +240,7 @@ export function seasonFor(date=new Date()){
  if(m===8)return {id:'summer',title:'Summer',shapes:['furin','himawari','hanabi']};
  if(m===9)return {id:'tsukimi',title:'Moon viewing',shapes:['moon','usagi','dango']};
  if(m===10||(m===11&&d<=20))return {id:'aki',title:'Autumn',shapes:['momiji','kaki','momiji']};
- if(m===11)return {id:'aki',title:'Autumn',shapes:['momiji','kaki','donguri']};
- return {id:'winter',title:'Winter holidays',shapes:['star','snow','tree']};
+ return {id:'winter',title:'Christmas at Sakura',shapes:CHRISTMAS};
 }
 
 /** Each paper shape, drawn in its cell. Symmetric where possible, as it is seen from both sides. */
@@ -281,7 +281,51 @@ function flower(c,s,petals,fill,edge,centre,round=false){
 }
 
 /** The front glazing, and the three bays either side of the door the strings hang across. */
-const WINDOW=Object.freeze({z:3.8,top:2.86,bays:Object.freeze([[-6.5,-4.5],[-4.3,-1.2],[1.2,3.2]])});
+// The transom starts at 2.50 m. Centre three cutouts between each
+// pair of mullions, leaving a clear view of every face from the street.
+const pane=(6.86-.95)/4;
+const WINDOW=Object.freeze({z:3.77,top:2.54,bays:Object.freeze(
+ [-4,-3,-2,-1,0,1].map(i=>{
+  const x=(i<0?-.95:.95)+i*pane;
+  return [x+.095,x+pane-.095];
+ })
+)});
+
+const CHRISTMAS=Object.freeze(['santa-shisa','shortcake','hibiscus-tree','lucky-cat']);
+export function paperCutout(id){
+ const i=CHRISTMAS.indexOf(id),size=i<0?192:256;
+ const fallback=i<0?id:['star','snow','tree','star'][i];
+ const texture=canvasTexture(size,size,(ctx,w)=>SHAPES[fallback](ctx,w));
+ if(i>=0)illustrate(texture,'christmas',[(i%2)*627,Math.floor(i/2)*627,627,627]);
+ return texture;
+}
+
+// Off-season paper sets hang on the same rail as the festival lanterns.
+// As Christmas moves downstairs Thuan takes out the New Year set to air.
+export function storeCutouts(room,door){
+ const group=new THREE.Group();group.name='Sakura seasonal storage';room.add(group);
+ const x=door.at-1.58,z=(door.from+door.to)/2;
+ const string=new THREE.MeshStandardMaterial({color:0xb2824a});
+ const cuts=CHRISTMAS.map((_,i)=>{
+  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.071,4),string);
+  cord.position.set(x,2.1705,z+(i-1.5)*.46);group.add(cord);
+  const piece=new THREE.Mesh(new THREE.PlaneGeometry(.19,.19),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,alphaTest:.45}));
+  piece.rotation.y=Math.PI/2;piece.position.set(x,2.04,cord.position.z);group.add(piece);
+  return piece;
+ });
+ return date=>{
+  const preparing=seasonFor(date).id==='winter';
+  const stored=preparing?'new-year':'christmas';
+  if(group.userData.stored===stored)return;
+  group.userData.stored=stored;
+  const shapes=preparing?['ume','kagami','daruma','ume']:CHRISTMAS;
+  cuts.forEach((piece,i)=>{
+   piece.name='Stored '+shapes[i];
+   piece.material.map?.dispose();
+   piece.material.map=paperCutout(shapes[i]);piece.material.needsUpdate=true;
+  });
+ };
+}
 
 export function createWindowDecorations(room){
  const group=new THREE.Group();group.name='Sakura window decorations';group.userData.sharedAsset=true;room.add(group);
@@ -289,8 +333,8 @@ export function createWindowDecorations(room){
  function build(season){
   for(const child of [...group.children]){child.traverse(o=>{o.geometry?.dispose?.();if(o.material?.map)o.material.map.dispose();o.material?.dispose?.();});group.remove(child);}
   pendants=[];
-  const cell=192,textures=new Map();
-  for(const id of new Set(season.shapes))textures.set(id,canvasTexture(cell,cell,(ctx,w)=>{SHAPES[id]?.(ctx,w);}));
+  const textures=new Map();
+  for(const id of new Set(season.shapes))textures.set(id,paperCutout(id));
   const string=new THREE.MeshStandardMaterial({color:0xd9c79a,roughness:.9});
   let n=0;
   for(const [x0,x1] of WINDOW.bays){
@@ -299,10 +343,11 @@ export function createWindowDecorations(room){
    for(let k=0;k<count;k++){
     const id=season.shapes[(k+n)%season.shapes.length],x=x0+(k+.5)*(x1-x0)/count;
     // Strings of different lengths, the way somebody on a step-stool actually hangs them.
-    const drop=.12+((k*7+n*3)%5)*.07,size=id==='koi'||id==='tanzaku'?.3:.22;
+    const drop=.18+((k*7+n*3)%5)*.026,size=season.id==='winter' ? .29 : (id==='koi'||id==='tanzaku' ? .3 : .22);
     const pivot=new THREE.Group();pivot.position.set(x,WINDOW.top,WINDOW.z);group.add(pivot);
-    const thread=new THREE.Mesh(new THREE.CylinderGeometry(.002,.002,drop,4),string);thread.position.y=-drop/2;pivot.add(thread);
+    const thread=new THREE.Mesh(new THREE.CylinderGeometry(.002,.002,drop+.022,4),string);thread.position.y=-(drop+.022)/2;pivot.add(thread);
     const paper=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshStandardMaterial({map:textures.get(id),transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.8}));
+    paper.name='Window '+id;
     paper.position.y=-drop-size/2;pivot.add(paper);
     pendants.push({pivot,phase:k*1.3+n*.7});
    }

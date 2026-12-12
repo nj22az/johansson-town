@@ -333,6 +333,11 @@ function buildDoors(){
  // The jambs stop under the head.
  for(const x of [3.25,4.39])span(x-.05,x+.05,0,2.18,P-.06,P+.08,C.woodDark);span(3.2,4.44,2.18,2.26,P-.06,P+.08,C.woodDark);
  span(4.4,4.44,0,2.12,P+.08,P+1.02,0xe9e1cf);
+ // A scuff plate where the trolley noses the door, a brushed push
+ // plate at hand height, and two hinge knuckles against the jamb.
+ span(4.392,4.4,.035,.275,P+.11,P+.99,C.steel);
+ span(4.392,4.4,.85,1.28,P+.78,P+.93,C.steel);
+ for(const y of [.29,1.68])span(4.387,4.4,y,y+.155,P+.067,P+.096,C.steel);
  // The office doorway: jambs, head and a casing on the shop side. Its door swings
  // (sakura-life.js buildOfficeDoor). The restroom's door is hung in sakura-restroom.js (RESTROOM_DOOR).
  for(const x of [5.12,6.30])span(x-.04,x+.04,0,2.2,-1.25,-1.09,C.woodDark);

@@ -1,3 +1,4 @@
+import {paintSheet} from './sakura-illustrations.js';
 import {SAKURA_FONT,refreshSakuraPrint} from './sakura-print.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import * as THREE from '../../../vendor/three.module.js';
@@ -30,6 +31,13 @@ const CELLS={
 };
 function sheet(){
  const c=document.createElement('canvas');c.width=SHEET.w;c.height=SHEET.h;
+ let artwork;
+ const posters=(ctx,image)=>{
+  artwork=image;
+  ['posterIce','posterParcel','posterLottery','posterSummer'].forEach((cell,i)=>{
+   ctx.drawImage(image,(i%2)*512+3,Math.floor(i/2)*768+3,506,762,...CELLS[cell]);
+  });
+ };
  const draw=ctx=>{
  const at=(name,draw)=>{const [x,y,w,h]=CELLS[name];ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();draw(ctx,w,h);ctx.restore();};
  const text=(s,x,y,size,colour,weight=900)=>{ctx.fillStyle=colour;ctx.font=`${weight} ${size}px ${MARU}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y,1000);};
@@ -82,9 +90,12 @@ function sheet(){
  at('atmFace',(c,w,h)=>{c.fillStyle='#d8dde2';c.fillRect(0,0,w,h);c.fillStyle='#3a3f44';c.fillRect(40,40,176,14);c.fillStyle='#6a7076';c.fillRect(40,170,176,30);text('CARD',w/2,26,20,'#3a3f44',800);text('CASH',w/2,150,20,'#3a3f44',800);});
  at('keypad',(c,w,h)=>{c.fillStyle='#b9c0c6';c.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let k=0;k<3;k++){c.fillStyle=r===3&&k===2?'#3a9a4a':r===3&&k===0?'#d9433a':'#f4f6f8';c.fillRect(24+k*72,20+r*58,60,46);}text('1  2  3',w/2,43,26,'#3a3f44',800);});
  at('film',(c,w,h)=>{c.fillStyle='#f2b705';c.fillRect(0,0,w,h);c.fillStyle='#d7263d';c.fillRect(0,0,w,78);text("写真プリント",w/2,40,34,'#ffffff');text('PHOTO PRINTS',w/2,118,26,'#3b2a1a',800);c.fillStyle='#3b2a1a';c.fillRect(48,160,160,22);text('Film in here',w/2,215,20,'#3b2a1a',700);text('Prints in 3 days',w/2,250,20,'#3b2a1a',700);text('24 shots ¥680',w/2,300,26,'#c8102e',900);});
+  // A late font refresh repaints the text and restores the illustrated cells.
+  if(artwork)posters(ctx,artwork);
  };
  draw(c.getContext('2d'));
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+ paintSheet(t,'window',posters);
  refreshSakuraPrint(t,draw,'カップ麺・食品お菓子日用品今月のイチ押し！宝くじ配達宅配便お月見写真プリントABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789¥');return t;
 }
 /** A plane carrying one cell of the sheet. */
@@ -113,12 +124,11 @@ export function buildSakuraCorners(room,{anchor,action}={}){
  // The end caps' header boards (sakura-shell.js buildFrontEndcaps), lettered.
  for(const [E,cell] of [[FRONT_ENDCAPS[0],'endRamen'],[FRONT_ENDCAPS[1],'endCrisps']])prints.push(place(printed(cell,E.w-.16,.24),E.x,1.34,E.z-E.d/2+.095,0));
  {const E=SAKURA_ISLANDS.endcap;prints.push(place(printed('endCurry',E.w-.16,.26),E.x,1.36,E.z+E.d/2-.095,Math.PI));}
- // Window posters, taped inside the glass and facing the shop, clear of the magazine rack.
- const glass=3.86;
- for(const [cell,x,y] of [['posterLottery',-1.75,1.62],['posterIce',1.45,1.6],['posterParcel',2.45,1.62],['posterSummer',-6.25,1.66]]){
-  prints.push(place(printed(cell,.5,.7),x,y,glass,Math.PI));
-  // A plain back, which is what the street sees of a poster taped up inside.
-  box(.5,.7,.004,x,y,glass+.004,0xf4f1ea);
+ // Print each side with its own winding so neither reads backwards.
+ // Clear the vertical posts and leave the space above for the paper garlands.
+ for(const [cell,x] of [['posterLottery',-1.75],['posterIce',1.45],['posterParcel',2.99],['posterSummer',-6.25]]){
+  prints.push(place(printed(cell,.47,.70),x,1.54,3.86,Math.PI));
+  prints.push(place(printed(cell,.47,.70),x,1.54,3.868,0));
  }
  // The cash machine: a steel body with a hooded screen, the card slot, keypad and cash
  // drawer below it, under a lit header. Face to the shop (+z).

@@ -1,3 +1,5 @@
+import {storeCutouts} from './sakura-dressing.js';
+import {townCalendarAt} from '../../town-clock.js';
 import {floorFinish} from './sakura-floor-finish.js';
 import {fitStaffStore} from './sakura-stores.js';
 import * as THREE from '../../../vendor/three.module.js';
@@ -165,7 +167,11 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  wallX(B.door.at,back,front,[{...B.door,head:2.1},D.office,D.restRoom],PLASTER,'Office wall');
  wallZ(A.minZ,-hw,A.door.at+T/2,PLASTER,'Store wall');wallZ(R.minZ,R.minX,R.maxX,PLASTER,'Rest room wall');wallZ(OF.minZ,OF.minX,hw,PLASTER,'Office back wall');
  for(const store of U.stores)fitStaffStore(store,{box,cyl,mat,collider,sign});
- anchor([A.door.at+.3,1.1,(A.door.from+A.door.to)/2],'Look in the decorations store',()=>action('read','Sakura decorations store','The festival lanterns, the New Year pine frames, vases, ribbon and wrapping for the bouquets sold at the door, and the shop’s spare shelf parts. Sakura has supplied the town’s flowers and decorations since Mrs Kinjō retired.'));
+ const hangStored=canPaint()?storeCutouts(room,A.door):null;
+ let storageDay=null;
+ anchor([A.door.at+.3,1.1,(A.door.from+A.door.to)/2],'Look in the decorations store',()=>action('read','Sakura decorations store',
+  'Thuan keeps the paper cutouts between the festival lanterns, above the ribbon and vases. The shisa with the bell goes in the window for Christmas. The morning after, she swaps it for a daruma and paper rice cakes. Sakura has supplied the town’s flowers and decorations since Mrs Kinjō retired.'));
+
  anchor([B.door.at-.3,1.1,(B.door.from+B.door.to)/2],'Look in the archive',()=>action('read','Sakura archive','Seven years of account books and supplier slips, which the shop must keep, and paper supplies by the case: till rolls, carrier bags, price labels.'));
 
  // ---- the hall at the stair head
@@ -413,6 +419,8 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  // as a room of its own it keeps that light, not the town's evening blue.
  const tubes=new THREE.HemisphereLight(0xfff1ce,0xd8d2c4,1.7);tubes.name='Sakura office tube light';room.add(tubes);
  function tick(dt,minutes){
+  const day=Math.floor(minutes/1440);
+  if(day!==storageDay){storageDay=day;hangStored?.(townCalendarAt(minutes).date);}
   hands[0].rotation.z=-Math.PI*2*(minutes%720)/720;
   hands[1].rotation.z=-Math.PI*2*(minutes%60)/60;
   rotor.rotation.z=(rotor.rotation.z+dt*9)%(2*Math.PI);
