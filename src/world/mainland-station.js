@@ -286,6 +286,8 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   for(const s of [-1,1]){
    box('bronze',[s*3.71,4.507,32.48],[.145,.24,14.05]);
    for(const z of [28.85,32.22,35.65]){
+    // Two short hangers bridge the sloped cedar ceiling to each level luminaire.
+    for(const dz of [-.68,.68])box('rib',[s*1.53,5.735,z+dz],[.072,.162,.09]);
     box('beam',[s*1.53,5.58,z],[.32,.19,1.94]);
     box('paper',[s*1.53,5.464,z],[.231,.043,1.72]);
    }
@@ -301,7 +303,6 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    box('rib',[e*3.14,4.66,z],[1.36,.18,.2],[0,0,-e*.67]);
   }
   box('steel',[0,4.75,z],[5.48,.125,.18]);
-  box('paper',[0,4.655,z],[2.6,.06,.12]);
  }
  box('rib',[0,4.12,26.86],[5.9,.13,.27]);
  for(const x of [-1.74,1.74])box('steel',[x,4.26,26.78],[.07,.26,.115]);
