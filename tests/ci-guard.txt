@@ -264,3 +264,7 @@ play-errands.test.mjs
 play-progress.test.mjs
 play-juice.test.mjs
 play-index.test.mjs
+
+last-lantern.test.mjs
+kitano-pier-life.test.mjs
+kitano-painted-look.test.mjs

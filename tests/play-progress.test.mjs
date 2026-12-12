@@ -81,7 +81,10 @@ test('keepsakes come from stats, once each, with their gift',()=>{
  let earned=[];
  for(let i=0;i<10;i++)earned.push(...recordStat(p,'errands',1,day).newAchievements.map(a=>a.id));
  assert.deepEqual(earned,['first-errand','errands-10']);
- assert.deepEqual(recordStat(p,'walkedMetres',20000,day).newAchievements.map(a=>a.id),['walk-5k','walk-20k']);
+ assert.deepEqual(recordStat(p,'walkedMetres',20000,day).newAchievements,[],'walking no longer earns keepsakes');
+ assert.ok(!achievementList(p).some(a=>a.id==='walk-5k'));
+ const saved=normalizeProgress({...p,achievements:{...p.achievements,'walk-5k':day}});
+ assert.ok(achievementList(saved).some(a=>a.id==='walk-5k'&&a.earned),'keep earned legacy keepsakes');
  assert.deepEqual(recordStat(p,'quartersComplete',5,day).newAchievements.map(a=>a.id),['quarter-stamped','quarters-all']);
  // Level 10 is itself a keepsake: a big award earns it in the same call.
  const r=award(p,{points:LEVEL_POINTS[10]-p.points,dayKey:day});
@@ -98,7 +101,7 @@ test('the streak carries over consecutive days, ignores repeat visits and restar
  assert.equal(visitDay(p,'2026-12-31').streak,2);
  const third=visitDay(p,'2027-01-01');
  assert.equal(third.streak,3,'across the new year');
- assert.ok(third.newAchievements.some(a=>a.id==='streak-3'));
+ assert.ok(!third.newAchievements.some(a=>a.id==='streak-3'),'legacy streaks no longer award progress');
  assert.equal(visitDay(p,'2027-01-04').streak,1,'a gap of two days starts again');
  assert.equal(p.streak.best,3);assert.equal(p.streak.days,4);
  assert.deepEqual(pick(visitDay(p,'2026-11-01')),{streak:1,firstVisitToday:false},'a clock set back changes nothing');
@@ -178,9 +181,9 @@ test('formatDistance rounds so the chip does not flicker',()=>{
 });
 
 test('the play HUD builds, shows the objective and progress, queues rewards and opens the journal',()=>{
- const doc=fakeDocument(),clock=fakeClock(),accepted=[],journal=[],setAside=[];
+ const doc=fakeDocument(),clock=fakeClock(),accepted=[],journal=[];
  const hud=createPlayHud({doc,schedule:clock.schedule,cancel:clock.cancel,reducedMotion:false,
-  onAcceptErrand:id=>accepted.push(id),onSetAsideErrand:id=>setAside.push(id),onJournal:o=>journal.push(o)});
+  onAcceptErrand:id=>accepted.push(id),onJournal:o=>journal.push(o)});
  const host=doc.body.children[0];
  assert.equal(host.id,'playHud');
 
@@ -197,7 +200,6 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  const badge=host.find(e=>e.id==='playBadge');
  assert.equal(badge.textContent,'Journal');
  assert.equal(badge.getAttribute('aria-label'),'Open the island journal');
- assert.match(byClass(host,'play-journal-level')[0].textContent,/Level 2 · Friendly Stranger/);
 
  // Rewards: a toast, a keepsake card, then the level-up card after it.
  const result=award(newProgress(),{points:LEVEL_POINTS[3]});
@@ -226,17 +228,7 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  ]);
  assert.equal(drawn,1,'only collected stamps are drawn, and a broken face is survived');
  assert.match(host.find(e=>e.id==='playPage-stamps').textContent,/2 of 3 stamps collected.*Harbour · 1\/2.*Kitahama · 1\/1/);
- const errands=[{id:'e1',title:'Bento for the Harbour Office',from:'Sakura',to:'Harbour Office',points:20,brisk:true},
-  {id:'e3',title:'Soap for the onsen',detail:'Carrying to the onsen',points:15,brisk:true,briskLabel:'brisk bonus: 42s left',state:'active'},
-  {id:'e2',title:'Letters',state:'done'}];
- hud.setErrands(errands);
- assert.match(host.find(e=>e.id==='playPage-errands').textContent,/brisk bonus: 42s left/,'the active errand says how long the brisk bonus has');
- const aside=host.find(e=>e.classList.contains('play-set-aside'));
- assert.equal(aside.tagName,'BUTTON');assert.match(aside.getAttribute('aria-label'),/Set aside: Soap/);
- hud.setErrands(errands.map(e=>e.id==='e3'?{...e,detail:'Carrying to the bathhouse',briskLabel:'brisk bonus: 41s left'}:e));
- assert.match(host.find(e=>e.id==='playPage-errands').textContent,/Carrying to the bathhouse.*41s left/);
- assert.equal(host.find(e=>e.classList.contains('play-set-aside')),aside);
- aside.click();assert.deepEqual(setAside,['e3'],'an active errand can be set aside from the journal');
+ hud.setErrands([{id:'e1',title:'Bento for the Harbour Office',from:'Sakura',to:'Harbour Office',points:20,brisk:true},{id:'e2',title:'Letters',state:'done'}]);
  hud.setAchievements(achievementList(p));
 
  doc.key('KeyJ');
@@ -260,20 +252,12 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  assert.equal((doc.listeners.keydown||[]).length,0);
 });
 
-test('walking, a welcome, stamps and a level change stay in the journal',async()=>{
- const {createPlay,restorePlay}=await import('../src/play/index.js');
- const {STAMPS}=await import('../src/play/stamps.js');
- const doc=fakeDocument(),state=restorePlay(),lines=[];
- const play=createPlay({doc,state,say:line=>lines.push(line)});
- try{
-  for(const s of STAMPS.slice(0,6))play.update(.5,{x:s.x,z:s.z,yaw:0,minutes:600});
-  assert.ok(state.progress.level>1);
-  assert.ok(Object.keys(state.progress.achievements).length);
-  assert.deepEqual(lines,[]);
-  for(const id of ['playCards','playToasts'])assert.equal(doc.body.find(e=>e.id===id).children.length,0);
-  assert.equal(doc.body.find(e=>e.id==='playObjective').hidden,true);
-  play.openJournal();
-  assert.ok(play.journalOpen);
-  assert.match(byClass(doc.body,'play-journal-level')[0].textContent,new RegExp('Level '+state.progress.level+' '));
- }finally{play.dispose();}
+test('journal-only UI never adds a level pill, objective arrow or reward cards to the view',()=>{
+ const doc=fakeDocument();
+ const hud=createPlayHud({doc,minimal:true});
+ for(const id of ['playObjective','playBadge','playCards','playToasts'])assert.equal(hud.element.find(e=>e.id===id),undefined);
+ hud.openJournal();
+ assert.equal(hud.element.find(e=>e.id==='playJournalBackdrop').hidden,false);
+ hud.closeJournal();
+ hud.destroy();
 });

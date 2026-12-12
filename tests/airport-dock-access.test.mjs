@@ -65,6 +65,10 @@ test('both ferry landings have real, unobstructed walking routes to their passen
   const plaza=airportWorld(-4,30);
   for(const trail of TROPIC_TRAILS){const route=trail.map(p=>airportWorld(...p));walk(route,'Kitano-jima trail',true);walk([...route].reverse(),'Kitano-jima trail back',true);}
   walk([AIRPORT_COUNTER,plaza,airportWorld(...TROPIC_TRAILS[0][0])],'Check-in to the trail',true);
+  walk([AIRPORT_LANDING,airportWorld(-47,31.5),airportWorld(-45,33.3)],'Landing to welcome board',true);
+  walk([airportWorld(-6,44),airportWorld(-7.7,45.4)],'Trail to fork sign',true);
+  assert.equal(blocked(...airportWorld(54,70.85)),true,'The lookout guard stops a walk off the deck');
+  assert.equal(blocked(...airportWorld(56.95,68.6)),false,'The east opening connects to Turtle Cove');
   // All public slab levels, their intersections, the beach, the hillside and the lookout deck.
   for(const [u,v] of [[-40,37],[-40,22],[-54.5,32],[-10,18.7],[-40,20.1],[-40,20.9],[0,30],[30,25],[-13,76],[30,56],[54,68],[88,64],[-30,60],[60,95]]){
    const p=airportWorld(u,v),y=groundHeight(...p);ray.set(new THREE.Vector3(p[0],y+.24,p[1]),new THREE.Vector3(0,-1,0));

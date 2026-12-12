@@ -59,6 +59,7 @@ test('every outdoor public seat has physical support and a clear standing point'
   'Sit on neighbourhood bench','Sit on the staff bench','Sit on the bench by the station','nakamura-dessert-bench',
   'airport-gate-a0','airport-gate-a1','airport-gate-a2','airport-gate-a3',
   'kitano-lookout','kitano-coral-bay-0','kitano-coral-bay-1','kitano-turtle-cove',
+  ...Array.from({length:4},(_,i)=>'last-lantern-stool-'+i),
   'Sit under the harbour cherry','Sit beside the garden pond','Sit under the gajumaru',
   // The drinks corner on the old post-office lot (okinawa/lots.js POST_OFFICE): its bench beside the machines.
   'drinks-corner-bench',
@@ -71,14 +72,14 @@ test('every outdoor public seat has physical support and a clear standing point'
  ];
  assert.deepEqual(seats.map(t=>t.object.userData.seat.id||t.label).sort(),expected.sort(),'Every retained public bench, bath seat and airport gate offers its seat');
  // Kissa Higa's chair is a streamed Meshy model (kissa-higa-props.js): its seat height is measured on the model itself in
- // tests/kissa-higa.test.mjs.
- validateSeats(world.group,seats,world.colliders,{streamed:new Set(['Soak your feet in the footbath','Cool off on the bench','Sit at the table in Kissa Higa'])});
+ // tests/kissa-higa.test.mjs. The Last Lantern GLB is streamed as well; check its standing points here.
+ validateSeats(world.group,seats,world.colliders,{streamed:new Set(['Soak your feet in the footbath','Cool off on the bench','Sit at the table in Kissa Higa','Sit on a bar stool'])});
  // Every public bench seats two side by side (the owner, 21 October 2026), or more by its length; where its front edge is
  // goes with it (seatFront). Higa Liquor's bench is two places already (YUNTAKU: Tetsuo's and this), the footbath's rim,
  // the beach chairs and Umi-no-yu's bench are single seats.
  // The ferry's are one place each: a seat in the saloon's rows, a cushion in the carpet room (FERRY_PASSENGER_SEATS).
  const single=new Set(['beach-chair-0','beach-chair-1','Soak your feet in the footbath','Cool off on the bench','higa-yuntaku-bench','Sit on the staff bench','kissa-chair-0','Sit by the bow windows','Take the window seat','Sit on a cushion']);
- for(const t of seats){const s=t.object.userData.seat,key=s.id||t.label;if(single.has(key))continue;
+ for(const t of seats){const s=t.object.userData.seat,key=s.id||t.label;if(single.has(key)||key.startsWith('last-lantern-stool-'))continue;
   assert.ok(s.slots?.length>=2,key+' seats two side by side');assert.ok(s.front>0&&s.front<.35,key+' says where its front edge is');}
  assert.equal(PARK_BENCH.yaw,Math.PI/2,'Harbour bench faces away from its east backrest');
  assert.equal(PARK_BENCH.surfaceY,.02+HARBOUR_BENCH_DIMENSIONS.seatHeight,'The measured bench stands on the level park ground');

@@ -89,7 +89,7 @@ import {travelProgress} from './progression/travel.js';
 import {createPlay,restorePlay} from './play/index.js';
 import {recordMoment} from './progression/diary.js';
 import {openWant,wantPool,heartLine,withArticle} from './people/friendship.js';
-import {ensureDailyQuests,form3NudgeAllowed,hasDailyQuest,isDailyDone,markDailyDone,FORM3_NUDGE,QUAY_NUDGE,RADIO_821} from './progression/soft-quests.js';
+import {RADIO_821} from './progression/soft-quests.js';
 import {buildIzakayaRoom,preloadIzakaya,izakayaReady} from './world/izakaya.js?snappy=1';
 import {attachYouTube} from './world/izakaya-tv-youtube.js';
 import {createIzakayaGuests} from './people/izakaya-guests.js';
@@ -153,7 +153,8 @@ import {createWalkingRoute} from './navigation/walking-route.js';
 import {HARBOUR_PARK_ALIASES,HARBOUR_PARK_SEATS} from './world/harbour-park-plan.js';
 import {SAKURA_FLOWER_STAND} from './world/okinawa/old-town.js';
 import {MAIN_ROAD,SHOP_CROSSING_Z} from './world/main-road.js';
-import {AIRPORT_LANDING,AIRPORT_LANDING_HEIGHT} from './world/airport-ground.js';
+import {AIRPORT_LANDING,AIRPORT_LANDING_HEIGHT,airportLocal,airportSurface} from './world/airport-ground.js';
+import {kitanoPlaceAt} from './world/kitano-pier-life.js';
 import * as THREE from '../vendor/three.module.js';
 import { createTown } from './world/town.js?snappy=1';
 import { createActivities } from '../activities.js?snappy=1';
@@ -594,7 +595,7 @@ let stickHintUntil=0;
 // A control under a finger must not be hidden out from under it. Any pointer release
 // ends every press, so a control can never stay pinned on by a touch we lost track of.
 const pressedControls=new Set();
-let neighbours=null,ferryCrew=null,islandPlay=null,ferryOperations=null;let photoOrigin=null,photoReturning=false;
+let neighbours=null,ferryCrew=null,islandPlay=null,ferryOperations=null,play=null;let photoOrigin=null,photoReturning=false;
 let conversationName=null,conversationCamera=null,navigationTarget=null,beerService=null,tipsy=0,tipsyClock=null;
 let navigationPlan=null,navigationPath=[],navigationLeg=null,navigationIndex=1,navigationGeneration=0,navigationRecheck=0,navigationCorridorCheck=0,navigationStarted=0,directoryView=null,directoryResidents=[],mapMode='local';
 let activeRoomLayout=null;
@@ -613,7 +614,7 @@ const cameraControls=createCameraControls({onChange:()=>syncView(),onCentre:cent
 camera.fov=cameraControls.settings.fov;camera.updateProjectionMatrix();
 document.documentElement.classList.toggle('touch-controls',touch);
 function centreCamera(){spawnScene?.cancel();pitch=0;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
-function controlsAllowed(){return document.documentElement.dataset.desktopMenu!=='open'&&!concert?.active&&!concertLoading&&!islandPlay?.cinematic&&!spawnScene?.holding&&!photoStudio?.active&&!photoLoading&&!photoReturning&&started&&!document.hidden&&!roomLoading&&!activities?.paused&&!inspector?.active&&!itemViewer?.active&&!cameraControls.active&&$('#directory').classList.contains('hidden')&&$('#qte').classList.contains('hidden');}
+function controlsAllowed(){return !play?.journalOpen&&document.documentElement.dataset.desktopMenu!=='open'&&!concert?.active&&!concertLoading&&!islandPlay?.cinematic&&!spawnScene?.holding&&!photoStudio?.active&&!photoLoading&&!photoReturning&&started&&!document.hidden&&!roomLoading&&!activities?.paused&&!inspector?.active&&!itemViewer?.active&&!cameraControls.active&&$('#directory').classList.contains('hidden')&&$('#qte').classList.contains('hidden');}
 // Swipes scale to the screen and barely tip the view when they are mostly sideways (input/touch-feel.js).
 function dragLook(dx,dy){if(ferryExploreActive()&&ferryExplorer.mode==='inspect'){const turn=swipeLook(dx,dy,innerWidth,cameraControls.settings);ferryExplorer.orbit(-turn.yaw,-turn.pitch);return;}if(ferryCameraLocked())return;spawnScene?.cancel();const turn=swipeLook(dx,dy,innerWidth,cameraControls.settings);yaw+=turn.yaw;pitch=THREE.MathUtils.clamp(pitch+turn.pitch,-1.25,1.15);}
 const walkMotion=createMotion(),touchAutoRun=createAutoRun();
@@ -795,7 +796,7 @@ function advanceWeather(){
  if(state?.typhoon){state.typhoon=null;say('The typhoon warning is lifted.',5);}
  if(nextWeatherAt-minutes>WEATHER_CHANGE_MINUTES)nextWeatherAt=minutes+WEATHER_CHANGE_MINUTES;
  if(minutes<nextWeatherAt)return;nextWeatherAt=minutes+WEATHER_CHANGE_MINUTES;
- const next=nextWeather(weatherKind);if(next!==weatherKind)applyWeather(next,{announce:true});
+ const next=nextWeather(weatherKind);if(next!==weatherKind)applyWeather(next,{announce:false});
 }
 
  loadingProgress?.start('town');
@@ -1659,16 +1660,18 @@ function leaveRoom(destination=null){if(!current)return;if(current.linuxResidenc
 function leaveNearbyDoor(){leaveRoom(activeRoomLayout?.exitSiteAt?.(player.position.x,player.position.z));}
 
 function syncExteriorPlace(){
- const phase=islandPlay?.phase,airport=islandPlay?.snapshot().location==='airport',aboard=!current&&!!deckUnder(),run=world.ferry;
+ const phase=islandPlay?.phase,aboard=!current&&!!deckUnder(),run=world.ferry;
+ const {x,z}=player.position,ashore=!current&&!aboard&&world.kitano.near(x,z)&&!!airportSurface(x,z);
+ const district=ashore?kitanoPlaceAt(...airportLocal(x,z)):null;
  // Aboard she is the place: her name, and where she is (alongside at which pier, or at sea and bound where).
  const where=aboard?(run.phase==='crossing'?'AT SEA · BOUND FOR '+(run.destination==='airport'?'KITANO-JIMA':'MINATO'):run.berth==='airport'?'ALONGSIDE · KITANO-JIMA PIER':'ALONGSIDE · MINATO OUTER PIER'):null;
- const title=aboard?'Minato Maru':phase==='ferry'?'Minato–Kitano-jima Ferry':phase==='flight'?'Island Commuter Flight':airport?'Kitano-jima Airport':'Minato Machi';
- const detail=aboard?'The Minato Maru · '+where:phase==='ferry'?'Minato–Kitano-jima · PASSENGER DECK':phase==='flight'?'Island commuter service · IN FLIGHT':airport?'Kitano-jima · PASSENGER TERMINAL':'Minato Machi · HARBOUR DISTRICT';
- const line=airport?'The passenger counter and promenade are open.':'Shops are open.';
+ const title=aboard?'Minato Maru':phase==='ferry'?'Minato–Kitano-jima Ferry':phase==='flight'?'Island Commuter Flight':district?'Kitano-jima':'Minato Machi';
+ const detail=aboard?'The Minato Maru · '+where:phase==='ferry'?'Minato–Kitano-jima · PASSENGER DECK':phase==='flight'?'Island commuter service · IN FLIGHT':district?'Kitano-jima · '+district.toUpperCase():'Minato Machi · HARBOUR DISTRICT';
+ const line=district==='Ferry landing'?'Read the board for the next boat to Minato.':district==='Passenger terminal'?'For Naha, check the departures at the passenger counter.':district?'Follow the trail signs for the ferry.':'Shops are open.';
  if($('#place').textContent!==title)$('#place').textContent=title;
  if($('#placeSub').textContent!==detail)$('#placeSub').textContent=detail;
  if($('#timeText').textContent!==line)$('#timeText').textContent=line;
- return airport?'Kitano-jima Airport':'Johansson Street';
+ return district||'Johansson Street';
 }
 
 function welcomeAtCounter(forward){
@@ -1687,7 +1690,7 @@ function interaction(){if(pocket?.raised){active=null;$('#prompt').classList.rem
   // machines stand a step apart, and a thing you are not looking at must not take the button).
   if(o.userData.reach&&d>o.userData.reach)continue;if(o.userData.facing&&facingDot<o.userData.facing&&d>.9)continue;
   const score=o.userData.storeItem?shelfAimScore(camera.position,camera.getWorldDirection(new THREE.Vector3()),target):d*(1+(1-facingDot)*1.4)+(o.userData.promptPenalty||0)-(/^Talk to /.test(h.label)?.6:0);if(score>=bestScore)continue;bestScore=score;best={...h,object:o}}const e=$('#prompt');if(best){active=best;e.textContent=(touch?'':'E · ')+best.label;e.classList.add('on')}else e.classList.remove('on')}
-function standUp(){if(!seated)return;johansson?.cancelTableDrink();ramenPlayerService?.cancel();if(parkSeat?.stand)player.position.set(...parkSeat.stand);parkSeat=null;seated=false;unstuckPlayer();ensureDailyQuests(activities.state);if(form3NudgeAllowed(activities.state,minutes)){markDailyDone(activities.state,'form3_sell');activities.save();nudge(FORM3_NUDGE,6);}}
+function standUp(){if(!seated)return;johansson?.cancelTableDrink();ramenPlayerService?.cancel();if(parkSeat?.stand)player.position.set(...parkSeat.stand);parkSeat=null;seated=false;unstuckPlayer();}
 function doInteract(){if(linuxLife?.wake())return;if(concert?.active||concertLoading)return;if(replayPlayer||pocket?.raised)return;spawnScene?.cancel();if(islandPlay?.cinematic)return;if(catchingUp||roomLoading||activities.paused)return;if(seated){if(massageChair())activities.action('massage-chair');else if(Number.isInteger(parkSeat?.ramenSeatId))activities.action('store-table');else if(parkSeat?.izakaya)activities.action('izakaya-table');else standUp();return;}if(inspector?.active)return;if($('#directory').classList.contains('hidden')){interaction();if(active)active.fn?.();}}
 // `who`: a room collider with `only` set stops only that walker.
 // `deckY`: standing on the ferry's deck at that height (ferry-walk.js): her own solids are tested there, not the town's
@@ -2294,7 +2297,7 @@ canvas.addEventListener('click',event=>{
   }
  }
  let object=hit.object;while(object&&!object.userData.hit)object=object.parent;
- if(object?.userData.inVehicle)return;
+ if(object?.userData.inVehicle||object?.userData.visualReady===false)return;
  if(ferryExploreActive()){
   if(ferryExplorer.mode!=='walk')return;
   const p=world.ferry.ferry.worldToLocal(hit.point.clone()),target=ferryExplorer.targetAt(p);
@@ -2316,6 +2319,13 @@ canvas.addEventListener('click',event=>{
  }}
  if(object){
   const target=object.getWorldPosition(new THREE.Vector3()),space=current,fn=object.userData.hit.fn;
+  if(object.userData.explicitReach){
+   // A far tap can ask to walk over, but does not queue a stamp or a handover.
+   if(Math.hypot(target.x-player.position.x,target.z-player.position.z)<=object.userData.reach){
+    pointWalk.cancel();fn?.();
+   }else if(!pointWalk.walk(player.position,target,{space}))say('There is no clear path from here.',2);
+   return;
+  }
   const interact=()=>{if(current===space&&object.visible&&!object.userData.inVehicle&&target.distanceTo(player.position)<3.4){yaw=Math.atan2(player.position.x-target.x,player.position.z-target.z);active={...object.userData.hit,object};fn?.();}};
   if(target.distanceTo(player.position)<3.4){pointWalk.cancel();interact();return;}
   if(!pointWalk.walk(player.position,target,{space,onArrival:interact}))say('There is no clear path from here.',2);
@@ -2354,7 +2364,6 @@ const hudIcons=dressHud({onBag:()=>{if(started&&!activities.paused){toggleDir(fa
 const quietHud=createQuietHud();
 // Island play (src/play/index.js): the stamp card, the day's errands and Kukuru. Built once the save is read; drawn only
 // after START. A failure here never stops the town: the game goes on without it.
-let play=null;
 function startPlay(){
  if(play||!activities?.state)return;
  try{
@@ -2364,16 +2373,21 @@ function startPlay(){
   const PLAY_THREE=Object.freeze({BoxGeometry:THREE.BoxGeometry,CanvasTexture:THREE.CanvasTexture,CircleGeometry:THREE.CircleGeometry,Color:THREE.Color,ConeGeometry:THREE.ConeGeometry,CylinderGeometry:THREE.CylinderGeometry,DataTexture:THREE.DataTexture,DoubleSide:THREE.DoubleSide,DynamicDrawUsage:THREE.DynamicDrawUsage,Group:THREE.Group,InstancedBufferAttribute:THREE.InstancedBufferAttribute,InstancedMesh:THREE.InstancedMesh,LinearFilter:THREE.LinearFilter,LinearMipmapLinearFilter:THREE.LinearMipmapLinearFilter,Matrix4:THREE.Matrix4,Mesh:THREE.Mesh,MeshBasicMaterial:THREE.MeshBasicMaterial,MeshStandardMaterial:THREE.MeshStandardMaterial,PlaneGeometry:THREE.PlaneGeometry,Quaternion:THREE.Quaternion,RGBAFormat:THREE.RGBAFormat,SRGBColorSpace:THREE.SRGBColorSpace,Sprite:THREE.Sprite,SpriteMaterial:THREE.SpriteMaterial,Vector3:THREE.Vector3});
   play=createPlay({THREE:PLAY_THREE,scene,camera,doc:document,state:activities.state.play,save:()=>activities.save?.(),say,
    diary:(text,o={})=>{try{recordMoment(activities.state,minutes,{text,...o});}catch{}},
-   audio:()=>townAudio.context,audioEnabled:()=>townAudio.enabled!==false,groundHeight,
+   audio:()=>townAudio.context,audioEnabled:()=>townAudio.enabled!==false,groundHeight,register:reg,
+   getPlayer:playPosition,canOpenJournal:()=>controlsAllowed()&&!pocket?.raised&&!quietHud.photoMode,
+   onJournal:open=>{if(open){document.exitPointerLock?.();resetInput();}else $('#directoryButton')?.focus?.();},
    reducedMotion:()=>!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches});
  }catch(e){console.warn('Island play unavailable',e);play=null;}
 }
-/** Island play's frame: where he stands in the town (a room counts as its door), and whether play is held. */
+function playPosition(){
+ return {paused:!controlsAllowed()||!!conversationName||!!pocket?.raised||quietHud.photoMode||!!islandPlay?.active||!!seated||!!deckUnder(),
+  x:player.position.x,y:player.position.y,z:player.position.z,yaw,inside:current?.id||null,minutes};
+}
 function updatePlay(dt,paused){
  if(!play)startPlay();if(!play)return;
- const w=current?doors.get(current.id)||player.position:player.position;
- play.update(dt,{paused:!!paused||!!conversationName||!!pocket?.raised||quietHud.photoMode||!!islandPlay?.active,x:w.x,z:w.z,yaw,inside:current?.id||null,minutes});
+ const view=playPosition();play.update(dt,{...view,paused:!!paused||view.paused});
 }
+$('#islandJournalButton').onclick=()=>{toggleDir(false);if(!play)startPlay();play?.openJournal();};
 function cleanView(){if(!started)return;toggleDir(false);quietHud.photo(true);}
 $('#cleanViewButton').onclick=cleanView;
 townBook=setupTownBookHome({onClose:()=>toggleDir(false)});
@@ -2600,9 +2614,9 @@ function updateController(dt){
   if(f.pressed[0]){const items=focusableControls(root);if(items.includes(document.activeElement))document.activeElement.click();else items[0]?.focus();}return;
  }
  if(f.pressed.some(Boolean))spawnScene?.cancel();
- const root=concert?.active?concert.panel:cameraControls.active?cameraControls.panel:activities.paused?$('#activity'):!$('#directory').classList.contains('hidden')?$('#directory'):null;
+ const root=concert?.active?concert.panel:cameraControls.active?cameraControls.panel:activities.paused?$('#activity'):play?.journalOpen?$('#playJournal'):!$('#directory').classList.contains('hidden')?$('#directory'):null;
  if(root){
-  if(f.pressed[1]||f.pressed[9]){if(concert?.active){concert.close();return;}if(cameraControls.active)cameraControls.close();else if(activities.paused)activities.close();else toggleDir(false);return;}
+  if(f.pressed[1]||f.pressed[9]){if(concert?.active){concert.close();return;}if(cameraControls.active)cameraControls.close();else if(activities.paused)activities.close();else if(play?.journalOpen)play.closeJournal();else toggleDir(false);return;}
   // In a conversation, A finishes the line being typed, then takes the highlighted reply.
   if(root.id==='activity'&&activities.dialogue?.active&&f.pressed[0]){activities.dialogue.confirm();return;}
   if(window.johanssonDesktopUI)window.johanssonDesktopUI.navigate(root.id==='activity'&&activities.dialogue?.active?$('#activityActions'):root,direction);else navigateControls(root,direction);
@@ -2634,8 +2648,7 @@ addEventListener('pointerdown',()=>{controlsTouchedAt=performance.now();});
 $('#jump').addEventListener?.('pointerdown',()=>pressedControls.add('jump'));
 function updateContextControls(){
  if(!current)syncExteriorPlace();
- const ship=world.ferry,aboardFerry=!current&&!!deckUnder(),nearShip=!current&&ship&&Math.hypot(player.position.x-ship.ferry.position.x,player.position.z-ship.ferry.position.z)<45;
- ferryOperations?.update({visible:started&&(aboardFerry||nearShip&&!!ship.operation)});
+ ferryOperations?.update();
  document.body.classList.toggle('hud-seated',!!seated);
  const blocked=!controlsAllowed()||catchingUp||!!pocket?.raised;
  const door=roomExitVisible({playing:started,inside:!current,paused:blocked,seated})?doorNearby():null;
@@ -2677,18 +2690,7 @@ function updateContextControls(){
   heldDrink:!!hands?.canDrink,inside:!!current,canExit:exitNearby&&!linuxLife?.inBed,targetLabel:contextTarget?.label||'',departure:current?null:islandPlay?.departurePrompt??null,
   enterLabel:door?'Enter '+door.title:'',tvLabel:tvRail,pressed:[...pressedControls]});
  if(stickHintUntil&&(now>stickHintUntil||touchSticks.moving)){touchSticks.hint(false);stickHintUntil=0;}
- // Soft quest: quay before evening press (~18:30), once per calendar dayKey if picked.
- // Time of day, not minutes since the save began: it used to fire on load from day two.
- const dayMinute=((minutes%1440)+1440)%1440;
- if(started&&activities?.state&&dayMinute>=1080&&dayMinute<1170){
-  ensureDailyQuests(activities.state);
-  if(hasDailyQuest(activities.state,'quay_before_press')&&!isDailyDone(activities.state,'quay_before_press')){
-   const visited=activities.state.visited||[];
-   const sawQuay=visited.some(id=>['office','warehouse','pier','harbour','quay'].includes(id));
-   markDailyDone(activities.state,'quay_before_press');activities.save();
-   if(!sawQuay)nudge(QUAY_NUDGE,6);
-  }
- }
+
 }
 const invalidateDetails=()=>{townSections.invalidate();shopStreetView.invalidate();};
 // Feet on whatever is drawn: lanes, aprons, decks (walk-surface.js). Laid once now and
@@ -2767,7 +2769,7 @@ if(new URLSearchParams(location.search).has('audit'))window.__JOHANSSON_AUDIT__=
   if(photoStudio?.active)return this.render();
   const seconds=Math.min(300000,Math.max(0,Number(milliseconds)||0))/1000,following=followRealClock;followRealClock=false;
   try{for(let elapsed=0;elapsed<seconds;elapsed+=SIM_STEP){
-   const dt=Math.min(SIM_STEP,seconds-elapsed),paused=document.documentElement.dataset.desktopMenu==='open'||activities.paused||roomLoading||cameraControls.active||inspector?.active||itemViewer?.active||lookViewer?.active||!$('#directory').classList.contains('hidden');
+   const dt=Math.min(SIM_STEP,seconds-elapsed),paused=document.documentElement.dataset.desktopMenu==='open'||activities.paused||!!play?.journalOpen||roomLoading||cameraControls.active||inspector?.active||itemViewer?.active||lookViewer?.active||!$('#directory').classList.contains('hidden');
    simulate(dt,!!paused);tickSubtitle(dt);updatePlay(dt,paused);hands?.update(paused?0:dt);updateJohansson(paused?0:dt);characters?.update(dt);castAI?.pose(dt);facing.update(dt);updateConversationLift(dt);
    spawnScene?.update(dt,{paused:!!paused,unavailable:!!(islandPlay?.active||this.camera)});
   }}finally{followRealClock=following;}
@@ -2986,7 +2988,7 @@ desktopFrameStats();if(document.documentElement.dataset.desktopMenu==='open'){cl
  // Before START the title still draws: its first frame is what marks the island drawn and opens START (islandDrawn).
  // Frozen, it never drew, and every ?visual-audit harness waited at 97% for ever ("Drawing the island").
  if(!started){renderTitle(frozenDt);return;}
- if(detailsStarted&&!document.hidden)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});if(window.__JOHANSSON_AUDIT__.renderFrozen!==false)window.__JOHANSSON_AUDIT__.render();return;}renderer.info.reset?.();lightBudget.update();colliderGrid.refresh();if(pocket?.raised&&!pocketCanRaise())lowerPocket();if(photoStudio?.active){clock.getDelta();photoStudio.render();return;}prepareTelevision();izakayaTV?.update({camera,active:sharedDining(current)&&(izakayaOpen(minutes)||satoRamenOpen(minutes)),paused:!started||document.hidden||roomLoading||!!inspector?.active||!!activities?.paused});if(detailsStarted&&!document.hidden&&!catchingUp)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});updateContextControls();const frameDt=Math.min(clock.getDelta(),MAX_FRAME_DT);governResolution(frameDt);updateWantCards(frameDt);sweepCel(frameDt);updateController(frameDt);activeRoomLayout?.workshop?.update(activities.state,activities.paused?0:frameDt);if(started&&!document.hidden&&!activities.paused)activeRoomLayout?.ownedUpdate?.(frameDt);activeRoomLayout?.keep?.setPlayerBottle(!!activities.state.izakayaBottle);if(started&&!document.hidden){const paused=catchingUp||cameraControls.active||roomLoading||inspector?.active||itemViewer?.active||lookViewer?.active||activities.paused||!$('#directory').classList.contains('hidden');const before=player.position.clone();if(catchingUp)catchUpFrame();else simulate(frameDt,!!paused);if(!paused){if(player.position.distanceTo(before)>.01&&(stepTick+=frameDt)>.42){activities.footstep(current?'wood':routeAt(player.position.x,player.position.z)?.surface||'stone');stepTick=0;}interaction();}else{neighbourChats.cancel();chatBubble.hide();resetInput();$('#prompt').classList.remove('on');}townAudio.update({player:player.position,yaw,minutes,rain:weather,inside:!!current,station:activities.state.radioStation||0,paused,relax:!!(seated&&!current),ferry:world.ferry?.audio??null});$('#clock').textContent=fmt(minutes);setTime();hands?.update(paused?0:frameDt);updateJohansson(paused?0:frameDt);updateEarDefenders();if(!inspector?.active){characters?.update(frameDt);castAI?.pose(frameDt);if(!paused||conversationLine)facing.update(frameDt);}if(!paused||conversationLine)updateConversationLift(frameDt);if((mapTick+=frameDt)>.15){drawMap();mapTick=0;}tickSubtitle(frameDt);updatePlay(frameDt,paused);applyFerryCamera();if(current&&activeRoomLayout?.fixedCamera&&!window.__JOHANSSON_AUDIT__?.camera){const f=activeRoomLayout.fixedCamera;camera.position.set(...f.pos);camera.lookAt(...f.at);camera.updateMatrixWorld();}if(current&&window.__JOHANSSON_AUDIT__?.camera){const a=window.__JOHANSSON_AUDIT__.camera;camera.position.set(...a.pos);camera.lookAt(...a.at);camera.updateMatrixWorld();}spawnScene?.update(frameDt,{paused,unavailable:!!(islandPlay?.active||window.__JOHANSSON_AUDIT__?.camera)});placeWorldBalloons(frameDt);if(inspector?.active)present(()=>inspector.render(frameDt),inspector.camera);else if(streetFrontageOf(current))present(()=>shopStreetView.render({renderer,scene,camera,town,room,frontage:streetFrontageOf(current)}));else if(!current)renderOutdoor();else present(()=>renderer.render(scene,camera));pocket?.frame();}else{neighbourChats.cancel();chatBubble.hide();renderTitle(frameDt);}}renderOutdoor();loop();
+ if(detailsStarted&&!document.hidden)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});if(window.__JOHANSSON_AUDIT__.renderFrozen!==false)window.__JOHANSSON_AUDIT__.render();return;}renderer.info.reset?.();lightBudget.update();colliderGrid.refresh();if(pocket?.raised&&!pocketCanRaise())lowerPocket();if(photoStudio?.active){clock.getDelta();photoStudio.render();return;}prepareTelevision();izakayaTV?.update({camera,active:sharedDining(current)&&(izakayaOpen(minutes)||satoRamenOpen(minutes)),paused:!started||document.hidden||roomLoading||!!inspector?.active||!!activities?.paused});if(detailsStarted&&!document.hidden&&!catchingUp)detailStream.update(current?doors.get(current.id)||player.position:player.position,current?null:{x:-Math.sin(yaw),z:-Math.cos(yaw)});updateContextControls();const frameDt=Math.min(clock.getDelta(),MAX_FRAME_DT);governResolution(frameDt);updateWantCards(frameDt);sweepCel(frameDt);updateController(frameDt);activeRoomLayout?.workshop?.update(activities.state,activities.paused?0:frameDt);if(started&&!document.hidden&&!activities.paused)activeRoomLayout?.ownedUpdate?.(frameDt);activeRoomLayout?.keep?.setPlayerBottle(!!activities.state.izakayaBottle);if(started&&!document.hidden){const paused=catchingUp||cameraControls.active||roomLoading||inspector?.active||itemViewer?.active||lookViewer?.active||activities.paused||!!play?.journalOpen||!$('#directory').classList.contains('hidden');const before=player.position.clone();if(catchingUp)catchUpFrame();else simulate(frameDt,!!paused);if(!paused){if(player.position.distanceTo(before)>.01&&(stepTick+=frameDt)>.42){activities.footstep(current?'wood':routeAt(player.position.x,player.position.z)?.surface||'stone');stepTick=0;}interaction();}else{neighbourChats.cancel();chatBubble.hide();resetInput();$('#prompt').classList.remove('on');}townAudio.update({player:player.position,yaw,minutes,rain:weather,inside:!!current,station:activities.state.radioStation||0,paused,relax:!!(seated&&!current),ferry:world.ferry?.audio??null});$('#clock').textContent=fmt(minutes);setTime();hands?.update(paused?0:frameDt);updateJohansson(paused?0:frameDt);updateEarDefenders();if(!inspector?.active){characters?.update(frameDt);castAI?.pose(frameDt);if(!paused||conversationLine)facing.update(frameDt);}if(!paused||conversationLine)updateConversationLift(frameDt);if((mapTick+=frameDt)>.15){drawMap();mapTick=0;}tickSubtitle(frameDt);updatePlay(frameDt,paused);applyFerryCamera();if(current&&activeRoomLayout?.fixedCamera&&!window.__JOHANSSON_AUDIT__?.camera){const f=activeRoomLayout.fixedCamera;camera.position.set(...f.pos);camera.lookAt(...f.at);camera.updateMatrixWorld();}if(current&&window.__JOHANSSON_AUDIT__?.camera){const a=window.__JOHANSSON_AUDIT__.camera;camera.position.set(...a.pos);camera.lookAt(...a.at);camera.updateMatrixWorld();}spawnScene?.update(frameDt,{paused,unavailable:!!(islandPlay?.active||window.__JOHANSSON_AUDIT__?.camera)});placeWorldBalloons(frameDt);if(inspector?.active)present(()=>inspector.render(frameDt),inspector.camera);else if(streetFrontageOf(current))present(()=>shopStreetView.render({renderer,scene,camera,town,room,frontage:streetFrontageOf(current)}));else if(!current)renderOutdoor();else present(()=>renderer.render(scene,camera));pocket?.frame();}else{neighbourChats.cancel();chatBubble.hide();renderTitle(frameDt);}}renderOutdoor();loop();
 
 // The title shares the live world, assets, camera and render budget with play.
 // Never advance activities, player input, catch-up or saves while previewing.

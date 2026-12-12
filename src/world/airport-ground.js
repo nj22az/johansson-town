@@ -1,6 +1,7 @@
 import {AIRPORT_ISLAND,AIRPORT_JETTY} from './airport-island.js';
 import {AIRPORT_PLAZA} from './airport-district-plan.js';
 import {TROPIC_PLACES,tropicHeight,tropicSurface} from './tropical-island.js';
+import {LANTERN_FLOORS} from './last-lantern-plan.js';
 import {SEA_LEVEL} from './ocean.js';
 import {GROUND_LAYER} from './ground-layers.js';
 import {KITANO_HAMLET_FLOORS} from './kitano-hamlet-layout.js';
@@ -40,6 +41,10 @@ export function airportSurface(x,z,r=0){
  const E=1e-6,within=s=>u>=s.minX+r-E&&u<=s.maxX-r+E&&v>=s.minZ+r-E&&v<=s.maxZ-r+E;
  const cargo=AIRPORT_CARGO_SURFACE;if(within(cargo))return {id:'airport-cargo-court',surface:'asphalt',y:cargo.y};
  const floor=AIRPORT_PUBLIC_FLOORS.find(within);if(floor)return {id:floor.id,surface:'stone',y:floorHeight(floor,v)};
+ // Adjacent treads work as one walk surface. Use the centre here; the rail and
+ // game step-height check stop sideways jumps up onto the raised deck.
+ const lantern=LANTERN_FLOORS.find(f=>u>=f.minX-E&&u<=f.maxX+E&&v>=f.minZ-E&&v<=f.maxZ+E);
+ if(lantern)return {id:lantern.id,surface:'wood',y:SEA_LEVEL+lantern.top};
  if(within(AIRPORT_JETTY))return {id:'airport-jetty',surface:'stone',y:AIRPORT_PIER_HEIGHT};
  if(within({minX:-44,maxX:44,minZ:19.4,maxZ:20.8}))return {id:'airport-terminal-approach',surface:'stone',y:SEA_LEVEL+1.14};
  if(within({minX:-44,maxX:44,minZ:17,maxZ:19.7}))return {id:'airport-passenger-walk',surface:'stone',y:AIRPORT_PAVEMENT_HEIGHT};

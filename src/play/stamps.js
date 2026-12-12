@@ -339,7 +339,7 @@ export function pressPose(t){
  * those within 8 m and quietly shows as collected any stamp the card already has. markCollected(id) plays the press.
  * dispose() frees the per-stamp textures and materials and the shared ones.
  */
-export function buildStampMarkers(THREE,stamps=STAMPS,{groundHeight=()=>0,makeCanvas,reducedMotion=false,textureSize=256}={}){
+export function buildStampMarkers(THREE,stamps=STAMPS,{groundHeight=()=>0,makeCanvas,reducedMotion=false,textureSize=256,quiet=false}={}){
  const group=new THREE.Group();group.name='Shima stamp stations';
  // Shared by every station: five geometries and four materials.
  const geo={
@@ -371,6 +371,7 @@ export function buildStampMarkers(THREE,stamps=STAMPS,{groundHeight=()=>0,makeCa
   const boxPivot=new THREE.Group();boxPivot.position.y=.78;
   const box=new THREE.Mesh(geo.box,mat.box),roof=new THREE.Mesh(geo.roof,mat.roof);roof.position.y=.24;boxPivot.add(box,roof);
   const turn=new THREE.Group();turn.position.y=HOVER;turn.rotation.y=(hash(s.id)%628)/100;
+  if(quiet){turn.position.set(0,.9,.145);turn.rotation.y=0;turn.scale.setScalar(.52);face.emissiveIntensity=.03;}
   const disc=new THREE.Mesh(geo.disc,[mat.rim,face,face]);disc.name='Stamp disc';turn.add(disc);
   root.add(foot,post,boxPivot,turn);group.add(root);
   const m={id:s.id,stamp:s,root,turn,disc,boxPivot,face,texture,canvas,paint,phase:(hash(s.id)%1000)/1000*M.bob.period,
@@ -382,7 +383,7 @@ export function buildStampMarkers(THREE,stamps=STAMPS,{groundHeight=()=>0,makeCa
  function markCollected(id){
   const m=byId.get(id);if(!m||m.collected)return false;
   m.collected=true;
-  if(reduced()){settleCollected(m);m.glow=M.glow.flash;return true;}
+  if(quiet||reduced()){settleCollected(m);if(!quiet)m.glow=M.glow.flash;return true;}
   m.press={t:0,inked:false};return true;
  }
  function update(dt,px=0,pz=0,state=null,camera=null){
@@ -391,7 +392,7 @@ export function buildStampMarkers(THREE,stamps=STAMPS,{groundHeight=()=>0,makeCa
   for(const m of markers){
    if(!m.collected&&has(state,m.id))settleCollected(m);
    const dx=m.stamp.x-px,dz=m.stamp.z-pz,d=Math.hypot(dx,dz);
-   m.root.visible=d<M.cull;if(!m.root.visible)continue;
+   m.root.visible=d<M.cull;if(!m.root.visible||quiet)continue;
    m.time+=dt;
    // Face the camera, eased by a critically damped spring.
    const want=Math.atan2(cx-m.stamp.x,cz-m.stamp.z),err=wrap(want-m.turn.rotation.y),w=M.face.omega;

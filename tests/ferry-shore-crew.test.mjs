@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
 import {installDOM} from './fixtures.mjs';
 import {routeAt,groundHeight} from '../src/world/layout.js';
+import {airportWorld} from '../src/world/airport-ground.js';
+import {KITANO_BOARD_ROUNDS,KITANO_BOARD_CHECK} from '../src/world/kitano-pier-life.js';
 import {standingHitsRect} from '../physics.js';
 import {createFerryShoreCrew,KITANO_HOME,KITANO_HAND_DAY,kitanoHandOut} from '../src/people/ferry-shore-crew.js';
 import {FERRY_MOORINGS} from '../src/world/ferry.js';
@@ -107,4 +109,22 @@ test('Kai goes home to the Shiroma house after the last boat and is back on the 
  assert.equal(shore.taskReady(task.id),true);assert.equal(b.g.visible,true);
  for(let i=0;i<6000&&b.rest!=='home';i++)shore.update(.2,[],true,23*60);
  assert.equal(b.rest,'home','and goes back in afterwards');
+});
+
+test('Kitano: Kai checks the landing board on foot and a real call overrides that round',()=>{
+ const [from,to]=KITANO_BOARD_ROUNDS[0];
+ for(let i=0;i<5000&&shore.bodies.get('airport').rest!=='at board';i++)shore.update(.2,[],true,from+.5);
+ const b=shore.bodies.get('airport');
+ assert.equal(b.rest,'at board',JSON.stringify(shore.snapshot()));
+ const [x,z]=airportWorld(...KITANO_BOARD_CHECK),p=position(b.g);
+ assert.ok(Math.hypot(p.x-x,p.z-z)<.15);
+ assert.ok(p.distanceTo(new THREE.Vector3(...b.home))>4,'not just a new line on his old idle position');
+ assert.equal(b.g.userData.activity,'Checking the passenger timetable');
+ assert.equal(b.g.userData.walking,false);
+ const line=FERRY_MOORINGS.airport[0];
+ const worker=perform('airport',line,from+.5);
+ assert.equal(worker,b,'the same person answers a call during the board round');
+ for(let i=0;i<5000&&(b.task||b.returning);i++)shore.update(.2,[],true,to+.5);
+ shore.update(.2,[],true,to+.5);
+ assert.equal(b.rest,null);assert.ok(position(b.g).distanceTo(new THREE.Vector3(...b.home))<.15);
 });
