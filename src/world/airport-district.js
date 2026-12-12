@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three.module.js';
 import {benchSeat} from './seat-slots.js';
+import {buildKitanoBench,KITANO_BENCHES} from './kitano-benches.js';
 import {AIRPORT_PLAZA as P,AIRPORT_SHOPS,AIRPORT_GATES} from './airport-district-plan.js';
 import {airportWorld,AIRPORT_HEIGHT,AIRPORT_PUBLIC_FLOORS} from './airport-ground.js';
 import {TROPIC_OUTLINE,TROPIC_PLACES,TROPIC_TRAILS,tropicHeight,tropicalPlantings} from './tropical-island.js';
@@ -38,6 +39,22 @@ export function buildAirportDistrict({world,register,onAction}){
   const surfaceY=SEA_LEVEL+floor+.52;
   seat.userData.seat=benchSeat({id,position:[p[0],SEA_LEVEL+floor,p[1]],stand:[s[0],SEA_LEVEL+frontFloor,s[1]],surfaceY,eyeY:surfaceY+.72,yaw:yaw+(facing>0?0:Math.PI),pitch:0},{length:2.2,front:.3});
   world.colliders.push({id:'Island bench',x:p[0],z:p[1],yaw,w:2.2,d:.6,minY:SEA_LEVEL+floor-.12,height:.67});
+ };
+ // Public trail furniture is its own family, never airport waiting-room stock.
+ const trailBench=(kind,id,x,z,title,text,level,variant=0)=>{
+  const spec=KITANO_BENCHES[kind];
+  const floor=level??Math.max(tropicHeight(x,z),...[-spec.support,spec.support].flatMap(dx=>[-.17,.17].map(dz=>tropicHeight(x+dx,z+dz))));
+  const getFloor=(u,v)=>level??tropicHeight(u,v);
+  const frontZ=z+1.1,frontFloor=getFloor(x,frontZ);
+  const model=buildKitanoBench(kind,{variant,groundAt:(dx,dz)=>getFloor(x-dx,z-dz)-floor});
+  model.name=id+' furniture';model.position.set(x,floor,z);model.rotation.y=Math.PI;root.add(model);
+  const at=(u,v,h)=>{const [cx,cz]=airportWorld(u,v);return [cx,SEA_LEVEL+h,cz];};
+  const seat=anchor(x,frontZ,'Sit on the bench','seat',title,text,frontFloor+1);
+  const surfaceY=SEA_LEVEL+floor+spec.height;
+  const places=[.36,-.36].map(offset=>({position:at(x+offset,z,floor),stand:at(x+offset,frontZ,getFloor(x+offset,frontZ))}));
+  seat.userData.seat=benchSeat({id,position:at(x,z,floor),stand:at(x,frontZ,frontFloor),surfaceY,eyeY:surfaceY+.72,yaw:yaw+Math.PI,pitch:0},{length:spec.length,front:spec.front,places});
+  const [cx,cz]=airportWorld(x,z+(spec.front-spec.back)/2);
+  world.colliders.push({id:id+' furniture',x:cx,z:cz,yaw,w:spec.length,d:spec.front+spec.back,minY:SEA_LEVEL+floor-.12,height:spec.top+.12});
  };
  // The plaza: one paved floor from check-in to the kiosks, at the height its walk record gives.
  const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
@@ -99,16 +116,16 @@ export function buildAirportDistrict({world,register,onAction}){
   {for(const h of [.46,.99])box('Lookout rail',[w,.12,d],[ox+dx,deckY+h,oz+dz],0x795b3e);
    const [x,z]=airportWorld(ox+dx,oz+dz);world.colliders.push({id:'Lookout guard',x,z,yaw,w,d,minY:SEA_LEVEL+deckY,height:1.04});
    for(const t of [-.5,.5])box('Lookout rail post',[.14,1.05,.14],[ox+dx+(w>d?w*t:0),deckY+.525,oz+dz+(d>w?d*t:0)],0x795b3e);}
- bench('kitano-lookout',ox,oz+1,-1,'Hinata lookout','The jungle drops away below you. Beyond the palms of Coral Bay the strait is every shade of blue, and across it Minato lies along its quay.',deckY);
+ trailBench('lookout','kitano-lookout',ox,oz+1,'Hinata lookout','The jungle drops away below you. Beyond the palms of Coral Bay the strait is every shade of blue, and across it Minato lies along its quay.',deckY);
  anchor(ox,oz-1.5,'Look out from Hinata','read','Hinata lookout','From up here you can count the town: the harbour office, the red roofs of the shopping street and the green dome of Mount Aoba behind them. A frigatebird hangs over the runway. The ferry is a white dot halfway across.',deckY+1);
  // Coral Bay: a quiet public beach, with a place to sit whether or not you buy a drink.
  const [bx,bz]=TROPIC_PLACES.coralBay;
- bench('kitano-coral-bay-0',bx-2,bz,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.');
- bench('kitano-coral-bay-1',bx+2.6,bz+.4,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.');
+ trailBench('beach','kitano-coral-bay-0',bx-2,bz,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.');
+ trailBench('beach','kitano-coral-bay-1',bx+2.6,bz+.4,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.',undefined,1);
  anchor(bx,bz-1.8,'Read the Coral Bay notice','read','Coral Bay','Swimming between the palms only. The reef beyond the turquoise is for looking at, not standing on. For the last ferry, check the board at the landing.');
  world.lastLantern=buildLastLantern({world,register,onAction});
  const [tx,tz]=TROPIC_PLACES.turtleCove;
- bench('kitano-turtle-cove',tx-3,tz+1.5,-1,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.');
+ trailBench('cove','kitano-turtle-cove',tx-3,tz+1.5,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.');
  anchor(tx,tz,'Look into Turtle Cove','read','Turtle Cove','This sheltered inlet is a quiet spot at the east end of the trail. Please leave the shoreline undisturbed.',tropicHeight(tx,tz)+1);
  // Tree trunks are solid where people walk.
  const {palms,trees,pandanus,bananas,rocks}=tropicalPlantings();

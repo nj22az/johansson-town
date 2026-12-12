@@ -241,7 +241,7 @@ export function tropicalPlantings(){
  // placement so the fixed seed elsewhere on the island does not change.
  const clear=(list,r)=>list.filter(p=>clearLanternPlant(p.u,p.v,r*p.scale)&&distanceToTrails(p.u,p.v,[LANTERN_TRAIL])>1.0+Math.min(r*p.scale,.8));
  plantings={palms:clear(palms,4.8),trees:clear(trees,4.4),bushes:clear(bushes,.48),
-  pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2),
+  pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2).filter(p=>Math.abs(p.u-P.lookout[0])>3.18||Math.abs(p.v-P.lookout[1])>3.18),
   rocks:clear(rocks,.75),driftwood:clear(driftwood,.65),shells};
  return plantings;
 }

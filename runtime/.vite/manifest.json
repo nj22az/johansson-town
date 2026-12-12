@@ -1,25 +1,25 @@
 {
-  "_actors-R-o4uhqc.js": {
-    "file": "actors-R-o4uhqc.js",
+  "_actors-3uT1o_Wi.js": {
+    "file": "actors-3uT1o_Wi.js",
     "name": "actors",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_animate-CdERpZnU.js",
-      "_staff-bench-Cr1ug6so.js"
+      "_compact-shops-DD-8jojn.js",
+      "_animate-44XycKNE.js",
+      "_staff-bench-DOOai0-U.js"
     ]
   },
-  "_animate-CdERpZnU.js": {
-    "file": "animate-CdERpZnU.js",
+  "_animate-44XycKNE.js": {
+    "file": "animate-44XycKNE.js",
     "name": "animate",
     "imports": [
-      "_pixar-BeakoUnn.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_pixar-B8MEDflu.js",
+      "_compact-shops-DD-8jojn.js",
+      "_resident-personalities-4mtijeA0.js"
     ]
   },
-  "_compact-shops-DE8mRjZU.js": {
-    "file": "compact-shops-DE8mRjZU.js",
+  "_compact-shops-DD-8jojn.js": {
+    "file": "compact-shops-DD-8jojn.js",
     "name": "compact-shops",
     "isDynamicEntry": true,
     "dynamicImports": [
@@ -30,94 +30,94 @@
     "file": "ferry-ship-DRFqjhtp.js",
     "name": "ferry-ship"
   },
-  "_fish-DZ48kwDf.js": {
-    "file": "fish-DZ48kwDf.js",
+  "_fish-DK1VLj2f.js": {
+    "file": "fish-DK1VLj2f.js",
     "name": "fish",
     "imports": [
-      "_staff-bench-Cr1ug6so.js",
-      "_compact-shops-DE8mRjZU.js",
+      "_staff-bench-DOOai0-U.js",
+      "_compact-shops-DD-8jojn.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_resident-personalities-4mtijeA0.js"
     ],
     "dynamicImports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_compact-shops-DE8mRjZU.js",
+      "_compact-shops-DD-8jojn.js",
+      "_compact-shops-DD-8jojn.js",
       "src/world/ferry-engine-room-asset.js"
     ]
   },
-  "_friendship-B7FVRZeq.js": {
-    "file": "friendship-B7FVRZeq.js",
+  "_friendship-CsoNmhos.js": {
+    "file": "friendship-CsoNmhos.js",
     "name": "friendship",
     "imports": [
-      "_fish-DZ48kwDf.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_fish-DK1VLj2f.js",
+      "_resident-personalities-4mtijeA0.js"
     ]
   },
-  "_halloween-C_OynZk1.js": {
-    "file": "halloween-C_OynZk1.js",
+  "_halloween-DIiMbHIG.js": {
+    "file": "halloween-DIiMbHIG.js",
     "name": "halloween",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_fish-DZ48kwDf.js",
-      "_animate-CdERpZnU.js",
-      "_resident-personalities-C7yzS7AE.js",
-      "_actors-R-o4uhqc.js",
-      "_storyteller-CqtvUDTO.js",
-      "_staff-bench-Cr1ug6so.js",
+      "_compact-shops-DD-8jojn.js",
+      "_fish-DK1VLj2f.js",
+      "_animate-44XycKNE.js",
+      "_resident-personalities-4mtijeA0.js",
+      "_actors-3uT1o_Wi.js",
+      "_storyteller-CJFKXzjI.js",
+      "_staff-bench-DOOai0-U.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_hat-models-BB1H90YX.js"
+      "_hat-models-BQJZgmSn.js"
     ],
     "dynamicImports": [
-      "_compact-shops-DE8mRjZU.js",
+      "_compact-shops-DD-8jojn.js",
       "node_modules/meshoptimizer/meshopt_decoder.mjs"
     ]
   },
-  "_hat-models-BB1H90YX.js": {
-    "file": "hat-models-BB1H90YX.js",
+  "_hat-models-BQJZgmSn.js": {
+    "file": "hat-models-BQJZgmSn.js",
     "name": "hat-models",
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_animate-CdERpZnU.js"
+      "_compact-shops-DD-8jojn.js",
+      "_animate-44XycKNE.js"
     ]
   },
-  "_onsen-B0l9uwhr.js": {
-    "file": "onsen-B0l9uwhr.js",
+  "_onsen-B3jd8V3E.js": {
+    "file": "onsen-B3jd8V3E.js",
     "name": "onsen",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_fish-DZ48kwDf.js",
-      "_animate-CdERpZnU.js",
-      "_halloween-C_OynZk1.js"
+      "_compact-shops-DD-8jojn.js",
+      "_fish-DK1VLj2f.js",
+      "_animate-44XycKNE.js",
+      "_halloween-DIiMbHIG.js"
     ]
   },
-  "_pixar-BeakoUnn.js": {
-    "file": "pixar-BeakoUnn.js",
+  "_pixar-B8MEDflu.js": {
+    "file": "pixar-B8MEDflu.js",
     "name": "pixar",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js"
+      "_compact-shops-DD-8jojn.js"
     ]
   },
-  "_resident-personalities-C7yzS7AE.js": {
-    "file": "resident-personalities-C7yzS7AE.js",
+  "_resident-personalities-4mtijeA0.js": {
+    "file": "resident-personalities-4mtijeA0.js",
     "name": "resident-personalities",
     "imports": [
-      "_compact-shops-DE8mRjZU.js"
+      "_compact-shops-DD-8jojn.js"
     ]
   },
-  "_sakura-interior-BNKqCYsU.js": {
-    "file": "sakura-interior-BNKqCYsU.js",
+  "_sakura-interior-oP4nlcAf.js": {
+    "file": "sakura-interior-oP4nlcAf.js",
     "name": "sakura-interior",
     "isDynamicEntry": true,
     "imports": [
-      "_halloween-C_OynZk1.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_resident-personalities-C7yzS7AE.js",
-      "_fish-DZ48kwDf.js",
-      "_actors-R-o4uhqc.js",
-      "_hat-models-BB1H90YX.js"
+      "_halloween-DIiMbHIG.js",
+      "_compact-shops-DD-8jojn.js",
+      "_resident-personalities-4mtijeA0.js",
+      "_fish-DK1VLj2f.js",
+      "_actors-3uT1o_Wi.js",
+      "_hat-models-BQJZgmSn.js"
     ]
   },
   "_spector.bundle-_JPoFEkN.js": {
@@ -125,32 +125,32 @@
     "name": "spector.bundle",
     "isDynamicEntry": true
   },
-  "_staff-bench-Cr1ug6so.js": {
-    "file": "staff-bench-Cr1ug6so.js",
+  "_staff-bench-DOOai0-U.js": {
+    "file": "staff-bench-DOOai0-U.js",
     "name": "staff-bench",
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_compact-shops-DD-8jojn.js",
+      "_resident-personalities-4mtijeA0.js"
     ]
   },
   "_startup-recovery-BAUm7Puh.js": {
     "file": "startup-recovery-BAUm7Puh.js",
     "name": "startup-recovery"
   },
-  "_storyteller-CqtvUDTO.js": {
-    "file": "storyteller-CqtvUDTO.js",
+  "_storyteller-CJFKXzjI.js": {
+    "file": "storyteller-CJFKXzjI.js",
     "name": "storyteller",
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
+      "_compact-shops-DD-8jojn.js",
       "_ferry-ship-DRFqjhtp.js"
     ]
   },
-  "_studio-handoff-B-FkZUv8.js": {
-    "file": "studio-handoff-B-FkZUv8.js",
+  "_studio-handoff-C1Ng6PxN.js": {
+    "file": "studio-handoff-C1Ng6PxN.js",
     "name": "studio-handoff",
     "imports": [
-      "_staff-bench-Cr1ug6so.js",
-      "_compact-shops-DE8mRjZU.js"
+      "_staff-bench-DOOai0-U.js",
+      "_compact-shops-DD-8jojn.js"
     ]
   },
   "_thuan-voice-Dz-XGNqd.js": {
@@ -164,41 +164,41 @@
     "isDynamicEntry": true
   },
   "src/audio/town-audio.js?snappy=1": {
-    "file": "audio-DuZNdpwV.js",
+    "file": "audio-B3-DOkMR.js",
     "name": "audio",
     "src": "src/audio/town-audio.js?snappy=1",
     "isEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js"
+      "_compact-shops-DD-8jojn.js"
     ]
   },
   "src/avatars/guide-portraits.js": {
-    "file": "portraits-z5zF_qKU.js",
+    "file": "portraits-DPuiovh2.js",
     "name": "portraits",
     "src": "src/avatars/guide-portraits.js",
     "isEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_animate-CdERpZnU.js",
-      "_staff-bench-Cr1ug6so.js",
-      "_studio-handoff-B-FkZUv8.js",
-      "_actors-R-o4uhqc.js",
-      "_hat-models-BB1H90YX.js",
-      "_pixar-BeakoUnn.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_compact-shops-DD-8jojn.js",
+      "_animate-44XycKNE.js",
+      "_staff-bench-DOOai0-U.js",
+      "_studio-handoff-C1Ng6PxN.js",
+      "_actors-3uT1o_Wi.js",
+      "_hat-models-BQJZgmSn.js",
+      "_pixar-B8MEDflu.js",
+      "_resident-personalities-4mtijeA0.js"
     ]
   },
   "src/boot.js": {
-    "file": "boot-qLPIYrut.js",
+    "file": "boot-CRBJWmGJ.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
+      "_compact-shops-DD-8jojn.js",
       "_startup-recovery-BAUm7Puh.js"
     ],
     "dynamicImports": [
-      "_pixar-BeakoUnn.js",
+      "_pixar-B8MEDflu.js",
       "touch-ui.js?ui=controls-3",
       "src/game.js?snappy=1",
       "webmcp.js",
@@ -206,145 +206,145 @@
     ]
   },
   "src/feed/mount.js": {
-    "file": "feed-C07aTF8T.js",
+    "file": "feed-CVVKkFwI.js",
     "name": "feed",
     "src": "src/feed/mount.js",
     "isEntry": true,
     "imports": [
-      "_storyteller-CqtvUDTO.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_animate-CdERpZnU.js",
-      "_hat-models-BB1H90YX.js",
+      "_storyteller-CJFKXzjI.js",
+      "_compact-shops-DD-8jojn.js",
+      "_animate-44XycKNE.js",
+      "_hat-models-BQJZgmSn.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_pixar-BeakoUnn.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_pixar-B8MEDflu.js",
+      "_resident-personalities-4mtijeA0.js"
     ],
     "dynamicImports": [
       "src/scene/scene-world.js"
     ]
   },
   "src/game.js?snappy=1": {
-    "file": "game-BmR8goK4.js",
+    "file": "game-DiHopU0G.js",
     "name": "game",
     "src": "src/game.js?snappy=1",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_halloween-C_OynZk1.js",
+      "_compact-shops-DD-8jojn.js",
+      "_halloween-DIiMbHIG.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_fish-DZ48kwDf.js",
-      "_resident-personalities-C7yzS7AE.js",
-      "_actors-R-o4uhqc.js",
+      "_fish-DK1VLj2f.js",
+      "_resident-personalities-4mtijeA0.js",
+      "_actors-3uT1o_Wi.js",
       "_startup-recovery-BAUm7Puh.js",
-      "_animate-CdERpZnU.js",
-      "_staff-bench-Cr1ug6so.js",
-      "_pixar-BeakoUnn.js",
-      "_onsen-B0l9uwhr.js",
-      "_sakura-interior-BNKqCYsU.js",
+      "_animate-44XycKNE.js",
+      "_staff-bench-DOOai0-U.js",
+      "_pixar-B8MEDflu.js",
+      "_onsen-B3jd8V3E.js",
+      "_sakura-interior-oP4nlcAf.js",
       "src/world/interiors/sato-ramen.js",
-      "_storyteller-CqtvUDTO.js",
-      "_friendship-B7FVRZeq.js",
+      "_storyteller-CJFKXzjI.js",
+      "_friendship-CsoNmhos.js",
       "src/world/interiors/town-hall.js",
-      "_studio-handoff-B-FkZUv8.js",
+      "_studio-handoff-C1Ng6PxN.js",
       "_thuan-voice-Dz-XGNqd.js",
-      "_hat-models-BB1H90YX.js"
+      "_hat-models-BQJZgmSn.js"
     ],
     "dynamicImports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_compact-shops-DE8mRjZU.js",
+      "_compact-shops-DD-8jojn.js",
+      "_compact-shops-DD-8jojn.js",
       "_spector.bundle-_JPoFEkN.js",
       "src/music/concert.js"
     ]
   },
   "src/music/concert.js": {
-    "file": "concert-JgRFcjA-.js",
+    "file": "concert-GavIk7cB.js",
     "name": "concert",
     "src": "src/music/concert.js",
     "isDynamicEntry": true,
     "imports": [
       "_thuan-voice-Dz-XGNqd.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_animate-CdERpZnU.js",
-      "_pixar-BeakoUnn.js",
-      "_resident-personalities-C7yzS7AE.js"
+      "_compact-shops-DD-8jojn.js",
+      "_animate-44XycKNE.js",
+      "_pixar-B8MEDflu.js",
+      "_resident-personalities-4mtijeA0.js"
     ]
   },
   "src/scene/scene-world.js": {
-    "file": "scene-world-BzOVAlC6.js",
+    "file": "scene-world-DFiaIb3i.js",
     "name": "scene-world",
     "src": "src/scene/scene-world.js",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_halloween-C_OynZk1.js",
-      "_staff-bench-Cr1ug6so.js",
-      "_fish-DZ48kwDf.js",
-      "_actors-R-o4uhqc.js",
-      "_animate-CdERpZnU.js",
-      "_pixar-BeakoUnn.js",
-      "_resident-personalities-C7yzS7AE.js",
-      "_storyteller-CqtvUDTO.js",
+      "_compact-shops-DD-8jojn.js",
+      "_halloween-DIiMbHIG.js",
+      "_staff-bench-DOOai0-U.js",
+      "_fish-DK1VLj2f.js",
+      "_actors-3uT1o_Wi.js",
+      "_animate-44XycKNE.js",
+      "_pixar-B8MEDflu.js",
+      "_resident-personalities-4mtijeA0.js",
+      "_storyteller-CJFKXzjI.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_hat-models-BB1H90YX.js"
+      "_hat-models-BQJZgmSn.js"
     ],
     "dynamicImports": [
-      "_sakura-interior-BNKqCYsU.js",
-      "_halloween-C_OynZk1.js",
+      "_sakura-interior-oP4nlcAf.js",
+      "_halloween-DIiMbHIG.js",
       "src/world/interiors/sato-ramen.js",
-      "_actors-R-o4uhqc.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_onsen-B0l9uwhr.js",
+      "_actors-3uT1o_Wi.js",
+      "_compact-shops-DD-8jojn.js",
+      "_compact-shops-DD-8jojn.js",
+      "_compact-shops-DD-8jojn.js",
+      "_compact-shops-DD-8jojn.js",
+      "_onsen-B3jd8V3E.js",
       "src/world/interiors/town-hall.js"
     ]
   },
   "src/world/ferry-engine-room-asset.js": {
-    "file": "ferry-engine-room-asset-BsCuR1AO.js",
+    "file": "ferry-engine-room-asset-B87YhuPH.js",
     "name": "ferry-engine-room-asset",
     "src": "src/world/ferry-engine-room-asset.js",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js"
+      "_compact-shops-DD-8jojn.js"
     ]
   },
   "src/world/interiors/sato-ramen.js": {
-    "file": "sato-ramen-BErTJcif.js",
+    "file": "sato-ramen-RVcoKTFP.js",
     "name": "sato-ramen",
     "src": "src/world/interiors/sato-ramen.js",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_halloween-C_OynZk1.js",
-      "_fish-DZ48kwDf.js",
-      "_staff-bench-Cr1ug6so.js",
-      "_resident-personalities-C7yzS7AE.js",
+      "_compact-shops-DD-8jojn.js",
+      "_halloween-DIiMbHIG.js",
+      "_fish-DK1VLj2f.js",
+      "_staff-bench-DOOai0-U.js",
+      "_resident-personalities-4mtijeA0.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_animate-CdERpZnU.js",
-      "_pixar-BeakoUnn.js",
-      "_actors-R-o4uhqc.js",
-      "_storyteller-CqtvUDTO.js",
-      "_hat-models-BB1H90YX.js"
+      "_animate-44XycKNE.js",
+      "_pixar-B8MEDflu.js",
+      "_actors-3uT1o_Wi.js",
+      "_storyteller-CJFKXzjI.js",
+      "_hat-models-BQJZgmSn.js"
     ]
   },
   "src/world/interiors/town-hall.js": {
-    "file": "town-hall-BkXdpJuS.js",
+    "file": "town-hall-ELnD4Zgi.js",
     "name": "town-hall",
     "src": "src/world/interiors/town-hall.js",
     "isDynamicEntry": true,
     "imports": [
-      "_compact-shops-DE8mRjZU.js",
-      "_fish-DZ48kwDf.js",
-      "_animate-CdERpZnU.js",
-      "_halloween-C_OynZk1.js",
-      "_staff-bench-Cr1ug6so.js",
-      "_resident-personalities-C7yzS7AE.js",
+      "_compact-shops-DD-8jojn.js",
+      "_fish-DK1VLj2f.js",
+      "_animate-44XycKNE.js",
+      "_halloween-DIiMbHIG.js",
+      "_staff-bench-DOOai0-U.js",
+      "_resident-personalities-4mtijeA0.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_pixar-BeakoUnn.js",
-      "_actors-R-o4uhqc.js",
-      "_storyteller-CqtvUDTO.js",
-      "_hat-models-BB1H90YX.js"
+      "_pixar-B8MEDflu.js",
+      "_actors-3uT1o_Wi.js",
+      "_storyteller-CJFKXzjI.js",
+      "_hat-models-BQJZgmSn.js"
     ]
   },
   "src/world/tree-design-data.js": {
@@ -354,16 +354,16 @@
     "isDynamicEntry": true
   },
   "title-menu.js": {
-    "file": "title-menu-BTfZvYLs.js",
+    "file": "title-menu-B9y_9nYt.js",
     "name": "title-menu",
     "src": "title-menu.js",
     "isEntry": true,
     "imports": [
-      "_staff-bench-Cr1ug6so.js",
-      "_friendship-B7FVRZeq.js",
-      "_compact-shops-DE8mRjZU.js",
-      "_resident-personalities-C7yzS7AE.js",
-      "_fish-DZ48kwDf.js",
+      "_staff-bench-DOOai0-U.js",
+      "_friendship-CsoNmhos.js",
+      "_compact-shops-DD-8jojn.js",
+      "_resident-personalities-4mtijeA0.js",
+      "_fish-DK1VLj2f.js",
       "_ferry-ship-DRFqjhtp.js"
     ]
   },

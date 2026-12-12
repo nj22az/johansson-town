@@ -1,3 +1,9 @@
+# Kitano’s trail benches · 12 December 2026
+
+[Three bench designs and their checks](docs/KITANO-TRAIL-BENCHES.md). Four public seats rebuilt in the Kitano review draft; no publication.
+
+---
+
 # Kitano’s painted arrival · 12 December 2026
 
 [Art direction and verification](docs/KITANO-PAINTED-ARRIVAL.md). This is a local interactive-anime art pass in Kitano’s review draft, not a town-wide filter or a published release.
