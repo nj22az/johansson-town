@@ -29,4 +29,11 @@ test('airport signs present their textured front to the actual customer and gate
  for(const shop of AIRPORT_SHOPS)facesCustomer(shop.title,'Visit '+shop.title);
  for(const gate of AIRPORT_GATES)facesCustomer(gate.title,'Read gate '+gate.id);
  facesCustomer('CORAL BAY ↓  ·  HINATA LOOKOUT ↗','Read the island trail map');
+ facesCustomer('KITANO-JIMA · ISLAND WALKS','Read the landing board');
+ facesCustomer('CORAL BAY  /  HINATA','Read the trail fork sign');
+ assert.deepEqual(AIRPORT_SHOPS.map(s=>s.items),[[['Departure coffee',100],['Airport noodle lunch',280]]]);
+ assert.deepEqual(AIRPORT_GATES.map(g=>g.id),[1]);
+ assert.equal(anchors.has('Visit Island Crafts'),false);
+ assert.equal(anchors.has('Read gate 2'),false);
+ assert.equal(island.getObjectByName('Rental parasol'),undefined);
 });

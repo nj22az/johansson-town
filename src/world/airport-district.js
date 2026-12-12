@@ -4,23 +4,17 @@ import {AIRPORT_PLAZA as P,AIRPORT_SHOPS,AIRPORT_GATES} from './airport-district
 import {airportWorld,AIRPORT_HEIGHT,AIRPORT_PUBLIC_FLOORS} from './airport-ground.js';
 import {TROPIC_PLACES,tropicHeight,tropicalPlantings} from './tropical-island.js';
 import {SEA_LEVEL} from './ocean.js';
+import {FERRY_TIMETABLE} from './ferry-timetable.js';
+import {serviceTime} from '../people/commuter-schedule.js';
 import {AIRPORT_ISLAND} from './airport-island.js';
 import {TREE_REBUILD,treeBarkEnvelope,PALM_VARIANTS,FOREST_VARIANTS} from './tree-designs.js';
 import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,shelfGoods} from './island-architecture.js';
 
 import {buildLastLantern,buildLastLanternFar} from './last-lantern.js';
 
-/**
- * The airport's public side and the island's stopping places, in Kitano-jima's frame.
- *
- * A small airport, as an island this size has: travellers step off the ferry onto the quay,
- * walk past check-in into a paved plaza with three kiosks (coffee for the early flight,
- * noodles for the wait, island crafts to take home) and sit in a thatched lounge that looks
- * straight down the runway. From the plaza a sand trail leads to Coral Bay and up through
- * the jungle to the Hinata lookout, then down to Turtle Cove. Every seat, sign and kiosk
- * here has someone it is for; the readable notes say who.
- */
-const KIOSK_COLOURS=[0x5fb7b0,0xf08a6c,0xf2c84b];
+/** Kitano's working terminal and the public stopping places along its walking trail. */
+const LAST_BOAT=serviceTime(FERRY_TIMETABLE.filter(s=>s.from==='airport'&&s.to==='town').at(-1).departs);
+const KIOSK_COLOUR=0x5fb7b0,KIOSK_ROOF=0x6f9a9c;
 export function buildAirportDistrict({world,register,onAction}){
  const root=world.airportIsland.group,materials=new Map(),yaw=root.rotation.y;
  const material=c=>{if(!materials.has(c))materials.set(c,new THREE.MeshStandardMaterial({color:c,roughness:.86}));return materials.get(c);};
@@ -44,18 +38,16 @@ export function buildAirportDistrict({world,register,onAction}){
  // The plaza: one paved floor from check-in to the kiosks, at the height its walk record gives.
  const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
  box('Airport terminal plaza',[P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7dcc2);
- // Three kiosks along the plaza's south edge, their counters open to the passing travellers.
- // Each kiosk is an open timber booth: back and side walls, a counter at the front, the
- // shelves behind it stocked with what it sells, a corrugated roof and a striped awning.
- const STOCK=[{kind:'cans',palette:[0x6b4a2e,0xe9e2d2,0xb8352e,0x2f5f8a]},{kind:'cans',palette:[0xd8a03a,0xc4472b,0xf2ead8,0x3a7d3a]},{kind:'crafts',palette:[0xb98a52,0x7a9a6a,0xd9c49a,0x4f7fa0,0xb85a3a]}];
- AIRPORT_SHOPS.forEach((shop,i)=>{
-  const c=KIOSK_COLOURS[i],x=shop.x,z=shop.z,b=plazaY;
+ // One staffed counter is enough for the commuter service; both practical purchases stay.
+ const STOCK={kind:'cans',palette:[0x6b4a2e,0xe9e2d2,0xb8352e,0x2f5f8a]};
+ AIRPORT_SHOPS.forEach(shop=>{
+  const c=KIOSK_COLOUR,x=shop.x,z=shop.z,b=plazaY;
   box(shop.title+' back wall',[6,2.8,.14],[x,b+1.4,z+1.73],c);
   for(const dx of [-2.93,2.93])box(shop.title+' side wall',[.14,2.8,2.8],[x+dx,b+1.4,z+.4],c);
   box(shop.title+' counter',[5.6,1,.6],[x,b+.5,z-.75],0xf4ecd8);box(shop.title+' counter top',[5.8,.06,.75],[x,b+1.03,z-.75],0x8a6a46);
   {const [cx,cz]=airportWorld(x,z+.45);world.colliders.push({id:shop.title+' kiosk',x:cx,z:cz,yaw,w:6,d:3,minY:SEA_LEVEL+b-.2,height:3.2});}
-  piece(shop.title+' shelves',shelfGoods({w:5.2,rows:3,seed:i+1,...STOCK[i]}),x,b+.9,z+1.45);
-  piece(shop.title+' roof',corrugatedRoof({w:6.8,d:4,pitch:.12,color:[0x6f9a9c,0xa86a4a,0x7c8f6a][i],seed:i}),x,b+3.05,z+.3);
+  piece(shop.title+' shelves',shelfGoods({w:5.2,rows:3,seed:1,...STOCK}),x,b+.9,z+1.45);
+  piece(shop.title+' roof',corrugatedRoof({w:6.8,d:4,pitch:.12,color:KIOSK_ROOF,seed:0}),x,b+3.05,z+.3);
   piece(shop.title+' awning',stripedAwning({w:5.8,depth:1.1,drop:.5,stripes:[0xf4ecd8,c]}),x,b+2.6,z-1.1,Math.PI);
   sign(shop.title,x,z-1.12,5.4,b+2.05,0x2f6f7a,Math.PI);
   anchor(x,z-3.6,'Visit '+shop.title,'airport-shop',shop.title,shop,b+1);
@@ -65,34 +57,44 @@ export function buildAirportDistrict({world,register,onAction}){
  for(const [dx,dz] of [[-4,-3],[4,-3],[-4,3],[4,3]]){piece('Lounge bamboo post',bambooPost(3.3,.11),lx+dx,plazaY,lz+dz);const [cx,cz]=airportWorld(lx+dx,lz+dz);world.colliders.push({id:'Lounge post',x:cx,z:cz,yaw,w:.3,d:.3,minY:SEA_LEVEL+plazaY-.2,height:3.6});}
  piece('Departure lounge thatch',thatchRoof({w:8.6,d:6.6,height:2.3,overhang:.6,seed:4}),lx,plazaY+3.15,lz);
  for(let i=0;i<4;i++)bench('airport-gate-a'+i,lx+(i%2?2.3:-2.3),lz+(i<2?-1.2:1.6),1,'Departure lounge','You sit in the shade of the thatch and watch the windsock over the runway. The commuter to Naha boards from Gate 1.',plazaY);
- AIRPORT_GATES.forEach((gate,i)=>{const x=lx+(i?2.6:-2.6);sign(gate.title,x,lz-3.4,4.2,plazaY+2.7,0x2f6f7a);anchor(x,lz-1.4,'Read gate '+gate.id,'read','Gate '+gate.id,gate.id===1?'Naha commuter flights board here. Buy your ticket and check in at the counter before departure.':'Gate 2 opens for the extra summer flight. Otherwise the commuter boards at Gate 1.',plazaY+1);});
+ AIRPORT_GATES.forEach(gate=>{sign(gate.title,lx,lz-3.4,4.2,plazaY+2.7,0x2f6f7a);anchor(lx,lz-1.4,'Read gate '+gate.id,'read','Gate '+gate.id,'All Naha commuter flights use this gate. Buy your ticket and check in at the counter before departure.',plazaY+1);});
  sign('KITANO-JIMA AIRPORT',(P.minX+P.maxX)/2-6,P.minZ+.3,14,plazaY+3.2,0x2f6f7a,Math.PI);
  box('Airport sign posts',[.2,3.2,.2],[(P.minX+P.maxX)/2-12.6,plazaY+1.6,P.minZ+.3],0x7a5a3c);box('Airport sign posts',[.2,3.2,.2],[(P.minX+P.maxX)/2+.6,plazaY+1.6,P.minZ+.3],0x7a5a3c);
  // The trail head: a timber gateway over the path, its board read from the plaza.
  {const gy=ground(-4.5,P.maxZ+1.2);sign('CORAL BAY ↓  ·  HINATA LOOKOUT ↗',-4.5,P.maxZ+1.2,6.4,gy+2.9,0x6a5a3a,Math.PI);for(const dx of [-3.4,3.4])box('Trail gateway post',[.22,3.6,.22],[-4.5+dx,gy+1.8,P.maxZ+1.2],0x7a5a3c,true);box('Trail gateway beam',[7.2,.22,.26],[-4.5,gy+3.62,P.maxZ+1.2],0x7a5a3c);}
- anchor(-4.5,P.maxZ-.6,'Read the island trail map','read','Kitano-jima trails','A sand trail leaves the plaza for Coral Bay, five minutes down through the palms. At the fork it climbs through the jungle to the Hinata lookout, where you can see the whole strait and Minato on the far shore, and comes down to Turtle Cove on the east side. Keep to the trail on the hill; the airport side of the fence is closed.',plazaY+1);
+ anchor(-4.5,P.maxZ-.6,'Read the island trail map','read','Kitano-jima trails','Follow the sand trail to Coral Bay and The Last Lantern. At the fork take the uphill path for Hinata lookout; keep going over the hill for Turtle Cove. For the ferry, return through this plaza to the pier.',plazaY+1);
+ // A ferry arrival board and a fork marker have a job: orient arrivals without sending them through the cargo stacks.
+ function routeBoard(u,v,angle,label,text,caption,floor=tropicHeight(u,v)){
+  const tone=0x365742;
+  sign(caption,u,v,3.8,floor+1.65,tone,angle);
+  const c=Math.cos(angle),s=Math.sin(angle);
+  for(const d of [-1.68,1.68])box('Kitano trail sign post',[.12,1.8,.12],[u+c*d,floor+.9,v-s*d],0x72583d,true);
+  anchor(u+s*1.1,v+c*1.1,label,'read','Kitano-jima',text,floor+.95);
+ }
+ routeBoard(-45,34.4,Math.PI,'Read the landing board',`For The Last Lantern, Coral Bay and Hinata lookout: follow the passenger walk to the terminal plaza and look for the timber trail gate. The two houses on the lane behind the cargo court are private homes. For Minato, board here. Last scheduled ferry: ${LAST_BOAT}. Be aboard before the departure horn.`,'KITANO-JIMA · ISLAND WALKS',1.22);
+ routeBoard(-8.8,45.4,Math.PI/2,'Read the trail fork sign','Continue downhill between the palms to Coral Bay and The Last Lantern. Turn uphill for Hinata lookout and Turtle Cove. Return uphill to the terminal plaza for the ferry.','CORAL BAY  /  HINATA',tropicHeight(-8.8,45.4));
  // The airport fence, all the way across the island, so the runway is never somewhere you walk.
  const F=TROPIC_PLACES.fence;let east=38;while(east<118&&tropicHeight(east+1,F)>.3)east++;
  for(let u=-52;u<=east;u+=4){const y=ground(u,F);box('Airport perimeter post',[.09,1.3,.09],[u,y+.65,F],0x81918a);if(u+4<=east){const y2=ground(u+4,F),rail=box('Airport perimeter rail',[4.05,.07,.08],[u+2,(y+y2)/2+1,F],0x81918a);rail.rotation.z=Math.atan2(y2-y,4);}}
  // The Hinata lookout: a timber deck on the hilltop, one bench looking out to sea.
  const [ox,oz]=TROPIC_PLACES.lookout,look=AIRPORT_PUBLIC_FLOORS.find(f=>f.id==='kitano-lookout'),deckY=look.y-SEA_LEVEL;
  box('Hinata lookout deck',[look.maxX-look.minX,1.2,look.maxZ-look.minZ],[ox,deckY-.6,oz],0x9c7650);
- for(const [dx,dz,w,d] of [[0,2.85,6,.1],[-2.95,0,.1,6],[2.95,0,.1,6]])box('Lookout rail',[w,.08,d],[ox+dx,deckY+1,oz+dz],0x7a5a3c);
- for(const [dx,dz] of [[-2.9,2.8],[2.9,2.8],[-2.9,-2.8],[2.9,-2.8]])box('Lookout rail post',[.12,1,.12],[ox+dx,deckY+.5,oz+dz],0x7a5a3c,true);
+ // The east/west trail passes through two real gaps; the rest of the edge has colliding rails.
+ for(const [dx,dz,w,d] of [[0,2.85,6,.12],[0,-2.85,6,.12],...[-2.95,2.95].flatMap(x=>[-2.05,2.05].map(z=>[x,z,.12,1.6]))])
+  {for(const h of [.46,.99])box('Lookout rail',[w,.12,d],[ox+dx,deckY+h,oz+dz],0x795b3e);
+   const [x,z]=airportWorld(ox+dx,oz+dz);world.colliders.push({id:'Lookout guard',x,z,yaw,w,d,minY:SEA_LEVEL+deckY,height:1.04});
+   for(const t of [-.5,.5])box('Lookout rail post',[.14,1.05,.14],[ox+dx+(w>d?w*t:0),deckY+.525,oz+dz+(d>w?d*t:0)],0x795b3e);}
  bench('kitano-lookout',ox,oz+1,-1,'Hinata lookout','The jungle drops away below you. Beyond the palms of Coral Bay the strait is every shade of blue, and across it Minato lies along its quay.',deckY);
  anchor(ox,oz-1.5,'Look out from Hinata','read','Hinata lookout','From up here you can count the town: the harbour office, the red roofs of the shopping street and the green dome of Mount Aoba behind them. A frigatebird hangs over the runway. The ferry is a white dot halfway across.',deckY+1);
- // Coral Bay: two benches on the sand for people waiting for the evening flight.
+ // Coral Bay: a quiet public beach, with a place to sit whether or not you buy a drink.
  const [bx,bz]=TROPIC_PLACES.coralBay;
- bench('kitano-coral-bay-0',bx-2,bz,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. Plenty of people come over on the morning ferry just for this.');
- bench('kitano-coral-bay-1',bx+2.6,bz+.4,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. Plenty of people come over on the morning ferry just for this.');
- anchor(bx,bz-1.8,'Read the Coral Bay notice','read','Coral Bay','Swimming between the palms only. The reef beyond the turquoise is for looking at, not standing on. Last ferry to Minato leaves after the evening flight.');
- // The Last Lantern replaces the old Coral Bay hut, keeping its rental beach.
+ bench('kitano-coral-bay-0',bx-2,bz,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.');
+ bench('kitano-coral-bay-1',bx+2.6,bz+.4,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.');
+ anchor(bx,bz-1.8,'Read the Coral Bay notice','read','Coral Bay','Swimming between the palms only. The reef beyond the turquoise is for looking at, not standing on. For the last ferry, check the board at the landing.');
  world.lastLantern=buildLastLantern({world,register,onAction});
- {  for(const [px,pz] of TROPIC_PLACES.parasols){const py=ground(px,pz);box('Rental parasol pole',[.07,2.4,.07],[px,py+1.2,pz],0xe8e2d2);const top=new THREE.Mesh(new THREE.ConeGeometry(1.5,.55,8,1),material(px<-20?0xe0705a:0x3f9fb0));top.name='Rental parasol';top.position.set(px,py+2.45,pz);top.userData.staticProp=true;root.add(top);box('Beach towel',[.9,.02,1.9],[px+.9,py+.03,pz+.3],px<-20?0xf2c84b:0xf4ecd8);}
- }
  const [tx,tz]=TROPIC_PLACES.turtleCove;
- bench('kitano-turtle-cove',tx-3,tz+1.5,-1,'Turtle Cove','You sit still and wait. After a while a dark shape surfaces in the green water, breathes, and slips under again.');
- anchor(tx,tz,'Look into Turtle Cove','read','Turtle Cove','A sheltered inlet under the hill. Green turtles come in on the rising tide to graze; the fishermen from Minato leave this cove alone for them.');
+ bench('kitano-turtle-cove',tx-3,tz+1.5,-1,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.',tropicHeight(tx-3,tz+1.5));
+ anchor(tx,tz,'Look into Turtle Cove','read','Turtle Cove','This sheltered inlet is a quiet spot at the east end of the trail. Please leave the shoreline undisturbed.',tropicHeight(tx,tz)+1);
  // Tree trunks are solid where people walk.
  const {palms,trees,pandanus,bananas,rocks}=tropicalPlantings();
  if(TREE_REBUILD){
@@ -107,19 +109,18 @@ export function buildAirportDistrict({world,register,onAction}){
 
 /**
  * The airport district as it is read from across the strait (kitano-on-demand.js), in the same places and colours: the
- * plaza, the three kiosks and their roofs, the lounge's and the beach bar's thatch, the parasols on the sand and the
+ * plaza, the refreshments roof, the lounge's and the beach bar's thatch, and the
  * lookout's deck. No prompts, no colliders: nobody stands there before the real district is built.
  */
 export function buildAirportDistrictFar(world){
  const root=world.airportIsland.group,far=new THREE.Group();far.name='Kitano-jima distant airport district';root.add(far);
  const mats=new Map(),mat=c=>{if(!mats.has(c))mats.set(c,new THREE.MeshStandardMaterial({color:c,roughness:.9}));return mats.get(c);};
  const box=(size,p,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...size),mat(c));m.position.set(...p);far.add(m);return m;};
- const ground=(u,v)=>Math.max(1.1,tropicHeight(u,v)),plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
+ const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
  box([P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7dcc2);
- AIRPORT_SHOPS.forEach((shop,i)=>{box([6,2.8,2.8],[shop.x,plazaY+1.4,shop.z+.4],KIOSK_COLOURS[i]);box([6.8,.25,4],[shop.x,plazaY+3.05,shop.z+.3],[0x6f9a9c,0xa86a4a,0x7c8f6a][i]);});
+ AIRPORT_SHOPS.forEach(shop=>{box([6,2.8,2.8],[shop.x,plazaY+1.4,shop.z+.4],KIOSK_COLOUR);box([6.8,.25,4],[shop.x,plazaY+3.05,shop.z+.3],KIOSK_ROOF);});
  const thatch=0xc8a868,[lx,lz]=TROPIC_PLACES.lounge;box([8.6,1.2,6.6],[lx,plazaY+3.4,lz],thatch);
  buildLastLanternFar(far);
- for(const [px,pz] of TROPIC_PLACES.parasols){const py=ground(px,pz),top=new THREE.Mesh(new THREE.ConeGeometry(1.5,.55,8,1),mat(px<-20?0xe0705a:0x3f9fb0));top.position.set(px,py+2.45,pz);far.add(top);}
  const [ox,oz]=TROPIC_PLACES.lookout,look=AIRPORT_PUBLIC_FLOORS.find(f=>f.id==='kitano-lookout');box([look.maxX-look.minX,1.2,look.maxZ-look.minZ],[ox,look.y-SEA_LEVEL-.6,oz],0x9c7650);
  return far;
 }

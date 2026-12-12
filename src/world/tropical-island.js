@@ -20,7 +20,7 @@ import {TREE_REBUILD,treeDesignGeometry,PALM_VARIANTS,FOREST_VARIANTS} from './t
  *   the old reclaimed plateau, fenced at v = 16.75. A strip of beach beyond the runway
  *   that nobody walks on: it is what passengers see from the plane.
  * - West: the ferry quay (cargo court and pier), where the Minato car ferry lands.
- * - Terminal plaza, beside check-in: three kiosks a traveller needs and the departure
+ * - Terminal plaza, beside check-in: a refreshments counter and the departure
  *   lounge, a thatched shelter looking at the runway.
  * - South-west: Coral Bay, the long crescent of sand under leaning coconut palms, the
  *   reason people come over on the ferry with a towel.
@@ -49,13 +49,11 @@ export const TROPIC_OUTLINE=Object.freeze(closedSpline(OUTLINE_POINTS).map(p=>Ob
 export const TROPIC_PLACES=Object.freeze({
  fence:16.75,
  plaza:Object.freeze({minX:-8,maxX:36,minZ:21,maxZ:34}),
- kiosks:Object.freeze([[3.5,31.6],[12,31.6],[20.5,31.6]].map(Object.freeze)),
+ refreshments:Object.freeze([12,31.6]),
  lounge:Object.freeze([29.5,26.5]),
  coralBay:Object.freeze([-14,80]),
  /** The beach bar at the top of Coral Bay's sand, where the trail comes out of the palms. */
  beachBar:Object.freeze([LAST_LANTERN.u,LAST_LANTERN.v]),
- /** Parasols and towels the bar rents out, on the dry sand below it. */
- parasols:Object.freeze([[-30,82],[-22,84.5],[-6,82.5]].map(Object.freeze)),
  lookout:Object.freeze([54,68]),
  turtleCove:Object.freeze([92,64]),
  quayU:-53,
@@ -170,7 +168,6 @@ export function tropicalPlantings(){
   if(Math.hypot(u-P.lookout[0],v-P.lookout[1])<(r>1?(u<P.lookout[0]+6?26:14):5)+r)return false;
   if(Math.hypot(u-P.coralBay[0],v-P.coralBay[1])<5+r)return false;
   if(Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<6+r)return false;
-  if(P.parasols.some(([x,z])=>Math.hypot(u-x,v-z)<3+r))return false;
   return plantingTrailDistance(u,v)>1.6+r;
  };
  const airside=(u,v)=>v<P.fence+1.5&&v>-16;
