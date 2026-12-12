@@ -78,3 +78,26 @@ test('both hanger arms enter the fabric at the shoulders and the hook meets the 
   }
  }
 });
+
+test('the bedroom mirror preserves bald and hatted looks independently',()=>{
+ const ui=installDOM();let changes=0;
+ const a=createActivities({say(){},onTime(){},onWeather(){},onShirtChange:()=>changes++});
+ const initial=playerRecipe();
+ function choose(menu,id){
+  ui.button(menu);
+  const select=document.querySelector('#activityBody').lastChild;
+  assert.ok(select.children.some(o=>o.value===id));
+  assert.ok(!select.children.some(o=>['kerchief','headband'].includes(o.value)));
+  select.value=id;select.onchange();
+ }
+ a.action('bedroom-wardrobe');
+ choose('Hats','workcap');ui.button('Apply hat');
+ choose('Hairstyles','bald');ui.button('Preview without hat');
+ assert.equal(playerRecipe().hair.style,initial.hair.style);
+ ui.button('Apply hairstyle');
+ assert.equal(playerRecipe().outfit.hat,'workcap');
+ choose('Hats','none');ui.button('Apply hat');ui.button('Leave');
+ assert.equal(playerRecipe().hair.style,'bald');assert.equal(playerRecipe().outfit.hat,'none');
+ assert.equal(playerRecipe().outfit.top,initial.outfit.top);assert.equal(changes,3);
+ assert.deepEqual(a.state.shirts,[]);
+});

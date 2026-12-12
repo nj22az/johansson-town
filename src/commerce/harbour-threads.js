@@ -3,6 +3,11 @@ import {buildAvatar} from '../avatars/build.js';
 import {CAST_RECIPES} from '../avatars/cast.js';
 import {playerRecipe,savePlayerRecipe} from '../avatars/actors.js';
 
+import {PARTS} from '../avatars/recipe.js';
+import {labelFor} from '../avatars/wardrobe-catalogue.js';
+
+const hairNames={sidepart:'Side part',sweptponytail:'Swept ponytail',longbraids:'Long braids',twinbuns:'Twin buns',longfringe:'Long fringe',softbob:'Soft bob',tiedback:'Tied back',softwave:'Soft wave',sweptmop:'Swept mop'};
+
 // Only the top changes. Shorts, shoes, hat, belt and the player's face stay theirs.
 const shirt=(id,name,price,top,topColour,accent,pattern='none',under='none')=>
  Object.freeze({id,name,price,fit:Object.freeze({top,topColour,accent,pattern,under})});
@@ -24,7 +29,7 @@ export const dressed=(r,s)=>({...r,outfit:{...r.outfit,...s.fit}});
 export function fittingRoom({state,show,body,close,spend,save,changed}){
  let renderer;
  function dispose(){renderer?.dispose();renderer?.forceContextLoss();renderer=null;}
- function preview(recipe,label){
+ function preview(recipe,label,portrait=false){
   if(typeof WebGL2RenderingContext==='undefined')return;
   const a=buildAvatar(recipe,{shadows:false,faceSize:512});
   try{
@@ -34,9 +39,11 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
    }
    const scene=new THREE.Scene(),sun=new THREE.DirectionalLight(0xfff6e8,2.2);
    sun.position.set(3,5,4);scene.add(a.root,new THREE.HemisphereLight(0xffffff,0xdfd7c8,2.1),sun);
-   const h=a.height,half=h*.38,w=half*320/388;
+   const h=a.height,R=a.measure.Rh;
+   const half=portrait?R*(recipe.outfit.hat==='straw'?2.45:2.08):h*.38,w=half*320/388;
+   const y=portrait?a.measure.headCentre:h*.66;
    const camera=new THREE.OrthographicCamera(-w,w,half,-half,.1,12);
-   camera.position.set(0,h*.66,4);camera.lookAt(0,h*.66,0);
+   camera.position.set(0,y,4);camera.lookAt(0,y,0);
    renderer.setScissorTest(true);
    for(const i of [0,1]){
     a.root.rotation.y=i?Math.PI-.42:.16;
@@ -48,6 +55,36 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
    canvas.style.cssText='position:static;inset:auto;display:block;width:100%;max-width:43dvh;height:auto;margin:0 auto 12px;border-radius:16px';
    body.append(canvas);
   }catch{dispose();}finally{a.dispose();renderer?.renderLists.dispose();}
+ }
+ function mirror(slot){
+  const r=playerRecipe(),hat=slot==='hat',choices=PARTS[slot];
+  const title=hat?'Hats':'Hairstyles',current=hat?r.outfit.hat:r.hair.style;
+  const label=id=>hat?labelFor('hat',id):hairNames[id]||id[0].toUpperCase()+id.slice(1);
+  function tryOn(id,bare=false){
+   const next=hat?{...r,outfit:{...r.outfit,hat:id}}:{...r,hair:{...r.hair,style:id}};
+   const buttons=[['Apply '+(hat?'hat':'hairstyle'),()=>{
+    savePlayerRecipe(next);
+    const saved=playerRecipe();
+    if((hat?saved.outfit.hat:saved.hair.style)!==id){
+     show(title,'Could not save your look on this device.',[['Close',close]]);return;
+    }
+    changed();save();open(false);
+   },id===current]];
+   if(!hat&&r.outfit.hat!=='none')buttons.push([bare?'Preview with hat':'Preview without hat',()=>tryOn(id,!bare)]);
+   buttons.push(['Back to wardrobe',()=>open(false)],['Leave',close]);
+   show(title,bare?'Preview only · Your hat stays equipped.':'Choose a look at the mirror.',buttons);
+   const select=document.createElement('select');
+   select.setAttribute('aria-label',title);
+   select.style.cssText='display:block;width:100%;margin:0 auto 10px;padding:10px;font:inherit;border:1px solid #769088;border-radius:12px;color:#23483f;background:#fff9e9';
+   for(const choice of choices){
+    const option=document.createElement('option');
+    option.value=choice;option.textContent=label(choice)+(choice===current?' · Current':'');select.append(option);
+   }
+   select.value=id;select.onchange=()=>tryOn(select.value,bare);body.append(select);
+   preview(bare?{...next,outfit:{...next.outfit,hat:'none'}}:next,label(id),true);
+   select.focus();
+  }
+  tryOn(current);
  }
  function open(shop,canBuy=()=>true){
   const owns=s=>!s.price||state.shirts.includes(s.id);
@@ -74,6 +111,7 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
    }
    const buttons=[[on?'Wearing now':owned?'Wear this shirt':'Buy & wear · '+price,wear,on]];
    if(items.length>1)buttons.push(['‹ Previous',()=>view((i+items.length-1)%items.length)],['Next ›',()=>view((i+1)%items.length)]);
+   if(!shop)buttons.push(['Hairstyles',()=>mirror('hair')],['Hats',()=>mirror('hat')]);
    buttons.push(['Leave',close]);
    const hint=shop?'Johansson Mart':items.length===1?'Find more at Johansson Mart in Kitahama.':'Your collection';
    show(title,item.name+' · '+price+'\n'+hint+'   '+(i+1)+' / '+items.length,buttons);
