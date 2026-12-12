@@ -75,12 +75,12 @@ const NORTH_BLOCK=dress({
  status:'dressed',name:'The lane garden and Kitahama monthly parking',use:Object.freeze(['vegetable-garden','monthly-parking']),
  for:'1, 2 and 3 Kitahama (the garden); Kōji, Nhung and Erik (the parking); the Kitahama residents’ association, which lets both',
  why:'Kitahama’s houses are walled plots with a pedestrian gate and no drive, and their yards are full (1 Kitahama’s hinpun and herb pots, Mrs Sato’s stock pot on the back step, Kōji’s fish boxes), so the lane wanted ground to grow on and somewhere to leave a car off the 3 m lanes. Cars come up the approach from the beach, so the bays are at its end; the garden is where the households are.',
- ground:'grass, as every Kitahama lot; crushed coral under the three bays; concrete under Johansson Mart and its forecourt',
+ ground:'grass, as every Kitahama lot; crushed coral under the three bays; concrete under J-Mart and its forecourt',
  hours:'The garden is busiest from six to eight in the morning and after five, out of the sun. The cars hardly move: everything on Minato is a walk away.',
  stories:Object.freeze(['the first gōyā of the summer, and whose turn it is','Erik under his bonnet on his week ashore, Chin and Tetsu leaning on the wing','Nhung’s car going out at night for a house call','crows and the negi','Thao teaching Riku the Vietnamese names of the herbs','the bay to let']),
  props:[
   prop('herb-bed','Thao’s herb bed: lemongrass, rau răm and perilla',R(18.4,23.4,62.8,64.0),1.3,'1 Kitahama is across the lane; the herbs her family cooks with are not sold on the island'),
-  prop('negi-bed','Mrs Sato’s spring onions',R(24.6,27.8,62.8,64.0),.8,'for her own kitchen at 2 Kitahama; she likes to pull them the minute she needs them (shortened on 27 October 2026, when the parking moved west for Johansson Mart)'),
+  prop('negi-bed','Mrs Sato’s spring onions',R(24.6,27.8,62.8,64.0),.8,'for her own kitchen at 2 Kitahama; she likes to pull them the minute she needs them (shortened on 27 October 2026, when the parking moved west for J-Mart)'),
   prop('greens-bed','Nhung’s island greens: handama and island lettuce',R(18.4,23.4,65.4,66.6),.6,'3 Kitahama is next door, and Nhung cooks for three'),
   prop('sunflower-bed','Riku’s sunflowers',R(24.6,27.8,65.4,66.6),2.15,'his own bed, planted for the school’s growing project; the tallest is measured against the shed'),
   prop('wheelbarrow','the garden’s wheelbarrow',R(22.3,23.6,68.3,68.9),.7,'for the compost and the red earth'),
@@ -98,7 +98,7 @@ const NORTH_BLOCK=dress({
  ],
  flat:[
   flat('parking-gravel','crushed coral under the three bays, the white lines and the wheel stops',R(27.9,35.45,62.2,67.55),'cars on grass rut it in the rains'),
-  flat('shop-apron','Johansson Mart’s concrete: its floor slab and the forecourt in front, where the machines, the bins and the A-board stand',R(35.5,42.0,62.0,70.3),'a shop stands on concrete, and the forecourt is swept every evening (okinawa/kitahama-shop.js)'),
+  flat('shop-apron','J-Mart’s concrete: its floor slab and the forecourt in front, where the machines, the bins and the A-board stand',R(35.5,42.0,62.0,70.3),'a shop stands on concrete, and the forecourt is swept every evening (okinawa/kitahama-shop.js)'),
  ],
  signs:[{name:'Kitahama monthly parking sign',says:'月極駐車場 · 空きなし · 契約車以外駐車禁止 · 北浜自治会',english:'Monthly parking. No bays free. Contract holders only. Kitahama residents’ association.'}],
  prompts:['Look at the lane garden','Read the monthly parking sign','Look under Erik’s bonnet'],
@@ -277,7 +277,7 @@ const cleared=(id,formerly,district,r,ground,cleared,why,dressing)=>Object.freez
 const PHASE_4='2026-10-19, phase 4 of docs/CAST-CONSOLIDATION.md',HOUSING='2026-10-18, the housing project (docs/MINATO-HOMES-IMPLEMENTATION.md)';
 export const CLEARED_LOTS=Object.freeze([
  cleared('kitahama-4-lot','kitahama-4','Kitahama',rect(20,28,62,71),'grass',PHASE_4,'the postman’s house: the post is Ms Ganaha’s counter at the terminal, and the round went with him',partOf('kitahama-north-block','the lane garden')),
- cleared('kitahama-5-lot','kitahama-5','Kitahama',rect(33,41,62,71),'grass',PHASE_4,'Grandmother Chinen’s house: she retired with only her family history kept, as Tetsuo’s mother',partOf('kitahama-north-block','Johansson Mart (the owner, 27 October 2026), with the monthly parking’s east end, its hedge and the gōyā curtain beside it')),
+ cleared('kitahama-5-lot','kitahama-5','Kitahama',rect(33,41,62,71),'grass',PHASE_4,'Grandmother Chinen’s house: she retired with only her family history kept, as Tetsuo’s mother',partOf('kitahama-north-block','J-Mart (the owner, 27 October 2026), with the monthly parking’s east end, its hedge and the gōyā curtain beside it')),
  cleared('kitahama-6-lot','kitahama-6','Kitahama',rect(-32,-24,48,57),'grass',PHASE_4,'the former master’s house: Fuji is the master and keeps Shiosai, not this house too',LOT_6),
  cleared('kitahama-north-block','kitahama-4 and kitahama-5 with the ends of the middle and field lanes','Kitahama',rect(16,42,62,72),'grass',PHASE_4,'with 4 and 5 gone nothing stood on either side of the two side lanes north of the cross lane, so they end at it (kitahama-layout.js) and the ground from 3 Kitahama’s east wall to the approach is one block behind the cross lane',NORTH_BLOCK),
  cleared('kitahama-7-lot','kitahama-7','Kitahama',rect(-19,-11,48,57),'grass',HOUSING,'an empty house the housing project removed',LOT_7),

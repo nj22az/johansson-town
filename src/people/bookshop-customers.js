@@ -24,8 +24,8 @@ export function createBookshopCustomers({world,parent,getLayout,getPlayerPositio
   if(sales.some(s=>s.key===key))return;
   if(!ledger.purchase(person.profile.name,clock,'bookshop-paperback','Second-hand paperback',300))return;
   sales.push({key,minute:clock,buyer:person.profile.name,item:'Second-hand paperback',amount:300});state.bookshop.sales=sales.filter(s=>s.minute>clock-365*1440);
-  const transaction='BOOKS-'+key,receipt=fileDocument(state,{type:'Receipt',organisation:'Front-Row Books',author:'Nhung',title:'Paperback sale — '+person.profile.name,source:transaction,transaction,amount:300,text:'FRONT-ROW BOOKS\nSecond-hand paperback: ¥300\nBuyer: '+person.profile.name+'\nCash received: ¥300\nThank you for shopping locally.'},clock);
-  if(receipt)fileDocument(state,{type:'Ledger entry',organisation:'Front-Row Books',author:'Nhung',title:'Bookshop sales posting',source:transaction+'-ledger',transaction,links:[receipt.id],amount:300,text:receipt.text},clock);ledger.record(person.profile.name,clock,'Bought a second-hand paperback from Nhung');save();
+  const transaction='BOOKS-'+key,receipt=fileDocument(state,{type:'Receipt',organisation:'J-Books',author:'Nhung',title:'Paperback sale — '+person.profile.name,source:transaction,transaction,amount:300,text:'J-BOOKS\nSecond-hand paperback: ¥300\nBuyer: '+person.profile.name+'\nCash received: ¥300\nThank you for shopping locally.'},clock);
+  if(receipt)fileDocument(state,{type:'Ledger entry',organisation:'J-Books',author:'Nhung',title:'Bookshop sales posting',source:transaction+'-ledger',transaction,links:[receipt.id],amount:300,text:receipt.text},clock);ledger.record(person.profile.name,clock,'Bought a second-hand paperback from Nhung');save();
  }
  function update(dt,minutes){clock=minutes;if(!active)return;const layout=getLayout(),entrance=layout.spawn,day=Math.floor(minutes/1440);
   for(const person of world.people){if(borrowed.has(person)||person.g.userData.playerControlled||residentPlan(person.profile,minutes,false,getState()).place!=='bookshop'||!atDestination(person,'bookshop',TOWN_DESTINATIONS.books))continue;

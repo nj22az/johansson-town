@@ -1,5 +1,5 @@
 /** Soft daily nudges: calendar dayKey (Europe/Stockholm) only. Diegetic town day stays separate. */
-export const SOFT_QUEST_POOL=Object.freeze(['notice','form3_sell','quay_before_press']);
+export const SOFT_QUEST_POOL=Object.freeze(['notice','quay_before_press']);
 const SALT='jt-soft-v1';
 
 export function stockholmDayKey(date=new Date()){
@@ -79,18 +79,6 @@ export function markDailyDone(state,id){
  state.dailyDone[id]=true;
 }
 
-/**
- * ThuanLead Form 3 soft nudge gate.
- * Mute only when sold_form_day === currentTownDay. Ignore met_thuan / talks_today.
- * Caller marks dailyDone after one attempt (max one per dayKey).
- */
-export function form3NudgeAllowed(state,minutes){
- if(!hasDailyQuest(state,'form3_sell')||isDailyDone(state,'form3_sell'))return false;
- const sold=state?.story?.sold_form_day;
- if(Number.isFinite(sold)&&sold===townDay(minutes))return false;
- return true;
-}
-
 export function recordFormSale(state,minutes){
  if(!state.story||typeof state.story!=='object')state.story={};
  state.story.sold_model=true;
@@ -99,5 +87,4 @@ export function recordFormSale(state,minutes){
 
 export const NOTICE_NUDGE='Minato Ferry · last sailing 22:00 from the outer pier. Tickets at the booth on the quay, not the till.';
 export const RADIO_821='Eighty-two-one: clear evening, light chop on the quay. Evening press as posted.';
-export const FORM3_NUDGE='Thuan buys Form 3D prints at Sakura, if you have one to sell.';
 export const QUAY_NUDGE='The evening paper comes in on the ferry at half past six. Worth a walk down to the quay.';

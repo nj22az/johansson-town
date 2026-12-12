@@ -125,7 +125,7 @@ export function lotPaint(){
   out.push({minX:x0,maxX:x1,minZ:z0,maxZ:z1,colour:P.paint,name:'The hoop\'s key'});
  return out;
 }
-// Three bays since 27 October 2026: Johansson Mart (okinawa/kitahama-shop.js) took the east end, and the to-let bay went.
+// Three bays since 27 October 2026: J-Mart (okinawa/kitahama-shop.js) took the east end, and the to-let bay went.
 export const PARKING=Object.freeze({lines:Object.freeze([28.1,30.5,32.9,35.3]),bays:Object.freeze([29.3,31.7,34.1]),stopZ:66.75,lineZ:Object.freeze([62.5,67.1]),pad:PAD_TOP});
 export const PARKED_CARS=Object.freeze([
  Object.freeze({prop:'bay-1-truck',bay:1,kind:'kei truck',colour:0xf2f0ea,owner:'Kōji',load:'ice chest and rope'}),
@@ -216,7 +216,7 @@ function northBlock({kit,solid,read},lot,put){
  read(24.0,61.8,'Look at the lane garden','The lane garden',
   'Four beds of red earth and a gōyā curtain, on the ground where 4 Kitahama stood. Thao’s herbs by the lane: lemongrass, rau răm and purple perilla, which nobody on the island sells. Mrs Sato’s spring onions next to them, for her own kitchen. Nhung’s handama behind, and Riku’s sunflowers, measured every Sunday against the shed. The standpipe is turned on at six.');
  read(31.7,62.0,'Read the monthly parking sign','Kitahama monthly parking',
-  'Monthly parking. No bays free. Contract holders only. Kitahama residents’ association.\n\nBay 1 is Kōji’s white kei truck, for the outboard and the ice chests. Bay 2 is Nhung’s little car, the doctor’s, for house calls at the far end of the island. Bay 3 is Erik’s old yellow hatchback. The bay that was to let is under Johansson Mart now.','read');
+  'Monthly parking. No bays free. Contract holders only. Kitahama residents’ association.\n\nBay 1 is Kōji’s white kei truck, for the outboard and the ice chests. Bay 2 is Nhung’s little car, the doctor’s, for house calls at the far end of the island. Bay 3 is Erik’s old yellow hatchback. The bay that was to let is under J-Mart now.','read');
  read(34.1,62.2,'Look under Erik’s bonnet','Erik’s hatchback',
   'An old yellow hatchback with its bonnet up on the stay and a red toolbox by the front wheel. Erik keeps it running for the pleasure of it, and it is opened more often than it is driven. The air cleaner on top of the engine is new; the battery is not.');
 }

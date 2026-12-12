@@ -204,8 +204,8 @@ export function alohaLayout(m,radiusAt,top='kariyushi'){
  out.leaves=leaves.map(l=>({on:l.band,r:l.r,at:l.at}));return out;
 }
 /** Draws ALOHA's blossom of radius 1 in the context's current frame (its y up the cloth). */
-function blossom(ctx){
- const A=ALOHA,petal=i=>{const [turn,reach,width]=A.petals[i%5],a=Math.PI/2+(i+turn)*Math.PI*2/5;
+export function blossom(ctx,A=ALOHA){
+ const petal=i=>{const [turn,reach,width]=A.petals[i%5],a=Math.PI/2+(i+turn)*Math.PI*2/5;
   ctx.beginPath();ctx.ellipse(.54*reach*Math.cos(a),.54*reach*Math.sin(a),.46*reach,.42*width,a,0,Math.PI*2);};
  // each petal a round lobe from the eye out to its reach, overlapping its neighbours
  ctx.fillStyle=A.petal;for(let i=0;i<5;i++){petal(i);ctx.fill();}
@@ -217,8 +217,8 @@ function blossom(ctx){
 }
 /** Draws ALOHA's leaf, half-length 1, from its base at (0, −1) to its tip at (0, 1), in the context's current frame: a
  *  pointed blade a little fuller below the middle, its midrib a quiet line. */
-function leaf(ctx){
- const A=ALOHA,w=.36;
+export function leaf(ctx,A=ALOHA){
+ const w=.36;
  ctx.beginPath();ctx.moveTo(0,-1);ctx.bezierCurveTo(w*1.45,-.62,w*1.25,.4,0,1);ctx.bezierCurveTo(-w*1.25,.4,-w*1.45,-.62,0,-1);ctx.closePath();
  ctx.fillStyle=A.leaf;ctx.fill();
  ctx.beginPath();ctx.moveTo(0,-.92);ctx.quadraticCurveTo(.06,.05,0,.82);ctx.strokeStyle=A.vein;ctx.lineWidth=.07;ctx.lineCap='round';ctx.stroke();
@@ -239,9 +239,16 @@ function stamp(ctx,at,U,V,r,turn,{out,up,clip,wrap=false,draw=blossom}){
  ctx.restore();
 }
 /** Paints the print's motifs of one band (alohaPrint): its leaves, then its blossoms over them. */
-function paintPrint(ctx,print,band){
+// Preserve Johansson's original blue print. New colourways have their own
+// flower and foliage dyes, with the same seam placement and sleeve cut.
+export function alohaDyes(o){
+ if(o.topColour==='#7fb0d8'||!o.accent)return ALOHA;
+ return {...ALOHA,petal:o.accent,crease:shade(o.accent,.7),leaf:lighten(o.topColour,.23),vein:lighten(o.topColour,.46)};
+}
+function paintPrint(ctx,print,band,outfit){
+ const dyes=alohaDyes(outfit);
  const b=print.bands[band],[x0,y0,x1,y1]=b.box,clip=[x0,y0,x1-x0,y1-y0];
- for(const [list,draw] of [[print.leaves,leaf],[print.blooms,blossom]])for(const q of list)if(q.band===band)stamp(ctx,b.at,q.U,q.V,q.r,q.turn,{out:b.out,up:b.up,clip,wrap:true,draw});
+ for(const [list,draw] of [[print.leaves,leaf],[print.blooms,blossom]])for(const q of list)if(q.band===band)stamp(ctx,b.at,q.U,q.V,q.r,q.turn,{out:b.out,up:b.up,clip,wrap:true,draw:c=>draw(c,dyes)});
 }
 /**
  * The island shirt (the kariyushi, an aloha shirt), shaped as a garment before anything is printed on it (the owner's
@@ -516,7 +523,7 @@ export function paintGarment(ctx,recipe,m,radiusAt){
  // and a flower there is drawn for that cloth). On a kariyushi the print runs to the hem, which ends the cloth and cuts
  // what it crosses; on any other top it stops at its hem line. The sleeves' are drawn with the sleeves, below.
  const aloha=o.pattern==='aloha'&&!['tank','overalls','sundress'].includes(o.top)?alohaPrint(m,radiusAt,o.top,o.top==='kariyushi'?null:hem):null;
- if(aloha){paintPrint(ctx,aloha,'body');marks.push('aloha');}
+ if(aloha){paintPrint(ctx,aloha,'body',o);marks.push('aloha');}
 
  // Fold creases (owner, 11 Dec 2026: prettier characters): a few quiet ink-weighted lines
  // where cloth actually folds — under the arm, at the waist, above the hem — in the cloth's
@@ -837,7 +844,7 @@ export function paintGarment(ctx,recipe,m,radiusAt){
   }
   // The aloha print on each sleeve (alohaPrint: the hero's partial bloom on the right one), cut by the hem painted over it
   // below.
-  if(aloha&&!shirtSleeve&&!['tank','sundress','running','overalls'].includes(col)){paintPrint(ctx,aloha,side>0?'sleeveL':'sleeveR');if(!marks.includes('aloha sleeve'))marks.push('aloha sleeve');}
+  if(aloha&&!shirtSleeve&&!['tank','sundress','running','overalls'].includes(col)){paintPrint(ctx,aloha,side>0?'sleeveL':'sleeveR',o);if(!marks.includes('aloha sleeve'))marks.push('aloha sleeve');}
   ctx.restore();
   // The hem of a short sleeve, or the cuff of a long one: a band and a line above it. A PE shirt's and a jersey's are
   // in the accent colour (the class colour, the piping).

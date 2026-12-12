@@ -3,7 +3,7 @@
  "generator": "tools/blender/build-kitahama-shop.py",
  "data": "src/world/okinawa/kitahama-shop.js",
  "drawing": "KS-001 rev A",
- "blender": "5.0.1",
+ "blender": "4.3.2",
  "units": "metres",
  "frame": "x east (u), y up (h), z north (v); origin the outside SW corner of the walls at apron level; front -Z",
  "world": [
@@ -13,7 +13,7 @@
  "exterior": {
   "file": "assets/models/kitahama-shop/kitahama-shop-exterior.glb",
   "meshes": 26,
-  "triangles": 10040,
+  "triangles": 8936,
   "bounds": {
    "u": [
     -0.03,
@@ -28,8 +28,8 @@
     4.55
    ]
   },
-  "bytes": 532224,
-  "sha256": "9baf72065fbd262f51ffb71ac5a01166fc08ecebcc2b8fbf545ffcc27c3e66f4"
+  "bytes": 492892,
+  "sha256": "6aa8a526759addf4090c14ecd38fc5ca7ae978ddb331072b95b2bdd9981486a1"
  },
  "interior": {
   "file": "assets/models/kitahama-shop/kitahama-shop-interior.glb",
@@ -50,7 +50,7 @@
    ]
   },
   "bytes": 652576,
-  "sha256": "96e6bcc064e9649f74fe11ec3e89ec0e99387993c62af589969511903d158e9e",
+  "sha256": "fa8b3e9ad35c1b21803b62ff2bca41293b99108ae8e63d202c64536f742921ec",
   "ceiling": "its own mesh, KitahamaShopInterior / ceiling"
  },
  "checks": [
@@ -132,7 +132,7 @@
   {
    "check": "exterior under 20 000 triangles",
    "ok": true,
-   "detail": "10040"
+   "detail": "8936"
   },
   {
    "check": "interior under 40 000 triangles",

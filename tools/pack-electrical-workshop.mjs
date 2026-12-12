@@ -58,7 +58,7 @@ const RACKS={
  'rack-east':{title:'Instrument shelving 1600 (east wall)',at:[3.97,0,-.05],rotY:-90,w:1.6,d:.44,levels:[.12,.56,1.0,1.44,1.88]},
  // Chin's Form 3D printer in a rack of its own (the owner: "The 3d printer in a rack too"): printer at bench height on the
  // middle shelf, its prints and filament below, on the street wall right of the door.
- 'rack-printer':{title:'Printer rack 1200 (Chin’s Form 3D printer)',at:[2.62,0,3.18],rotY:180,w:1.2,d:.62,levels:[.1,.468,.888,1.95]},
+ 'rack-printer':{title:'Radio parts rack 1200',at:[2.62,0,3.18],rotY:180,w:1.2,d:.62,levels:[.1,.468,.888,1.95]},
 };
 const EXTRA=[];
 const layout=JSON.parse(await readFile(layoutPath,'utf8'));

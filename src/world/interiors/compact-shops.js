@@ -3,9 +3,9 @@ import {WORKSHOP_PUBLICATION} from './workshop-publication.js';
 import {addPublishedWorkshopProps} from './workshop-props.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import {addBookshopDetail} from './bookshop-detail.js';
+import {furnishBooks} from './j-books.js';
 import {DOCK_WORKSHOP_ROOM} from '../dock-workshop-layout.js';
-import {buildWorkshopMachine} from '../../workshop/machine.js';
-import {buildElectricalWorkshop,buildGridConverter,ELECTRICAL_WORKSHOP} from '../../workshop/electrical-workshop.js';
+import {buildElectricalWorkshop,buildGridConverter} from '../../workshop/electrical-workshop.js';
 import {buildWorkshopLivedIn,applyWorkshopSurfaces,WORKSHOP_LIVED_IN,CONSOLE_NOTE} from '../../workshop/workshop-lived-in.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {createMaterials} from '../../render/materials.js';
@@ -17,7 +17,7 @@ import {BOOKSHOP_WORKSHOP_ROOM} from '../bookshop-workshop-layout.js';
 // Each business owns its room layout and furniture.
 // Furniture and approaches are authored together; there is no generic room shell.
 export function buildCompactShop({site,room,reg:register,collider:addCollider,action,exit,studioLayout=undefined}){
- let workshop=null,electrical=null,livedIn=null;const owned=[],workshopObjects=new Map();
+ let electrical=null,livedIn=null;const owned=[],workshopObjects=new Map();
  const nativeLayout=site.industrialWorkshop?(studioLayout===undefined?WORKSHOP_PUBLICATION.layout:studioLayout):null;
  let active=null;
  const collider=(...args)=>{if(active)active.solids.push(args);else addCollider(...args);};
@@ -71,24 +71,29 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   // The walls are books to the ceiling (bookshop-detail.js); the floor keeps the
   // entrance and central aisle open between the counter, the desks and the reading table.
   bench('Bookselling counter',-2.55,2.12,1.65,.55,FURNITURE_HEIGHTS.serviceCounter);
-  box('Brass till',[.25,.19,.22],[-3.05,FURNITURE_HEIGHTS.serviceCounter+.095,2.12],0x53685d);
+  furnishBooks(room);
+  bench('Window reading copies',1.99,3.26,2.52,.46,FURNITURE_HEIGHTS.table);
+  box('Window bookshelf',[2.52,.04,.3],[1.99,1.08,3.34],wood);
+  for(const x of [.79,3.19])box('Bookend',[.04,.67,.30],[x,1.055,3.34],dark);
   // Unstaffed since 22 October 2026: Nhung is the island doctor, Sakura sells the books and the stationery, and what is
   // left here (the reading copies, the paper, the last second-hand books) goes by the honesty tin (無人販売).
   anchor([-2.55,1,2.12],'Read the note on the counter','read','A note on the counter','“The books and the stationery are at Sakura Shōten now. The reading copies stay: please put each one back in its place. The paper is ¥80, the paperbacks ¥300; the tin is by the till. Surgery is 9–12 and 2–5 at the town hall. Nhung”','Nhung');
   const newspaper=anchor([-1.85,1,2.12],'Buy newspaper · ¥80','buy','Evening newspaper',{cost:80,item:'Evening newspaper',text:'Nhung’s small town paper, a page of harbour news and corrections, printed at the back bench in the evening. You leave ¥80 in the tin by the till.'});newspaper.userData.npcInteraction=false;
   bench('Newspaper and book wrapping desk',-2.55,-2.84,2.45,.5,FURNITURE_HEIGHTS.table);
-  box('Wrapping paper roll',[.65,.11,.22],[-2.7,FURNITURE_HEIGHTS.table+.055,-2.84],0xc8b493);
   box('Evening newspaper proofs',[.48,.025,.36],[-2.0,FURNITURE_HEIGHTS.table+.0125,-2.84],0xf1ead8);
   anchor([-1.65,1,-2.55],'Read the editor’s proofs','read','Editor’s desk','Corrections and harbour reports for the next edition, in Nhung’s hand.','Nhung');
   bench('New arrivals display',1.62,-2.84,4.0,.5,FURNITURE_HEIGHTS.table);
-  for(let i=0;i<12;i++)box('New and second-hand books',[.22,.11,.32],[.1+(i%6)*.53,FURNITURE_HEIGHTS.table+.055+Math.floor(i/6)*.13,-2.84],[0x814c3e,0x4d6668,0xa49267][i%3]);
   const usedBook=anchor([-1.4,1,2.12],'Buy a second-hand paperback · ¥300','buy','Second-hand paperback',{cost:300,item:'Second-hand paperback',text:'One of the last of the shop’s second-hand paperbacks, wrapped in brown paper from the roll; ¥300 in the tin by the till.'});usedBook.userData.npcInteraction=false;
   bench('Reading table',2.15,.4,1.45,.8,FURNITURE_HEIGHTS.table);
   anchor([1.4,1,-2.45],'Look at the last of the display','read','What is left on the display','A sea adventure, an island history and a well-loved poetry collection, each with one of Nhung’s slips in it. New books come in through Sakura now: ask Thuan at the till.','Nhung');
   anchor([2.15,1,.4],'Browse the local history books','read','Local history reading table','Reading copies stay in the shop. Please return each book to its marked place.');
+  const reader=chair(1.99,1.15);
+  reader.userData.seat={position:[1.99,0,1.15],stand:[1.99,0,1.84],surfaceY:FURNITURE_HEIGHTS.seat,eyeY:1.12,yaw:0,pitch:.42,front:.22};
+  reader.userData.npcInteraction=false;
+  reg(reader,'Sit at the atlas',()=>action('seat','Reading table','An old map of the harbour lies open under the green shade.'),true);
   const seat=chair(-3.7,2.85,Math.PI/2);seat.userData.seat={position:[-3.7,0,2.85],stand:[-3.02,0,2.95],surfaceY:FURNITURE_HEIGHTS.seat,eyeY:1.12,yaw:Math.PI/2,pitch:0,front:.22};seat.userData.npcInteraction=false;reg(seat,'Sit in the reading chair',()=>action('seat','Reading chair','A quiet chair beside the window. Read for a while, with the harbour outside.'),true);
   // The name board hangs from the ceiling over the aisle, facing the door: the back wall is books.
-  board('FRONT-ROW BOOKS','THE TOWN PAPER · READING COPIES',[0,2.42,-1.4],2.6);
+  board('J-BOOKS','THE TOWN PAPER · READING COPIES',[0,2.42,-1.4],2.6);
  }else if(site.industrialWorkshop){
   // The owner's Swedish-standard electrical workshop (9 December 2026), replacing Chin's fabrication wall and Tetsuo's
   // 1997 bench: his library's models, packed by tools/pack-electrical-workshop.mjs (src/workshop/electrical-workshop.js).
@@ -99,10 +104,6 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   anchor([-2.1,1.0,-2.85],'Complete the airport radio service','island-repair');
   anchor([-2.6,1.4,-3.15],'Tune workshop radio','radio','Workshop radio','Tetsuo has restored the tuner on the instrument shelf. Harbour weather and late-night music come through clearly, at fifty cycles a second.','Tetsuo');
   anchor([4.0,1.5,2.0],'Read the electrical safety checklist','read','Workshop safety checklist','Before work on anything: disconnect it, secure it against reconnection (lock and tag), prove it dead with a tested tester (live, dead, live), earth and short-circuit it where needed, and screen off live parts nearby. In Swedish, in Japanese and in Tetsuo’s pencil: the same five steps.');
-  finish();begin('form3d-bench');
-  // Chin's Form 3D printer keeps its job, in its own rack on the street wall right of the door.
-  workshop=buildWorkshopMachine({room,x:ELECTRICAL_WORKSHOP.form3d.x,z:ELECTRICAL_WORKSHOP.form3d.printerZ});workshop.group.rotation.y=Math.PI;
-  anchor([ELECTRICAL_WORKSHOP.form3d.x,1.25,ELECTRICAL_WORKSHOP.form3d.printerZ-.35],'Use Form 3D printer','workshop','Form 3D printer',null,'Chin');
   finish();begin('grid-converter');
   buildGridConverter({room,collider,reg,action});
   finish();begin('star-port');
@@ -113,5 +114,5 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
  }
  finish();
  if(site.industrialWorkshop&&studioLayout===undefined)addPublishedWorkshopProps({room,collider:addCollider});
- return {...layout,workshopObjects,ready:electrical?Promise.all([electrical.ready,livedIn?.ready]).then(([a])=>a):Promise.resolve(true),livedIn,compact:true,workshop,electrical,owned,ownedUpdate:dt=>{owned.forEach(actor=>actor.update(dt));},dispose:()=>{owned.forEach(actor=>actor.dispose());electrical?.dispose();}};
+ return {...layout,workshopObjects,ready:electrical?Promise.all([electrical.ready,livedIn?.ready]).then(([a])=>a):Promise.resolve(true),livedIn,compact:true,electrical,owned,ownedUpdate:dt=>{owned.forEach(actor=>actor.update(dt));},dispose:()=>{owned.forEach(actor=>actor.dispose());electrical?.dispose();}};
 }

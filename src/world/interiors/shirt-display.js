@@ -1,8 +1,25 @@
+import {blossom,leaf,alohaDyes} from '../../avatars/garment.js';
 import * as T from '../../../vendor/three.module.js';
 import {SHIRTS} from '../../commerce/harbour-threads.js';
 
 // Face the aisle. Two samples hang on pegs above the baseboard, between
 // the copier and the chiller, with the prices printed on swing tags.
+export const samples=SHIRTS.filter(s=>['lagoon','shell'].includes(s.id));
+function printSample(mesh,fit){
+ const c=document.createElement('canvas');c.width=c.height=512;
+ const ctx=c.getContext('2d'),dyes=alohaDyes(fit);
+ ctx.fillStyle=fit.topColour;ctx.fillRect(0,0,512,512);
+ for(const [x,y,r] of [[152,352,67],[334,264,44],[376,326,23],[67,163,32],[443,151,35],[300,452,38],[198,213,28],[340,92,24],[85,255,18]]){
+  for(const angle of [1.1,2.1]){
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle+x);ctx.translate(0,r*1.22);ctx.scale(r*.73,r*.83);leaf(ctx,dyes);ctx.restore();
+  }
+  ctx.save();ctx.translate(x,y);ctx.scale(r,r);ctx.rotate(x);blossom(ctx,dyes);ctx.restore();
+ }
+ const uv=mesh.geometry.attributes.uv;
+ for(let i=0;i<uv.count;i++)uv.setXY(i,.5+uv.getX(i)/.6,.5+uv.getY(i)/.6);
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+ mesh.material=new T.MeshStandardMaterial({map});
+}
 export function shirtDisplay(){
  const rail=new T.Group();rail.name='Harbour Threads · wall display';
  const brass=new T.MeshStandardMaterial({color:0xb18950,metalness:.4,roughness:.5});
@@ -45,7 +62,7 @@ export function shirtDisplay(){
  const wood=new T.MeshStandardMaterial({color:0xb76d34,roughness:.72});
  const pegY=1.69,pegRadius=.017,hookRadius=.005,bend=.041;
  const centreY=pegY+pegRadius+hookRadius-bend;
- for(const [i,s] of SHIRTS.slice(0,2).entries()){
+ for(const [i,s] of samples.entries()){
   const x=i?.314:-.314,y=1.245,z=.068;
   const cloth=new T.MeshStandardMaterial({color:s.fit.topColour}),trim=new T.MeshStandardMaterial({color:s.fit.accent});
   // The wall pin continues through the hook, with a round stop on its end.
@@ -64,12 +81,8 @@ export function shirtDisplay(){
   back.lineTo(neck,.19);back.lineTo(-neck,.19);back.closePath();
   mesh(new T.ShapeGeometry(back),cloth,x,y,z-.015);
   cord([[x-neck,y+high,z+.022],[x,y+.205,z+.022],[x+neck,y+high,z+.022]],.01,trim);
-  if(!i){
-   for(let j=0;j<4;j++){
-    const v=y+.125-j*.096;
-    mesh(new T.PlaneGeometry(.338+.01*j,.046),trim,x,v,z+.023);
-   }
-  }else{
+  printSample(rail.getObjectByName('Sample · '+s.id),s.fit);
+  {
    for(const side of [-1,1]){
     const lapel=new T.Shape();lapel.moveTo(0,.205);lapel.lineTo(side*.08,.26);lapel.lineTo(side*.11,.17);lapel.lineTo(side*.035,.125);lapel.closePath();
     mesh(new T.ShapeGeometry(lapel),trim,x,y,.095);

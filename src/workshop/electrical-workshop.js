@@ -17,7 +17,7 @@ import {ELECTRICAL_WORKSHOP_ITEMS} from './electrical-workshop-items.js';
  * its own frequency converter and step-up transformer in the back-left corner (built here, below).
  */
 export const ELECTRICAL_WORKSHOP=Object.freeze({path:'models/workshop/electrical-workshop.glb',benchTop:.9075,
- form3d:Object.freeze({x:2.62,z:3.18,printerZ:3.18}),converter:Object.freeze({x:-3.6,z:-3.22})});
+ partsRack:Object.freeze({x:2.62,z:3.18}),converter:Object.freeze({x:-3.6,z:-3.22})});
 
 // What a look at a model says. Tags are the library's; each note has a reason to be in this room.
 export const ELECTRICAL_WORKSHOP_NOTES=Object.freeze({
@@ -26,7 +26,7 @@ export const ELECTRICAL_WORKSHOP_NOTES=Object.freeze({
  'E-IST-01':['Insulation tester','Five hundred volts DC between each core and earth; a megohm is a pass. Tetsuo writes every reading in the repair book, the date first, the Swedish way: 1997-…','Tetsuo'],
  'E-VAR-01':['Variable transformer','A variac on the bench, for bringing an old radio up slowly so that its capacitors remember what they are for.','Tetsuo'],
  'T-OSC-01':['Oscilloscope','The trace shows the room’s own mains: fifty cycles a second, from a converter, on an island that runs at sixty. Chin calls the trace “the Swedish wave” and will not have it explained to him again.','Chin'],
- 'B-WB-03':['Rework and soldering bench','A soldering station, a fume arm and a microscope over a dissipative mat. Chin builds the Form 3D printer’s spare boards here, slowly, with his tongue between his teeth.','Chin'],
+ 'B-WB-03':['Rework and soldering bench','A soldering station, a fume arm and a microscope over a dissipative mat. Chin repairs the ferry radios here, slowly, with his tongue between his teeth.','Chin'],
  'W-EYE-01':['Plumbed eyewash','Tempered water to both eyes for fifteen minutes. The sign is in Swedish, Japanese and a drawing, which Chin says is the only one anybody reads.',null],
  'H-FEX-01':['Fire extinguisher','Carbon dioxide, for electrical fires, by the door where the rules want it. Checked every month; the tag says so in two scripts.',null],
  'W-SNK-01':['Sink and water heater','A stainless sink with a ten-litre heater under it, set to sixty degrees. Hot water at the tap, a Swedish rule Chin approves of entirely.',null],
@@ -101,7 +101,27 @@ export function buildGridConverter({room,collider,reg,action,sound=()=>townAudio
 }
 
 /** The room's models, loaded once and shared; colliders and look prompts are placed at once from the packed boxes. */
+// Small repair stock sits on the rack's 910 mm shelf. The town model
+// occupies its left half. Keep the lower shelf clear for the calculator.
+function windingWire(room){
+ const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5});
+ const spools=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,20),material,12);
+ spools.name='Radio repairs · winding wire';let slot=0;
+ function disc(x,z,y,r,h,colour){
+  spools.setMatrixAt(slot,new THREE.Matrix4().makeScale(r,h,r).setPosition(x,y,z));
+  spools.setColorAt(slot++,new THREE.Color(colour));
+ }
+ for(const [x,z,height,dye] of [[2.74,3.05,.112,0xad502a],[2.94,3.12,.154,0x29665b],[3.1,3.05,.094,0x964633]]){
+  disc(x,z,.916,.073,.012,0x443c32);
+  disc(x,z,.922+height/2,.058,height,dye);
+  disc(x,z,.928+height,.073,.012,0x443c32);
+  disc(x,z,.935+height,.043,.002,0xecd99b);
+ }
+ room.add(spools);return spools;
+}
+
 export function buildElectricalWorkshop({room,collider,reg,action}){
+ const spools=windingWire(room);
  const holder=new THREE.Group();holder.name='Electrical workshop (the owner’s library)';holder.userData.sharedAsset=true;room.add(holder);
  for(const c of ELECTRICAL_WORKSHOP_COLLIDERS)collider(c.x,c.z,c.w,c.d,c.height);
  // A soft pool of cool-white light on the floor under each luminaire (light-pools.js: no real light, no cost per material).
@@ -114,5 +134,5 @@ export function buildElectricalWorkshop({room,collider,reg,action}){
   room.add(o);reg(o,o.name,()=>action('inspect',title,text),true);
  }
  const ready=typeof window==='undefined'||!window.document?Promise.resolve(false):loadRoom().then(scene=>{if(!holder.parent)return false;holder.add(scene.clone());holder.userData.ready=true;return true;}).catch(error=>{holder.userData.loadError=true;console.warn('Electrical workshop models unavailable',error);return false;});
- return {holder,ready,pools,dispose(){pools.group.parent?.remove(pools.group);pools.material.dispose();}};
+ return {holder,ready,pools,dispose(){spools.dispose();pools.group.parent?.remove(pools.group);pools.material.dispose();}};
 }

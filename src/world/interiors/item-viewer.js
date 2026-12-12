@@ -210,7 +210,9 @@ export function createItemViewer({onClose=()=>{},foley=()=>{}}={}){
  picker.onchange=()=>open({...item,index:picker.selectedIndex},true);
  function open(data,browsing=false){
   close(true);if(!browsing)previousFocus=document.activeElement;
-  item=data;const id=data.productId||data.id,index=data.index??0,list=data.selection||[],choice=list[index]||{};
+  const index=data.index??0,list=data.selection||[],choice=list[index]||{};
+  const id=choice.productId||data.productId||data.id;
+  item=choice.productId?{...data,productId:id}:data;
   const flavourName=entry=>FLAVOURS[id]?.[entry.flavour-1]?.[0];
   if(!browsing){
    picker.hidden=list.length<2;
@@ -236,7 +238,7 @@ export function createItemViewer({onClose=()=>{},foley=()=>{}}={}){
   // The stock text opens with the brand, which the card already shows above it.
   const about=(spec.text&&!spec.text.includes(spec.name)?spec.text:'').replace(/^[A-Z0-9 ]+ · \S+\s*/,'');
   $('.iv-line').textContent=choice.note||[data.liftLine?data.clerk+' “'+data.liftLine+'”':about].filter(Boolean).join(' ');
-  $('.iv-buy').textContent=order?'Order · ¥'+choice.price:spec.cost!=null?'Into basket · ¥'+spec.cost:'Into basket';
+  $('.iv-buy').textContent=data.buyLabel||(order?'Order · ¥'+choice.price:spec.cost!=null?'Into basket · ¥'+spec.cost:'Into basket');
   $('.iv-talk').textContent='Ask '+(data.clerk||'Thuan');
   $('.iv-talk').hidden=!!choice.model||!(data.canTalk?.()??true);
   root.hidden=false;resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
@@ -267,7 +269,7 @@ export function createItemViewer({onClose=()=>{},foley=()=>{}}={}){
  $('.iv-buy').onclick=()=>{
   const entry=item.selection?.[item.index??0],{onOrder,onBuy}=item;
   close();
-  if(entry?.snackId)onOrder?.(entry.snackId);else onBuy?.();
+  if(entry?.snackId)onOrder?.(entry.snackId);else if(entry?.productId)onBuy?.(entry);else onBuy?.();
  };
  $('.iv-talk').onclick=()=>{const talk=item?.onTalk;close();talk?.();};
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);idle=0;

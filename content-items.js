@@ -40,6 +40,17 @@ export function makeContentObject(item,{pageScale=1}={}){
     cube(g,[.78,1.07,.10],[0,0,0],item.color);cube(g,[.70,.98,.09],[0,0,.018],0xddd3b9);
     const cover=cube(hinge,[.77,1.07,.022],[.385,0,.09],item.color);cover.name='folding-cover';
     cube(hinge,[.055,1.07,.026],[.08,0,.11],item.kind==='folio'?0x3b6588:0xaa9058);
+    if(item.kind==='book'){
+      const jacket=document.createElement('canvas');jacket.width=512;jacket.height=384;
+      const ctx=jacket.getContext('2d');ctx.fillStyle='#ffedcd';ctx.fillRect(0,0,512,384);
+      ctx.fillStyle='#2d413e';ctx.textAlign='center';ctx.font='bold 59px serif';
+      const words=item.title.split(' '),split=Math.ceil(words.length/2);
+      ctx.fillText(words.slice(0,split).join(' '),256,121,470);ctx.fillText(words.slice(split).join(' '),256,200,470);
+      ctx.fillStyle='#aa4e37';ctx.fillRect(46,244,420,6);ctx.font='bold 37px serif';ctx.fillText('J-Books  •  閲覧用',256,320);
+      const map=new THREE.CanvasTexture(jacket);map.colorSpace=THREE.SRGBColorSpace;
+      const band=new THREE.Mesh(new THREE.PlaneGeometry(.59,.44),new THREE.MeshBasicMaterial({map}));
+      band.position.set(.428,-.132,.104);hinge.add(band);
+    }
     // A small pelican stamp: body, neck and bill, all embossed local geometry.
     if(item.id==='book'){const bird=new THREE.Mesh(new THREE.SphereGeometry(.065,12,8),new THREE.MeshStandardMaterial({color:0xc1a16c}));bird.scale.set(1.4,.65,.25);bird.position.set(.39,.27,.114);hinge.add(bird);cube(hinge,[.025,.1,.018],[.44,.33,.11],0xc1a16c);cube(hinge,[.13,.016,.018],[.49,.38,.11],0xc1a16c);}
   }else if(item.kind==='keychain'){

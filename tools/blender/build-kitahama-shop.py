@@ -1,4 +1,4 @@
-"""Johansson Mart, Kitahama: the corner shop, built parametrically in Blender from its design data.
+"""J-Mart, Kitahama: the corner shop, built parametrically in Blender from its design data.
 
 Run from johansson-town (Blender 4.2+ or the bpy module):
   blender -b --python tools/blender/build-kitahama-shop.py -- --root .
@@ -18,6 +18,7 @@ Frame: the game's. Metres, +Y up; local x = u (east), z = v (north), y = h; orig
 the walls at apron level; the front faces -Z. Placed unrotated at x 35.6, z 63.2 (kitahama-shop.js WORLD).
 """
 import argparse
+import os
 import hashlib
 import json
 import math
@@ -48,7 +49,7 @@ OPN = {o['id']: o for o in D['OPENINGS']}
 PART = {p['id']: p for p in D['PARTITIONS']}
 
 LATIN_FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-JP_FONT = '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf'
+JP_FONT = os.environ.get('TOWN_JP_FONT', '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -348,7 +349,7 @@ box(EXTERIOR, 'signboard line south', 0, -SBT - .002, h0, OU + SBT, -SBT, h0 + .
 box(EXTERIOR, 'signboard line east', OU + SBT, -SBT, h0, OU + SBT + .002, OV, h0 + .05, WHITE)
 box(EXTERIOR, 'signboard soffit', 0, -SBT, h0 - .01, OU + SBT, 0, h0, GREEN_DARK)
 box(EXTERIOR, 'signboard soffit east', OU, 0, h0 - .01, OU + SBT, OV, h0, GREEN_DARK)
-SIGN_EN, SIGN_JP = 'JOHANSSON MART', D['SHOP']['jp'] + '　' + D['SHOP']['branch']
+SIGN_EN, SIGN_JP = D['SHOP']['name'], D['SHOP']['jp'] + '　' + D['SHOP']['branch']
 text(EXTERIOR, 'sign wordmark south', SIGN_EN, LATIN_FONT, .30, (OU + SBT) / 2, -SBT - .004, h0 + .43, 'south', WHITE)
 text(EXTERIOR, 'sign japanese south', SIGN_JP, JP_FONT, .14, (OU + SBT) / 2, -SBT - .004, h0 + .17, 'south', WHITE)
 text(EXTERIOR, 'sign wordmark east', SIGN_EN, LATIN_FONT, .30, OU + SBT + .004, OV / 2, h0 + .43, 'east', WHITE)

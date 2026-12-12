@@ -33,7 +33,7 @@ export const STORY_PROPS=Object.freeze({
   where:'The women’s room lockers’ basket (0.40 × 0.40 × 0.22 m, the men’s side’s size), upside down on the crown, askew, resting on her head towel.'}),
  newspaper:Object.freeze({who:'Tetsuo',why:'After his bath he reads the evening paper on the koagari edge, which is why nobody pays him any attention until the lights go.',
   where:'Folded once down the middle and held open like a book in both mittens, at reading distance before the chest.'}),
- paperback:Object.freeze({who:'Miss Higa',why:'Between customers at the bandai she reads: a paperback novel from Front-Row Books & Stationery’s reading copies, a 1990s edition with its paper band (obi) still on, which is why she never looks up from it.',
+ paperback:Object.freeze({who:'Miss Higa',why:'Between customers at the bandai she reads: a paperback novel from J-Books’s reading copies, a 1990s edition with its paper band (obi) still on, which is why she never looks up from it.',
   where:'Held open in her right mitten at reading distance, the mitten under the foot of the spine, the pages turned up to her eyes and the cover with its band to the room.'}),
  pumpkinSuit:Object.freeze({who:'Tetsuo (and a child on the Halloween walk)',why:'The children’s Halloween walk on Sakura Street: Tetsuo explains the haunted vending machine in the pumpkin costume the children talked him into.',
   where:'A round orange pumpkin of eight lobes over the body from the hips to the shoulders, a jack-o’-lantern face on the front, a green leaf collar at the neck and a little stem cap on the head.'}),

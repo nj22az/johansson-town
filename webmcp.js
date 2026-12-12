@@ -6,8 +6,8 @@
 const TOOL_PREFIX='johansson_';
 const DESTINATIONS=Object.freeze({
   office:'The Office',
-  frontrow:'Front-Row Books',
-  form3d:'Form 3D Workshop',
+  frontrow:'J-Books',
+  form3d:'Dock Electrical & Repair Workshop',
   stepwise:'StepWise Instruments',
   journal:'The Journal Press',
   electronics:'Johansson Electronics',
@@ -250,7 +250,7 @@ const tools=[
   {
     name:TOOL_PREFIX+'travel',
     description:'Use unlocked town shortcuts to travel to a named place. Requires bringing Tama home and finishing Chin’s workshop escort. Before unlocking, marks walking directions and returns a locked result without moving the player.',
-    inputSchema:{type:'object',properties:{destination:{type:'string',description:'Destination id or display name, such as frontrow or Front-Row Books.'}},required:['destination'],additionalProperties:false},
+    inputSchema:{type:'object',properties:{destination:{type:'string',description:'Destination id or display name, such as frontrow or J-Books.'}},required:['destination'],additionalProperties:false},
     annotations:{readOnlyHint:false,untrustedContentHint:false},
     execute:travel
   },

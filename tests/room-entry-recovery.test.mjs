@@ -148,7 +148,7 @@ test('the public door waits for the shutter while the shop interior keeps its ex
  vm.runInNewContext(between('function publicDoorOpen(','function doorNearby('),c);
  c.enterFromStreet(shop);assert.equal(entered.length,0);
  shutter.open=1;c.enterFromStreet(shop);assert.deepEqual(entered,[shop]);
- c.minutes=1230;c.enterFromStreet(shop);assert.equal(entered.length,1);assert.match(lines.at(-1),/Johansson Mart/);
+ c.minutes=1230;c.enterFromStreet(shop);assert.equal(entered.length,1);assert.match(lines.at(-1),/J-Mart/);
  c.enterFromStreet(mart);assert.deepEqual(entered,[shop,mart]);
  c.minutes=1260;c.enterFromStreet(mart);assert.equal(entered.length,2);
 });

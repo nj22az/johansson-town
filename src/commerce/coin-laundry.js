@@ -144,7 +144,7 @@ export const LAUNDRY_MANGA=Object.freeze([
  */
 export const LAUNDRY_NOTICES=Object.freeze([
  Object.freeze({id:'missing-cat',kind:'missing',jp:'迷い猫',title:'Missing: Tama',colour:'#f6d36a',
-  text:'MISSING CAT. Tama, ginger and white, a quay cat with a torn left ear. Last seen leaving the market with a whole squid. Answers to dried fish. If found, tell Front-Row Books.',
+  text:'MISSING CAT. Tama, ginger and white, a quay cat with a torn left ear. Last seen leaving the market with a whole squid. Answers to dried fish. If found, tell J-Books.',
   by:'Nhung',hook:'Tama, the quay cat the bookshop feeds (feed/places.js, the evening news): where has he gone with the squid, and who is hiding him?'}),
  Object.freeze({id:'lost-sandal',kind:'found',jp:'落とし物',title:'Found: one blue sandal',colour:'#a9d4ec',
   text:'FOUND by the school wash taps: one child’s blue island sandal (shima-zōri), left foot. It is on the shelf by the powder box. The right one must be somewhere.',

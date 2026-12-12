@@ -320,7 +320,7 @@ export const RETIRED_ARTICLES={
   headline:'The editor whose best source never has anything to report',
   standfirst:'Reiko prints the evening paper from a desk in the bookshop. Officer Mori supplies the news, when there is some.',
   body:[
-   'Reiko taps her pencil twice before she asks the real question. The evening paper is set at a desk at the back of Front-Row Books, where the press shares the room with Nhung’s poetry and the smell of ink stays in the shelves.',
+   'Reiko taps her pencil twice before she asks the real question. The evening paper is set at a desk at the back of J-Books, where the press shares the room with Nhung’s poetry and the smell of ink stays in the shelves.',
    'Officer Mori writes beautiful incident reports. Unfortunately, nothing ever happens. He once gave her three pages in reply to a request for a statement; she printed the part about his lunch. They remain good friends, mostly because he keeps reading the paper.',
    'She wants to print a town paper people keep rather than throw away. The ferry timetable, the tide table and the typhoon map are her most clipped pages, and she is quietly proud of every one of them.',
   ],

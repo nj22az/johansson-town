@@ -8,7 +8,7 @@ import {WORLD,BUILDING,FIXTURES,OUTSIDE,OPENINGS,SHOP,HOURS,kitahamaShopOpen} fr
 import {kitahamaShopFrontage} from './interiors/kitahama-shop-room.js';
 
 /**
- * Johansson Mart, Kitahama, on the island: the two Blender models (tools/blender/build-kitahama-shop.py, from
+ * J-Mart, Kitahama, on the island: the two Blender models (tools/blender/build-kitahama-shop.py, from
  * okinawa/kitahama-shop.js) placed unrotated at their corner, on the concrete of the north block's shop apron
  * (lots.js 'shop-apron', ground-plan-quarters.js KITAHAMA_PADS).
  *
@@ -55,25 +55,25 @@ export async function loadKitahamaShopModels(){
    cache.set(part,scene);
   }
   return true;
- })().catch(e=>{console.warn('Johansson Mart models unavailable',e);loading=null;return false;});
+ })().catch(e=>{console.warn('J-Mart models unavailable',e);loading=null;return false;});
  return loading;
 }
 
 /** A copy of one loaded model, for the room (null until loaded). */
-export function kitahamaShopModel(part){const m=cache.get(part);if(!m)return null;const c=m.clone(true);c.name='Johansson Mart '+part;c.userData.sharedAsset=true;return c;}
+export function kitahamaShopModel(part){const m=cache.get(part);if(!m)return null;const c=m.clone(true);c.name='J-Mart '+part;c.userData.sharedAsset=true;return c;}
 
 export function buildKitahamaShop({world,group=world.group,register,onAction,enter,sites,shadows=false}){
  let minutes=0;
- const root=new THREE.Group();root.name='Johansson Mart, Kitahama';
+ const root=new THREE.Group();root.name='J-Mart, Kitahama';
  root.position.set(WORLD[0],SHOP_PAD_TOP,WORLD[1]);root.userData.placeId='kitahama-shop';group.add(root);
  // The stand-in: the walls' size, in the render's cream, until the models are in.
  const standIn=new THREE.Mesh(new THREE.BoxGeometry(OU,BUILDING.parapetTop,OV),new THREE.MeshStandardMaterial({color:0xefe6d2,roughness:.9}));
- standIn.name='Johansson Mart stand-in';standIn.position.set(OU/2,BUILDING.parapetTop/2,OV/2);standIn.castShadow=shadows;root.add(standIn);
+ standIn.name='J-Mart stand-in';standIn.position.set(OU/2,BUILDING.parapetTop/2,OV/2);standIn.castShadow=shadows;root.add(standIn);
  (world.colliders??=[]).push(...kitahamaShopColliders());
  let built=false;
  const place=()=>{
   if(built||cache.size<2)return built;
-  for(const part of ['exterior','interior']){const m=cache.get(part).clone(true);m.name='Johansson Mart '+part;m.userData.sharedAsset=true;root.add(m);}
+  for(const part of ['exterior','interior']){const m=cache.get(part).clone(true);m.name='J-Mart '+part;m.userData.sharedAsset=true;root.add(m);}
   standIn.removeFromParent();standIn.geometry.dispose();standIn.material.dispose();built=true;return true;
  };
  registerDetail(world,{id:'kitahama-shop',priority:1,x:WORLD[0]+OU/2,z:WORLD[1]+OV/2,radius:60,load:async()=>(await loadKitahamaShopModels())&&place()});
@@ -88,7 +88,7 @@ export function buildKitahamaShop({world,group=world.group,register,onAction,ent
   door:[dx,0,dz-.45],exitPosition:[dx,0,dz-.45],approachPosition:[dx,0,dz-1.2],entryFacing:Math.PI,
   streetFrontage:kitahamaShopFrontage(WORLD,SHOP_PAD_TOP)};
  sites?.push(site);
- const entrance=anchor((door.from+door.to)/2,-.5,1.3,'Go into Johansson Mart',()=>{
+ const entrance=anchor((door.from+door.to)/2,-.5,1.3,'Go into J-Mart',()=>{
   if(kitahamaShopOpen(minutes))return enter?.(site);
   onAction?.('read',SHOP.name+' · '+SHOP.branchEnglish,shopDoorNotice(site.id,minutes));
  });
@@ -97,7 +97,7 @@ export function buildKitahamaShop({world,group=world.group,register,onAction,ent
   'Two machines against the shop’s front wall: tea, water, milk coffee and sports drinks, cold all night. Minato Drinks rents the corner, as it rents Sakura’s wall.'));
  return {root,site,isBuilt:()=>built,isOpen:()=>kitahamaShopOpen(minutes),update(value){
   if(Number.isFinite(value))minutes=value;
-  if(entrance.userData.hit)entrance.userData.hit.label=kitahamaShopOpen(minutes)?'Go into Johansson Mart':'Johansson Mart · Check opening hours';
+  if(entrance.userData.hit)entrance.userData.hit.label=kitahamaShopOpen(minutes)?'Go into J-Mart':'J-Mart · Check opening hours';
  },load:async()=>(await loadKitahamaShopModels())&&place()};
 }
 

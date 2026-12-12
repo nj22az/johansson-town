@@ -38,7 +38,7 @@ export const STAMPS=Object.freeze([
  stamp('umi-no-yu','Umi-no-yu','海の湯','Harbour Park',17.5,-23.8,'steam','The bath house where the whole town warms up after a rainy day.'),
  stamp('beach-corner','Beach Corner','東浜','Harbour Park',39.6,16,'dugong','On a still evening the old fishermen say a dugong once swam past here.'),
  // Main Street
- stamp('front-row-books','Front-Row Books','本屋','Main Street',-5.9,3.1,'book','Secondhand paperbacks, sea charts and a chair by the window.'),
+ stamp('front-row-books','J-Books','本屋','Main Street',-5.9,3.1,'book','Secondhand paperbacks, sea charts and a chair by the window.'),
  stamp('sato-ramen','Sato Ramen','佐藤ラーメン','Main Street',-6.1,-15.7,'bowl','The broth has been simmering since before the ferry came in.'),
  stamp('bus-terminus','Bus Terminus','バス停','Main Street',-7.8,19.6,'bus','The bus waits here, engine ticking, for whoever is running late.'),
  stamp('zenzai-corner','Zenzai Corner','ぜんざい','Main Street',2.5,-10.5,'shaved-ice','The shutters are down for now, but everyone still calls this the zenzai corner.'),

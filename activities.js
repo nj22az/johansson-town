@@ -517,7 +517,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
         receipt('Thuan',sp.kind==='food'?`One ${sp.name.toLowerCase()}, wrapped in paper. It is in your bag. Eat it while it is warm.`:`One ${sp.name.toLowerCase()}, with a straw. It is in your bag.`);}]),
       ['Maybe later',close]]);
   }
-  function spend(n,label=null){if(state.yen<n){say('You do not have enough yen.');return false;}state.yen-=n;const now=getMinutes(),place=getSocialContext().inside||'Town Services',transaction='PLAYER-'+state.documentArchive.sequence+'-'+now;const receipt=fileDocument(state,{type:'Receipt',title:label||heading.textContent||'Town service payment',organisation:({'kitahama-shop':'Johansson Mart','market':'Sakura Shop','frontrow':'Front-Row Books','ramen':'Sato Ramen','izakaya':'Minato Izakaya','onsen':'Minato Onsen'})[place]||place,transaction,amount:n,text:'CASH RECEIPT\nService: '+(label||heading.textContent||'Town service')+'\nPaid: ¥'+n+'\nPayer: visitor\nWallet balance: ¥'+state.yen},now);if(receipt)fileDocument(state,{type:'Ledger entry',title:'Visitor payment posting',organisation:receipt.organisation,transaction,amount:n,links:[receipt.id],text:receipt.text},now);save();return true;}
+  function spend(n,label=null){if(state.yen<n){say('You do not have enough yen.');return false;}state.yen-=n;const now=getMinutes(),place=getSocialContext().inside||'Town Services',transaction='PLAYER-'+state.documentArchive.sequence+'-'+now;const receipt=fileDocument(state,{type:'Receipt',title:label||heading.textContent||'Town service payment',organisation:({'kitahama-shop':'J-Mart','market':'Sakura Shop','frontrow':'J-Books','ramen':'Sato Ramen','izakaya':'Minato Izakaya','onsen':'Minato Onsen'})[place]||place,transaction,amount:n,text:'CASH RECEIPT\nService: '+(label||heading.textContent||'Town service')+'\nPaid: ¥'+n+'\nPayer: visitor\nWallet balance: ¥'+state.yen},now);if(receipt)fileDocument(state,{type:'Ledger entry',title:'Visitor payment posting',organisation:receipt.organisation,transaction,amount:n,links:[receipt.id],text:receipt.text},now);save();return true;}
   /**
    * Dinner with Thuan in Naha (interiors/city-restaurant.js): the scene is fixed and this
    * menu is how the evening goes. `dinner` is the scene's handle: serve, eat, toast, talk,
@@ -880,7 +880,6 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     // Mingling at Minato: stand somebody a drink. They remember it.
     if(getSocialContext().inside==='izakaya'&&name!=='Thao'&&name!=='Barfly'&&izakayaOpen(getMinutes()))buttons.push(['Buy '+name+' a drink · ¥'+DRINKS.draft.price,()=>treat(name)]);
     if(name==='Nhung')buttons.push(['About Tama',()=>legacyResident(name)]);
-    if(name==='Chin')buttons.push(['How does the 3D printer work?',()=>show('Chin · Form 3D','Yo bro, pick a pattern on the Form 3D machine. StepWise checks the material cost and what Thuan will pay. Start the print, let the machine run, then collect it. One of each in your bag. Thuan buys them at Sakura from nine till eight, using the money her shop earns.',[['Got it, bro',close]])]);
     if(name==='Chin'&&state.kenjiEscort&&state.kenjiEscort!=='done')buttons.push(['Show me the workshop',()=>{onEscort();close();say('Chin: Come on, bro. I’ll show you the way.',4);}]);
     if(name==='Mrs Sato')buttons.push(['Umeboshi rice ball · ¥80',()=>{if(spend(80)){state.sprintUntil=performance.now()+20000;note('Umeboshi rice ball. Ready to move.');close();}}]);
     if(name==='Cold-storage kid')buttons.push(['Ice · ¥20',()=>{if(spend(20)){addItem('Ice');receipt(name,'Keep it out of the sun. That is the entire manual.');}}]);
@@ -1183,7 +1182,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       return;
     }
     const lines={
-      Chin:'The Star Port cabinet is outside the workshop. Stop the signal in the illuminated zone three times to win. It costs ¥100; a perfect round pays ¥250.',
+      Chin:'The Star Port cabinet is inside the workshop. Stop the signal in the illuminated zone three times to win. It costs ¥100; a perfect round pays ¥250.',
       'Mrs Sato':'Ramen is ¥300 today. The payphone near the bookshop still works, and the Harbour Line timetable is at the northern terminal.',
       'Sverker':'Mībai bite at any hour; ēgwā by day, and mijun when the shoals come in. Taman and tachinuiyu after dark: that is when the old men come out. Cast a line, wait for the float to dip, and reel in while the signal reads BITE. I buy what you land.'
     };
@@ -1440,7 +1439,15 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   }
   function buy(name,detail){
     const spec=detail&&typeof detail==='object'?detail:{};const cost=Number.isFinite(spec.cost)?Math.max(0,Math.round(spec.cost)):100,item=typeof spec.item==='string'?spec.item:name,text=typeof spec.text==='string'?spec.text:`${name} is ready to purchase.`;
-    show(name,text,[[`Buy · ¥${cost}`,()=>{if(!spend(cost))return;onTime(2);addItem(item);tone(700,.12);receipt(name,`${item} has been added to your bag.`);}],['Leave',close]]);
+    show(name,text,[[`Buy · ¥${cost}`,()=>{
+     if(spec.canBuy&&!spec.canBuy()){close();return;}
+     if(state.inventory.length>=100){say('Your bag is full.');return;}
+     if(!spend(cost))return;
+     if(spec.purchased){
+      state.inventory.push(item);spec.purchased();save();onTime(2);close();return;
+     }
+     onTime(2);addItem(item);tone(700,.12);receipt(name,`${item} has been added to your bag.`);
+    }],['Leave',close]]);
   }
   function radio(name,detail){
     radioStation=Number.isInteger(state.radioStation)?Math.max(0,Math.min(2,state.radioStation)):0;
@@ -1497,7 +1504,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     switch(kind){
       case 'clothing-shop':clothes.open(true,detail);break;
       case 'bedroom-wardrobe':clothes.open(false);break;
-      case 'workshop':if(BUDGET.machinery)workshopUI.printer();else show('Form 3D printer','Chin and Tetsuo’s Form 3D printer on the workshop bench.',[['Leave',close]]);break;
+      case 'workshop':workshopUI.pendingOrder();break;
       case 'town-cleanup':{const result=collectTownFind(state,name);if(!result.ok){receipt('Town clean-up',result.message);break;}save();receipt('Street tidied',result.name+' is in your bag. Thuan offers ¥'+result.price+' when the shop has enough takings.');break;}
       case 'stepwise':if(isWorkshopSite(getSocialContext().inside))inspectItem({id:'stepwise',note:'Checked the workshop calculator.'});workshopUI.stepwise();break;
       case 'document-archive':documentArchive();break;

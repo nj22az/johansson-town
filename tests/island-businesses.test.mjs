@@ -76,7 +76,7 @@ test('bookshop and dock workshop keep distinct content, accessible rooms and the
   const c=setup(),ids=[];
   for(const [id,minute] of [['frontrow',1180],['form3d',1050]]){
    const site=c.sites.find(s=>s.id===id),r=roomFor(c,site),nav=createNavigation(r.blocked,{step:.16,heightAt:()=>0,bounds:r.layout.bounds});
-   assert.equal(!!r.layout.workshop,id==='form3d');
+   assert.ok(!r.layout.workshop);assert.equal(!!r.layout.electrical,id==='form3d');
    const content=buildBusinessContent({site,room:r.room,register:c.register,onInspect(){},onAction(){}});ids.push(...content.objects.keys());
    if(id==='frontrow'){assert.ok(!r.room.getObjectByName('Oscilloscope'));assert.ok(!r.room.getObjectByName('Star Port cabinet'));assert.ok(r.room.getObjectByName('Reading table'));}
    for(const target of [...Object.values(r.layout.staff),...r.room.children.filter(o=>o.userData.seat).map(o=>o.userData.seat.stand)]){
@@ -122,13 +122,13 @@ test('restored supplied office and warehouse use their existing staff and workin
  }finally{}
 });
 
-test('the relocated workshop keeps saved visits and the actual printing buttons working',()=>{
+test('the relocated workshop keeps saved visits and retains the calculator without printing',()=>{
  try{
   const dom=installDOM();
   assert.equal(businessId('form3d'),'form3d');assert.equal(businessId('stepwise'),'form3d');
   assert.deepEqual(migratedVisits(['form3d','journal','frontrow','electronics','career']),['form3d','frontrow','office']);
   const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>1030,getSocialContext:()=>({inside:'form3d'})});
-  acts.action('workshop');dom.button('Check with StepWise');dom.button('Use this pattern in Form 3D');dom.button('Print model · ¥40');
-  acts.tick(8);acts.action('workshop');dom.button('Collect model');assert.equal(acts.state.inventory.length,1);acts.close();
+  acts.action('workshop');assert.match(document.querySelector('#activityTitle').textContent,/StepWise/);
+  assert.ok(!document.querySelector('#activityActions').children.some(b=>/print|Form 3D/i.test(b.textContent)));acts.close();
  }finally{}
 });

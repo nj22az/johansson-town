@@ -51,16 +51,14 @@ test('old saves and mid-print reloads preserve unique models, ordinary stacks an
  for(const job of [{id:recipe.id,remaining:-1},{id:recipe.id,remaining:'0'},{id:'missing',remaining:0}])assert.equal(restoreWorkshop({job},[]).job,null);
 });
 
-test('actual activity buttons complete the workshop–Thuan loop and ignore stale double taps',()=>{
- const ui=setup();recordSakuraSale(ui.acts.state,150);ui.acts.action('workshop');
- ui.dom.button('Check with StepWise');assert.match(document.querySelector('#activityBody').firstChild.textContent,/120 − ¥40 = ¥80/);
- ui.dom.button('Use this pattern in Form 3D');const print=ui.button('Print model · ¥40');print.onclick();print.onclick();assert.equal(ui.acts.state.yen,1160);assert.equal(ui.acts.paused,false);
- ui.acts.tick(8);ui.acts.action('workshop');const collect=ui.button('Collect model');collect.onclick();collect.onclick();assert.deepEqual(ui.acts.state.inventory,[recipe.name]);
- ui.dom.button('Back to printer');assert.equal(ui.button('Print model · ¥40').disabled,true);
+test('a prepaid model survives the refit and can still be collected and sold once',()=>{
+ const ui=setup();recordSakuraSale(ui.acts.state,150);startPrint(ui.acts.state,recipe.id);
+ ui.acts.tick(8);ui.acts.action('stepwise');ui.dom.button('Previous order');
+ const collect=ui.button('Collect model');collect.onclick();collect.onclick();assert.deepEqual(ui.acts.state.inventory,[recipe.name]);
  ui.context({inside:'market',thuanAvailable:true});ui.acts.action('resident','Thuan');ui.dom.button('At the counter');ui.dom.button('The shop side of things');ui.dom.button('Sell items from my bag');
  const sell=ui.button('Sell '+recipe.name+' · +¥120');sell.onclick();sell.onclick();assert.equal(ui.acts.state.yen,1280);assert.deepEqual(ui.acts.state.inventory,[]);
  const persisted=JSON.parse(localStorage.getItem(SAVE_KEY));assert.equal(persisted.yen,1280);assert.deepEqual(persisted.inventory,[]);
- ui.context({inside:'form3d'});ui.acts.action('workshop');assert.equal(ui.button('Print model · ¥40').disabled,false);
+ ui.context({inside:'form3d'});ui.acts.action('workshop');assert.equal(ui.button('Print model · ¥40'),undefined);
 });
 
 test('only Thuan at Sakura during her working hours can buy a model, including stale offers',()=>{
@@ -76,8 +74,8 @@ test('the real tool pages open only on request and stop when the modal closes',(
  const {acts,dom}=setup();acts.action('stepwise');assert.equal(document.querySelector('#activityBody').children.length,1);
  dom.button('Open StepWise calculator');const calculator=document.querySelector('#activityBody').lastChild;assert.equal(calculator.src,'/stepbuddy/');
  dom.button('Back to StepWise estimate');assert.equal(calculator.src,'about:blank');
- dom.button('Use this pattern in Form 3D');dom.button('Open Form 3D Studio');const studio=document.querySelector('#activityBody').lastChild;assert.equal(studio.src,'/form-3d-studio/');
- acts.close();assert.equal(studio.src,'about:blank');assert.equal(acts.paused,false);
+ assert.ok(!document.querySelector('#activityActions').children.some(b=>/Form 3D/.test(b.textContent)));
+ acts.close();assert.equal(acts.paused,false);
 });
 
 test('all printed inventory items use bounded real Form 3D geometry and page-relative assets',async()=>{

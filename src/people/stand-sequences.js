@@ -39,7 +39,7 @@ export const STAND_SEQUENCES=Object.freeze(Object.fromEntries([
   pt(5.29,.85,W,[240,480],'back from the stockroom','the till before the longer walk to the window',{pose:'CounterIdle'}),
   pt(-4.6,3.2,S,[60,120],'wiping the west window','the glass beside the sale poster faces the lane',{pose:'Wipe',tool:'cloth'}),
  ]),
- // ── Front-Row Books (world/bookshop-workshop-layout.js; its own frame) ──
+ // ── J-Books (world/bookshop-workshop-layout.js; its own frame) ──
  // Since 22 October 2026 (the owner) Nhung is the island doctor and the shop floor is unstaffed: the paper is her evening's.
  seq('frontrow-paper','frontrow','Nhung','In the evening, after surgery and supper, the town’s small paper is set and printed at the back bench of the old shop.',[
   pt(-2.0,-2.0,N,[600,1500],'setting the paper’s page at the back bench','the back bench with the proofs and the wrapping roll: the paper is set here',{pose:'Use'}),

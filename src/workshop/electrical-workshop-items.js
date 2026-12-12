@@ -88,4 +88,4 @@ export const ELECTRICAL_WORKSHOP_ITEMS=Object.freeze([{"id":"B-WB-01","tag":"B-W
  {"id":"T-VPT-01","tag":"T-VPT-01","title":"Two-pole voltage tester","group":"storage","on":"rack-east","min":[3.871,0.58,-0.845],"max":[4.069,0.611,-0.535]},
  {"id":"S-UCL-01","tag":"S-UCL-01","title":"Ultrasonic cleaner 2 L","group":"storage","on":"rack-east","min":[3.885,0.58,-0.524],"max":[4.055,0.719,-0.326]},
  {"id":"S-HAR-01","tag":"S-HAR-01","title":"Hot-air rework station","group":"storage","on":"rack-east","min":[3.839,1.02,-0.504],"max":[4.101,1.341,-0.291]},
- {"id":"X-SHV-01#rack-printer","tag":"X-SHV-01","title":"Printer rack 1200 (Chin’s Form 3D printer)","group":"storage","min":[2.02,0,2.866],"max":[3.22,2.082,3.49]}]);
+ {"id":"X-SHV-01#rack-printer","tag":"X-SHV-01","title":"Radio parts rack 1200","group":"storage","min":[2.02,0,2.866],"max":[3.22,2.082,3.49]}]);

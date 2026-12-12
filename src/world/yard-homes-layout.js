@@ -1,5 +1,5 @@
 /**
- * The little house in the yard behind Front-Row Books & Workshop, where the shop's
+ * The little house in the yard behind J-Books, where the shop's
  * staff live: Tetsuo's, 2 Front-Row Yard. It sits between the bookshop's back wall
  * (x -15.2) and the yard's west edge (x -24.6), north of the path that runs in from the
  * lane gap at z 1.5; the passage beside Minato (z below -3) stays clear.

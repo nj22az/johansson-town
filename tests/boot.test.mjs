@@ -224,7 +224,7 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
     }
     directory();section('places');assert.equal(find('frontrow').dataset.travel,'locked');assert.equal(shortcut('frontrow').dataset.travel,'ready');shortcut('frontrow').onclick();
     assert.ok(Math.hypot(api.player.position.x-books.door[0],api.player.position.z-books.door[2])<1.2);
-    api.simulate(1/60);api.interaction();api.updateContextControls();assert.equal(document.querySelector('#enterBuildingButton').hidden,false,'The doorway remains available beside a nearby conversation');assert.match(document.querySelector('#enterBuildingButton').children.find(c=>c.className==='context-label').textContent,/Enter Front-Row Books/);
+    api.simulate(1/60);api.interaction();api.updateContextControls();assert.equal(document.querySelector('#enterBuildingButton').hidden,false,'The doorway remains available beside a nearby conversation');assert.match(document.querySelector('#enterBuildingButton').children.find(c=>c.className==='context-label').textContent,/Enter J-Books/);
     // The street action includes the real asynchronous threshold animation.
     const entrance=api.world.group.getObjectByName('frontrow-west-entrance');
     await entrance.userData.hit.fn();assert.equal(api.reviewCurrentRoom()?.id,'frontrow');
@@ -307,14 +307,11 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
      }
      if(site===books)api.leaveRoom();
     }
-    const choose=label=>{const button=document.querySelector('#activityActions').children.find(b=>b.textContent===label);assert.ok(button,'Action: '+label);assert.equal(button.disabled,false);button.onclick();};
-    api.reviewRoom().getObjectByName('content-stepwise').userData.hit.fn();assert.match(document.querySelector('#activityTitle').textContent,/StepWise/);choose('Use this pattern in Form 3D');
-    const workshopBalance=api.activities.state.yen;choose('Print model · ¥40');
-    api.leaveRoom();for(let i=0;i<90;i++)api.simulate(.1);assert.equal(api.activities.state.workshop.job.remaining,0,'Printing progresses outside');
-    // Old saved addresses (the electronics shop, StepWise) resolve to the dock workshop.
+    api.reviewRoom().getObjectByName('content-stepwise').userData.hit.fn();assert.match(document.querySelector('#activityTitle').textContent,/StepWise/);
+    assert.ok(!document.querySelector('#activityActions').children.some(b=>/Form 3D/.test(b.textContent)));
+    api.activities.close();api.leaveRoom();
     await api.enterRoom({id:'stepwise'});assert.equal(api.reviewCurrentRoom().id,'form3d');
-    api.reviewRoom().getObjectByName('Use Form 3D printer').userData.hit.fn();choose('Collect model');
-    assert.ok(api.activities.state.inventory.includes('Johansson cable ring'));assert.equal(api.activities.state.yen,workshopBalance-40);api.leaveRoom();
+    assert.ok(!api.reviewRoom().getObjectByName('Use Form 3D printer'));api.leaveRoom();
     // The evening at the paper (workplaces.js EVENING_DESKS): at 19:40 the old shop's room draws Nhung at the back bench.
     {const nhung=api.world.people.find(p=>p.profile.name==='Nhung');ledger.account('Nhung',1180).shopping={finished:true};api.reviewSetMinutes(1180);
      for(let i=0;i<1200&&nhung.g.userData.indoors!=='paper';i++)api.simulate(.1);

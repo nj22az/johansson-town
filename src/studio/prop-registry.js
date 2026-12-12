@@ -108,7 +108,7 @@ const ENTRIES=[
   source:'world/bicycle.js buildBicycle',load:()=>import('../world/bicycle.js'),build:m=>m.buildBicycle({}).object,
   purpose:{for:'The residents who ride to the shops and the quay, and the player, who rides the bookshop’s one.',
    why:'The island’s everyday transport: a commuter bicycle with a front basket, a rear carrier and a stand.',
-   where:'Parked outside Front-Row Books & Stationery (bicycle.js BOOKSHOP_BICYCLE) and along the harbour (harbour.js).'},
+   where:'Parked outside J-Books (bicycle.js BOOKSHOP_BICYCLE) and along the harbour (harbour.js).'},
   action:{kind:'use',label:'Ride the bicycle'},tags:['bicycle','transport','harbour']},
  {id:'kept-sake-bottle',name:'Kept sake bottle',kind:'prop',size:[.09,.358,.09],
   source:'world/interiors/izakaya-devices.js buildKeptBottleVisual',load:()=>import('../world/interiors/izakaya-devices.js'),build:m=>{const g=m.buildKeptBottleVisual();g.visible=true;return g;},

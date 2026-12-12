@@ -21,7 +21,7 @@ const local=(x,z)=>Object.freeze([+(9.55-z).toFixed(3),+(8.4+x).toFixed(3)]);
 
 export const KISSA=Object.freeze({
  id:'kissa-higa',name:'Kissa Higa',jp:'喫茶ひが',keeper:'Christina',
- /** Monday to Friday (Date weekdays). On Saturdays she opens Johansson Mart at 08:45 (kitahama-shop.js SHOP_DUTY); Sunday is her morning off. */
+ /** Monday to Friday (Date weekdays). On Saturdays she opens J-Mart at 08:45 (kitahama-shop.js SHOP_DUTY); Sunday is her morning off. */
  days:Object.freeze([1,2,3,4,5]),
  /**
   * Her morning, in minutes: at the front at 06:45, the shutter up at 06:50 over nine seconds and the doors open, open 07:00 to 09:30,

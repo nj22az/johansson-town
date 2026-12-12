@@ -18,6 +18,14 @@ export const SHIRTS=Object.freeze([
  shirt('moss','Market check shirt',980,'shirt','#397368','#e9d8a2','check'),
  shirt('ferry','Night ferry jacket',1150,'jacket','#243956','#e8ae48'),
  shirt('coral','Coral reef kariyushi',1080,'kariyushi','#a23d52','#fff1c8','aloha','tank'),
+ shirt('lagoon','Lagoon hibiscus',980,'kariyushi','#007675','#fff2ab','aloha','tank'),
+ shirt('sunset','Tangerine sunset',1080,'kariyushi','#cf592c','#ffe19d','aloha'),
+ shirt('plum','Plum blossom night',1180,'kariyushi','#66385a','#ffbad2','aloha','tank'),
+ shirt('surf','Sea glass',960,'kariyushi','#92cfc9','#04555c','aloha'),
+ shirt('pine','Pineapple grove',990,'kariyushi','#f4be56','#854338','aloha','tank'),
+ shirt('ink','Midnight ferry',1280,'kariyushi','#192e43','#d2f3ed','aloha'),
+ shirt('shell','Shell pink',1050,'kariyushi','#efaba3','#aa293f','aloha','tank'),
+ shirt('mangrove','Mangrove shade',1180,'kariyushi','#23543c','#edcb68','aloha'),
  shirt('home','Blue Hawaiian shirt',0,original.top,original.topColour,original.accent,original.pattern,original.under)
 ]);
 export const restoreShirts=ids=>SHIRTS.filter(s=>s.price&&Array.isArray(ids)&&ids.includes(s.id)).map(s=>s.id);
@@ -113,8 +121,18 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
    if(items.length>1)buttons.push(['‹ Previous',()=>view((i+items.length-1)%items.length)],['Next ›',()=>view((i+1)%items.length)]);
    if(!shop)buttons.push(['Hairstyles',()=>mirror('hair')],['Hats',()=>mirror('hat')]);
    buttons.push(['Leave',close]);
-   const hint=shop?'Johansson Mart':items.length===1?'Find more at Johansson Mart in Kitahama.':'Your collection';
+   const hint=shop?'J-Mart':items.length===1?'Find more at J-Mart in Kitahama.':'Your collection';
    show(title,item.name+' · '+price+'\n'+hint+'   '+(i+1)+' / '+items.length,buttons);
+   if(body&&items.length>2){
+    const select=document.createElement('select');
+    select.setAttribute('aria-label','Choose a shirt');
+    select.style.cssText='display:block;width:100%;margin:0 auto 8px;padding:8px;font:inherit;border:1px solid #769088;border-radius:12px;color:#23483f;background:#fff9e9';
+    items.forEach((s,j)=>{
+     const option=document.createElement('option');
+     option.value=String(j);option.textContent=s.name+(owns(s)?' · Owned':' · ¥'+s.price);select.append(option);
+    });
+    select.value=String(i);select.onchange=()=>view(Number(select.value));body.append(select);
+   }
    preview(dressed(r,item),item.name);
   }
   view(0);

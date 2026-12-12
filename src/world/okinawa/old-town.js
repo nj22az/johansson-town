@@ -432,6 +432,6 @@ function dressBookshop(kit,solid,{inspect}){
  for(const dz of [-.55,.55])kit.box(.06,.66,.06,x,.33,z+dz,0x4a3a2a);
  solid({id:'book-cart',x,z,w:.32,d:1.4,height:1});
  kit.sign(poster({title:'¥100',lines:["Paperback",'PAPERBACKS'],band:'#8a3b2e'}),.34,.46,x+.17,1.35,z,{ry:Math.PI/2,depth:.02,name:'book cart card'});
- inspect(x+.9,1,z,'Browse the ¥100 cart','Front-Row ¥100 cart',
+ inspect(x+.9,1,z,'Browse the ¥100 cart','J-Books ¥100 cart',
   'Paperbacks with their covers curled by the sea air: detective stories, a Ryūkyū cookery book, three copies of the same romance and a tide table from 1989. Nhung puts it out on her way to morning surgery, with a tin for the coins, and brings it in when she comes back to set the paper, or Kōji does when it rains, which is most afternoons in June.');
 }

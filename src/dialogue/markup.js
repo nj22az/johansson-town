@@ -33,7 +33,7 @@ export const POOLS=Object.freeze({
  drink:Object.freeze(['canned coffee','green tea','a ramune','Umineko lager','jasmine tea','cold barley tea','Asamori milk']),
  sweet:Object.freeze(['brown-sugar candy','a Blue Coral ice cream','sata andagi','beni-imo tart','a melon bun']),
  weather:Object.freeze(['the trade wind','the rainy season','a typhoon warning','sea mist','a red sunset']),
- place:Object.freeze(['the quay','Sakura Shōten','the ferry pier','Rainflower Lane','Umi-no-yu','Minato izakaya','Front-Row Books']),
+ place:Object.freeze(['the quay','Sakura Shōten','the ferry pier','Rainflower Lane','Umi-no-yu','Minato izakaya','J-Books']),
  thing:Object.freeze(['a stapler','a paper fan','a sanshin string','a fishing float','a cassette tape','a bus ticket','an umbrella']),
 });
 

@@ -1,5 +1,5 @@
 /**
- * Johansson Mart, Kitahama (ヨハンソンマート 北浜店): a one-room corner shop at the entrance to Kitahama, kept by
+ * J-Mart, Kitahama (ジェイマート 北浜店): a one-room corner shop at the entrance to Kitahama, kept by
  * Christina in the evenings and on Saturdays (the owner, 27 October 2026: "We need a resident we have already, maybe
  * bring grandma higa as the attendant"; "draw the shop in cad and I'll drop a Meshy for you after, exterior and interior").
  *
@@ -18,7 +18,7 @@ import {townDate} from '../../town-clock.js';
 const F=Object.freeze;
 const box=(id,what,u0,v0,u1,v1,h0,h1,why,extra={})=>F({id,what,min:F([u0,v0,h0]),max:F([u1,v1,h1]),why,...extra});
 
-export const KS_DRAWING=F({number:'KS-001',revision:'A',date:'2026-10-27',title:'Johansson Mart, Kitahama: the corner shop',
+export const KS_DRAWING=F({number:'KS-001',revision:'A',date:'2026-10-27',title:'J-Mart, Kitahama: the corner shop',
  scale:'1:50 (site 1:200)',units:'millimetres'});
 
 /** The outside south-west corner of the walls, on the island. */
@@ -27,8 +27,8 @@ export const WORLD=F([35.6,63.2]);
 export const toWorld=(u,v)=>[+(WORLD[0]+u).toFixed(3),+(WORLD[1]+v).toFixed(3)];
 
 export const SHOP=F({
- name:'Johansson Mart',jp:'ヨハンソンマート',branch:'北浜店',branchEnglish:'Kitahama',
- company:'Johansson Mart (a Johansson company; this universe’s Acme)',
+ name:'J-Mart',jp:'ジェイマート',branch:'北浜店',branchEnglish:'Kitahama',
+ company:'J-Mart (a Johansson company; this universe’s Acme)',
  keeper:'Christina',
  why:'Sakura is the island’s shop and shuts on Saturdays (the owner, 22 October 2026) and at 20:30. The town wanted somewhere for milk, bread, a bento and a beer when Sakura is shut, and Christina, whose liquor shop on Main Street had shut when its trade went to Sakura, wanted a counter again (since 30 October 2026 its room is hers again in the mornings, as Kissa Higa). The chain lets a franchise keep its own hours on a small island.',
  site:'the east end of the north block (lots.js kitahama-north-block): the corner of the cross lane and the approach, the one road a car comes into Kitahama by, so the van unloads at the door and nothing drives further in.',
@@ -134,7 +134,7 @@ export const OUTSIDE=F([
 /** The livery: the house green of Johansson Marine, with cream and white. */
 export const LIVERY=F({
  green:'#2e7a4e',greenDark:'#235c3b',cream:'#efe6d2',white:'#ffffff',plinth:'#7d7f7a',frames:'#c9ccc8',
- fascia:'the house green, a white line along its foot, the name in white: “JOHANSSON MART” over “ヨハンソンマート 北浜店”',
+ fascia:'the house green, a white line along its foot, the name in white: “J-MART” over “ジェイマート 北浜店”',
  walls:'warm cream render; the plinth painted concrete grey',
  inside:'white walls, grey-speckled vinyl tiles on the floor, white fittings with green shelf edges; fluorescent troffers in four rows',
 });

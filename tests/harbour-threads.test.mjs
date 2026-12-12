@@ -63,9 +63,11 @@ test('the clothing display is inside the Mart and keeps its hours',()=>{
 
 test('both hanger arms enter the fabric at the shoulders and the hook meets the wood',async()=>{
  installDOM();
- const {shirtDisplay}=await import('../src/world/interiors/shirt-display.js');
+ const {shirtDisplay,samples}=await import('../src/world/interiors/shirt-display.js');
  const rail=shirtDisplay();rail.updateMatrixWorld(true);
- for(const {id} of SHIRTS.slice(0,2)){
+ assert.ok(SHIRTS.filter(s=>s.fit.pattern==='aloha'&&s.price).length>=9);
+ assert.equal(samples.length,2);
+ for(const {id} of samples){
   const shirt=rail.getObjectByName('Sample · '+id),hanger=rail.getObjectByName('Hanger · '+id);
   const hook=rail.getObjectByName('Hook · '+id);
   assert.ok(new THREE.Box3().setFromObject(hanger).intersectsBox(new THREE.Box3().setFromObject(hook)));

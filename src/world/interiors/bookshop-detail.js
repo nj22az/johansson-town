@@ -2,7 +2,7 @@ import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
 
 /**
- * Front-Row Books, lined with books from the floor to the ceiling.
+ * J-Books, lined with books from the floor to the ceiling.
  *
  * Three walls are one run of timber bookcases each, in bays about 0.9 m wide with seven
  * shelves from a plinth to a cornice under the ceiling. Each shelf is packed the way a
@@ -33,7 +33,7 @@ function labelTexture(labels){
 }
 
 export function addBookshopDetail({room,collider,reg,action}){
- const g=new THREE.Group();g.name='Front-Row bookshop: floor-to-ceiling shelves';room.add(g);
+ const g=new THREE.Group();g.name='J-Books: floor-to-ceiling shelves';room.add(g);
  const B=BOOKCASES,books=[],timber=[],dark=[],brass=[];
  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const colour=new THREE.Color();
@@ -117,14 +117,14 @@ export function addBookshopDetail({room,collider,reg,action}){
 
  // Walls of spines drink the light: three warm pendants down the aisle, each a real lamp.
  const shade=new THREE.MeshStandardMaterial({color:0x2f4a3c,roughness:.6,side:THREE.DoubleSide}),bulb=new THREE.MeshStandardMaterial({color:0xfff1cf,emissive:0xffd68a,emissiveIntensity:1.6});
- for(const [x,z] of [[0,-2],[0,.4],[2.4,-1.4]]){
+ for(const [x,z] of [[0,-2],[-1.95,.4],[2.4,-1.4]]){
   const cord=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.45,6),shade);cord.position.set(x,2.52,z);g.add(cord);
   const cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.16,20,1,true),shade);cone.position.set(x,2.24,z);g.add(cone);
   const b=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),bulb);b.position.set(x,2.18,z);g.add(b);
   const light=new THREE.PointLight(0xffd9a0,1.6,6,2);light.position.set(x,2.1,z);g.add(light);
  }
  const browse=(pos,label,title,text)=>{const a=new THREE.Object3D();a.position.set(...pos);g.add(a);reg(a,label,()=>action('read',title,text),true);};
- browse([3.6,1,-.4],'Browse the collected editions','Front-Row collected editions','Island histories, sea guides, cookery and children’s books from the floor to the ceiling: the reading copies, which stayed when the stock for sale went to Sakura. Nhung’s recommendations are still on paper slips tucked into the spines; the ladder runs along the rail for the top shelves.');
+ browse([3.6,1,-.4],'Browse the collected editions','J-Books collected editions','Island histories, sea guides, cookery and children’s books from the floor to the ceiling: the reading copies, which stayed when the stock for sale went to Sakura. Nhung’s recommendations are still on paper slips tucked into the spines; the ladder runs along the rail for the top shelves.');
  browse([-3.6,1,-1.2],'Browse fiction and poetry','Fiction, mystery and poetry','Paperbacks two deep, the poetry in thin spines you have to tilt your head to read. A slip in one of them, in Nhung’s hand: "Read the third poem first."');
  browse([.6,1,-2.9],'Look along the back wall','Maps, papers and second-hand','Old sea charts rolled on the top shelf, the island’s papers bound by year, and a bay of second-hand books at ¥100 each.');
  return g;

@@ -13,8 +13,8 @@ import {circleHitsRect} from '../physics.js';
 
 /**
  * The dock workshop refitted as the owner's Swedish-standard electrical workshop (9 December 2026): his library's models
- * in one packed GLB, the room still walkable from the door to both staff marks and every prompt, and Chin's Form 3D
- * printer, Tetsuo's radio job and Star Port still where a player can use them.
+ * in one packed GLB, the room still walkable from the door to both staff marks and every prompt, and
+ * Tetsuo's radio job and Star Port still where a player can use them.
  */
 function room(){
  installDOM();
@@ -59,12 +59,12 @@ test('door, staff marks and every prompt are reachable by a 35 cm body; the old 
   const seen=new Set(['0,0']),points=[],queue=[[sx,sz]];
   for(let h=0;h<queue.length&&h<8000;h++){const [x,z]=queue[h];points.push([x,z]);for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx*step,nz=z+dz*step,k=Math.round((nx-sx)/step)+','+Math.round((nz-sz)/step);if(!seen.has(k)&&free(nx,nz)){seen.add(k);queue.push([nx,nz]);}}}
   for(const [name,mark] of Object.entries(DOCK_WORKSHOP_ROOM.staff))assert.ok(points.some(([x,z])=>Math.hypot(x-mark[0],z-mark[2])<.23),name+'’s mark is reachable');
-  for(const label of ['Use Form 3D printer','Complete the airport radio service','Tune workshop radio','Play Star Port','Read the electrical safety checklist','Look at the frequency converter'])
+  assert.ok(!r.group.getObjectByName('Form 3D printing machine'));
+  assert.ok(!r.prompts.some(p=>/printer/i.test(p.label)));
+  for(const label of ['Complete the airport radio service','Tune workshop radio','Play Star Port','Read the electrical safety checklist','Look at the frequency converter'])
    assert.ok(r.prompts.some(p=>p.label===label),label);
   for(const {o,label} of r.prompts){const pos=o.getWorldPosition(new THREE.Vector3());assert.ok(points.some(([x,z])=>Math.hypot(x-pos.x,z-pos.z)<1.8),label+' within reach');}
   assert.ok(points.length>400,'a working floor, not a corridor: '+points.length);
-  const printer=r.group.getObjectByName('Form 3D printing machine'),p=printer.getWorldPosition(new THREE.Vector3());
-  assert.ok(Math.abs(p.x-ELECTRICAL_WORKSHOP.form3d.x)<1e-6&&Math.abs(p.y-.91)<.01,'the printer stands on its bench');
  }finally{r.layout.workshop?.dispose();r.layout.dispose();}
 });
 

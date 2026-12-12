@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
- pickDailyQuests,ensureDailyQuests,form3NudgeAllowed,recordFormSale,townDay,stockholmDayKey,SOFT_QUEST_POOL
+ pickDailyQuests,ensureDailyQuests,recordFormSale,townDay,stockholmDayKey,SOFT_QUEST_POOL
 } from '../src/progression/soft-quests.js';
 
 test('same dayKey yields the same 1–2 picks from the fixed pool',()=>{
@@ -27,20 +27,9 @@ test('day change yields a fresh roll; mid-day reload keeps picks',()=>{
  assert.deepEqual(state.dailyDone,{});
 });
 
-test('form3 nudge suppressed when sold_form_day === townDay; sold_model is not forever mute',()=>{
- const minutes=1440*3+600; // town day 3, mid-morning
- const state={
-  lastDayKey:stockholmDayKey(),
-  dailyQuests:['form3_sell'],
-  dailyDone:{},
-  story:{sold_model:true,sold_form_day:townDay(minutes)},
- };
- assert.equal(form3NudgeAllowed(state,minutes),false,'same diegetic day silences Form 3');
- assert.equal(form3NudgeAllowed(state,minutes+1440),true,'next diegetic day can nudge again if still picked');
- const fresh={dailyQuests:['form3_sell'],dailyDone:{},story:{sold_model:false,sold_form_day:-1}};
- assert.equal(form3NudgeAllowed(fresh,minutes),true);
- recordFormSale(fresh,minutes);
- assert.equal(fresh.story.sold_model,true);
- assert.equal(fresh.story.sold_form_day,townDay(minutes));
- assert.equal(form3NudgeAllowed(fresh,minutes),false);
+test('no new printing tasks after the refit, legacy sales still recorded',()=>{
+ assert.ok(!SOFT_QUEST_POOL.includes('form3_sell'));
+ const state={};recordFormSale(state,4920);
+ assert.equal(state.story.sold_model,true);
+ assert.equal(state.story.sold_form_day,townDay(4920));
 });

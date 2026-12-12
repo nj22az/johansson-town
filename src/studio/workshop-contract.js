@@ -1,11 +1,10 @@
 /** The first native World room adapter. Stable assembly identities; no game state or DOM. */
 export const WORKSHOP_ID='dock-workshop';
-export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studio/workshop-room.js','src/world/interiors/workshop-props.js','src/world/interiors/compact-shops.js','src/world/interiors/business-content.js','src/world/dock-workshop-layout.js','src/workshop/electrical-workshop.js','src/workshop/electrical-workshop-items.js','src/workshop/workshop-lived-in.js','src/workshop/machine.js','assets/models/workshop/electrical-workshop.glb','assets/models/workshop/workshop-lived-in.glb','assets/graphics/workshop/workshop-wall.webp','assets/graphics/workshop/workshop-floor.webp','assets/graphics/workshop/workshop-ceiling.webp'];
+export const WORKSHOP_SOURCE_FILES=['src/studio/workshop-contract.js','src/studio/workshop-room.js','src/world/interiors/workshop-props.js','src/world/interiors/compact-shops.js','src/world/interiors/business-content.js','src/world/dock-workshop-layout.js','src/workshop/electrical-workshop.js','src/workshop/electrical-workshop-items.js','src/workshop/workshop-lived-in.js','assets/models/workshop/electrical-workshop.glb','assets/models/workshop/workshop-lived-in.glb','assets/graphics/workshop/workshop-wall.webp','assets/graphics/workshop/workshop-floor.webp','assets/graphics/workshop/workshop-ceiling.webp'];
 // Since 9 December 2026 the room is the owner's Swedish-standard electrical workshop (src/workshop/electrical-workshop.js).
 export const WORKSHOP_OBJECTS=Object.freeze({
  'workshop-shell':{name:'Room shell, door and lights',position:[0,0,0],locked:true},
  'electrical-workshop':{name:'The electrical workshop: benches, instruments, board and services',position:[0,0,0],locked:true},
- 'form3d-bench':{name:'Chin’s Form 3D printer in its rack',position:[0,0,0],locked:true},
  'grid-converter':{name:'Frequency converter and step-up transformer',position:[0,0,0],locked:true},
  'star-port':{name:'Star Port arcade cabinet',position:[-.98,0,3.21]},
  'workshop-sign':{name:'Workshop name board',position:[0,0,0],locked:true},
@@ -32,5 +31,5 @@ export function validateWorkshopProject(p){
 }
 export function workshopLayout(p){validateWorkshopProject(p);const used=new Set(p.objects.filter(o=>!WORKSHOP_OBJECTS[o.id]).map(o=>o.asset));return {objects:p.objects.map(o=>structuredClone(o)),assets:Object.fromEntries([...used].map(id=>[id,structuredClone(p.assets[id])]))};}
 export function workshopProject({revision,source,layout={objects:Object.keys(WORKSHOP_OBJECTS).map(nativeObject),assets:{}}}){
- return {format:'johansson-room-project',version:1,id:'dock-workshop',title:'Dock Electrical & Repair Workshop',revision:0,world:{room:WORKSHOP_ID,adapter:1,revision,source},assets:{...Object.fromEntries(Object.keys(WORKSHOP_OBJECTS).map(id=>[id,{name:WORKSHOP_OBJECTS[id].name,version:1,world:id}])),...structuredClone(layout.assets)},objects:structuredClone(layout.objects)};
+ return {format:'johansson-room-project',version:1,id:'dock-workshop',title:'Dock Electrical & Repair Workshop',revision:0,world:{room:WORKSHOP_ID,adapter:1,revision,source},assets:{...Object.fromEntries(Object.keys(WORKSHOP_OBJECTS).map(id=>[id,{name:WORKSHOP_OBJECTS[id].name,version:1,world:id}])),...structuredClone(layout.assets)},objects:structuredClone(layout.objects.filter(o=>o.id!=='form3d-bench'))};
 }

@@ -8,7 +8,7 @@ export const BOOKSHOP_WORKSHOP_ROOM=Object.freeze({
  staff:{Nhung:[-2.6,0,1.2]},
 });
 export const BOOKSHOP_WORKSHOP=Object.freeze({
- title:'Front-Row Books',jp:'Front-Row Books',sub:'BOOKS · NEWSPAPERS · LOCAL STORIES',
+ title:'J-Books',jp:'J-Books',sub:'BOOKS · NEWSPAPERS · LOCAL STORIES',
  bookshop:true,side:-1,
  // Since 22 October 2026 (the owner) Nhung is the island doctor and Sakura sells the books and the stationery: the shop
  // floor is unstaffed, the reading copies and the last second-hand books sold from an honesty tin, and the back bench

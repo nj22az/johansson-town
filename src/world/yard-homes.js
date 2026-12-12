@@ -6,7 +6,7 @@ import {glazeWithRoom} from '../render/window-interior.js';
 import {TETSUO_BACK_WINDOW} from './interiors/tetsuo-flat.js';
 
 /**
- * The yard house behind Front-Row Books & Workshop (yard-homes-layout.js).
+ * The yard house behind J-Books (yard-homes-layout.js).
  *
  * A small Okinawan concrete-block house, Tetsuo's, flat-roofed with a water tank and a TV aerial (the tiled one
  * beside it, 1 Front-Row Yard, went in phase 4 of the consolidation). It is a home site, so its door works like
