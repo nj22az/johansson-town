@@ -41,7 +41,7 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
   return world.people.some(p=>p!==excluded&&p.g.userData.inMarket&&p.g.visible&&Math.hypot(p.g.position.x-x,p.g.position.z-z)<r+(p===person?layout.clearance:.35));
  };
  let backRoomsFetched=false,lastDt=1/60;
- const display=buildSakuraInterior({room:group,reg,action,exit,stair:dir=>stair(dir)});display.updateStock(state.sakura.stock);
+ const display=buildSakuraInterior({room:group,reg,action,exit,foley:kind=>{if(isInside())townAudio.handleItem(kind);},stair:dir=>stair(dir)});display.updateStock(state.sakura.stock);
  const checkout=createCheckoutFeedback({drawer:display.cashDrawer,
   getSale:()=>state.sakura.journal?.findLast(entry=>entry.kind==='Sale'),
   onSale:()=>townAudio.bells([[1568,0],[2093,.09]],.16)});

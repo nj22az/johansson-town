@@ -1298,14 +1298,39 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   // counter, where Thuan rings them through.
   // TalkFun one-liners on lift — Thuan's voice, never Yuri's.
   const EXAMINE_LINES=Object.freeze({
-    tea:'Back of the cooler is colder. Front ones cooked.',
+    tea:'I put a few at the back for the ferry crew. They like theirs ice cold.',
     coffee:'Harbour walk fuel. Don\'t shake it.',
-    rice:'Wrapped this afternoon. Plum\'s in the middle.',
+    rice:'I always start at the point. Saves the best bite for the middle.',
     biscuit:'Corner folded so they don\'t rattle.',
     soap:'Smells like the pink paper, not the flower.',
     notebook:'For tide times. Or excuses.',
     postcard:'Old breakwater. Photographer still owes me change.',
     battery:'For the radio. Ask before you open the hatch.',
+    cola:'Open it outside if you ran here. I just washed the mat.',
+    water:'Take one up the hill. There’s a lovely breeze once you get past the houses.',
+    beer:'The gull on the can looks just like the one that stole my lunch.',
+    noodles:'There’s hot water by the till. I’ll keep an eye on the time for you.',
+    milk:'The milk comes in so early I’m still tying my apron when it gets here.',
+    chips:'I can hear a bag of those opening all the way upstairs.',
+    crackers:'My sister dips these in tea. We’ve agreed to disagree.',
+    chocolate:'If you’re walking home the long way, keep it out of the sun.',
+    candy:'When we were little, Nhung and I traded colours on the boat.',
+    curry:'I put a little grated apple in mine. Don’t tell the cook at the harbour.',
+    soy:'A few drops on a hot rice ball, then straight back on the grill.',
+    soup:'I keep a spare sachet in the office for rainy afternoons.',
+    peaches:'Chill the tin first. Then you can pour the syrup over shaved ice.',
+    tuna:'On milk bread, with a little onion. That’s my lunch sorted.',
+    detergent:'The whole lane smells of this on the first sunny day after a storm.',
+    tissues:'One box for home and one for the last episode of my drama.',
+    toothpaste:'Do your teeth before breakfast and the mandarin juice tastes very strange.',
+    orange:'Give it a little turn. The good bits settle on the bottom.',
+    soda:'Tip the bottle sideways a little or the marble gets in the way.',
+    yogurt:'Try a slice of peach on top. That’s how I have mine.',
+    bread:'Save the end slice. It makes the best toast.',
+    bento:'Which corner do you start in? I always save the egg for last.',
+    sandwich:'I cut mine in triangles too. Somehow they taste better.',
+    pudding:'Turn it onto a plate and watch the caramel run down the sides.',
+    bun:'Mind the first bite. The steam sneaks out through that little twist.',
   });
   function storeItem(item){
     // Prefer the Field-book orbit when the game wired an inspector; tests keep the dialogue path.
@@ -1313,17 +1338,24 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       if(item.selection?.length===0)return receipt('Sakura Shōten',item.name+' is sold out.');
       const brand=item.brand||'',jp=item.jp||'',name=item.name||item.id;
       const caption=[brand,jp,name].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')+' · ¥'+item.cost;
+      const clerk=sakuraClerkAt(getMinutes());
+      const present=!!clerk&&getSocialContext().inside==='market'&&getSocialContext().thuanAvailable!==false;
+      const count=state.konbini.basket.filter(id=>id===item.id).length;
+      const pick=clerk==='Thuan'&&thuanRecommends(state,Math.floor(getMinutes()/1440))?.id===item.id;
+      const liftLine=clerk==='Nhung'
+        ?({chips:'My sister can hear those from the office. I’ve tested it.',crackers:'These are lovely dipped in tea. Thuan won’t even try it.',candy:'Thuan used to give me all her yellow ones.'}[item.id])
+        :EXAMINE_LINES[item.id];
       onInspectShopGood({
-        kind:'shop-good',selection:item.selection,index:item.index,id:'shop-'+item.id,productId:item.id,title:name+' · ¥'+item.cost,caption,
-        liftLine:EXAMINE_LINES[item.id]||'Shelf price is the price.',
-        canTalk:()=>getSocialContext().inside==='market'&&getSocialContext().thuanAvailable!==false,
+        kind:'shop-good',selection:item.selection,index:item.index,cooler:item.cooler,id:'shop-'+item.id,productId:item.id,title:name+' · ¥'+item.cost,caption,
+        clerk,liftLine:present?liftLine:null,staffPick:present&&pick,basketCount:count,
+        canTalk:()=>present,
         onBuy:()=>{
           const result=addToBasket(state,item);save();
           receipt(result.ok?'Basket':'Sakura Shōten',result.ok
             ?result.message+' '+basketLines(state).reduce((n,l)=>n+l.count,0)+' item(s), ¥'+basketTotal(state)+'. Pay at the counter.'
             :result.message);
         },
-        onTalk:()=>{action('resident','Thuan');},
+        onTalk:()=>{action('resident',clerk);},
       });
       return;
     }
@@ -1470,7 +1502,21 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       case 'stepwise':if(isWorkshopSite(getSocialContext().inside))inspectItem({id:'stepwise',note:'Checked the workshop calculator.'});workshopUI.stepwise();break;
       case 'document-archive':documentArchive();break;
       case 'office-records':officeRecords(detail);break;
-      case 'inspect-stock':onInspectShopGood?.({...detail,section:name});break;
+      case 'inspect-stock':{
+        const data={...detail,section:name};
+        if(detail.selection?.some(entry=>entry.snackId)){
+          if(!onInspectShopGood){thuanConversation('hot-case');break;}
+          data.onOrder=id=>{
+            const context=getSocialContext();
+            const result=buyHotSnack(state,id,getMinutes(),context.inside==='market'&&context.thuanAvailable!==false);
+            if(!result.ok){receipt('Sakura Shōten',result.message);return;}
+            note('Bought '+result.snack.name.toLowerCase()+' from Sakura’s hot case.');
+            save();tone(880,.08);
+            receipt('Sakura Shōten',result.snack.name+' is in your bag. '+result.message);
+          };
+        }
+        onInspectShopGood?.(data);break;
+      }
       case 'store-item':storeItem(detail);break;
       case 'shop-ledger':shopLedger();break;
       case 'magazine-rack':magazineRack();break;

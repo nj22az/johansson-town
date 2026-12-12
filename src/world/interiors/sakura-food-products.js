@@ -1,3 +1,5 @@
+import {packet} from './sakura-packets.js';
+import {PRODUCT_BY_ID} from '../../commerce/products-data.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
 import {shopProductTemplate} from '../../commerce/shop-product.js';
@@ -5,7 +7,7 @@ import {STORE_BRANDS} from '../../commerce/brands.js';
 import {packagingSlot,ATLAS_COLS,ATLAS_ROWS,ATLAS_SPAN} from './store-advertising.js';
 
 const cache=new Map();
-const FOODS=new Set(['rice','bento','sandwich','bun','pudding','yogurt','noodles']);
+const FOODS=new Set(['chips','crackers','candy','rice','bento','sandwich','bun','pudding','yogurt','noodles']);
 /** Foods use the same atlas and the same facing envelope as their original packs.
  * Clear wrappers are separate so the shop can instance them with one shared material.
  * Bounds intentionally retain the original envelope: stocking and reach positions
@@ -57,7 +59,9 @@ export function sakuraProductTemplate(id){
   label(new THREE.CylinderGeometry(radiusAt(centre+height/2)+.0008,radiusAt(centre-height/2)+.0008,height,8,1,true,start,length),[0,centre,0],'brand cup band');
  }
 
- if(id==='rice'){
+ if(['chips','crackers','candy'].includes(id)){
+  packet(id,PRODUCT_BY_ID[id].pack.size,brand,part,label);
+ }else if(id==='rice'){
   const outline=[[-.066,.003],[.066,.003],[0,.114]];
   part(triangle(outline,.056),0xf6f1dd,[0,0,0],'triangular rice');
   // Individual grains break up the rice face while staying inside the wrapper.

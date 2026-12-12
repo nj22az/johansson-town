@@ -32,7 +32,7 @@ const CSS=`
 #itemViewer[hidden]{display:none}
 #itemViewer canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 #itemViewer canvas:active{cursor:grabbing}
-/* LINE (awesome-design-md-jp): a white 12px card, 8px buttons, one green primary action. */
+/* Cream counter ticket with the shop’s stripe and a tear-off price line. */
 #itemViewer .iv-card{position:relative;margin:0 12px max(12px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));box-sizing:border-box;background:#fff;color:var(--ivt);
  border:1px solid var(--ivb);border-radius:12px;box-shadow:0 2px 8px rgb(0 0 0 / .08);padding:16px}
 #itemViewer .iv-brand{font-size:12px;line-height:1.4;color:var(--iv2)}
@@ -55,7 +55,16 @@ const CSS=`
 #itemViewer [hidden]{display:none!important}
 #itemViewer .iv-pick{background:#fff;color:#24504b;font:inherit;font-size:15px;max-width:100%;width:100%;min-height:42px;border:1px solid #bdd0ca;border-radius:8px;padding:4px 8px;margin-bottom:6px}
 #itemViewer canvas{position:relative;flex:1;min-height:0;height:0;margin-top:110px}
-#itemViewer .iv-card{max-height:46%;overflow:auto;touch-action:pan-y}
+#itemViewer .iv-card{max-height:46%;overflow:auto;touch-action:pan-y;
+ background:linear-gradient(#d6503f 0 4px,#ffbb46 4px 7px,#fff9e9 7px);border:1px solid #dcb987;color:#422d25;box-shadow:0 6px 24px #32170938}
+#itemViewer .iv-brand{font-weight:700;color:#12645b}
+#itemViewer .iv-brand::before{content:"✿  ";color:#d6503f}
+#itemViewer .iv-price{color:#ae3a27}
+#itemViewer .iv-actions{border-top:1px dashed #c9ab7f;padding-top:9px}
+#itemViewer .iv-actions button{background:#fffcf4;border-color:#dbcaac;color:#422d25}
+#itemViewer .iv-actions button.iv-buy{background:#136455;color:white;border-color:#11584c}
+#itemViewer .iv-pick{background:#fffcf4;border-color:#dbcaac}
+#itemViewer .iv-actions button.iv-buy:hover{background:#1b7768}
 @media (orientation:landscape) and (max-height:650px){
  #itemViewer{flex-direction:row}
  #itemViewer .iv-card{width:42%;max-height:calc(100% - 78px);margin:60px 10px 8px 0;padding:10px}
@@ -134,7 +143,13 @@ export function buildPack(target,options={}){
  const backMap=new THREE.CanvasTexture(drawBack(draft||id,768,Math.round(THREE.MathUtils.clamp(768*faceH/Math.max(faceW,.01),512,1536))));backMap.colorSpace=THREE.SRGBColorSpace;backMap.anisotropy=map.anisotropy;
  const backMaterial=new THREE.MeshStandardMaterial({map:backMap,roughness:.5,emissive:0xffffff,emissiveMap:backMap,emissiveIntensity:.3});
  let panel=null;
- if(round&&t!==shelf){
+ const back=art.userData.labelSurfaces?.find(surface=>surface.name==='packet back');
+ if(back){
+  // Replace only the reverse print, retaining the actual curved foil.
+  art.setDrawRange(0,back.start);
+  panel=new THREE.Mesh(art.clone(),backMaterial);
+  panel.geometry.setDrawRange(back.start,back.count);
+ }else if(round&&t!==shelf){
   const r=Math.max(Math.abs(a.min.x),Math.abs(a.max.x))+.0006,hgt=(a.max.y-a.min.y)*.96,arc=Math.PI*.38;
   panel=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hgt,24,1,true,Math.PI-arc/2,arc),backMaterial);panel.position.y=(a.min.y+a.max.y)/2;
  }else if(t!==shelf&&a.min.z<-.002&&!(draft?TOP_SHAPES.has(draft.pack.shape):TOP_PRINTED.has(id))){
@@ -150,7 +165,7 @@ export function buildPack(target,options={}){
  group.userData.dispose=()=>{body.dispose();art.dispose();film?.dispose();map.dispose();backMap.dispose();panel?.geometry.dispose();backMaterial.dispose();inner.traverse(o=>{if(o.isMesh)o.material.dispose();});};
  return group;
 }
-export function createItemViewer({onClose=()=>{}}={}){
+export function createItemViewer({onClose=()=>{},foley=()=>{}}={}){
  if(!document.getElementById('itemViewerStyle')){const s=document.createElement('style');s.id='itemViewerStyle';s.textContent=CSS;document.head.append(s);}
  const root=document.createElement('section');root.id='itemViewer';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Looking at an item');
  root.innerHTML=`<canvas aria-hidden="true"></canvas><div class="iv-hint">Drag to turn it · pinch to look closer</div>
@@ -167,16 +182,25 @@ export function createItemViewer({onClose=()=>{}}={}){
  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(.6,1,1.4);scene.add(key);
  const rim=new THREE.DirectionalLight(0xfff0d0,1.2);rim.position.set(-1,.4,-1);scene.add(rim);
  const pivot=new THREE.Group();scene.add(pivot);
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ let raised=1,restPitch=.12;
+
  let held=null,item=null,raf=0,yaw=0,pitch=0,targetYaw=0,targetPitch=0,zoom=1,targetZoom=1,last=0,idle=0,paperView=null,previousFocus=null;
  const paper=document.createElement('div');paper.className='iv-paper';paper.hidden=true;root.append(paper);
  const pointers=new Map();let drag=null,pinch=null;
  function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  function frame(time){
   raf=requestAnimationFrame(frame);const dt=Math.min(.05,(time-last)/1000||0);last=time;idle+=dt;
+  // The town clock pauses while looking. Finish the physical door movement.
+  item.cooler?.update(dt);
   if(paperView)return;
-  if(!drag&&!pinch&&idle>2.5)targetYaw+=dt*.25;
+  if(!reduced?.matches&&!drag&&!pinch&&idle>2.5)targetYaw+=dt*.25;
   yaw+=(targetYaw-yaw)*Math.min(1,dt*10);pitch+=(targetPitch-pitch)*Math.min(1,dt*10);zoom+=(targetZoom-zoom)*Math.min(1,dt*8);
-  pivot.rotation.set(pitch,yaw,0);
+  raised=Math.min(1,raised+dt*2.9);
+  const reach=(1-raised)**3;
+  pivot.position.y=-held.userData.radius*reach;
+  pivot.rotation.set(pitch-.24*reach,yaw+.4*reach,.12*reach);
+  pivot.scale.setScalar(1-.42*reach);
   // Framed so the pack fills about two thirds of the height above the card.
   const r=held?.userData.radius||.15,fit=r/Math.tan(camera.fov*Math.PI/360)*1.14/Math.min(1,camera.aspect)/zoom;
   camera.position.set(0,0,fit);camera.lookAt(0,0,0);
@@ -195,17 +219,25 @@ export function createItemViewer({onClose=()=>{}}={}){
   picker.selectedIndex=index;
   const spec=stockSpec(id)||{},brand=STORE_BRANDS[id==='bun'?'buns':id]||{};
   held=choice.model?choice.model():buildPack(id,{renderer,...choice});
-  $('.iv-buy').hidden=$('.iv-read').hidden=!!choice.model;
+  const order=choice.snackId&&data.onOrder;
+  $('.iv-buy').hidden=!!choice.model&&!order;
+  $('.iv-read').hidden=!!choice.model;
+  raised=reduced?.matches?1:0;
+  restPitch=choice.snackId==='oden' ? .85 : choice.snackId ? .55 : .12;
+  const shape=shapeOf(id);
+  foley(shape==='bag'?'foil':shape==='bottle'||shape==='can'?'bottle':'paper');
   choice.lift?.(true);pivot.add(held);
-  yaw=targetYaw=-.35;pitch=targetPitch=.12;zoom=targetZoom=1;idle=0;
+  yaw=targetYaw=-.35;pitch=targetPitch=restPitch;zoom=targetZoom=1;idle=0;
   const same=(a,b)=>String(a||'').replace(/\s/g,'').toLowerCase()===String(b||'').replace(/\s/g,'').toLowerCase();
-  $('.iv-brand').textContent=choice.model?'Sakura · '+data.section:[brand.name,same(brand.jp,brand.name)?'':brand.jp,brand.line].filter(Boolean).join(' · ');
+  $('.iv-brand').textContent=choice.model?'Sakura · '+data.section:[brand.name,same(brand.jp,brand.name)?'':brand.jp,brand.line,data.staffPick?'Thuan’s pick today':'',data.basketCount?data.basketCount+' in basket':''].filter(Boolean).join(' · ');
   $('.iv-name').textContent=choice.title||[spec.name||data.title||id,flavourName(choice)].filter(Boolean).join(' · ');
-  $('.iv-price').textContent=spec.cost!=null?'¥'+spec.cost:'';
+  const price=choice.price??spec.cost;
+  $('.iv-price').textContent=price!=null?'¥'+price:'';
   // The stock text opens with the brand, which the card already shows above it.
   const about=(spec.text&&!spec.text.includes(spec.name)?spec.text:'').replace(/^[A-Z0-9 ]+ · \S+\s*/,'');
-  $('.iv-line').textContent=choice.note||[data.liftLine?'Thuan: “'+data.liftLine+'”':'',about].filter(Boolean).join(' ');
-  $('.iv-buy').textContent=spec.cost!=null?'Into basket · ¥'+spec.cost:'Into basket';
+  $('.iv-line').textContent=choice.note||[data.liftLine?data.clerk+' “'+data.liftLine+'”':about].filter(Boolean).join(' ');
+  $('.iv-buy').textContent=order?'Order · ¥'+choice.price:spec.cost!=null?'Into basket · ¥'+spec.cost:'Into basket';
+  $('.iv-talk').textContent='Ask '+(data.clerk||'Thuan');
   $('.iv-talk').hidden=!!choice.model||!(data.canTalk?.()??true);
   root.hidden=false;resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
   $('.iv-read').disabled=false;$('.iv-read').textContent='Read label';
@@ -214,6 +246,7 @@ export function createItemViewer({onClose=()=>{}}={}){
  function close(silent=false){
   if(!held)return;closePaper(false);pointers.clear();drag=pinch=null;cancelAnimationFrame(raf);pivot.remove(held);held.userData.dispose();held=null;root.hidden=true;
   item.selection?.[item.index??0]?.lift?.(false);
+  if(!silent)foley('put');
   const was=item;item=null;if(!silent)onClose(was);
   if(!silent)previousFocus?.focus?.({preventScroll:true});
  }
@@ -229,9 +262,13 @@ export function createItemViewer({onClose=()=>{}}={}){
  $('.iv-read').onclick=readLabel;
  $('.iv-zoom-in').onclick=()=>{targetZoom=Math.min(3,targetZoom*1.35);idle=0;};
  $('.iv-zoom-out').onclick=()=>{targetZoom=Math.max(.7,targetZoom/1.35);idle=0;};
- $('.iv-reset').onclick=()=>{yaw=targetYaw=-.35;pitch=targetPitch=.12;zoom=targetZoom=1;idle=0;};
+ $('.iv-reset').onclick=()=>{yaw=targetYaw=-.35;pitch=targetPitch=restPitch;zoom=targetZoom=1;idle=0;};
  $('.iv-turn').onclick=()=>{targetYaw+=Math.PI;idle=0;};
- $('.iv-buy').onclick=()=>{const buy=item?.onBuy;close();buy?.();};
+ $('.iv-buy').onclick=()=>{
+  const entry=item.selection?.[item.index??0],{onOrder,onBuy}=item;
+  close();
+  if(entry?.snackId)onOrder?.(entry.snackId);else onBuy?.();
+ };
  $('.iv-talk').onclick=()=>{const talk=item?.onTalk;close();talk?.();};
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
   if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:targetZoom};drag=null;}else drag={x:e.clientX,y:e.clientY,yaw:targetYaw,pitch:targetPitch};});

@@ -1,3 +1,4 @@
+import {warmerPortion} from './sakura-warmer.js';
 import {heldModel} from './sakura-pickup.js';
 import {SAKURA_FONT,refreshSakuraPrint} from './sakura-print.js';
 import {FURNITURE_HEIGHTS,TILL_TOP} from '../furniture-standards.js';
@@ -144,33 +145,47 @@ export function buildSakuraCounterDetail(room){
 export function buildSakuraHotFood(room,C,action){
  const b=batch('Sakura warmer food'),{part,box,cyl,print}=b,cx=C.x,cz=C.z;
  const levels=[C.top+.065,C.top+.165,C.top+.265];
- for(const y of levels)box(C.w-.04,.008,C.d-.04,cx,y,cz,0xb8b7a1);
+ // Slim metal tracks support the trays between the two uprights on each side.
+ for(const side of [-1,1]){
+  const z=cz+side*(C.d/2-.013);
+  for(const x of [cx-.186,cx+.171])box(.014,.285,.012,x,C.top+.1925,z,0x596562);
+  for(const y of levels)box(.36,.012,.007,cx,y-.002,z-side*.0095,0x818b80);
+ }
+ for(const y of levels){
+  box(C.w-.04,.008,C.d-.052,cx,y,cz,0xb8b7a1);
+  box(.009,.013,.464,cx-.1845,y-.002,cz,0x9d3721);
+ }
+ const trayCount=b.bodies.reduce((n,g)=>n+(g.index||g.attributes.position).count,0);
  const entries=[];
- const mark=id=>entries.push({start:b.bodies.length,snack:HOT_SNACKS.find(s=>s.id===id)});
- for(let i=0;i<4;i++){
-  const z=cz-.165+i*.108,y=levels[0];mark('nikuman');
-  part(new THREE.SphereGeometry(.039,10,6).scale(1,.72,.95),0xf7f0da,[cx-.045,y+.032,z]);
-  for(let j=0;j<3;j++)box(.004,.015,.018,cx-.061+j*.013,y+.057,z,0xe2d5bc);
- }
- for(let i=0;i<4;i++){
-  const z=cz-.165+i*.108,y=levels[1];mark('karaage');cyl(.034,.037,cx-.07,y+.023,z,0xb34033,.027);
-  for(let k=0;k<3;k++)part(new THREE.IcosahedronGeometry(.019,0),0xd29948,[cx-.07+(k-1)*.018,y+.054+(k%2)*.006,z+(k-1)*.008]);
- }
- for(let i=0;i<3;i++){
-  const z=cz-.14+i*.14,y=levels[2];mark('amedog');
-  part(new THREE.CapsuleGeometry(.015,.067,2,7),0xd49c43,[cx-.005,y+.021,z],[0,0,Math.PI/2]);
-  box(.068,.005,.005,cx+.068,y+.021,z,0xe3cda1);
+ for(const [row,id] of ['nikuman','karaage','amedog'].entries()){
+  const snack=HOT_SNACKS.find(s=>s.id===id),count=row===2?3:4;
+  for(let i=0;i<count;i++){
+   const x=cx+[-.045,-.07,-.005][row]+.004*Math.sin(i*3.7);
+   const z=cz+(i-(count-1)/2)*(row===2?.14:.108);
+   entries.push({start:b.bodies.length,snack});
+   warmerPortion(part,id,[x,levels[row]+.004,z],i);
+   if(id==='nikuman'){
+    const {position,color}=b.bodies.at(-1).attributes;
+    for(let n=0;n<position.count;n++){
+     const a=Math.atan2(position.getZ(n)-z,position.getX(n)-x);
+     const t=(position.getY(n)-levels[row]-.004)/.052;
+     const shade=.77+.23*Math.sin(t*2.7)-.32*t*t*(.5+.5*Math.cos(10*a+4*t+i))**2;
+     color.setXYZ(n,shade,shade*.82,shade*.56);
+    }
+   }
+  }
  }
  print('hot',C.d-.055,.042,[cx-C.w/2-.012,C.top+.03,cz],-Math.PI/2);
  const group=b.finish();room.add(group);
+ group.children[0].geometry.userData.trayCount=trayCount;
  if(action){
   const body=group.children[0];
   const ends=[];let faces=0;
   b.bodies.forEach(g=>{faces+=(g.index||g.attributes.position).count/3;ends.push(faces);});
   const selection=entries.map(({start,snack},i)=>{
    const parts=b.bodies.slice(start,entries[i+1]?.start);
-   return {title:snack.name,note:'¥'+snack.cost+' · Ask at the till',
-    model:()=>heldModel(parts.map(g=>new THREE.Mesh(g,body.material)),Math.PI/2)};
+   return {title:snack.name,note:snack.line,snackId:snack.id,price:snack.cost,
+    model:()=>heldModel(parts.map(g=>new THREE.Mesh(g,body.material)),snack.id==='amedog'?0:Math.PI/2)};
   });
   body.userData.pickStock=(_,face)=>{
    const index=entries.findLastIndex(e=>ends[e.start-1]<=face);

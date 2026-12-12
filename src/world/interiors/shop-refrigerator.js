@@ -20,7 +20,7 @@ function chilledGlass(){
  return new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,side:THREE.DoubleSide});
 }
 // Each sliding door serves two columns of the catalogue.
-export function createShopRefrigerator(room,reg){
+export function createShopRefrigerator(room,reg,foley=()=>{}){
  const group=new THREE.Group();group.name='Sakura refrigerated drinks and dairy';room.add(group);
  const {pitch,width,x:centre}=COLD_CASE,left=centre-pitch,leaf=pitch-.026;
  const parts=[],frame=new THREE.MeshStandardMaterial({color:0x798d89,metalness:.45,roughness:.36}),white=new THREE.MeshStandardMaterial({color:0xe4eee6,roughness:.65}),dark=new THREE.MeshStandardMaterial({color:0x263b36,roughness:.68}),light=new THREE.MeshBasicMaterial({color:0xf1fff1,toneMapped:false});
@@ -59,6 +59,11 @@ export function createShopRefrigerator(room,reg){
  const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(2*pitch,.16),new THREE.MeshBasicMaterial({map:texture,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));sign.name='Cold drinks sign';sign.position.set(centre,2.206,-3.165);sign.renderOrder=4;group.add(sign);
  const glass=chilledGlass();
  const doors=[];
+ const slide=(door,seconds)=>{
+  if(!door)return;
+  if(!door.timer)foley('slide');
+  door.timer=seconds;
+ };
  for(let i=0;i<2;i++){
   const door=new THREE.Group(),x=left+.013+i*pitch;door.position.set(x,0,-3.145-i%2*.042);door.name='Sliding refrigerator door '+(i+1);group.add(door);
   box(.024,1.86,.03,.012,1.18,0,frame,door);box(.024,1.86,.03,leaf-.012,1.18,0,frame,door);// (the rails butt between the stiles, not over them: their ends lay in the stiles' faces, a flicker in the Kikkou
@@ -69,9 +74,17 @@ export function createShopRefrigerator(room,reg){
   box(.022,.32,.006,pull,1.12,.018,dark,door);
   const pane=new THREE.Mesh(new THREE.PlaneGeometry(leaf-.05,1.812),glass);pane.position.set(leaf/2,1.18,.004);pane.userData.shelfGlass=true;pane.renderOrder=3;door.add(pane);
   const entry={door,x,amount:0,timer:0,direction:i%2?-1:1};doors.push(entry);
-  const target=new THREE.Object3D();target.position.set(x+leaf/2,1.65,-3.10);group.add(target);reg(target,'Open refrigerated drinks and dairy',()=>{entry.timer=6;},true);
+  const target=new THREE.Object3D();target.position.set(x+leaf/2,1.65,-3.10);group.add(target);reg(target,'Open refrigerated drinks and dairy',()=>slide(entry,6),true);
  }
- return {group,doors,open(column){const door=doors[Math.floor(column/2)];if(door)door.timer=3;},
+ return {group,doors,open(column){slide(doors[Math.floor(column/2)],3);},
   /** Hold a door at an amount (0 shut, 1 open): a film's photographs of somebody restocking. */
-  hold(column,amount){const d=doors[column];if(!d)return false;d.amount=Math.max(0,Math.min(1,amount));d.timer=d.amount>0?1e9:0;d.door.position.x=d.x+d.direction*d.amount*(pitch-.06);return true;},update(dt){for(const d of doors){d.timer=Math.max(0,d.timer-dt);d.amount=THREE.MathUtils.damp(d.amount,d.timer>0?1:0,5,dt);d.door.position.x=d.x+d.direction*d.amount*(pitch-.06);}}};
+  hold(column,amount){const d=doors[column];if(!d)return false;d.amount=Math.max(0,Math.min(1,amount));d.timer=d.amount>0?1e9:0;d.door.position.x=d.x+d.direction*d.amount*(pitch-.06);return true;},update(dt){
+   for(const d of doors){
+    const wasOpen=d.amount>.015;
+    d.timer=Math.max(0,d.timer-dt);
+    d.amount=THREE.MathUtils.damp(d.amount,d.timer>0?1:0,5,dt);
+    if(wasOpen&&d.amount<=.015){d.amount=0;foley('seal');}
+    d.door.position.x=d.x+d.direction*d.amount*(pitch-.06);
+   }
+  }};
 }

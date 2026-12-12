@@ -1,3 +1,5 @@
+import {buildOden} from './sakura-oden.js';
+import {sakuraTillOpen} from '../../commerce/sakura-rota.js';
 import {illustrate} from './sakura-illustrations.js';
 import {buildCounterCards} from './sakura-counter-cards.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
@@ -36,7 +38,7 @@ export const HOT_CASE=Object.freeze({x:4.82,z:1.7,w:.4,d:.52,h:.36,top:FURNITURE
 export const ODEN_POT=Object.freeze({x:4.8,z:3.2});
 function buildHotCase(room,anchor,action){
  const C=HOT_CASE,y0=C.top,cx=C.x,cz=C.z;
- const frame=mat(0xe3e7dd),steel=mat(0xc9ced2,{metalness:.4,roughness:.35});
+ const frame=mat(0xe3e7dd);
  // Base, back and roof in red; glass front and sides; a warm lit floor inside.
  // The back panel runs from the base's end up under the roof; the base butts against it and the roof covers its head
  // (they overlapped, their faces in one plane: a flicker in the Kikkou line's IDs; tools/near-coplanar.mjs).
@@ -47,22 +49,26 @@ function buildHotCase(room,anchor,action){
  add(room,new THREE.BoxGeometry(.012,C.h-.05,C.d),glass,cx-C.w/2,y0+C.h/2,cz,'Sakura hot case glass').userData.shelfGlass=true;
  for(const s of [-1,1])add(room,new THREE.BoxGeometry(C.w,C.h-.05,.012),glass,cx,y0+C.h/2,cz+s*C.d/2,'Sakura hot case glass').userData.shelfGlass=true;
  const warm=new THREE.MeshStandardMaterial({color:0xffc46b,emissive:0xff9a3c,emissiveIntensity:.55});
- add(room,new THREE.BoxGeometry(C.w-.04,.01,C.d-.04),warm,cx,y0+.055,cz,'Sakura hot case tray');
- add(room,new THREE.BoxGeometry(C.w-.04,.008,C.d-.04),new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffd89a,emissiveIntensity:.9}),cx,y0+C.h-.03,cz,'Sakura hot case lamp');
+ add(room,new THREE.BoxGeometry(C.w-.04,.01,C.d-.062),warm,cx,y0+.055,cz,'Sakura hot case tray');
+ const lamp=add(room,new THREE.BoxGeometry(C.w-.04,.008,C.d-.04),new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffd89a,emissiveIntensity:.9}),cx,y0+C.h-.03,cz,'Sakura hot case lamp');
  // Three occupied racks share one geometry/material batch instead of a draw per snack.
- buildSakuraHotFood(room,C,action);
+ const warmer=buildSakuraHotFood(room,C,action);
  // A header card facing the customer.
- const header=sign(512,128,(ctx,w,h)=>{ctx.fillStyle='#d7263d';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ffe28a';ctx.fillRect(0,h-14,w,14);signText(ctx,"Hot snack",w/2,h*.42,58,'#ffffff');signText(ctx,"HOT SNACKS · Hot!",w/2,h*.8,24,'#ffe28a');});
+ const header=sign(512,128,(ctx,w,h)=>{ctx.fillStyle='#d7263d';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ffe28a';ctx.fillRect(0,h-14,w,14);signText(ctx,'あつあつ！',w/2,h*.36,64,'#fff6d8');signText(ctx,'SAKURA   ✿   HOT SNACKS',w/2,h*.74,25,'#ffe28a');});
  card(room,header,C.d,C.d/4,cx-C.w/2-.012,y0+C.h+.07,cz,-Math.PI/2,'Sakura hot case header');
  anchor([cx-.3,y0+.25,cz],'Buy hot snacks from the case',()=>action('sakura-hot-snacks'));
- // Oden: a square steel pot with a lid half off and a ladle.
- const O=ODEN_POT;
- add(room,new THREE.BoxGeometry(.32,.12,.32),steel,O.x,y0+.06,O.z,'Sakura oden pot');
- add(room,new THREE.BoxGeometry(.28,.01,.28),mat(0xc98a3a,{emissive:0x5a3210,emissiveIntensity:.3}),O.x,y0+.11,O.z,'Sakura oden broth');
- for(const [dx,dz,c] of [[-.07,-.07,0xf4f0e2],[.06,-.05,0xf7e7a0],[-.05,.07,0xd8b88a],[.07,.07,0xf4f0e2]])add(room,new THREE.SphereGeometry(.035,10,6),mat(c),O.x+dx,y0+.12,O.z+dz,'Sakura oden');
- const ladle=add(room,new THREE.CylinderGeometry(.006,.006,.3,6),steel,O.x+.1,y0+.22,O.z,'Sakura oden ladle');ladle.rotation.z=-.6;
- const oden=sign(256,128,(ctx,w,h)=>{ctx.fillStyle='#fff7df';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#d7263d';ctx.lineWidth=10;ctx.strokeRect(5,5,w-10,h-10);signText(ctx,"Oden",w/2,h*.45,56,'#d7263d');signText(ctx,"1Ko ¥70〜",w/2,h*.8,24,'#5a3a1a');});
- card(room,oden,.22,.11,O.x-.17,y0+.2,O.z,-Math.PI/2,'Sakura oden card');
+ const O=ODEN_POT,pot=buildOden(room,[O.x,y0,O.z],action);
+ const oden=sign(256,128,(ctx,w,h)=>{ctx.fillStyle='#fff7df';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#d7263d';ctx.lineWidth=10;ctx.strokeRect(5,5,w-10,h-10);signText(ctx,"Oden",w/2,h*.45,56,'#d7263d');signText(ctx,'1 cup ¥'+pot.snack.cost,w/2,h*.8,24,'#5a3a1a');});
+ add(room,new THREE.BoxGeometry(.014,.014,.19),mat(0x743c1f),O.x-.17,y0+.007,O.z,'Sakura oden card rail');
+ const ticket=card(room,oden,.17,.085,O.x-.17,y0+.0565,O.z,-Math.PI/2,'Sakura oden card');
+ ticket.userData.pickStock=pot.pick;
+ return {tick:pot.tick,setHours(minutes){
+  const on=sakuraTillOpen(minutes),g=warmer.children[0].geometry;
+  g.setDrawRange(0,on?Infinity:g.userData.trayCount);
+  pot.setHours(on);
+  warm.emissiveIntensity=on?.55:0;lamp.material.emissiveIntensity=on?.9:0;
+  lamp.material.color.set(on?0xfff2c8:0xb1b5b2);
+ }};
 }
 
 /** Bunting, hanging POP cards, the welcome mat and floor stickers to the till. */
@@ -106,8 +112,8 @@ function buildCheer(room){
 // The small office behind the till is its own module now (sakura-small-office.js, sakura-small-office-build.js).
 
 export function buildSakuraCheer(room,{anchor,action}){
- buildHotCase(room,anchor,action);
- buildCheer(room);
+ const warmer=buildHotCase(room,anchor,action);
+ buildCheer(room);return warmer;
 }
 
 /**

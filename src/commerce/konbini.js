@@ -240,7 +240,7 @@ export function receiptText(receipt){
 export const HOT_SNACKS=Object.freeze([
  {id:'karaage',jp:"Fried chicken",name:'Karaage bites',cost:180,unitCost:70,line:'Five pieces, hot from the fryer. Careful — the first one is always too hot.'},
  {id:'nikuman',jp:"Meat bun",name:'Nikuman bun',cost:120,unitCost:45,line:'A steamed pork bun from the steamer. She wraps it in thin paper so you can hold it.'},
- {id:'amedog',jp:"Corn dog",name:'American dog',cost:130,unitCost:50,line:'Corn-batter sausage on a stick. Ketchup and mustard in one little snap pack.'},
+ {id:'amedog',jp:"Corn dog",name:'American dog',cost:130,unitCost:50,line:'Corn-batter sausage on a stick. A zigzag of ketchup and mustard on top.'},
  {id:'oden',jp:"Oden",name:'Oden cup',cost:200,unitCost:80,line:'Daikon, egg and a fish cake from the pot, with a ladle of broth and a dab of karashi.'},
 ]);
 const HOT_BY_ID=new Map(HOT_SNACKS.map(s=>[s.id,s]));

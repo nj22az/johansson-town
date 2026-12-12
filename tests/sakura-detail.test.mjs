@@ -18,7 +18,7 @@ import {createNavigation} from '../src/people/navmesh.js';
 import {circleHitsRect} from '../physics.js';
 import {suppliedRoomBoundsBlocked} from '../src/world/supplied-rooms.js';
 
-const REPLACED=new Set(['rice','bento','sandwich','bun','pudding','yogurt','noodles','coffee','beer']);
+const REPLACED=new Set(['chips','crackers','candy','rice','bento','sandwich','bun','pudding','yogurt','noodles','coffee','beer']);
 const material=new T.MeshBasicMaterial({side:T.DoubleSide}),ray=new T.Raycaster();
 function mesh(geometry){const m=new T.Mesh(geometry,material);m.updateMatrixWorld(true);return m;}
 function hit(geometry,origin,direction){ray.set(new T.Vector3(...origin),new T.Vector3(...direction));ray.near=0;ray.far=2;return ray.intersectObject(mesh(geometry),false)[0];}
@@ -210,4 +210,18 @@ test('detail print content has separate bounded baselines and matches the actual
  }
  const hot=SAKURA_DETAIL_PRINTS.find(p=>p.id==='hot');assert.ok(hot.line.includes('Nikuman ¥'+HOT_SNACKS.find(s=>s.id==='nikuman').cost),'warmer price disagrees with its actual service offer');
  const categories=SAKURA_DETAIL_PRINTS.filter(p=>['rice','sandwich','dairy'].includes(p.id));assert.equal(categories.length,3);assert.ok(categories.every(p=>p.title&&p.line&&p.foot));
+});
+
+test('foil packets carry distinct curved front and reverse prints inside the sealed margins',()=>{
+ for(const id of ['chips','crackers','candy']){
+  const {art,bounds}=sakuraProductTemplate(id);
+  const p=art.attributes.position;
+  assert.deepEqual(art.userData.labelSurfaces.map(s=>s.name),['packet front','packet back']);
+  for(const {start,count,name} of art.userData.labelSurfaces){
+   const depths=Array.from({length:count},(_,i)=>p.getZ(start+i)*(name==='packet back'?-1:1));
+   assert.ok(Math.min(...depths)>0);
+   assert.ok(Math.max(...depths)-Math.min(...depths)>.005);
+   assert.ok(Math.max(...depths)<bounds.max.z);
+  }
+ }
 });

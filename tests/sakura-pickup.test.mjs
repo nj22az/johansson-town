@@ -75,3 +75,58 @@ test('shop actions forward a selected copy, and inspection alone leaves the bask
   assert.equal(item.section,section);inspectAll(item.selection);
  }
 });
+
+test('the hot case and oden shut with the till, and ordering uses the chosen snack and current clerk',()=>{
+ installDOM();
+ let item,minutes=600,available=true;
+ const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>minutes,
+  getSocialContext:()=>({inside:'market',thuanAvailable:available}),onInspectShopGood:data=>{item=data;}});
+ const room=new T.Group(),shop=buildSakuraInterior({room,reg(){},action:acts.action,exit(){}});
+ const food=room.getObjectByName('Sakura warmer food bodies'),pot=room.getObjectByName('Sakura oden pot');
+ shop.updateLighting(minutes);
+ const full=food.geometry.attributes.position.count;
+ food.userData.pickStock(null,full/3-1);
+ const portions=item.selection;
+ assert.deepEqual([...new Set(portions.map(p=>p.snackId))],['nikuman','karaage','amedog']);
+ const yen=acts.state.yen,order=portions.find(s=>s.snackId==='karaage');
+ item.onOrder(order.snackId);
+ assert.equal(acts.state.yen,yen-order.price);assert.equal(acts.state.inventory.at(-1),order.title);
+ pot.userData.pickStock();inspectAll(item.selection);
+ const cup=item.selection[0];assert.equal(cup.snackId,'oden');
+ available=false;item.onOrder(cup.snackId);assert.equal(acts.state.yen,yen-order.price);
+ available=true;minutes=1200;shop.updateLighting(minutes);
+ assert.ok(food.geometry.drawRange.count<full);
+ assert.equal(room.getObjectByName('Sakura oden broth').visible,false);
+ item.onOrder(cup.snackId);assert.equal(acts.state.yen,yen-order.price);
+ minutes=600;shop.updateLighting(minutes);assert.ok(food.geometry.drawRange.count>=full);
+ item.onOrder(cup.snackId);assert.equal(acts.state.yen,yen-order.price-cup.price);
+});
+
+test('the selected cooler slides and seals once while the shopper inspects a bottle',()=>{
+ installDOM();
+ let item;const sounds=[],room=new T.Group();
+ const shop=buildSakuraInterior({room,reg(){},action(a,b,data){item=data;},exit(){},foley:key=>sounds.push(key)});
+ const tea=room.getObjectByName('Sakura tea goods');
+ tea.userData.pickStock(0);tea.userData.pickStock(1);
+ assert.equal(item.cooler,shop.refrigerator);
+ item.cooler.update(.7);assert.ok(item.cooler.doors[0].amount>.9);
+ item.cooler.update(3);item.cooler.update(1);
+ assert.deepEqual(sounds,['slide','seal']);
+});
+
+test('comments change with the clerk, the day’s recommendation and the basket',()=>{
+ installDOM();let item,minutes=600;
+ const acts=createActivities({say(){},onWeather(){},onTime(){},getMinutes:()=>minutes,
+  getSocialContext:()=>({inside:'market',thuanAvailable:true}),onInspectShopGood:data=>{item=data;}});
+ const inspect=spec=>{acts.action('store-item',spec.name,spec);return item;};
+ const lines=SHOP_STOCK.map(inspect);
+ assert.ok(lines.every(i=>i.clerk==='Thuan'&&i.liftLine));
+ assert.equal(new Set(lines.map(i=>i.liftLine)).size,lines.length);
+ assert.equal(lines.filter(i=>i.staffPick).length,1);
+ const chips=SHOP_STOCK.find(s=>s.id==='chips');
+ const first=inspect(chips);first.onBuy();assert.equal(inspect(chips).basketCount,1);
+ minutes=3*1440+600;const sunday=inspect(chips);
+ assert.equal(sunday.clerk,'Nhung');assert.notEqual(sunday.liftLine,first.liftLine);
+ minutes=2*1440+600;const saturday=inspect(chips);
+ assert.equal(saturday.canTalk(),false);assert.equal(saturday.liftLine,null);
+});
