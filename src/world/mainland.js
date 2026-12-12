@@ -1,0 +1,32 @@
+import * as THREE from '../../vendor/three.module.js';
+import {MAINLAND} from './mainland-plan.js';
+import {buildShiosakiTerrain} from './mainland-terrain.js';
+import {buildMainlandPort} from './mainland-port.js';
+import {buildMainlandFishingTown} from './mainland-fishing-town.js';
+import {buildMainlandStation} from './mainland-station.js';
+import {buildMainlandSchool} from './mainland-school.js';
+import {buildMainlandResidentialLane} from './mainland-residential-lane.js';
+import {buildShiosakiPlant} from './mainland-power.js';
+import {batchStaticProps} from '../render/static-props.js';
+
+export function buildMainland({parent,colliders,register,sites,enter,stationState,shadows=false}){
+ const group=new THREE.Group(),onRead=(a,b,c)=>register(a,b,c);
+ group.name='Shiosaki mainland district';group.position.set(...MAINLAND.origin);parent.add(group);
+ const worldSolids={push(...rs){for(const c of rs)colliders.push({...c,
+  x:c.x+MAINLAND.origin[0],z:c.z+MAINLAND.origin[2]});}};
+ // Builders emit local colliders. Mutable station gate stays linked to the
+ // walking grid by using the world-origin native constructor for that builder.
+ const shifted=[];
+ const port=buildMainlandPort({parent:group,colliders:shifted,register:onRead});
+ const town=buildMainlandFishingTown({parent:group,colliders:shifted,register:onRead});
+ buildShiosakiTerrain(group);
+ buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});
+ worldSolids.push(...shifted);
+ const station=buildMainlandStation({parent,colliders,register:onRead,origin:MAINLAND.origin,state:stationState});
+ const school=buildMainlandSchool({parent,colliders,origin:MAINLAND.origin,register:onRead});
+ const lane=buildMainlandResidentialLane({parent,colliders,origin:MAINLAND.origin,register:onRead,sites,enter,shadows});
+ // The station gate, coach and school clock have their own dynamic transforms.
+ for(const staticGroup of [group,lane.group])batchStaticProps(staticGroup);
+ function update(dt,minutes){port.update(minutes);station.update(dt,{minutes});school.update(dt,{minutes});}
+ return {group,station,school,lane,port,town,update};
+}

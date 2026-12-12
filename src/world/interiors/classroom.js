@@ -91,7 +91,7 @@ const HAN_CENTRES=[[1.2,-1.6],[1.2,1.5]];
 const HAN=[];for(const [hx,hz] of HAN_CENTRES)for(const [dx,dz,f] of [[.225,-.33,-1],[.225,.33,-1],[-.225,-.33,1],[-.225,.33,1]])HAN.push([hx+dx,hz+dz,f]);
 const STACK=[];for(const x of [-1.2,-1.72])for(const z of [-2.1,-1.35,-.6,.15])STACK.push([x,z,1]);
 
-export function buildClassroom({room,reg,action,exit,calendar=minutes=>townCalendarAt(minutes)}){
+export function buildClassroom({room,reg,action,exit,relocated=false,calendar=minutes=>townCalendarAt(minutes)}){
  room.name="Minato school Years 5–6 classroom";
  const colliders=[];
  const rect=(x,z,w,d,height=1)=>{const c={x,z,w,d,height,minY:0};colliders.push(c);return c;};
@@ -519,7 +519,7 @@ export function buildClassroom({room,reg,action,exit,calendar=minutes=>townCalen
  anchor([W.minX+.4,1.6,.6],'Read the class board',()=>action('read','Class board',
   "Over the cubbies: the class goal, \"Everyone friendly, cheerful, and say hello,\" eight sheets of calligraphy -- Sea sea, Dream dream, Friend friend, Sky sky -- each with a red circle from the teacher. Kenta's essay about rowing in the Hāri boat race with his grandfather. The paper wheel of cleaning duties. Summer projects: reef creatures, how to make sata andagi, a typhoon diary. This week's lunch squad: Kinjō, Arakaki, Taira -- \"don't forget your smock, cap and mask.\""));
  anchor([W.minX+.9,1.1,-2.3],'Cook in the class pantry',()=>action('school-pantry',phase));
- anchor([3.3,1.1,-2.4],'Talk to '+TEACHER_EN,()=>action('school-teacher',phase));
+ if(!relocated)anchor([3.3,1.1,-2.4],'Talk to '+TEACHER_EN,()=>action('school-teacher',phase));
  anchor([3.3,1.9,-2.6],'Watch the class TV',()=>{tvUntil=performance.now()+45000;drawTV(true);action('inspect','Classroom TV',"Educational TV at ten past two: \"Mysterious Sea\", a programme about the coral reef, taped on the VHS deck last week. Everybody knows the part with the octopus.");});
  anchor([0,1.3,-3.1],'Look out to sea',()=>action('inspect','Classroom window','Over the sill, the sunshade, then the seawall and the tetrapods and the reef going from green to deep blue. The breeze comes in off it and moves the curtains. In June the whole class watched a waterspout from here.'));
  anchor([-3.35,1.1,3.3],'Go out to the forecourt',exit);
@@ -546,7 +546,7 @@ export function buildClassroom({room,reg,action,exit,calendar=minutes=>townCalen
 
  let lastMinute=null,last=performance.now();
  function tick(dt,minutes,time){
-  const cal=calendar(minutes),p=schoolPhase(minutes,cal.date.getDay());
+  const cal=calendar(minutes),p=relocated?'weekend':schoolPhase(minutes,cal.date.getDay());
   if(p!==phase)setPhase(p,cal,phase===null);
   if(kyushokuAnchor.userData.hit)kyushokuAnchor.userData.hit.label=p==='serving'?'Line up for kyūshoku':p==='lunch'?'Join the class for kyūshoku':'Kyūshoku trolley';
   // Desks slide to where the phase wants them.

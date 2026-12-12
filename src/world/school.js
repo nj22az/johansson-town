@@ -188,7 +188,7 @@ function buildTownHallDressing(group,options){
  kit.box(.6,.4,.02,ph.maxX+.04,2.75,ph.door[1],0xe0b93a);
  kit.box(.4,.16,.04,ph.maxX+.045,2.75,ph.door[1],0x2b2b2b);
  // Two exhaust stacks with rain caps, sooty at the top, through the roof.
- for(const z of [cz-1.2,cz+1.2]){kit.cyl(.17,.19,3.2,ph.minX+1.2,H+1.5,z,0x7a7d78,{segments:8});kit.cyl(.26,.26,.08,ph.minX+1.2,H+3.15,z,0x3a3d3f,{segments:8});kit.cyl(.18,.18,.48,ph.minX+1.2,H+2.84,z,0x4a4a46,{segments:8});}
+ for(const z of options.relocated?[cz]:[cz-1.2,cz+1.2]){kit.cyl(.17,.19,3.2,ph.minX+1.2,H+1.5,z,0x7a7d78,{segments:8});kit.cyl(.26,.26,.08,ph.minX+1.2,H+3.15,z,0x3a3d3f,{segments:8});kit.cyl(.18,.18,.48,ph.minX+1.2,H+2.84,z,0x4a4a46,{segments:8});}
  // The day tank: a horizontal steel tank on saddles inside a low bund wall.
  const [tx,tz]=ph.tank;
  kit.block(tx-1.6,tx+1.6,0,.45,tz-.7,tz-.55,0xc8c2b5);kit.block(tx-1.6,tx+1.6,0,.45,tz+.55,tz+.7,0xc8c2b5);
@@ -215,7 +215,7 @@ function buildTownHallDressing(group,options){
  {const plinth=new THREE.Mesh(new THREE.BoxGeometry(2.6,.15,.55),new THREE.MeshStandardMaterial({color:0x9a958a,roughness:.9}));plinth.position.set(15,.075,30);plinth.name='Town hall monument plinth';plinth.receiveShadow=true;group.add(plinth);}
  kit.finish(group,'Town hall dressing');
  plate(group,"Minato Town Hall · Community Centre",{w:2.1,h:.62,at:[15,.75,29.79],rotY:Math.PI,bg:'#4a4f52',fg:'#efe6cc',size:.36,sub:'MINATO TOWN HALL · COMMUNITY CENTRE',name:'Town hall monument'});
- plate(group,"Minato Power Station",{w:1.4,h:.4,at:[ph.maxX+.06,3.2,ph.door[1]],rotY:Math.PI/2,bg:'#e6ecef',fg:'#2f4f5a',size:.6,name:'Power house sign'});
+ plate(group,options.relocated?"Emergency generator room":"Minato Power Station",{w:1.4,h:.4,at:[ph.maxX+.06,3.2,ph.door[1]],rotY:Math.PI/2,bg:'#e6ecef',fg:'#2f4f5a',size:.6,name:'Power house sign'});
  // Flags on the old school's pole: Japan and the town.
  const flag=(y,draw)=>{const t=canvasTexture(140,96,draw);const f=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.95),new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.9}));f.position.set(SCHOOL.flagpole.x-.74,y,SCHOOL.flagpole.z);f.rotation.y=Math.PI;f.name='Town hall flag';group.add(f);};
  flag(8.2,(cx2,w0,h0)=>{cx2.fillStyle='#f4f1ea';cx2.fillRect(0,0,w0,h0);cx2.fillStyle='#c8102e';cx2.beginPath();cx2.arc(w0/2,h0/2,h0*.3,0,Math.PI*2);cx2.fill();});
@@ -307,7 +307,7 @@ function buildTownHall(group,options){
 }
 
 export function buildSchool(world,options){
- const group=new THREE.Group();group.name='Minato school';world.group.add(group);
+ const group=new THREE.Group();group.name=options.relocated?'Minato Community Hall and backup generator':'Minato school';world.group.add(group);
  world.colliders.push(...schoolColliders());
  buildYard(group);
  const hana=hanaBlockMaterial();
@@ -334,7 +334,7 @@ export function buildSchool(world,options){
 
  // Lettering.
  // The gate is the campus's: the school's plate on one post, the Community Hall's on the other.
- plate(onBuilding,"Minato Elementary School",{w:.42,h:1.18,at:[SCHOOL.gate.x-SCHOOL.gate.half,.88,SCHOOL.gate.z-.31],rotY:Math.PI,vertical:true,bg:'#e9dfc5',fg:'#1b1b1b',size:.62,name:'School gate plate'});
+ plate(onBuilding,options.relocated?"Community Study Room":"Minato Elementary School",{w:.42,h:1.18,at:[SCHOOL.gate.x-SCHOOL.gate.half,.88,SCHOOL.gate.z-.31],rotY:Math.PI,vertical:true,bg:'#e9dfc5',fg:'#1b1b1b',size:.62,name:'School gate plate'});
  plate(onBuilding,"Minato Community Hall",{w:.42,h:1.18,at:[SCHOOL.gate.x+SCHOOL.gate.half,.88,SCHOOL.gate.z-.31],rotY:Math.PI,vertical:true,bg:'#e9dfc5',fg:'#1b1b1b',size:.62,name:'Community Hall gate plate'});
  // Each building's name on its own parapet. On the school's, the old 港小中学校 shows through the paint under the new
  // name: the junior high closed in 1989, and nobody repainted the parapet properly (a story the town tells).
@@ -342,7 +342,7 @@ export function buildSchool(world,options){
   const cx=b.id==='school'?(SCHOOL.genkan.x+b.maxX)/2+.4:(b.minX+b.maxX)/2,w=Math.min(b.maxX-b.minX-.8,4.2);
   if(b.id!=='school'){plate(onBuilding,b.sign,{w,h:.5,at:[cx,3.75,SCHOOL.corridor.minZ-.36],rotY:Math.PI,bg:'#e4e1d3',fg:'#2d5a4c',size:.78,name:b.name+' name on parapet'});continue;}
   // One board: the old name in the paint's ghost, the new one lettered over it.
-  const ghost=japaneseSign("Minato Elementary and Junior High School"),now=japaneseSign(b.sign),px=256,cw=Math.round(w*px),ch=Math.round(.5*px);
+  const ghost=japaneseSign("Minato Elementary and Junior High School"),now=options.relocated?"学習室":japaneseSign(b.sign),px=256,cw=Math.round(w*px),ch=Math.round(.5*px);
   const map=canvasTexture(cw,ch,ctx=>{ctx.fillStyle='#e4e1d3';ctx.fillRect(0,0,cw,ch);ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.font=`bold ${ch*.78}px ${SERIF}`;ctx.fillStyle='rgba(120,110,90,.16)';ctx.fillText(ghost,cw/2,ch*.54,cw*.94);
    ctx.fillStyle='#2d5a4c';ctx.fillText(now,cw/2,ch*.54,cw*.8);});
@@ -363,17 +363,17 @@ export function buildSchool(world,options){
  // Prompts.
  const anchor=(at,label,fn)=>{const o=new THREE.Object3D();o.position.set(...at);group.add(o);options.register?.(o,label,fn);return o;};
  const say=(title,text)=>()=>options.onAction?.('inspect',title,text);
- options.register?.(board,'Read the noticeboard',()=>options.onAction?.('read','School noticeboard',
-  "Pinned in the entrance of the town hall, one over another: Typhoon shelter -- in a typhoon, the school gym and the community hall are the shelters, check your emergency bag. Port Safety -- do not play on the quay or the tetrapods. From the fishing co-op, the youth section is taking crews for the harbour boat race (Harbour Boat Race) on the fourth day of the fifth month. A felt-pen map of the town with the shelters in red. This month's kyūshoku: goya champuru, sōki-jiru, fried aji. Lost: one blue sandal, left foot."));
+ options.register?.(board,'Read the noticeboard',()=>options.onAction?.('read',options.relocated?'Community Hall noticeboard':'School noticeboard',
+  options.relocated?"Minato Community Hall and clinic stay open. Children attend school in Shiosaki. Read ferry departures at the outer pier. The old classroom is now a community study room and the hall is the local shelter.":"Pinned in the entrance of the town hall, one over another: Typhoon shelter -- in a typhoon, the school gym and the community hall are the shelters, check your emergency bag. Port Safety -- do not play on the quay or the tetrapods. From the fishing co-op, the youth section is taking crews for the harbour boat race (Harbour Boat Race) on the fourth day of the fifth month. A felt-pen map of the town with the shelters in red. This month's kyūshoku: goya champuru, sōki-jiru, fried aji. Lost: one blue sandal, left foot."));
  anchor([SCHOOL.gate.x-SCHOOL.gate.half,1.9,SCHOOL.gate.z-.9],'Greet the shisa',say('Shisa on the gateposts',
   'A pair of glazed shisa, one on each post: the one on the right with its mouth open to take in good fortune, the one on the left with its mouth shut to keep it. Somebody has put a hibiscus flower behind the left one\'s ear.'));
- anchor([SCHOOL.gate.x-SCHOOL.gate.half,1,SCHOOL.gate.z-.7],'Read the gate plates',say("Minato Elementary School · Minato Community Hall",
-  'One gate for three buildings in a row on the old school\'s footprint: the island school with its clock (the 5th and 6th years together), the Community Hall with its kitchen, the town\'s register and the meeting room, and the clinic with the doctor\'s flat at the east end. Narrow passages run between them to the lane behind.'));
+ anchor([SCHOOL.gate.x-SCHOOL.gate.half,1,SCHOOL.gate.z-.7],'Read the gate plates',say(options.relocated?'Minato Community Hall':"Minato Elementary School · Minato Community Hall",
+  options.relocated?'The old classroom serves as a study room. The school, its pupils and teachers have moved to Shiosaki. The kitchen, meeting room and clinic still use their own doors.':'One gate for three buildings in a row on the old school\'s footprint: the island school with its clock (the 5th and 6th years together), the Community Hall with its kitchen, the town\'s register and the meeting room, and the clinic with the doctor\'s flat at the east end. Narrow passages run between them to the lane behind.'));
  anchor([SCHOOL.wash.x,1,SCHOOL.wash.z-.8],'Rinse your feet at the taps',()=>options.onAction?.('school-taps'));
  anchor([(SCHOOL.bikeShed.minX+SCHOOL.bikeShed.maxX)/2,1,SCHOOL.bikeShed.minZ+.4],'Look at the bicycles',say('Bike shed',
-  'Bicycles under a zinc roof rusted through at the ribs: the town office\'s errand bicycle, Miss Higa\'s, and two pupils\' with their names in marker on the mudguards.'));
- anchor([SCHOOL.powerHouse.door[0]+.4,1.2,SCHOOL.powerHouse.door[1]],'Look in at the generators',say("Minato power station",
-  'Through the open steel doors: two diesel generator sets, green and yellow, each as long as a kei truck, one thudding, one resting. A switchboard of black dials and red lamps runs along the back wall; the needles sit on 6,600 volts and 60 cycles. Every light on the island comes out of this room. The day tank outside is filled from the oil jetty when the tanker is in. Tetsuo, who keeps the switchboard now, keeps the logbook on a clipboard by the door.'));
+  options.relocated?'The town office keeps errand bicycles and a rack for visitors.':'Bicycles under a zinc roof rusted through at the ribs: the town office\'s errand bicycle, Miss Higa\'s, and two pupils\' with their names in marker on the mudguards.'));
+ anchor([SCHOOL.powerHouse.door[0]+.4,1.2,SCHOOL.powerHouse.door[1]],options.relocated?'Read the emergency generator notice':'Look in at the generators',say(options.relocated?'Standby generator':'Minato power station',
+  options.relocated?'The Shiosaki cable normally feeds Minato. There is one diesel generator here, kept for the clinic, hall and harbour lights if that supply is lost. No public controls are accessible.':'Through the open steel doors: two diesel generator sets, green and yellow, each as long as a kei truck, one thudding, one resting. A switchboard of black dials and red lamps runs along the back wall; the needles sit on 6,600 volts and 60 cycles. Every light on the island comes out of this room. The day tank outside is filled from the oil jetty when the tanker is in. Tetsuo, who keeps the switchboard now, keeps the logbook on a clipboard by the door.'));
  anchor([15,1,29.1],'Read the monument',say("Minato Town Hall · Community Centre",
   "Minato Town Hall and Community Centre. Polished granite, the characters cut and filled with gold that has mostly worn away. Underneath, smaller: 1971 Constructed as an elementary and junior high school · 1989 Opened as a town hall (built as the school, 1971; opened as the town hall, 1989)."));
  // At the end of the passage between the school and the Community Hall, where it comes out on Kitahama's north lane.
@@ -385,11 +385,11 @@ export function buildSchool(world,options){
  // The door. The school keeps a site like any building in town, so the map, the
  // directory and the doorway carry you in and out the way they do everywhere else.
  const door=[SCHOOL.genkan.x,0,B.minZ-.7];
- const site={id:'school',title:'Minato Elementary School',jp:"School · Classroom",sub:"Years 5–6",x:SCHOOL.genkan.x,z:B.minZ-.7,color:0x587a6a,accent:'#2d5a4c',
-  line:'Lessons 8:30–15:30 · kyūshoku 12:20 · visitors sign in at the staff room',door,exitPosition:[SCHOOL.genkan.x,0,B.minZ-1.4],
+ const site={id:'school',title:options.relocated?'Minato Community Study Room':'Minato Elementary School',jp:options.relocated?'Community Study Room':"School · Classroom",sub:options.relocated?'Former classroom':"Years 5–6",x:SCHOOL.genkan.x,z:B.minZ-.7,color:0x587a6a,accent:'#2d5a4c',
+  line:options.relocated?'Shared study and reading room. School is on the mainland.':'Lessons 8:30–15:30 · kyūshoku 12:20 · visitors sign in at the staff room',door,exitPosition:[SCHOOL.genkan.x,0,B.minZ-1.4],
   approachPosition:[SCHOOL.genkan.x,0,B.minZ-1.4],entryFacing:Math.PI,opens:'07:30'};
  options.sites.push(site);
- anchor([SCHOOL.genkan.x,1.2,B.minZ-.5],'Go in to the classroom',()=>options.enter(site));
+ anchor([SCHOOL.genkan.x,1.2,B.minZ-.5],options.relocated?'Enter the study room':'Go in to the classroom',()=>options.enter(site));
  // The community kitchen and the clinic: more doors along the field face, each its own room (interiors/town-hall.js), the
  // way every door in town is its own site. (The mayor's home was the east wing until batch 7a, and the mayor's office the
  // bay between them until October 2026: Johansson lives on Kitano-jima, and the office is his study there.)
@@ -414,7 +414,7 @@ export function buildSchool(world,options){
   if(lastMinute!==null&&m!==lastMinute&&CHIME_TIMES.includes(m)){
    // Heard over the whole harbour end of town, louder the nearer you are.
    const d=listener?Math.hypot(listener.x-SCHOOL.flagpole.x,listener.z-SCHOOL.flagpole.z):0;
-   if(d<110)playSchoolChime(Math.max(.15,1-d/110));
+   if(d<110&&(!options.relocated||m===12*60||m===17*60))playSchoolChime(Math.max(.15,1-d/110));
   }
   lastMinute=m;
  }

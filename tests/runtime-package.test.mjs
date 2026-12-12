@@ -37,9 +37,14 @@ test('published page uses one compiled audio/boot graph with local hashed depend
  assert.doesNotMatch(html,/from ['"]\.\/title-menu\.js['"]/,'the title menu is never imported from source');
  const portraits=manifest['src/avatars/guide-portraits.js'];assert.ok(portraits&&html.includes(portraits.file));assert.ok(!html.includes('data-town-runtime href="./runtime/'+portraits.file+'"'),'guide rendering stays lazy');
  const audioCode=await readFile(new URL(audio.file,base),'utf8');assert.match(audioCode,/unlockTownAudio/,'Title screen retains its audio unlock export');
- const game=Object.values(manifest).find(entry=>entry.src?.startsWith('src/game.js'));
+ const game=manifest['src/boot.js'].dynamicImports.map(key=>manifest[key]).find(entry=>entry?.name==='game');
+ assert.ok(game?.isDynamicEntry&&html.includes('data-town-runtime href="./runtime/'+game.file+'"'),
+  'The actual Boot game chunk is a local title preload even when Rollup changes its manifest key');
  const dependencies=entry=>{const result=new Set([entry.file]);for(const key of entry.imports||[])for(const file of dependencies(manifest[key]))result.add(file);return result;};
  const gameFiles=dependencies(game),audioFiles=dependencies(audio),contexts=[];
+ const mainland=manifest['src/world/mainland.js'];
+ if(mainland){assert.ok(mainland.isDynamicEntry&&!gameFiles.has(mainland.file));assert.ok(!html.includes('data-town-runtime href="./runtime/'+mainland.file+'"'));}
+
  const treeData=Object.values(manifest).find(entry=>entry.src==='src/world/tree-design-data.js');
  assert.ok(treeData?.isDynamicEntry,'CAD tree geometry has its own cached chunk');
  assert.ok(!gameFiles.has(treeData.file),'CAD tree data stays out of the static game preload graph');

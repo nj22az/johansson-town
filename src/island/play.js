@@ -1,3 +1,4 @@
+import {createMainlandCrossing} from './mainland-crossing.js';
 import {groundHeight} from '../world/layout.js';
 import {buildPlane,AIRPORT_ISLAND} from '../world/airport-island.js';
 import {airportWorld} from '../world/airport-ground.js';
@@ -19,8 +20,9 @@ export const NAHA_ARRIVALS={id:'naha-airport-arrivals',title:'Naha Commuter Arri
  * her gangway or ramp as it closes he is walked off to the nearer end. Mid-crossing saves retain the last safe shore.
  * `aboard()` says whether he stands on her decks.
  */
-export function createIslandPlay({world,player,camera,activities,aboard=()=>false,getMinutes,getRain,passTime,place,enterNaha,leaveNaha,register=()=>{},veil=run=>run()}){
+export function createIslandPlay({world,player,camera,activities,aboard=()=>false,getMinutes,getRain,passTime,place,enterNaha,leaveNaha,register=()=>{},veil=run=>run(),mainlandOptions=null}){
  let ride=null,observedVoyage=0;const a=activities,state=a.state,s=islandState(state);
+ const mainland=mainlandOptions&&createMainlandCrossing({world,register,activities,getMinutes,passTime,place,player,camera,veil,...mainlandOptions});
  const thuan=world.people.find(p=>p.profile?.name==='Thuan'||p.g.userData.name==='Thuan')?.g;if(thuan)thuan.userData.alternativeOutfit=['nozomi','sailor'].includes(state.thuanOutfit)?state.thuanOutfit:'clothes';
  const ferryRun=world.ferry||(world.ferry=createFerryRun({parent:world.group,colliders:world.colliders})),boat=ferryRun.ferry;ferryRun.parkAt(timetableBerth(getMinutes()));ferryRun.keepTimetable();
  // His walk off her (Go ashore, or off the gangway as it closes): points in her frame (`local`) or the world's (`world`), walked by game.js.
@@ -121,6 +123,7 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   }
  }
  function tick(dt){
+  mainland?.tick(dt);
   world.airportIsland?.setDepartures(flightTimes(state));world.islandLandscape?.update(state,getMinutes());world.traditionalGarden?.update(getMinutes()*60);world.shoppingLane?.update(getRain());
   observeVoyages();
   // The landing sign beside where she lies reads 出港 · DEPARTING from two minutes before she sails until she has gone.
@@ -153,10 +156,10 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   walkReached(){if(walk&&++walk.index>=walk.route.length)walk=null;},cancelWalk(){walk=null;},get walking(){return !!walk;},
   /** The Go ashore / Stay aboard prompt: aboard, two minutes before she sails, until he has chosen. */
   get departurePrompt(){const d=ferryRun.departing;if(!d||walk||!aboard()||choice===ferryRun.operation?.id||d.stage==='closing-access')return null;return {at:d.at,to:d.to,time:serviceTime(d.at),place:placeName(d.to)};},
-  get phase(){return ride?.kind||null;},get active(){return !!ride;},
-  get cinematic(){return !!ride&&!ride.afoot;},tick,
+  get phase(){return mainland?.phase||ride?.kind||null;},get active(){return !!(ride||mainland?.active);},
+  get cinematic(){return !!(mainland?.active||ride&&!ride.afoot);},tick,mainland,
   returnFlight(){a.close();s.journey.location='airport';leaveNaha();fly('airport');},
-  recover(){if(s.journey.location==='airport'){place(...AIRPORT_LANDING,AIRPORT_FERRY_PORTS.airport.height);}else if(s.journey.location==='naha')enterNaha();},
-  snapshot(){return {location:s.journey.location,cinematic:!!ride&&!ride.afoot,ferry:{berth:ferryRun.berth,destination:ferryRun.destination,progress:ferryRun.crossingProgress,departing:ferryRun.departing,next:nextSailing(getMinutes(),ferryRun.berth)},crossing:ride?{destination:ride.location,progress:ride.elapsed/ride.duration}:voyage!==null&&ferryRun.operation?.id===voyage?{destination:ferryRun.destination,progress:ferryRun.crossingProgress??0}:null,ticket:s.journey.ticket,checked:s.journey.checked,projects:s.projects,treasury:s.treasury};}
+  recover(){if(mainland?.recover())return;if(s.journey.location==='airport'){place(...AIRPORT_LANDING,AIRPORT_FERRY_PORTS.airport.height);}else if(s.journey.location==='naha')enterNaha();},
+  snapshot(){return {location:s.journey.location,cinematic:!!(mainland?.active||ride&&!ride.afoot),ferry:{berth:ferryRun.berth,destination:ferryRun.destination,progress:ferryRun.crossingProgress,departing:ferryRun.departing,next:nextSailing(getMinutes(),ferryRun.berth)},crossing:mainland?.progress||(ride?{destination:ride.location,progress:ride.elapsed/ride.duration}:voyage!==null&&ferryRun.operation?.id===voyage?{destination:ferryRun.destination,progress:ferryRun.crossingProgress??0}:null),ticket:s.journey.ticket,checked:s.journey.checked,projects:s.projects,treasury:s.treasury};}
  };
 }

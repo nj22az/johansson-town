@@ -1,3 +1,4 @@
+import {SHIOSAKI_OUTLINE,SHIOSAKI_STREETS,mainlandSurface,mainlandWorld} from './mainland-plan.js';
 import {KITAHAMA,KITAHAMA_LANES} from './kitahama-layout.js';
 
 import {HARBOUR_PARK_MAIN,HARBOUR_PARK_EXTENSION,HARBOUR_POND,HARBOUR_PARK_ALIASES} from './harbour-park-plan.js';
@@ -26,7 +27,7 @@ export function drawTownMap(ctx,w,h,{sites=[],landmarks=[],homes=[],people=[],pl
  const rect=({minX,maxX,minZ,maxZ})=>ctx.fillRect(px(minX),pz(maxZ),(maxX-minX)*scale,(maxZ-minZ)*scale);
  const polygon=points=>{ctx.beginPath();points.forEach(([x,z],i)=>i?ctx.lineTo(px(x),pz(z)):ctx.moveTo(px(x),pz(z)));ctx.closePath();ctx.fill();};
  ctx.fillStyle='#a9cbd1';ctx.fillRect(0,0,w,h);ctx.save();ctx.beginPath();ctx.rect(pad/2,pad/2,w-pad,h-pad);ctx.clip();
- ctx.fillStyle='#e6e5ca';polygon(COASTLINE);polygon(AIRPORT_OUTLINE_WORLD);
+ ctx.fillStyle='#e6e5ca';polygon(COASTLINE);polygon(AIRPORT_OUTLINE_WORLD);polygon(SHIOSAKI_OUTLINE);
  ctx.fillStyle='#b5caa0';for(const [x,z]of headlandPatches)ctx.fillRect(px(x),pz(z+4),4*scale,4*scale);
 
  const [hx,hz]=airportWorld(...TROPIC_PLACES.lookout);ctx.beginPath();ctx.ellipse(px(hx),pz(hz),20*scale,20*scale,0,0,Math.PI*2);ctx.fill();
@@ -35,6 +36,7 @@ export function drawTownMap(ctx,w,h,{sites=[],landmarks=[],homes=[],people=[],pl
  const pond=HARBOUR_POND;ctx.fillStyle='#74aeb7';ctx.beginPath();ctx.ellipse(px(pond.x),pz(pond.z),pond.rx*scale,pond.rz*scale,0,0,Math.PI*2);ctx.fill();
  ctx.lineJoin='round';ctx.lineCap='round';
  const stroke=(points,width,colour)=>{ctx.strokeStyle=colour;ctx.lineWidth=Math.max(1.5,width*scale);ctx.beginPath();points.forEach(([x,z],i)=>i?ctx.lineTo(px(x),pz(z)):ctx.moveTo(px(x),pz(z)));ctx.stroke();};
+ for(const r of SHIOSAKI_STREETS)stroke(r.points,r.width,r.surface==='wood'?'#bba17c':'#b0a58e');
  for(const r of activeRoutes()){
   const colour=r.surface==='asphalt'?'#999c96':r.surface==='wood'?'#bba17c':r.park?'#f4ebd6':'#c5baa0';
   if(r.segmentWidths){for(let i=1;i<r.points.length;i++)stroke([r.points[i-1],r.points[i]],r.segmentWidths[i-1]??r.width,colour);}
@@ -58,6 +60,7 @@ export function drawTownMap(ctx,w,h,{sites=[],landmarks=[],homes=[],people=[],pl
   if(!priority&&labels.some(a=>box.x<a.x+a.w+5&&box.x+box.w+5>a.x&&box.y<a.y+a.h+3&&box.y+box.h+3>a.y))return;
   labels.push(box);ctx.fillStyle=priority?'#fffdf2':'rgba(255,253,243,.88)';ctx.fillRect(lx,ly,width,height);ctx.fillStyle=colour;ctx.fillText(text,lx+6,ly+size+1,width-12);
  }
+ for(const [text,u,v] of [['Shiosaki Harbour',0,-7],['Coastal Line',0,37],['School',31,30],['Power station',39,9]])label(text,...mainlandWorld(u,v));
  const seen=new Set();const destinations=[...sites,...landmarks].filter(s=>{
   if(!Number.isFinite(s.x??s.side*11.8)||!Number.isFinite(s.z)||s.toLet||s.home||s.homeEntry||s.isResidence||s.familyHome||/^(home-|resident-home-)/.test(s.id)||s.id==='mayor-home')return false;
   const id=HARBOUR_PARK_ALIASES[s.id]||s.id;if(seen.has(id)||id!==s.id)return false;seen.add(id);return true;
@@ -79,7 +82,7 @@ export function drawTownMap(ctx,w,h,{sites=[],landmarks=[],homes=[],people=[],pl
  if(showHomes&&scale>4)for(const home of homes)label(home.address||home.title,home.x,home.z,{size:12,colour:'#765246'});
  if(scale<5){label('Kitahama',9,52,{size:15});label('Nishi-machi',-35,-5);}
  ctx.restore();
- ctx.fillStyle='#214c50';ctx.font='700 16px sans-serif';ctx.fillText(mode==='world'?'Johansson World':'Minato · local walking map',pad,25);
+ ctx.fillStyle='#214c50';ctx.font='700 16px sans-serif';ctx.fillText(mode==='world'?'Johansson World':mainlandSurface(player.x,player.z)?'Shiosaki · local walking map':'Minato · local walking map',pad,25);
  ctx.font='700 13px sans-serif';ctx.fillText('N ↑',w-pad-36,25);
  ctx.fillStyle='rgba(255,253,243,.93)';ctx.fillRect(pad-5,h-35,Math.min(w-pad*2+10,350),23);ctx.fillStyle='#31545a';ctx.font='12px sans-serif';ctx.fillText('▲ You   ○ Home   ■ Place   ━ Walking route',pad,h-19,w-pad*2);
  return {bounds:b,scale};

@@ -50,7 +50,7 @@ const ALL_NEIGHBOURS=Object.freeze([
   routine:[{from:0,at:VY_HOME,face:[0,-1],role:'at home at 1 Kitahama',home:true},{from:H(7,40),at:[VY_HOME[0]+1.0,VY_HOME[1]-.8],face:[0,-1],role:'leaving for school'},{from:H(8,15),at:VY_HOME,face:[0,-1],role:'at school',away:true},{from:H(15,30),at:HARBOUR_PARK_STUDY[0],face:[1,0],role:'walking through Harbour Park after school'},{from:H(16,20),at:HARBOUR_PARK_STUDY[0],face:[-1,0],role:'doing her homework in Harbour Park'},{from:H(18,30),at:VY_HOME,face:[0,-1],role:'home with Thao and Chin at 1 Kitahama',home:true}],
   lines:[
    'A walk before homework. It is a rule. I made the rule, but it is still a rule.',
-   'My parents are Thao and Chin. Our home is 1 Kitahama. Aunt Thuan lives on Kitano-jima and comes over on the boat every day.',
+   'My parents are Thao and Chin. Our home is 1 Kitahama. I take the Shiosaki launch to school on weekdays.',
    'Blue Coral is closed now. I walk to Harbour Park after school and find a place for my homework.',
    'The pond is right beside the bathhouse now. I can finish my homework while everybody goes for a soak.']},
 ]);
@@ -220,7 +220,7 @@ export function createNeighbours({parent,register,onAction,characters,blocked=()
    const now=performance.now();
    for(const p of people){
     const {g,spec}=p;
-    if(g.userData.inHome)continue;
+    if(g.userData.inHome||g.userData.mainlandCommuteControlled)continue;
     if(spec.canonical){
      const phase=canonicalDay(spec.name,minutes,getRain(),{kissaClosingHeld:getKissaClosing()});
      if(!phase?.target){g.visible=false;continue;}
