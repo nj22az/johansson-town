@@ -14,5 +14,5 @@ end to the walk. It does not need a wildlife event. Leave the space between thos
 
 This pass retires the standalone souvenir stall, folds coffee and noodles into one counter, removes the unsupported
 second gate and beach rentals, and removes copy implying a scripted turtle sighting. The ferry timetable, runway,
-check-in, households, saved item strings and Last Lantern menu stay. The descriptions in-world and in the guide agree.
+check-in, households, saved item strings and Last Lantern menu stay. The public benches sit on their actual floors and are used from the front. The descriptions in-world and in the guide agree.
 Nothing new is left waiting for a future shop, mechanic or quest to justify its place.

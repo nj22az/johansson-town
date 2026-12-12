@@ -9,9 +9,9 @@ import {SEA_LEVEL} from '../src/world/ocean.js';
 
 test('airport signs present their textured front to the actual customer and gate anchors',()=>{
  installDOM();
- const group=new THREE.Group(),island=new THREE.Group(),anchors=new Map();
+ const group=new THREE.Group(),island=new THREE.Group(),anchors=new Map(),benches=[];
  island.position.set(AIRPORT_ISLAND.x,SEA_LEVEL,AIRPORT_ISLAND.z);island.rotation.y=AIRPORT_ISLAND.yaw;group.add(island);
- buildAirportDistrict({world:{group,airportIsland:{group:island},colliders:[]},register:(a,label)=>anchors.set(label,a),onAction(){}});
+ buildAirportDistrict({world:{group,airportIsland:{group:island},colliders:[]},register:(a,label)=>{anchors.set(label,a);if(label==='Sit on the bench')benches.push(a);},onAction(){}});
  group.updateMatrixWorld(true);
  const ray=new THREE.Raycaster();
  function facesCustomer(text,label){
@@ -36,4 +36,8 @@ test('airport signs present their textured front to the actual customer and gate
  assert.equal(anchors.has('Visit Island Crafts'),false);
  assert.equal(anchors.has('Read gate 2'),false);
  assert.equal(island.getObjectByName('Rental parasol'),undefined);
+ for(const {userData:{seat}} of benches){
+  const [x,,z]=seat.position,[sx,,sz]=seat.stand;
+  assert.ok((sx-x)*-Math.sin(seat.yaw)+(sz-z)*-Math.cos(seat.yaw)>1,seat.id+' must be used from its front');
+ }
 });

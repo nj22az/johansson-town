@@ -27,13 +27,18 @@ export function buildAirportDistrict({world,register,onAction}){
   const back=new THREE.Mesh(m.geometry,m.material);back.name=text+' sign back';back.rotation.y=Math.PI;back.position.z=-.01;m.add(back);return m;};
  const anchor=(x,z,label,kind,title,text,y=ground(x,z)+1)=>{const p=airportWorld(x,z),a=new THREE.Object3D();a.position.set(p[0],SEA_LEVEL+y,p[1]);world.group.add(a);register(a,label,()=>onAction(kind,title,text));return a;};
  /** A bench and its seat. `facing` 1 looks toward -v (the runway), -1 toward +v (the sea). */
- const bench=(id,x,z,facing,title,text,floor=ground(x,z))=>{
+ const bench=(id,x,z,facing,title,text,level)=>{
+  const floor=level??Math.max(...[-.9,.9].map(dx=>tropicHeight(x+dx,z)));
+  const frontZ=z-1.1*facing,frontFloor=level??tropicHeight(x,frontZ);
   box('Island bench seat',[2.2,.12,.6],[x,floor+.46,z],0x9a6b45);box('Island bench back',[2.2,.5,.1],[x,floor+.75,z+.3*facing],0x9a6b45);
-  for(const dx of [-.9,.9])box('Island bench leg',[.12,.42,.5],[x+dx,floor+.2,z],0x6a4a32);
-  const p=airportWorld(x,z),s=airportWorld(x,z+1.1*facing),seat=anchor(x,z+1.1*facing,'Sit on the bench','seat',title,text,floor+1);
+  for(const dx of [-.9,.9]){
+   const toe=level??tropicHeight(x+dx,z),h=floor+.42-toe;
+   box('Island bench leg',[.12,h,.5],[x+dx,toe+h/2,z],0x6a4a32);
+  }
+  const p=airportWorld(x,z),s=airportWorld(x,frontZ),seat=anchor(x,frontZ,'Sit on the bench','seat',title,text,frontFloor+1);
   const surfaceY=SEA_LEVEL+floor+.52;
-  seat.userData.seat=benchSeat({id,position:[p[0],SEA_LEVEL+floor,p[1]],stand:[s[0],SEA_LEVEL+floor,s[1]],surfaceY,eyeY:surfaceY+.72,yaw:yaw+(facing>0?0:Math.PI),pitch:0},{length:2.2,front:.3});
-  world.colliders.push({id:'Island bench',x:p[0],z:p[1],yaw,w:2.2,d:.6,minY:SEA_LEVEL+floor,height:.55});
+  seat.userData.seat=benchSeat({id,position:[p[0],SEA_LEVEL+floor,p[1]],stand:[s[0],SEA_LEVEL+frontFloor,s[1]],surfaceY,eyeY:surfaceY+.72,yaw:yaw+(facing>0?0:Math.PI),pitch:0},{length:2.2,front:.3});
+  world.colliders.push({id:'Island bench',x:p[0],z:p[1],yaw,w:2.2,d:.6,minY:SEA_LEVEL+floor-.12,height:.67});
  };
  // The plaza: one paved floor from check-in to the kiosks, at the height its walk record gives.
  const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
@@ -93,7 +98,7 @@ export function buildAirportDistrict({world,register,onAction}){
  anchor(bx,bz-1.8,'Read the Coral Bay notice','read','Coral Bay','Swimming between the palms only. The reef beyond the turquoise is for looking at, not standing on. For the last ferry, check the board at the landing.');
  world.lastLantern=buildLastLantern({world,register,onAction});
  const [tx,tz]=TROPIC_PLACES.turtleCove;
- bench('kitano-turtle-cove',tx-3,tz+1.5,-1,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.',tropicHeight(tx-3,tz+1.5));
+ bench('kitano-turtle-cove',tx-3,tz+1.5,-1,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.');
  anchor(tx,tz,'Look into Turtle Cove','read','Turtle Cove','This sheltered inlet is a quiet spot at the east end of the trail. Please leave the shoreline undisturbed.',tropicHeight(tx,tz)+1);
  // Tree trunks are solid where people walk.
  const {palms,trees,pandanus,bananas,rocks}=tropicalPlantings();
