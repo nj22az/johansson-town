@@ -144,11 +144,18 @@ function poleHug(side){
    return {root:.14*w*m.k};}});
 }
 
+// The right hand leads into two-handed reactions. Both still arrive at
+// the solved contact pose and release along the same paths.
+function reaction(P){
+ const A=P.reach(),w=P.w,offset=.72*w*(1-w);
+ P.armTo('R',A.R,w+offset,A.handR);
+ P.armTo('L',A.L,w-offset,A.handL);
+}
 export const FUN_POSES=Object.freeze({
  JawDrop:Object.freeze({label:'Jaw drop',face:'gobsmacked',d:2.6,ramp:.8,
   use:'Shock at something unbelievable: both mittens on the cheeks, leaning back, the knees gone weak.',
   reach:{hair:true,head:[-.12,0,0],R:{cover:true,palm:'in',head:[-.82,-.38,.42,.035],seed:[-.55,.6,-1.58,-1.92,.6],hand:[0,0,0]}},
-  play(P){const {w,t}=P;both(P,P.reach(),w);P.toward('chest',-.12,0,0,w);P.add('head',-.12*w+Math.sin(t*31)*.004*w);kneesIn(P,w,.24,.06);}}),
+  play(P){const {w,t}=P;reaction(P);P.toward('chest',-.12,0,0,w);P.add('head',-.12*w+Math.sin(t*31)*.004*w);kneesIn(P,w,.24,.06);}}),
  // (it comes over 1.1 s: the kit's hand, laid on the eyes with its palm in (26 November 2026), takes the arm a longer way
  // round on some bodies, 2.9 radians at a round grown-up's shoulder, and over 0.8 s it turned 0.18 radians a frame. It is
  // held 3.3 s, not 2.6, so the still (STILL_AT of it) is taken as long after the hand has come as it was: at 1.1 s of 2.6
@@ -163,11 +170,11 @@ export const FUN_POSES=Object.freeze({
  OhNo:Object.freeze({label:'Oh no!',face:'shock',d:2.6,ramp:.8,
   use:'Disaster: both mittens clapped to the head, the elbows out, crouching a little: it has all gone wrong.',
   reach:{hair:true,head:[.1,0,0],R:{cover:.015,palm:'in',head:[-.7,.62,.12,.03],seed:[-2.4,.3,-.9,-1.4,0],hand:[0,0,0]}},
-  play(P){const {w}=P;both(P,P.reach(),w);P.toward('chest',.08,0,0,w);P.add('head',.1*w);kneesIn(P,w,.3,0);}}),
+  play(P){const {w}=P;reaction(P);P.toward('chest',.08,0,0,w);P.add('head',.1*w);kneesIn(P,w,.3,0);}}),
  HideFace:Object.freeze({label:'Hide face',face:'embarrassed',d:2.8,ramp:.8,
   use:'Too embarrassed to look: both mittens over the face, the shoulders up, the knees turned in.',
   reach:{hair:true,head:[.14,0,0],R:{cover:true,palm:'in',head:[-.3,.02,1,.035],seed:[-1.55,.72,-.72,-1.9,0],hand:[0,0,0]}},
-  play(P){const {w,t}=P;both(P,P.reach(),w);P.toward('chest',.06,0,0,w);P.add('head',.14*w);kneesIn(P,w,.2,.1);P.add('hips',0,Math.sin(t*2.2)*.05*w,0);}}),
+  play(P){const {w,t}=P;reaction(P);P.toward('chest',.06,0,0,w);P.add('head',.14*w);kneesIn(P,w,.2,.1);P.add('hips',0,Math.sin(t*2.2)*.05*w,0);}}),
  Shush:Object.freeze({label:'Shh!',face:'wink',d:2.6,ramp:.8,
   use:'A secret, or quiet please: a mitten held up before the lips, leaning in.',
   reach:{hair:true,head:[.06,0,0],only:'R',R:{cover:true,head:[-.04,-.4,1,.05],seed:[-1.3,.5,-.3,-2.1,0],hand:[0,-1.2,0]}},

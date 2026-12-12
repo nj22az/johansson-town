@@ -1117,7 +1117,8 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
   if(rootStill===0&&lead<1&&upperStill(dt)){lead=1;leadV=0;}else [lead,leadV]=follow(lead,leadV,rootStill<.5?1:0,16,dt);
   if(drag<1e-3)return;
   const pin=pinW,up=LAG*lead*drag;
-  JOINTS.forEach((j,i)=>{const lv=DRAG_LEVEL[i];if(!lv)return;const side=lv===2?j.slice(-1):null;sample(time-up-(side?(1-pin[side])*LAG*drag:0),i*3,target[j]);});
+  const armLag=['Salute','JawDrop'].includes(gesture?.name||posed?.name)?(8-3*THREE.MathUtils.smoothstep(gesture?.t??posed.t,.85,1.75))/60:LAG;
+  JOINTS.forEach((j,i)=>{const lv=DRAG_LEVEL[i];if(!lv)return;const side=lv===2?j.slice(-1):null;sample(time-up-(side?(1-pin[side])*armLag*drag:0),i*3,target[j]);});
   handWish.L=sample(time-up-2*LAG*drag,n);handWish.R=sample(time-up-2*LAG*drag,n+1);
  }
  /** Whether every lagging joint's target kept still up to the last frame over the longest lag (within 0.01 rad): what each shows

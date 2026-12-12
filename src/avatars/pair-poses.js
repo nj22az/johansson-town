@@ -429,15 +429,30 @@ export const PAIR_POSES=Object.freeze({
   fit:ctx=>fitFacing(ctx,{grabT:.66,wide:.32,leanA:.22,handA:[-1.5,0,0],off:-.12,reel:true,armsB:{L:[-.5,.2,-1.35,-.5,0],R:[-.5,.2,-1.35,-.5,0],handL:[0,0,.3],handR:[0,0,-.3]}}),life:()=>{}}),
  BackToBack:Object.freeze({label:'Back to back',d:3.2,ramp:.8,faces:Object.freeze({A:'smug',B:'focus'}),view:BACK_TO_BACK_VIEW,
   use:'Partners facing trouble together, a standoff or a team-up: back to back like a buddy-film poster, both turned to the lens with the chins up and the arms folded; A smug, B determined.',
-  fit:fitBackToBack,life:(P,role)=>{P.add('chest',Math.sin(P.t*1.6)*.006*P.w);}}),
+  fit:fitBackToBack,life:(P,role)=>{P.add('chest',Math.sin(P.t*1.6)*.006*P.w);
+   if(P.fit.joints.hips[0]){
+    // The long-hair clearance hinge carries the hips forward. Lift the
+    // outside foot into the wider stance, leading with the thigh.
+    const side=role==='A'?'L':'R',swing=delay=>{
+     const u=Math.max(0,(P.w-delay)/(1-delay));return 4*u*(1-u);
+    },step=swing(.23);
+    P.add('thigh'+side,-.83*step);P.add('knee'+side,1.66*swing(.27));P.add('foot'+side,-.83*swing(.27));
+   }}}),
 });
 /** The two roles of every pair as moves of one body (animate.js GESTURES): `<pair>:A` and `<pair>:B`. */
 export const PAIR_ROLES=Object.freeze(Object.fromEntries(Object.entries(PAIR_POSES).flatMap(([name,p])=>['A','B'].map(role=>[name+':'+role,Object.freeze({pair:name,role,label:p.label+' ('+role+')',face:p.faces[role],d:p.d,ramp:p.ramp,
  /** The role's body: the fit's joints, both arms where the fit sends them (P.reach), and the pair's bit of life. The
   *  standing body's own sway and wandering head are held still under it: the fit placed the two heads a centimetre apart. */
- play(P){const {w}=P,F=P.fit;const arms=P.reach();if(arms)both(P,arms,w);
+ play(P){const {w}=P,F=P.fit;
+  const hinge=p.fit===fitBackToBack&&F.joints.hips[0];
+  const upper=hinge&&P.t<p.ramp?Math.max(0,(w-.12)/.88):w;
+  const arms=P.reach();if(arms)both(P,arms,upper);
   for(const j of PINNED)if(!(j in F.joints))P.toward(j,0,0,0,w);
-  for(const [j,a] of Object.entries(F.joints))P.toward(j,...a,w);p.life(P,role);}})]))));
+  for(const [j,a] of Object.entries(F.joints)){
+   const weight=j==='hips'||j==='spine'?w:hinge&&/^(knee|foot)/.test(j)?Math.max(0,(w-.28)/.72):upper;
+   P.toward(j,...a,weight);
+  }
+  p.life(P,role);}})]))));
 const PINNED=['hips','spine','chest','neck','head','thighL','thighR'];
 
 /**
