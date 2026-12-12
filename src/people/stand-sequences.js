@@ -28,11 +28,16 @@ export const STAND_SEQUENCES=Object.freeze(Object.fromEntries([
   pt(-6.1,-29.4,W,[180,300],'sweeping the pavement by the bin','south of the doorway, by the bin: the last of the sweepings go in it',{pose:'Sweep',tool:'broom'}),
  ]),
  // The shop floor (Sakura's own frame, world/interiors/sakura-layout.js): whoever the rota puts at the counter.
- seq('sakura-floor','sakura','the clerk on the rota (Thuan on weekdays, Nhung on Sunday)','A shopkeeper alone in a shop this size is at the till most of the day and leaves it only for the jobs that cannot wait: the cold drinks and the window.',[
-  pt(5.29,.85,W,[300,1200],'at the till, facing the shop','the clerk’s stand point, 0.75 m behind the counter’s front (New Yokosuka’s konbini, §3.1): where she can see the door and both aisles',{pose:'CounterIdle'}),
-  pt(2.39,-2.66,N,[120,480],'facing up the cold drinks, beer to the front','the cooler’s column nearest the till, the beer and the cold tea that sell first and leave gaps',{pose:'Interact'}),
-  pt(5.29,.85,W,[300,900],'back at the till','the till again: nobody should wait to pay while she is in an aisle',{pose:'CounterIdle'}),
-  pt(-4.6,3.2,S,[120,300],'wiping the west window, where the magazine rack stood','the west window, the shop’s face to the lane: the sale poster and the glass are what passers-by see',{pose:'Wipe',tool:'cloth'}),
+ seq('sakura-floor','sakura','the clerk on the rota (Thuan on weekdays, Nhung on Sunday)','Short rounds between customers, returning to the register between the counter, cold case and back room.',[
+  pt(5.29,.85,W,[180,420],'at the till, facing the shop','from here the clerk can see both aisles and the door',{pose:'CounterIdle'}),
+  pt(5.45,3.08,W,[60,90],'stirring the oden and checking the broth','the handle of the ladle rests on the staff side of the pot',{pose:'Interact',station:'oden'}),
+  pt(5.45,2.66,W,[60,90],'wiping the counter beside the steamer','the clear strip of worktop between the steamer and the oden',{pose:'Wipe',tool:'cloth',station:'counter'}),
+  pt(5.29,.85,W,[180,480],'watching for customers','back at the till after the hot food round',{pose:'CounterIdle'}),
+  pt(1.56,-2.76,N,[60,120],'checking the cold drinks','right sliding door of the two-door case, below the milk',{pose:'Interact',station:'drinks'}),
+  pt(5.29,.85,W,[240,540],'checking the register','the next customer can pay while the cooler closes',{pose:'CounterIdle'}),
+  pt(.7,-5.36,N,[60,90],'checking the delivery cartons','the labelled cartons on the low shelf in the back room',{pose:'Think',station:'cartons'}),
+  pt(5.29,.85,W,[240,480],'back from the stockroom','the till before the longer walk to the window',{pose:'CounterIdle'}),
+  pt(-4.6,3.2,S,[60,120],'wiping the west window','the glass beside the sale poster faces the lane',{pose:'Wipe',tool:'cloth'}),
  ]),
  // ── Front-Row Books (world/bookshop-workshop-layout.js; its own frame) ──
  // Since 22 October 2026 (the owner) Nhung is the island doctor and the shop floor is unstaffed: the paper is her evening's.

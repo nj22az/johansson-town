@@ -39,9 +39,20 @@ export function buildOden(room,position,action){
  serving.push(...ingredient(-.045,-.064,'egg',-.48),...ingredient(.045,-.062,'daikon',.18),...ingredient(-.073,.022,'chikuwa',-.15));
  ingredient(.025,.025,'egg',.24);ingredient(-.012,.094,'daikon',-.1);ingredient(.083,.067,'chikuwa',.14);
  // The ladle is tilted against the inner rim, its bowl partly under the broth.
- add('ladle',new THREE.SphereGeometry(.035,16,8,0,Math.PI*2,Math.PI/2,Math.PI/2),metal,.092,.116,-.011);
- add('handle',new THREE.CylinderGeometry(.005,.007,.176,10),metal,.13,.191,-.011).rotation.z=-.33;
- add('wood grip',new THREE.CylinderGeometry(.011,.009,.084,10),0x743c1f,.172,.314,-.011).rotation.z=-.33;
+ const ladle=add('ladle',new THREE.SphereGeometry(.035,16,8,0,Math.PI*2,Math.PI/2,Math.PI/2),metal,.092,.116,-.011);
+ const shaft=add('handle',new THREE.CylinderGeometry(.005,.007,.176,10),metal,.13,.191,-.011);
+ const grip=add('wood grip',new THREE.CylinderGeometry(.011,.009,.084,10),0x743c1f,.172,.314,-.011);
+ const gripPoint=new THREE.Vector3();
+ function stir(amount){
+  if(!broth.visible)amount=0;
+  const lift=.009*amount*amount;
+  ladle.position.set(.092,lift+.116,-.011+.044*amount);
+  shaft.position.set(.13,lift+.191,-.011+.044*amount);
+  grip.position.set(.172,lift+.314,-.011+.044*amount);
+  shaft.rotation.z=grip.rotation.z=-.33;
+  return broth.visible?grip.getWorldPosition(gripPoint):null;
+ }
+ stir(0);
  function model(){
   const cup=new THREE.Mesh(turn([[0,0],[.067,0],[.07,.008],[.094,.10],[.097,.106],[.094,.11],[.09,.108],[.066,.007],[0,.007]]),new THREE.MeshStandardMaterial({color:0xffe6b6}));
   const soup=new THREE.Mesh(new THREE.CircleGeometry(.088,32).rotateX(-Math.PI/2),broth.material);
@@ -64,7 +75,7 @@ export function buildOden(room,position,action){
   const m=add('steam',g,new THREE.MeshBasicMaterial({color:0xfffae7,transparent:true,side:THREE.DoubleSide,depthWrite:false,opacity:0}),x,.14,(i-1)*.056);
   m.raycast=()=>{};return m;
  });
- return {snack,pick:vessel.userData.pickStock,setHours(on){
+ return {snack,stir,pick:vessel.userData.pickStock,setHours(on){
   for(const m of pot.children)m.visible=on||m===vessel||handles.includes(m);
  },tick(time){
   if(!broth.visible)return;

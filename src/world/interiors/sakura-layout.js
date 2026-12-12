@@ -117,7 +117,7 @@ export const SAKURA_LAYOUT={
  // at `checkout`, the first of the two queue spots; the queue and the browsing spots are sakura-queue.js's. `staffBody`
  // is her body's depth from its middle at the till: what has to be clear for a clerk already at work to be found there.
  staff:[...SAKURA_CLERK_POINT],staffApproach:[...SAKURA_CLERK_APPROACH],staffBody:TILL_BODY,staffYaw:Math.PI/2,checkout:[SAKURA_QUEUE[0].x,0,SAKURA_QUEUE[0].z],
- queue:SAKURA_QUEUE,browse:SAKURA_BROWSE,stockroom:[.7,0,-5.5],register:[4.88,FURNITURE_HEIGHTS.serviceCounter+.12,1.17],
+ queue:SAKURA_QUEUE,browse:SAKURA_BROWSE,stockroom:[.7,0,-5.36],register:[4.88,FURNITURE_HEIGHTS.serviceCounter+.12,1.17],
  colliders:[
   ...GONDOLA.map(([id,r])=>turned(id,r)),
   rect(CASH_CORNER.atm.x,CASH_CORNER.atm.z,CASH_CORNER.atm.w,CASH_CORNER.atm.d,1.6),rect(CASH_CORNER.film.x,CASH_CORNER.film.z,CASH_CORNER.film.w,CASH_CORNER.film.d,1.2),

@@ -62,7 +62,7 @@ function buildHotCase(room,anchor,action){
  add(room,new THREE.BoxGeometry(.014,.014,.19),mat(0x743c1f),O.x-.17,y0+.007,O.z,'Sakura oden card rail');
  const ticket=card(room,oden,.17,.085,O.x-.17,y0+.0565,O.z,-Math.PI/2,'Sakura oden card');
  ticket.userData.pickStock=pot.pick;
- return {tick:pot.tick,setHours(minutes){
+ return {stir:pot.stir,tick:pot.tick,setHours(minutes){
   const on=sakuraTillOpen(minutes),g=warmer.children[0].geometry;
   g.setDrawRange(0,on?Infinity:g.userData.trayCount);
   pot.setHours(on);

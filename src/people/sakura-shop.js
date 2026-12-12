@@ -1,3 +1,4 @@
+import {createSakuraRound} from './sakura-round.js';
 import {createCheckoutFeedback} from '../world/interiors/sakura-checkout.js';
 import {sakuraClerkAt} from '../commerce/sakura-rota.js';
 import * as THREE from '../../vendor/three.module.js';
@@ -53,7 +54,12 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
   isOccupied,radiusFor:p=>p===person?layout.clearance:.35,validateSpawn:true,
   // A clerk the rota has just relieved may still be at the till: out of the pocket first, facing the way she steps.
   canLeave:p=>{if(p!==person&&inTillPocket(p.g,layout)){tillStep(p.g,layout.staffApproach,lastDt);return false;}return p!==person||service?.prepareToLeave()!==false;}});
- const bindClerk=()=>createRetailClerk({person,room:group,layout,collides:blocked,getMinutes,getWork:retail.work,completeWork:job=>{retail.complete(job);save();},cancelWork:retail.cancelWork,accessShelf:display.accessShelf,
+ const called=()=>{
+  if(!isInside())return false;
+  const p=getPlayerPosition();
+  return !!p&&(p.y??0)<1&&Math.hypot(p.x-layout.checkout[0],p.z-layout.checkout[2])<.9;
+ };
+ const bindClerk=()=>createRetailClerk({person,room:group,layout,called,round:createSakuraRound(group,person.g,display),collides:blocked,getMinutes,getWork:retail.work,completeWork:job=>{retail.complete(job);save();},cancelWork:retail.cancelWork,accessShelf:display.accessShelf,
   isOccupied});
  service=bindClerk();
  const followRota=()=>{const next=clerkFor(getMinutes());if(!next||next===person)return;service?.prepareToLeave();person=next;attention=createShopAttention({clerk:person.g,world,retail,colliders,isInside,getPlayerPosition});service=bindClerk();};
