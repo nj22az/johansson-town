@@ -70,6 +70,15 @@ test('both hanger arms enter the fabric at the shoulders and the hook meets the 
  for(const {id} of samples){
   const shirt=rail.getObjectByName('Sample · '+id),hanger=rail.getObjectByName('Hanger · '+id);
   const hook=rail.getObjectByName('Hook · '+id);
+  assert.equal(shirt.children.filter(o=>o.name==='Camp collar').length,2);
+  assert.ok(shirt.geometry.index.count/3<4000,'shop cloth triangle budget per sample');
+  const frontAt=(x,y)=>{
+   const origin=shirt.position.clone().add(new THREE.Vector3(x,y,1));
+   return new THREE.Raycaster(origin,new THREE.Vector3(0,0,-1)).intersectObject(shirt,false)[0].point.z;
+  };
+  assert.ok(frontAt(0,.20)<shirt.position.z,'open neck shows the inside back');
+  const folds=[.02,.04,.06,.08,.10,.12].map(x=>frontAt(x,-.18));
+  assert.ok(Math.max(...folds)-Math.min(...folds)>.006,'fabric drapes below the chest');
   assert.ok(new THREE.Box3().setFromObject(hanger).intersectsBox(new THREE.Box3().setFromObject(hook)));
   for(const side of [-1,1]){
    const origin=shirt.position.clone().add(new THREE.Vector3(side*.145,.218,1));
