@@ -15,10 +15,10 @@ import {elapsedTownAbsence} from '../src/people/town-absence.js';
 import {createActivities} from '../activities.js';
 import {SAVE_KEY} from '../src/save.js';
 
-function fixture({visible=true,saved=null}={}){
+function fixture({visible=true,saved=null,shopper='Sverker',start=null}={}){
  installDOM();const scene=new T.Scene(),street=new T.Group();scene.add(street);
- const state=saved||{yen:1200,inventory:[],sakura:restoreSakura()},world={people:[]};let minutes=marketVisitsForDay(0)['Sverker'][0]+5;
- for(const name of ['Thuan','Sverker']){const profile=RESIDENTS.find(p=>p.name===name),g=new T.Group();g.userData={name,hit:{inside:false},indoors:'market',justArrived:name==='Sverker',visualReady:false};g.position.set(...[profile.work[0],0,profile.work[1]]);street.add(g);world.people.push({profile,g});}
+ const state=saved||{yen:1200,inventory:[],sakura:restoreSakura()},world={people:[]};let minutes=start??marketVisitsForDay(0)[shopper][0]+5;
+ for(const name of ['Thuan',shopper]){const profile=RESIDENTS.find(p=>p.name===name),g=new T.Group();g.userData={name,hit:{inside:false},indoors:'market',justArrived:name===shopper,visualReady:false};g.position.set(...[profile.work[0],0,profile.work[1]]);street.add(g);world.people.push({profile,g});}
  const ledger=createResidentLedger(()=>state),hits=[];
  const shop=createSakuraShop({world,scene,state,ledger,register:(o,label,fn,inside)=>{o.userData.hit={inside,fn,label};hits.push({o,label,fn});},action(){},exit(){},getMinutes:()=>minutes,getPlayerSeat:()=>null,getPlayerPosition:()=>new T.Vector3(5,0,5),isInside:()=>visible,pay:()=>{throw Error('NPC must pay from their own wallet');},say(){}});
  shop.group.visible=visible;const step=(seconds,check=()=>{})=>{for(let f=0;f<seconds*30;f++){minutes+=1/30;shop.update(1/30);check();}};
@@ -144,4 +144,38 @@ test('Thuan visibly prepares a closing carton without replenishing shelves early
  assert.equal(stock.shelf,2);
  assert.equal(f.world.people[0].g.userData.heldItem,undefined);
  assert.equal(f.world.people[0].g.userData.shopReach,undefined);
+});
+
+test('regulars walk to their favourites, pay once and leave the counter quiet',()=>{
+ for(const [shopper,item,start] of [['Nhung','coffee',1025],['Thao','soda',782],['Sverker','notebook',800],['Mrs Sato','crackers',921]]){
+  const f=fixture({shopper,start}),[clerk,customer]=f.world.people,heard=new Set();
+  for(let i=0;i<2400;i++){
+   f.shop.update(1/30);
+   for(const p of [clerk,customer]){
+    const line=p.g.userData.residentSpeech;
+    if(line?.nearby)heard.add(line.text);
+   }
+  }
+  const shopping=f.state.residentLife[shopper].shopping;
+  assert.equal(shopping?.item,item,shopper);
+  assert.equal(shopping.paid,true,shopper);
+  assert.equal(f.state.sakura.sales,stockSpec(item).cost,shopper);
+  assert.equal(heard.size,2,shopper);
+  assert.ok(!customer.g.userData.residentSpeech?.nearby);
+ }
+});
+
+test('regulars have quiet visits, changing exchanges and a predictable favourite',async()=>{
+ const {shoppingList,tillChat}=await import('../src/people/sakura-regulars.js');
+ for(const name of ['Nhung','Sverker','Mrs Sato','Thao']){
+  const lines=new Set(),basket=[];
+  for(let day=0;day<12;day++){
+   const [item]=shoppingList(name,day);
+   assert.ok(stockSpec(item));basket.push(item);
+   lines.add(tillChat(name,item,day)?.[0]);
+   assert.equal(tillChat(name,'soap',day),null);
+  }
+  assert.ok(lines.has(undefined)&&lines.size>2);
+  assert.ok(basket.some(id=>basket.filter(item=>item===id).length>=9));
+ }
 });

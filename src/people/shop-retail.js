@@ -1,3 +1,4 @@
+import {shoppingList,tillChat} from './sakura-regulars.js';
 import {sakuraClerkAt} from '../commerce/sakura-rota.js';
 import * as THREE from '../../vendor/three.module.js';
 
@@ -41,7 +42,10 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
  function point(item,slot){return display.unitPositions.get(item+':'+slot)||[0,1,0];}
  function stand(item,slot=Math.max(0,state.sakura.stock[item].shelf-1)){return display.unitApproaches.get(item+':'+slot)||SAKURA_SHELVES[item].stand;}
  function face(g,yaw,dt){const angle=Math.atan2(Math.sin(yaw-g.rotation.y),Math.cos(yaw-g.rotation.y));g.rotation.y+=THREE.MathUtils.clamp(angle,-dt*2.6,dt*2.6);return Math.abs(angle)<.025;}
- function clear(person){for(const key of ['heldItem','shopGoods','shopReach','shopping'])delete person.g.userData[key];}
+ function clear(person){
+  const u=person.g.userData;
+  if(u.residentSpeech?.sakuraReply)delete u.residentSpeech;
+  for(const key of ['heldItem','shopGoods','shopReach','shopping'])delete person.g.userData[key];}
  function finish(person,record){
   if(record.picked&&!record.paid){if(BUDGET.trade)returnShopStock(state,{item:record.item});record.picked=false;}
   record.finished=true;record.phase='finished';clear(person);customers.delete(person);walkers.get(person)?.walker.clear();walkers.delete(person);
@@ -49,10 +53,12 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
  function choices(person){
   const start=(Math.floor(getMinutes()/1440)+person.profile.name.length)%SHOP_STOCK.length;
   const rotation=Array.from({length:SHOP_STOCK.length},(_,i)=>SHOP_STOCK[(start+i)%SHOP_STOCK.length]),preferred=residentPersonality(person.profile.name).shopping;
-  if(preferred){const index=rotation.findIndex(item=>item.id===preferred);if(index>0)rotation.unshift(rotation.splice(index,1)[0]);}
+  const list=shoppingList(person.profile.name,Math.floor(getMinutes()/1440));
+  if(!list.length&&preferred)list.push(preferred);
+  for(const id of list.reverse()){const index=rotation.findIndex(item=>item.id===id);if(index>0)rotation.unshift(rotation.splice(index,1)[0]);}
   return rotation.filter(item=>ledger.account(person.profile.name,getMinutes()).yen>=item.cost);
  }
- function soldOut(person,record){finish(person,record);const clerk=world.people.find(p=>p.profile.name===sakuraClerkAt(getMinutes()));if(clerk)clerk.g.userData.residentSpeech={text:SOLD_OUT,until:getMinutes()+5};}
+ function soldOut(person,record){finish(person,record);const clerk=world.people.find(p=>p.profile.name===sakuraClerkAt(getMinutes()));if(clerk)clerk.g.userData.residentSpeech={text:SOLD_OUT,until:getMinutes()+5,nearby:true};}
  /**
   * The till queue (world/interiors/sakura-queue.js): the paying spot and the next spot a metre back, taken in the
   * order people join; a paid customer keeps the paying spot until they turn away; whoever finds both taken browses an
@@ -107,7 +113,7 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
   const minutes=getMinutes(),minute=minutes%1440,open=minute>=540&&minute<1200;
   // The customer on the paying spot: the one the queue has put first (assignSakuraQueue).
   const waiting=open&&[...customers].find(([p,record])=>record.phase==='queue'&&!record.paid&&places.get(p.profile.name)?.kind==='queue'&&places.get(p.profile.name).index===0);
-  if(waiting){const [customer,record]=waiting;activeJob={type:'checkout',customer,record,ready:()=>record.atCounter,position:layout.staff,yaw:layout.staffYaw};return activeJob;}
+  if(waiting){const [customer,record]=waiting;activeJob={type:'checkout',chat:tillChat(customer.profile.name,record.item,Math.floor(minutes/1440)),customer,record,ready:()=>record.atCounter,position:layout.staff,yaw:layout.staffYaw};return activeJob;}
   // The web edition has no closing restock (edition.js `trade`): the shelves are full again at the next opening.
   if(!BUDGET.trade)return null;
   const preparation=closingPreparationPending(state,minutes);
@@ -128,7 +134,9 @@ export function createShopRetail({world,state,ledger,display,collides,getMinutes
    if(!record.finished&&record.picked&&!record.paid&&customer.g.userData.inMarket&&ledger.purchase(customer.profile.name,minutes,'shop-goods',item.id,item.cost)){
     record.paid=true;record.phase='paid';record.timer=2;
     recordSakuraSale(state,item.cost,'goods-'+Math.floor(minutes/1440)+'-'+customer.profile.name,{minute:minutes,item:item.name,buyer:customer.profile.name,unitCost:item.unitCost});
-    customer.g.userData.residentSpeech={text:'Thank you, '+sakuraClerkAt(minutes)+'.',until:minutes+3};
+    if(job.chatStarted&&!customer.g.userData.playerConversation){
+     customer.g.userData.residentSpeech={text:job.chat[1],until:minutes+3,sakuraReply:true,nearby:true};
+    }
    }else if(!record.paid)finish(customer,record);
   }else if(closingStockPending(state,minutes)){
    const spec=stockSpec(job.item),stock=state.sakura.stock[job.item],quantity=spec&&stock?Math.min(spec.capacity-stock.shelf,stock.reserve):0;

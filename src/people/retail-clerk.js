@@ -92,9 +92,9 @@ export function createRetailClerk({person,room,round=null,called=()=>false,layou
    else if(phase==='checkout'){clerk.userData.activity='serving a customer at the till';if(walk(job.position,dt)&&turn(job.yaw,dt)){phase='checkout-pay';timer=2;}}
    else if(phase==='checkout-pay'&&job.ready()){
     const name=job.customer?.profile?.name,now=getMinutes();
-    if(timer===2&&name&&Number.isFinite(now)&&!clerk.userData.playerConversation){
-     const comment={tea:'I kept that one cold for you.',coffee:'The usual coffee?',rice:'There’s a plum in the middle.',bread:'Just in time for toast.',bento:'I tucked some chopsticks in.'};
-     clerk.userData.residentSpeech=greeting={text:name+'! '+(comment[job.record.item]||'Good to see you.'),until:now+2};
+    if(timer===2&&name&&job.chat&&Number.isFinite(now)&&!clerk.userData.playerConversation&&!job.customer.g?.userData.playerConversation){
+     job.chatStarted=true;
+     clerk.userData.residentSpeech=greeting={text:job.chat[0],until:now+2,nearby:true};
     }
     clerk.userData.shopReach=clerkTarget(layout.register);if((timer-=dt)<=0)finish();
    }

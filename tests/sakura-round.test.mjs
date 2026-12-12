@@ -37,13 +37,13 @@ test('Sakura clerk walks to work, releases props on call and greets only a prese
   }
   if(station==='counter')assert.equal(g.userData.tool,'cloth');
   if(station==='cartons'){
-   job={type:'checkout',customer:{profile:{name:'Sverker'}},record:{item:'coffee'},ready:()=>ready,position:L.staff,yaw:L.staffYaw};
+   job={type:'checkout',chat:['Another freight book?','Yes.'],customer:{profile:{name:'Sverker'}},record:{item:'notebook'},ready:()=>ready,position:L.staff,yaw:L.staffYaw};
   }else called=true;
   tick();assert.equal(g.userData.workHands,undefined);assert.equal(g.userData.tool,undefined);
   until(()=>job?service.phase==='checkout-pay':g.userData.activity==='ready at the till','return from '+station);
  }
  assert.equal(g.userData.residentSpeech,undefined);
- ready=true;tick();assert.match(g.userData.residentSpeech.text,/Sverker.*coffee/);
+ ready=true;tick();assert.match(g.userData.residentSpeech.text,/freight book/);
  until(()=>!job,'payment');
  tick();assert.equal(g.userData.residentSpeech,undefined);
 });

@@ -311,7 +311,7 @@ function workplaceResidentPlan(profile,minutes,rain=false,state=null){
   // A coffee on one of the quay's shared spots after lunch (quay-breaks.js), then the round with the freight book
   // (stand-sequences.js harbour-round): both are read off the town clock, and the ferry's call outranks them.
   // His errand at Sakura keeps its slot (market-visits.js); the break and the round give way to it.
-  if(visitsMarket(profile,minutes,state))return {place:'market',target:MARKET_THRESHOLD,activity:'buying lunch at Sakura'};
+  if(visitsMarket(profile,minutes,state))return {place:'market',target:MARKET_THRESHOLD,activity:'picking up a freight notebook at Sakura'};
   if(!rain){const quayBreak=quayBreakPlan(profile.name,minutes);if(quayBreak)return quayBreak;}
   const round=!rain&&standPlan(profile.name,minutes,'quay-round');if(round)return round;
   if(inTimeRange(m,day.start,day.finish))return {place:'work',target:profile.work,activity:'on duty at the harbour office: the berth radio and the freight book'};
@@ -396,6 +396,8 @@ function commuterPlanOn(profile,minutes,rain=false,state=null){
   return bus('waiting at the terminal for the last boat home to Kitano-jima');
  }
  if(phase==='departing'){
+  // Stop on the walk home after washing up, only if today's window fits.
+  if(profile.name==='Mrs Sato'&&visitsMarket(profile,minutes,state))return {place:'market',target:MARKET_THRESHOLD,activity:'stopping at Sakura after lunch service'};
   const afterWork=afterWorkPlan(profile,minutes,rain);
   if(afterWork)return afterWork;
   return bus('walking to the Harbour Line for departure');

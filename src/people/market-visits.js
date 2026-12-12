@@ -1,3 +1,4 @@
+import {usualWindow} from './sakura-regulars.js';
 import {PROFILES} from './profiles.js';
 import {homeRoutine} from './home-life.js';
 export const RAMEN_VISITS=Object.freeze({
@@ -18,7 +19,11 @@ export function marketVisitsForDay(minutes){
  const overlap=(a,b)=>a[0]<b[1]&&a[1]>b[0];
  function choose(index,remaining,visits){
   if(index===windows.length)return visits;
-  for(const name of remaining){const profile=PROFILES.find(p=>p.name===name),ramen=RAMEN_VISITS[name];
+  // Keep familiar hours most days. The seeded shuffle still breaks ties
+  // and one day in four uses the full shuffle.
+  const rank=name=>Math.abs(usualWindow(name)-index);
+  const candidates=day%4===3?remaining:[...remaining].sort((a,b)=>rank(a)-rank(b));
+  for(const name of candidates){const profile=PROFILES.find(p=>p.name===name),ramen=RAMEN_VISITS[name];
    // Night workers keep their sleep and breakfast. Assign another shopper to
    // these early windows so the daily shuffle retains five usable errands.
    if(profile&&[windows[index][0],windows[index][1]-1].some(m=>['sleep','wake','breakfast','prepare'].includes(homeRoutine(profile,m).id)))continue;

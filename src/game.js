@@ -1295,7 +1295,7 @@ function updateConversationLift(dt){
  const w=canvas.width,h=canvas.height;
  if(conversationLift>0)camera.setViewOffset(w,h,0,Math.round(h*conversationLift),w,h);else camera.clearViewOffset();
 }
-function residentSpeech(){const person=world.people.filter(p=>!p.g.userData.playerControlled&&p.g.userData.residentSpeech?.until>minutes&&p.g.visible&&p.g.userData.hit.inside===!!current&&(!p.g.userData.inMarket||current?.id==='market')).sort((a,b)=>a.g.position.distanceToSquared(player.position)-b.g.position.distanceToSquared(player.position))[0];return person?{speaker:person,text:person.g.userData.residentSpeech.text}:null;}
+function residentSpeech(){const person=world.people.filter(p=>!p.g.userData.playerControlled&&p.g.userData.residentSpeech?.until>minutes&&(!p.g.userData.residentSpeech.nearby||(Math.abs(p.g.position.y-player.position.y)<1&&p.g.position.distanceToSquared(player.position)<12.25))&&p.g.visible&&p.g.userData.hit.inside===!!current&&(!p.g.userData.inMarket||current?.id==='market')).sort((a,b)=>a.g.position.distanceToSquared(player.position)-b.g.position.distanceToSquared(player.position))[0];return person?{speaker:person,text:person.g.userData.residentSpeech.text}:null;}
 // Both shopfronts lead to one connected room. Seats and the part of the room you
 // are using identify the host; the street door used to enter does not change it.
 function sharedDining(site){return site?.id==='izakaya'||site?.id==='ramen';}
