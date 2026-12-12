@@ -10,11 +10,14 @@
     "src/avatars/recipe.js",
     "src/avatars/outfit-constants.js",
     "src/avatars/face.js",
+    "src/avatars/eyes3d.js",
+    "src/avatars/minato-faces.js",
+    "src/avatars/resident-portraits.js",
     "src/avatars/head-profile.js",
     "src/avatars/garment.js",
     "src/people/resident-personalities.js",
     "src/render/cel.js"
   ],
-  "sha256": "b0c8eb07082f5677caaee3946369ce736ceb94f6ec49b3ea4833aa83949a3e8c",
+  "sha256": "5bdb719badf69749fdcf616c4bd12f58883395979c4c171ed5b240de91636dc3",
   "count": 23
 }

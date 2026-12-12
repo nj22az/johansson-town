@@ -16,7 +16,7 @@ const contours={
  Aya:          ['oval',         .01, .14, .02, -.18,.03],
  Jun:          ['round',        .06,-.22, .04,  .09,.29],
  Kai:          ['narrow',      -.02, .04, .10, -.05,.23],
- 'Mr Fujita':  ['soft-square',  .06,-.12, .08,  .20,.18],
+ 'Mr Fujita':  ['soft-square',  0,0,0,.045,0],
  'Cold-storage kid':['diamond',-.02,-.21,-.05, -.13,.12],
  Hana:         ['soft-square', -.03, .19, .02,  .03,.23],
  Daichi:       ['pear',        -.06, .12,-.04,  .10,.05],

@@ -74,7 +74,11 @@ export function lowerLip(avatar){
   ray.set(centre.clone().addScaledVector(dir,m.Rh*3),dir.clone().negate());hits.length=0;
   const hit=face?.head?ray.intersectObject(face.head,true,hits)[0]:null;
   return b.head.worldToLocal((hit?hit.point:p).clone());};
- return {mouth:on(L.mouthY),lower:on(L.mouthY+7*L.mouthS)};
+ // Rim contact uses the fitted lip, independent of how large the inked
+ // mouth is drawn for readability. Enlarging that drawing moved the glass
+ // and twisted the wrist on the return to the counter.
+ const lipScale=1+avatar.recipe.mouth.size*.8;
+ return {mouth:on(L.mouthY),lower:on(L.mouthY+7*lipScale)};
 }
 /** The vessel's turn held upright (tipped by a sip's `q`), its opening toward the drinker (its +z to the body's -z). */
 const HALF_TURN_Y=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
