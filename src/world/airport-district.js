@@ -1,7 +1,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import {benchSeat} from './seat-slots.js';
 import {buildKitanoBench,KITANO_BENCHES} from './kitano-benches.js';
-import {AIRPORT_PLAZA as P,AIRPORT_SHOPS,AIRPORT_GATES} from './airport-district-plan.js';
+import {AIRPORT_PLAZA as P,AIRPORT_SHOPS} from './airport-district-plan.js';
 import {airportWorld,AIRPORT_HEIGHT,AIRPORT_PUBLIC_FLOORS} from './airport-ground.js';
 import {TROPIC_OUTLINE,TROPIC_PLACES,TROPIC_TRAILS,tropicHeight,tropicalPlantings} from './tropical-island.js';
 import {SEA_LEVEL} from './ocean.js';
@@ -13,8 +13,7 @@ import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,s
 import {kitanoLandingArt,paintKitanoSlab} from './kitano-painted-look.js';
 import {buildLastLantern,buildLastLanternFar} from './last-lantern.js';
 
-/** Kitano's working terminal and the public stopping places along its walking trail. */
-const KIOSK_COLOUR=0x5fb7b0,KIOSK_ROOF=0x6f9a9c;
+/** Kitano's ferry market and public stopping places along its walking trails. */
 export function buildAirportDistrict({world,register,onAction}){
  const root=world.airportIsland.group,materials=new Map(),yaw=root.rotation.y;
  const material=c=>{if(!materials.has(c))materials.set(c,new THREE.MeshStandardMaterial({color:c,roughness:.86}));return materials.get(c);};
@@ -26,7 +25,7 @@ export function buildAirportDistrict({world,register,onAction}){
   // Read the right way round from behind as well: a second face, not the mirror of the first.
   const back=new THREE.Mesh(m.geometry,m.material);back.name=text+' sign back';back.rotation.y=Math.PI;back.position.z=-.01;m.add(back);return m;};
  const anchor=(x,z,label,kind,title,text,y=ground(x,z)+1)=>{const p=airportWorld(x,z),a=new THREE.Object3D();a.position.set(p[0],SEA_LEVEL+y,p[1]);world.group.add(a);register(a,label,()=>onAction(kind,title,typeof text==='function'?text():text));return a;};
- /** A bench and its seat. `facing` 1 looks toward -v (the runway), -1 toward +v (the sea). */
+ /** A bench and its seat. `facing` 1 looks toward -v, -1 toward +v (the sea). */
  const bench=(id,x,z,facing,title,text,level)=>{
   const floor=level??Math.max(...[-.9,.9].map(dx=>tropicHeight(x+dx,z)));
   const frontZ=z-1.1*facing,frontFloor=level??tropicHeight(x,frontZ);
@@ -56,31 +55,28 @@ export function buildAirportDistrict({world,register,onAction}){
   const [cx,cz]=airportWorld(x,z+(spec.front-spec.back)/2);
   world.colliders.push({id:id+' furniture',x:cx,z:cz,yaw,w:spec.length,d:spec.front+spec.back,minY:SEA_LEVEL+floor-.12,height:spec.top+.12});
  };
- // The plaza: one paved floor from check-in to the kiosks, at the height its walk record gives.
+ // The plaza: one paved floor at the start of the trail, at the height its walk record gives.
  const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
- paintKitanoSlab(box('Airport terminal plaza',[P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7e1ce),'concrete');
- // One staffed counter is enough for the commuter service; both practical purchases stay.
+ paintKitanoSlab(box('Kitano market square',[P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7e1ce),'concrete');
+ // Small working counters joined by one public square to keep the shore uncluttered.
  const STOCK={kind:'cans',palette:[0x6b4a2e,0xe9e2d2,0xb8352e,0x2f5f8a]};
  AIRPORT_SHOPS.forEach(shop=>{
-  const c=KIOSK_COLOUR,x=shop.x,z=shop.z,b=plazaY;
+  const c=shop.colour,x=shop.x,z=shop.z,b=plazaY;
   box(shop.title+' back wall',[6,2.8,.14],[x,b+1.4,z+1.73],c);
   for(const dx of [-2.93,2.93])box(shop.title+' side wall',[.14,2.8,2.8],[x+dx,b+1.4,z+.4],c);
   box(shop.title+' counter',[5.6,1,.6],[x,b+.5,z-.75],0xf4ecd8);box(shop.title+' counter top',[5.8,.06,.75],[x,b+1.03,z-.75],0x8a6a46);
   {const [cx,cz]=airportWorld(x,z+.45);world.colliders.push({id:shop.title+' kiosk',x:cx,z:cz,yaw,w:6,d:3,minY:SEA_LEVEL+b-.2,height:3.2});}
   piece(shop.title+' shelves',shelfGoods({w:5.2,rows:3,seed:1,...STOCK}),x,b+.9,z+1.45);
-  piece(shop.title+' roof',corrugatedRoof({w:6.8,d:4,pitch:.12,color:KIOSK_ROOF,seed:0}),x,b+3.05,z+.3);
+  piece(shop.title+' roof',corrugatedRoof({w:6.8,d:4,pitch:.12,color:shop.roof,seed:0}),x,b+3.05,z+.3);
   piece(shop.title+' awning',stripedAwning({w:5.8,depth:1.1,drop:.5,stripes:[0xf4ecd8,c]}),x,b+2.6,z-1.1,Math.PI);
   sign(shop.title,x,z-1.12,5.4,b+2.05,0x2f6f7a,Math.PI);
   anchor(x,z-3.6,'Visit '+shop.title,'airport-shop',shop.title,shop,b+1);
  });
- // The departure lounge: a thatched shelter on the plaza's east end, facing the runway.
+ // The shade shelter serves the market rather than a terminal. Its benches face the shops.
  const [lx,lz]=TROPIC_PLACES.lounge;
- for(const [dx,dz] of [[-4,-3],[4,-3],[-4,3],[4,3]]){piece('Lounge bamboo post',bambooPost(3.3,.11),lx+dx,plazaY,lz+dz);const [cx,cz]=airportWorld(lx+dx,lz+dz);world.colliders.push({id:'Lounge post',x:cx,z:cz,yaw,w:.3,d:.3,minY:SEA_LEVEL+plazaY-.2,height:3.6});}
- piece('Departure lounge thatch',thatchRoof({w:8.6,d:6.6,height:2.3,overhang:.6,seed:4}),lx,plazaY+3.15,lz);
- for(let i=0;i<4;i++)bench('airport-gate-a'+i,lx+(i%2?2.3:-2.3),lz+(i<2?-1.2:1.6),1,'Departure lounge','You sit in the shade of the thatch and watch the windsock over the runway. The commuter to Naha boards from Gate 1.',plazaY);
- AIRPORT_GATES.forEach(gate=>{sign(gate.title,lx,lz-3.4,4.2,plazaY+2.7,0x2f6f7a);anchor(lx,lz-1.4,'Read gate '+gate.id,'read','Gate '+gate.id,'All Naha commuter flights use this gate. Buy your ticket and check in at the counter before departure.',plazaY+1);});
- sign('KITANO-JIMA AIRPORT',(P.minX+P.maxX)/2-6,P.minZ+.3,14,plazaY+3.2,0x2f6f7a,Math.PI);
- box('Airport sign posts',[.2,3.2,.2],[(P.minX+P.maxX)/2-12.6,plazaY+1.6,P.minZ+.3],0x7a5a3c);box('Airport sign posts',[.2,3.2,.2],[(P.minX+P.maxX)/2+.6,plazaY+1.6,P.minZ+.3],0x7a5a3c);
+ for(const [dx,dz] of [[-3.1,-2.1],[3.1,-2.1],[-3.1,2.1],[3.1,2.1]]){piece('Market shelter post',bambooPost(3.1,.11),lx+dx,plazaY,lz+dz);const [cx,cz]=airportWorld(lx+dx,lz+dz);world.colliders.push({id:'Market shelter post',x:cx,z:cz,yaw,w:.3,d:.3,minY:SEA_LEVEL+plazaY-.2,height:3.3});}
+ piece('Market shelter thatch',thatchRoof({w:6.9,d:4.7,height:1.55,overhang:.45,seed:4}),lx,plazaY+2.95,lz);
+ for(const [i,dx] of [-1.4,1.4].entries())bench('kitano-market-'+i,lx+dx,lz-1.42,-1,'Market shade','A shady seat for lunch or a rest before the trail.',plazaY);
  // The trail head: a timber gateway over the path, its board read from the plaza.
  {const gy=ground(-4.5,P.maxZ+1.2);sign('CORAL BAY ↓  ·  HINATA LOOKOUT ↗',-4.5,P.maxZ+1.2,6.4,gy+2.9,0x6a5a3a,Math.PI);for(const dx of [-3.4,3.4])box('Trail gateway post',[.22,3.6,.22],[-4.5+dx,gy+1.8,P.maxZ+1.2],0x7a5a3c,true);box('Trail gateway beam',[7.2,.22,.26],[-4.5,gy+3.62,P.maxZ+1.2],0x7a5a3c);}
  anchor(-4.5,P.maxZ-.6,'Read the island trail map','read','Kitano-jima trails','Follow the sand trail to Coral Bay and The Last Lantern. At the fork take the uphill path for Hinata lookout; keep going over the hill for Turtle Cove. For the ferry, return through this plaza to the pier.',plazaY+1);
@@ -104,10 +100,8 @@ export function buildAirportDistrict({world,register,onAction}){
  }
  const b=KITANO_BOARD;
  routeBoard(b.u,b.v,b.angle,'Read the landing board',()=>kitanoLandingNotice(world.minutes??720),'KITANO-JIMA · ISLAND WALKS',b.level);
- routeBoard(-8.8,45.4,Math.PI/2,'Read the trail fork sign','Continue downhill between the palms to Coral Bay and The Last Lantern. Turn uphill for Hinata lookout and Turtle Cove. Return uphill to the terminal plaza for the ferry.','CORAL BAY  /  HINATA',tropicHeight(-8.8,45.4));
- // The airport fence, all the way across the island, so the runway is never somewhere you walk.
- const F=TROPIC_PLACES.fence;let east=38;while(east<118&&tropicHeight(east+1,F)>.3)east++;
- for(let u=-52;u<=east;u+=4){const y=ground(u,F);box('Airport perimeter post',[.09,1.3,.09],[u,y+.65,F],0x81918a);if(u+4<=east){const y2=ground(u+4,F),rail=box('Airport perimeter rail',[4.05,.07,.08],[u+2,(y+y2)/2+1,F],0x81918a);rail.rotation.z=Math.atan2(y2-y,4);}}
+ routeBoard(-8.8,45.4,Math.PI/2,'Read the trail fork sign','Continue downhill between the palms to Coral Bay and The Last Lantern. Turn uphill for Hinata lookout and Turtle Cove. Return uphill through the market square for the ferry.','CORAL BAY  /  HINATA',tropicHeight(-8.8,45.4));
+ routeBoard(4.5,20.2,0,'Read the north woods sign','Follow the pale track through the northern grove to the shore view. Come back this way for the ferry and the market.','NORTH WOODS  /  SHORE',tropicHeight(4.5,20.2));
  // The Hinata lookout: a timber deck on the hilltop, one bench looking out to sea.
  const [ox,oz]=TROPIC_PLACES.lookout,look=AIRPORT_PUBLIC_FLOORS.find(f=>f.id==='kitano-lookout'),deckY=look.y-SEA_LEVEL;
  box('Hinata lookout deck',[look.maxX-look.minX,1.2,look.maxZ-look.minZ],[ox,deckY-.6,oz],0x9c7650);
@@ -117,7 +111,7 @@ export function buildAirportDistrict({world,register,onAction}){
    const [x,z]=airportWorld(ox+dx,oz+dz);world.colliders.push({id:'Lookout guard',x,z,yaw,w,d,minY:SEA_LEVEL+deckY,height:1.04});
    for(const t of [-.5,.5])box('Lookout rail post',[.14,1.05,.14],[ox+dx+(w>d?w*t:0),deckY+.525,oz+dz+(d>w?d*t:0)],0x795b3e);}
  trailBench('lookout','kitano-lookout',ox,oz+1,'Hinata lookout','The jungle drops away below you. Beyond the palms of Coral Bay the strait is every shade of blue, and across it Minato lies along its quay.',deckY);
- anchor(ox,oz-1.5,'Look out from Hinata','read','Hinata lookout','From up here you can count the town: the harbour office, the red roofs of the shopping street and the green dome of Mount Aoba behind them. A frigatebird hangs over the runway. The ferry is a white dot halfway across.',deckY+1);
+ anchor(ox,oz-1.5,'Look out from Hinata','read','Hinata lookout','From up here you can count the town: the harbour office, the red roofs of the shopping street and the green dome of Mount Aoba behind them. The ferry is a white dot halfway across.',deckY+1);
  // Coral Bay: a quiet public beach, with a place to sit whether or not you buy a drink.
  const [bx,bz]=TROPIC_PLACES.coralBay;
  trailBench('beach','kitano-coral-bay-0',bx-2,bz,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. The Last Lantern is at the head of the beach.');
@@ -140,18 +134,18 @@ export function buildAirportDistrict({world,register,onAction}){
 }
 
 /**
- * The airport district as it is read from across the strait (kitano-on-demand.js), in the same places and colours: the
- * plaza, the refreshments roof, the lounge's and the beach bar's thatch, and the
+ * The shore market as it is read from across the strait (kitano-on-demand.js), in the same places and colours: the
+ * plaza, the shop roofs, the shelter's and the beach bar's thatch, and the
  * lookout's deck. No prompts, no colliders: nobody stands there before the real district is built.
  */
 export function buildAirportDistrictFar(world){
- const root=world.airportIsland.group,far=new THREE.Group();far.name='Kitano-jima distant airport district';root.add(far);
+ const root=world.airportIsland.group,far=new THREE.Group();far.name='Kitano-jima distant shore market';root.add(far);
  const mats=new Map(),mat=c=>{if(!mats.has(c))mats.set(c,new THREE.MeshStandardMaterial({color:c,roughness:.9}));return mats.get(c);};
  const box=(size,p,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...size),mat(c));m.position.set(...p);far.add(m);return m;};
  const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
  box([P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7dcc2);
- AIRPORT_SHOPS.forEach(shop=>{box([6,2.8,2.8],[shop.x,plazaY+1.4,shop.z+.4],KIOSK_COLOUR);box([6.8,.25,4],[shop.x,plazaY+3.05,shop.z+.3],KIOSK_ROOF);});
- const thatch=0xc8a868,[lx,lz]=TROPIC_PLACES.lounge;box([8.6,1.2,6.6],[lx,plazaY+3.4,lz],thatch);
+ AIRPORT_SHOPS.forEach(shop=>{box([6,2.8,2.8],[shop.x,plazaY+1.4,shop.z+.4],shop.colour);box([6.8,.25,4],[shop.x,plazaY+3.05,shop.z+.3],shop.roof);});
+ const thatch=0xc8a868,[lx,lz]=TROPIC_PLACES.lounge;box([6.9,1,4.7],[lx,plazaY+3.25,lz],thatch);
  buildLastLanternFar(far);
  const [ox,oz]=TROPIC_PLACES.lookout,look=AIRPORT_PUBLIC_FLOORS.find(f=>f.id==='kitano-lookout');box([look.maxX-look.minX,1.2,look.maxZ-look.minZ],[ox,look.y-SEA_LEVEL-.6,oz],0x9c7650);
  return far;

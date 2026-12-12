@@ -1,3 +1,4 @@
+import {buildKitanoWildlife} from './kitano-wildlife.js';
 import {kitanoPaint} from './kitano-painted-look.js';
 import {LAST_LANTERN,LANTERN_TRAIL,clearLanternPlant} from './last-lantern-plan.js';
 import * as THREE from '../../vendor/three.module.js';
@@ -6,29 +7,10 @@ import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 import {TREE_REBUILD,treeDesignGeometry,PALM_VARIANTS,FOREST_VARIANTS} from './tree-designs.js';
 
 /**
- * Kitano-jima as a tropical island: white beaches, clear shallows, a jungle hill and the
- * small airport on its flat north side. Built in the airport island's own frame (u along the
- * runway, v across it; y = 0 is sea level), so the runway, pier, cargo court, check-in and
- * flights keep their places, saves and timetables.
- *
- * One terrain grid is the island. The mesh is drawn from it and the walking height reads
- * the same triangles back (tropicHeight), so feet stand on what is drawn, on the beach
- * slope and the hillside alike. The shore is the grid's zero contour, and the same
- * outline feeds the sea's shallows and the visitor map.
- *
- * Plan, by purpose:
- * - North side, airside: the runway, apron, terminal, hangar, tower and sewage works on
- *   the old reclaimed plateau, fenced at v = 16.75. A strip of beach beyond the runway
- *   that nobody walks on: it is what passengers see from the plane.
- * - West: the ferry quay (cargo court and pier), where the Minato car ferry lands.
- * - Terminal plaza, beside check-in: a refreshments counter and the departure
- *   lounge, a thatched shelter looking at the runway.
- * - South-west: Coral Bay, the long crescent of sand under leaning coconut palms, the
- *   reason people come over on the ferry with a towel.
- * - Middle: the jungle hill (Mount Hinata), a trail up through the trees to a lookout.
- * - East: Turtle Cove, a small sheltered inlet below the hill.
+ * Kitano-jima in local metres. The same terrain triangles support feet, the
+ * trail and the beach wildlife. The west quay, residents' lane, southern trails
+ * and northern grove share one island, reached by ferry from Minato.
  */
-
 /** Waterline, island frame. The quay at u = -53 is kept straight for the ferry. */
 const OUTLINE_POINTS=[
  [-53,37],[-53,31],[-53,25],[-53,19],[-57,12],[-60,2],[-58,-10],[-48,-18],[-30,-21],[-5,-22],[20,-21.5],[42,-20],[58,-16],
@@ -48,10 +30,10 @@ export const TROPIC_OUTLINE=Object.freeze(closedSpline(OUTLINE_POINTS).map(p=>Ob
 
 /** Where the island's places are, island frame. */
 export const TROPIC_PLACES=Object.freeze({
- fence:16.75,
+
  plaza:Object.freeze({minX:-8,maxX:36,minZ:21,maxZ:34}),
  refreshments:Object.freeze([12,31.6]),
- lounge:Object.freeze([29.5,26.5]),
+ lounge:Object.freeze([30.6,25.9]),
  coralBay:Object.freeze([-14,80]),
  /** The beach bar at the top of Coral Bay's sand, where the trail comes out of the palms. */
  beachBar:Object.freeze([LAST_LANTERN.u,LAST_LANTERN.v]),
@@ -60,11 +42,13 @@ export const TROPIC_PLACES=Object.freeze({
  quayU:-53,
 });
 /** The trail: plaza → Coral Bay, and from the fork up the hill to the lookout and down to Turtle Cove. */
+export const KITANO_NORTH_TRAIL=Object.freeze([[1,21],[.5,13],[9,7],[20,5],[29,-2],[36,-11],[40,-14]].map(Object.freeze));
 export const TROPIC_TRAILS=Object.freeze([
  [[-4,34],[-6,44],[-9,56],[-12,68],[-13,76]],
  LANTERN_TRAIL,
  [[-6,44],[6,49],[20,54],[32,60],[44,66],[54,68]],
  [[54,68],[64,70],[76,68],[86,64],[92,64]],
+ KITANO_NORTH_TRAIL,
 ].map(t=>Object.freeze(t.map(Object.freeze))));
 
 const HILLS=[[54,68,14,21],[86,36,7,12],[20,74,3.5,12],[78,84,4,13]];
@@ -91,13 +75,13 @@ export function shoreSigned(u,v){
 }
 function distanceToTrails(u,v,paths){let d=Infinity;for(const t of paths)for(let i=0;i+1<t.length;i++)d=Math.min(d,segDist(u,v,t[i],t[i+1]));return d;}
 export const trailDistance=(u,v)=>distanceToTrails(u,v,TROPIC_TRAILS);
-const oldTrails=TROPIC_TRAILS.filter((_,i)=>i!==1);
+const oldTrails=TROPIC_TRAILS.filter((_,i)=>i!==1&&i!==4);
 const plantingTrailDistance=(u,v)=>distanceToTrails(u,v,oldTrails);
 function smooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
 function plateauWeight(u,v){const P=PLATEAU,ex=Math.max(P.minX-u,0,u-P.maxX),ez=Math.max(P.minZ-v,0,v-P.maxZ);return 1-smooth(0,P.feather,Math.hypot(ex,ez));}
 function hills(u,v){let h=0;for(const [x,z,a,r] of HILLS)h+=a*Math.exp(-((u-x)**2+(v-z)**2)/(r*r));return h+.6*Math.sin(u*.11+v*.07)*Math.cos(v*.09-u*.05);}
 
-/** The analytic shape the grid samples: beach profile, the hills, and the flat airport. */
+/** The analytic shape the grid samples: beach profile, the hills, and the settled plateau. */
 function shapeHeight(u,v,d=shoreSigned(u,v)){
  // The hilltop is levelled into a pad for the lookout deck, which stands one step above it.
  const [lu,lv]=TROPIC_PLACES.lookout,pad=1-smooth(4.5,9,Math.hypot(u-lu,v-lv));
@@ -108,6 +92,9 @@ function naturalHeight(u,v,d){
  let s=Math.min(1,d/9);s=s*(2-s);
  let h=.95*s+.15*smooth(9,15,d)+hills(u,v)*smooth(10,28,d);
  const w=plateauWeight(u,v);h+=(PLATEAU.y-h)*w;
+ // Fold the flat northern ground into two inland rises without touching hamlet levels or the pier.
+ const relief=2.2*Math.exp(-((u+21)**2/410+(v-4)**2/110))+3.1*Math.exp(-((u-48)**2/405+(v-3)**2/118));
+ h+=relief*(1-smooth(13,20,v))*smooth(3,10,d);
  return h;
 }
 
@@ -149,7 +136,7 @@ function mulberry(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.im
  * Every tree and bush on the island, placed once by rule, the same on every device:
  * coconut palms on the sand above the tide line, leaning to the sea; rainforest trees on
  * the hill; flowering shrubs where people pass. Nothing on the trail, the plaza, the quay or
- * the airside.
+ * the shore market.
  */
 import {KITANO_HAMLET,KITANO_DUG} from './kitano-hamlet-layout.js';
 const HAMLET=KITANO_HAMLET.clear;
@@ -171,38 +158,39 @@ export function tropicalPlantings(){
   if(Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<6+r)return false;
   return plantingTrailDistance(u,v)>1.6+r;
  };
- const airside=(u,v)=>v<P.fence+1.5&&v>-16;
+ // Freeze the original south-coast planting sequence (existing wildlife hosts and shelter).
+ const oldNorth=(u,v)=>v<18.25&&v>-16;
  const pick=()=>[TROPIC_GRID.minX+rand()*(TROPIC_GRID.maxX-TROPIC_GRID.minX),TROPIC_GRID.minZ+rand()*(TROPIC_GRID.maxZ-TROPIC_GRID.minZ)];
  const apart=(list,u,v,r)=>!list.some(p=>Math.hypot(p.u-u,p.v-v)<r);
  const seaward=(u,v)=>{const e=.7,gx=shoreAt(u+e,v)-shoreAt(u-e,v),gz=shoreAt(u,v+e)-shoreAt(u,v-e);return Math.atan2(-gz,-gx);};
  // Coconut palms on the sand above the tide line, leaning out to sea as beach palms do.
  for(let n=0;n<4000&&palms.length<110;n++){
   const [u,v]=pick(),d=shoreAt(u,v);
-  if(d<2.6||d>13||airside(u,v)||!clearOfPlaces(u,v,.8)||plateauWeight(u,v)>.4||!apart(palms,u,v,4.4))continue;
+  if(d<2.6||d>13||oldNorth(u,v)||!clearOfPlaces(u,v,.8)||plateauWeight(u,v)>.4||!apart(palms,u,v,4.4))continue;
   palms.push({u,v,y:tropicHeight(u,v),lean:seaward(u,v),scale:.8+rand()*.35,turn:rand()*Math.PI*2,kind:Math.floor(rand()*3)});
  }
  // Rainforest on the hill and the inland flats.
  for(let n=0;n<9000&&trees.length<170;n++){
   const [u,v]=pick(),d=shoreAt(u,v);
-  if(d<12||airside(u,v)||v<P.fence+3||!clearOfPlaces(u,v,1.6)||plateauWeight(u,v)>.25||!apart(trees,u,v,4.6))continue;
+  if(d<12||oldNorth(u,v)||v<19.75||!clearOfPlaces(u,v,1.6)||plateauWeight(u,v)>.25||!apart(trees,u,v,4.6))continue;
   trees.push({u,v,y:tropicHeight(u,v),scale:.8+rand()*.5,turn:rand()*Math.PI*2,kind:Math.floor(rand()*3)});
  }
  // Adan (pandanus) behind the beaches and on the headlands, where the salt wind is.
  for(let n=0;n<4000&&pandanus.length<36;n++){
   const [u,v]=pick(),d=shoreAt(u,v);
-  if(d<4||d>15||airside(u,v)||!clearOfPlaces(u,v,1)||plateauWeight(u,v)>.3||!apart(pandanus,u,v,6)||!apart(palms,u,v,2.4)||!apart(trees,u,v,3))continue;
+  if(d<4||d>15||oldNorth(u,v)||!clearOfPlaces(u,v,1)||plateauWeight(u,v)>.3||!apart(pandanus,u,v,6)||!apart(palms,u,v,2.4)||!apart(trees,u,v,3))continue;
   pandanus.push({u,v,y:tropicHeight(u,v),scale:.9+rand()*.4,turn:rand()*Math.PI*2});
  }
  // Banana plants in the clearings by the trail, and a stand behind the beach bar.
  for(let n=0;n<4000&&bananas.length<34;n++){
   const [u,v]=pick(),d=shoreAt(u,v),t=plantingTrailDistance(u,v),bar=Math.hypot(u-P.beachBar[0]+1,v-P.beachBar[1]+7);
-  if(!(t>2.6&&t<7&&d>10||bar<6)||airside(u,v)||!clearOfPlaces(u,v,.9)||!apart(bananas,u,v,2.4)||!apart(trees,u,v,2.6)||!apart(palms,u,v,2))continue;
+  if(!(t>2.6&&t<7&&d>10||bar<6)||oldNorth(u,v)||!clearOfPlaces(u,v,.9)||!apart(bananas,u,v,2.4)||!apart(trees,u,v,2.6)||!apart(palms,u,v,2))continue;
   bananas.push({u,v,y:tropicHeight(u,v),scale:.85+rand()*.35,turn:rand()*Math.PI*2});
  }
  // Shrubs; bougainvillea where people pass, along the trail and round the plaza.
  for(let n=0;n<9000&&bushes.length<150;n++){
   const [u,v]=pick(),d=shoreAt(u,v);
-  if(d<5||airside(u,v)||v<P.fence+1||!clearOfPlaces(u,v,.6))continue;
+  if(d<5||oldNorth(u,v)||v<17.75||!clearOfPlaces(u,v,.6))continue;
   if(plateauWeight(u,v)>.5&&!(u>P.plaza.minX-4&&u<P.plaza.maxX+4&&v>P.plaza.maxZ&&v<P.plaza.maxZ+4))continue;
   if(!apart(bushes,u,v,2.2)||!apart(trees,u,v,1.8)||!apart(palms,u,v,1.4)||!apart(pandanus,u,v,1.8)||!apart(bananas,u,v,1.5))continue;
   const near=plantingTrailDistance(u,v)<5||v<P.plaza.maxZ+5;
@@ -211,7 +199,7 @@ export function tropicalPlantings(){
  // Ferns on the forest floor, in the trees' shade.
  for(let n=0;n<9000&&ferns.length<170;n++){
   const [u,v]=pick(),d=shoreAt(u,v);
-  if(d<12||airside(u,v)||!clearOfPlaces(u,v,.3)||apart(trees,u,v,4.5)||!apart(trees,u,v,.9)||!apart(ferns,u,v,1.2))continue;
+  if(d<12||oldNorth(u,v)||!clearOfPlaces(u,v,.3)||apart(trees,u,v,4.5)||!apart(trees,u,v,.9)||!apart(ferns,u,v,1.2))continue;
   ferns.push({u,v,y:tropicHeight(u,v),scale:.8+rand()*.6,turn:rand()*Math.PI*2});
  }
  // Grass tufts on the lawns and where the dune grass holds the back of the beach.
@@ -219,7 +207,7 @@ export function tropicalPlantings(){
   const [u,v]=pick(),d=shoreAt(u,v);
   // Only on ground that is earth: never the quay, the cargo court, the walks or the plaza.
   if(v<P.plaza.minZ+.5&&u<P.plaza.maxX+2||u<-44&&v<40||u>-54&&u<-9&&v>19&&v<37)continue;
-  if(d<3.5||airside(u,v)||plantingTrailDistance(u,v)<1.2||(u>P.plaza.minX-1&&u<P.plaza.maxX+1&&v>P.plaza.minZ-1&&v<P.plaza.maxZ+1)||Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<3.5)continue;
+  if(d<3.5||oldNorth(u,v)||plantingTrailDistance(u,v)<1.2||(u>P.plaza.minX-1&&u<P.plaza.maxX+1&&v>P.plaza.minZ-1&&v<P.plaza.maxZ+1)||Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<3.5)continue;
   if(d>9&&d<12&&rand()<.5)continue;
   // Not through the hamlet's slabs (the yards, the lane): grass there stood up through the paving.
   if(inHamlet(u,v,.3))continue;
@@ -231,15 +219,32 @@ export function tropicalPlantings(){
   const [u,v]=pick(),d=shoreAt(u,v),bay=Math.hypot(u-P.coralBay[0],v-P.coralBay[1])<26;
   const coast=d>-2&&d<1.4&&!bay&&u>P.quayU+3,hill=d>18&&plateauWeight(u,v)<.1&&tropicHeight(u,v)>2.5&&rand()<.2;
   if(!(coast||hill)||!apart(rocks,u,v,1.6))continue;
-  if(hill&&(!clearOfPlaces(u,v,1.2)||airside(u,v)||!apart(trees,u,v,2.5)))continue;
+  if(hill&&(!clearOfPlaces(u,v,1.2)||oldNorth(u,v)||!apart(trees,u,v,2.5)))continue;
   rocks.push({u,v,y:tropicHeight(u,v)-(hill?.25:.15),scale:hill?1+rand()*.6:.55+rand()*.9,turn:rand()*Math.PI*2,kind:Math.floor(rand()*3),hill});
  }
  // What the tide leaves: bleached driftwood and shells on the sand.
- for(let n=0;n<3000&&driftwood.length<9;n++){const [u,v]=pick(),d=shoreAt(u,v);if(d<1.2||d>4||airside(u,v)||plateauWeight(u,v)>.3||!clearOfPlaces(u,v,1)||!apart(driftwood,u,v,10))continue;driftwood.push({u,v,y:tropicHeight(u,v),scale:.7+rand()*.5,turn:rand()*Math.PI*2});}
- for(let n=0;n<5000&&shells.length<80;n++){const [u,v]=pick(),d=shoreAt(u,v);if(d<.8||d>5||airside(u,v)||plateauWeight(u,v)>.3||inHamlet(u,v,.3)||!apart(shells,u,v,.8))continue;shells.push({u,v,y:tropicHeight(u,v),scale:.8+rand()*.6,turn:rand()*Math.PI*2,kind:Math.floor(rand()*2)});}
+ for(let n=0;n<3000&&driftwood.length<9;n++){const [u,v]=pick(),d=shoreAt(u,v);if(d<1.2||d>4||oldNorth(u,v)||plateauWeight(u,v)>.3||!clearOfPlaces(u,v,1)||!apart(driftwood,u,v,10))continue;driftwood.push({u,v,y:tropicHeight(u,v),scale:.7+rand()*.5,turn:rand()*Math.PI*2});}
+ for(let n=0;n<5000&&shells.length<80;n++){const [u,v]=pick(),d=shoreAt(u,v);if(d<.8||d>5||oldNorth(u,v)||plateauWeight(u,v)>.3||inHamlet(u,v,.3)||!apart(shells,u,v,.8))continue;shells.push({u,v,y:tropicHeight(u,v),scale:.8+rand()*.6,turn:rand()*Math.PI*2,kind:Math.floor(rand()*2)});}
  // Only clear plants that could touch the pub or its landing. Do this after
  // placement so the fixed seed elsewhere on the island does not change.
  const clear=(list,r)=>list.filter(p=>clearLanternPlant(p.u,p.v,r*p.scale)&&distanceToTrails(p.u,p.v,[LANTERN_TRAIL])>1.0+Math.min(r*p.scale,.8));
+ // Fill the former paved north ground separately; all southern random positions (including
+ // both paper-kite host bushes) stay where the island's residents and wildlife expect them.
+ const north=mulberry(19970601);
+ const northClear=(u,v,r)=>tropicHeight(u,v)>.25&&v<16.2&&u>-49&&distanceToTrails(u,v,[KITANO_NORTH_TRAIL])>1.5+r;
+ const seedNorth=(list,count,r,accept,entry)=>{
+  let made=0;
+  for(let n=0;n<1400&&made<count;n++){
+   const u=-48+north()*113,v=-21+north()*37,d=shoreAt(u,v);
+   if(!northClear(u,v,r)||!accept(u,v,d)||!apart(list,u,v,r*2))continue;
+   list.push({u,v,y:tropicHeight(u,v),scale:.72+north()*.25,turn:north()*Math.PI*2,...entry(u,v)});made++;
+  }
+ };
+ seedNorth(trees,17,2.4,(u,v,d)=>d>7,()=>({kind:Math.floor(north()*3)}));
+ seedNorth(palms,4,2.3,(u,v,d)=>d>2.7&&d<9&&apart(trees,u,v,3.8),(u,v)=>({lean:seaward(u,v),kind:Math.floor(north()*3)}));
+ seedNorth(bushes,22,.95,(u,v,d)=>d>4,()=>({kind:Math.floor(north()*3)}));
+ seedNorth(ferns,34,.5,(u,v,d)=>d>8&&!apart(trees,u,v,4),()=>({}));
+ seedNorth(grass,36,.4,(u,v,d)=>d>3,()=>({}));
  plantings={palms:clear(palms,4.8),trees:clear(trees,4.4),bushes:clear(bushes,.48),
   pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2).filter(p=>Math.abs(p.u-P.lookout[0])>3.18||Math.abs(p.v-P.lookout[1])>3.18),
   rocks:clear(rocks,.75),driftwood:clear(driftwood,.65),shells};
@@ -256,6 +261,7 @@ function terrainGeometry(){
   pos.set([u,h,v],k*3);
   if(d<1.2)c.copy(WET);else c.copy(SAND).lerp(d>12?JUNGLE:LAWN,smooth(7,12,d)*(1-w));
   if(w>.02)c.lerp(LAWN,Math.min(1,w*1.4)*smooth(1,5,d));
+  if(v<19&&d>4)c.lerp(JUNGLE,(1-smooth(13,20,v))*smooth(4,11,d)*.78);
   if(h>3)c.lerp(HIGH,smooth(3,12,h));
   if(u<-50&&v>17&&v<39&&d<4)c.copy(QUAY);
   const t=trailDistance(u,v);if(t<1.8&&d>1)c.lerp(TRAIL,1-smooth(.9,1.8,t));
@@ -281,7 +287,7 @@ function terrainGeometry(){
 }
 
 /**
- * Draws the island into `group` (the airport island's own frame). With `plants:false` only its ground and quay, and its
+ * Draws the island into `group` (Kitano's own frame). With `plants:false` only its ground and quay, and its
  * plants as they are read from across the strait (farPlants); `addPlants()` grows the real ones when he is on his way
  * (town.js world.kitano). Once both exist, `lod` shows the real ones within 240 m of the island and the far ones beyond
  * 260 m, where the difference is a few pixels.
@@ -299,7 +305,7 @@ export function buildTropicalIsland(group,{plants=true}={}){
  // The ferry quay's face, where the cargo court meets deep water.
  const quay=new THREE.Mesh(new THREE.BoxGeometry(1.2,4,19),mat(0xa8a396));quay.name='Kitano-jima ferry quay wall';quay.position.set(TROPIC_PLACES.quayU-.2,-.92,28);quay.userData.staticProp=true;group.add(quay);
  const P=tropicalPlantings(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
- const detail=[],treeLods=[];let real=null,far=null;
+ const detail=[],treeLods=[];let real=null,far=null,wildlife=null;
  /** One instanced draw per plant model into `parent`; `angle` turns it, `variant` picks which model of a kind. */
  const plantInto=parent=>(name,models,list,{material,angle=it=>it.turn,small=false}={})=>models.forEach((geometry,variant)=>{
   const items=list.filter(it=>(it.kind??0)%models.length===variant);if(!items.length)return;
@@ -325,6 +331,7 @@ export function buildTropicalIsland(group,{plants=true}={}){
   plant('Coral-limestone rocks',[rock({seed:1,size:.9}),rock({seed:2,size:.8,flat:.55}),rock({seed:5,size:1,flat:.8,light:0xcfc6b0,dark:0x7f7a70})],P.rocks,{material:solid});
   plant('Driftwood',[driftwood({seed:3})],P.driftwood,{material:solid,small:true});
   plant('Shells',[shell({seed:1}),shell({seed:2})],P.shells,{small:true});
+  wildlife=buildKitanoWildlife(group,{heightAt:tropicHeight});
   return real;
  }
  if(plants)addPlants();else far=farPlants(group,P);
@@ -336,7 +343,7 @@ export function buildTropicalIsland(group,{plants=true}={}){
   if(TREE_REBUILD){closeTrees=d<(closeTrees?135:120);for(const tree of treeLods)tree.mesh.geometry=closeTrees?tree.near:tree.mid;}
   if(real&&far){near=d<(near?260:240);real.visible=near;far.visible=!near;}
  };
- return {terrain,plantings:P,lod,addPlants,get plants(){return real;},get farPlants(){return far;}};
+ return {terrain,plantings:P,lod,addPlants,get wildlife(){return wildlife;},get plants(){return real;},get farPlants(){return far;}};
 }
 
 /**

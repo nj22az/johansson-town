@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {installDOM} from './fixtures.mjs';
 const {ISLAND_PLACES,islandPlaces,islandPlace,placeSays}=await import('../src/world/island-guide.js');
-const {FLIGHT_TIMES,stamp}=await import('../src/island/services.js');
 const {createActivities}=await import('../activities.js');
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 
@@ -19,9 +18,9 @@ test('every place is whole, and each of its facts is still in the game', () => {
   for(const [file,text] of p.checks)assert.ok(read(file).includes(text),`${p.id}: "${text}" in ${file}`);
  }
  assert.ok(islandPlaces('kitano').length>=5&&islandPlaces('johansson').length>=1);
- assert.match(placeSays(islandPlace('airport')),new RegExp(FLIGHT_TIMES.map(stamp).join(', ').replace(/, ([^,]*)$/,' and $1')),'the flights from the timetable');
- // What the town has funded changes her answers: the guesthouse's 11:00 flight, the coastal bus.
- assert.match(placeSays(islandPlace('airport'),{island:{projects:['guesthouse']}}),/11:00/);
+ assert.match(placeSays(islandPlace('airport')),/reached by ferry from Minato/);
+ assert.doesNotMatch(placeSays(islandPlace('airport'),{island:{projects:['guesthouse']}}),/flight|ticket|check.in/i);
+ assert.ok(islandPlace('kitano-north-woods'));
  assert.equal(islandPlace('hoshizaki'),null,'retired village is not advertised');
 });
 

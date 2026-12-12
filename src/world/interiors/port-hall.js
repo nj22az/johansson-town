@@ -126,7 +126,7 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
  collider(...portHallColliders()[0]);
  const windows=[
   {x:C.windows[0],title:'Cargo crossing',sub:'CARS WITH DRIVERS · ISLAND ERRANDS',go:()=>action('read','Cargo crossing','The same ferry carries passengers and occasional island deliveries. Drivers reverse their cars up its lowered ramp, stay aboard for the crossing, and drive off onto the cargo court. Some sailings carry no cars.')},
-  {x:C.windows[1],title:'Airport ferry',sub:'KITANO-JIMA AIRPORT · '+(FERRY_FARE?'¥'+FERRY_FARE:'NO FARE THIS SEASON'),go:()=>action('airport-ferry')},
+  {x:C.windows[1],title:'Kitano-jima ferry',sub:'KITANO-JIMA · '+(FERRY_FARE?'¥'+FERRY_FARE:'NO FARE THIS SEASON'),go:()=>action('airport-ferry')},
   {x:C.windows[2],title:'Evening boat to Naha',sub:'17:00–21:30 · WITH THUAN',go:()=>naha()},
  ];
  for(const win of windows){
@@ -157,7 +157,7 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
   clerk.visible=here;talk.visible=here;if(closedPlate)closedPlate.visible=!here;
   // Before noon her window sells nothing: the oiler sells the morning tickets at the gangway (people/ferry-crew.js).
   const hit=windows[1].spot.userData.hit;
-  if(hit){hit.label=here?'Buy a ticket: Airport ferry':'Airport ferry: the window opens at 12:00';hit.fn=here?windows[1].go:()=>action('read','Airport ferry window','The window opens at noon. Until then the oiler sells tickets at the gangway on the outer pier, as each boat waits to sail.');}
+  if(hit){hit.label=here?'Buy a ticket: Kitano-jima ferry':'Kitano-jima ferry: the window opens at 12:00';hit.fn=here?windows[1].go:()=>action('read','Kitano-jima ferry window','The window opens at noon. Until then the oiler sells tickets at the gangway on the outer pier, as each boat waits to sail.');}
   if(here)ganahaMotion?.update(dt,{speed:0,seated:true,seatHeight:FURNITURE_HEIGHTS.seat,pose:Math.floor(time/11)%4===3?'SitHold':'Sit',expression:'neutral'});
  }
  tick(0);

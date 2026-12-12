@@ -34,7 +34,7 @@ test('airport arrival feet match the drawn pier and connect to the public distri
  const parent=new THREE.Group(),island=buildAirportIsland({parent});buildAirportVehicleYard({airportIsland:island});parent.updateMatrixWorld(true);
  const ray=new THREE.Raycaster(new THREE.Vector3(AIRPORT_LANDING[0],5,AIRPORT_LANDING[1]),new THREE.Vector3(0,-1,0));
  const hit=ray.intersectObject(island.group)[0];assert.ok(hit);assert.ok(Math.abs(hit.point.y-AIRPORT_LANDING_HEIGHT)<1e-6);
- assert.equal(hit.object.name,'Connected airport cargo asphalt');assert.equal(airportSurface(...AIRPORT_LANDING,.32)?.id,'airport-cargo-court');
+ assert.equal(hit.object.name,'Connected Kitano ferry court paving');assert.equal(airportSurface(...AIRPORT_LANDING,.32)?.id,'airport-cargo-court');
  const pierOnly=airportWorld(-54.5,33);ray.set(new THREE.Vector3(pierOnly[0],5,pierOnly[1]),new THREE.Vector3(0,-1,0));
  assert.ok(Math.abs(ray.intersectObject(island.group)[0].point.y-AIRPORT_PIER_HEIGHT)<1e-6);assert.equal(airportSurface(...pierOnly,.32)?.y,AIRPORT_PIER_HEIGHT);
  // Body-radius clearance all the way from ramp landing onto the open arrival plaza.

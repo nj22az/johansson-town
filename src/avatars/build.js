@@ -24,6 +24,7 @@ import {SWEPTMOP_HAIR} from './sculpts/sweptmop-hair.js';
 import {longBraidPoints} from './braid-path.js';
 import {pleatedSkirtGeometry} from './pleated-skirt.js';
 import {celFrom} from '../render/cel.js';
+import {joinKikkouSurface} from '../render/kikkou-ids.js';
 import {createTowelFit} from './towel-fit.js';
 import {addPoliceCap,policeCapTuck,addPoliceJacket,addDutyBelt} from './police-uniform.js';
 import {addFittedHat,fittedHat,tuckWeight} from './fitted-hats.js';
@@ -63,6 +64,7 @@ const STAGES=Object.freeze({
  adult:{base:1.36,span:.44,head:1.12},
  elder:{base:1.33,span:.34,head:1.14},
 });
+const continuousNeck=r=>r.name==='Johansson'&&r.head.form==='rugged';
 export function measure(recipe){
  const r=normalizeRecipe(recipe);
  const stage=STAGES[r.age]||STAGES.adult;
@@ -1419,6 +1421,23 @@ function addBody(list,recipe,m,swim=false){
  // flat straps run from it over the shoulders and down the back to it again.
  if(onePiece)addStraps(list,bodyVolume(recipe,m),m,{x:W/2*.4,from:SWIMSUIT.top-.04,hw:.014*m.k,th:.003*m.k,gap:.002*m.k,colour:bottom,skin:'chest'});
  // Neck.
+ if(continuousNeck(recipe)){
+  // Overlapped ends stay inside shirt and jaw. Transfer the load smoothly
+  // from chest to neck and from neck to head instead of hinging a rigid tube.
+  const a=m.neckY-.062*m.k,b=m.headY+.057*m.k,span=b-a;
+  const rings=[[0,1.35],[.12,1.30],[.27,1.08],[.48,1],[.64,.96],[.78,1.02],[.89,1.08],[1,1.04]];
+  const lathe=new THREE.LatheGeometry(rings.map(([t,r])=>new THREE.Vector2(r*m.neckR,a+t*span)),24);
+  const piece=part(list,lathe,p=>{
+   const t=(p.y-a)/span,head=THREE.MathUtils.smoothstep(t,.66,.97),chest=1-THREE.MathUtils.smoothstep(t,.05,.40);
+   return [['chest',chest],['neck',1-chest-head],['head',head]];
+  },skin);
+  // Preserve the outer profile, without inking the embedded upper/lower rings.
+  const pos=piece.attributes.position,ink=piece.attributes.ink;
+  for(let i=0;i<pos.count;i++){
+   const t=(pos.getY(i)-a)/span;
+   ink.setX(i,THREE.MathUtils.smoothstep(t,.27,.39)*(1-THREE.MathUtils.smoothstep(t,.57,.72))*.55);
+  }
+ }else{
  tube(list,[0,m.neckY-.02,0],[0,m.headY+.01,0],m.neckR,'neck',skin,m.sturdy?14:8);
  // The neck flows into the chest with no line across it (the owner, 27 November 2026, of Johansson: "And no line on his
  // neck like that"): the outline's shell (addOutline, scaled by `ink`) round the neck's foot stood out in front of the
@@ -1430,6 +1449,7 @@ function addBody(list,recipe,m,swim=false){
   // fading ink shell showed, from behind and above, as specks along the fold.)
   const meet=m.hipY+t*m.torso,fade=(!swim&&o.top==='kariyushi'?.018:.03)*m.k;
   for(let i=0;i<P.count;i++)ink.setX(i,ink.getX(i)*THREE.MathUtils.smoothstep(P.getY(i),meet,meet+fade));}
+ }
  // A kariyushi's open camp collar is modelled, not painted (alohaCollar): one piece of cloth round the nape and down to
  // its two points, a real edge in silhouette that catches the light, so it reads as a collar, not a bib.
  if(!swim&&o.top==='kariyushi')alohaCollar(list,m,prof,'#'+new THREE.Color(top).lerp(new THREE.Color(o.accent),.13).getHexString());
@@ -2023,8 +2043,8 @@ function addTenugui(list,recipe,m){
  */
 export const OUTLINE_WIDTH=.011;
 const outlineMaterials=new Map();
-export function outlineMaterial({skinned=true,colour=null,width=OUTLINE_WIDTH}={}){
- const key=(skinned?'s':'m')+(colour??'v')+width;
+export function outlineMaterial({skinned=true,colour=null,width=OUTLINE_WIDTH,masked=false}={}){
+ const key=(skinned?'s':'m')+(colour??'v')+width+(masked?'-seam':'');
  if(outlineMaterials.has(key))return outlineMaterials.get(key);
  const material=new THREE.MeshBasicMaterial({color:colour??0xffffff,vertexColors:colour==null,side:THREE.BackSide});
  material.name='Shimanchu outline';material.userData.outline=true;
@@ -2032,16 +2052,16 @@ export function outlineMaterial({skinned=true,colour=null,width=OUTLINE_WIDTH}={
  material.onBeforeCompile=shader=>{
   shader.uniforms.uOutline=uniform;
   shader.vertexShader='uniform float uOutline;\n'+shader.vertexShader.replace('#include <project_vertex>',
-   (skinned?'vec3 outlineN = normalize( objectNormal ) * ink;\n':'vec3 outlineN = normalize( position );\n')+
+   (skinned?'vec3 outlineN = normalize( objectNormal ) * ink;\n':masked?'vec3 outlineN = normalize( position ) * ink;\n':'vec3 outlineN = normalize( position );\n')+
    'transformed += outlineN * uOutline;\n#include <project_vertex>');
-  if(skinned)shader.vertexShader='attribute float ink;\n'+shader.vertexShader;
+  if(skinned||masked)shader.vertexShader='attribute float ink;\n'+shader.vertexShader;
   if(colour==null)shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb *= vec3( 0.32, 0.27, 0.27 );');
  };
  material.customProgramCacheKey=()=>'shimanchu-outline-'+key;
  outlineMaterials.set(key,material);return material;
 }
 function addOutline(parent,mesh,skinned){
- const line=skinned?new THREE.SkinnedMesh(mesh.geometry,outlineMaterial({skinned:true})):new THREE.Mesh(mesh.geometry,outlineMaterial({skinned:false,colour:0x4a3028}));
+ const line=skinned?new THREE.SkinnedMesh(mesh.geometry,outlineMaterial({skinned:true})):new THREE.Mesh(mesh.geometry,outlineMaterial({skinned:false,colour:0x4a3028,masked:!!mesh.geometry.getAttribute('ink')}));
  line.name=mesh.name+' outline';line.castShadow=false;line.receiveShadow=false;line.frustumCulled=false;line.userData.outline=true;
  if(skinned){line.bind(mesh.skeleton,mesh.bindMatrix);parent.add(line);}else mesh.add(line);
  return line;
@@ -2074,7 +2094,10 @@ function buildHead(recipe,m,faceSize){
  // is: a sphere's own normals put a hard shadow line straight across the cheeks.
  const nrm=g.attributes.normal,n=new THREE.Vector3(),toward=new THREE.Vector3(0,.4,.92).normalize();
  // (A sculpted head keeps most of its own normals: its brow, sockets and nose are there to catch the light.)
- const lean=m.profile.sculpt?.28:.7;
+ // Johansson’s sculpt supplies its own brow, cheek and nose planes. Keep those
+ // normals rather than pushing them toward a flatter lit face.
+ const groundedJohansson=continuousNeck(recipe);
+ const lean=groundedJohansson?.12:m.profile.sculpt?.28:.7;
  for(let i=0;i<nrm.count;i++){n.fromBufferAttribute(nrm,i);n.lerp(toward,THREE.MathUtils.smoothstep(n.z,-.35,.45)*lean).normalize();nrm.setXYZ(i,n.x,n.y,n.z);}
  // atan2 wraps on the rear/side seam. Interpolating from u=0 to u=1
  // across a triangle paints the whole face there, including red lips.
@@ -2093,7 +2116,19 @@ function buildHead(recipe,m,faceSize){
  // Keep the painted eyes, brows and mouth readable in dim scenes before any Look converts the picture to paper/ink: a
  // floor on albedo lighting leaves daylight unchanged, unlike adding more emission to every face at every hour. The body
  // takes the same floor (figure-light.js lightFigure), so the face is the colour of the neck and arms in every light.
- const material=figureLight(celFrom(new THREE.MeshStandardMaterial({map:texture,roughness:.82,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.05}),{bands:'soft3'}));
+ // The shared figure-light floor already keeps him legible. The extra face-only
+ // emission lifted the crown and cheeks away from his neck and hands at dusk.
+ const faceGlow=groundedJohansson?{}:{emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.05};
+ const material=figureLight(celFrom(new THREE.MeshStandardMaterial({map:texture,roughness:.82,...faceGlow}),{bands:'soft3'}));
+ if(groundedJohansson){
+  const ink=new Float32Array(P.count);
+  for(let i=0;i<P.count;i++){
+   const nearNeck=1-THREE.MathUtils.smoothstep(Math.hypot(P.getX(i),P.getZ(i)),m.neckR*.96,m.neckR*1.52);
+   const underside=1-THREE.MathUtils.smoothstep(P.getY(i)/(m.Rh*m.headSY),-.89,-.63);
+   ink[i]=1-nearNeck*underside;
+  }
+  g.setAttribute('ink',new THREE.BufferAttribute(ink,1));
+ }
  const head=new THREE.Mesh(g,material);head.name='Shimanchu head';
  head.position.y=m.headCentre-m.headY;
  // (A sculpted head has its nose in its own surface: the drawn line lies on that, with no second bump.)
@@ -2319,6 +2354,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
  const root=new THREE.Group();root.name='Shimanchu · '+(recipe.name||'resident');
  // Keep the skeleton and face visible when a clothing mesh is swapped out.
  root.add(body,bones.root);root.rotation.y=Math.PI;
+ if(continuousNeck(recipe))for(const mesh of [body,face.head])joinKikkouSurface(mesh,root);
  let panelBody=null,panelOutline=null;
  let outline=addOutline(root,body,true);addOutline(face.head,face.head,false);
  // A Pixar body (pixar.js) on the same bones; the cartoon stays built underneath and hidden (hideCartoon).
@@ -2602,7 +2638,9 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    if(afterbathBody){afterbathBody.visible=outfit==='afterbath';afterbathOutline.visible=afterbathBody.visible;}
    // (a body made for this outfit just now takes the figure's one light too; not the whole root: a prop in the hand is
    // the room's, lit by its light)
-   for(const b of [alternativeBody,swimBody,towelBody,afterbathBody])if(b)figureLight(b.material);
+   for(const b of [alternativeBody,swimBody,towelBody,afterbathBody])if(b){
+    figureLight(b.material);if(continuousNeck(recipe))joinKikkouSurface(b,root);
+   }
    hideCartoon();
    return outfit;
   },

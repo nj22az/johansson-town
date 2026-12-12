@@ -1,0 +1,9 @@
+# Shiosaki: anime direction, first web-game pass
+
+The owner's Shenmue frame is a reference for staging and materials: directional honey-coloured light on someone lit from the side; cool shadows which still describe a face; clothing and wood look handled rather than manufactured yesterday; the lane is narrow enough that one can picture the homes and businesses around it. The renderer should not copy Dreamcast resolution, faces, costumes, game UI or photographic dirt. The world and cast are Johansson's.
+
+[New Yokosuka](https://www.newyokosuka.com/) is a browser benchmark, not an asset source. Its owners describe it as an unofficial experience using assets extracted from the original discs. Use it to compare street scale, texture density, player eye line and the rhythm of walking from the harbour, without importing any of those assets or changing the game's ownership or visual identity.
+
+This pass keeps original geometry and adds more controlled pigments and wear at metre scale; a local coastal key and fill rather than a global filter; and observable work at the fish counter based on the same clock that already drives the menu. The market's shutter has runners and a head box and closes off the recessed service bay; the covers protect the display and the scale. The public route has identical collision, no automatic progress trigger and there are no new characters. The day and dusk views are the actual game camera.
+
+Do not approve the rest of the world on this basis. Next benchmark: an eye-level, two-person interaction in the same lane that holds up at conversational distance. Keep Johansson's identity, normal face colours, whole-figure light response and quiet HUD; verify hair/nape, neck attachment, foot contact and silhouettes under both the day and dusk key on physical Safari.

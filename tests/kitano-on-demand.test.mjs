@@ -15,17 +15,17 @@ async function town(kitano){
 }
 const count=list=>list.reduce((m,k)=>m.set(k,(m.get(k)||0)+1),new Map());
 const names=root=>{const out=[];root.traverse(o=>{if(o.isMesh&&o.name&&!o.name.startsWith('static-props:'))out.push(o.name);});return out;};
-const KITANO_COLLIDERS=['Island palm trunk','Island broadleaf trunk','Island pandanus trunk','Island banana trunk','Island hill rock','Island bench','Lounge post','Beach bar post'];
+const KITANO_COLLIDERS=['Island palm trunk','Island broadleaf trunk','Island pandanus trunk','Island banana trunk','Island hill rock','Island bench','Market shelter post','Beach bar post'];
 
-test('Kitano-jima at startup: its ground, airport, sites and a distant view, none of its plants, district or houses',async()=>{
+test('Kitano-jima at startup: its ground, quay, sites and a distant view, none of its plants, district or houses',async()=>{
  const {world,prompts,sites}=await town('distant'),island=world.airportIsland.group;
  assert.equal(world.kitano.state,'distant');
- for(const n of ['Kitano-jima distant plants','Kitano-jima distant airport district','Kitano hamlet, distant','Kitano-jima island ground','Kitano-jima ferry quay wall'])assert.ok(island.getObjectByName(n),'no '+n);
- for(const n of ['Kitano-jima plants','Coconut palms','Kitano hamlet','Airport terminal plaza'])assert.equal(island.getObjectByName(n),undefined,n+' built at startup');
+ for(const n of ['Kitano-jima distant plants','Kitano-jima distant shore market','Kitano hamlet, distant','Kitano-jima island ground','Kitano-jima ferry quay wall'])assert.ok(island.getObjectByName(n),'no '+n);
+ for(const n of ['Kitano-jima plants','Coconut palms','Kitano hamlet','Kitano market square'])assert.equal(island.getObjectByName(n),undefined,n+' built at startup');
  for(const id of KITANO_COLLIDERS)assert.ok(!world.colliders.some(c=>c.id===id),id+' collider at startup');
  // What the doors, the Town Book and the residents read is there from the start.
  for(const id of ['mayor-home','home-kitano-2'])assert.ok(sites.some(s=>s.id===id),'no site '+id);assert.ok(!sites.some(s=>s.id==='home-kitano-3'),'the Chinen house is gone (phase 4)');
- assert.ok(prompts.includes('Go home')&&prompts.includes('Airport ferry back to Minato'));
+ assert.ok(prompts.includes('Go home')&&prompts.includes('Ferry back to Minato'));
  // CAD crowns and fronds retain their silhouette across the strait. Count actual
  // indexed triangles (vertex count / 3 undercounts these shared-vertex meshes).
  const cost=root=>{let n=0;root.traverse(o=>{if(o.isInstancedMesh)n+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*o.count;});return n;};
@@ -42,7 +42,7 @@ test('built on demand, it is the same island the full build makes: colliders, pr
  assert.deepEqual(part.world.kitano.built,['plants','hamlet','airport district']);
  // The distant district and houses are gone; the distant plants stay for the view from across the strait.
  const island=part.world.airportIsland.group;
- assert.equal(island.getObjectByName('Kitano-jima distant airport district'),undefined);assert.equal(island.getObjectByName('Kitano hamlet, distant'),undefined);
+ assert.equal(island.getObjectByName('Kitano-jima distant shore market'),undefined);assert.equal(island.getObjectByName('Kitano hamlet, distant'),undefined);
  assert.ok(island.getObjectByName('Kitano-jima distant plants'));
  assert.deepEqual([...count(part.world.colliders.map(c=>c.id)).entries()].sort(),[...count(full.world.colliders.map(c=>c.id)).entries()].sort(),'colliders differ');
  assert.deepEqual([...count(part.prompts).entries()].sort(),[...count(full.prompts).entries()].sort(),'prompts differ');

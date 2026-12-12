@@ -18,7 +18,7 @@ import {nextSailing} from '../world/ferry-timetable.js';
  * the shelf behind her from noon. The old post office counter on Main Street is shut. She lives in Kitahama Heights B.
  */
 export const GANAHA=Object.freeze({name:'Ms Ganaha',from:12*60,until:22*60+15,
- window:'Airport ferry',lives:'Kitahama Heights B, Fukugi Lane',
+ window:'Kitano ferry',lives:'Kitahama Heights B, Fukugi Lane',
  post:Object.freeze({handIn:16*60+30,text:'Letters and parcels handed in by 16:30 go with the evening boat to Naha; parcels from Naha are on the shelf behind the window from noon, two days after posting. The old post office counter on Main Street is shut.'})});
 
 const minuteOfDay=m=>((m%1440)+1440)%1440;

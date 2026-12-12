@@ -26,7 +26,7 @@ export function kitanoLandingNotice(minutes){
  const departure=serviceTime(next.sailing.departs);
  return (tomorrow?'No more scheduled boats tonight. First boat tomorrow: ':'Next scheduled boat to Minato: ')
   +departure+'. Last daily boat: '+serviceTime(KITANO_LAST_BOAT)+'. Be aboard before the departure horn.'
-  +'\n\nFor The Last Lantern, Coral Bay and Hinata lookout, follow the passenger walk to the timber trail gate at the terminal plaza. The two houses behind the cargo court are private homes.';
+  +'\n\nFor The Last Lantern, Coral Bay and Hinata lookout, follow the passenger walk to the timber trail gate at the market square. The two houses behind the cargo court are private homes.';
 }
 
 /** Kai speaks from what he is actually doing, not from a guessed ship position. */
@@ -40,15 +40,15 @@ export function kaiPierLine({task,state,rest,minutes}){
  const next=nextSailing(minutes,'airport'),time=serviceTime(next.sailing.departs);
  if(next.wait<=5)return 'Minato boat’s due out at '+time+'. Best head for the gangway before the horn.';
  if(Math.floor(next.at/1440)>Math.floor(minutes/1440))return 'No more scheduled boats today. First one to Minato is '+time+' tomorrow.';
- return 'Going back to Minato? Next one’s at '+time+'. For Coral Bay, take the trail from the terminal.';
+ return 'Going back to Minato? Next one’s at '+time+'. For Coral Bay, take the trail from the market square.';
 }
 
-/** Public places on Kitano, from the airport's local metre grid, not the last transport action. */
+/** Public places on Kitano, from the island's local metre grid, not the last transport action. */
 const {plaza:AIRPORT_PLAZA,coralBay,lookout,turtleCove}=TROPIC_PLACES;
 const SHORE_DISTRICTS=[[coralBay,23,'Coral Bay'],[lookout,11,'Hinata lookout'],[turtleCove,16,'Turtle Cove']];
 export function kitanoPlaceAt(u,v){
- if(u<AIRPORT_PLAZA.minX-24&&v<38)return 'Ferry landing';
- if(u>=AIRPORT_PLAZA.minX-1&&u<=AIRPORT_PLAZA.maxX+1&&v>=AIRPORT_PLAZA.minZ-1&&v<=AIRPORT_PLAZA.maxZ+1)return 'Passenger terminal';
+ if(u<AIRPORT_PLAZA.minX-24&&v>=18&&v<38)return 'Ferry landing';
+ if(u>=AIRPORT_PLAZA.minX-1&&u<=AIRPORT_PLAZA.maxX+1&&v>=AIRPORT_PLAZA.minZ-1&&v<=AIRPORT_PLAZA.maxZ+1)return 'Kitano market square';
  for(const [[x,z],r,name] of SHORE_DISTRICTS){
   if(Math.hypot(u-x,v-z)<r)return name;
  }

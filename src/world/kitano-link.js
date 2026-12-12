@@ -121,6 +121,6 @@ export function buildKitanoLink({parent,colliders=null,shadows=false}){
  // A guide sign at the junction, facing Main Street, and the bridge's name plates.
  {const x=.2,z=6.45;
   const post=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.1,8),material(C.lampPost,{metalness:.3,roughness:.5}));post.position.set(x,1.55,z);group.add(post);
-  plate('East lawn','Airport ferry · Harbour ↓',x-.05,2.75,z,-Math.PI/2,1.5);colliders?.push({id:'road-sign',x,z,w:.12,d:.12,height:3.1});}
+  plate('East lawn','Kitano ferry · Harbour ↓',x-.05,2.75,z,-Math.PI/2,1.5);colliders?.push({id:'road-sign',x,z,w:.12,d:.12,height:3.1});}
  return {group,piers:[],bridge:null};
 }

@@ -1,7 +1,7 @@
 /**
  * Kitano hamlet (北野集落), the handful of houses by the pier on Kitano-jima (batch 7a; docs/KITANO-JIMA.md): three walled
  * plots on a sandy lane just south of the cargo court, in the island's own frame (airport-ground.js airportWorld: u along
- * the runway, v towards Minato; y above the sea). The Shiroma house (Kai's, rented) stands north of the lane with its gate
+ * the shoreline, v towards Minato; y above the sea). The Shiroma house (Kai's, rented) stands north of the lane with its gate
  * on the lane; Johansson's house stands south of it, its gate on the lane and the sea behind. The Chinen house that stood
  * east of the Shiroma house (u −33..−23, v 38..48) was removed in phase 4 of docs/CAST-CONSOLIDATION.md (addendum 5): the
  * island's own ground and plantings are back on its plot (`clear` no longer keeps them off it).

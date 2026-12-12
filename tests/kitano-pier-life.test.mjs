@@ -38,7 +38,7 @@ test('surf fades out away from each bay and cannot bleed into the pier or lookou
 
 test('Kitano knows its own districts on foot, independent of how the player arrived',()=>{
  assert.equal(kitanoPlaceAt(-51,33),'Ferry landing');
- assert.equal(kitanoPlaceAt(-7,22),'Passenger terminal');
+ assert.equal(kitanoPlaceAt(-7,22),'Kitano market square');
  assert.equal(kitanoPlaceAt(-40,50),'Kitano hamlet');
  assert.equal(kitanoPlaceAt(...TROPIC_PLACES.coralBay),'Coral Bay');
  assert.equal(kitanoPlaceAt(...TROPIC_PLACES.lookout),'Hinata lookout');

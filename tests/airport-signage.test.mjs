@@ -4,10 +4,10 @@ import * as THREE from '../vendor/three.module.js';
 import {installDOM} from './fixtures.mjs';
 import {buildAirportDistrict} from '../src/world/airport-district.js';
 import {AIRPORT_ISLAND} from '../src/world/airport-island.js';
-import {AIRPORT_SHOPS,AIRPORT_GATES} from '../src/world/airport-district-plan.js';
+import {AIRPORT_SHOPS} from '../src/world/airport-district-plan.js';
 import {SEA_LEVEL} from '../src/world/ocean.js';
 
-test('airport signs present their textured front to the actual customer and gate anchors',()=>{
+test('Kitano signs face the customer and both market stalls have working purchase payloads',()=>{
  installDOM();
  const group=new THREE.Group(),island=new THREE.Group(),anchors=new Map(),benches=[];
  island.position.set(AIRPORT_ISLAND.x,SEA_LEVEL,AIRPORT_ISLAND.z);island.rotation.y=AIRPORT_ISLAND.yaw;group.add(island);
@@ -33,12 +33,13 @@ test('airport signs present their textured front to the actual customer and gate
   assert.ok(hit.face.normal.clone().transformDirection(sign.matrixWorld).dot(towardCustomer)>.75,'Customer ray intersects the textured front of '+text);
  }
  for(const shop of AIRPORT_SHOPS)facesCustomer(shop.title,'Visit '+shop.title);
- for(const gate of AIRPORT_GATES)facesCustomer(gate.title,'Read gate '+gate.id);
+ facesCustomer('NORTH WOODS  /  SHORE','Read the north woods sign');
  facesCustomer('CORAL BAY ↓  ·  HINATA LOOKOUT ↗','Read the island trail map');
  facesCustomer('KITANO-JIMA · ISLAND WALKS','Read the landing board');
  facesCustomer('CORAL BAY  /  HINATA','Read the trail fork sign');
- assert.deepEqual(AIRPORT_SHOPS.map(s=>s.items),[[['Departure coffee',100],['Airport noodle lunch',280]]]);
- assert.deepEqual(AIRPORT_GATES.map(g=>g.id),[1]);
+ assert.deepEqual(AIRPORT_SHOPS.map(s=>s.items),[[['Canned coffee',100],['Kitano noodle lunch',280,'eat-here']],[['Pork tamago onigiri',140],['Sanpin jasmine tea',120]]]);
+ for(const shop of AIRPORT_SHOPS){actions.get('Visit '+shop.title)();assert.deepEqual(read,{kind:'airport-shop',title:shop.title,text:shop});}
+ assert.ok(![...anchors.keys()].some(n=>/airport|check.in|flight|gate/i.test(n)));
  assert.equal(anchors.has('Visit Island Crafts'),false);
  assert.equal(anchors.has('Read gate 2'),false);
  assert.equal(island.getObjectByName('Rental parasol'),undefined);

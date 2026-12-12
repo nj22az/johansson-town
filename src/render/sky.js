@@ -53,10 +53,42 @@ export function createTownSky(scene){
  for(let i=0;i<data.length;i+=4){const l=data[i]*.3+data[i+1]*.59+data[i+2]*.11,v=Math.min(255,l*.72+62);greyData[i]=lerp(data[i],v*.95,.88);greyData[i+1]=lerp(data[i+1],v*.98,.88);greyData[i+2]=lerp(data[i+2],v*1.03,.88);greyData[i+3]=255;}
  const greyTexture=new THREE.DataTexture(greyData,width,height,THREE.RGBAFormat);greyTexture.colorSpace=THREE.SRGBColorSpace;greyTexture.magFilter=greyTexture.minFilter=THREE.LinearFilter;greyTexture.needsUpdate=true;
  const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false});
+ // The coast has its own dusk pigments instead of multiplying an orange tint
+ // over a blue painting (which turned the upper sky green). Keep one sky draw.
+ const paintMix={value:0}, eveningMap={value:texture};
+ material.onBeforeCompile=shader=>{
+  shader.uniforms.shiosakiPaintMix=paintMix;shader.uniforms.shiosakiEveningMap=eveningMap;
+  shader.fragmentShader='uniform float shiosakiPaintMix; uniform sampler2D shiosakiEveningMap;\n'+shader.fragmentShader;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  if(shiosakiPaintMix>0.001) diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(shiosakiEveningMap,vMapUv).rgb,shiosakiPaintMix);`);
+ };
+ material.customProgramCacheKey=()=> 'town-sky-coastal-pigment-v1';
+ function coastalEvening(){
+  const ink=new Uint8Array(data.length);
+  for(let y=0;y<height;y++){
+   const h=y/(height-1)-.5,high=S(h,.025,.31);
+   const upper=[86,91,129],edge=[235,158,121],crown=[244,177,145], cloudShade=[158,132,161];
+   const cloudFade=S(h,.012,.095);
+   const low=1-S(h,0,.07),dayR=lerp(lerp(mid[0],zenith[0],S(h,0,.42)),haze[0],low);
+   for(let x=0;x<width;x++){
+    const i=(y*width+x)*4;
+    const cloud=Math.max(0,Math.min(1,(data[i]-dayR)*1.32/Math.max(28,255-dayR)));
+    for(let k=0;k<3;k++)ink[i+k]=Math.round(lerp(lerp(edge[k],upper[k],high),lerp(crown[k],cloudShade[k],cloudFade),cloud));
+    ink[i+3]=255;
+   }
+  }
+  const t=new THREE.DataTexture(ink,width,height,THREE.RGBAFormat);
+  t.name='Shiosaki · apricot horizon / indigo ceiling';t.colorSpace=THREE.SRGBColorSpace;
+  t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;
+  return t;
+ }
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(180,48,24),material);mesh.name='Open harbour sky';mesh.renderOrder=-1000;mesh.frustumCulled=false;scene.add(mesh);
  const night=new THREE.Color(0x33465e),daylight=new THREE.Color(0xffffff),wet=new THREE.Color(0xa7b2bc);
  // The painting is already a daytime sky, so the clock's sky colour is applied relative
  // to its daytime blue: noon leaves the clouds white, dusk warms them, night darkens them.
  const noon=new THREE.Color(PALETTE.skyDay);
- return {mesh,update(camera,day,rain,inside,tint,overcast=false){mesh.visible=!inside;mesh.position.copy(camera.position);const map=rain||overcast?greyTexture:texture;if(material.map!==map){material.map=map;material.needsUpdate=true;}if(tint!=null){material.color.set(tint);material.color.r=Math.min(1.2,material.color.r/noon.r);material.color.g=Math.min(1.2,material.color.g/noon.g);material.color.b=Math.min(1.2,material.color.b/noon.b);}else{material.color.copy(night).lerp(daylight,day);if(rain)material.color.multiply(wet);}if(rain&&tint!=null)material.color.multiply(wet);}};
+ return {mesh,update(camera,day,rain,inside,tint,overcast=false,coastalDusk=0){
+  paintMix.value=inside||rain||overcast?0:Math.min(1,Math.max(0,coastalDusk));
+  if(paintMix.value>.001&&eveningMap.value===texture)eveningMap.value=coastalEvening();
+  mesh.visible=!inside;mesh.position.copy(camera.position);const map=rain||overcast?greyTexture:texture;if(material.map!==map){material.map=map;material.needsUpdate=true;}if(tint!=null){material.color.set(tint);material.color.r=Math.min(1.2,material.color.r/noon.r);material.color.g=Math.min(1.2,material.color.g/noon.g);material.color.b=Math.min(1.2,material.color.b/noon.b);}else{material.color.copy(night).lerp(daylight,day);if(rain)material.color.multiply(wet);}if(rain&&tint!=null)material.color.multiply(wet);}};
 }

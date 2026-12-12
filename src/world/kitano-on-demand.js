@@ -3,9 +3,9 @@ import {batchStaticProps} from '../render/static-props.js';
 
 /**
  * Kitano-jima on demand (the creator, 2026-10-13: "tropical island doesn't need to load until we are there we see it in
- * the distance but it's not the whole island"). createTown({kitano:'distant'}) builds the island's ground, its airport
- * buildings, the hamlet's sites and prompts, and a view of the rest as it is read from across the strait; the rest (the
- * island's plants, the airport district and the hamlet's houses) is queued with `later` and built by `prepare()` (a step
+ * the distance but it's not the whole island"). createTown({kitano:'distant'}) builds the island's ground, its ferry
+ * pier, the hamlet's sites and prompts, and a view of the rest as it is read from across the strait; the rest (the
+ * island's plants, the shore market and the hamlet's houses) is queued with `later` and built by `prepare()` (a step
  * at a time, while he is on his way) or `ensure()` (all at once, before he is put there). 'full', the default, builds
  * everything at once, as the tests, the tools and Studio expect.
  */

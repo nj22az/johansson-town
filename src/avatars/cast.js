@@ -75,7 +75,7 @@ export const CAST_RECIPES=castSet({
  // of the 120 raised bristles the ink line drew as a rash of dots round his mouth. His hair is the horseshoe round a bald
  // crown (build.js HORSESHOE), a shade darker than the beard it runs into at the sideburn.
  Johansson:R({name:'Johansson',
-  body:{height:.72,build:.58,silhouette:'masculine',frame:'sturdy',skin:'#f1cdb4'},head:{size:.3,scale:.84,shape:.5,form:'rugged',jaw:.5,cheeks:.5},
+  body:{height:.72,build:.58,silhouette:'masculine',frame:'sturdy',skin:'#f1cdb4'},head:{size:.3,scale:.73,shape:.5,form:'rugged',jaw:.5,cheeks:.5},
   hair:{style:'horseshoe',colour:'#8b8782'},
   eyes:{style:'heavy',colour:'#2b1f17',size:0,spacing:.5,height:.6,tilt:.45,shine:.2},
   brows:{style:'strong',colour:'#241c17',size:.78,height:.38,tilt:.4},

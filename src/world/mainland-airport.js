@@ -1,0 +1,165 @@
+import * as THREE from '../../vendor/three.module.js';
+import {buildPlane} from './airport-island.js';
+import {SHIOSAKI_AIRPORT as A,SHIOSAKI_AIRPORT_COAST as COAST,mainlandAirportPose,SHIOSAKI_AIRPORT_DEPARTURES} from './shiosaki-airport-plan.js';
+import {applyWorldUV} from '../render/world-uv.js';
+import {signRaster,signLine} from '../render/sign-layout.js';
+const EDGE={plaster:'#cdc9b7',concrete:'#a39d8b',dark:'#374b4b',enamel:'#4f7170',roof:'#75847b',
+ grass:'#89916d',asphalt:'#686b66',mark:'#c8caba',yellow:'#d7aa4f',glass:'#617978',clay:'#9f5d47',wood:'#83644a'};
+
+function surfaceTexture(kind){
+ const n=128,rgba=new Uint8Array(n*n*4);
+ const salt=(x,y)=>{let h=Math.imul(x+971*y+43,0x9e3779b1);h=Math.imul(h^h>>>15,0x85ebca6b);return ((h^h>>>13)>>>0)/4294967296;};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=x/n*2*Math.PI,v=y/n*2*Math.PI,i=(y*n+x)*4;
+  const wash=(Math.cos(u+v*2)+Math.sin(v+Math.cos(u*2)))*.5;
+  const detail=kind==='wood'?6*Math.sin(v*18+Math.sin(u*2)):kind==='roof'?3*Math.sin(u*16):0;
+  const wear=kind==='plaster'?-(.5+wash*.5)*11*(Math.cos(v)*.5+.5):wash*4;
+  const p=234+detail+wear+(salt(x,y)-.5)*(kind==='asphalt'?25:11);
+  rgba[i]=p;rgba[i+1]=p;rgba[i+2]=p-2;rgba[i+3]=255;
+ }
+ const t=new THREE.DataTexture(rgba,n,n);t.name='Shiosaki Airport '+kind+' finish';t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
+ return t;
+}
+
+export function buildMainlandAirport({parent,colliders,register,shadows=false,doc=globalThis.document}){
+ const g=new THREE.Group();g.name='Shiosaki Airport · mainland';parent.add(g);
+ const materials={};
+ for(const [k,c] of Object.entries(EDGE)){
+  const use=['concrete','grass','asphalt','plaster','wood','roof'].includes(k);
+  materials[k]=new THREE.MeshStandardMaterial({color:c,map:use?surfaceTexture(k):null,roughness:k==='glass'?.62:.93});
+  if(use)applyWorldUV(materials[k],{grass:4.4,plaster:3.1,wood:1.55,asphalt:2.7,roof:1.8,concrete:2.3}[k]);
+ }
+ const mesh=(name,geo,key,x,y,z,cast=false)=>{
+  const o=new THREE.Mesh(geo,materials[key]);o.name=name;o.position.set(x,y,z);o.receiveShadow=true;o.castShadow=shadows&&cast;g.add(o);return o;
+ };
+ const box=(n,x,y,z,w,h,d,m,cast=false)=>mesh(n,new THREE.BoxGeometry(w,h,d),m,x,y,z,cast);
+ const fixed=(n,x,y,z,w,h,d,m)=>{box(n,x,y,z,w,h,d,m,true);colliders.push({id:n,x,z,w,d,height:h,minY:y-h/2});};
+ const path=(n,x,z,w,d,m,y=.008)=>box(n,x,y,z,w,.03,d,m);
+
+ // The neck meets the existing headland at x=47; no floating airfield or hard
+ // invisible edge in the public route. Aircraft surfaces live past visible fences.
+ const shape=new THREE.Shape();COAST.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
+ const land=new THREE.ShapeGeometry(shape);land.rotateX(-Math.PI/2);
+ mesh('Mainland airfield peninsula',land,'grass',0,-.013,0);
+ const p=[],i=[];
+ COAST.forEach(([x,z],n)=>{p.push(x,-.014,z,x,-.89,z);const j=n*2,k=(j+2)%(COAST.length*2);i.push(j,k,k+1,j,k+1,j+1);});
+ const shore=new THREE.BufferGeometry();shore.setAttribute('position',new THREE.Float32BufferAttribute(p,3));shore.setIndex(i);shore.computeVertexNormals();
+ mesh('Shiosaki airfield seawall and rock edge',shore,'concrete',0,0,0);
+ path('Eastern access road from Shiosaki',60,A.accessZ,37.5,5.6,'asphalt',.018);
+ for(const z of [13.52,19.48])path('Access road kerb',59.9,z,36,.17,'concrete',.042);
+ path('Terminal public forecourt',99,21.2,54,17.4,'concrete',.016);
+ path('Service apron behind fence',104,37.4,55,14.4,'asphalt',.012);
+ const R=A.runway;
+ path('Airside runway', (R.from+R.to)/2,R.z,R.to-R.from,R.width,'asphalt',.015);
+ path('Apron taxiway throat',134,40.5,19,8.7,'asphalt',.017);
+ const guides=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.012,1),materials.mark,36);
+ guides.name='Runway threshold and centreline markings';const mark=new THREE.Object3D();
+ for(let j=0;j<36;j++){
+  const edge=j<12,side=j<6?1:-1,k=j%6;
+  mark.position.set(edge?(side>0?R.from+7:R.to-7):R.from+29+(j-12)*17,.035,edge?R.z+(k-2.5)*2.4:R.z);
+  mark.scale.set(edge?5.8:6.7,1,edge?.47:.19);mark.updateMatrix();guides.setMatrixAt(j,mark.matrix);
+ }
+ guides.computeBoundingSphere();g.add(guides);
+ // Clear, open passenger forecourt: walk under the canopy to check in, but
+ // the terminal's rear wall and continuous airside barrier stay secure.
+ const [x,z]=A.terminal;
+ fixed('Terminal rear service wall',x,1.7,z+5.25,28,3.4,.33,'plaster');
+ for(const s of [-1,1]){
+  fixed('Terminal end wall',x+s*14,1.65,z+2.2,.30,3.3,6.1,'plaster');
+  const u=x+s*10;
+  box('Recessed airside office window surround',u,1.86,z+5.037,4.23,1.43,.168,'dark');
+  box('Office window glazing',u,1.86,z+4.946,3.98,1.19,.027,'glass');
+  box('Office window drip edge',u,1.237,z+4.903,4.22,.086,.30,'concrete');
+  for(const d of [-2.025,-.67,.67,2.025])box('Office window steel mullion',u+d,1.86,z+4.914,.064,1.28,.074,'enamel');
+  box('Office window transom',u,2.09,z+4.907,4.07,.06,.073,'enamel');
+  box('Lower wall salt splash plinth',x+s*7.85,.237,z+5.062,11.9,.45,.10,'concrete');
+ }
+ box('Deep projecting terminal canopy',x,3.20,z+1.30,29.3,.24,10.05,'roof',true);
+ box('Terminal cap flashing',x,3.355,z+1.30,29.45,.065,10.17,'enamel');
+ for(const q of [-13,-7.2,7.2,13]){
+  fixed('Canopy column',x+q,1.57,z-2.28,.25,3.05,.24,'enamel');
+  box('Column anchor shoe',x+q,.17,z-2.28,.34,.27,.31,'concrete');
+ }
+ for(const q of [-10.2,-4.7,4.7,10.2]){
+  box('Canopy rafters',x+q,3.01,z+.72,.13,.16,8.6,'dark',true);
+  const lamp=box('Fixed passenger porch lamp',x+q,2.88,z+.44,.72,.078,.17,'mark');
+  lamp.material=new THREE.MeshStandardMaterial({color:'#ddd8c3',emissive:'#ffe4b2',emissiveIntensity:.42});
+ }
+ fixed('Check-in counter',x,.50,z+2.84,4.7,1.0,.83,'wood');
+ box('Laminate ledge and bag check',x,1.028,z+2.84,4.83,.083,.96,'concrete');
+ box('Sill under check-in sign',x,1.29,z+2.38,1.0,.41,.071,'enamel');
+ box('Central check-in shutter frame',x,1.92,z+4.989,6.52,1.94,.18,'dark');
+ box('Check-in rear acoustic panel',x,1.95,z+4.89,6.25,1.67,.06,'wood');
+ for(let i=0;i<24;i++)box('Ventilation grille slat',x,2.50-i*.015,z+4.847,6.09,.009,.038,'dark');
+ for(const q of [-3.165,3.165])box('Counter side jamb',x+q,1.90,z+4.824,.14,1.94,.23,'enamel');
+ for(let i=0;i<12;i++)box('Counter front replaceable boards',x+(i-5.5)*.371,.535,z+2.409,.35,.68,.038,'wood');
+ box('Counter base strip',x,.128,z+2.408,4.72,.10,.060,'dark');
+ box('Passenger bag scale platform',x+1.57,1.10,z+2.67,.80,.069,.51,'dark');
+ box('Scale metal edge',x+1.57,1.133,z+2.43,.80,.029,.035,'enamel');
+ const joints=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.003,1),materials.dark,29);
+ joints.name='Saw-cut concrete expansion joints';
+ for(let i=0;i<29;i++){
+  const along=i<19;
+  mark.position.set(along?72+i*3:99,.033,along?21.2:13.21+(i-19)*1.8);
+  mark.scale.set(along?.016:53.7,1,along?17.25:.013);mark.updateMatrix();joints.setMatrixAt(i,mark.matrix);
+ }
+ joints.computeBoundingSphere();g.add(joints);
+ for(const q of [-8.7,8.7]){
+  fixed('Terminal waiting bench',x+q,.238,z+3.72,2.35,.46,.53,'wood');
+  for(let i=0;i<4;i++)box('Backrest timber slat',x+q,.49+i*.106,z+3.99,2.37,.075,.075,'wood');
+  for(const side of [-.97,.97]){box('Bench foot',x+q+side,.23,z+3.66,.102,.40,.48,'enamel');
+   box('Bench bracket',x+q+side,.68,z+4.055,.084,.587,.07,'enamel');}
+ }
+ const walk=path('Tactile boarding information approach',x,21.77,.38,5.24,'yellow',.040);
+ walk.name='Public guide path terminates at check-in';
+ function sign(name,jp,en,[xx,yy,zz],w,h){
+  box(name+' panel back',xx,yy,zz,w+.08,h+.07,.085,'enamel');
+  if(!doc?.createElement)return;
+  const cv=doc.createElement('canvas'),s=signRaster(w,h),c=cv.getContext('2d');if(!c)return;
+  cv.width=s.width;cv.height=s.height;
+  c.fillStyle='#365c60';c.fillRect(0,0,cv.width,cv.height);c.textAlign='center';c.textBaseline='middle';
+  signLine(c,jp,cv.width/2,cv.height*.34,cv.width-20,cv.height*.36,'sans-serif','#fff0d6');
+  signLine(c,en,cv.width/2,cv.height*.71,cv.width-20,cv.height*.24,'sans-serif','#efe8d4');
+  const map=new THREE.CanvasTexture(cv);map.colorSpace=THREE.SRGBColorSpace;
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map}));
+  panel.name=name;panel.position.set(xx,yy,zz-.047);panel.rotation.y=Math.PI;g.add(panel);
+ }
+ sign('Shiosaki Airport fascia','潮崎空港','SHIOSAKI AIRPORT',[x,2.77,z-2.27],6.35,.61);
+ sign('Check-in lettering','搭乗受付','CHECK-IN · NAHA',[x,1.30,z+2.33],1.8,.33);
+ sign('Passenger timetable board','出発案内','NAHA · ASK AT THE DESK',[x-5.25,1.80,z+4.98],2.42,.64);
+ sign('Landside carriage instruction','お手荷物','ONE CABIN BAG',[x+5.16,1.79,z+4.98],1.96,.54);
+ const junction=new THREE.Object3D();junction.position.set(45.2,1.0,17.86);junction.userData.explicitReach=true;junction.userData.reach=2;
+ g.add(junction);register(junction,'Read airport walking directions',{id:'shiosaki-airport-directions',title:'Shiosaki Airport',text:'Follow this road east from the power station. The public forecourt and check-in desk are ahead. Airside access is closed to passengers on foot.'});
+ sign('Airport direction board','空港 →','AIRPORT →',[45.2,1.66,18.95],1.93,.44);
+ box('Airport direction sign pole',45.2,.80,18.95,.065,1.60,.07,'enamel');
+ colliders.push({id:'airport-direction-post',x:45.2,z:18.95,w:.09,d:.11,height:1.75,minY:0});
+ const counter=new THREE.Object3D();counter.position.set(...A.checkIn);
+ counter.userData.reach=1.7;counter.userData.explicitReach=true;g.add(counter);
+ register(counter,'Check in for the Naha flight',{id:'shiosaki-airport-check-in',title:'Shiosaki Airport',text:'Passenger service to Naha.'});
+ // Fences mark the passenger edge in both visuals and walking rules.
+ for(const [x,z,w,d] of [[98,12.02,56,.19],[125.98,20.78,.19,17.4],[70.02,12.65,.18,1.3],[70.02,24.68,.18,9.86]]){
+  fixed('Public forecourt masonry windbreak',x,.36,z,w,.72,d,'concrete');
+  box('Windbreak rounded coping',x,.748,z,w+.06,.05,d+.06,'plaster');
+ }
+ const rails=new THREE.InstancedMesh(new THREE.BoxGeometry(.043,1.43,.045),materials.enamel,114);rails.name='Vertical bars of the airside fence';
+ for(let j=0;j<114;j++){
+  mark.position.set(69.7+j*.50,.86,29.63);mark.scale.set(1,1,1);mark.updateMatrix();rails.setMatrixAt(j,mark.matrix);
+ }
+ rails.computeBoundingSphere();g.add(rails);
+ fixed('Airside concrete fence plinth',98.1,.10,29.63,57.1,.20,.14,'concrete');
+ fixed('Airside fence clearance',98.1,1.48,29.63,57.1,.12,.105,'enamel');
+ colliders.push({id:'airfield-public-barrier',x:98.1,z:29.63,w:57.1,d:.17,minY:0,height:1.6});
+ const plane=buildPlane();plane.name='Shiosaki scheduled commuter aircraft';plane.visible=false;plane.userData.dynamicProp=true;g.add(plane);
+ let times=SHIOSAKI_AIRPORT_DEPARTURES,seenDay=-1,key='',elapsed=-1;
+ function update(dt,minutes,{suppress=false}={}){
+  if(suppress){plane.visible=false;elapsed=-1;return;}
+  const day=Math.floor(minutes/1440),m=minutes-day*1440;
+  if(seenDay!==day){seenDay=day;key='';elapsed=-1;}
+  const when=times.find(d=>m>=d-.15&&m<d+.35);
+  if(when!==undefined&&key!==String(when)){key=String(when);elapsed=0;}
+  if(elapsed>=0&&elapsed<18){elapsed+=Math.min(.1,Math.max(0,dt));const p=mainlandAirportPose(elapsed/18);plane.visible=true;plane.position.set(p.x,p.y-.17,p.z);plane.rotation.y=p.yaw;}
+  else plane.visible=false;
+ }
+ return {group:g,update,setDepartures(t){times=t;},counter};
+}
