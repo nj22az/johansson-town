@@ -58,7 +58,7 @@ const fmt=n=>Math.max(0,Math.floor(Number(n)||0)).toLocaleString('en-GB');
  */
 /** Take a node out of the page (also where the DOM is a minimal stand-in without remove(), as in the node boot test). */
 const detach=n=>{if(!n)return;if(typeof n.remove==="function")n.remove();else n.parentNode?.removeChild?.(n);};
-export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptErrand=()=>{},onJournal=()=>{},
+export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptErrand=()=>{},onSetAsideErrand=()=>{},onJournal=()=>{},
  journalKey='KeyJ',currency={name:'Kukuru',glyph:'♥'},schedule=(fn,ms)=>setTimeout(fn,ms),cancel=id=>clearTimeout(id),
  reducedMotion}={}){
  const el=(tag,cls,attrs={})=>{const e=doc.createElement(tag);if(cls)e.className=cls;for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
@@ -295,11 +295,21 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
   }
  }
 
+ const errandDetails=new Map();
  function setErrands(list=[]){
   const items=Array.isArray(list)?list:[];
   const state=e=>e.state||(e.done?'done':e.accepted?'active':'available');
   const key=items.map(e=>`${e.id}:${state(e)}:${e.title}:${e.points}`).join(',');
-  if(key===errandKey)return;errandKey=key;
+  const describe=e=>[e.detail||(e.from&&e.to?`${e.from} to ${e.to}`:''),e.points?`${fmt(e.points)} ${currency.name}`:'',e.briskLabel||(e.brisk?'brisk bonus':'')].filter(Boolean).join(' · ');
+  // Keep the focused action mounted when only the stage or seconds change.
+  if(key===errandKey){
+   for(const e of items){
+    const d=errandDetails.get(e.id),text=describe(e);
+    if(d&&d.textContent!==text)d.textContent=text;
+   }
+   return;
+  }
+  errandKey=key;errandDetails.clear();
   pages.errands.textContent='';
   if(!items.length){const p=el('p','play-page-summary');p.textContent='No errands today. Check back tomorrow.';pages.errands.append(p);return;}
   const ul=el('ul','play-errands');
@@ -308,13 +318,17 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
    const li=el('li',`play-errand play-errand-${st}`);
    const txt=el('div','play-errand-text');
    const b=el('b');b.textContent=e.title||'';
-   const d=el('span');d.textContent=[e.detail||(e.from&&e.to?`${e.from} to ${e.to}`:''),e.points?`${fmt(e.points)} ${currency.name}`:'',e.brisk?'brisk bonus':''].filter(Boolean).join(' · ');
+   const d=el('span');d.textContent=describe(e);errandDetails.set(e.id,d);
    txt.append(b,d);li.append(txt);
    if(st==='available'){
     const btn=el('button','play-accept',{type:'button','aria-label':`Accept: ${e.title||'errand'}`});btn.textContent='Accept';
     btn.addEventListener('click',()=>onAcceptErrand(e.id));li.append(btn);
+   }else if(st==='active'){
+    const s=el('span','play-errand-state');s.textContent='On your way';
+    const btn=el('button','play-set-aside',{type:'button','aria-label':`Set aside: ${e.title||'errand'}`});btn.textContent='Set aside';
+    btn.addEventListener('click',()=>onSetAsideErrand(e.id));li.append(s,btn);
    }else{
-    const s=el('span','play-errand-state');s.textContent=st==='done'?'Delivered':'On your way';li.append(s);
+    const s=el('span','play-errand-state');s.textContent='Delivered';li.append(s);
    }
    ul.append(li);
   }

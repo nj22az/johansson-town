@@ -239,6 +239,13 @@ export function checkArrival(state,x,z,nowMs,radius=2.5){
  return {type:'delivered',errand:t,who:t.receiver,line:t.thanks,brisk,points};
 }
 
+/** Seconds of brisk bonus left while carrying (negative once it has run out), or null before pickup. */
+export function briskRemaining(state,nowMs){
+ const a=state?.active,t=a&&TEMPLATE_BY_ID.get(a.id);
+ if(!t||a.stage!=='carry'||!Number.isFinite(a.startedAt)||!Number.isFinite(nowMs))return null;
+ return t.briskSeconds-(nowMs-a.startedAt)/1000;
+}
+
 /** Set the errand aside, with no penalty; it stays on today's list to take again. */
 export function abandonErrand(state){
  if(!state?.active)return false;

@@ -178,9 +178,9 @@ test('formatDistance rounds so the chip does not flicker',()=>{
 });
 
 test('the play HUD builds, shows the objective and progress, queues rewards and opens the journal',()=>{
- const doc=fakeDocument(),clock=fakeClock(),accepted=[],journal=[];
+ const doc=fakeDocument(),clock=fakeClock(),accepted=[],journal=[],setAside=[];
  const hud=createPlayHud({doc,schedule:clock.schedule,cancel:clock.cancel,reducedMotion:false,
-  onAcceptErrand:id=>accepted.push(id),onJournal:o=>journal.push(o)});
+  onAcceptErrand:id=>accepted.push(id),onSetAsideErrand:id=>setAside.push(id),onJournal:o=>journal.push(o)});
  const host=doc.body.children[0];
  assert.equal(host.id,'playHud');
 
@@ -225,7 +225,17 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  ]);
  assert.equal(drawn,1,'only collected stamps are drawn, and a broken face is survived');
  assert.match(host.find(e=>e.id==='playPage-stamps').textContent,/2 of 3 stamps collected.*Harbour · 1\/2.*Kitahama · 1\/1/);
- hud.setErrands([{id:'e1',title:'Bento for the Harbour Office',from:'Sakura',to:'Harbour Office',points:20,brisk:true},{id:'e2',title:'Letters',state:'done'}]);
+ const errands=[{id:'e1',title:'Bento for the Harbour Office',from:'Sakura',to:'Harbour Office',points:20,brisk:true},
+  {id:'e3',title:'Soap for the onsen',detail:'Carrying to the onsen',points:15,brisk:true,briskLabel:'brisk bonus: 42s left',state:'active'},
+  {id:'e2',title:'Letters',state:'done'}];
+ hud.setErrands(errands);
+ assert.match(host.find(e=>e.id==='playPage-errands').textContent,/brisk bonus: 42s left/,'the active errand says how long the brisk bonus has');
+ const aside=host.find(e=>e.classList.contains('play-set-aside'));
+ assert.equal(aside.tagName,'BUTTON');assert.match(aside.getAttribute('aria-label'),/Set aside: Soap/);
+ hud.setErrands(errands.map(e=>e.id==='e3'?{...e,detail:'Carrying to the bathhouse',briskLabel:'brisk bonus: 41s left'}:e));
+ assert.match(host.find(e=>e.id==='playPage-errands').textContent,/Carrying to the bathhouse.*41s left/);
+ assert.equal(host.find(e=>e.classList.contains('play-set-aside')),aside);
+ aside.click();assert.deepEqual(setAside,['e3'],'an active errand can be set aside from the journal');
  hud.setAchievements(achievementList(p));
 
  doc.key('KeyJ');

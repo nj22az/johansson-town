@@ -1,5 +1,5 @@
 import {STAMPS,stampById,normalizeStampState,nearbyStamp,collectStamp,nearestUncollected,drawStampFace,buildStampMarkers} from './stamps.js';
-import {normalizeErrandState,offerErrands,acceptErrand,errandTarget,checkArrival,errandTemplate,errandPlace,errandDayKey,pointsFor} from './errands.js';
+import {normalizeErrandState,offerErrands,acceptErrand,abandonErrand,briskRemaining,errandTarget,checkArrival,errandTemplate,errandPlace,errandDayKey,pointsFor} from './errands.js';
 import {normalizeProgress,award,recordStat,visitDay,progressView,achievementList,dailyWelcome,deviceDayKey,UNLOCKS,CURRENCY} from './progress.js';
 import {createPlayHud} from './play-hud.js';
 import {createJuice} from './juice.js';
@@ -72,6 +72,7 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
  try{
   hud=createPlayHud({doc,root:doc?.body,journalKey,currency:CURRENCY,reducedMotion,
    onAcceptErrand:id=>accept(id),
+   onSetAsideErrand:setAside,
    onJournal:open=>{if(open)refreshJournal();juice?.sfx('tick');}});
  }catch(e){console.warn('Play HUD unavailable',e);hud=null;}
  try{juice=createJuice({THREE,scene,camera,audio,reducedMotion,enabled:audioEnabled});}catch(e){console.warn('Play feedback unavailable',e);juice=null;}
@@ -107,7 +108,14 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   const active=play.errands.active;
   if(active){
    const t=errandTemplate(active.id);
-   if(t)out.push({id:t.id,title:capital(t.item),detail:`${placeName(t.from)} to ${placeName(t.to)}`,points:pointsFor(t),brisk:true,state:'active'});
+   if(t){
+    const left=briskRemaining(play.errands,now());
+    const briskLabel=active.stage!=='carry'?'brisk bonus once collected'
+     :left==null?'brisk bonus'
+     :left>=0?`brisk bonus: ${Math.ceil(left)}s left`:'brisk bonus gone — it still counts';
+    const stage=active.stage==='carry'?`Carrying to ${t.receiver} at ${placeName(t.to)}`:`Collect from ${t.giver} at ${placeName(t.from)}`;
+    out.push({id:t.id,title:capital(t.item),detail:stage,points:pointsFor(t),brisk:true,briskLabel,state:'active'});
+   }
   }
   for(const t of offerErrands(play.errands,errandDayKey(),{isOpen:giverOpen,minutes:minutesNow}))
    out.push({id:t.id,title:capital(t.item),detail:`${t.giver} at ${placeName(t.from)}, for ${t.receiver} at ${placeName(t.to)}`,points:pointsFor(t),brisk:false,state:'available'});
@@ -127,6 +135,15 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   const t=r.errand;
   say(`Errand: collect ${t.item} from ${t.giver} at ${placeName(t.from)}.`,4);
   hud?.closeJournal();
+  dirty=true;save();
+  return true;
+ }
+
+ function setAside(id){
+  if(play.errands.active?.id!==id||!abandonErrand(play.errands))return false;
+  juice?.sfx('tick');
+  say('Errand set aside. No points lost.',4);
+  refreshJournal();
   dirty=true;save();
   return true;
  }
@@ -190,8 +207,13 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   else hud?.clearObjective();
  }
 
+ let shownSecond=null;
  function update(dt,{paused=false,x=0,z=0,yaw=0,inside=null,minutes=NaN}={}){
   minutesNow=minutes;
+  if(hud?.journalOpen&&play.errands.active?.stage==='carry'){
+   const seconds=Math.ceil(briskRemaining(play.errands,now()));
+   if(seconds!==shownSecond){shownSecond=seconds;hud.setErrands(errandCards());}
+  }
   if(!welcomed)welcome();
   const outdoors=!inside;
   if(markers?.group)markers.group.visible=outdoors;
@@ -208,7 +230,7 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   const s=nearbyStamp(play.stamps,x,z);
   if(s)pressStamp(s.id,x,z);
   const ev=checkArrival(play.errands,x,z,now());
-  if(ev)arrive(ev);
+  if(ev){arrive(ev);if(hud?.journalOpen)refreshJournal();}
   objective(x,z,yaw);
  }
 

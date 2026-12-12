@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {
  ERRAND_TEMPLATES,ERRAND_PLACES,ERRANDS_PER_DAY,WALK_SPEED,errandPlace,errandTemplate,errandDayKey,dailyErrandIds,
- normalizeErrandState,offerErrands,acceptErrand,errandTarget,checkArrival,abandonErrand,pointsFor,
+ normalizeErrandState,offerErrands,acceptErrand,errandTarget,checkArrival,abandonErrand,briskRemaining,pointsFor,
 } from '../src/play/errands.js';
 import {PLACES,CAST_NAMES} from '../src/people/cast.js';
 import {RETIRED} from '../src/people/roster.js';
@@ -163,6 +163,12 @@ test('only one errand at a time; setting one aside has no penalty',()=>{
  assert.equal(acceptErrand(normalizeErrandState({}),'no-such',0).reason,'unknown');
  const other=ERRAND_TEMPLATES.find(t=>!s.offered.includes(t.id));
  assert.ok(abandonErrand(s));assert.equal(s.active,null);assert.equal(abandonErrand(s),false);
+ // The brisk clock is readable while carrying, so the journal can say how long is left.
+ const t=ERRAND_TEMPLATES[0],s2={day:null,offered:[t.id],active:null,done:{},total:0};
+ acceptErrand(s2,t.id,1000);assert.equal(briskRemaining(s2,2000),null,'no brisk clock before pickup');
+ const from=errandPlace(t.from);checkArrival(s2,from.x,from.z,10000);
+ assert.ok(Math.abs(briskRemaining(s2,10000)-t.briskSeconds)<1e-9);
+ assert.ok(briskRemaining(s2,10000+(t.briskSeconds+5)*1000)<0,'and it runs negative once the bonus has gone');
  assert.equal(acceptErrand(s,other.id,0).reason,'not-offered');
  assert.equal(s.total,0);assert.deepEqual(s.done,{});
  assert.ok(offerErrands(s,DAY).some(t=>t.id===a.id),'it can be taken again');
