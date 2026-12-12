@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
-import {STATION_PLAN,STATION_DEPARTURES,mainlandTrainAt,buildMainlandStation} from '../src/world/mainland-station.js';
+import {STATION_PLAN,STATION_DEPARTURES,mainlandTrainAt,buildMainlandStation,stationSignRaster} from '../src/world/mainland-station.js';
 
 test('coastal service has a stable first and last departure, eased track movement and safe stationary door motion',()=>{
  assert.deepEqual([STATION_DEPARTURES[0],STATION_DEPARTURES.at(-1)],[440,1220]);
@@ -64,4 +64,11 @@ test('after saving, the same issued ticket and gate authorization survive a new 
  assert.equal(reloaded.interact('station-ticket',options).actions.length,0);
  assert.equal(saves,2);assert.equal(charges,1);
  reloaded.dispose();
+});
+
+test('the station name, wayfinding and departure panels keep square texels',()=>{
+ for(const [w,h] of [[4.54,.70],[2.46,.65],[1.11,.61],[3.64,.72]]){
+  const raster=stationSignRaster(w,h);
+  assert.ok(Math.abs(raster.width-raster.height*w/h)<=.5);
+ }
 });

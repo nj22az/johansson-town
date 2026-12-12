@@ -1,10 +1,4 @@
 {
-  "../../../../tmp/kitano-release/node_modules/meshoptimizer/meshopt_decoder.mjs": {
-    "file": "meshopt_decoder-BYaRp5mS.js",
-    "name": "meshopt_decoder",
-    "src": "../../../../tmp/kitano-release/node_modules/meshoptimizer/meshopt_decoder.mjs",
-    "isDynamicEntry": true
-  },
   "_actors-BSmtZthY.js": {
     "file": "actors-BSmtZthY.js",
     "name": "actors",
@@ -59,8 +53,8 @@
       "_resident-personalities-DmCb0na6.js"
     ]
   },
-  "_game-Dd5aS28r.js": {
-    "file": "game-Dd5aS28r.js",
+  "_game-hzH55IZ8.js": {
+    "file": "game-hzH55IZ8.js",
     "name": "game",
     "isDynamicEntry": true,
     "imports": [
@@ -109,7 +103,7 @@
     ],
     "dynamicImports": [
       "_compact-shops-BUfSTjBt.js",
-      "../../../../tmp/kitano-release/node_modules/meshoptimizer/meshopt_decoder.mjs"
+      "node_modules/meshoptimizer/meshopt_decoder.mjs"
     ]
   },
   "_hat-models-of7Cf2BH.js": {
@@ -196,6 +190,12 @@
     "file": "thuan-voice-Dz-XGNqd.js",
     "name": "thuan-voice"
   },
+  "node_modules/meshoptimizer/meshopt_decoder.mjs": {
+    "file": "meshopt_decoder-BYaRp5mS.js",
+    "name": "meshopt_decoder",
+    "src": "node_modules/meshoptimizer/meshopt_decoder.mjs",
+    "isDynamicEntry": true
+  },
   "src/audio/town-audio.js?snappy=1": {
     "file": "audio-5QZROBqH.js",
     "name": "audio",
@@ -222,7 +222,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-BIkQSS6h.js",
+    "file": "boot-Up_5UzQC.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -233,7 +233,7 @@
     "dynamicImports": [
       "_pixar-C3wdXuX6.js",
       "touch-ui.js?ui=controls-3",
-      "_game-Dd5aS28r.js",
+      "_game-hzH55IZ8.js",
       "webmcp.js",
       "webmcp-characters.js"
     ]
@@ -348,14 +348,14 @@
     ]
   },
   "src/world/mainland.js": {
-    "file": "mainland-BO07yfBn.js",
+    "file": "mainland-Be15G9eK.js",
     "name": "mainland",
     "src": "src/world/mainland.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-BUfSTjBt.js",
       "_staff-bench-C2DA_h9w.js",
-      "_game-Dd5aS28r.js",
+      "_game-hzH55IZ8.js",
       "_halloween-BVY3vLSK.js",
       "_fish-rAsI7m74.js",
       "_resident-personalities-DmCb0na6.js",

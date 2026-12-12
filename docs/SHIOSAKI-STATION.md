@@ -13,3 +13,7 @@ A fictional coastal terminus: local tile, cream plaster, teal woodwork, a workin
 ## QA
 
 Run `node --test tests/mainland-station.test.mjs`: walking clearance to the breezeway and waiting room, guarded platform, deliberate spend and gate operation, ticket through reload, and train schedule/easing. Standalone software Chromium captured public forecourt, platform and waiting room without JS or shader errors. Full game, iOS/Safari and live site checks are separate.
+
+## Modern coastal architecture revision
+
+The 1990s coastal station now has an aluminium standing-seam entrance vault, lower shelter wings, recessed glazing, pale limestone plinths, a drained paved apron and tactile guidance through the ticket gates to Platform 1. The clock marks the entrance; bronze and indigo-era signs identify the name, tickets and platform. Sign rasters follow each physical panel's aspect ratio and scale text uniformly. Existing waiting room, commuter routes, fare, gate and coastal coach remain in place. No new residents or railway destination were introduced.
