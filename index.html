@@ -11,7 +11,6 @@
 <meta name="apple-mobile-web-app-title" content="Johansson World">
 <meta name="description" content="A small harbour town with a 1990s way of life and your device’s calendar. Walk its streets, meet the residents, browse the shops and settle into daily life.">
 <style>:root,html,body{margin:0;background:#f7f8f9!important}</style>
-<script>/* The title's backdrop while the town is built: its own view by day or by night, by the hour here (title-screen.css). */{const h=new Date().getHours();document.documentElement.dataset.titleLight=h>=6&&h<19?'day':'night';}</script>
 <link rel="icon" type="image/png" href="./assets/icons/town-192.png">
 <link rel="apple-touch-icon" href="./assets/icons/town-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -24,7 +23,7 @@
      linked here before, also took every plain vowel. -->
 <link rel="stylesheet" href="./base.css?h=71f517c5">
 <link rel="stylesheet" href="./context-controls.css?h=f898462d">
-<title>Johansson World</title>
+<title>Harbour Island (Minato Island) · Johansson World</title>
 <link rel="stylesheet" href="./landing.css?h=2fccf85a">
 <link rel="stylesheet" href="./dual-controls.css?h=396f3a7b">
 <link rel="stylesheet" href="./tomodachi-ui.css?h=e851b42d">
@@ -34,7 +33,7 @@
 <link rel="stylesheet" href="./line-ui.css?h=0d0e4612">
 <link rel="stylesheet" href="./quiet-hud.css?h=5576c077">
 <link rel="stylesheet" href="./play-hud.css?h=b0167c4f">
-<link rel="stylesheet" href="./title-screen.css?h=ceb6eab4">
+<link rel="stylesheet" href="./title-screen.css?h=9d6d3c34">
 <link rel="stylesheet" href="./town-directory.css?h=5fef277a">
 <link rel="stylesheet" href="./ferry-operations.css?h=1625ed17">
 <link rel="stylesheet" href="./town-book.css?h=61d9ed28">
@@ -45,10 +44,10 @@
 <link rel="modulepreload" data-town-runtime href="./runtime/resident-personalities-DzwE-Igc.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/fish-BH_ALBYb.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-BNKYri5B.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-AIr-Jq9k.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-B8lmxPhR.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/game-B7V_XmLq.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/game-CKXSnthG.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/halloween-B4usdG4H.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/actors-B98AB8FA.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/animate-CZeneknr.js">
@@ -69,17 +68,33 @@
 <section id="start">
   <div id="splash" class="splash done" aria-hidden="true"></div>
   <section id="title" class="title-screen" data-weather="sunny" aria-labelledby="titleLogo">
-    <div class="title-backdrop" aria-hidden="true"></div>
+
     <details class="title-settings"><summary aria-label="Island settings">Settings</summary><div class="title-utilities">
     <button id="titleWeather" class="title-weather" type="button" aria-label="Weather: sunny. Tap to change" title="Change the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g data-icon="sunny"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><g data-icon="cloudy"><path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.8 11 3.5 3.5 0 0 0 7 18z"/></g><g data-icon="rain"><path d="M7 14h10a3.6 3.6 0 0 0 .4-7.2A5 5 0 0 0 6.8 8 3 3 0 0 0 7 14z"/><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/></g></svg></button>
     <button id="titleDice" class="title-weather title-dice" type="button" aria-label="Random weather" title="Random weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></button>
     <button id="installTown" type="button" hidden>Install app</button>
     </div></details>
     <div class="title-center">
-      <h1 id="titleLogo" class="title-logo"><span class="logo-main">JOHANSSON</span><span class="logo-town">WORLD</span></h1>
-      <p class="title-tag">A little island life · the 1990s</p>
-      <p class="title-wip" aria-label="Work in progress">WORK IN PROGRESS</p>
-      <div class="title-world-space" aria-hidden="true"></div>
+      <header id="titleLogo" class="title-logo">
+        <svg class="harbour-mark" viewBox="0 0 124 48" aria-hidden="true">
+          <circle cx="62" cy="21" r="18" fill="#df6547"/>
+          <path fill="var(--paper)" d="M0 29H124V48H0Z"/>
+          <g stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M30 14q5-1 8 4 2-6 7-7m34-1q6-1 9 4 2-6 8-7"/>
+            <path stroke="var(--title-green)" d="M5 32q9-6 19 0t19 0 19 0 19 0 19 0 19 0M24 41q9 6 19 0t19 0 19 0 19 0"/>
+          </g>
+        </svg>
+        <h1>Harbour Island <span>(Minato Island)</span></h1>
+        <p class="world-subtitle"><span class="logo-main">JOHANSSON</span> <span class="logo-town">WORLD</span></p>
+      </header>
+      <figure class="title-view" aria-label="Island postcards">
+        <div class="title-backdrop"></div>
+        <figcaption class="postcard-nav">
+          <button type="button" id="previousView" aria-label="Previous island view">‹</button>
+          <div aria-live="polite" aria-atomic="true"><small id="viewPlace">Minato</small><strong id="viewCaption">Island postcards</strong></div>
+          <button type="button" id="nextView" aria-label="Next island view">›</button>
+        </figcaption>
+      </figure>
       <div class="title-menu">
         <p id="titleSave" class="title-player" aria-live="polite"><b id="titlePlayerName">Visitor</b><span id="titlePlayerSummary">Your island story awaits</span></p>
         <button id="enter" type="button" data-mode="explore" class="loading" disabled><i class="enter-fill" data-load-fill aria-hidden="true"></i><b>Start Exploring</b><span id="titleActionHint">Welcome to the island</span><span class="enter-loading"><strong>Loading the island</strong><span><i data-load-percent>0%</i> · <i data-load-label>Preparing controls</i></span></span></button>
@@ -105,9 +120,58 @@
           <div class="title-bar" id="bootProgress" role="progressbar" aria-label="Loading the island" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-load-fill></span></div>
         </div>
       </div>
+      <footer class="title-foot"><a id="openStudio" href="/avatar-creator/" class="title-studio">Johansson Studio <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><span class="title-wip">Work in progress</span><span>© Johansson Co.</span></footer>
     </div>
-    <footer class="title-foot"><a id="openStudio" href="/avatar-creator/" class="title-studio">Johansson Studio <span aria-hidden="true">↗</span></a><span>© 1997 JOHANSSON CO.</span></footer>
   </section>
+  <script>
+  // Start one local image before the game modules arrive. Never change a
+  // photograph under the player or write a visit into their save.
+  (()=>{
+    const title=document.getElementById('title'),frame=title.querySelector('.title-backdrop');
+    const cards=[
+      ['thuan','Kitahama','A smile from Thuan'],
+      ['thao','Minato Harbour','Dango with Thao'],
+      ['books','J-Books','Under the reading lamp'],
+      ['shore','Minato','Sunset on the seawall'],
+      ['mart','J-Mart','Christina at the till'],
+      ['shirts','Harbour Threads','Lagoon or shell pink?'],
+      ['sakura','Sakura Shōten','Lanterns in the window'],
+      [null,'Minato · Live','Over the rooftops']
+    ];
+    function openingPhoto(now){
+      const h=now.getHours(),day=now.getDay();
+      if(h<6||h>=21)return 'books';
+      if(h>=18)return day===0?'shore':'mart';
+      if(h>=16)return 'shore';
+      if(h<11)return 'thuan';
+      if(h<14||day===6)return 'thao';
+      return 'sakura';
+    }
+    let index=cards.findIndex(([asset])=>asset===openingPhoto(new Date()));
+    let request=0;
+    function show(i){
+      const token=++request;
+      index=(i+cards.length)%cards.length;
+      const [asset,place,caption]=cards[index];
+      function commit(img){
+        if(token!==request)return;
+        frame.replaceChildren(...(img?[img]:[]));
+        title.dataset.view=img?'photo':'live';
+        document.getElementById('viewPlace').textContent=place;
+        document.getElementById('viewCaption').textContent=caption;
+      }
+      if(!asset){commit();return;}
+      const image=new Image();
+      image.alt='';image.onload=()=>commit(image);
+      image.onerror=()=>{if(token===request)show(cards.length-1);};
+      image.src='./assets/images/title/'+asset+'.webp';
+    }
+    document.getElementById('previousView').onclick=()=>show(index-1);
+    document.getElementById('nextView').onclick=()=>show(index+1);
+    for(const id of ['titleWeather','titleDice'])document.getElementById(id).addEventListener('click',()=>show(cards.length-1));
+    show(index);
+  })();
+  </script>
   <div class="board-wrap">
     <article id="board" class="board-frame">
       <div class="crop-marks" aria-hidden="true"></div>
@@ -494,6 +558,9 @@
     if (!titleActive()) return;
     const list = titleItems();
     const index = list.indexOf(document.activeElement);
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();document.getElementById(event.key==='ArrowLeft'?'previousView':'nextView').click();return;
+    }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
@@ -519,6 +586,8 @@
       const list = titleItems();
       const current = Math.max(0, list.indexOf(document.activeElement));
       if (edge(12) || edge(13)) list[(current + 1) % list.length].focus();
+      if(edge(14)) document.getElementById('previousView').click();
+      if(edge(15)) document.getElementById('nextView').click();
       if (edge(9)) enter.click();
       else if (edge(0)) list[current].click();
     }
@@ -637,7 +706,7 @@ import {unlockTownAudio} from './runtime/audio-DXW4XcoO.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-BNKYri5B.js'); } catch (error) {
+    try { await import('./runtime/boot-AIr-Jq9k.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;

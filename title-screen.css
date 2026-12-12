@@ -1,4 +1,4 @@
-/* The live canvas is the title's scenery. Only the controls have surfaces. */
+/* The game canvas sits behind the title for the live Minato view. */
 #start{--title-green:#16815e;--title-text:#263d39;--title-surface:#f5f5ec;background:transparent;color:var(--title-text)}
 #start:not(.guide-open){overflow-y:auto;overflow-x:hidden}
 #start .title-screen,#start .title-screen[data-weather]{position:relative;display:flex;flex-direction:column;min-height:100svh;min-height:100dvh;height:auto;background:transparent;color:var(--title-text);isolation:isolate}
@@ -10,11 +10,6 @@
 #start :is(.logo-main,.logo-town){display:flex;justify-content:center}
 #start .logo-main{margin:0;font:800 clamp(28px,6.9vw,52px)/1.12 var(--line-font);letter-spacing:.035em;color:var(--title-text)}
 #start .logo-town{position:relative;margin:0;padding:0;font:800 clamp(24px,5.6vw,40px)/1.1 var(--line-font);letter-spacing:.18em;text-indent:.18em;color:var(--title-green);background:none;border:0;border-radius:0;box-shadow:none}
-#start .title-tag{margin:12px 0 0;font:400 14px/1.5 var(--line-font);color:var(--title-text);animation:none}
-/* The scenery's window between the title and the menu: 230 where the screen has the room, less on a phone's browser
-   (an iPhone's Safari leaves 664 or 629 of height), so the whole title fits and the footer is not cut at the fold.
-   466 is everything else on the screen, measured (9 November 2026: the copyright pill sat half under the fold). */
-#start .title-world-space{flex:1;min-height:230px;min-height:clamp(120px,calc(100dvh - 466px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px);width:100%;pointer-events:none}
 #start .title-menu{display:flex;flex-direction:column;gap:12px;width:min(352px,100%);padding:16px;margin:0;border:1px solid #f5f5ec70;border-radius:18px;background:#f5f5eceb;box-shadow:0 4px 20px #263d3912;box-sizing:border-box}
 #start .title-player{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;width:100%;font:400 12px/1.4 var(--line-font);color:var(--title-text)}
 #start .title-player b{font-size:15px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -41,8 +36,6 @@
 #start .title-loading{width:min(352px,100%);margin:0;padding:16px;box-sizing:border-box;border-radius:18px;background:var(--title-surface)}
 #start .title-screen :is(button,a,summary):focus-visible{outline:3px solid var(--title-green);outline-offset:3px}
 #start.guide-open{background:var(--title-surface)}
-@media(min-width:768px){#start .title-center{padding-top:calc(env(safe-area-inset-top) + 48px)}#start .title-world-space{min-height:270px}#start .title-foot{flex-direction:row;gap:24px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}}
-@media(max-height:600px){#start .title-world-space{min-height:100px}#start .title-center{padding-top:calc(env(safe-area-inset-top) + 60px)}#start .logo-main{font-size:28px}#start .logo-town{font-size:24px}#start .title-tag{display:block;margin-top:8px}}
 
 #start .title-utilities #enterBuild{min-height:44px;font-size:13px;border-radius:12px;background:transparent;color:var(--title-text)}
 #start .title-slots{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#263d3960}
@@ -50,17 +43,91 @@
 #start .title-slots-card :is(button,input){border-radius:12px;color:var(--title-text)}
 #start .title-new button{background:var(--title-green);border-color:var(--title-green);color:white}
 
-/* The canonical current-game Sakura capture also used on the World page. Keep it local to the game so the
-   offline package has the same title. The content hash changes its URL when the capture changes. Day/night
-   shading and cover cropping share this one verified view; the current live world replaces it when ready. */
-#start .title-backdrop{position:absolute;inset:0;z-index:-2;background:#cfd9d2 url(assets/images/title/sakura-current-119667983af8.webp) center/cover no-repeat;transition:opacity 1.2s ease;pointer-events:none}
-:root[data-title-light=night] #start .title-backdrop{background-color:#1d2a36;background-image:linear-gradient(#13243b88,#101e3066),url(assets/images/title/sakura-current-119667983af8.webp)}
-@media (orientation:portrait){#start .title-backdrop{background-position:50% center}}
-#start .title-screen[data-scene=ready] .title-backdrop{opacity:0}
-/* The footer and the work-in-progress stamp sit on the scenery at every hour: a light backing keeps them readable at night. */
-#start .title-foot>:is(span,a){padding:2px 10px;border-radius:999px;background:#f5f5ecd9}
-#start .title-wip{background:#f5f5ecd9}
+/* A paper margin for the menu, a full-height photograph for the island.
+   On a phone the photograph sits between the wordmark and the controls. */
+#start .title-screen{--rail:clamp(345px,36vw,510px);--paper:#fff8e7}
+#start .title-screen::before{display:none}
+#start .title-view button{touch-action:manipulation}
+#start .title-screen:not([data-scene=ready])[data-view=live] .title-backdrop{background:url(assets/images/title/sakura-current-119667983af8.webp) center/cover}
+#start .title-center .title-player{font-size:13px}
+#start .title-center .title-secondary{gap:9px}
+#start .title-center .title-player b{font-weight:800}
+#start .title-center{
+ position:static;align-self:start;justify-content:center;flex:1;
+ padding:calc(24px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+ width:var(--rail);background:var(--paper);box-shadow:4px 0 16px #3820181a;
+}
+#start .title-view{position:absolute;inset:0 0 0 var(--rail);margin:0;display:flex;justify-content:center;align-items:end;isolation:isolate}
+#start .title-backdrop{position:absolute;inset:0;z-index:-1;background:#cbd9ce;overflow:hidden}
+#start .title-backdrop img{display:block;width:100%;height:100%;object-fit:cover}
+#start [data-view=live][data-scene=ready] .title-backdrop{background:transparent}
+#start .title-view::after{content:'';position:absolute;inset:60% 0 0;z-index:-1;background:linear-gradient(transparent,#172e3670);pointer-events:none}
+#start .title-menu{animation:none;background:transparent;border:0;box-shadow:none;padding:0;gap:14px}
+#start #title .title-secondary :is(button,.title-guide){background:#fffdf7}
+#start .title-foot{flex-direction:row;flex-wrap:wrap;gap:2px 12px;padding:20px 0 0}
+#start #openStudio.title-studio{width:100%;background:none}
+#start .title-wip{animation:none;transform:none;color:inherit;opacity:1;font:inherit;border:0;letter-spacing:normal;margin:0;padding:0}
+#start .postcard-nav{
+ display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;text-align:center;
+ width:min(340px,95%);color:var(--title-text);background:#fff8e7f7;border-radius:16px;
+ margin:0 env(safe-area-inset-right) max(24px,env(safe-area-inset-bottom)) 0;
+ box-shadow:0 4px 16px #18292424;
+}
+#start .postcard-nav small,#start .postcard-nav strong{display:block}
+#start .postcard-nav small{color:#9e4133;font:800 11px/1.35 var(--line-font);letter-spacing:.15em;text-transform:uppercase}
+#start .postcard-nav strong{font:700 16px/1.35 var(--line-font)}
+#start #title .postcard-nav button{padding:0;width:48px;height:60px;background:none;color:var(--title-green);font:400 36px/1 sans-serif;box-shadow:none;border:0;border-radius:14px}
+#start #title .postcard-nav button:hover{background:#176c4910}
+#start.booting .postcard-nav{display:none}
+/* The island is the title. The World wordmark acts as a small signature. */
+#start .title-logo{text-align:center;margin:0 0 clamp(24px,6vh,70px)}
+#start .harbour-mark{width:108px;margin:0 auto 8px}
+#start .title-logo h1{margin:0;color:var(--title-text);font:800 clamp(34px,4.35vw,56px)/1.12 Georgia,serif;letter-spacing:-.04em}
+#start .title-logo h1 span{display:block;font:400 .43em/1.35 Georgia,serif;letter-spacing:.025em;margin-top:3px}
+#start .world-subtitle{display:flex;align-items:center;gap:6px;margin:14px 0 0}
+#start .world-subtitle :is(.logo-main,.logo-town){font-size:13px;letter-spacing:.14em;text-indent:0}
+#start .world-subtitle::before,#start .world-subtitle::after{content:"";height:1px;width:24px;background:#d39a67}
+@media(max-height:560px) and (orientation:landscape){
+ #start .title-screen{--rail:clamp(280px,41vw,348px)}
+ #start .title-center{padding-block:8px}
+ #start .title-logo{margin-bottom:13px}
+ #start .harbour-mark{display:none}
+ #start .title-logo h1{font-size:31px}
+ #start .world-subtitle{margin-top:4px}
+ #start .title-menu{gap:7px}
+ #start .title-menu #enter{min-height:54px;padding:4px}
+ #start .title-foot{padding:0;gap:0 12px}
+ #start .postcard-nav{margin-bottom:12px}
+}
+@media(orientation:portrait),(max-width:760px) and (min-height:561px){
+ #start .title-center{width:100%;padding:calc(15px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom)}
+ #start .title-logo{margin-bottom:14px}
+ #start .harbour-mark{width:78px;margin-bottom:0}
+ #start .title-logo h1{font-size:clamp(31px,9vw,54px)}
+ #start .world-subtitle{margin-top:6px}
+ #start .title-view{position:relative;inset:auto;width:100%;flex:1;min-height:150px;overflow:hidden}
+ #start .title-backdrop img{position:absolute}
+ #start .title-view:has(img[src$="/shirts.webp"]) .title-backdrop img{object-fit:contain;background:#e8d7b6}
+ #start .title-menu,#start .title-loading{width:min(390px,92%);margin:16px 0 0;gap:9px}
+ #start .title-foot{padding:0 0 6px;gap:0 9px}
+ #start #openStudio.title-studio{width:auto;padding:0}
+ #start .postcard-nav{width:min(326px,94%);margin:0 0 12px}
+ #start .postcard-nav strong{font-size:14px}
+ #start #title .postcard-nav button{height:52px}
+ #start .title-settings{top:calc(6px + env(safe-area-inset-top));right:8px}
+ #start .title-settings summary{background:transparent;border:none;font-size:0;padding:0;width:44px}
+ #start .title-settings summary::before{content:'⚙︎';font:24px/1 sans-serif}
+ #start .title-screen[data-view=live] .title-center{background:transparent}
+ #start .title-screen[data-view=live] .title-menu{background:var(--paper);box-shadow:0 0 0 12px var(--paper)}
+ #start .title-screen[data-view=live]::before{display:block;background:linear-gradient(var(--paper) 10%,transparent 35%,transparent 52%,var(--paper) 74%)}
+}
 
+@media(max-height:660px) and (orientation:portrait){
+ #start .harbour-mark{display:none}
+}
+@media(max-width:700px) and (orientation:landscape),(max-width:375px){
+ #start .world-subtitle :is(.logo-main,.logo-town){font-size:11px}
+}
 /* Loading (index.html, loading-progress.js): until the island is ready the START button is the bar, with its number
    and one readable line; it becomes START when the island has been drawn. After START, until the first playable
    frame, the loading card shows the same bar large. The fill is a transform animation (index.html), so it keeps

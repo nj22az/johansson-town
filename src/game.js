@@ -2995,6 +2995,8 @@ desktopFrameStats();if(document.documentElement.dataset.desktopMenu==='open'){cl
 function renderTitle(dt){
  if(document.hidden||document.documentElement.dataset.desktopMenu==='open')return;
  titleFrame+=dt;if(titleFrame<1/24)return;const titleDt=titleFrame;titleFrame=0;
+ // One live frame still gates Start. Don't keep rendering behind a postcard.
+ if(titleReported&&$('#title')?.dataset.view==='photo')return;
  if(!titleReduced.matches)titleElapsed+=titleDt;
  const shop=SITES.find(s=>s.id==='market');
  const x=shop?.door?.[0]??-5.5,z=shop?.door?.[2]??-26.8;

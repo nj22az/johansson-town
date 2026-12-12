@@ -189,7 +189,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-BNKYri5B.js",
+    "file": "boot-AIr-Jq9k.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -224,7 +224,7 @@
     ]
   },
   "src/game.js?snappy=1": {
-    "file": "game-B7V_XmLq.js",
+    "file": "game-CKXSnthG.js",
     "name": "game",
     "src": "src/game.js?snappy=1",
     "isDynamicEntry": true,
