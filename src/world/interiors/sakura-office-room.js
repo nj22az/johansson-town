@@ -1,3 +1,4 @@
+import {fitStaffStore} from './sakura-stores.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
@@ -156,13 +157,7 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  wallX(A.door.at,A.minZ+T/2,front,[{...A.door,head:2.1},{from:K.minZ,to:K.maxZ,head:K.head}],PLASTER,'Store wall');
  wallX(B.door.at,back,front,[{...B.door,head:2.1},D.office,D.restRoom],PLASTER,'Office wall');
  wallZ(A.minZ,-hw,A.door.at+T/2,PLASTER,'Store wall');wallZ(R.minZ,R.minX,R.maxX,PLASTER,'Rest room wall');wallZ(OF.minZ,OF.minX,hw,PLASTER,'Office back wall');
- // Closed store doors (hinged 0.90 × 2.10 m), each with its plate and a look inside.
- for(const s of U.stores){
-  const z=(s.door.from+s.door.to)/2,face=s.door.at>0?-1:1,x=s.door.at+face*.06;
-  box([.045,2.08,s.door.to-s.door.from-.02],[s.door.at,1.04,z],0xb49c78,'Store door leaf',true);
-  box([.04,.035,.12],[x,1.0,s.door.to-.12],0xc9c9c0,'Store door handle');
-  sign(s.sign,[x,2.25,z],face>0?Math.PI/2:-Math.PI/2);
- }
+ for(const store of U.stores)fitStaffStore(store,{box,cyl,mat,collider,sign});
  anchor([A.door.at+.3,1.1,(A.door.from+A.door.to)/2],'Look in the decorations store',()=>action('read','Sakura decorations store','The festival lanterns, the New Year pine frames, vases, ribbon and wrapping for the bouquets sold at the door, and the shop’s spare shelf parts. Sakura has supplied the town’s flowers and decorations since Mrs Kinjō retired.'));
  anchor([B.door.at-.3,1.1,(B.door.from+B.door.to)/2],'Look in the archive',()=>action('read','Sakura archive','Seven years of account books and supplier slips, which the shop must keep, and paper supplies by the case: till rolls, carrier bags, price labels.'));
 
@@ -190,8 +185,27 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
   box([w-.1,.25,.02],[x+.05,h-.2,z-l/2+.05],0x8e9a95,'Office desk modesty panel');
   collider(x,z,w,l,h);}
  {const c=item('chair'),[x,,z]=c.at;
-  box([.46,.07,.46],[x,FURNITURE_HEIGHTS.seat-.035,z],0x3f4d47,'Desk chair seat');box([.06,.48,.42],[x-.22,FURNITURE_HEIGHTS.seat+.28,z],0x3f4d47,'Desk chair back');
-  cyl(.03,FURNITURE_HEIGHTS.seat-.1,[x,(FURNITURE_HEIGHTS.seat-.1)/2+.06,z],0x6f7773,'Desk chair column',8);cyl(.26,.05,[x,.035,z],0x2f3532,'Desk chair base',5);}
+  // Teal vinyl on a five-spoke caster base. The back is carried on
+  // a steel bracket under the seat, with the sitting plane unchanged.
+  const h=FURNITURE_HEIGHTS.seat;
+  const pad=(at,r,name)=>{
+   const g=new THREE.SphereGeometry(1,20,10),p=g.attributes.position;
+   const f=v=>Math.sign(v)*Math.abs(v)**.43;
+   for(let i=0;i<p.count;i++)p.setXYZ(i,r[0]*f(p.getX(i)),r[1]*f(p.getY(i)),r[2]*f(p.getZ(i)));
+   g.computeVertexNormals();
+   const m=new THREE.Mesh(g,mat(0x356361));m.name=name;m.position.set(...at);room.add(m);
+  };
+  pad([x,h-.04,z],[.227,.04,.226],'Desk chair seat');
+  pad([x-.212,h+.296,z],[.043,.164,.215],'Desk chair back');
+  box([.246,.026,.057],[x-.125,h-.086,z],STEEL,'Chair bracket');
+  box([.024,.36,.055],[x-.237,h+.094,z],STEEL,'Back support');
+  cyl(.032,h-.162,[x,(h-.162)/2+.076,z],STEEL,'Desk chair column',12);
+  cyl(.062,.076,[x,.095,z],0x384343,'Desk chair base',12);
+  for(let i=0;i<5;i++){
+   const a=2*i*Math.PI/5,dx=Math.sin(a),dz=Math.cos(a);
+   box([.034,.029,.21],[x+.148*dx,.083,z+.148*dz],STEEL,'Chair spoke').rotation.y=a;
+   oval([x+.235*dx,.037,z+.235*dz],[.034,.037,.034],0x29302f,'Chair caster');
+  }}
  const chair=anchor([item('chair').at[0],1,item('chair').at[2]],'Sit at the harbour desk',()=>action('seat','Sakura office','The ferry berth lies beyond the harbour window: the deliveries come off there, and the 22:00 boat home leaves from it.'));
  chair.userData.seat={position:[...item('chair').at],stand:[...SAKURA_OFFICE.deskStand],surfaceY:FURNITURE_HEIGHTS.seat,eyeY:1.12,yaw:-Math.PI/2,pitch:0,front:.23};
  {const l=item('ledger');box(l.size,[l.at[0],l.at[1]+.015,l.at[2]],0xd7ceb4,'Till ledger');box([.01,.032,.3],[l.at[0],l.at[1]+.016,l.at[2]],0x7a5c3e,'Till ledger spine');
@@ -215,7 +229,18 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  }
  {const k=item('kitchenette'),[x,,z]=k.at,[w,h,d]=k.size;
   box([w,h-.04,d],[x,(h-.04)/2,z],0xd3c8ae,'Kitchenette cupboards',true);box([w+.04,.04,d+.03],[x,h-.02,z+.01],0xb2bab5,'Kitchenette worktop');
-  box([.5,.02,.38],[x-.45,h+.005,z+.02],0x737f7c,'Kitchenette sink');box([.04,.25,.04],[x-.45,h+.12,z-.22],0xb4beb8,'Kitchenette tap');
+  box([.5,.02,.38],[x-.45,h+.005,z+.02],0x737f7c,'Kitchenette sink');
+  const tap=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+   [0,0],[.17,0],[.22,.04],[.225,.133],[.188,.17]
+  ].map(([y,dz])=>new THREE.Vector3(x-.45,h+y,z-.22+dz))),16,.014,8,false),mat(0xadbab8));
+  tap.name='Kitchenette tap';room.add(tap);
+  cyl(.033,.035,[x-.45,h+.018,z-.22],0x829697,'Tap base');
+  cyl(.019,.032,[x-.45,h+.175,z-.05],0x829697,'Tap aerator');
+  cyl(.03,.008,[x-.45,h+.019,z+.024],0x404f50,'Sink drain');
+  for(const side of [-1,1]){
+   cyl(.024,.06,[x-.45+side*.082,h+.03,z-.22],0xadbab8,'Tap knob');
+   cyl(.016,.006,[x-.45+side*.082,h+.063,z-.22],side===1?0x327697:0xb54635,'Tap index');
+  }
   box([w,.6,.34],[x,1.85,OF.minZ+T/2+.17],0xd3c8ae,'Kitchenette wall cupboard');
   const t=item('pot');cyl(.1,t.size[1]-.05,[t.at[0],t.at[1]+(t.size[1]-.05)/2,t.at[2]],0xe8e6dc,'Electric thermo pot',16);cyl(.085,.05,[t.at[0],t.at[1]+t.size[1]-.025,t.at[2]],0xb9c4c8,'Thermo pot lid',16);
   box([.05,.03,.06],[t.at[0],t.at[1]+t.size[1]-.035,t.at[2]+.1],0xb9c4c8,'Thermo pot spout');box([.025,.13,.012],[t.at[0],t.at[1]+.12,t.at[2]+.1+.004],0x8fc6e0,'Thermo pot gauge');
@@ -244,6 +269,39 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  const fitting=(x,y,z,name)=>{box([.87,.06,.33],[x,y-.03,z],0xdedbd2,name+' fitting');const d=new THREE.Mesh(new THREE.BoxGeometry(.8,.02,.27),tube);d.position.set(x,y-.07,z);d.name=name+' diffuser';room.add(d);};
  fitting(-.65,H,-3.2,'Hall ceiling');fitting(-.65,H,-.2,'Hall ceiling');
 
+ // A cutting from downstairs in a glazed Okinawan pot. Nothing on either
+ // window sill: a seated player can still see the berth.
+ function oval(at,radii,colour,name){
+  const g=new THREE.SphereGeometry(1,12,8);g.scale(...radii);
+  const m=new THREE.Mesh(g,mat(colour));m.position.set(...at);m.name=name;room.add(m);return m;
+ }
+ const greenery=(x,y,z)=>{
+  cyl(.127,.021,[x,y+.011,z],0x784735,'Plant saucer');
+  cyl(.102,.15,[x,y+.097,z],0x378284,'Glazed plant pot');
+  cyl(.11,.026,[x,y+.167,z],0xeff0ce,'Glazed rim');
+  cyl(.093,.012,[x,y+.184,z],0x513627,'Potting soil');
+  cyl(.009,.34,[x,y+.356,z],0x566737,'Rubber plant cutting');
+  for(let i=0;i<8;i++){
+   const a=i*2.4,r=.078;
+   oval([x+r*Math.cos(a),y+.24+i*.047,z+r*Math.sin(a)],[.105,.016,.05],i%2?0x527942:0x84a650,'New leaf').rotation.set(0,-a,.39,'YXZ');
+  }
+ };
+ greenery(4.17,1.2,.83);greenery(.51,.9,-3.96);
+ // Porcelain pulls and inset doors across the sink and overhead cupboards.
+ for(let i=0;i<4;i++)for(const upper of [false,true]){
+  const x=2.9+(i-1.5)*.45,z=upper?.89:1.15,y=upper?1.85:.44;
+  box([.436,upper?.568:.707,.017],[x,y,z+.0085],upper?0xecdcbf:0xb6c1a0,'Kitchenette door');
+  cyl(.022,.032,[x+(i%2?-.15:.15),y+(upper?-.18:.2),z+.033],0x68543e,'Cupboard pull',10).rotation.x=Math.PI/2;
+ }
+ for(const z of [-.725,-.275]){
+  box([.01,.087,.19],[.177,1.39,z],0xe9daba,'Locker name card');
+  for(const y of [.23,.27,.31,1.56,1.6,1.64])box([.009,.013,.21],[.178,y,z],0x405858,'Locker vent');
+ }
+ // A real clock and a caged pedestal fan on the tatami. Only the hands
+ // and rotor move, so keep them out of the storey's static merge.
+ const motion=new THREE.Group();motion.name='Rest room mechanisms';room.add(motion);
+ const hands=[];
+ const rotor=new THREE.Group();rotor.name='Fan rotor';motion.add(rotor);
  // ---- the rest room: 4½ mats, a 2.4 m board ceiling, shoji on the street glass, the futon cupboard
  {const x0=R.minX+T/2,z0=R.minZ+T/2,size=2.7,matTop=.02;
   const tatami=mat(0xc9c08a),edge=mat(0x3d4a3a);
@@ -292,14 +350,47 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
    for(const a of [0,1,2,3]){const ax=x+Math.cos(a*Math.PI/2+Math.PI/4)*.236,az=z+Math.sin(a*Math.PI/2+Math.PI/4)*.236;box([.04,h-.03,.04],[ax,(h-.03)/2+.02,az],0x6a4a30,'Low table leg');}
    collider(x,z,t.size[0]*.9,t.size[2]*.9,h);
    // Two zabuton: one squared to the table, one skewed where somebody just got up.
-   box([.48,.06,.48],[x+.62,.05,z],0x8a4b52,'Floor cushion');box([.48,.06,.48],[x+.07,.05,z-.56],0x8a4b52,'Floor cushion').rotation.y=.35;}
+   for(const [dx,dz,angle] of [[.62,0,0],[.07,-.56,.35]]){
+    const cushion=oval([x+dx,.065,z+dz],[1,1,1],0xa44c50,'Floor cushion');
+    // A soft square, with a depression at the centre for the tuft.
+    const p=cushion.geometry.attributes.position,f=v=>Math.sign(v)*Math.abs(v)**.49;
+    for(let i=0;i<p.count;i++){
+     const a=f(p.getX(i)),b=f(p.getZ(i));
+     p.setXYZ(i,.24*a,.046*p.getY(i)*(1-.26*Math.exp(-10*(a*a+b*b))),.24*b);
+    }
+    cushion.geometry.computeVertexNormals();cushion.rotation.y=angle;
+    cyl(.016,.01,[x+dx,.102,z+dz],0xf5c794,'Zabuton tuft',8);
+   }}
   {const c=item('chest'),[x,,z]=c.at,[w,h,d]=c.size;box([w,h,d],[x,h/2+.02,z],0x7a5638,'Six-drawer chest',true);
    for(const [dx,y,ww] of [[-.27,.95,.52],[.27,.95,.52],[-.27,.77,.52],[.27,.77,.52],[0,.53,1.04],[0,.25,1.04]]){box([ww,.16,.01],[x+dx,y,z+d/2+.005],0x8c6643,'Chest drawer');box([.06,.015,.02],[x+dx,y,z+d/2+.015],0xc9b27a,'Chest drawer pull');}
    const r=item('radio');box(r.size,[r.at[0],r.at[1]+.02+r.size[1]/2,r.at[2]],0x3a3d40,'Cassette radio');for(const dx of [-.22,.22])cyl(.07,.012,[r.at[0]+dx,r.at[1]+.02+r.size[1]/2,r.at[2]+r.size[2]/2+.004],0x23262a,'Radio speaker',14).rotation.x=Math.PI/2;
    const k=item('clock');const face=cyl(k.size[0]/2,.035,[k.at[0],k.at[1],R.minZ+T/2+.03],0xf4efe0,'Wall clock',20);face.rotation.x=Math.PI/2;
-   for(const [len,a] of [[.08,-.5],[.11,1.2]]){const hand=box([.008,len,.004],[k.at[0]+Math.sin(a)*len/2,k.at[1]+Math.cos(a)*len/2,R.minZ+T/2+.05],0x2c2620,'Clock hand');hand.rotation.z=-a;}}
-  {const n=item('fan'),[x,,z]=n.at;cyl(.17,.04,[x,.04,z],0xdcdad2,'Fan base',16);cyl(.02,.7,[x,.4,z],0xdcdad2,'Fan pole',8);
-   const head=cyl(.17,.08,[x,.82,z-.02],0xb9d3d8,'Fan guard',20);head.rotation.x=Math.PI/2;collider(x,z,.36,.36,.95);}
+   for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    box([.01,.022,.005],[k.at[0]+Math.sin(a)*.12,k.at[1]+Math.cos(a)*.12,R.minZ+.103],DARK,'Clock tick').rotation.z=-a;
+   }
+   for(const [i,len] of [.08,.113].entries()){
+    const hand=box([.009,len,.005],[k.at[0],k.at[1],R.minZ+.11+i*.008],0x2c2620,'Clock hand');
+    hand.geometry.translate(0,len/2,0);motion.add(hand);hands.push(hand);
+   }}
+  {const n=item('fan'),[x,,z]=n.at;
+   cyl(.17,.04,[x,.04,z],0xdcdad2,'Fan base',20);cyl(.02,.7,[x,.4,z],0xdcdad2,'Fan pole',8);
+   cyl(.079,.103,[x,.82,z+.052],0x689695,'Fan motor').rotation.x=Math.PI/2;
+   rotor.position.set(x,.82,z-.038);
+   for(let i=0;i<3;i++){
+    const a=i*Math.PI*2/3,blade=oval([.083*Math.cos(a),.083*Math.sin(a),0],[.072,.043,.009],0x549799,'Fan blade');
+    blade.rotation.z=a+.26;rotor.add(blade);
+   }
+   for(const r of [.085,.132,.167]){
+    const guard=new THREE.Mesh(new THREE.TorusGeometry(r,.004,5,28),mat(0xe4e1ce));
+    guard.name='Fan guard';guard.position.set(x,.82,z-.074);room.add(guard);
+   }
+   for(let i=0;i<8;i++){
+    const spoke=cyl(.0026,.334,[x,.82,z-.07],0xcccdbd,'Guard wire',5);
+    spoke.rotation.z=i*Math.PI/8;
+   }
+   cyl(.043,.09,[x,.82,z-.049],0xf1dfb6,'Fan hub').rotation.x=Math.PI/2;
+   collider(x,z,.36,.36,.95);}
   fitting((R.minX+R.maxX)/2,R.ceiling,(R.minZ+R.maxZ)/2+.2,'Rest room ceiling');
   cyl(.004,.45,[(R.minX+R.maxX)/2+.3,R.ceiling-.06-.225,(R.minZ+R.maxZ)/2+.2],0x2c2620,'Pull cord',4);
  }
@@ -314,10 +405,16 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  // The tubes' warm white as the shop's (sakura-interior.js): while the office shared the shop's room it was lit by both;
  // as a room of its own it keeps that light, not the town's evening blue.
  const tubes=new THREE.HemisphereLight(0xfff1ce,0xd8d2c4,1.7);tubes.name='Sakura office tube light';room.add(tubes);
+ function tick(dt,minutes){
+  hands[0].rotation.z=-Math.PI*2*(minutes%720)/720;
+  hands[1].rotation.z=-Math.PI*2*(minutes%60)/60;
+  rotor.rotation.z=(rotor.rotation.z+dt*9)%(2*Math.PI);
+ }
+ tick(0,720);
  if(merge)mergeStatic(room);
  // Bounds reach the top landing's south end behind the hall (to z -6.02); the stairwell's walls and pit keep him on it.
  const arrive=SAKURA_STAIR_PASSAGE.head.arrive;
- return {bounds:{minX:-hw+.1,maxX:hw-.1,minZ:-6.02,maxZ:front-.1},spawn:[...arrive.at],yaw:arrive.yaw,office:true};
+ return {bounds:{minX:-hw+.1,maxX:hw-.1,minZ:-6.02,maxZ:front-.1},spawn:[...arrive.at],yaw:arrive.yaw,office:true,tick};
 }
 
 /**
@@ -339,10 +436,16 @@ function mergeStatic(room){
   const parts=meshes.map(m=>{m.updateMatrix();const g=m.geometry.clone().applyMatrix4(m.matrix);
    if(key===PAINT){const c=m.material.color,n=g.attributes.position.count,col=new Float32Array(n*3);for(let i=0;i<n;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}g.setAttribute('color',new THREE.BufferAttribute(col,3));}
    return g;});
+  // Preserve each fitting's vertex range so the surface audit can still
+  // distinguish a solid cupboard from a hollow lantern after batching.
+  let start=0;
+  const ranges=parts.map((g,i)=>{
+   const piece={start,where:meshes[i].name};start+=g.attributes.position.count;return piece;
+  });
   const merged=mergeGeometries(parts,false);for(const g of parts)g.dispose();
   if(!merged)continue;
   const material=key===PAINT?new THREE.MeshStandardMaterial({vertexColors:true,roughness:.83}):key;
-  const mesh=new THREE.Mesh(merged,material);mesh.name='Sakura upstairs fittings';room.add(mesh);
+  const mesh=new THREE.Mesh(merged,material);mesh.name='Sakura upstairs fittings';mesh.userData.mergedParts=ranges;room.add(mesh);
   for(const m of meshes){const marker=new THREE.Object3D();marker.name=m.name;marker.position.copy(m.position);marker.rotation.copy(m.rotation);marker.userData={...m.userData,merged:true};room.add(marker);room.remove(m);m.geometry.dispose();}
  }
 }

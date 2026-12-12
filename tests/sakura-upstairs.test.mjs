@@ -171,3 +171,31 @@ test('the dressing: every piece has its owner and its reason; the departures boa
  const printed=[];room.traverse(o=>{if(o.isMesh&&o.material.map&&o.name==='Sakura upstairs fittings')printed.push(o);});
  assert.ok(printed.length<=2,'the printed sheet and the room’s other texture merge, not a mesh per print');
 });
+
+test('staff glazing looks onto actual stock behind each locked door',()=>{
+ const room=new THREE.Group();
+ buildSakuraOfficeRoom({room,reg(){},action(){},merge:false});
+ room.updateMatrixWorld(true);
+ for(const {door,id} of U.stores){
+  const dir=Math.sign(door.at),z=(door.from+door.to)/2;
+  const ray=new THREE.Raycaster(new THREE.Vector3(door.at-dir*.42,1.67,z+.07),new THREE.Vector3(dir,0,0));
+  const hits=ray.intersectObject(room,true);
+  assert.equal(hits[0].object.name,'Store door glass');
+  assert.equal(hits[0].object.material.depthWrite,false);
+  assert.ok(hits.some(h=>h.object.name===(id==='archive'?'Bound ledger':'Festival lantern')),id);
+ }
+});
+
+test('the tatami room keeps island time and the fan spins within its guard',()=>{
+ const {room,layout}=upstairs(),hands=room.getObjectsByProperty('name','Clock hand');
+ const rotor=room.getObjectByName('Fan rotor'),guard=room.getObjectByName('Fan guard');
+ assert.equal(hands.length,2);
+ layout.tick(.25,15*60+30);
+ assert.ok(Math.abs(hands[1].rotation.z+Math.PI)<1e-6);
+ assert.ok(Math.abs(hands[0].rotation.z+7*Math.PI/12)<1e-6);
+ const angle=rotor.rotation.z;
+ layout.tick(.25,15*60+30);
+ assert.notEqual(rotor.rotation.z,angle);
+ assert.equal(guard.rotation.z,0);
+ assert.equal(rotor.children.length,3);
+});
