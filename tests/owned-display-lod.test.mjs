@@ -33,8 +33,8 @@ async function geometryOnly(asset){
 }
 
 for(const spec of [
- {name:'Thuan',directory:'figurines/thuan/',original:'thuan-realistic.glb',display:'thuan-display.glb',report:'display-provenance.json',limit:98972,sourceTriangles:98972},
- {name:'Maneki-neko',directory:'models/owned/',original:'Maneki_neko_Colorful.glb',display:'maneki-neko-display.glb',report:'maneki-neko-display-provenance.json',limit:26000,sourceTriangles:26000},
+ {name:'Thuan',directory:'figurines/thuan/',original:'thuan-realistic.glb',display:'thuan-display.glb',report:'display-provenance.json',limit:98972},
+ {name:'Maneki-neko',directory:'models/owned/',original:'Maneki_neko_Colorful.glb',display:'maneki-neko-display.glb',report:'maneki-neko-display-provenance.json',limit:26000},
 ])test(`${spec.name} display loads with bounded geometry and preserved source paint`,async()=>{
  installDOM();const original=await readGLB(spec.directory+spec.original),display=await readGLB(spec.directory+spec.display),report=JSON.parse(await readFile(new URL(spec.directory+spec.report,root),'utf8'));
  assert.equal(sha(original.bytes),report.sourceSha256,'The supplied original remains unchanged');assert.equal(sha(display.bytes),report.sha256);
@@ -44,11 +44,13 @@ for(const spec of [
  assert.equal(display.json.skins,undefined);assert.equal(display.json.animations,undefined,'A static display has no hidden animation payload');
  const model=await geometryOnly(display),source=await geometryOnly(original);let triangles=0,meshes=0;
  model.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;assert.ok(o.geometry.attributes.uv);assert.ok(o.geometry.attributes.normal);assert.ok(!o.isSkinnedMesh);}});
- assert.equal(meshes,1);assert.ok(triangles<=spec.limit);assert.equal(triangles,report.triangles);assert.equal(report.sourceTriangles,spec.sourceTriangles);assert.equal(triangles,spec.sourceTriangles,'No painted source face is collapsed');
+ assert.equal(meshes,1);assert.ok(triangles<=spec.limit);assert.equal(triangles,report.triangles);assert.ok(triangles>0&&report.sourceTriangles>0&&report.sourceTriangles<=spec.limit);
  // Every original face keeps its own exact UV corners, even across tiny scan
  // islands. Geometry count/bounds alone did not catch the rejected lossy LODs.
  let sourceMesh,displayMesh;source.traverse(o=>{if(o.isMesh)sourceMesh=o;});model.traverse(o=>{if(o.isMesh)displayMesh=o;});
  const aIndex=sourceMesh.geometry.index,bIndex=displayMesh.geometry.index;
+ assert.equal(aIndex.count,bIndex.count,'the display retains every source corner');
+ assert.equal(aIndex.count/3,report.sourceTriangles,'the report matches the supplied mesh');
  for(let i=0;i<aIndex.count;i++)for(let axis=0;axis<2;axis++)assert.equal(displayMesh.geometry.attributes.uv.array[bIndex.getX(i)*2+axis],sourceMesh.geometry.attributes.uv.array[aIndex.getX(i)*2+axis],'Every source triangle preserves its original UV corner');
  const before=new THREE.Box3().setFromObject(source),after=new THREE.Box3().setFromObject(model),height=before.max.y-before.min.y;
  // addOwnedCharacter centres every static asset and sets its sole to zero before

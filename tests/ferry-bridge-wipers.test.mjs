@@ -71,7 +71,11 @@ test('native GLB has same four articulated part meshes as the Blender-derived fa
   const f=new THREE.Box3().setFromPoints(q);
   for(const key of ['min','max'])for(const axis of ['x','y','z'])close(a[key][axis],f[key][axis],2e-6);
  }
- assert.equal(meshes,4);assert.equal(triangles,1360);assert.ok(b.length<150000);
+ // Derive the expected count from the Blender-exported fallback geometry
+ // (9 position numbers per triangle) instead of hard-coding it, so a
+ // legitimate wiper rebuild does not break this test on a stale number.
+ const fallbackTriangles=P.parts.reduce((n,name)=>n+P.fallback[name].position.length/9,0);
+ assert.equal(meshes,P.parts.length);assert.equal(triangles,fallbackTriangles,'native GLB and fallback carry the same triangles');assert.ok(triangles>0&&triangles<=2000,'wiper triangle budget');assert.ok(b.length<150000);
 });
 test('lazy native replacement keeps current pivots, linkage pose, and shared GPU buffers',async()=>{
  // Inject a local GLB parse at loader boundary; exercise realreplacementlogic
