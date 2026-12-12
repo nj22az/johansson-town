@@ -147,3 +147,16 @@ test('visual fixtures can snap the shutter without changing normal interpolation
  shutter.update(12*60,.5);assert.ok(Math.abs(shutter.open-.2)<1e-9,'Ordinary animation retains its elapsed-time rate');
  shutter.update(12*60,.5);assert.ok(shutter.open>0&&shutter.open<1,'Ordinary updates animate rather than jump');
 });
+
+test('each Kitahama gate tells its own story and the bell rings where it hangs',async()=>{
+ const {labels,actions}=await town();
+ const {GATE_CHIME}=await import('../src/world/kitahama-layout.js');
+ for(const name of ['Look at Vy’s homework','Count the soup spoons','Inspect Kōji’s fishing floats','Read the wind chime']){
+  const matches=labels.filter(l=>l.label===name);
+  assert.equal(matches.length,1,name);
+  matches[0].fn();
+ }
+ assert.deepEqual(actions.slice(-4).map(a=>a[0]),['homework','read','read','read']);
+ const bell=labels.find(l=>l.label==='Read the wind chime').o.position;
+ assert.ok(Math.hypot(GATE_CHIME.x-bell.x,GATE_CHIME.z-bell.z)<.35);
+});

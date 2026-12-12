@@ -107,3 +107,7 @@ export const KITAHAMA_HEIGHTS=Object.freeze({
 });
 /** Every door in the pair (the unit list the registry, the directory and the lights read). */
 export const KITAHAMA_FLATS=KITAHAMA_HEIGHTS.houses;
+
+// The bell and its sound share a point on Ms Uezu’s north wall.
+const bosunHome=KITAHAMA.plots.find(p=>p.id==='kitahama-8');
+export const GATE_CHIME=Object.freeze({x:(bosunHome.minX+bosunHome.maxX)/2-2.65,z:bosunHome.maxZ+.34});

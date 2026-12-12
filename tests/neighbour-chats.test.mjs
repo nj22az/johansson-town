@@ -4,7 +4,7 @@ import * as THREE from '../vendor/three.module.js';
 import {RESIDENTS} from '../src/people/residents.js';
 import {createNeighbours} from '../src/people/neighbours.js';
 import {relationshipKey,restoreRelationships} from '../src/people/relationships.js';
-import {createNeighbourChats,clearChatLine,createChatBubble} from '../src/people/neighbour-chats.js';
+import {homeworkNote,createNeighbourChats,clearChatLine,createChatBubble} from '../src/people/neighbour-chats.js';
 import {installDOM} from './fixtures.mjs';
 function setup(names=['Chin','Tetsuo'],options={}){
  const scene=new THREE.Scene(),world={people:names.map((name,i)=>{const profile=RESIDENTS.find(p=>p.name===name),g=new THREE.Group();g.userData.name=name;g.position.set(i*1.5,0,-4);scene.add(g);return {g,profile};})};
@@ -79,4 +79,26 @@ test('ambient bubble follows its speaker and hides behind walls or off screen',(
  const bubble=document.body.lastChild;ui.render(chats.current);assert.equal(bubble.hidden,false);assert.equal(bubble.firstChild.textContent,'Chin');
  occluded=true;ui.render(chats.current);assert.equal(bubble.hidden,true);occluded=false;camera.rotation.y=Math.PI;camera.updateMatrixWorld(true);ui.render(chats.current);assert.equal(bubble.hidden,true);
  ui.hide();assert.equal(bubble.hidden,true);
+});
+
+test('the cousins meet after school and only a finished incident unlocks the turtle story',async()=>{
+ const {canonicalDay}=await import('../src/people/canonical-day.js');
+ const state={},scene=new THREE.Scene(),observer=()=>new THREE.Vector3(10,0,-27);
+ const people=['Riku','Vy'].map(name=>{
+  const g=new THREE.Group(),plan=canonicalDay(name,1030);
+  g.userData.place=plan.place;g.position.set(plan.target[0],0,plan.target[1]);scene.add(g);
+  return {g,profile:{name,canonicalDay:true}};
+ });
+ const start=()=>createNeighbourChats({world:{people},observer,state:()=>state});
+ let chats=start();chats.update(2,1030);
+ assert.equal(chats.current?.topic,'football');
+ assert.equal(chats.current.speaker.profile.name,'Vy');
+ chats.update(1,1030,true);
+ assert.equal(chats.current,null);assert.equal(state.relationships,undefined);
+ chats=start();chats.update(2,1030);chats.update(25,1030);
+ const saved=state.relationships[relationshipKey('Vy','Riku')];
+ assert.equal(saved.marks.disagreement,0);assert.match(homeworkNote(state),/green pencil/);
+ chats=start();chats.update(2,1031);assert.notEqual(chats.current?.topic,'football');
+ chats=start();chats.update(2,2470);assert.equal(chats.current?.topic,'turtle');
+ chats.update(25,2470);assert.equal(saved.marks.reconcile,1);assert.match(homeworkNote(state),/flippers/);
 });

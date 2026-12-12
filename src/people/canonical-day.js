@@ -47,6 +47,7 @@ export function canonicalDestination(name,place){
 }
 /** Shared by the street neighbour and the same actor borrowed into its private room. */
 const DAYS=new Map(CAST.map(p=>[p.name,p.day.map(([time,place,activity])=>({from:minute(time),place,activity})).sort((a,b)=>a.from-b.from)]));
+const parkSpot=name=>[...HARBOUR_PARK_STUDY[name==='Riku'?1:0]];
 export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}){
  const p=castMember(name);if(!p)return null;
  const m=((minutes%1440)+1440)%1440,phases=DAYS.get(p.name);
@@ -80,7 +81,7 @@ export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}
  if(name==='Ms Uezu'&&rotaWeek(minutes)===1&&phase.place==='ferry')return homePlan('off watch at her shore home');
  if(weekend&&phase.place==='school'){
   if(name==='Miss Higa')return {place:'onsen',target:[...points.onsen],activity:'weekend bandai duty'};
-  return rain?homePlan('a rainy school-free day at home'):{place:'park',target:[...points.park],activity:'weekend in Harbour Park'};
+  return rain?homePlan('a rainy school-free day at home'):{place:'park',target:parkSpot(name),activity:'weekend in Harbour Park'};
  }
  if(rain&&['park','quay'].includes(phase.place))return homePlan('sheltering at home until the rain clears');
  // A break on the quay's shared spots (quay-breaks.js): the claim holds the spot, so it is read before the phase.
@@ -96,7 +97,7 @@ export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}
    stand:Object.freeze({yaw:stand.yaw,pose:point.pose,tool:point.tool,index:stand.index,why:point.why,sequence:stand.sequence.id})};
  }
  // Younger pupils walk to the real school gate. Their classroom owns them after arrival.
- const target=isHome?canonicalDestination(name,p.home):points[phase.place]?[...points[phase.place]]:canonicalDestination(name,phase.place);
+ const target=isHome?canonicalDestination(name,p.home):phase.place==='park'?parkSpot(name):points[phase.place]?[...points[phase.place]]:canonicalDestination(name,phase.place);
  return {place:isHome?'home':phase.place==='sakura'?'market':phase.place,target,activity:phase.activity,school:phase.place==='school',rain:!!rain};
 }
 

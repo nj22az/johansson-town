@@ -8,6 +8,7 @@ import {GROUND} from '../../render/ground-palette.js';
 /** The east lawn's south edge (east-lawn.js EAST_LAWN.minZ), where the seawall's return begins. */
 const EAST_LAWN_SOUTH=-38;
 import * as THREE from '../../../vendor/three.module.js';
+import {gateStory} from './gate-stories.js';
 import {createKit,rng} from './kit.js';
 import {buildAuctionBoard} from '../auction-board.js';
 import {buildWestShore} from '../west-shore.js';
@@ -190,6 +191,7 @@ function walledHouse(kit,solid,p,{anchor,onAction,seed=0,sideGate=null,windbreak
   solid(wall(-hw,-hd,-hw,hd,{gaps:side<0?[[-.6,.6]]:[],seed:70+seed}));
   solid(wall(hw,-hd,hw,hd,{gaps:side>0?[[-.6,.6]]:[],seed:80+seed}));
   for(const gx of gate)shisa(kit,gx,1.53,hd,0,.7);
+  gateStory(kit,p.id,hd,anchor,onAction);
   const plate=homeNameplate(p.id);
   kit.sign(nameplate(plate?.address||p.family,plate?.owners||p.romaji),.95,.32,gate[1]+.65,1.15,hd+.24,{name:'nameplate'});
   const at=kit.point(gate[1]+.45,1,hd+1);

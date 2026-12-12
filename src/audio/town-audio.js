@@ -1,4 +1,5 @@
 import {assetURL} from '../assets.js';
+import {GATE_CHIME} from '../world/kitahama-layout.js';
 import {BEACH_CORNER} from '../world/beach-layout.js';
 import {ambience} from './soundscape.js';
 import {naturalNightCall} from './night-texture.js';
@@ -155,6 +156,19 @@ function updateScape(player,{minutes,rain,inside,paused,ferry}){
   }
  }
 }
+let nextChime=0;
+function gateChime(player,yaw){
+ if(ctx.currentTime<nextChime)return;
+ const dx=GATE_CHIME.x-player.x,dz=GATE_CHIME.z-player.z,d=Math.hypot(dx,dz);
+ if(d>=9)return;
+ const out=ctx.createStereoPanner(),t=ctx.currentTime,level=.085*(1-d/9)**2;
+ out.pan.value=(dx*Math.cos(yaw)-dz*Math.sin(yaw))/Math.max(1,d);
+ out.connect(master);
+ // One glass strike, with a much shorter upper partial.
+ note(out,t,1568,1567,1.45,level+.0001);
+ note(out,t,4180,4180,.32,level*.24+.0001);
+ nextChime=t+7+Math.random()*11;
+}
 export const townAudio={
   /** The town's AudioContext once sound is unlocked, else null (island play's chimes share it: src/play/juice.js). */
   get context(){return ctx;},
@@ -176,7 +190,7 @@ export const townAudio={
   // level rather than sounding like a pavement.
   step(surface){this.play('steps-'+(surface==='asphalt'?'asphalt':surface==='wood'||surface==='timber'?'wood':'stone'),surface==='grass'?.13:.27);},
   update({player,yaw=0,minutes=1002,rain=false,inside=false,station=0,paused=false,relax=false,ferry=null}){if(!ctx)return;if(enabled)updateShore(player,{inside,paused,relax});const night=minutes%1440>=1140||minutes%1440<360;
-    void night;
+    if(enabled&&!inside&&!paused&&!night&&!rain)gateChime(player,yaw);
     // The engine is hers: it is where she is, idling alongside, louder and quicker under way, and quiet at night on shore power.
     const [engineLevel,engineRate]=ENGINE[ferry?.engines]||ENGINE.off;
     const sources=[['water',0,-54,.5,95],['engine',ferry?.x??6,ferry?.z??-42,engineLevel,40],['radio-'+station,-4,-15,.36,22]];

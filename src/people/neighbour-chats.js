@@ -5,7 +5,7 @@ import {recipeFor} from '../avatars/cast.js';
 import {writtenChat} from './chat-lines.js';
 import {residentPlan} from './social.js';
 import {residentPersonality} from './resident-personalities.js';
-import {rememberEncounter,connectionWeight,relationshipChat} from './relationships.js';
+import {relationshipBetween,rememberEncounter,connectionWeight,relationshipChat} from './relationships.js';
 
 const EXCHANGES=[
  ['Nhung','Emi',['Did Tama agree to the apron?','He has asked for a larger salary.','Payment in sardines, presumably.']],
@@ -45,6 +45,38 @@ const place=p=>p.g.userData.inWorkplace|| (p.g.userData.inIzakaya?'izakaya':p.g.
 export const lineSeconds=text=>Math.min(6,Math.max(2.6,1.5+String(text||'').length*.055));
 /** Neighbours this far apart will stop for a chat, and this close to you you will see it. */
 export const CHAT_REACH=Object.freeze({apart:2.8,near:.85,observer:14,cooldown:18,between:1.5});
+
+export function homeworkNote(state){
+ const marks=relationshipBetween(state,'Vy','Riku')?.marks||{};
+ if(marks.reconcile!==undefined)return 'A tracing-paper flap folds over the circle. Four flippers, a head and a little tail. The teacher has written “12 is correct. Please show your working, both of you.”';
+ if(marks.disagreement!==undefined)return 'It’s the exact size of Riku’s football. A scrap of paper tucked behind it says “I can fix this. Bring a green pencil tomorrow.”';
+ return 'Vy has pegged up a question for the street. “What can you turn a circle into?” In the margin she’s written “Harbour Park, after five. Bring a pencil.”';
+}
+
+// Vy speaks first, regardless of which child was streamed into the street first.
+// Only a finished exchange leaves a memory, so walking away never skips the ending.
+function homeworkChat(a,b,minutes,rain,state){
+ if(rain||minutes%1440<1020||minutes%1440>=1110||
+    ![a,b].every(p=>p.g.userData.place==='park'&&!p.g.userData.walking)||
+    [a.profile.name,b.profile.name].sort().join('/')!=='Riku/Vy')return null;
+ const marks=relationshipBetween(state,'Vy','Riku')?.marks||{};
+ const day=Math.floor(minutes/1440);
+ if(marks.disagreement===day||marks.reconcile!==undefined)return null;
+ const sequel=marks.disagreement!==undefined;
+ const vy=a.profile.name==='Vy'?0:1;
+ return {topic:sequel?'turtle':'football',relationshipKind:sequel?'reconcile':'disagreement',
+  speakers:[vy,1-vy,vy,1-vy],lines:sequel?[
+   'You drew legs on the muddy bit.',
+   'And a head. Now it’s a sea turtle.',
+   'Fine. You can sign it too.',
+   'Do I get half the mark?'
+  ]:[
+   'Riku?! That was my maths homework.',
+   'It stopped a very good shot.',
+   'There’s a muddy circle over question six.',
+   'Hmm. Was it a question about circles?'
+  ]};
+}
 
 // One local exchange at a time, near enough to the player to be overheard. The words
 // come from the town's language model when the player has it running (town-mind.js),
@@ -100,7 +132,8 @@ export function createNeighbourChats({world,observer,blocked=()=>false,state=()=
    if(!withinReach(a,b)||(cooldown.get(a.profile.name)||0)>clock||(cooldown.get(b.profile.name)||0)>clock||blocked(point(a),point(b)))continue;
    const written=EXCHANGES.filter(e=>[a.profile.name,b.profile.name].includes(e[0])&&[a.profile.name,b.profile.name].includes(e[1])),authored=written.length?written[Math.floor(random()*written.length)]:null;
    const ready=writer?.has?.(person(a),person(b));
-   const score=d+(ready?-6:0)+(authored&&!recent.get(pairKey(a,b))?.includes('authored')?-4:0)-connectionWeight(state(),a.profile.name,b.profile.name);if(!best||score<best.score)best={a,b,authored,score};
+   const episode=homeworkChat(a,b,minutes,rain,state());
+   const score=d+(episode?-20:0)+(ready?-6:0)+(authored&&!recent.get(pairKey(a,b))?.includes('authored')?-4:0)-connectionWeight(state(),a.profile.name,b.profile.name);if(!best||score<best.score)best={a,b,authored,score,episode};
   }
   const context={minutes,rain,place:placeName(people[0]||{g:{userData:{}}})};
   if(soon&&writer?.ready&&!writer.busy)writer.prepare(person(soon.a),person(soon.b),{...context,place:placeName(soon.a)});
@@ -108,8 +141,8 @@ export function createNeighbourChats({world,observer,blocked=()=>false,state=()=
   let {a,b,authored}=best;
   const seen=recent.get(pairKey(a,b))||[];
   const interests=residentPersonality(a.profile.name).interests.filter(i=>residentPersonality(b.profile.name).interests.includes(i));
-  let chat=relationshipChat(state(),a.profile.name,b.profile.name,{minutes,sharedInterests:interests});
-  if(chat&&seen.includes(chat.topic))chat=null;
+  let chat=best.episode??relationshipChat(state(),a.profile.name,b.profile.name,{minutes,sharedInterests:interests});
+  if(!best.episode&&chat&&seen.includes(chat.topic))chat=null;
   chat??=writer?.take?.(person(a),person(b));
   if(!chat&&authored&&!seen.includes('authored')){if(a.profile.name!==authored[0])[a,b]=[b,a];chat={topic:'authored',lines:authored[2],speakers:authored[2].map((_,i)=>i%2)};}
   if(!chat){if(random()<.5)[a,b]=[b,a];chat=writtenChat(person(a),person(b),{minutes,rain,random,avoid:seen});}
