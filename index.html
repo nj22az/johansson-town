@@ -47,22 +47,22 @@
 <link rel="modulepreload" data-town-runtime href="./runtime/preload-helper-PPVm8Dsz.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/fish-BZDTVLQE.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-BjSbgu0r.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-czsB-xeC.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-BAUm7Puh.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/game-DAY9KQzb.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/halloween-BWr9Iy-H.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/actors-BVkE2VE1.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/animate-BuceB9fA.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/game-CMusFQpB.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/halloween-ClwWhb8n.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/actors-Cz-zNm0q.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/animate-dRNV1hkg.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/pixar-BgFcBWPH.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/onsen-DxJTkgdY.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/sakura-interior-0VG0pK03.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/sato-ramen-BFCE3Uc_.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/onsen-Bqqxn9dP.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/sakura-interior-V8gQ9FXI.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/sato-ramen-B3xthpY3.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/storyteller-BNz3dAAm.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/town-hall-Cwh_k2QX.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/town-hall-yU9PK_-l.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/studio-handoff-BikuFkM8.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/thuan-voice-Dz-XGNqd.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/hat-models-BetHiK9E.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/hat-models-D4ooM6vI.js">
 </head>
 <body>
 <canvas id="game" aria-label="Johansson World three-dimensional game"></canvas>
@@ -405,8 +405,8 @@
 <div id="fatal" class="modal hidden"><div class="modal-card"><h2>JOHANSSON WORLD</h2><p>Unable to start the graphics engine.</p><button id="retry">RETRY</button></div></div>
 <div id="iosFullscreen" class="modal hidden"><div class="modal-card"><h2>INSTALL JOHANSSON WORLD</h2><p>On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen, and turn on Open as Web App if offered. Open the town from its new icon. Your save stays on this device; installed apps and Safari may have separate saves. Reopen while online to get the latest town updates. Previously visited content can load offline.</p><button id="closeFullscreenHelp">CLOSE</button></div></div>
 <script src="./resident-guide.js?h=ef68a2da"></script>
-<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-BZB18j_x.js";</script>
-<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-ZaibM8Ja.js";</script>
+<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-t3xvhxDP.js";</script>
+<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-CicunLV4.js";</script>
 <script src="./landing.js?h=6eab0b5e"></script>
 <script>
 // Title screen: the Johansson Co. splash, the START menu, and the town guide page
@@ -639,7 +639,7 @@ import {unlockTownAudio} from './runtime/audio-BF0_Y9X2.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-BjSbgu0r.js'); } catch (error) {
+    try { await import('./runtime/boot-czsB-xeC.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;

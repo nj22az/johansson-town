@@ -167,7 +167,7 @@ export const FUN_POSES=Object.freeze({
    L:{touch:true,on:['hips',(m,v)=>onHip(m,v,1)],elbow:m=>akimbo(m,1),seed:[.15,0,-.75,-.3,0],hand:[0,0,0]}},
   // (the leg under the hip mitten set a little out, as HandsOnHips stands)
   play(P){const {w}=P;both(P,P.reach(),w);P.toward('thighL',0,0,.12,w);P.toward('chest',.1,0,0,w);P.add('head',.26*w,0,-.1*w);}}),
- OhNo:Object.freeze({label:'Oh no!',face:'shock',d:2.6,ramp:.8,
+ OhNo:Object.freeze({label:'Oh no!',face:'shock',d:2.6,ramp:.92,
   use:'Disaster: both mittens clapped to the head, the elbows out, crouching a little: it has all gone wrong.',
   reach:{hair:true,head:[.1,0,0],R:{cover:.015,palm:'in',head:[-.7,.62,.12,.03],seed:[-2.4,.3,-.9,-1.4,0],hand:[0,0,0]}},
   play(P){const {w}=P;reaction(P);P.toward('chest',.08,0,0,w);P.add('head',.1*w);kneesIn(P,w,.3,0);}}),
