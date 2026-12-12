@@ -1,14 +1,14 @@
 {
-  "../../mainland-integrate/node_modules/meshoptimizer/meshopt_decoder.mjs": {
+  "../mainland-integrate/node_modules/meshoptimizer/meshopt_decoder.mjs": {
     "file": "meshopt_decoder-BYaRp5mS.js",
     "name": "meshopt_decoder",
-    "src": "../../mainland-integrate/node_modules/meshoptimizer/meshopt_decoder.mjs",
+    "src": "../mainland-integrate/node_modules/meshoptimizer/meshopt_decoder.mjs",
     "isDynamicEntry": true
   },
-  "../../mainland-integrate/src/world/tree-design-data.js": {
+  "../mainland-integrate/src/world/tree-design-data.js": {
     "file": "tree-design-data-CaVu501Q.js",
     "name": "tree-design-data",
-    "src": "../../mainland-integrate/src/world/tree-design-data.js",
+    "src": "../mainland-integrate/src/world/tree-design-data.js",
     "isDynamicEntry": true
   },
   "_actors-BysaNQh_.js": {
@@ -65,8 +65,8 @@
       "_resident-personalities-DnhHvbLV.js"
     ]
   },
-  "_game-BhngmH0B.js": {
-    "file": "game-BhngmH0B.js",
+  "_game-Dpetqt5q.js": {
+    "file": "game-Dpetqt5q.js",
     "name": "game",
     "isDynamicEntry": true,
     "imports": [
@@ -115,7 +115,7 @@
     ],
     "dynamicImports": [
       "_compact-shops-uVQUgCmN.js",
-      "../../mainland-integrate/node_modules/meshoptimizer/meshopt_decoder.mjs"
+      "../mainland-integrate/node_modules/meshoptimizer/meshopt_decoder.mjs"
     ]
   },
   "_hat-models-DXTC5C4Z.js": {
@@ -228,7 +228,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-B92dI_oP.js",
+    "file": "boot-ljSuXO84.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -239,7 +239,7 @@
     "dynamicImports": [
       "_pixar-TTknX8Xv.js",
       "touch-ui.js?ui=controls-3",
-      "_game-BhngmH0B.js",
+      "_game-Dpetqt5q.js",
       "webmcp.js",
       "webmcp-characters.js"
     ]
@@ -294,7 +294,7 @@
       "_hat-models-DXTC5C4Z.js"
     ],
     "dynamicImports": [
-      "../../mainland-integrate/src/world/tree-design-data.js",
+      "../mainland-integrate/src/world/tree-design-data.js",
       "_sakura-interior-EHFFP5FX.js",
       "_halloween-Dw03JUce.js",
       "src/world/interiors/sato-ramen.js",
@@ -355,14 +355,14 @@
     ]
   },
   "src/world/mainland.js": {
-    "file": "mainland-DTihYYMn.js",
+    "file": "mainland-MFLxnAhe.js",
     "name": "mainland",
     "src": "src/world/mainland.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-uVQUgCmN.js",
       "_staff-bench-DcGA4bE3.js",
-      "_game-BhngmH0B.js",
+      "_game-Dpetqt5q.js",
       "_halloween-Dw03JUce.js",
       "_fish-5G9p4AJk.js",
       "_resident-personalities-DnhHvbLV.js",

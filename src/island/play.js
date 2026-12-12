@@ -1,7 +1,7 @@
 import {createMainlandCrossing} from './mainland-crossing.js';
 import {groundHeight} from '../world/layout.js';
 import {buildPlane} from '../world/airport-island.js';
-import {mainlandWorld} from '../world/mainland-plan.js';
+import {MAINLAND,mainlandWorld} from '../world/mainland-plan.js';
 import {SHIOSAKI_AIRPORT as A,mainlandAirportPose} from '../world/shiosaki-airport-plan.js';
 import {AIRPORT_FERRY,AIRPORT_FERRY_PORTS,registerAirportFerryPier} from '../world/airport-ferry.js';
 import {createFerryRun} from '../world/ferry.js';
@@ -80,14 +80,30 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   * from the landing sign at either end (ferry-quick-crossing.js) to the one at the other. No fare and no wait, and the
   * Minato Maru, her cars and her passengers are left as they are: the residents still go by ferry.
   */
- function quickCrossing(location){
-  if(ride||aboard())return;const q=QUICK_CROSSING[location];
+ const quickDestinations=[
+  {id:'town',label:'Minato Port'},{id:'airport',label:'Kitano-jima Ferry Landing'},
+  ...(mainland?[{id:'mainland',label:'Shiosaki Harbour · Mainland'}]:[]),
+ ];
+ function canQuickTravel(){return !ride&&!walk&&!mainland?.active&&!aboard()&&s.journey.location!=='naha';}
+ function quickTravelOptions(){return canQuickTravel()?quickDestinations.filter(d=>d.id!==s.journey.location):[];}
+ async function quickCrossing(location){
+  if(!quickTravelOptions().some(d=>d.id===location))return false;
+  const q=QUICK_CROSSING[location];
   ride={kind:'quick',location,elapsed:0,duration:1};
-  // Behind the veil Kitano-jima is finished before he is put there (world/kitano-on-demand.js).
-  void veil(()=>{
-   const arrive=()=>{ride=null;s.journey.location=location;delete s.journey.airportArrival;a.save();place(...q.stand,q.ground,q.facing);};
-   return location==='airport'&&world.kitano&&!world.kitano.loaded?world.kitano.prepare().then(arrive):arrive();
-  });
+  try{
+   await veil(async()=>{
+    // Load the target shore before moving the player or touching their save.
+    if(location==='mainland')await mainland.ensure();
+    if(location==='airport'&&world.kitano&&!world.kitano.loaded)await world.kitano.prepare();
+    if(location==='mainland')place(...mainlandWorld(MAINLAND.landing[0],MAINLAND.landing[2]),0,Math.PI);
+    else place(...q.stand,q.ground,q.facing);
+    s.journey.location=location;delete s.journey.airportArrival;a.save();
+   });
+   return true;
+  }catch{
+   a.menu('Quick Travel unavailable','The destination did not finish loading. Try again from the menu.',[['Close',a.close]]);
+   return false;
+  }finally{ride=null;}
  }
  function fly(location){
   a.close();ride={kind:'flight',location,elapsed:0,duration:12};aircraft.visible=true;
@@ -176,7 +192,7 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   if(p.world)return {at:new THREE.Vector3(...p.world),climb:false,shore:true};
   boat.updateWorldMatrix(true,false);return {at:boat.localToWorld(new THREE.Vector3(...p.local)),climb:!!p.climb,shore:false};
  }
- return {action,boat,goAshore,stayAboard,walkTarget,landingSigns,
+ return {action,boat,goAshore,stayAboard,walkTarget,landingSigns,quickTravelOptions,quickCrossing,
   walkReached(){if(walk&&++walk.index>=walk.route.length)walk=null;},cancelWalk(){walk=null;},get walking(){return !!walk;},
   /** The Go ashore / Stay aboard prompt: aboard, two minutes before she sails, until he has chosen. */
   get departurePrompt(){const d=ferryRun.departing;if(!d||walk||!aboard()||choice===ferryRun.operation?.id||d.stage==='closing-access')return null;return {at:d.at,to:d.to,time:serviceTime(d.at),place:placeName(d.to)};},

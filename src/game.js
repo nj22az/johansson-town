@@ -2136,6 +2136,19 @@ function visitPlace(s){
 }
 function toggleDir(open){if(inspector?.active)return;if(open){townBook?.home();updateDirectory();document.exitPointerLock?.();resetInput();}$('#directory').classList.toggle('hidden',!open);document.body.classList.toggle('town-menu-open',!!open);$('#directoryButton').setAttribute('aria-expanded',String(open));if(open)$('#closeDirectory').focus();else $('#directoryButton').focus();}
 $('#directoryButton').onclick=()=>toggleDir(true);$('#closeDirectory').onclick=()=>toggleDir(false);
+// Town Book shortcut only. Boarding at either port still follows its normal timetable.
+$('#quickTravelButton').onclick=()=>{
+ const options=()=>started&&!skiff?.active&&!roomLoading&&!stairPassage&&!catchingUp?islandPlay?.quickTravelOptions()??[]:[];
+ toggleDir(false);
+ const destinations=options();
+ activities.menu('Quick Travel',destinations.length?'Choose a port. No fare or waiting.':'Quick Travel is available ashore in Minato, Kitano-jima and Shiosaki.',[
+  ...destinations.map(({id,label})=>[label,()=>{
+   if(!options().some(d=>d.id===id)){activities.close();return;}
+   activities.close();pointWalk.cancel();clearNavigation();void islandPlay.quickCrossing(id);
+  }]),
+  ['Back to Town Book',()=>{activities.close();toggleDir(true);}],
+ ]);
+};
 $('#ferryOperationsButton').onclick=()=>{toggleDir(false);document.exitPointerLock?.();resetInput();ferryOperations?.open();};
 function updateDirectory(){
  {const m=pocketModel(),tile=$('#pocketButton');if(tile){tile.textContent=m.name;tile.setAttribute('aria-label',`Raise the ${m.name} camera (F)`);}}
