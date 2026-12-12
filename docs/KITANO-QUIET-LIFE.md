@@ -1,0 +1,14 @@
+# Kitano's working day and quieter play · 12 December 2026
+
+Nils asked for the feeling of discovering a living town in Shenmue, then made the boundary explicit: “make the UI less intrusive, we shouldn’t do progress without actively interacting with the objects.” The world runs on its own; the player's journal only changes when they do something. No original game's assets, text or code are used.
+
+## What to try
+- On Kitano-jima at about **09:25**, watch Kai walk from the pier to the passenger board. There is a second round shortly before 14:00. Actual line work always takes precedence. The same board gives the next **scheduled** departure and after the last boat it says tomorrow. Read it and speak to Kai for different information.
+- Walk down to Coral Bay or Turtle Cove for surf that fades away on the hill and does not play at the ferry landing. The place label now follows Kitano’s physical ground; walking ashore doesn’t call it Minato or make the whole island the airport.
+- Walk past the Fish Counter stamp without touching it. The card and points remain unchanged. Face the stand and use the nearby action to stamp it once. At the door of an accepted errand, use Collect, then Hand over at its destination. Touch or keyboard E are equivalent. A tap from outside arm’s reach can request a walk but won’t use the object on arrival.
+- Open **Town Book → Island journal**, or press **T**, to see stamps, errands and keepsakes. No persistent level badge, objective compass, floating points, reward cards or unsolicited ferry operations panel. The ferry panel is still under Ferry; departure choices remain available aboard. Previously earned points, stamps and keepsakes are retained. The date still rotates offers, but booting, idle time, walking and reading the journal earn nothing.
+
+## Review and verification
+Built on the draft Kitano cleanup (`dot/kitano-jima-cleanup`, original head `d0072bfd4b06986474802589be24190fe3aa1201`, [PR #10](https://github.com/nj22az/johansson-town/pull/10)). Review build only; no merge or publication. Does not add residents, change lighting or clock policy, alter the sailing schedule, or introduce a new quest.
+
+Runtime rebuilt. 57 focused checks passed for the new routine and notices, shoreline sound levels, geometry and routes, active-only stamp and errand progress, save compatibility and packaging. At 390 × 844 in software Chromium with touch enabled, the compiled game displayed Kai at his board point and opened the actual notice. The Town Book journal showed zero stamps and points after arrival; a touch action saved the stamp; a keyboard action picked up the bento and a touch action delivered it, with no automatic pickup or delivery merely from arriving. Safari on a physical phone, loudness on real speakers and the full repository guard are not signed off. A broader local run also reproduced the branch's unrelated animation-baseline mismatch for Vy and Sverker.

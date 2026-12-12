@@ -1,3 +1,21 @@
+# Kitano’s trail benches · 12 December 2026
+
+[Three bench designs and their checks](docs/KITANO-TRAIL-BENCHES.md). Four public seats rebuilt in the Kitano review draft; no publication.
+
+---
+
+# Kitano’s painted arrival · 12 December 2026
+
+[Art direction and verification](docs/KITANO-PAINTED-ARRIVAL.md). This is a local interactive-anime art pass in Kitano’s review draft, not a town-wide filter or a published release.
+
+---
+
+# Kitano's working day and quieter play · 12 December 2026
+
+[Kitano review notes and test walk](docs/KITANO-QUIET-LIFE.md). The working day and deliberate-only progress sit in the Kitano cleanup draft, not on the published main branch.
+
+---
+
 # Minato publication and Kitahama follow-up · 12 December 2026
 
 The cast update is live at https://nj22az.github.io/johansson-town/ from main at 47b2c11. GitHub Pages published successfully and the public boot asset and source hash matched. The thirteen gallery photographs use that build in local Chromium with staged poses, camera and placement. They show Johansson and sixteen residents. The Sakura Shōten spinoff is unchanged.

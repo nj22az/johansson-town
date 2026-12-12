@@ -81,7 +81,10 @@ test('keepsakes come from stats, once each, with their gift',()=>{
  let earned=[];
  for(let i=0;i<10;i++)earned.push(...recordStat(p,'errands',1,day).newAchievements.map(a=>a.id));
  assert.deepEqual(earned,['first-errand','errands-10']);
- assert.deepEqual(recordStat(p,'walkedMetres',20000,day).newAchievements.map(a=>a.id),['walk-5k','walk-20k']);
+ assert.deepEqual(recordStat(p,'walkedMetres',20000,day).newAchievements,[],'walking no longer earns keepsakes');
+ assert.ok(!achievementList(p).some(a=>a.id==='walk-5k'));
+ const saved=normalizeProgress({...p,achievements:{...p.achievements,'walk-5k':day}});
+ assert.ok(achievementList(saved).some(a=>a.id==='walk-5k'&&a.earned),'keep earned legacy keepsakes');
  assert.deepEqual(recordStat(p,'quartersComplete',5,day).newAchievements.map(a=>a.id),['quarter-stamped','quarters-all']);
  // Level 10 is itself a keepsake: a big award earns it in the same call.
  const r=award(p,{points:LEVEL_POINTS[10]-p.points,dayKey:day});
@@ -98,7 +101,7 @@ test('the streak carries over consecutive days, ignores repeat visits and restar
  assert.equal(visitDay(p,'2026-12-31').streak,2);
  const third=visitDay(p,'2027-01-01');
  assert.equal(third.streak,3,'across the new year');
- assert.ok(third.newAchievements.some(a=>a.id==='streak-3'));
+ assert.ok(!third.newAchievements.some(a=>a.id==='streak-3'),'legacy streaks no longer award progress');
  assert.equal(visitDay(p,'2027-01-04').streak,1,'a gap of two days starts again');
  assert.equal(p.streak.best,3);assert.equal(p.streak.days,4);
  assert.deepEqual(pick(visitDay(p,'2026-11-01')),{streak:1,firstVisitToday:false},'a clock set back changes nothing');
@@ -247,4 +250,14 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  hud.destroy();
  assert.equal(doc.body.children.length,0);assert.equal(clock.pending,0);
  assert.equal((doc.listeners.keydown||[]).length,0);
+});
+
+test('journal-only UI never adds a level pill, objective arrow or reward cards to the view',()=>{
+ const doc=fakeDocument();
+ const hud=createPlayHud({doc,minimal:true});
+ for(const id of ['playObjective','playBadge','playCards','playToasts'])assert.equal(hud.element.find(e=>e.id===id),undefined);
+ hud.openJournal();
+ assert.equal(hud.element.find(e=>e.id==='playJournalBackdrop').hidden,false);
+ hud.closeJournal();
+ hud.destroy();
 });

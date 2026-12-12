@@ -19,7 +19,7 @@ export const lanternIsland=(x,z)=>[LAST_LANTERN.u+z,LAST_LANTERN.v-x];
 export const LANTERN_TRAIL=Object.freeze([[-13,76],[-16.9,75],lanternIsland(0,4.75)]);
 export const LAST_LANTERN_SHOP=Object.freeze({
  id:'coral-bay-bar',title:LAST_LANTERN_TITLE,
- line:'Coral Bay’s beach pub, built with timbers salvaged from an old boat. Sakura Trading sends the juice and Umineko over on the Minato ferry. This is also the counter for the rental parasols.',
+ line:'Coral Bay’s beach pub, built with timbers salvaged from an old boat. Sakura Trading sends the juice and Umineko over on the Minato ferry.',
  items:[['Umineko lager, cold bottle',300],['Shikuwasa juice',150]],
 });
 export const LANTERN_FLOORS=Object.freeze([

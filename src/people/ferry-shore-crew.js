@@ -5,7 +5,9 @@ import {FERRY_SHORE,FERRY_WORKING_DAY} from './ferry-crew.js';
 import {createShoreWalker,worldPoint,setWorldPoint,SHORE_RADIUS as R} from './shore-walker.js';
 import {callToQuay} from './shore-duty.js';
 import {quayClaim} from './quay-breaks.js';
-import {FERRY_TIMETABLE} from '../world/ferry-timetable.js';
+import {KITANO_LAST_BOAT,KITANO_BOARD,KITANO_BOARD_CHECK,kitanoBoardRound,kaiPierLine} from '../world/kitano-pier-life.js';
+import {fullLife} from './full-life.js';
+import {yawFacing} from './stand-points.js';
 
 /**
  * One real shore body at each berth, the roster's line hands (people/roster.js SHORE_ROLES; ferry-crew.js FERRY_SHORE):
@@ -20,7 +22,7 @@ import {FERRY_TIMETABLE} from '../world/ferry-timetable.js';
 /** Where Kai sleeps: the Shiroma house's gate (kitano-hamlet-layout.js kitano-2), in the world. */
 export const KITANO_HOME=(()=>{const p=KITANO_HAMLET.plots.find(p=>p.id==='kitano-2'),{door}=hamletGate(p,1.1);const [x,z]=airportWorld(door[0],door[1]);return Object.freeze([x,z]);})();
 /** The Kitano hand's day: out of the house before the crew sign on, home once the last boat has left Kitano-jima's pier (ferry-timetable.js). */
-export const KITANO_HAND_DAY=Object.freeze({out:FERRY_WORKING_DAY.signOn-5,home:Math.max(...FERRY_TIMETABLE.filter(s=>s.from==='airport').map(s=>s.departs))+5});
+export const KITANO_HAND_DAY=Object.freeze({out:FERRY_WORKING_DAY.signOn-5,home:KITANO_LAST_BOAT+5});
 const minute=m=>((m%1440)+1440)%1440;
 export const kitanoHandOut=minutes=>{const m=minute(minutes);return m>=KITANO_HAND_DAY.out&&m<KITANO_HAND_DAY.home;};
 /** How far round the straight line a route may look: the quay's way round the port building, Kitano's round the hamlet's walls. */
@@ -42,7 +44,10 @@ export function createFerryShoreCrew({shoreParent,shoreColliders=[],characters,r
    const [x,z]=airportWorld(...KITANO_PIER_STAND);home=[x,airportSurface(x,z,R)?.y??.1,z];setWorldPoint(g,home);
    actor=characters?.attach(g,kitano.name);
    const a=new THREE.Object3D();a.position.y=1.2;g.add(a);
-   register?.(a,'Talk to '+kitano.name,()=>onAction?.('inspect',kitano.name,(g.userData.activity||'Standing by for the ferry’s shore lines.')+' '+kitano.why));
+   register?.(a,'Talk to '+kitano.name,()=>{
+    const b=bodies.get(port);
+    onAction?.('inspect',kitano.name,kaiPierLine({task:b.task,state:b.state,rest:b.rest,minutes:b.minutes??720}));
+   });
   }
   const b={port,g,actor,name:g.userData.name,home,route:[],index:0,search:null,task:null,blocked:null,state:'standing by',elapsed:0,returning:false,taken:false,rest:null};
   bodies.set(port,b);return b;
@@ -52,6 +57,7 @@ export function createFerryShoreCrew({shoreParent,shoreColliders=[],characters,r
   const u=b.g.userData;
   // The street body goes back to where it was taken from (its doorway); Kai's post is always the pier.
   if(b.port==='town')b.home=worldPoint(b.g);
+  if(u.lookSource==='kitano-board'){delete u.lookSource;delete u.lookTarget;}
   u.ferryShoreTask=true;u.sleeping=false;u.sleepBlend=0;u.tipsy=0;u.socialPose='Idle';u.walking=true;
   delete u.seatHeight;delete u.heldItem;delete u.heldPortion;delete u.chairBlend;delete u.indoors;delete u.usingTownObject;
   b.g.visible=true;b.taken=true;b.rest=null;
@@ -76,7 +82,7 @@ export function createFerryShoreCrew({shoreParent,shoreColliders=[],characters,r
  function update(dt,tasks,workReady=true,minutes=0){
   const active=new Set(tasks.map(t=>t.id));
   // Kai is at his pier (or at home) from the first frame, not from the first call for lines.
-  body('airport');
+  const kai=body('airport');if(kai)kai.minutes=minutes;
   for(const task of tasks)assign(task);
   for(const b of bodies.values()){
    if(b.task&&!active.has(b.task.id)){
@@ -110,8 +116,36 @@ export function createFerryShoreCrew({shoreParent,shoreColliders=[],characters,r
   // Lunch between calls on one of the pier's shared spots (quay-breaks.js, world/quay-spots.js): out to it, facing the
   // bitt, and back to his post when the break is over. A call for lines takes him from it like from anywhere.
   const lunch=out?quayClaim(b.name,minutes):null;
+  const board=out&&!lunch&&fullLife()&&kitanoBoardRound(minutes);
+  const pier=()=>walker.plan(b,b.home,{margin:MARGIN.airport});
+  const turnTo=yaw=>{
+   const diff=Math.atan2(Math.sin(yaw-b.g.rotation.y),Math.cos(yaw-b.g.rotation.y));
+   b.g.rotation.y+=Math.max(-dt*2.6,Math.min(dt*2.6,diff));
+  };
+  if(board&&b.rest===null){
+   const [x,z]=airportWorld(...KITANO_BOARD_CHECK);
+   b.rest='to board';walker.plan(b,[x,airportSurface(x,z,R)?.y??b.home[1],z],{margin:MARGIN.airport});
+  }
+  if(!board&&(b.rest==='to board'||b.rest==='at board'||b.rest==='board unavailable')){
+   if(u.lookSource==='kitano-board'){delete u.lookSource;delete u.lookTarget;}
+   b.rest='back from board';pier();
+  }
+  if(b.rest==='return unavailable'&&board)b.rest=null;
+  if(b.rest==='return unavailable'&&!out)b.rest=null;
+  if(b.rest==='to board'||b.rest==='back from board'){
+   const going=b.rest==='to board',arrived=walker.step(b,dt);
+   u.walking=!arrived;u.socialPose='Idle';
+   if(b.blocked){b.rest=going?'board unavailable':'return unavailable';b.blocked=null;u.walking=false;}
+   else if(arrived)b.rest=going?'at board':null;
+   else{u.activity=going?'Walking to the landing board':'Heading back to the pier';return;}
+  }
+  if(b.rest==='at board'){
+   const p=worldPoint(b.g),[x,z]=airportWorld(KITANO_BOARD.u,KITANO_BOARD.v);
+   turnTo(yawFacing([x-p[0],z-p[2]]));b.state='at board';u.walking=false;u.socialPose='Idle';u.activity='Checking the passenger timetable';
+   u.lookTarget=[x,p[1]+1.65,z];u.lookSource='kitano-board';return;
+  }
   if(lunch&&b.rest===null){const s=lunch.spot;b.rest='to lunch';b.lunchYaw=lunch.yaw;walker.plan(b,[s.x,airportSurface(s.x,s.z,R)?.y??b.home[1],s.z],{margin:MARGIN.airport});}
-  if(b.rest==='at lunch'&&!lunch){b.rest='back from lunch';u.socialPose='Idle';walker.plan(b,b.home,{margin:MARGIN.airport});}
+  if((b.rest==='at lunch'||b.rest==='to lunch')&&!lunch){b.rest='back from lunch';u.socialPose='Idle';walker.plan(b,b.home,{margin:MARGIN.airport});}
   if(b.rest==='to lunch'||b.rest==='back from lunch'){
    const arrived=walker.step(b,dt);u.walking=!arrived;u.socialPose='Idle';
    if(b.blocked){b.blocked=null;b.rest=null;u.walking=false;u.activity='Standing by at the ferry pier';return;}
@@ -120,8 +154,7 @@ export function createFerryShoreCrew({shoreParent,shoreColliders=[],characters,r
    if(b.rest)return;
   }
   if(b.rest==='at lunch'){
-   const diff=Math.atan2(Math.sin(b.lunchYaw-b.g.rotation.y),Math.cos(b.lunchYaw-b.g.rotation.y));
-   b.g.rotation.y+=Math.max(-dt*2.6,Math.min(dt*2.6,diff));u.walking=false;u.socialPose='Idle';
+   turnTo(b.lunchYaw);u.walking=false;u.socialPose='Idle';
    u.activity=lunch.activity+', on '+lunch.spot.name;return;
   }
   if(!out&&b.rest===null){b.rest='going home';const [x,z]=KITANO_HOME;walker.plan(b,[x,airportSurface(x,z,R)?.y??b.home[1],z],{margin:MARGIN.airport});}

@@ -131,8 +131,8 @@ export const FEED_PLACES=Object.freeze([
   activity:{hold:['coffee'],chance:.3,sit:0},
   shot:{at:HARBOUR_PARK_SEATS[1].stand,camera:{pos:[20.3,2.4,-38],at:[HARBOUR_POND.x,1,HARBOUR_POND.z]}}},
  {id:'coral-bay',name:'Coral Bay on Kitano-jima',short:'Coral Bay',kind:'outdoor',regulars:['Thuan','Johansson','Kai'],
-  things:['the beach bar','a rented parasol','the leaning coconut palms','the turquoise shallows','a bottle of Umineko on ice','the Coral Bay notice'],
-  doing:['dozing under a rented parasol','paddling in the shallows','queueing at the beach bar','reading on the bench','watching the commuter plane climb away','burying someone’s feet in the sand'],
+  things:['the beach bar','the leaning coconut palms','the turquoise shallows','a bottle of Umineko on ice','the Coral Bay notice'],
+  doing:['dozing in palm shade','paddling in the shallows','queueing at the beach bar','reading on the bench','watching the commuter plane climb away','burying someone’s feet in the sand'],
   activity:{hold:['can','bottle'],chance:.7,sit:.35},
   shot:{at:[133.9,-43],camera:{pos:[140.8,1.6,-37.3],at:[127.2,1,-49.6]},time:780}},
 

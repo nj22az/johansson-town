@@ -86,12 +86,12 @@ export const ACHIEVEMENTS=Object.freeze([
  {id:'errands-10',name:'Ten Kind Errands',description:'Finish ten errands.',reward:15,test:s=>s.errands>=10},
  {id:'errands-50',name:'The Town\'s Courier',description:'Finish fifty errands.',reward:30,test:s=>s.errands>=50},
  {id:'brisk-5',name:'Brisk and Cheerful',description:'Finish five errands briskly.',reward:10,test:s=>s.briskErrands>=5},
- {id:'streak-3',name:'Three Days Running',description:'Visit the island three days in a row.',reward:10,test:s=>s.bestStreak>=3},
- {id:'streak-7',name:'A Week on the Island',description:'Visit seven days in a row.',reward:20,test:s=>s.bestStreak>=7},
- {id:'days-30',name:'A Month of Mornings',description:'Visit on thirty different days.',reward:30,test:s=>s.daysVisited>=30},
+ {id:'streak-3',legacy:true,name:'Three Days Running',description:'Visit the island three days in a row.',reward:10,test:s=>s.bestStreak>=3},
+ {id:'streak-7',legacy:true,name:'A Week on the Island',description:'Visit seven days in a row.',reward:20,test:s=>s.bestStreak>=7},
+ {id:'days-30',legacy:true,name:'A Month of Mornings',description:'Visit on thirty different days.',reward:30,test:s=>s.daysVisited>=30},
  {id:'quarters-all',name:'Every Corner',description:'Stamp every quarter of the town.',reward:20,test:s=>s.quartersComplete>=5},
- {id:'walk-5k',name:'Sandal Miles',description:'Walk five kilometres in all.',reward:10,test:s=>s.walkedMetres>=5000},
- {id:'walk-20k',name:'Island Legs',description:'Walk twenty kilometres in all.',reward:15,test:s=>s.walkedMetres>=20000},
+ {id:'walk-5k',legacy:true,name:'Sandal Miles',description:'Walk five kilometres in all.',reward:10,test:s=>s.walkedMetres>=5000},
+ {id:'walk-20k',legacy:true,name:'Island Legs',description:'Walk twenty kilometres in all.',reward:15,test:s=>s.walkedMetres>=20000},
  {id:'level-10',name:'Town Favourite',description:'Reach level 10.',reward:0,test:s=>s.level>=10},
 ]);
 
@@ -219,7 +219,7 @@ export function checkAchievements(progress,dayKey=deviceDayKey()){
  const earned=[];let levelUp=null;
  for(let pass=0;pass<ACHIEVEMENTS.length;pass++){
   const view=statsView(progress);
-  const fresh=ACHIEVEMENTS.filter(a=>!progress.achievements[a.id]&&a.test(view));
+  const fresh=ACHIEVEMENTS.filter(a=>!a.legacy&&!progress.achievements[a.id]&&a.test(view));
   if(!fresh.length)break;
   for(const a of fresh){
    progress.achievements[a.id]=validDay(dayKey)!==null?dayKey:true;
@@ -291,5 +291,5 @@ export function progressView(progress){
 
 /** Every keepsake with whether it is earned, for the journal. */
 export function achievementList(progress){
- return ACHIEVEMENTS.map(a=>({id:a.id,name:a.name,description:a.description,reward:a.reward,earned:!!progress.achievements[a.id]}));
+ return ACHIEVEMENTS.filter(a=>!a.legacy||progress.achievements[a.id]).map(a=>({id:a.id,name:a.name,description:a.description,reward:a.reward,earned:!!progress.achievements[a.id]}));
 }

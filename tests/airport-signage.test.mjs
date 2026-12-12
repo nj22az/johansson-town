@@ -9,9 +9,15 @@ import {SEA_LEVEL} from '../src/world/ocean.js';
 
 test('airport signs present their textured front to the actual customer and gate anchors',()=>{
  installDOM();
- const group=new THREE.Group(),island=new THREE.Group(),anchors=new Map();
+ const group=new THREE.Group(),island=new THREE.Group(),anchors=new Map(),benches=[];
  island.position.set(AIRPORT_ISLAND.x,SEA_LEVEL,AIRPORT_ISLAND.z);island.rotation.y=AIRPORT_ISLAND.yaw;group.add(island);
- buildAirportDistrict({world:{group,airportIsland:{group:island},colliders:[]},register:(a,label)=>anchors.set(label,a),onAction(){}});
+ const actions=new Map(),world={group,airportIsland:{group:island},colliders:[],minutes:721};
+ let read;
+ buildAirportDistrict({world,register:(a,label,action)=>{anchors.set(label,a);actions.set(label,action);if(label==='Sit on the bench')benches.push(a);},onAction(kind,title,text){read={kind,title,text};}});
+ actions.get('Read the landing board')();
+ assert.equal(read.kind,'read');assert.match(read.text,/Next scheduled boat to Minato: 14:08/);
+ world.minutes=23*60;actions.get('Read the landing board')();
+ assert.match(read.text,/tomorrow: 08:08/);
  group.updateMatrixWorld(true);
  const ray=new THREE.Raycaster();
  function facesCustomer(text,label){
@@ -29,4 +35,15 @@ test('airport signs present their textured front to the actual customer and gate
  for(const shop of AIRPORT_SHOPS)facesCustomer(shop.title,'Visit '+shop.title);
  for(const gate of AIRPORT_GATES)facesCustomer(gate.title,'Read gate '+gate.id);
  facesCustomer('CORAL BAY ↓  ·  HINATA LOOKOUT ↗','Read the island trail map');
+ facesCustomer('KITANO-JIMA · ISLAND WALKS','Read the landing board');
+ facesCustomer('CORAL BAY  /  HINATA','Read the trail fork sign');
+ assert.deepEqual(AIRPORT_SHOPS.map(s=>s.items),[[['Departure coffee',100],['Airport noodle lunch',280]]]);
+ assert.deepEqual(AIRPORT_GATES.map(g=>g.id),[1]);
+ assert.equal(anchors.has('Visit Island Crafts'),false);
+ assert.equal(anchors.has('Read gate 2'),false);
+ assert.equal(island.getObjectByName('Rental parasol'),undefined);
+ for(const {userData:{seat}} of benches){
+  const [x,,z]=seat.position,[sx,,sz]=seat.stand;
+  assert.ok((sx-x)*-Math.sin(seat.yaw)+(sz-z)*-Math.cos(seat.yaw)>1,seat.id+' must be used from its front');
+ }
 });

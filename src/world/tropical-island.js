@@ -1,3 +1,4 @@
+import {kitanoPaint} from './kitano-painted-look.js';
 import {LAST_LANTERN,LANTERN_TRAIL,clearLanternPlant} from './last-lantern-plan.js';
 import * as THREE from '../../vendor/three.module.js';
 import {coconutPalm,rainforestTree,pandanus,bananaPlant,fern,shrub,grassTuft,rock,driftwood,shell} from './vegetation-kit.js';
@@ -20,7 +21,7 @@ import {TREE_REBUILD,treeDesignGeometry,PALM_VARIANTS,FOREST_VARIANTS} from './t
  *   the old reclaimed plateau, fenced at v = 16.75. A strip of beach beyond the runway
  *   that nobody walks on: it is what passengers see from the plane.
  * - West: the ferry quay (cargo court and pier), where the Minato car ferry lands.
- * - Terminal plaza, beside check-in: three kiosks a traveller needs and the departure
+ * - Terminal plaza, beside check-in: a refreshments counter and the departure
  *   lounge, a thatched shelter looking at the runway.
  * - South-west: Coral Bay, the long crescent of sand under leaning coconut palms, the
  *   reason people come over on the ferry with a towel.
@@ -49,13 +50,11 @@ export const TROPIC_OUTLINE=Object.freeze(closedSpline(OUTLINE_POINTS).map(p=>Ob
 export const TROPIC_PLACES=Object.freeze({
  fence:16.75,
  plaza:Object.freeze({minX:-8,maxX:36,minZ:21,maxZ:34}),
- kiosks:Object.freeze([[3.5,31.6],[12,31.6],[20.5,31.6]].map(Object.freeze)),
+ refreshments:Object.freeze([12,31.6]),
  lounge:Object.freeze([29.5,26.5]),
  coralBay:Object.freeze([-14,80]),
  /** The beach bar at the top of Coral Bay's sand, where the trail comes out of the palms. */
  beachBar:Object.freeze([LAST_LANTERN.u,LAST_LANTERN.v]),
- /** Parasols and towels the bar rents out, on the dry sand below it. */
- parasols:Object.freeze([[-30,82],[-22,84.5],[-6,82.5]].map(Object.freeze)),
  lookout:Object.freeze([54,68]),
  turtleCove:Object.freeze([92,64]),
  quayU:-53,
@@ -170,7 +169,6 @@ export function tropicalPlantings(){
   if(Math.hypot(u-P.lookout[0],v-P.lookout[1])<(r>1?(u<P.lookout[0]+6?26:14):5)+r)return false;
   if(Math.hypot(u-P.coralBay[0],v-P.coralBay[1])<5+r)return false;
   if(Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<6+r)return false;
-  if(P.parasols.some(([x,z])=>Math.hypot(u-x,v-z)<3+r))return false;
   return plantingTrailDistance(u,v)>1.6+r;
  };
  const airside=(u,v)=>v<P.fence+1.5&&v>-16;
@@ -243,12 +241,13 @@ export function tropicalPlantings(){
  // placement so the fixed seed elsewhere on the island does not change.
  const clear=(list,r)=>list.filter(p=>clearLanternPlant(p.u,p.v,r*p.scale)&&distanceToTrails(p.u,p.v,[LANTERN_TRAIL])>1.0+Math.min(r*p.scale,.8));
  plantings={palms:clear(palms,4.8),trees:clear(trees,4.4),bushes:clear(bushes,.48),
-  pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2),
+  pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2).filter(p=>Math.abs(p.u-P.lookout[0])>3.18||Math.abs(p.v-P.lookout[1])>3.18),
   rocks:clear(rocks,.75),driftwood:clear(driftwood,.65),shells};
  return plantings;
 }
 
-const SAND=new THREE.Color(0xf6ead0),WET=new THREE.Color(0xe3d2ad),LAWN=new THREE.Color(0x76a654),JUNGLE=new THREE.Color(0x4a8139),HIGH=new THREE.Color(0x3d7234),TRAIL=new THREE.Color(0xdcc597),QUAY=new THREE.Color(0xb9b4a6);
+const SAND=new THREE.Color(0xf1e3c9),WET=new THREE.Color(0xdac6a0),LAWN=new THREE.Color(0x87a76a),JUNGLE=new THREE.Color(0x567c50),HIGH=new THREE.Color(0x3e6958),TRAIL=new THREE.Color(0xe0c797),QUAY=new THREE.Color(0xb9b4a6);
+const SHRUB_SHADE=new THREE.Color(0x718c64),SUN_GRASS=new THREE.Color(0xabaf7c);
 
 function terrainGeometry(){
  const H=grid(),G=TROPIC_GRID,pos=new Float32Array((NX+1)*(NZ+1)*3),col=new Float32Array((NX+1)*(NZ+1)*3),idx=[],c=new THREE.Color();
@@ -260,8 +259,12 @@ function terrainGeometry(){
   if(h>3)c.lerp(HIGH,smooth(3,12,h));
   if(u<-50&&v>17&&v<39&&d<4)c.copy(QUAY);
   const t=trailDistance(u,v);if(t<1.8&&d>1)c.lerp(TRAIL,1-smooth(.9,1.8,t));
-  // A faint, fixed mottling so the lawn and sand do not read as plastic.
-  const m=1+.04*Math.sin(u*1.7+v*.9)*Math.cos(v*1.3-u*.4);col.set([c.r*m,c.g*m,c.b*m],k*3);
+  // Wide, overlapping pigment masses, anchored to the island (no crawling noise
+  // as the camera moves). Keep sand and the walking trail warm and easy to read.
+  const wash=.60*Math.sin(u*.39+v*.23)+.25*Math.sin(v*.92-u*.51)+.15*Math.sin(u*1.83+v*.47);
+  const canopy=smooth(5,12,d)*smooth(.9,2.1,t)*(1-smooth(5,14,h)*.6);
+  c.lerp(wash<0?SHRUB_SHADE:SUN_GRASS,Math.abs(wash)*canopy*.42);
+  const m=1+.046*wash;col.set([c.r*m,c.g*m,c.b*m],k*3);
  }
  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
   const a=j*(NX+1)+i,b=a+1,c2=a+NX+1,d=c2+1;
@@ -285,7 +288,13 @@ function terrainGeometry(){
  */
 export function buildTropicalIsland(group,{plants=true}={}){
  const mat=(color,extra={})=>new THREE.MeshStandardMaterial({color,roughness:.95,...extra});
- const terrain=new THREE.Mesh(terrainGeometry(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
+ const terrainG=terrainGeometry(),paper=kitanoPaint('sand'),terrainMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
+ if(paper){
+  const p=terrainG.attributes.position,uv=new Float32Array(p.count*2);
+  for(let i=0;i<p.count;i++){uv[i*2]=p.getX(i)/paper.metres;uv[i*2+1]=p.getZ(i)/paper.metres;}
+  terrainG.setAttribute('uv',new THREE.BufferAttribute(uv,2));terrainMat.map=paper.map;
+ }
+ const terrain=new THREE.Mesh(terrainG,terrainMat);
  terrain.name='Kitano-jima island ground';terrain.receiveShadow=true;group.add(terrain);
  // The ferry quay's face, where the cargo court meets deep water.
  const quay=new THREE.Mesh(new THREE.BoxGeometry(1.2,4,19),mat(0xa8a396));quay.name='Kitano-jima ferry quay wall';quay.position.set(TROPIC_PLACES.quayU-.2,-.92,28);quay.userData.staticProp=true;group.add(quay);
