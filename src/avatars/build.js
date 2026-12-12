@@ -26,7 +26,7 @@ import {pleatedSkirtGeometry} from './pleated-skirt.js';
 import {celFrom} from '../render/cel.js';
 import {createTowelFit} from './towel-fit.js';
 import {addPoliceCap,policeCapTuck,addPoliceJacket,addDutyBelt} from './police-uniform.js';
-import {addKerchief,kerchiefTuck} from './kerchief.js';
+import {addFittedHat,fittedHat,tuckWeight} from './fitted-hats.js';
 import {GARMENT,PLAIN_UV,torsoUV,sleeveUV,shortSleeve,paintGarment,SLEEVED_LONG,KARIYUSHI,kariyushiBody,UNDER,collarChart,collarStrip,SHIRT_SLEEVES,ACCENT_SLEEVES,UNDERSHIRT_ARMS,SLEEVE_END} from './garment.js';
 import {ASSET_HATS,isAssetHat,assetHatPieces,hatTuck,weaveTexture} from './hat-assets.js';
 import {figureLight,lightFigure} from './figure-light.js';
@@ -585,7 +585,7 @@ function footprint(list,r,at,bone,hex,s){
  for(let i=0;i<P.count;i+=3){P.setXYZ(i+2,P.getX(i+1),P.getY(i+1),P.getZ(i+1));N.setXYZ(i+2,N.getX(i+1),N.getY(i+1),N.getZ(i+1));}
  return part(list,g,bone,hex,M(at[0],at[1],at[2],0,0,0,...s));
 }
-/** The builder's own tools, for the wardrobe pieces built in their own modules (police-uniform.js, kerchief.js). */
+/** The builder's own tools, for the wardrobe pieces built in their own modules (police-uniform.js, fitted-hats.js). */
 const avatarKit=()=>({part,ball,tube,limb,M,HAIR,latheRadius,torsoProfile,bodyVolume,laidFrames,clothStrip});
 /**
  * Smooth normals for a part that part() has split into separate triangles: each corner takes the sum of the faces that
@@ -655,12 +655,12 @@ function sculptedHair(S,radius){
 const SCULPTED_HAIR=new Set(['softbob','tiedback','softwave','sweptmop']);
 const HAIR=Object.freeze({
  crop:{front:.46,side:.02,back:-.5,radius:1.07,faceHalf:.78},
- sidepart:{front:.4,swoop:.28,side:0,back:-.5,radius:1.08,faceHalf:.78},
+ sidepart:{fine:true,locks:[[-.54,.1,.09],[-.21,.08,.07],[.15,.095,.08],[.48,.06,.12]],sweep:.44,front:.38,swoop:.28,side:0,back:-.5,radius:1.08,faceHalf:.78},
  bob:{front:.24,side:-.62,back:-.66,radius:1.12,faceHalf:.64},
  longfringe:{fringe:.30,front:.24,side:-.5,back:-.7,radius:1.10,faceHalf:.72},
  long:{front:.3,side:-.62,back:-.7,radius:1.11,faceHalf:.64},
  ponytail:{front:.44,side:.02,back:-.25,radius:1.08,faceHalf:.78},
- braids:{front:.4,swoop:.26,side:-.12,back:-.6,radius:1.08,faceHalf:.74},
+ braids:{fine:true,locks:[[-.32,.08,.06],[.24,.14,.08],[.51,.08,.12]],sweep:.25,front:.37,swoop:.26,side:-.12,back:-.6,radius:1.08,faceHalf:.74},
  longbraids:{front:.5,swoop:.31,side:-.12,back:-.6,radius:1.07,faceHalf:.76},
  bun:{front:.46,side:.02,back:-.32,radius:1.07,faceHalf:.78},
  spiky:{front:.5,side:.05,back:-.34,radius:1.08,faceHalf:.78},
@@ -687,9 +687,14 @@ const HAIR=Object.freeze({
  pigtails:{front:.4,side:-.1,back:-.3,radius:1.08,faceHalf:.76},
  twinbuns:{front:.42,side:-.04,back:-.36,radius:1.08,faceHalf:.76},
 });
+/** The ear opening every hairstyle is cut with (owner, 11 Dec 2026: "some are
+ * missing ears"): hair is tucked behind the ear, never over it — a small curved
+ * opening round each ear, as the horseshoe and braids already had. In unit head
+ * space the ear sits at y≈-.06, z≈.02 (see ears in buildAvatar). */
+export const earOpeningField=v=>v.z>-.42?(Math.hypot((v.y+.06)/.21,(v.z-.02)/.24)-1)*.1:1;
 function hairCap(style,flip,spec=HAIR[style]){
  if(!spec)return null;
- if(!spec.snug)return cutHairCap(style,flip,spec);
+ if(!spec.snug)return cutHairCap(style,flip,{...spec,ears:true});
  const g=new THREE.SphereGeometry(1,64,44),pos=g.attributes.position,v=new THREE.Vector3();
  // The sphere's seam (its first and last meridian) made exactly one, so no pinholes show along it.
  for(let iy=0;iy<=44;iy++)pos.setXYZ(iy*65+64,pos.getX(iy*65),pos.getY(iy*65),pos.getZ(iy*65));
@@ -708,13 +713,9 @@ function hairCap(style,flip,spec=HAIR[style]){
   // yes/no, so the hairline is a clean curve where the cap meets the head, not stair steps.
   const outFace=Math.max(.18-v.z,Math.abs(v.x)-spec.faceHalf,v.y-front);
   const low=THREE.MathUtils.lerp(spec.side,spec.back,THREE.MathUtils.smoothstep(-v.z,-.2,.7));
-  // Leave a small curved opening around the ears on the original braid cap.
-  // The fringe and plaits keep their original silhouette.
-  const earOpening=style==='braids'&&v.z>-.32?Math.hypot((v.y+.055)/.19,(v.z-.03)/.215)-1:1;
-  const f=spec.field?spec.field(v):Math.min(outFace,v.y-low,earOpening*.1),keep=f>0;
+  const f=Math.min(spec.field?spec.field(v):Math.min(outFace,v.y-low),earOpeningField(v)),keep=f>0;
   // Bare scalp is tucked just inside the head; a close crop needs only a short step.
-  // (A towel turban is snug at its edge and swells behind it: spec.snug, spec.swell; its edge goes in gently, spec.inner
-  // and spec.tuck, so where it meets the skin is a smooth line across the mesh, not along its triangles.)
+  // Ease the edge into the scalp so the hairline does not follow triangle edges.
   const sw=spec.snug?THREE.MathUtils.smoothstep(f,0,spec.swell):1;
   const full=THREE.MathUtils.lerp(spec.snug??spec.radius,spec.radius*(1+(spec.lift&&v.y>0?v.y*spec.lift:0)),sw),inner=spec.inner??(spec.radius<1.04?.985:.8);
   const tuck=spec.tuck??.035,w=THREE.MathUtils.smoothstep(f,-tuck,tuck),r=THREE.MathUtils.lerp(inner,full,w);keepAt[i]=w;fieldAt[i]=f;
@@ -736,7 +737,7 @@ function cutHairCap(style,flip,spec){
  // The line at the sides and back, and how far a point is inside the hair (positive) or out of it (negative).
  const lowAt=v=>THREE.MathUtils.lerp(spec.side,spec.back,smooth(-v.z,-.2,.7));
  const fieldOf=v=>{
-  if(spec.field)return spec.field(v);
+  if(spec.field)return spec.ears?Math.min(spec.field(v),earOpeningField(v)):spec.field(v);
   // The fringe: straight across (arched a little, so it frames the brow), or swept down to one side from a parting.
   let front=spec.front+.06*(v.x/spec.faceHalf)**2;
   if(spec.locks){
@@ -756,9 +757,7 @@ function cutHairCap(style,flip,spec){
   const a=Math.abs(v.x)-spec.faceHalf,b=v.y-front,k=.24,h=Math.max(k-Math.abs(a-b),0)/k;
   const outFace=Math.max(.18-v.z,Math.max(a,b)+h*h*k*.25);
   const c=v.y-lowAt(v),kk=.16,hh=Math.max(kk-Math.abs(outFace-c),0)/kk;
-  // A small curved opening round the ears on the braids.
-  const ear=style==='braids'&&v.z>-.32?Math.hypot((v.y+.055)/.19,(v.z-.03)/.215)-1:1;
-  return Math.min(Math.min(outFace,c)-hh*hh*kk*.25,ear*.1);
+  return Math.min(Math.min(outFace,c)-hh*hh*kk*.25,spec.ears?earOpeningField(v):1);
  };
  // (A piece that covers only part of the head, a beard, takes a finer patch of the sphere: spec.patch.)
  const segments=spec.fringe||spec.fine?128:64,rings=spec.fringe||spec.fine?88:44;
@@ -851,14 +850,39 @@ function addHair(list,recipe,m){
   }
  }
  if(style==='longfringe')part(list,longFringeGeometry(recipe,m),tailShare,c);
- if(style==='long'){ball(list,R*.95,at(0,cy-R*.72,-R*.55),tailShare,c,[1.05,1.25,.5]);}
- if(style==='ponytail'){ball(list,R*.34,at(0,cy+R*.1,-R*1.05),'head',c,[1,1,1]);ball(list,R*.3,at(0,cy-R*.45,-R*1.18),tailShare,c,[.9,1.9,.9]);ball(list,R*.16,at(0,cy+R*.1,-R*1.2),'head',recipe.outfit.accent);}
+ if(style==='long')part(list,longFringeGeometry({...recipe,hair:{...recipe.hair,length:0}},m),tailShare,c);
+ // Root each lock inside the crown, round out the middle and draw the tip to a point.
+ function lock(points,width,share){
+  const curve=new THREE.CatmullRomCurve3(points.map(([x,y,z])=>new THREE.Vector3(x*S[0],m.headCentre+y*R,z*R)));
+  const g=new THREE.TubeGeometry(curve,12,width*R,10,false),p=g.attributes.position,v=new THREE.Vector3();
+  for(let row=0;row<=12;row++){
+   const t=row/12,centre=curve.getPointAt(t),scale=(.54+.46*THREE.MathUtils.smoothstep(t,0,.4))*(1-t**3);
+   for(let j=0;j<=10;j++){
+    const i=row*11+j;
+    v.fromBufferAttribute(p,i).sub(centre).multiplyScalar(scale).add(centre);
+    p.setXYZ(i,v.x,v.y,v.z);
+   }
+  }
+  g.computeVertexNormals();part(list,g,share,c);
+ }
+ if(style==='ponytail'){
+  lock([[0,.08,-.87],[0,.055,-1.14],[0,-.32,-1.29],[0,-.81,-1.20],[side*.12,-1.19,-1.29]],.29,tailShare);
+  ball(list,R*.205,at(0,cy+.06*R,-1.09*R),'head',recipe.hair.tieColour,[1,1,.48]);
+ }
  if(style==='bun'){ball(list,R*.42,at(0,cy+R*.95,-R*.3),'head',c);}
  if(style==='topknot'){ball(list,R*.24,at(0,cy+R*1.02,-R*.05),'head',c,[1,1.25,1.4],10,8);ball(list,R*.1,at(0,cy+R*.98,-R*.18),'head',dark,[1.3,1,1],8,6);}
  if(style==='twinbuns')for(const s of [-1,1])ball(list,R*.32,at(s*R*.62,cy+R*.82,-R*.18),'head',c);
- if(style==='pigtails')for(const s of [-1,1]){ball(list,R*.2,at(s*R*.92,cy+R*.05,-R*.25),'head',recipe.outfit.accent,[1,1,1],8,6);ball(list,R*.24,at(s*R*1.08,cy-R*.4,-R*.3),'head',c,[.9,1.8,.9]);}
- if(style==='spiky')for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const x=Math.cos(a)*R*.55,z=Math.sin(a)*R*.5-R*.1;
-  const g=new THREE.ConeGeometry(R*.2,R*.5,6);part(list,g,'head',c,M(x,m.headY+cy+R*.88,z,Math.sin(a)*.5,0,-Math.cos(a)*.5));}
+ if(style==='pigtails')for(const s of [-1,1]){
+  const name=s>0?'L':'R',bones=['braid'+name+'1','braid'+name+'2'];
+  const chain=swing.chains.find(ch=>ch.bones[0]===bones[0]);
+  const share=chain?chainShare('head',bones,[...bones.map(b=>swing.rest[b]),chain.tip]):'head';
+  lock([[s*.82,-.04,-.34],[s*1.03,-.12,-.36],[s*1.14,-.48,-.36],[s*1.09,-.8,-.34],[s*1.22,-1.03,-.25]],.215,share);
+  ball(list,R*.17,at(s*S[0]*.99,cy-R*.1,-R*.35),'head',recipe.hair.tieColour,[.62,1,1]);
+ }
+ if(style==='spiky')for(let i=0;i<10;i++){
+  const a=i*Math.PI/5,x=Math.cos(a),z=Math.sin(a);
+  lock([[x*.43,.69,z*.43],[x*.58,.83,z*.53],[x*.74+.14*side,1.04+.095*Math.sin(3*a),z*.7-.21]],.235,'head');
+ }
  if(style==='perm')for(let i=0;i<22;i++){const a=i*2.39996,y=.2+.75*((i*.618)%1);const rr=Math.sqrt(1-y*y);const x=Math.cos(a)*rr,z=Math.sin(a)*rr;if(z>.35&&y<.55)continue;ball(list,R*.24,at(x*R*1.1*m.headSX,cy+y*R*1.1,z*R*1.05),'head',i%3?c:dark,[1,1,1],8,6);}
  if(style==='braids'){
   // Plaits from behind each ear to the shoulders, in lobes, each with its tie.
@@ -926,18 +950,15 @@ function addHair(list,recipe,m){
   }
   lock.computeVertexNormals();part(list,lock,'head',c);
  }
- if(style==='sidepart'||(style==='braids'&&!thuan)){ball(list,R*.34,at(side*R*.5,cy+R*.62,R*.62),'head',c,[1.4,.55,.7],10,6);}
  if(FRINGE_ROLL[style]){const {y,z,r,scale}=FRINGE_ROLL[style];ball(list,R*r,at(0,cy+R*y,R*z),'head',c,scale,10,6);}
  // Hair is tucked under full hats, while fringes, braids and tails stay below them.
- // How much each hair point is tucked (head-cover.js): a fitted cap from its band up, a kerchief under its cloth, the
- // other full hats everything above the line y = 0.3.
- const tuck=recipe.outfit.hat==='police'?policeCapTuck:recipe.outfit.hat==='kerchief'?kerchiefTuck:(x,y)=>y>.3?1:0;
+ const hat=recipe.outfit.hat;
+ const tuck=hat==='police'?policeCapTuck:fittedHat(hat)?(x,y,z)=>tuckWeight(hat,x,y,z):(x,y)=>y>.3?1:0;
  if(style==='longfringe')for(const g of list.slice(hairStart))g.attributes.ink.array.fill(.35);
  if(SCULPTED_HAIR.has(style))for(const g of list.slice(hairStart))g.attributes.ink.array.fill(.5);   // a soft line round soft hair
  if(!HAIR_OUT_HATS.includes(recipe.outfit.hat))for(const g of list.slice(hairStart)){
   const pos=g.attributes.position;g.userData.hatHair={position:pos.array.slice(),normal:g.attributes.normal.array.slice()};for(let i=0;i<pos.count;i++){
    const x=pos.getX(i)/S[0],y=(pos.getY(i)-m.headCentre)/S[1],z=pos.getZ(i)/S[2],r=Math.hypot(x,y,z);
-   // (a hat may tuck some of it further in than the line under its cloth: the kerchief's fringe, under the skin)
    const target=tuck.target?tuck.target(x,y,z):1.035,w=r>target?tuck(x,y,z):0;if(w>0){const f=1+(target/r-1)*w;pos.setXYZ(i,x*f*S[0],m.headCentre+y*f*S[1],z*f*S[2]);}
   }smoothNormals(g);
  }
@@ -954,16 +975,16 @@ function addHair(list,recipe,m){
 
 /** How far into a style's hair a unit direction is (its field: above 0 under hair, below 0 bare), or null for no hair or a
  *  ring. hairReach's own measure; the hair clip moves back along its line until its front end is under the hair by it. */
-function hairEdge(style,flip,v){
+export function hairEdge(style,flip,v){
  const spec=HAIR[style];
  if(!spec||spec.ring)return null;
- if(spec.field)return spec.field(v);
+ if(spec.field)return Math.min(spec.field(v),earOpeningField(v));
  let front=spec.front;
  if(spec.swoop)front-=spec.swoop*THREE.MathUtils.smoothstep(v.x*(flip?-1:1),-.3,.5);
  if(spec.centre)front-=spec.centre*THREE.MathUtils.smoothstep(Math.abs(v.x),.04,.42);
  const outFace=Math.max(.18-v.z,Math.abs(v.x)-spec.faceHalf,v.y-front);
  const low=THREE.MathUtils.lerp(spec.side,spec.back,THREE.MathUtils.smoothstep(-v.z,-.2,.7));
- return Math.min(outFace,v.y-low);
+ return Math.min(outFace,v.y-low,earOpeningField(v));
 }
 /**
  * How far out from a unit head's centre the hair's surface is in the direction v (hairCap's own field): the style's
@@ -978,34 +999,6 @@ function hairReach(style,flip,v){
  return THREE.MathUtils.lerp(skin,Math.max(skin,full),THREE.MathUtils.smoothstep(f,-.035,.035));
 }
 
-/**
- * A headband strip in unit head space: a ring of columns round the head at forehead
- * height, each point pushed out to just above the hair (or the skin, below a fringe
- * that stops higher up). Returns the geometry and where its knot sits behind.
- */
-function headband(style,profile){
- const spec=HAIR[style],W=56,g=new THREE.SphereGeometry(1,W,1,0,Math.PI*2,.5,.5),pos=g.attributes.position,uv=g.attributes.uv,v=new THREE.Vector3();
- let knot=[0,.4,-1];
- for(let i=0;i<pos.count;i++){
-  const u=(i%(W+1))/W,phi=u*Math.PI*2,x=Math.sin(phi),z=Math.cos(phi),back=THREE.MathUtils.smoothstep(-z,-.2,1);
-  const mid=.3+back*.14,y=mid+(uv.getY(i)-.5)*.14,flat=Math.sqrt(1-y*y);
-  v.set(x*flat,y,z*flat);
-  // The same hair field as hairCap: is this point under hair, and how far out is it?
-  let r=1.035;
-  if(spec&&!spec.ring){
-   const outFace=Math.max(.18-v.z,Math.abs(v.x)-spec.faceHalf,v.y-spec.front);
-   const low=THREE.MathUtils.lerp(spec.side,spec.back,THREE.MathUtils.smoothstep(-v.z,-.2,.7));
-   const f=spec.field?spec.field(v):Math.min(outFace,v.y-low),hair=(spec.radiusAt?spec.radiusAt(v):spec.radius*(1+(spec.lift&&v.y>0?v.y*spec.lift:0)))+.03;
-   r=THREE.MathUtils.lerp(1.035,Math.max(1.035,hair),THREE.MathUtils.smoothstep(f,-.06,.06));
-  }else if(spec?.ring&&back>.3)r=spec.radius+.03;
-  v.multiplyScalar(r);shapeHeadPoint(v,profile);
-  pos.setXYZ(i,v.x,v.y,v.z);
-  if(Math.abs(u-.5)<1e-6&&uv.getY(i)>.5)knot=[0,v.y-.07,v.z];
- }
- g.computeVertexNormals();
- return {geometry:g,knot};
-}
-
 export function hatFit(recipe,m=measure(recipe)){
  return {brimY:m.headCentre+m.Rh*m.headSY*.55,crownHeight:m.Rh*m.headSY*.8};
 }
@@ -1013,41 +1006,17 @@ function addHat(list,recipe,m){
  const hat=recipe.outfit.hat,c=recipe.outfit.hatColour,R=m.Rh,top=m.headCentre+R*m.headSY*.2;
  if(hat==='none')return;
  const S=[m.headSX*R,m.headSY*R,R];
+ // The bow and slide fasten to an Alice band when there is no hair to grip.
+ if((hat==='ribbon'||hat==='hairclip')&&recipe.hair.style==='bald'){
+  const points=Array.from({length:21},(_,i)=>{
+   const a=(i-10)*.15;
+   return new THREE.Vector3(.98*S[0]*Math.sin(a),m.headCentre+.98*S[1]*Math.cos(a),S[2]*.31);
+  });
+  part(list,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),32,R*.045,8,false),'head',c);
+ }
  if(hat==='police'){addPoliceCap(list,recipe,m,avatarKit());return;}
- if(hat==='kerchief'){addKerchief(list,recipe,m,avatarKit());return;}
- if(hat==='cap'||hat==='captain'){
-  part(list,new THREE.SphereGeometry(1.1,24,12,0,Math.PI*2,0,Math.PI*.5),'head',c,M(0,m.headCentre+R*m.headSY*.23,0,-.08,0,0,S[0],S[1]*(hat==='cap'?.9:1.05),S[2]));
-  // A shallow curved visor reads as a cap bill rather than a cloth band.
-  ball(list,R*.68,[0,m.headCentre+R*m.headSY*.25,R*.9],'head',hat==='cap'?c:'#1c1c24',[m.headSX*1.4,.07,1],20,8);
-  if(hat==='captain'){part(list,new THREE.CylinderGeometry(R*1.12,R*1.12,R*.14,24,1,true),'head','#1c1c24',M(0,m.headCentre+R*.26,0,-.08));
-   ball(list,R*.1,[0,m.headCentre+R*.62,R*1.02],'head','#e0b93a',[1,1,.4],8,6);}
- }else if(hat==='helmet'){
-  if(hat!=='paperboat')part(list,new THREE.SphereGeometry(1.16,24,12,0,Math.PI*2,0,Math.PI*.52),'head',c,M(0,m.headCentre+R*m.headSY*.35,0,0,0,0,S[0],S[1]*.9,S[2]));
-  part(list,new THREE.TorusGeometry(1.16,.045,6,24),'head',c,M(0,m.headCentre+R*m.headSY*.35,0,Math.PI/2,0,0,S[0],S[2],S[1]));
- }else if(hat==='straw'){
-  const fit=hatFit(recipe,m),y=fit.brimY;
-  // An annulus leaves room for the head; the crown has an open underside.
-  part(list,new THREE.RingGeometry(R*.98,R*2.1,32),'head',c,M(0,y,0,-Math.PI/2,0,0,m.headSX,1,1));
-  part(list,new THREE.RingGeometry(R*.98,R*2.1,32),'head',c,M(0,y-.012*m.k,0,Math.PI/2,0,0,m.headSX,1,1));
-  part(list,new THREE.CylinderGeometry(R*.78,R*1.08,fit.crownHeight,24,1,true),'head',c,M(0,y+fit.crownHeight/2,0,0,0,0,m.headSX,1,1));
-  part(list,new THREE.CircleGeometry(R*.78,24),'head',c,M(0,y+fit.crownHeight,0,-Math.PI/2,0,0,m.headSX,1,1));
-  // The band in the island palette's bingata red (character-style.md section 6).
-  part(list,new THREE.CylinderGeometry(R*1.045,R*1.09,R*.12*m.headSY,24,1,true),'head','#c8473a',M(0,y+R*.06*m.headSY,0,0,0,0,m.headSX,1,1));
-  // A rolled edge round the brim: seen edge-on (at eye level, the maker's view and most comic shots) the brim reads as a
-  // line of straw with its ink, not a broken hairline floating round the crown.
-  part(list,new THREE.TorusGeometry(R*2.08,.009*m.k,6,48),'head',c,M(0,y-.006*m.k,0,Math.PI/2,0,0,m.headSX,1,1));
- }else if(hat==='beanie'){
-  part(list,new THREE.SphereGeometry(1.17,20,12,0,Math.PI*2,0,Math.PI*.49),'head',c,M(0,m.headCentre+R*.12,0,0,0,0,...S));
-  part(list,new THREE.TorusGeometry(1.14,.09,6,24),'head',c,M(0,m.headCentre+R*.18,0,Math.PI/2,0,0,S[0],S[2],S[1]));
-  ball(list,R*.22,[0,m.headCentre+R*m.headSY*1.32,0],'head',c,[1,1,1],10,8);
- }else if(hat==='beret'){
-  ball(list,R,[R*.15,m.headCentre+R*m.headSY*.83,0],'head',c,[m.headSX*1.35,.38,1.25],20,12);
-  part(list,new THREE.CylinderGeometry(R*.055,R*.055,R*.15,6),'head',c,M(R*.15,m.headCentre+R*m.headSY*1.2,0));
- }else if(hat==='bucket'){
-  const y=m.headCentre+R*m.headSY*.88;
-  part(list,new THREE.CylinderGeometry(R*.93,R*1.13,R*.62,20),'head',c,M(0,y,0,0,0,0,m.headSX,1,1));
-  part(list,new THREE.CylinderGeometry(R*1.12,R*1.5,R*.16,24,1,true),'head',c,M(0,y-R*.33,0,0,0,0,m.headSX,1,1));
- }else if(['squid','teapot','sunflower','paperboat','mountain'].includes(hat)){
+ if(fittedHat(hat))return addFittedHat(list,recipe,m,avatarKit());
+ if(['squid','teapot','sunflower','paperboat','mountain'].includes(hat)){
   // A fitted open dome provides one consistent hat/hair boundary for every novelty.
   if(hat!=='paperboat')part(list,new THREE.SphereGeometry(1.16,24,12,0,Math.PI*2,0,Math.PI*.49),'head',c,M(0,m.headCentre+R*m.headSY*.35,0,0,0,0,S[0],S[1]*.86,S[2]));
   const y=m.headCentre+R*m.headSY*1.16;
@@ -1068,7 +1037,8 @@ function addHat(list,recipe,m){
    part(list,new THREE.BoxGeometry(R*2.45,R*.16,R*.11),'head',c,M(0,y-R*.02,R*.66));
   }
  }else if(hat==='ribbon'){
-  const x=R*m.headSX*.68,y=m.headCentre+R*m.headSY*.85,z=R*.52;
+  const bald=recipe.hair.style==='bald';
+  const x=S[0]*.68,y=m.headCentre+S[1]*(bald?.73:.81),z=R*(bald?.32:.44);
   for(const sign of [-1,1])ball(list,R*.2,[x+sign*R*.16,y,z],'head',c,[1.1,.7,.45],10,8);
   ball(list,R*.09,[x,y,z+R*.04],'head',c,[1,1,.7],8,6);
  }else if(hat==='hairclip'){
@@ -1125,12 +1095,7 @@ function addHat(list,recipe,m){
   // The shape lies in x-y and is pressed out along z: laid flat on the hair, its point to the front.
   g.rotateX(-Math.PI/2);
   frame(front.n,along,front.p,[1,1,1],g,.9);
- }else if(hat==='headband'){
-  // A hachimaki tied snug round the forehead: it follows the head (and the hair where
-  // there is hair), rising a little behind, knotted at the back. Not a floating ring.
-  const band=headband(recipe.hair.style,m.profile);
-  part(list,band.geometry,'head',c,M(0,m.headCentre,0,0,0,0,...S));
-  ball(list,R*.13,[0,m.headCentre+band.knot[1]*S[1],band.knot[2]*S[2]-R*.04],'head',c,[1.5,.8,.7],8,6);
+
  }
 }
 
@@ -1246,7 +1211,7 @@ export function buildShoeProp(input,{side='R',shadows=true}={}){
 function addAccessories(list,recipe,m){
  const a=recipe.accessories,R=m.Rh,c=a.colour,nc=a.necklaceColour;
  if(a.earrings!=='none')for(const sign of [-1,1]){
-  const x=sign*R*m.headSX*1.035,y=m.headCentre-R*.21,z=R*.04;
+  const x=sign*R*m.headSX*1.045,y=m.headCentre-R*.2,z=R*.03;   // on the ear's lobe (ears in buildAvatar)
   if(a.earrings==='studs')ball(list,R*.085,[x,y,z],'head',c,[1,1,.65],8,6);
   else part(list,new THREE.TorusGeometry(R*.16,R*.035,6,14),'head',c,M(x,y-R*.1,z,0,sign*.5));
  }
@@ -1382,7 +1347,7 @@ const FRINGE_ROLL=Object.freeze({bob:ROLL,long:ROLL});
  *  0.035 either side of it), on the hair's full round. */
 const CLIP_IN=.06,CLIP_EDGE=.035;
 /** Hats worn with the hair out, not over it: nothing tucks the hair under them. */
-const HAIR_OUT_HATS=Object.freeze(['none','headband','ribbon','hairclip']);
+const HAIR_OUT_HATS=Object.freeze(['none','ribbon','hairclip']);
 /** swim: false for clothes, true for swimwear, 'towel' for the bare body under a bath wrap (addTowel). */
 function addBody(list,recipe,m,swim=false){
  const o=recipe.outfit,skin=recipe.body.skin,top=swim?skin:o.topColour,bottom=swim?recipe.swim.colour:o.bottomColour;
@@ -1674,9 +1639,7 @@ function addBody(list,recipe,m,swim=false){
  * lobby they share and a bath they share past the bath doors. Behind the noren grown-ups wrap
  * up in one of the bath's own terry wraps from the bandai (this): under the arms to the knees,
  * the end tucked in at the chest, for anyone who would wear a swimsuit top; from the waist to
- * the knees for everyone else. A small folded towel rests on the head, the classic way to keep
- * it out of the water and cool the head (wear('towel',{headTowel:false}) leaves it off, for
- * drying the hair at the mirror). Past the bath doors, in the washing room and the rock bath,
+ * the knees for everyone else. Hair stays uncovered. Past the bath doors, in the washing room and the rock bath,
  * everybody wears swimwear (wear('swim')); in the lobby, the after-bath clothes (wear('afterbath')).
  * Children and teenagers keep their swimwear behind the noren too: a wrap that can come undone
  * is no garment for a child splashing about.
@@ -1819,36 +1782,6 @@ function addHullSkirt(list,recipe,m,kind,colour){
   ease:y=>{const d=Math.max(0,m.hipY-y);return k*(S.ease*THREE.MathUtils.smoothstep(d,0,m.thigh*.9)+S.flare*d/m.thigh);}});
  const piece=unInk(part(list,geometry,share,colour),lining);piece.userData.fit=true;return piece;
 }
-/**
- * The folded towel on the head, lying on the crown (or the hair) and draped to its shape: each
- * point of its underside is dropped onto the head from above, so it rests rather than floats,
- * and nothing of the head comes through it. It is the head bone's, so it goes where the head goes.
- */
-function addHeadTowel(list,m,surfaces){
- const k=m.k,R=m.Rh,lx=R*m.headSX*1.15,lz=R*.72,th=.026*k,rad=th*.5,cz=-R*.06,gap=.0025*k;
- // One smooth piece (shared vertices), so its ink line follows it rather than splitting at the edges.
- let g=new THREE.BoxGeometry(lx,th,lz,16,2,10);g.deleteAttribute('uv');g.deleteAttribute('normal');g=mergeVertices(g,1e-7);
- const P=g.attributes.position,v=new THREE.Vector3(),q=new THREE.Vector3();
- const half=new THREE.Vector3(lx/2-rad,0,lz/2-rad);
- for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);q.set(THREE.MathUtils.clamp(v.x,-half.x,half.x),0,THREE.MathUtils.clamp(v.z,-half.z,half.z));const d=v.clone().sub(q);if(d.lengthSq()>1e-14)d.setLength(rad);v.copy(q).add(d);P.setXYZ(i,v.x,v.y,v.z);}
- // (each ray straight down meets only the triangles over its own spot: the head's and the hair's triangles are filed by
- // the squares of the floor plan their outlines cover, and a ray reads its square's. The highest hit is the same as casting
- // against every triangle, which took 0.8 s a towel on the head, at every change into the bath's clothes.)
- const tris=[],cell=.01,files=new Map(),at=(x,z)=>Math.floor(x/cell)+':'+Math.floor(z/cell);
- for(const s of surfaces){const Q=s.attributes.position,n=Q.count,vtx=j=>new THREE.Vector3().fromBufferAttribute(Q,j);
-  for(let j=0;j+2<n;j+=3){const t=[vtx(j),vtx(j+1),vtx(j+2)],x0=Math.min(t[0].x,t[1].x,t[2].x),x1=Math.max(t[0].x,t[1].x,t[2].x),z0=Math.min(t[0].z,t[1].z,t[2].z),z1=Math.max(t[0].z,t[1].z,t[2].z);
-   tris.push(t);for(let a=Math.floor(x0/cell);a<=Math.floor(x1/cell);a++)for(let b=Math.floor(z0/cell);b<=Math.floor(z1/cell);b++){const key=a+':'+b;if(!files.has(key))files.set(key,[]);files.get(key).push(t);}}}
- const ray=new THREE.Ray(),down=new THREE.Vector3(0,-1,0),from=new THREE.Vector3(),hit=new THREE.Vector3(),d=.006*k;
- const ground=(x,z)=>{let top=-Infinity;for(const [ox,oz] of [[0,0],[d,0],[-d,0],[0,d],[0,-d]]){ray.set(from.set(x+ox,m.H+1,z+oz),down);
-  for(const [a,b,c] of files.get(at(x+ox,z+oz))||[])if(ray.intersectTriangle(a,b,c,false,hit))top=Math.max(top,hit.y);}return top;};
- const cache=new Map();
- for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i)+cz,key=x.toFixed(5)+','+z.toFixed(5);if(!cache.has(key))cache.set(key,ground(x,z));P.setXYZ(i,x,cache.get(key)+gap+P.getY(i)+th/2,z);}
- g.computeVertexNormals();
- // Folded in four, with the end of its band showing along one fold.
- const b0=-lx/2+lx*11/16,b1=-lx/2+lx*12/16;
- part(list,g,'head',p=>p.x>b0&&p.x<b1?TOWEL.band:TOWEL.colour);
-}
-
 /**
  * Cloth laid on the body: the running vest and its straps, the tenugui round the neck.
  *
@@ -2073,94 +2006,6 @@ function addTenugui(list,recipe,m){
 }
 
 /**
- * A towel turban (after the bath, the women): the bath's terry towel wound round the head over the drying hair, the hair
- * all inside it, built so it reads as a towel and never as hair:
- * - a tall soft dome over the crown and the back, its sides no lower than the twist, so nothing off-white hangs by the
- *   face to be taken for hair; taller than any hairstyle;
- * - its front edge twisted into a fat two-ply roll from above one ear across the forehead to the other, as thick as the
- *   towel is deep there, so it rests on the forehead and covers the dome's edge (a clean line between the towel and the
- *   face, no strip of towel to be taken for a fringe), Umi-no-yu's navy band showing in the twist;
- * - the towel's hem round the back from one end of the twist to the other, lying on its lower edge (a clean line between
- *   the towel and the head), Umi-no-yu's navy stripe woven in;
- * - the edge of the outer turn of towel, a soft ridge from the twist's end over the crown to the tucked end;
- * - the end tucked in at the back of the crown, a flap with its band near the edge, coming out from under that turn.
- * Long hair needs more towel round it: a fuller dome (LONG_HAIR).
- */
-const LONG_HAIR=new Set(['longfringe','softbob','tiedback','bob','long','ponytail','braids','longbraids','bun','perm','shoulder','pigtails','twinbuns','afro','mullet','curtains']);
-export const TURBAN=Object.freeze({front:.54,side:.3,back:-.48,lift:.16,radius:1.17,longRadius:1.23,snug:1.05,swell:.3,inner:.96,tuck:.08,
- twist:Object.freeze({reach:1.45,radius:.11,turns:1.5,band:Object.freeze([.5,.63])}),
- hem:Object.freeze({rows:Object.freeze([-.03,0,.03,.06,.09,.13,.17,.2]),band:Object.freeze([.09,.17])}),flap:Object.freeze({from:2.38,to:2.95,band:Object.freeze([.6,.78])})});
-function addTurban(list,recipe,m){
- const T=TURBAN,R=m.Rh,S=[m.headSX*R,m.headSY*R,R*.98],long=LONG_HAIR.has(recipe.hair.style),rad=long?T.longRadius:T.radius,C=new THREE.Vector3(0,m.headCentre,0);
- // Its edge, a smooth line all round: across the forehead at `front`, down under the twist's ends to `side` above the ears,
- // and round the back down to `back`. (Not the hair's face opening, whose corners would show at the temples below the twist.)
- const low=z=>THREE.MathUtils.lerp(T.side,T.back,THREE.MathUtils.smoothstep(-z,-.2,.7));
- const field=d=>d.y-low(d.z)-(T.front-T.side)*(1-THREE.MathUtils.smoothstep(Math.abs(Math.atan2(d.x,d.z)),1.1,T.twist.reach));
- const spec={front:T.front,side:T.side,back:T.back,radius:rad,faceHalf:1,lift:T.lift,snug:T.snug,swell:T.swell,inner:T.inner,tuck:T.tuck,field};
- const dome=hairCap(null,false,spec);
- const p=dome.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);shapeHeadPoint(v,m.profile);p.setXYZ(i,v.x,v.y,v.z);}dome.computeVertexNormals();
- const hf=dome.userData.hairField,di=dome.index,domePiece=part(list,dome,'head',TOWEL.colour,M(0,m.headCentre,0,0,0,0,...S));
- // Where its edge is inside the head it has no ink of its own.
- for(let i=0;i<di.count;i++)domePiece.attributes.ink.setX(i,THREE.MathUtils.smoothstep(hf.field[di.getX(i)],-.03,.02));
- // A point of the dome's surface in a direction (unit, before the head's shaping), `off` of its radius further out: the
- // same field and radius hairCap gives the dome.
- const at=(d,off=0)=>{const sw=THREE.MathUtils.smoothstep(field(d),0,T.swell),r=THREE.MathUtils.lerp(T.snug,rad*(1+Math.max(0,d.y)*T.lift),sw)*(1+off);
-  const q=shapeHeadPoint(new THREE.Vector3(d.x*r,d.y*r+T.lift*.25*sw,d.z*r),m.profile);return new THREE.Vector3(q.x*S[0],C.y+q.y*S[1],q.z*S[2]);};
- const out=d=>at(d,.02).sub(at(d)).normalize(),round=(phi,y)=>{const h=Math.sqrt(Math.max(0,1-y*y));return new THREE.Vector3(Math.sin(phi)*h,y,Math.cos(phi)*h);};
- // The dome's own surface normal there (it swells away from its edge, so it is not the radial direction).
- const normalAt=d=>{const u=new THREE.Vector3(Math.abs(d.y)<.9?0:1,Math.abs(d.y)<.9?1:0,0).cross(d).normalize(),w=d.clone().cross(u),e=.01;
-  const step=(a,k)=>at(d.clone().addScaledVector(a,k).normalize());
-  const n=step(u,e).sub(step(u,-e)).cross(step(w,e).sub(step(w,-e))).normalize();return n.dot(at(d).sub(C))<0?n.negate():n;};
- // A strip of towel lying on the dome (the tucked end): laid along a line of directions.
- const onDome={layOn:(q,n,l)=>q.clone().addScaledVector(n,l),sdf:()=>1,normal:()=>new THREE.Vector3()};
- const framesOn=dirs=>{const c=dirs.map(d=>at(d)),n=dirs.map(normalAt);return c.map((q,i)=>{const t=c[Math.min(c.length-1,i+1)].clone().sub(c[Math.max(0,i-1)]).normalize();return {c:q,n:n[i],side:t.clone().cross(n[i]).normalize(),lay:true};});};
- const paintAlong=(piece,index,along,band,colour)=>{const P=piece.attributes.color,c=new THREE.Color(colour);
-  for(let i=0;i<index.length;i+=3){const a=[along[index[i]],along[index[i+1]],along[index[i+2]]];if(Math.min(...a)>=band[0]-1e-6&&Math.max(...a)<=band[1]+1e-6)for(let j=0;j<3;j++)P.setXYZ(i+j,c.r,c.g,c.b);}return piece;};
- // The twist: right over the dome's front edge, from above one ear, across the forehead, to above the other, so the roll
- // covers the edge and meets the skin of the forehead under it (no strip of towel to be taken for a fringe).
- const W=T.twist,N=72,RAD=10,edgeAt=phi=>round(phi,THREE.MathUtils.lerp(T.front+.02,T.side+.04,THREE.MathUtils.smoothstep(Math.abs(phi),1.1,W.reach)));
- // Its middle stands off the snug edge by the roll's own reach, so the roll rests on the dome's edge and the forehead.
- const cr=T.snug+1.05*W.radius,twistAt=d=>{const q=shapeHeadPoint(new THREE.Vector3(d.x*cr,d.y*cr,d.z*cr),m.profile);return new THREE.Vector3(q.x*S[0],C.y+q.y*S[1],q.z*S[2]);};
- for(const strand of [0,1]){
-  const line=[];
-  for(let i=0;i<=N;i++){const s=i/N,phi=-W.reach+2*W.reach*s,d=edgeAt(phi),rs=R*W.radius,n=out(d),c=twistAt(d);
-   const t=twistAt(edgeAt(phi+.01)).sub(c).normalize(),b=t.clone().cross(n).normalize(),ang=s*W.turns*Math.PI*2+strand*Math.PI;
-   line.push(c.addScaledVector(n,Math.cos(ang)*rs*.45).addScaledVector(b,Math.sin(ang)*rs*.45));}
-  const tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line),N*2,R*W.radius*.66,RAD,false),index=tube.index.array.slice();
-  const along=new Float32Array(tube.attributes.position.count).map((_,i)=>Math.floor(i/(RAD+1))/(N*2));
-  paintAlong(part(list,tube,'head',strand?TOWEL.fold:TOWEL.colour),index,along,W.band,TOWEL.band);
-  for(const e of [line[0],line.at(-1)])ball(list,R*W.radius*.66,e.toArray(),'head',strand?TOWEL.fold:TOWEL.colour,[1,1,1],10,8);
- }
- // The towel's hem round the back, from under one end of the twist to the other: a band of towel lying on the dome's
- // edge, Umi-no-yu's navy stripe woven in, its lower edge on the skin, so the line between the towel and the head is a
- // clean curve (the dome itself goes in under it, out of sight). Its rows follow the edge, so the stripe's edges are smooth.
- const yAt=(phi,f)=>{let a=-.95,b=.97;for(let k=0;k<30;k++){const y=(a+b)/2;if(field(round(phi,y))<f)a=y;else b=y;}return (a+b)/2;};
- const hemAt=(d,off)=>{const f=field(d);if(f>=0)return at(d,off);
-  const r=THREE.MathUtils.lerp(1.006,T.snug,THREE.MathUtils.smoothstep(f,-.03,0))*(1+off),q=shapeHeadPoint(new THREE.Vector3(d.x*r,d.y*r,d.z*r),m.profile);
-  return new THREE.Vector3(q.x*S[0],C.y+q.y*S[1],q.z*S[2]);};
- const H=T.hem,J=H.rows.length-1,hemFrames=[];
- // Narrower towards its ends, so it comes out from under the twist's ends rather than standing above them.
- const h0=W.reach-.06,h1=Math.PI*2-h0;
- for(let i=0;i<=64;i++){const phi=h0+(h1-h0)*i/64,k=THREE.MathUtils.lerp(.3,1,THREE.MathUtils.smoothstep(Math.min(phi-h0,h1-phi),0,.4));
-  const across=H.rows.map(f=>{const d=round(phi,yAt(phi,f*k));return [hemAt(d,.003),hemAt(d,.016)];});
-  hemFrames.push({c:across[J>>1][1],side:across[J][0].clone().sub(across[0][0]).normalize(),across});}
- const hem=clothStrip(null,hemFrames,{hw:0,th:0,gap:0,across:J}).geometry,hindex=hem.index.array.slice(),hemPiece=part(list,hem,'head',TOWEL.colour);
- hemPiece.attributes.ink.array.fill(.7);
- {const P=hemPiece.attributes.color,c=new THREE.Color(TOWEL.band),f=k=>H.rows[k%(J+1)];
-  for(let i=0;i<hindex.length;i+=3){const a=[f(hindex[i]),f(hindex[i+1]),f(hindex[i+2])];if(Math.min(...a)>=H.band[0]-1e-6&&Math.max(...a)<=H.band[1]+1e-6)for(let j=0;j<3;j++)P.setXYZ(i+j,c.r,c.g,c.b);}}
- // The edge of the outer turn of towel: a soft ridge from under the twist's left end, up over the crown, to the top of
- // the tucked end at the back, which comes out from under it. It stays on the towel, never on the face.
- const F=T.flap,f0=round(-W.reach,T.side+.06),f1=round(Math.PI,Math.sin(F.from)+.03),fold=[];
- for(let i=0;i<=24;i++){const s=i/24;fold.push(at(f0.clone().lerp(f1,s).add(new THREE.Vector3(0,.7*Math.sin(Math.PI*s),0)).normalize(),.012));}
- part(list,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fold,false,'centripetal'),48,R*.032,8,false),'head',TOWEL.fold);
- for(const e of [fold[0],fold.at(-1)])ball(list,R*.032,e.toArray(),'head',TOWEL.fold,[1,1,1],8,6);
- // The tucked end at the back, under the turn, its band near the edge.
- const flapDirs=[];for(let i=0;i<=16;i++){const a=F.from+(F.to-F.from)*i/16;flapDirs.push(new THREE.Vector3(0,Math.sin(a),Math.cos(a)));}
- const flap=clothStrip(onDome,framesOn(flapDirs),{hw:R*.2,th:R*.03,gap:R*.008,across:6}),findex=flap.geometry.index.array.slice();
- paintAlong(part(list,flap.geometry,'head',TOWEL.colour),findex,flap.along,F.band,TOWEL.band);
-}
-
-/**
  * Ink outlines for people: an inverted hull.
  *
  * The town's ink is a screen pass over the depth buffer, which finds a building's
@@ -2365,7 +2210,7 @@ function addNose(parts,recipe,m){
 
 /**
  * Hair states (avatar.setHairState): the hair a body already has (its cap and its pieces) reshaped, so they work with any
- * hairstyle and in any outfit where the hair shows (under a turban or a towel on the head it does not, and nothing changes):
+ * hairstyle and in any outfit where the hair shows:
  * - 'halfDry': caught half way through drying: one side (the right unless told: the dryer is in the right hand) dry and
  *   blown out sideways in a big frizzy puff (HAIR_HALF), the hairline where it was and the face clear; the other side still
  *   wet, slicked flat to the scalp and darker with water (HAIR_WET), so the head reads lopsided even at comic size;
@@ -2416,15 +2261,18 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
  addNose(parts,recipe,m);
  // Ears.
  const ears=list=>{
-  const visible=['braids','tiedback'].includes(recipe.hair.style);   // hair that leaves the ears to be seen
+  // Every resident has visible ears (owner, 11 Dec 2026: "some are missing
+  // ears"): hair is cut round them (earOpeningField), so the ear shows under
+  // every style, tucked-hair fashion. Braids/tied-back keep the smaller, cuter
+  // ear (the owner, 26 Nov 2026, of Thuan's).
+  const small=['braids','tiedback'].includes(recipe.hair.style);
   for(const s of [-1,1]){
-   // (Where the ear shows, with the braids, it is a small one: the owner, 26 November 2026, of Thuan's: "Make her ear smaller
-   // and cuter". It was as big as her eye and its brow together.)
-   // It sits on the head's own surface there (a full cheek is wider than the head's half-axis), just proud of it.
-   const on=visible?shapeHeadPoint(new THREE.Vector3(s,-.06,.04).normalize(),m.profile):null;
-   const at=visible?[on.x*m.Rh*m.headSX*1.012,m.headCentre+on.y*m.Rh*m.headSY,on.z*m.Rh*.98]:[s*m.Rh*m.headSX*.97,m.headCentre-m.Rh*.08,m.Rh*-.05];
-   ball(list,m.Rh*(visible?.145:.2),at,'head',recipe.body.skin,visible?[.5,1,.74]:[.55,1,.8],visible?14:10,visible?10:8);
-   if(visible)ball(list,m.Rh*.066,[at[0]+s*m.Rh*.014,at[1]-m.Rh*.008,at[2]+m.Rh*.088],'head',new THREE.Color(recipe.body.skin).multiplyScalar(.9).getStyle(),[.5,1,.22],8,6);
+   // On the head's own surface there (a full cheek is wider than the head's
+   // half-axis), standing proud of it, with a shaded inner ear.
+   const on=shapeHeadPoint(new THREE.Vector3(s,-.06,.03).normalize(),m.profile);
+   const at=[on.x*m.Rh*m.headSX*1.03,m.headCentre+on.y*m.Rh*m.headSY,on.z*m.Rh*.98];
+   ball(list,m.Rh*(small?.145:.165),at,'head',recipe.body.skin,[.52,1,.76],14,10);
+   ball(list,m.Rh*.07,[at[0]+s*m.Rh*.02,at[1]-m.Rh*.01,at[2]+m.Rh*.085],'head',new THREE.Color(recipe.body.skin).multiplyScalar(.88).getStyle(),[.5,1,.24],8,6);
   }
  };
  ears(parts);
@@ -2562,7 +2410,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
   covered:()=>hairCovered,
   base:{position:join(hatHairRanges.map(r=>r.original.position)),normal:join(hatHairRanges.map(r=>r.original.normal))},
   tucked:{position:join(hatHairRanges.map(r=>r.tucked.position)),normal:join(hatHairRanges.map(r=>r.tucked.normal))}}:{}):null;
- let swimHair=null,towelHair=null,altHair=null,afterbathHair=null,headTowelOn=false,tenugui={state:'rest',direction:Math.PI,time:0},tenuguiRange=null;
+ let swimHair=null,towelHair=null,altHair=null,afterbathHair=null,tenugui={state:'rest',direction:Math.PI,time:0},tenuguiRange=null;
 
  /** A body's cloth fitted out of the legs and onto the seat as it is drawn (towel-fit.js), with its ink and its shadow. */
  function fitCloth(mesh){
@@ -2650,7 +2498,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    return true;
   },
   /** Whether the folded towel is on the head now (the bath wrap's, or swimwear's when asked for). */
-  get headTowel(){return headTowelOn;},
+  get headTowel(){return false;},
   /** The hair state now: {state, amount, from, side}. */
   get hairState(){return {...hair};},
   /**
@@ -2681,11 +2529,9 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    * 'clothes', 'swim', 'towel' (the bath wrap), 'bath' (whichever of the two this person wears behind Umi-no-yu's noren:
    * bathOutfit), 'afterbath' (the lobby's after-bath clothes, outfits.js AFTERBATH), or Thuan's 'sailor' and 'nozomi'.
    * A child or teenager asked into a towel gets their swimwear (wearsBathTowel), and asked into after-bath clothes keeps
-   * their clothes. Options: headTowel, the folded towel on the head: on by default with the wrap (off for drying the
-   * hair at the mirror), off by default with swimwear (on for a soak: Tetsuo's, square on his head). Returns what they
-   * ended up wearing.
+   * their clothes. All bath outfits leave the hair uncovered.
    */
-  wear(requested,{headTowel}={}){
+  wear(requested){
    let outfit=requested==='bath'?bathOutfit(recipe):requested;
    if(outfit==='towel'&&!wearsBathTowel(recipe))outfit='swim';
    if(outfit==='afterbath'&&!wearsBathTowel(recipe))outfit='clothes';
@@ -2693,17 +2539,16 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    if(outfit==='towel'&&!towelBody){
     const parts=[];addBody(parts,recipe,m,'towel');addNose(parts,recipe,m);ears(parts);
     const hairStart=parts.length;addHair(parts,{...recipe,outfit:{...recipe.outfit,hat:'none'}},m);
-    const hair=parts.slice(hairStart),span=hairSpan(parts,hairStart,parts.length),wrapStart=vertexCount(parts);
-    const head=face.head.geometry.clone();head.translate(0,m.headCentre,0);
-    addTowel(parts,recipe,m);const wrapEnd=vertexCount(parts);addHeadTowel(parts,m,[head,...hair]);head.dispose();
+    const span=hairSpan(parts,hairStart,parts.length),wrapStart=vertexCount(parts);
+    addTowel(parts,recipe,m);const wrapEnd=vertexCount(parts);
     const g=mergeGeometries(parts,false),count=vertexCount(parts);handsOf(g,parts);parts.forEach(p=>p.dispose());
     // The wrap's vertices are kept out of the body after skinning (towel-fit.js); nothing else is.
     g.setAttribute('towelFit',new THREE.BufferAttribute(new Float32Array(count).fill(1,wrapStart,wrapEnd),1));
     towelBody=new THREE.SkinnedMesh(g,celFrom(new THREE.MeshStandardMaterial({vertexColors:true}),{bands:'soft3'}));towelBody.name='Shimanchu bath towel';towelBody.bind(body.skeleton,body.bindMatrix);
-    // Which vertices are the wrap (with its tuck) and which the towel on the head, for tests and the seat.
+    // Keep the legacy head range empty for older preview code.
     towelBody.userData.towel={wrap:[wrapStart,wrapEnd],head:[wrapEnd,count]};
     towelBody.castShadow=shadows;towelBody.frustumCulled=false;root.add(towelBody);towelOutline=fitCloth(towelBody);
-    towelHair=hairRecord(g,span,{covered:()=>headTowelOn});
+    towelHair=hairRecord(g,span);
    }
    if(['nozomi','sailor'].includes(outfit)&&alternativeKey!==outfit){
     if(alternativeBody){hairRecords.splice(hairRecords.indexOf(altHair),1);handBodies.splice(handBodies.findIndex(h=>h.geometry===alternativeBody.geometry),1);alternativeBody.removeFromParent();alternativeOutline.removeFromParent();alternativeBody.geometry.dispose();alternativeBody.material.map?.dispose();alternativeBody.material.dispose();}
@@ -2715,9 +2560,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    if(outfit==='swim'&&!swimBody){
     const parts=[];addBody(parts,recipe,m,true);addNose(parts,recipe,m);ears(parts);
     const hairStart=parts.length;addHair(parts,{...recipe,outfit:{...recipe.outfit,hat:'none'}},m);
-    const hair=parts.slice(hairStart),span=hairSpan(parts,hairStart,parts.length),headStart=vertexCount(parts);
-    // The folded towel for the head (headTowel), last, so leaving it off is drawing one range shorter.
-    const head=face.head.geometry.clone();head.translate(0,m.headCentre,0);addHeadTowel(parts,m,[head,...hair]);head.dispose();
+    const span=hairSpan(parts,hairStart,parts.length),headStart=vertexCount(parts);
     const flags=fitFlags(parts),count=vertexCount(parts),g=mergeGeometries(parts,false);handsOf(g,parts);parts.forEach(p=>p.dispose());
     g.setAttribute('towelFit',new THREE.BufferAttribute(flags,1));
     swimBody=new THREE.SkinnedMesh(g,celFrom(new THREE.MeshStandardMaterial({vertexColors:true}),{bands:'soft3'}));swimBody.name='Shimanchu swimwear';swimBody.bind(body.skeleton,body.bindMatrix);
@@ -2725,31 +2568,27 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
     swimBody.castShadow=shadows;swimBody.frustumCulled=false;root.add(swimBody);
     // An older woman's swimsuit's little skirt is fitted like the wrap; everything else is skin-tight.
     swimOutline=swimBody.userData.swim.skirt?fitCloth(swimBody):addOutline(root,swimBody,true);
-    swimHair=hairRecord(g,span,{covered:()=>headTowelOn});
+    swimHair=hairRecord(g,span);
    }
    if(outfit==='afterbath'&&!afterbathBody){
     const women=recipe.body.silhouette==='feminine',dress=women?houseDressColour(recipe):null;
     const r={...recipe,outfit:{...recipe.outfit,...(women?{...AFTERBATH.women,topColour:dress,bottomColour:dress,accent:dress}:AFTERBATH.men)}};
     const parts=[];addBody(parts,r,m,false);addNose(parts,r,m);ears(parts);
-    let span=null,tenuguiAt=null;
-    if(women)addTurban(parts,r,m);
-    else{const hairStart=parts.length;addHair(parts,{...r,outfit:{...r.outfit,hat:'none'}},m);span=hairSpan(parts,hairStart,parts.length);tenuguiAt={start:vertexCount(parts),...addTenugui(parts,r,m)};}
+    const hairStart=parts.length;addHair(parts,{...r,outfit:{...r.outfit,hat:'none'}},m);
+    const span=hairSpan(parts,hairStart,parts.length);
+    const tenuguiAt=women?null:{start:vertexCount(parts),...addTenugui(parts,r,m)};
     const flags=fitFlags(parts),g=mergeGeometries(parts,false);handsOf(g,parts);parts.forEach(p=>p.dispose());
     const mat=bodyMaterial(r,m);
     afterbathBody=new THREE.SkinnedMesh(g,mat);afterbathBody.name=women?'Shimanchu after the bath · house dress':'Shimanchu after the bath · vest and drawers';afterbathBody.bind(body.skeleton,body.bindMatrix);
     afterbathBody.castShadow=shadows;afterbathBody.frustumCulled=false;root.add(afterbathBody);
     if(flags.some(f=>f>0)){g.setAttribute('towelFit',new THREE.BufferAttribute(flags,1));afterbathOutline=fitCloth(afterbathBody);}else afterbathOutline=addOutline(root,afterbathBody,true);
     if(tenuguiAt){tenuguiRange={start:tenuguiAt.start,count:tenuguiAt.index.length,index:tenuguiAt.index};afterbathBody.userData.tenugui=tenuguiRange;if(tenugui.state!=='rest')applyTenugui();}
-    afterbathBody.userData.afterbath={women,dress,skirt:flags.some(f=>f>0)};
-    if(span)afterbathHair=hairRecord(g,span);
+    afterbathBody.userData.afterbath={women,dress,hair:[span.start,span.end],skirt:flags.some(f=>f>0)};
+    if(span.end>span.start)afterbathHair=hairRecord(g,span);
    }
-   // The folded towel on the head.
-   headTowelOn=outfit==='towel'?headTowel!==false:outfit==='swim'?!!headTowel:false;
-   if(towelBody){towelBody.geometry.setDrawRange(0,outfit==='towel'&&!headTowelOn?towelBody.userData.towel.head[0]:Infinity);applyHair(towelHair);}
-   if(swimBody){swimBody.geometry.setDrawRange(0,outfit==='swim'&&headTowelOn?Infinity:swimBody.userData.swim.headTowel[0]);applyHair(swimHair);}
    // What swings depends on what is worn: Thuan's sailor skirt, Johansson's shirt hem, nothing in the bath or after it.
    const worn=outfit==='sailor'?{...recipe,outfit:{...recipe.outfit,...THUAN_SAILOR_OUTFIT}}:outfit==='nozomi'?{...recipe,outfit:{...recipe.outfit,...SHOPPING_LANE_OUTFIT}}
-    :['swim','towel','afterbath'].includes(outfit)?{...recipe,outfit:{...recipe.outfit,top:'tank',bottom:'shorts'},...(outfit==='afterbath'&&afterbathBody?.userData.afterbath.women?{hair:{...recipe.hair,style:'crop'}}:{})}:recipe;
+    :['swim','towel','afterbath'].includes(outfit)?{...recipe,outfit:{...recipe.outfit,top:'tank',bottom:'shorts'}}:recipe;
    if(avatar.springKey!==outfit){avatar.springKey=outfit;avatar.springs?.reset();avatar.springSetup=springRest(normalizeRecipe(worn),m);avatar.springs=createSprings(avatar);}
    body.visible=!['swim','towel','nozomi','sailor','afterbath'].includes(outfit);outline.visible=body.visible;
    if(panelBody){panelBody.visible=body.visible;panelOutline.visible=body.visible;}

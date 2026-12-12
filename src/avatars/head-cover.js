@@ -2,15 +2,14 @@ import * as THREE from '../../vendor/three.module.js';
 import {shapeHeadPoint} from './head-profile.js';
 
 /**
- * Fitting things that are worn on the head (the police cap, the kerchief) to the head and the hair that is under them.
+ * Fitting things that are worn on the head (the police cap and fitted hats) to the head and the hair that is under them.
  *
  * Hats and hair are built in the head's unit space: a sphere of radius 1 round the head's centre, shaped by the head's
  * profile (head-profile.js) and scaled to the head, exactly as the hair cap is (build.js hairCap, addHair). So a hat built
  * here against `headReach` sits on the same surface the hair and the face are drawn on, for every head form.
  *
  * Under a full hat the hair is tucked (build.js addHair): every hair point the hat covers is drawn in to TUCK_R, so the
- * hat can sit just over it and nothing comes through. Each hat says which hair it covers (hatTuck): a cap's band from the
- * band down, a kerchief everything under its cloth, the older hats everything above the line y = 0.3.
+ * hat can sit just over it. Each style defines its own tuck line.
  */
 export const TUCK_R=1.035;
 const {smoothstep,lerp}=THREE.MathUtils;

@@ -30,7 +30,7 @@ export function pupilRecipe({name='',girl=false,shirt=0x5f86b5,bottom=0x2d3a52,h
   mouth:{style:pick(r,['smile','grin','small']),colour:'#b8544a',size:.45},
   blush:.35+r()*.2,
   outfit:{top:smock?'smock':'tee',topColour:smock?'#f6f5f0':hex(shirt),bottom:girl&&r()<.5?'skirt':'shorts',bottomColour:hex(bottom),
-   shoes:'#f1efe8',hat:smock?'kerchief':'none',hatColour:'#f6f5f0',accent:hex(toe)},
+   shoes:'#f1efe8',hat:'none',hatColour:'#f6f5f0',accent:hex(toe)},
  });
 }
 /** The teacher is Miss Higa (avatars/cast.js), in her cream blouse and navy skirt: the same face as at the bandai. */

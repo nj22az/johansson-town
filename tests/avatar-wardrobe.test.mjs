@@ -102,3 +102,40 @@ test('Fujita adopts the lighter default while keeping custom colours and clothes
   assert.deepEqual(residentRecipe(f.name,storage),adopted);
  }
 });
+
+test('retired wraps never reappear in Studio, saves, work outfits or residents',async()=>{
+ const {RESIDENT_NAMES}=await import('../src/avatars/cast.js');
+ const {ISLAND_OUTFITS}=await import('../src/avatars/outfits.js');
+ for(const [old,replacement] of [['kerchief','workcap'],['headband','none']]){
+  assert.ok(!PARTS.hat.includes(old));
+  assert.equal(normalizeRecipe({outfit:{hat:old}}).outfit.hat,replacement);
+  for(const name of RESIDENT_NAMES)assert.notEqual(recipeFor(name).outfit.hat,old,name);
+  for(const set of ISLAND_OUTFITS)assert.notEqual(set.outfit.hat,old,set.id);
+ }
+});
+
+test('every resident has visible ears, hair cut round them',async()=>{
+ const {RESIDENT_NAMES,recipeFor}=await import('../src/avatars/cast.js');
+ const {hairEdge,earOpeningField}=await import('../src/avatars/build.js');
+ // The ear's own direction in unit head space (buildAvatar's ears()).
+ for(const s of [-1,1]){
+  const v={x:s*.997,y:-.06,z:.03},l=Math.hypot(v.x,v.y,v.z);v.x/=l;v.y/=l;v.z/=l;
+  assert.ok(earOpeningField(v)<0,'the ear opening is open at the ear');
+  for(const name of RESIDENT_NAMES){
+   const r=recipeFor(name),f=hairEdge(r.hair.style,r.hair.flip,v);
+   assert.ok(f===null||f<0,`${name} (${r.hair.style}) hair covers the ear: field ${f}`);
+  }
+ }
+});
+
+test('generic heads are heads, not footballs: cheeks, tapered jaw, chin',async()=>{
+ const {headProfile,shapeHeadPoint}=await import('../src/avatars/head-profile.js');
+ for(const form of ['oval','round','soft-round','heart','narrow','diamond']){
+  const p=headProfile({form,shape:.5,jaw:.5,cheeks:.5});
+  const at=y=>{const v={x:Math.sqrt(1-y*y),y,z:0};return shapeHeadPoint(v,p).x;};
+  const cheek=at(-.16),jaw=at(-.55),chin=at(-.85),crown=at(.7);
+  assert.ok(jaw<cheek*.88,`${form} jaw ${jaw.toFixed(2)} tapers from cheek ${cheek.toFixed(2)}`);
+  assert.ok(chin<jaw*.85&&chin>jaw*.55,`${form} chin ${chin.toFixed(2)} is a rounded chin under jaw ${jaw.toFixed(2)}, not a point`);
+  assert.ok(crown<cheek&&crown>cheek*.6,`${form} crown ${crown.toFixed(2)} rounds over, not pointed`);
+ }
+});

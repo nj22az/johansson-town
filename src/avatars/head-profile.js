@@ -54,7 +54,9 @@ export function headProfile(head){
  if(sculpt)return {width:sculpt.width,height:sculpt.height,taper:0,cheek:0,crown:0,corners:0,sculpt};
  const [width,height,taper,cheek=0,crown=0,corners=0]=FORMS[head.form]||FORMS.oval;
  const profile={width:width+(head.shape-.5)*.12,height:height-(head.shape-.5)*.1,
-  taper:taper+(head.jaw-.5)*-.22,cheek:cheek+(head.cheeks-.5)*.13,crown,corners};
+  taper:taper+(head.jaw-.5)*-.22,cheek:cheek+(head.cheeks-.5)*.13,crown,corners,
+  // Chin strength follows the jaw slider: a stronger jaw carries a firmer chin pad.
+  chin:.55+Math.max(0,Math.min(1,head.jaw??.5))*.7};
  const t=Math.min(1,Math.max(0,head.roundness||0));
  for(const [key,value] of Object.entries({width:1.06,height:1.01,taper:.10,cheek:.08,crown:0,corners:0}))profile[key]+=(value-profile[key])*t;
  return profile;
@@ -67,10 +69,31 @@ export function shapeHeadPoint(point,profile){
   if(l>1e-6){const f=1+(l/Math.pow(ax**p+ay**p,1/p)-1)*profile.corners;point.x*=f;point.y*=f;}}
  // Crown: the top narrowed to a point (an egg, an acorn) or let out flat (a bell, a box).
  if(profile.crown){const up=Math.max(0,Math.min(1,(point.y-.05)/.9)),k=1-profile.crown*up*up;point.x*=k;point.z*=1-(1-k)*.6;}
- const y=point.y,lower=Math.max(0,Math.min(1,(-y-.12)/.78));
+ const y=point.y,lower=Math.max(0,Math.min(1,(-y-.1)/.8));
  const cheek=Math.exp(-(((y+.16)/.32)**2))*profile.cheek;
- point.x*=1-profile.taper*lower+cheek;
+ // Not a football (owner, 11 Dec 2026): the generic heads were near-spheres.
+ // Cheeks keep their width, then the jaw tapers in two stages to a real chin,
+ // and the crown narrows a little, so the silhouette is a head, not a ball.
+ // Sculpted heads (Johansson, Thuan, Tetsuo…) never reach here.
+ // Taper is clamped both ways: low-taper forms (round, oval) gain a jaw so
+ // they are not balls, high-taper forms (heart, diamond, teardrop) lose the
+ // pointed chin so they are not American footballs either.
+ const taper=Math.max(.16,Math.min(.27,profile.taper));
+ // A chin for everyone (owner, 11 Dec 2026: "Why only Johansson has a chin").
+ // Johansson's sculpt + beard + long neck defined his; generic heads were a sphere
+ // pole merging into a short neck. Now the jaw tapers in two stages — wide at the
+ // jaw angle (y≈-.55), in to the chin — a chin pad pushes forward under the mouth,
+ // and the underside flattens so the head ends and the neck begins.
+ const staged=lower*(.62+.38*lower*lower);
+ const jawAngle=Math.exp(-(((y+.58)/.16)**2))*.02;
+ point.x*=(1-taper*staged+cheek+jawAngle)*(1+.16*lower**3);   // a rounded chin, never a point
+ point.z*=1-.05*lower**2;   // the jaw tucks back under the face plane…
+ if(point.z>0){ // …but the chin pad itself stands forward of it
+  const pad=Math.exp(-(((y+.8)/.17)**2))*Math.max(0,1-(point.x/.42)**2);
+  point.z+=pad*.075*(profile.chin??.9);
+ }
+ if(y<-.8)point.y=-.8+(y+.8)*.78;   // a flatter underside: head, then neck
  // A slightly flatter facial plane gives eyes and mouths a readable surface.
- if(point.z>0)point.z*=1-.08*Math.max(0,1-Math.abs(y)*1.4);
+ if(point.z>0)point.z*=1-.1*Math.max(0,1-Math.abs(y)*1.4);
  return point;
 }

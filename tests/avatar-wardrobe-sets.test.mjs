@@ -37,7 +37,7 @@ test('each batch-1 set stays at two draws and two ink shells, and its hat comes 
  for(const id of BATCH_1)for(const [who,body] of Object.entries(BODIES)){
   const a=buildAvatar(dressed(body,set(id).outfit),{shadows:false,faceSize:64});
   assert.deepEqual(draws(a),[2,2],`${id} on ${who}`);
-  assert.ok(a.hasHat,`${id} puts on its hat`);a.setHat(false);assert.deepEqual(draws(a),[2,2],`${id} on ${who}, hat off`);a.dispose();
+  assert.equal(a.hasHat,set(id).outfit.hat!=="none",`${id} respects its headwear choice`);a.setHat(false);assert.deepEqual(draws(a),[2,2],`${id} on ${who}, hat off`);a.dispose();
  }
 });
 

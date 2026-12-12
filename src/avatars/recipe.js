@@ -69,7 +69,7 @@ export const PARTS=Object.freeze({
   'raglan','pinafore','stripedvest']),
  bottom:Object.freeze(['underwear','shorts','trousers','skirt','longskirt','widepants','cropped','culottes','pleatedskirt']),
  footwear:Object.freeze(['barefoot','sneakers','sandals','shoes','boots']),
- hat:Object.freeze(['none','cap','captain','police','helmet','straw','headband','kerchief','beanie','beret','bucket','ribbon','squid','teapot','sunflower','paperboat','mountain',
+ hat:Object.freeze(['none','cap','captain','police','helmet','straw','workcap','beanie','beret','bucket','ribbon','squid','teapot','sunflower','paperboat','mountain',
   // Hats that are models from World's asset catalogue (hat-assets.js), sold at Sakura Shōten: appended, so no saved id moves.
   'trucker',
   // A hair slide at the temple, worn with the hair out like the bow (not a hat over it).
@@ -173,7 +173,7 @@ export function normalizeRecipe(input={}){
   blush:num(r.blush,d.blush),freckles:!!r.freckles,mole:!!r.mole,wrinkles:num(r.wrinkles,d.wrinkles),
   moleSpot:sub('moleSpot',{x:num,height:num,size:num}),
   marks:sub('marks',Object.fromEntries(Object.keys(FACE_MARKS).map(k=>[k,flag]))),
-  outfit:legacyDressed(r.outfit,sub('outfit',{top:(v,f)=>pick(PARTS.top,v,f),topColour:col,pattern:(v,f)=>PATTERNS.includes(v)?v:f,bottom:(v,f)=>pick(PARTS.bottom,v,f),bottomColour:col,bottomPattern:(v)=>BOTTOM_PATTERNS.includes(v)?v:'none',footwear:(v,f)=>pick(PARTS.footwear,v,f),shoes:col,hat:(v,f)=>pick(PARTS.hat,v,f),hatColour:col,accent:col,belt:(v,f)=>pick(PARTS.belt,v,f),beltColour:col,
+  outfit:legacyDressed(r.outfit,sub('outfit',{top:(v,f)=>pick(PARTS.top,v,f),topColour:col,pattern:(v,f)=>PATTERNS.includes(v)?v:f,bottom:(v,f)=>pick(PARTS.bottom,v,f),bottomColour:col,bottomPattern:(v)=>BOTTOM_PATTERNS.includes(v)?v:'none',footwear:(v,f)=>pick(PARTS.footwear,v,f),shoes:col,hat:(v,f)=>v==='kerchief'?'workcap':v==='headband'?'none':pick(PARTS.hat,v,f),hatColour:col,accent:col,belt:(v,f)=>pick(PARTS.belt,v,f),beltColour:col,
    // A shirt number, 0–99 (0: none), worn by the tops in NUMBERED_TOPS.
    skirtCut:(v)=>pick(['classic','panel'],v,'classic'),skirtLength:num,skirtFlare:num,
    // What is worn under an open top (garment.js UNDER): 'tank', a white ribbed singlet showing in a kariyushi's open V.

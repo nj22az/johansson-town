@@ -77,6 +77,12 @@ export function springRest(recipe,m){
   if(style==='braids')chains.push({bones:['braid'+side+'1','braid'+side+'2'],tip:own?own[2]:[x,H(-R*1.98),-R*.05],...SWING.braid,kind:'braid'});
   // (a bob of its own, Pixar Thao's: its sides on the same two bones a side)
   else if(own&&m.ownHair==='bob')chains.push({bones:['braid'+side+'1','braid'+side+'2'],tip:own[2],...SWING.bob,kind:'bob'});
+  if(!m.ownHair&&style==='pigtails'){
+   const point=(x,y,z)=>[s*x*R*m.headSX,H(y*R),z*R];
+   rest['braid'+side+'1']=point(.94,-.08,-.34);
+   rest['braid'+side+'2']=point(1.13,-.51,-.36);
+   chains.push({bones:['braid'+side+'1','braid'+side+'2'],tip:point(1.18,-1,-.28),...SWING.bob,kind:'bob'});
+  }
   if(style==='longbraids'){
    const points=longBraidPoints(m,s,recipe.hair);rest['braid'+side+'1']=points[0];rest['braid'+side+'2']=points[1];
    chains.push({bones:['braid'+side+'1','braid'+side+'2'],tip:points[2],...SWING.braid,kind:'braid'});

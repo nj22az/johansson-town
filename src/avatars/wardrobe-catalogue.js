@@ -123,9 +123,8 @@ const PART_ENTRIES={
   police:{label:'Police cap',category:'Work',tags:['police','officer','uniform','peaked cap','1994'],who:'Officer Mori',why:'The peaked police cap: a navy crown, a black band, a black visor and chin strap, and the island police badge.'},
   helmet:{label:'Helmet',category:'Work',tags:['hard hat','safety','cargo yard','ice plant'],who:'Kōji at the ice plant and the quay workers under the ice chute',why:'A hard hat where crates and blocks of ice swing overhead.'},
   straw:{label:'Straw hat',category:'Sun & everyday',tags:['sun','sabani','gateball','garden'],who:'Kai on the Kitano pier, Kōji on his sabani; the elders at gateball',why:'Wide shade for the open water and the court at noon.'},
-  headband:{label:'Headband',category:'Work',tags:['sweat','fish counter','ice plant','post'],who:'Kōji at the auction and Naoko',why:'A band to keep sweat and hair out of the eyes while they work.'},
-  kerchief:{label:'Kerchief',category:'Work',tags:['kitchen','shop','school lunch','hair covered','headscarf','sankakukin','engine room'],who:'Mrs Sato, Mrs Nakamura, Kōji, Chin in the engine room, Jun in the galley, Hiroshi and the school’s lunch squad',
-   why:'A triangle of cotton tied at the back of the neck, so hair stays covered over food (and out of the oil in the engine room).'},
+  workcap:{label:'Work cap',category:'Work',tags:['kitchen','shop','school lunch','hair covered','banded','pleated','engine room'],who:'Kitchen and counter staff',
+   why:'A fitted cotton cap with a broad band and a pleated crown, so hair stays covered over food (and out of the oil in the engine room).'},
   beanie:{label:'Beanie',category:'Work',tags:['cold','ice plant','cold room','knit','winter'],who:'Kōji and the Cold-storage kid in the ice plant’s cold room',why:'The only warm hat on the island in August, for a room below freezing.'},
   beret:{label:'Beret',category:'Sun & everyday',tags:['bookshop','wool','autumn'],who:'Nhung on cooler days',why:'A soft wool beret, her own style.'},
   bucket:{label:'Bucket hat',category:'Sun & everyday',tags:['sun','school','children','yellow hat','beach','seawall'],who:'the Years 5–6 pupils on the walk to school; anglers on the seawall',why:'A soft brim all round, shade for the neck too.'},
@@ -203,7 +202,7 @@ export function wornSet(outfit){
 
 /**
  * What `outfit` becomes with `set` put on (`colours`: one of its colourways' fields). A field the set leaves out stays as it
- * was, except the hat (or the belt) that came with the set being worn now: it comes off with that set (no kitchen kerchief on a Sunday
+ * was, except the hat (or the belt) that came with the set being worn now: it comes off with that set (no work cap on a Sunday
  * dress). A hat of one's own stays (Nhung keeps her beret for a bookshop afternoon).
  */
 export function putOnSet(outfit,set,colours={}){

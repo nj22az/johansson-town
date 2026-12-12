@@ -79,7 +79,7 @@ try{
   // The wardrobe at scale: one search across its tabs (accents ignored), who wears the chosen item and why, its colourways.
   await page.getByLabel('Search the wardrobe',{exact:true}).fill('Koji');
   await page.getByRole('button',{name:'Morning boats',exact:true}).waitFor();await page.getByRole('button',{name:'Haarii crew',exact:true}).click();
-  assert.deepEqual(await page.evaluate(()=>[maker.recipe.outfit.top,maker.recipe.outfit.footwear,maker.recipe.outfit.hat]),['tee','barefoot','headband']);
+  assert.deepEqual(await page.evaluate(()=>[maker.recipe.outfit.top,maker.recipe.outfit.footwear,maker.recipe.outfit.hat]),['tee','barefoot','none']);
   assert.match(await page.locator('.shm-worn').last().textContent(),/^Worn by Kōji, Daichi and Kenta rowing for Minato/);
   await page.getByLabel('Search the wardrobe',{exact:true}).fill('');await page.getByRole('radio',{name:'Kitahama',exact:true}).waitFor();
   await page.getByRole('radio',{name:'Kitahama',exact:true}).check();assert.equal(await page.evaluate(()=>maker.recipe.outfit.topColour),'#4f7a4f');
@@ -101,9 +101,9 @@ try{
   await page.getByRole('button',{name:'All',exact:true}).focus();await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(()=>document.activeElement?.textContent),'All');assert.equal(await page.getByRole('button',{name:'All',exact:true}).getAttribute('aria-pressed'),'true');
   assert.equal(await page.getByRole('button',{name:'Harbour Sunday jacket',exact:true}).count(),1);
-  // A set's own hat comes off with it: the crew's headband does not stay on for the Sunday jacket.
+  // A set's own hat comes off with it: the crew outfit does not stay on for the Sunday jacket.
   await page.getByRole('button',{name:'Harbour Sunday jacket',exact:true}).click();assert.equal(await page.evaluate(()=>maker.recipe.outfit.hat),'none');
-  await page.getByRole('button',{name:'Undo',exact:true}).click();assert.equal(await page.evaluate(()=>maker.recipe.outfit.hat),'headband');
+  await page.getByRole('button',{name:'Undo',exact:true}).click();assert.equal(await page.evaluate(()=>maker.recipe.outfit.hat),'none');
   // Escape clears the search, and a second Escape in the empty search keeps the maker open.
   await page.getByLabel('Search the wardrobe',{exact:true}).fill('rain');await page.waitForFunction(()=>/ found\.$/.test(document.querySelector('.shm-found')?.textContent||''));
   assert.equal(await page.locator('.shm-found').getAttribute('role'),'status','the count is said, not only shown');

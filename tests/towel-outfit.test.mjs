@@ -20,14 +20,14 @@ const child=normalizeRecipe({...CAST_RECIPES.Thuan,name:'Kid',age:'child'});
 const teen=normalizeRecipe({...CAST_RECIPES.Johansson,name:'Teen',age:'teen'});
 const BODY_BONES=new Set(['hips','spine','chest','thighL','thighR','kneeL','kneeR']);
 
-test('a grown-up wraps up in the bath towel, with a folded towel on the head',()=>{
+test('a grown-up wraps up in the bath towel, with the hair uncovered',()=>{
  for(const name of ['Johansson','Thuan']){
   const recipe=CAST_RECIPES[name],avatar=buildAvatar(recipe,{shadows:false});
   assert.equal(wearsBathTowel(recipe),true);assert.equal(bathOutfit(recipe),'towel');
   assert.equal(avatar.wear('towel'),'towel');assert.equal(avatar.outfit,'towel');
   assert.deepEqual(shown(avatar),['Shimanchu bath towel','Shimanchu bath towel outline']);
   const towel=towelOf(avatar),{wrap,head}=towel.userData.towel,m=avatar.measure,span=towelSpan(recipe,m);
-  assert.ok(wrap[1]-wrap[0]>1000&&head[1]-head[0]>200,'Both the wrap and the head towel are there');
+  assert.ok(wrap[1]-wrap[0]>1000&&head[1]===head[0],'The wrap ends below the head');
   // Under the arms for a swimsuit-top wearer, from the waist otherwise; to just above the knee.
   assert.equal(span.chest,wearsSwimTop(recipe));
   assert.ok(span.chest?span.top>m.chestY:span.top<m.chestY&&span.top>m.hipY);
@@ -35,12 +35,9 @@ test('a grown-up wraps up in the bath towel, with a folded towel on the head',()
   let low=Infinity,high=-Infinity;for(let i=wrap[0];i<wrap[1];i++){low=Math.min(low,P.getY(i));high=Math.max(high,P.getY(i));}
   assert.ok(low>m.hipY-m.thigh-.01&&low<m.hipY-m.thigh*.85,'The hem is at the knee: '+low);
   assert.ok(high<m.shoulderY,'Under the arms at most');
-  // The head towel is the head's: it goes where the head goes, lying on top of it.
-  const headBone=BONES.indexOf('head');
-  for(let i=head[0];i<head[1];i++){assert.equal(I.getX(i),headBone);assert.equal(W.getX(i),1);assert.ok(P.getY(i)>m.headCentre+m.Rh*m.headSY*.7,'On the crown');}
-  // Only the wrap is fitted round the body after skinning; skin and head towel are not.
+  assert.equal(head[0],P.count);assert.equal(avatar.headTowel,false);
   const fit=towel.geometry.attributes.towelFit;
-  assert.equal(fit.getX(wrap[0]),1);assert.equal(fit.getX(wrap[1]-1),1);assert.equal(fit.getX(head[0]),0);assert.equal(fit.getX(0),0);
+  assert.equal(fit.getX(wrap[0]),1);assert.equal(fit.getX(wrap[1]-1),1);assert.equal(fit.getX(0),0);
   avatar.dispose();
  }
 });

@@ -4,7 +4,7 @@ export {THUAN_SAILOR_OUTFIT,HARBOUR_POLO_OUTFIT,AFTERBATH,houseDressColour} from
 /**
  * Original island wardrobe sets; faces, body proportions and hair stay independent. A set is put on over what someone
  * wears (wardrobe-catalogue.js putOnSet), so a field it leaves out stays as it was, except the hat that came with the set
- * being taken off: it comes off with that set (no kitchen kerchief on a Sunday dress), while a hat of one's own stays.
+ * being taken off: it comes off with that set (no work cap on a Sunday dress), while a hat of one's own stays.
  * Every set has a purpose (CLAUDE.md: "Nothing is random"): `who` on the island wears it and `why`; `category` files it in
  * the maker's Outfits tab, `label` is the short name under its picture (wardrobe-catalogue.js), `tags` are the places and
  * occasions a search finds it by, and `colourways` are its real colour variants (the first is the one in `outfit`). Ids
@@ -42,7 +42,7 @@ export const ISLAND_OUTFITS=Object.freeze([
  // colour from the island palette (character-style.md §6).
  {id:'shop-counter-smock',name:'Shop counter smock',label:'Shop counter smock',category:'Work',tags:['Sakura Shōten','shop','konbini','shaved ice','kakigōri','zenzai','counter'],
   who:'Thuan at Sakura Shōten’s till; Mrs Nakamura at her shaved-ice stall',why:'The sleeved smock keeps syrup and dust off everyday clothes.',
-  outfit:{top:'smock',topColour:'#f4f1ea',bottom:'widepants',bottomColour:'#6e4a33',footwear:'sandals',shoes:'#6e4a33',hat:'kerchief',hatColour:'#2f4f7f',accent:'#2f4f7f',pattern:'none'}},
+  outfit:{top:'smock',topColour:'#f4f1ea',bottom:'widepants',bottomColour:'#6e4a33',footwear:'sandals',shoes:'#6e4a33',hat:'workcap',hatColour:'#2f4f7f',accent:'#2f4f7f',pattern:'none'}},
  // Boots for now: the set moves to the market gumboots when they are made (the plan's batch 5).
  {id:'morning-boats',name:'Morning boats',label:'Morning boats',category:'Work',tags:['fish auction','auction','quay','dawn','boats','fishing','sabani'],
   who:'Kōji at the auction and on his sabani, and Masaru',why:'Boots and a cap for the hosed-down quay at dawn.',
@@ -52,10 +52,10 @@ export const ISLAND_OUTFITS=Object.freeze([
   who:'the terminal’s mailbag round (Ms Ganaha’s counter has the post now; the set the postman wore before he retired) and Naoko',why:'A light summer uniform for a round on foot.',
   outfit:{top:'polo',topColour:'#8fbfe0',bottom:'trousers',bottomColour:'#27304d',footwear:'shoes',shoes:'#2b2b2b',hat:'cap',hatColour:'#27304d',accent:'#f4f1ea',pattern:'none'}},
  // The kitchen smock, not the apron: the apron tears in every move until it is rebuilt (character-style.md section 8,
- // batch 5). The kerchief is the red of the shop's noren (minato-facade.js); the accent only ties back long hair.
+ // batch 5). The work cap is the red of the shop's noren (minato-facade.js); the accent only ties back long hair.
  {id:'ramen-kitchen',name:'Ramen kitchen',label:'Ramen kitchen',category:'Work',tags:['Sato Ramen','ramen','kitchen','cook','stove','noodles','noren','smock'],
-  who:'Mrs Sato at Sato Ramen',why:'Hair covered and a white kitchen smock at the stove; the kerchief is the red of the shop’s noren.',
-  outfit:{top:'smock',topColour:'#f4f1ea',bottom:'trousers',bottomColour:'#2b2b2b',footwear:'shoes',shoes:'#2b2b2b',hat:'kerchief',hatColour:'#c8473a',accent:'#c8473a',pattern:'none'}},
+  who:'Mrs Sato at Sato Ramen',why:'Hair covered and a white kitchen smock at the stove; the work cap is the red of the shop’s noren.',
+  outfit:{top:'smock',topColour:'#f4f1ea',bottom:'trousers',bottomColour:'#2b2b2b',footwear:'shoes',shoes:'#2b2b2b',hat:'workcap',hatColour:'#c8473a',accent:'#c8473a',pattern:'none'}},
  // Boots for now, like Morning boats: gumboots in the plan's batch 5.
  {id:'cold-store',name:'Cold store in August',label:'Cold store',category:'Work',tags:['ice plant','ice','cold room','east quay','August','beanie'],
   who:'Kōji and the Cold-storage kid',why:'The ice plant’s cold room is far below freezing, so they are the only two islanders in a beanie in August.',
@@ -63,10 +63,10 @@ export const ISLAND_OUTFITS=Object.freeze([
  {id:'gateball-afternoon',name:'Gateball afternoon',label:'Gateball afternoon',category:'School & sport',tags:['gateball','court','seawall','elders','afternoon','sport'],
   who:'the island’s elders on the seawall court',why:'A white polo and a wide straw hat for two hours in the afternoon sun on the open court; soft soles for the sand.',
   outfit:{top:'polo',topColour:'#f4f1ea',bottom:'trousers',bottomColour:'#c9b68c',footwear:'sneakers',shoes:'#f4f1ea',hat:'straw',hatColour:'#e3d4b0',accent:'#c8473a',pattern:'none'}},
- // The three crews of the Haarii races (9 June 1997), one colourway each; the headband is white for all of them.
+ // The three crews of the Haarii races (9 June 1997), one colourway each.
  {id:'haarii-crew',name:'Haarii crew',label:'Haarii crew',category:'Festival',tags:['haarii','boat race','festival','sabani','rowing','June','Minato','Kitahama','Nishi-machi'],
-  who:'Kōji, Daichi and Kenta rowing for Minato on 9 June (the crew is proposed)',why:'Bare feet on the sabani, a headband for the sweat.',
-  outfit:{top:'tee',topColour:'#c8473a',bottom:'shorts',bottomColour:'#27304d',footwear:'barefoot',hat:'headband',hatColour:'#f4f1ea',pattern:'none'},
+  who:'Kōji, Daichi and Kenta rowing for Minato on 9 June (the crew is proposed)',why:'Bare feet on the sabani, team colours on the water.',
+  outfit:{top:'tee',topColour:'#c8473a',bottom:'shorts',bottomColour:'#27304d',footwear:'barefoot',hat:'none',hatColour:'#f4f1ea',pattern:'none'},
   colourways:[{name:'Minato',colours:{topColour:'#c8473a',bottomColour:'#27304d'}},{name:'Kitahama',colours:{topColour:'#4f7a4f',bottomColour:'#e3d4b0'}},{name:'Nishi-machi',colours:{topColour:'#3a9cb8',bottomColour:'#f4f1ea'}}]},
  {id:'walk-to-school',name:'Walk to school',label:'Walk to school',category:'School & sport',tags:['school','pupils','children','Years 5–6','yellow hat','walk'],
   who:'the pupils of Miss Higa’s Years 5–6 class',why:'The yellow hat lets drivers see small children.',

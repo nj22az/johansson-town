@@ -62,12 +62,12 @@ test('the eight batch-1 sets: island palette, a hat each, and the plan’s parts
   assert.notEqual(set.outfit.top,'apron',id);
  }
  const by=id=>ALL_SETS.find(s=>s.id===id).outfit;
- assert.deepEqual([by('shop-counter-smock').top,by('shop-counter-smock').bottom,by('shop-counter-smock').hat],['smock','widepants','kerchief']);
+ assert.deepEqual([by('shop-counter-smock').top,by('shop-counter-smock').bottom,by('shop-counter-smock').hat],['smock','widepants','workcap']);
  assert.deepEqual([by('cold-store').top,by('cold-store').hat],['hoodie','beanie']);
- assert.deepEqual([by('haarii-crew').footwear,by('haarii-crew').hat,by('haarii-crew').hatColour],['barefoot','headband','#f4f1ea']);
+ assert.deepEqual([by('haarii-crew').footwear,by('haarii-crew').hat,by('haarii-crew').hatColour],['barefoot','none','#f4f1ea']);
  assert.deepEqual([by('walk-to-school').hat,by('walk-to-school').hatColour],['bucket','#e8b83e']);
- // Mrs Sato's kitchen: the white smock, and a kerchief in the red of Sato Ramen's noren.
- assert.deepEqual([by('ramen-kitchen').top,by('ramen-kitchen').topColour,by('ramen-kitchen').hat,by('ramen-kitchen').hatColour],['smock','#f4f1ea','kerchief','#c8473a']);
+ // Mrs Sato's kitchen: the white smock, and a workcap in the red of Sato Ramen's noren.
+ assert.deepEqual([by('ramen-kitchen').top,by('ramen-kitchen').topColour,by('ramen-kitchen').hat,by('ramen-kitchen').hatColour],['smock','#f4f1ea','workcap','#c8473a']);
  assert.equal(by('morning-boats').hatColour,by('morning-boats').bottomColour,'the cap matches the trousers');
  // A colourway set is put on in its first colourway.
  const haarii=ALL_SETS.find(s=>s.id==='haarii-crew');
@@ -116,7 +116,7 @@ test('a set never leaves the last set’s hat on, and a hat of one’s own stays
  assert.equal(putOnSet(own,SETS.find(s=>s.id==='bookshop-afternoon')).hat,'beret','Nhung keeps her own beret for a bookshop afternoon');
  // Another colourway of the set worn keeps its hat on.
  const haarii=SETS.find(s=>s.id==='haarii-crew'),crew=putOnSet(base,haarii);
- assert.equal(putOnSet(crew,haarii,haarii.colourways[1].colours).hat,'headband');
+ assert.equal(putOnSet(crew,haarii,haarii.colourways[1].colours).hat,'none');
  assert.equal(wornSet(putOnSet(crew,haarii,haarii.colourways[1].colours)).colourway,1);
 });
 

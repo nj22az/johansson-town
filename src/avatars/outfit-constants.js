@@ -17,7 +17,7 @@ export const HARBOUR_POLO_OUTFIT=Object.freeze({top:'contrastpolo',topColour:'#2
  *   one of the bath's tenugui round the neck, both ends on the chest (Umi-no-yu sells them at the bandai, printed with
  *   the navy band its towels carry, so they come back);
  * - women: her own house dress (アッパッパ), loose, short-sleeved, to the knee, in a pastel of what she likes to wear
- *   (houseDressColour), and the bath's towel wound into a turban over the hair while it dries.
+ *   (houseDressColour), with her own hair uncovered.
  */
 export const AFTERBATH=Object.freeze({
  men:Object.freeze({top:'running',topColour:'#f7f4ec',bottom:'suteteko',bottomColour:'#e4d8bd',footwear:'barefoot',hat:'none',pattern:'none'}),

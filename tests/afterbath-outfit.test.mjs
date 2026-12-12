@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
 import {installDOM} from './fixtures.mjs';
-import {buildAvatar,bodyVolume,wearsSwimTop,wearsSwimSkirt,SWIMSUIT,TENUGUI,TURBAN,HAIR_STATES,BONES} from '../src/avatars/build.js';
+import {buildAvatar,bodyVolume,wearsSwimTop,wearsSwimSkirt,SWIMSUIT,TENUGUI,HAIR_STATES,BONES} from '../src/avatars/build.js';
 import {AFTERBATH,houseDressColour} from '../src/avatars/outfits.js';
 import {recipeFor,CAST_RECIPES} from '../src/avatars/cast.js';
 import {normalizeRecipe} from '../src/avatars/recipe.js';
@@ -166,34 +166,18 @@ test('nothing goes below the floor, and the house dress and the swimsuit skirt s
  }
 });
 
-test('the turban covers the hair, sized to it, and leaves the brows and eyes clear',()=>{
- for(const name of ['Thuan','Nhung','Thao','Miss Higa']){
-  const recipe=recipeFor(name),avatar=buildAvatar(recipe,{shadows:false});avatar.wear('afterbath');
-  const body=after(avatar),m=avatar.measure,g=body.geometry,P=g.attributes.position,C=g.attributes.color,I=g.attributes.skinIndex,head=BONES.indexOf('head');
-  const hair=new THREE.Color(recipe.hair.colour),S=[m.Rh*m.headSX,m.Rh*m.headSY,m.Rh*.98];
-  let towel=0,hairLeft=0,lowestFront=Infinity,reach=0;const terry=['#f2ede2','#ddd5c3'].map(h=>new THREE.Color(h));
-  for(let i=0;i<P.count;i++){
-   if(I.getX(i)!==head)continue;
-   if(Math.abs(C.getX(i)-hair.r)<1e-3&&Math.abs(C.getY(i)-hair.g)<1e-3&&Math.abs(C.getZ(i)-hair.b)<1e-3)hairLeft++;
-   const x=P.getX(i)/S[0],y=(P.getY(i)-m.headCentre)/S[1],z=P.getZ(i)/S[2],r=Math.hypot(x,y,z);
-   if(r<1.02||!terry.some(c=>Math.abs(C.getX(i)-c.r)<1e-3&&Math.abs(C.getY(i)-c.g)<1e-3))continue;towel++;reach=Math.max(reach,r);
-   if(z>.55&&Math.abs(x)<.35)lowestFront=Math.min(lowestFront,y);
-  }
-  assert.equal(hairLeft,0,name+': no hair outside the towel');assert.ok(towel>2000,name+': the turban');
-  // It reads as a towel: Umi-no-yu's navy band shows on it, in the twist at the front and round the back.
-  const navy=new THREE.Color('#2e3e68');let front=0,back=0;
-  for(let i=0;i<P.count;i++){if(I.getX(i)!==head||Math.abs(C.getX(i)-navy.r)>1e-3||Math.abs(C.getZ(i)-navy.b)>1e-3)continue;if(P.getZ(i)>m.Rh*.3)front++;else if(P.getZ(i)<-m.Rh*.3)back++;}
-  assert.ok(front>200&&back>200,`${name}: the towel's navy band, ${front} in front and ${back} behind`);
-  // Long hair (all four have it) needs the fuller turban.
-  assert.ok(reach>=TURBAN.longRadius*.98,name+': a turban for long hair, '+reach.toFixed(2));
-  // Its front edge is above the brows at their highest (surprised: browLift 20 px of the 256 px face).
-  const browY=Math.cos(Math.PI*.28+(faceLayout(recipe).browY-20)/256*Math.PI*.58);
-  assert.ok(lowestFront>browY+.03,`${name}: the turban's edge (${lowestFront.toFixed(2)}) clears the brows (${browY.toFixed(2)})`);
-  avatar.dispose();
+test('the lobby outfit retains the hair rig, including a bald choice',()=>{
+ for(const name of ['Thuan','Nhung','Thao','Miss Higa','Mr Tanabe']){
+  const r=recipeFor(name),bald=name==='Mr Tanabe';
+  const a=buildAvatar(bald?{...r,hair:{...r.hair,style:'bald'}}:r,{shadows:false});
+  a.wear('afterbath');
+  const [start,end]=after(a).userData.afterbath.hair;
+  assert.equal(end>start,!bald,name);assert.equal(a.headTowel,false);
+  a.dispose();
  }
 });
 
-test('swimwear for the story’s six is modest: one-piece costumes (the skirted one only for the older generation), bath trunks, and Tetsuo’s towel on his head',()=>{
+test('swimwear for the story’s six is modest: one-piece costumes (the skirted one only for the older generation), bath trunks, and uncovered hair',()=>{
  for(const name of SIX){
   const recipe=recipeFor(name),avatar=buildAvatar(recipe,{shadows:false});
   assert.equal(avatar.wear('swim'),'swim');const swim=swimOf(avatar),m=avatar.measure;
@@ -217,17 +201,14 @@ test('swimwear for the story’s six is modest: one-piece costumes (the skirted 
   assert.ok(low<=m.hipY-m.thigh*want*.95,`${name}: down to ${((m.hipY-low)/m.thigh).toFixed(2)} of the thigh`);
   assert.equal(swim.userData.swim.skirt,wearsSwimSkirt(recipe),name+': the skirted costume is for the older generation');
   if(name==='Miss Higa')assert.equal(swim.userData.swim.skirt,false,'Miss Higa is 29: a plain one-piece');
-  // The folded towel on the head: off unless asked for, on for Tetsuo's soak.
-  assert.equal(avatar.headTowel,false);assert.equal(g.drawRange.count,swim.userData.swim.headTowel[0]);
-  assert.equal(avatar.wear('swim',{headTowel:true}),'swim');assert.equal(avatar.headTowel,true);assert.equal(g.drawRange.count,Infinity);
-  const [h0,h1]=swim.userData.swim.headTowel;for(let i=h0;i<h1;i+=7){assert.equal(I.getX(i),BONES.indexOf('head'));assert.ok(P.getY(i)>m.headCentre+m.Rh*m.headSY*.6,name+': on the crown');}
-  avatar.wear('swim');assert.equal(avatar.headTowel,false);
+  assert.equal(avatar.wear('swim',{headTowel:true}),'swim');
+  assert.equal(avatar.headTowel,false);
+  assert.equal(swim.userData.swim.headTowel[0],swim.userData.swim.headTowel[1]);
   avatar.dispose();
  }
- // The wrap's towel can come off for drying the hair at the mirror, and goes back on by default.
  const nhung=buildAvatar(recipeFor('Nhung'),{shadows:false});
- nhung.wear('towel',{headTowel:false});assert.equal(nhung.headTowel,false);assert.equal(towelOf(nhung).geometry.drawRange.count,towelOf(nhung).userData.towel.head[0]);
- nhung.wear('towel');assert.equal(nhung.headTowel,true);assert.equal(towelOf(nhung).geometry.drawRange.count,Infinity);nhung.dispose();
+ nhung.wear('towel');assert.equal(nhung.headTowel,false);
+ const [start,end]=towelOf(nhung).userData.towel.head;assert.equal(start,end);nhung.dispose();
 });
 
 /** A body's hair, as positions, by its colour (the hair colour, or wet: darker). */
@@ -285,9 +266,7 @@ test('hair states: half-dried (one side dry and blown out, the other wet and fla
  // no more hair over the face (outside the head, below the brows, before the cheeks) than her bob has as it is
  const face=list=>list.filter(p=>Math.hypot(p.x/half,(p.y-nm.headCentre)/(nm.Rh*nm.headSY),p.z/(nm.Rh*.98))>1&&p.y<nm.headCentre+nm.Rh*nm.headSY*.25&&p.y>nm.headCentre-nm.Rh*nm.headSY&&p.z>nm.Rh*.5&&Math.abs(p.x)<half*.75).length;
  assert.ok(face(dried)<=face(before),'the face clear: '+face(dried)+' points of hair over it, '+face(before)+' before');
- // With the towel on her head the hair under it stays as it lies.
- n.wear('towel');nh.forEach((i,k)=>assert.ok(new THREE.Vector3().fromBufferAttribute(NP,i).equals(before[k]),'covered hair is left alone'));
- n.wear('towel',{headTowel:false});assert.ok(new THREE.Vector3().fromBufferAttribute(NP,nh[0]).distanceTo(dried[0])<1e-6,'and back to the state uncovered');
+ n.wear('towel');assert.ok(new THREE.Vector3().fromBufferAttribute(NP,nh[0]).distanceTo(dried[0])<1e-6,'the drying state persists');
  // A beret (hers from the bookshop days; the doctor wears none since 22 October 2026): hair under a hat is tucked and
  // stays tucked; hat off, the state shows.
  const hat=buildAvatar(normalizeRecipe({...nhung,outfit:{...nhung.outfit,hat:'beret',hatColour:'#5f8f6a'}}),{shadows:false}),HP=hat.body.geometry.attributes.position,hh=hairOf(hat.body,nhung),tucked=hh.map(i=>new THREE.Vector3().fromBufferAttribute(HP,i));

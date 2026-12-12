@@ -12,7 +12,7 @@ import {entryFor,putOnSet,SETS} from '../src/avatars/wardrobe-catalogue.js';
 import {LOOK_FIELDS} from '../src/avatars/looks.js';
 
 /**
- * Officer Mori's 1994-pattern uniform (police-data.js, police-uniform.js), the kitchen kerchief (kerchief.js) and the ghost
+ * Officer Mori's 1994-pattern uniform (police-data.js, police-uniform.js), the kitchen workcap (fitted-hats.js) and the ghost
  * sheet's hood over the cap (story-props.js): they sit on the head without anything coming through, the kit on the duty
  * belt is never met by a hand, an arm or a thigh in the moves he makes, they stay light, and the builder offers them.
  */
@@ -41,13 +41,13 @@ test('the police cap sits on the head: round its band and crown nothing of the h
  }
 });
 
-test('the kerchief covers the head from the hairline back, nothing of the hair through it, for each wearer',()=>{
+test('the workcap covers the head from the hairline back, nothing of the hair through it, for each wearer',()=>{
  for(const who of ['Mrs Sato','Mrs Nakamura','Kōji','Mr Higa Jr']){
-  const r=recipeFor(who),a=buildAvatar(r,{shadows:false,faceSize:64}),cloth=new THREE.Color(r.outfit.hatColour);
+  const base=recipeFor(who),r={...base,outfit:{...base.outfit,hat:'workcap'}},a=buildAvatar(r,{shadows:false,faceSize:64}),cloth=new THREE.Color(r.outfit.hatColour);
   const own=new Set([rel(cloth),rel(cloth.clone().multiplyScalar(.9))]);
   // above the folded edge all round (the edge is at 0.4 in front, 0.2 at the sides, lower behind)
   const hits=firstHits(a,{heights:[.55,.75,.95],colours:own}),bad=hits.filter(h=>!h.ok);assert.ok(hits.length>60,'the rays find the head');
-  assert.deepEqual(bad,[],who+': only the kerchief is seen over the head');a.dispose();
+  assert.deepEqual(bad,[],who+': only the workcap is seen over the head');a.dispose();
  }
 });
 
@@ -73,11 +73,11 @@ test('the duty belt’s kit is never met by a hand, an arm or a thigh: standing,
  a.dispose();
 });
 
-test('the uniform stays light: the cap, the kerchief and the belt each within their budget, the set within the town’s',()=>{
+test('the uniform stays light: the cap, the workcap and the belt each within their budget, the set within the town’s',()=>{
  const count=r=>{const a=buildAvatar(r,{shadows:false,faceSize:64});const n=a.body.geometry.attributes.position.count;a.dispose();return n;};
  const base={...MORI,outfit:{...MORI.outfit,hat:'none',belt:'none'}},n0=count(base);
  assert.ok(count({...base,outfit:{...base.outfit,hat:'police'}})-n0<=3600,'the police cap');
- assert.ok(count({...base,outfit:{...base.outfit,hat:'kerchief'}})-n0<=6000,'the kerchief');
+ assert.ok(count({...base,outfit:{...base.outfit,hat:'workcap'}})-n0<=6000,'the workcap');
  assert.ok(count({...base,outfit:{...base.outfit,belt:'duty'}})-n0<=4100,'the duty belt');
  const dressed=count(MORI),undressed=count({...MORI,outfit:{...MORI.outfit,top:'tank',bottom:'underwear',footwear:'barefoot',hat:'none',belt:'none'}});
  assert.ok(dressed-undressed<=10000,'the whole uniform over the base layer');
