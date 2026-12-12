@@ -8,6 +8,8 @@ import {GROUND} from '../../render/ground-palette.js';
 /** The east lawn's south edge (east-lawn.js EAST_LAWN.minZ), where the seawall's return begins. */
 const EAST_LAWN_SOUTH=-38;
 import * as THREE from '../../../vendor/three.module.js';
+import {seawallPost} from '../minato-lanterns.js';
+import {kitahamaFingerboard} from './signs.js';
 import {gateStory} from './gate-stories.js';
 import {createKit,rng} from './kit.js';
 import {buildAuctionBoard} from '../auction-board.js';
@@ -309,10 +311,8 @@ function buildPromenade(kit,solid,{anchor,onAction}){
  // The narrow seawall strip is seating and circulation, not a second planting
  // system. The park and walled gardens supply the town's shared broadleaf trees.
  for(const z of [-44.5,-26,-2,18]){
-  kit.cyl(.05,.07,3.6,-39.05,1.8,z,0x5d6468,{segments:6});
-  kit.rod([-39.05,3.6,z],[-38.5,3.7,z],.035,0x5d6468);
-  kit.box(.3,.12,.24,-38.4,3.62,z,0xfff0c8,{finish:'lamp'});
-  solid({id:'promenade-lamp',x:-39.05,z,w:.2,d:.2,height:3.6});
+  kit.at(-39.05,z,0,()=>seawallPost(kit));
+  solid({id:'promenade-lamp',x:-39.05,z,w:.36,d:.36,height:4.2});
  }
  anchor(-38.6,1,-10,'Fish from the seawall',()=>onAction?.('fishing'));
  anchor(-38.6,1,10,'Fish from the seawall',()=>onAction?.('fishing'));
@@ -676,6 +676,13 @@ function buildKitahama(kit,solid,ctx){
  const up=[30,51].map((z,i)=>pole(i===0?40:K.approach.maxX-.1,z,{face:Math.PI/2,transformer:i===1,lamp:true,seed:200+i*3}));
  wiresBetween(kit,up[0],up[1]);
  const across=[pole(44.7,K.lane.maxZ-.25,{face:Math.PI,transformer:false,lamp:true,seed:211})];
+ // Lash the enamel plate to the actual corner pole, above the warning bands.
+ const corner=across[0];
+ for(const y of [2.77,3.01]){
+  kit.cyl(.178,.178,.043,corner.x,y,corner.z,0x829397,{segments:14});
+  kit.rod([corner.x-.54,y,corner.z-.19],[corner.x+.54,y,corner.z-.19],.026,0x778588);
+ }
+ kit.sign(kitahamaFingerboard(),1.28,.36,corner.x,2.89,corner.z-.23,{ry:Math.PI,depth:.04,edge:0x667984,name:'Kitahama turn from beach'});
  wiresBetween(kit,up[1],across[0],{sag:.5});
  for(const p of K.plots.filter(q=>Number(q.id.split('-')[1])<6)){const {door}=plotGate(p,0);const near=across.reduce((a,b)=>Math.abs(b.anchors[0].x-door[0])<Math.abs(a.anchors[0].x-door[0])?b:a);
   serviceDrop(kit,near,kit.point(door[0]+1.5,2.6,p.gate==='north'?p.minZ+3.2:p.maxZ-3.2).toArray());}

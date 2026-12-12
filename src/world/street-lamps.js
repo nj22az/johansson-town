@@ -7,6 +7,8 @@
  * stay out of static batching so emissive can update each hour.
  */
 import * as THREE from '../../vendor/three.module.js';
+import {createKit} from './okinawa/kit.js';
+import {harbourPost,streetBanner} from './minato-lanterns.js';
 import {applyCelShading} from '../render/cel.js';
 import {createLampGlow} from './light-pools.js';
 import {MAIN_ROAD,SHOP_CROSSING_Z} from './main-road.js';
@@ -66,27 +68,13 @@ export function placementsClearOfShopDoors(placements=STREET_LAMP_PLACEMENTS,zon
  return true;
 }
 
-function sharedGeometries(){
- return {
-  pole:new THREE.CylinderGeometry(0.09,0.11,POLE_HEIGHT,10),
-  base:new THREE.CylinderGeometry(0.18,0.22,0.14,10),
-  collar:new THREE.CylinderGeometry(0.12,0.12,0.08,8),
-  arm:new THREE.CylinderGeometry(0.045,0.055,1.35,8),
-  brace:new THREE.CylinderGeometry(0.03,0.03,0.55,6),
-  cowl:new THREE.CylinderGeometry(0.22,0.28,0.12,12),
-  head:new THREE.SphereGeometry(0.2,12,10),
- };
-}
-
 function sharedMaterials(){
- const pole=new THREE.MeshStandardMaterial({color:0x4b5655,roughness:0.88,metalness:0.12,dithering:true});
- const steel=new THREE.MeshStandardMaterial({color:0x574f49,roughness:0.82,metalness:0.18,dithering:true});
  // Pale milk-glass so cel soft-ramp keeps the shadow side light.
  const glass=new THREE.MeshStandardMaterial({
   color:0xe8d4b8,roughness:0.55,metalness:0.02,
   emissive:LAMP_EMISSIVE,emissiveIntensity:LAMP_BASE_GLOW,dithering:true,
  });
- return {pole,steel,glass};
+ return {glass};
 }
 
 /**
@@ -95,7 +83,7 @@ function sharedMaterials(){
  */
 export function buildStreetLamps({parent,colliders=[],shadows=false,mobile=false,placements=STREET_LAMP_PLACEMENTS}={}){
  const group=new THREE.Group();group.name='street-glow-poles';
- const geos=sharedGeometries();
+ const globe=new THREE.SphereGeometry(.22,16,12),waves=[];
  const mats=sharedMaterials();
  const heads=[],lampSpots=[];
  const pointLights=0; // emissive-only — no new PointLights
@@ -108,42 +96,18 @@ export function buildStreetLamps({parent,colliders=[],shadows=false,mobile=false
   lamp.userData.streetLamp=true;
   lamp.userData.placement={...spot};
 
-  const pole=new THREE.Mesh(geos.pole,mats.pole);
-  pole.position.y=POLE_HEIGHT/2;
-  pole.castShadow=!!shadows;pole.receiveShadow=!!shadows;
-  pole.userData.staticProp=true;
-  lamp.add(pole);
-
-  const base=new THREE.Mesh(geos.base,mats.steel);
-  base.position.y=0.07;base.castShadow=!!shadows;base.userData.staticProp=true;lamp.add(base);
-
-  const collar=new THREE.Mesh(geos.collar,mats.steel);
-  collar.position.y=POLE_HEIGHT-0.15;collar.userData.staticProp=true;lamp.add(collar);
-
-  // Curved arm: reach over the footway toward the street, slight droop.
-  const arm=new THREE.Mesh(geos.arm,mats.steel);
-  arm.position.set(toward*0.55,POLE_HEIGHT-0.05,0);
-  arm.rotation.z=toward*(-Math.PI/2+0.28);
-  arm.castShadow=!!shadows;arm.userData.staticProp=true;lamp.add(arm);
-
-  const brace=new THREE.Mesh(geos.brace,mats.steel);
-  brace.position.set(toward*0.28,POLE_HEIGHT-0.35,0);
-  brace.rotation.z=toward*(-Math.PI/2+0.95);
-  brace.userData.staticProp=true;lamp.add(brace);
-
-  const tipX=toward*1.15;
-  const tipY=POLE_HEIGHT-0.35;
-
-  const cowl=new THREE.Mesh(geos.cowl,mats.steel);
-  cowl.position.set(tipX,tipY+0.08,0);
-  cowl.userData.staticProp=true;lamp.add(cowl);
+  const tipX=toward*1.15,tipY=POLE_HEIGHT-.35;
+  const kit=createKit({shadows});
+  kit.at(0,0,toward<0?Math.PI:0,()=>harbourPost(kit,POLE_HEIGHT,1.15,true));
+  kit.finish(lamp,'Minato cast iron');
+  waves.push(streetBanner(lamp,waves.length%2,POLE_HEIGHT,toward));
 
   // Own material instance so a future per-lamp flicker is possible; shared tint.
   const headMat=mats.glass.clone();
-  const head=new THREE.Mesh(geos.head,headMat);
+  const head=new THREE.Mesh(globe,headMat);
   head.name='street-lamp-head';
   head.position.set(tipX,tipY-0.12,0);
-  head.scale.set(1,0.95,1);
+  head.scale.set(1,1.11,1);
   head.castShadow=false;head.receiveShadow=false;
   // Clock-driven: must not freeze into a static-prop batch.
   head.userData.dynamicProp=true;
@@ -168,7 +132,8 @@ export function buildStreetLamps({parent,colliders=[],shadows=false,mobile=false
   * @param {number} lanternGlow the heads, 0–1 (dusk.js lanternGlow)
   * @param {number} [poolGlow] the pools and halos, 0–1 (dusk.js poolGlow: the lantern glow as the daylight goes)
   */
- function update(lanternGlow=0,poolGlow=lanternGlow){
+ function update(lanternGlow=0,poolGlow=lanternGlow,time=0,wet=false){
+  for(const wave of waves)wave(time,wet);
   const lit=Math.max(0,Math.min(1,lanternGlow));
   for(const head of heads){
    head.material.emissive.setHex(LAMP_EMISSIVE);

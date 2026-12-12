@@ -82,9 +82,17 @@ export function utilityPole(kit,x,z,{h=9.8,face=0,transformer=true,lamp=false,gu
    kit.box(.3,.12,.3,...foot,0x8e8a80);
   }
   if(lamp){
-   kit.rod([0,h-5.3,0],[0,h-5.6,1.3],.04,steel);
-   kit.box(.36,.12,.5,0,h-5.65,1.35,steel);
-   kit.box(.3,.03,.42,0,h-5.72,1.35,0xfff0c8,{finish:'lamp'});
+   // Pressed aluminium street light with an oval prismatic lens below its lip.
+   // The two straps and stay meet the shaft, leaving the cable runs above clear.
+   if(!planning){
+    const y=h-5.72;
+    for(const dy of [.42,.05])kit.cyl(.179,.179,.055,0,y+dy,0,steel,{segments:12});
+    kit.rod([0,y+.42,.15],[0,y+.15,1.31],.038,steel);
+    kit.rod([0,y+.05,.15],[0,y+.26,.84],.023,steel);
+    kit.sphere(.19,0,y+.112,1.35,0x738488,{sx:1.04,sy:.58,sz:1.92});
+    kit.sphere(.18,0,y+.056,1.35,0x435257,{sx:1.08,sy:.19,sz:1.96});
+    kit.sphere(.16,0,y+.025,1.35,0xffefd4,{sy:.53,sz:1.83,finish:'lamp'});
+   }
    lampAt=kit.point(0,h-5.72,1.35);
   }
  });

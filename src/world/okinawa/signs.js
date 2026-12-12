@@ -255,3 +255,17 @@ export function wallAd({jp,en,line='',bg,ink,accent}=WALL_ADS[0],seed=1){
   for(let i=0;i<46;i++){const edge=r()<.5,x=edge?(r()<.5?r()*40:w-r()*40):r()*w,y=edge?r()*h:(r()<.5?r()*36:h-r()*36);ctx.beginPath();ctx.ellipse(x,y,6+r()*18,4+r()*10,r()*3,0,Math.PI*2);ctx.fill();}
  });
 }
+
+/** Enamel fingerboard facing the beach approach. The lane goes west (right when facing +z). */
+export function kitahamaFingerboard(){
+ return paint(768,216,(c,w,h)=>{
+  c.fillStyle='#153f61';c.fillRect(0,0,w,h);
+  c.strokeStyle='#fff5d9';c.lineWidth=6;c.strokeRect(10,10,w-20,h-20);
+  c.fillStyle='#fff5d9';c.textAlign='center';c.textBaseline='middle';
+  signText(c,'北 浜',302,76,450,112);signText(c,'KITAHAMA',302,167,460,55);
+  c.beginPath();c.moveTo(554,108);c.lineTo(701,108);c.moveTo(651,58);c.lineTo(701,108);c.lineTo(651,158);c.lineWidth=22;c.stroke();
+  for(const x of [30,w-30])for(const y of [30,h-30]){
+   c.fillStyle='#728990';c.beginPath();c.arc(x,y,7,0,Math.PI*2);c.fill();
+  }
+ });
+}

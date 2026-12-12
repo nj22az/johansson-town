@@ -378,7 +378,7 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
       tickOcean(time);
       const lantern=lanternGlow(minutes),glass=windowGlow(minutes),pool=poolGlow(minutes);
       for(const m of lamps){m.material.emissive.set(0xf0a65c);m.material.emissiveIntensity=.12+lantern*.82;}
-      streetLamps.update(lantern,pool);lampGlow.update(pool);harbourWarehouse?.glow?.update(pool);
+      streetLamps.update(lantern,pool,time,wet);lampGlow.update(pool);harbourWarehouse?.glow?.update(pool);
       lampLights.forEach((l,i)=>l.intensity=lantern*(l.userData.nightIntensity||6));
       shopGlass.forEach(m=>{m.material.emissiveIntensity=.035+glass*.31;m.material.roughness=wet?.18:.24;});
       wetMeshes.forEach((m,i)=>{if(wet)m.material.opacity=.28+Math.sin(time*.7+i)*.045;});

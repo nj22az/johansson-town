@@ -1,3 +1,5 @@
+import * as THREE from '../../../vendor/three.module.js';
+import {assetURL} from '../../assets.js';
 import {KITAHAMA,KITAHAMA_HEIGHTS} from '../kitahama-layout.js';
 import {benchSeat} from '../seat-slots.js';
 import {plotGate} from './layout.js';
@@ -177,7 +179,9 @@ function buildPark(kit,solid,{anchor,onAction,vending}){
  hibiscus(kit,P.maxX-.6,P.maxZ-.6,{seed:271});potPlant(kit,P.minX+.32,P.maxZ-1.3,{seed:272,size:.25});
  // The park's sign on its own two posts by the lane (it hung in the air at chest height until 20 October 2026).
  {const G=KITAHAMA_PARK.sign,x=P.maxX+G.out,z=P.minZ+G.along;
-  kit.sign(poster({title:'KITAHAMA POCKET PARK',lines:['Please take your rubbish home','Ball games: before 18:00'],bg:'#eef1e4',band:'#5f8f5a'}),G.w,G.h,x,G.y,z,{ry:Math.PI/2,name:'park sign'});
+  const print=globalThis.document?.baseURI?new THREE.TextureLoader().load(assetURL('graphics/minato/park.webp')):poster({title:'KITAHAMA POCKET PARK',lines:['Please take your rubbish home','Ball games: before 18:00'],bg:'#eef1e4',band:'#5f8f5a'});
+  print.colorSpace=THREE.SRGBColorSpace;print.anisotropy=4;
+  kit.sign(print,G.w,G.h,x,G.y,z,{ry:Math.PI/2,name:'park sign'});
   for(const dz of [-G.w/2+.04,G.w/2-.04])kit.cyl(.025,.025,G.y+G.h/2+.05,x-.04,(G.y+G.h/2-.05)/2,z+dz,steel,{segments:6});
   solid(kit.rect(x-.08,x+.04,z-G.w/2,z+G.w/2,G.y+G.h/2,'park-sign'));}
 }

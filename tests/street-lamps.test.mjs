@@ -96,3 +96,25 @@ test('harbour wires street lamps without PointLights',async()=>{
  const mod=await readFile(new URL('../src/world/street-lamps.js',import.meta.url),'utf8');
  assert.doesNotMatch(mod,/new THREE\.PointLight/);
 });
+
+test('Minato pennants keep a fixed sleeve, clear the pavement and read from either side',()=>{
+ const lamps=buildStreetLamps({parent:new THREE.Group()});
+ const banners=[];
+ lamps.group.traverse(o=>{if(o.name.endsWith('pennant'))banners.push(o);});
+ assert.equal(banners.length,2);
+ for(const [i,b] of banners.entries()){
+  const {position:p,uv,normal}=b.geometry.attributes,n=p.count/2;
+  assert.ok(b.userData.dynamicProp);
+  assert.ok(normal.getZ(0)>0&&normal.getZ(n)<0);
+  assert.ok(uv.getX(0)<uv.getX(n));
+  assert.ok(uv.getX(0)>i*.5&&uv.getX(n)<(i+1)*.5);
+  const old=p.array.slice();
+  lamps.update(0,0,i+1);
+  assert.ok(p.array.slice(0,27).every((v,k)=>v===old[k]));
+  assert.notEqual(p.getZ(n-1),old[3*n-1]);
+  for(let k=0;k<n;k++){
+   assert.ok(p.getY(k)+b.position.y>1.95);
+   assert.equal(p.getZ(k),p.getZ(k+n));
+  }
+ }
+});
