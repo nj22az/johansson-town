@@ -166,7 +166,7 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  wallX(A.door.at,A.minZ+T/2,front,[{...A.door,head:2.1},{from:K.minZ,to:K.maxZ,head:K.head}],PLASTER,'Store wall');
  wallX(B.door.at,back,front,[{...B.door,head:2.1},D.office,D.restRoom],PLASTER,'Office wall');
  wallZ(A.minZ,-hw,A.door.at+T/2,PLASTER,'Store wall');wallZ(R.minZ,R.minX,R.maxX,PLASTER,'Rest room wall');wallZ(OF.minZ,OF.minX,hw,PLASTER,'Office back wall');
- for(const store of U.stores)fitStaffStore(store,{box,cyl,mat,collider,sign});
+ for(const store of U.stores)fitStaffStore(store,{room,box,cyl,mat,collider,sign});
  const hangStored=canPaint()?storeCutouts(room,A.door):null;
  let storageDay=null;
  anchor([A.door.at+.3,1.1,(A.door.from+A.door.to)/2],'Look in the decorations store',()=>action('read','Sakura decorations store',

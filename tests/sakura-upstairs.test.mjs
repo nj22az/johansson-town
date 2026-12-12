@@ -199,3 +199,23 @@ test('the tatami room keeps island time and the fan spins within its guard',()=>
  assert.equal(guard.rotation.z,0);
  assert.equal(rotor.children.length,3);
 });
+
+test('the festival lanterns face the store door and hang from the rail by their handles',()=>{
+ const room=new THREE.Group();
+ buildSakuraOfficeRoom({room,reg(){},action(){},merge:false});
+ room.updateMatrixWorld(true);
+ const lamps=room.getObjectsByProperty('name','Festival lantern');
+ const door=U.stores.find(s=>s.id==='decorations').door;
+ const rail=new THREE.Box3().setFromObject(room.getObjectByName('Lantern rail'));
+ assert.deepEqual(lamps.map(l=>l.userData.emblem).sort(),['closed-shisa','festival','hibiscus','hibiscus','open-shisa']);
+ for(const lamp of lamps){
+  const at=lamp.position,front=new THREE.Vector3(1,0,0).applyQuaternion(lamp.quaternion);
+  const target=new THREE.Vector3(door.at,at.y,(door.from+door.to)/2);
+  assert.ok(front.dot(target.sub(at).normalize())>.999);
+  const bounds=name=>new THREE.Box3().setFromObject(room.getObjectsByProperty('name',name).find(o=>o.position.z===at.z));
+  const cord=bounds('Lantern cord'),handle=bounds('Lantern handle');
+  assert.ok(Math.abs(cord.max.y-rail.min.y)<.001);
+  assert.ok(cord.intersectsBox(handle));
+  assert.ok(handle.min.y>new THREE.Box3().setFromObject(lamp).max.y);
+ }
+});

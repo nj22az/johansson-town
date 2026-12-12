@@ -1,8 +1,9 @@
+import {hangChochin} from './sakura-chochin.js';
 import * as THREE from '../../../vendor/three.module.js';
 
 // Behind the two glazed staff doors. Work in metres from the threshold,
 // with positive depth into the store and the shelves facing the hall.
-export function fitStaffStore(s,{box,cyl,mat,collider,sign}){
+export function fitStaffStore(s,{room,box,cyl,mat,collider,sign}){
  const {at,from,to}=s.door,z=(from+to)/2,dir=Math.sign(at),width=to-from-.02;
  const pos=(d,y,u)=>[at+dir*d,y,z+u];
  const part=(d,y,u,w,h,l,c,n)=>box([w,h,l],pos(d,y,u),c,n);
@@ -72,17 +73,6 @@ export function fitStaffStore(s,{box,cyl,mat,collider,sign}){
   }
   part(1.58,2.23,0,.046,.048,2.6,wood,'Lantern rail');
   for(const u of [-1.22,1.22])round(1.58,2.527,u,.013,.546,steel,'Rail hanger');
-  for(let i=-2;i<=2;i++){
-   const u=i*.46,y=1.69+.12*(i%2);
-   const length=2.206-y-.255;
-   round(1.58,2.206-length/2,u,.006,length,steel,'Lantern cord');
-   const shade=round(1.58,y,u,.18,.45,i%2?cream:0xcd4432,'Festival lantern');
-   shade.geometry.dispose();
-   shade.geometry=new THREE.LatheGeometry(Array.from({length:15},(_,j)=>{
-    const a=(j-7)*.15;
-    return new THREE.Vector2((.183-(j%2)*.009)*Math.cos(a),.258*Math.sin(a));
-   }),14);
-   for(const k of [-1,1])round(1.58,y+k*.239,u,.1,.036,0x332832,'Lantern end');
-  }
+  hangChochin(room,mat,pos);
  }
 }

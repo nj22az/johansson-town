@@ -307,8 +307,8 @@ export function storeCutouts(room,door){
  const x=door.at-1.58,z=(door.from+door.to)/2;
  const string=new THREE.MeshStandardMaterial({color:0xb2824a});
  const cuts=CHRISTMAS.map((_,i)=>{
-  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.071,4),string);
-  cord.position.set(x,2.1705,z+(i-1.5)*.46);group.add(cord);
+  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.106,4),string);
+  cord.position.set(x,2.153,z+(i-1.5)*.46);group.add(cord);
   const piece=new THREE.Mesh(new THREE.PlaneGeometry(.19,.19),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,alphaTest:.45}));
   piece.rotation.y=Math.PI/2;piece.position.set(x,2.04,cord.position.z);group.add(piece);
   return piece;
