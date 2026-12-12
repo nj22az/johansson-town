@@ -25,7 +25,8 @@ function fixture(site,extra={}){
   roomShell:s=>{assert.equal(c.roomLoading,true,'The entry lock remains held through construction');calls.builds.push(s.id);c.activeRoomLayout={storeys:true,spawn:[0,0,2]};},
   addRoomProps:noop,buildBusinessContent:()=>({}),reg:noop,inspector:{open:noop},createIndoorCeilings:noop,unstuckPlayer:noop,
   workplaceResidents:{enter:noop},bookshopCustomers:{enter:noop},minutes:720,roomyHeading:v=>v,streetToRoom:v=>v,syncView:noop,active:null,
-  leaveRoom:()=>{c.current=null;},say:message=>calls.messages.push(message),
+  leaveRoom:()=>{c.current=null;},setTimeout,clearTimeout,subtitleTimer:0,lastSaid:'',
+  say:(message,time)=>{calls.messages.push(message);c.lastSaid=message;c.subtitleTimer=time;},
   $:selector=>{if(!nodes.has(selector))nodes.set(selector,{classList:{remove:noop},textContent:''});return nodes.get(selector);},...extra};
  c.player.position.set(4,0,5);vm.createContext(c);vm.runInContext(entry,c);return {c,calls,old,layout};
 }
@@ -118,4 +119,20 @@ test('a stale dessert action cannot expose purchases at the vacant Blue Coral co
   // Even an obsolete controller reporting open cannot override unstaffed data.
   world:{blueCoral:{isOpen:()=>true}},activities:{menu:()=>assert.fail('The vacant shop has no live service menu'),action:(...args)=>actions.push(args)}});
  assert.deepEqual(actions,[['read','Nakamura is closed',BLUE_CORAL.closedNotice]]);
+});
+
+test('quick doors are silent and slow captions yield to a newer line',async()=>{
+ const site={id:'market',title:'Sakura'};
+ let show=null;
+ const {c,calls}=fixture(site,{setTimeout(fn,ms){assert.ok(ms>=500);show=fn;return 1;},clearTimeout(){show=null;}});
+ assert.equal(await c.enterRoom(site),true);
+ assert.equal(show,null);assert.deepEqual(calls.messages,[]);
+ for(const newer of [false,true]){
+  const wait=deferred();c.sakuraShop.ready=()=>wait.promise;
+  const entry=c.enterRoom(site);show();
+  assert.equal(c.lastSaid,'Opening Sakura…');
+  if(newer)c.say('The last ferry is here.',4);
+  wait.resolve(true);assert.equal(await entry,true);
+  assert.equal(c.subtitleTimer,newer?4:0);
+ }
 });

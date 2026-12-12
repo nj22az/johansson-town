@@ -179,3 +179,18 @@ test('regulars have quiet visits, changing exchanges and a predictable favourite
   assert.ok(basket.some(id=>basket.filter(item=>item===id).length>=9));
  }
 });
+
+test('Sakura chimes once on arrival and stays quiet on the stairs or a quick return',async t=>{
+ const {townAudio}=await import('../src/audio/town-audio.js?snappy=1');
+ const bells=t.mock.method(townAudio,'bells',()=>{});
+ const f=fixture(),scene=new T.Scene();
+ try{
+  f.shop.enter(scene,{quiet:true});
+  assert.equal(bells.mock.callCount(),0);
+  f.shop.enter(scene);
+  f.shop.hide();
+  f.shop.enter(scene);
+  assert.equal(bells.mock.callCount(),1);
+  assert.ok(bells.mock.calls[0].arguments[1]<.2);
+ }finally{f.shop.display.dispose();}
+});

@@ -75,3 +75,12 @@ test('real sales at the till ceiling still ring, duplicate receipts do not, and 
  assert.equal(recordSakuraSale(state,150,'paid-again',{item:'Rice',minute:601}),true);
  feedback.update(.1,true);assert.equal(rings,2);
 });
+
+test('Sakura fixtures fade across the shop and do not follow the player upstairs',async()=>{
+ const {fixtureGain,sakuraFoley}=await import('../src/audio/sakura-foley.js');
+ const gain=(x,y=0)=>fixtureGain({x,y,z:1},0,1);
+ assert.equal(gain(.5),1);assert.ok(gain(2)>gain(4)&&gain(4)>0);
+ assert.equal(gain(6),0);assert.equal(gain(.5,3),0);
+ assert.equal(fixtureGain(null,0,1),0);
+ assert.doesNotThrow(()=>sakuraFoley(null,null,'seal',0));
+});

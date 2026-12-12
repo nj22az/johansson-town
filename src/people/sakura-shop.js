@@ -1,3 +1,4 @@
+import {fixtureGain} from '../audio/sakura-foley.js';
 import {createSakuraRound} from './sakura-round.js';
 import {createCheckoutFeedback} from '../world/interiors/sakura-checkout.js';
 import {sakuraClerkAt} from '../commerce/sakura-rota.js';
@@ -19,7 +20,7 @@ import {townAudio} from '../audio/town-audio.js?snappy=1';
 // A single persistent shop owns stock, staff and customer jobs everywhere in town.
 export function createSakuraShop({world,scene,state,ledger,register,action,exit,getMinutes,getPlayerPosition,isInside,onBorrow=()=>{},getRain=()=>false,save=()=>{},stair=()=>{}}){
  // Re-checked twice a second too: the interior's lights arrive when its model loads.
- let lightsInside=null,lightCheck=0;
+ let lightsInside=null,lightCheck=0,nextChime=0;
  const group=new THREE.Group();group.name='Sakura Shōten continuous shop';group.userData.sharedAsset=true;group.visible=false;scene.add(group);
  const syncLightVisibility=inside=>{
   lightsInside=inside;lightCheck=.5;
@@ -42,10 +43,15 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
   return world.people.some(p=>p!==excluded&&p.g.userData.inMarket&&p.g.visible&&Math.hypot(p.g.position.x-x,p.g.position.z-z)<r+(p===person?layout.clearance:.35));
  };
  let backRoomsFetched=false,lastDt=1/60;
- const display=buildSakuraInterior({room:group,reg,action,exit,foley:kind=>{if(isInside())townAudio.handleItem(kind);},stair:dir=>stair(dir)});display.updateStock(state.sakura.stock);
+ const display=buildSakuraInterior({room:group,reg,action,exit,foley:(kind,x,z)=>{
+  if(isInside())townAudio.handleItem(kind,fixtureGain(getPlayerPosition(),x,z));
+ },stair:dir=>stair(dir)});display.updateStock(state.sakura.stock);
  const checkout=createCheckoutFeedback({drawer:display.cashDrawer,
   getSale:()=>state.sakura.journal?.findLast(entry=>entry.kind==='Sale'),
-  onSale:()=>townAudio.bells([[1568,0],[2093,.09]],.16)});
+  onSale:()=>{
+   const [x,,z]=layout.register,gain=fixtureGain(getPlayerPosition(),x,z);
+   if(gain>0)townAudio.bells([[1568,0],[2093,.09]],.11*gain);
+  }});
  const retail=createShopRetail({world,state,ledger,display,collides:blocked,getMinutes,isOccupied});
  let attention=createShopAttention({clerk:person.g,world,retail,colliders,isInside,getPlayerPosition});
  let service;
@@ -150,7 +156,10 @@ export function createSakuraShop({world,scene,state,ledger,register,action,exit,
    group.visible=true;showPeople(true);display.updateStock(state.sakura.stock);
    syncLightVisibility(true);
    // The door chime: a bright little arpeggio of our own as the automatic door opens.
-   if(!quiet)townAudio.bells([[1319,0],[1568,.13],[2093,.26],[1760,.44],[2093,.57],[2637,.72]],.32);
+   if(!quiet&&performance.now()>=nextChime){
+    townAudio.bells([[1319,0],[1568,.13],[2093,.26],[1760,.44],[2093,.57],[2637,.72]],.18);
+    nextChime=performance.now()+15000;
+   }
   },
   /**
    * Parks the real interior behind the shop's own glazing, so the street looks in at

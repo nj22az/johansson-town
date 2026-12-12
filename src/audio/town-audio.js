@@ -171,7 +171,7 @@ function gateChime(player,yaw){
  nextChime=t+7+Math.random()*11;
 }
 export const townAudio={
-  handleItem(kind){if(enabled&&ctx&&master&&!document.hidden)sakuraFoley(ctx,master,kind);},
+  handleItem(kind,volume=1){if(enabled&&ctx&&master&&!document.hidden)sakuraFoley(ctx,master,kind,volume);},
   /** The town's AudioContext once sound is unlocked, else null (island play's chimes share it: src/play/juice.js). */
   get context(){return ctx;},
   stopSpeech(){speechRequest++;if(speech){try{speech.source.stop();}catch{}speech=null;}},

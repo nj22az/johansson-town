@@ -61,7 +61,7 @@ export function createShopRefrigerator(room,reg,foley=()=>{}){
  const doors=[];
  const slide=(door,seconds)=>{
   if(!door)return;
-  if(!door.timer)foley('slide');
+  if(!door.timer)foley('slide',door.x+leaf/2,door.door.position.z);
   door.timer=seconds;
  };
  for(let i=0;i<2;i++){
@@ -83,7 +83,7 @@ export function createShopRefrigerator(room,reg,foley=()=>{}){
     const wasOpen=d.amount>.015;
     d.timer=Math.max(0,d.timer-dt);
     d.amount=THREE.MathUtils.damp(d.amount,d.timer>0?1:0,5,dt);
-    if(wasOpen&&d.amount<=.015){d.amount=0;foley('seal');}
+    if(wasOpen&&d.amount<=.015){d.amount=0;foley('seal',d.x+leaf/2,d.door.position.z);}
     d.door.position.x=d.x+d.direction*d.amount*(pitch-.06);
    }
   }};

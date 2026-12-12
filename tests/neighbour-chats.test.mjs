@@ -102,3 +102,17 @@ test('the cousins meet after school and only a finished incident unlocks the tur
  chats=start();chats.update(2,2470);assert.equal(chats.current?.topic,'turtle');
  chats.update(25,2470);assert.equal(saved.marks.reconcile,1);assert.match(homeworkNote(state),/flippers/);
 });
+
+test('overheard speech follows the listener, with a small margin at the edge of earshot',()=>{
+ installDOM();
+ const camera=new THREE.PerspectiveCamera(65,1,.1,50),ears=new THREE.Vector3();
+ camera.position.set(0,1.7,0);camera.updateMatrixWorld(true);
+ const {chats}=setup();chats.update(2,1002);
+ const canvas={getBoundingClientRect:()=>({left:0,top:0,width:800,height:800})};
+ const ui=createChatBubble({camera,canvas,listener:()=>ears,target:g=>g.position.clone().add(new THREE.Vector3(0,1.4,0))});
+ const bubble=document.body.lastChild;
+ for(const [z,y,hidden] of [[1,0,true],[0,0,false],[.3,0,false],[.6,0,true],[.3,0,true],[0,3,true],[0,0,false]]){
+  ears.set(0,y,z);ui.render(chats.current);assert.equal(bubble.hidden,hidden);
+ }
+ assert.ok(chats.current);
+});

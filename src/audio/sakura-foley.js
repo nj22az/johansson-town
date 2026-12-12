@@ -1,7 +1,16 @@
 // Short filtered bursts through the existing town mixer. No audio files,
 // extra context, or permanent sound sources. Reuse the same grain buffer.
 let noise;
-export function sakuraFoley(ctx,out,kind){
+// Fixtures are on the ground floor. A packet in the player's hand always
+// uses the normal gain, independently of where they opened the viewer.
+export function fixtureGain(listener,x,z){
+ if(!listener||(listener.y??0)>=1.5)return 0;
+ const d=Math.hypot(listener.x-x,listener.z-z);
+ const t=Math.max(0,Math.min(1,(d-1)/5));
+ return 1-t*t*(3-2*t);
+}
+export function sakuraFoley(ctx,out,kind,volume=1){
+ if(!(volume>0))return;
  const now=ctx.currentTime;
  if(!noise||noise.sampleRate!==ctx.sampleRate){
   noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
@@ -12,7 +21,7 @@ export function sakuraFoley(ctx,out,kind){
   const at=now+delay,source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();
   source.buffer=noise;filter.type='bandpass';filter.Q.value=q;
   filter.frequency.setValueAtTime(hz,at);filter.frequency.exponentialRampToValueAtTime(end,at+span);
-  env.gain.setValueAtTime(.0001,at);env.gain.exponentialRampToValueAtTime(gain,at+.008);
+  env.gain.setValueAtTime(.0001,at);env.gain.exponentialRampToValueAtTime(Math.max(.0001,gain*volume),at+.008);
   env.gain.exponentialRampToValueAtTime(.0001,at+span);
   source.connect(filter).connect(env).connect(out);
   source.start(at,Math.random()*.25);source.stop(at+span+.01);

@@ -1173,7 +1173,7 @@ const chatBlocked=(a,b)=>!clearChatLine(a,b,current?roomColliders:world.collider
 // player has turned it on (it then starts by itself on later visits). See town-mind.js.
 const neighbourWriter=createNeighbourWriter({mind:sharedMind()});startMindIfChosen();
 const neighbourChats=createNeighbourChats({world,observer:()=>player.position,blocked:chatBlocked,state:()=>activities.state,onMemory:()=>activities.save(),writer:neighbourWriter});
-const chatBubble=createChatBubble({camera,canvas,target:g=>characters.conversationTarget(g),blocked:chatBlocked,project:g=>projectSpeechActor(g)});
+const chatBubble=createChatBubble({camera,canvas,listener:()=>player.position,target:g=>characters.conversationTarget(g),blocked:chatBlocked,project:g=>projectSpeechActor(g)});
 // Whoever you are talking to turns to face you, unless they are mid-something, in
 // which case they answer over their shoulder. See people/facing.js.
 const facing=createFacing({world,getPlayerPosition:()=>player.position});
@@ -1282,7 +1282,7 @@ function placeConversationBalloon(dt=0){
 }
 function placeWorldBalloons(dt=0){
  camera.updateMatrixWorld();placeConversationBalloon(dt);
- if(activities.paused&&!conversationLine||!$('#directory').classList.contains('hidden')){chatBubble.hide();return;}
+ if(play?.journalOpen||subtitleTimer>0||activities.paused&&!conversationLine||!$('#directory').classList.contains('hidden')){chatBubble.hide();return;}
  chatBubble.render(conversationLine?null:(neighbourChats.current||residentSpeech()),dt);
 }
 function updateConversationLift(dt){
@@ -1510,7 +1510,6 @@ async function finishStairPassage(){
   if(await enterRoom(S.target,{at:[...end.at],yaw:end.yaw})===false){retreat();return false;}
   // His own camera behind him at once, level: the stair camera's aim must not carry into the first frame upstairs.
   pitch=0;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);if(thirdPerson){thirdDistance=2.2;placeThirdPerson(1);}
-  say(up?'Sakura · the office upstairs.':'Sakura · the stockroom.',2);
   return true;
  }catch(error){
   console.error('Could not use Sakura stairs',error);retreat();say('Could not open '+S.target.title+'. Please try the stairs again.',5);return false;
@@ -1572,6 +1571,12 @@ let roomAssetsTry=0;
 async function enterRoom(s,arrival=null){
  if(roomLoading)return false;
  roomLoading=true;
+ // Only slow doors need a loading caption. Never clear a newer line or error.
+ let loadingLine;
+ const loadingHint=setTimeout(()=>{
+  if(subtitleTimer>0)return;
+  loadingLine='Opening '+s.title+'…';say(loadingLine,20);
+ },650);
  try{
  replayInterrupted();lowerPocket();spawnScene?.cancel('room');
  s=SITES.find(site=>site.id===businessId(s.id))||s;
@@ -1581,7 +1586,6 @@ async function enterRoom(s,arrival=null){
  if(s.id==='market'&&!await sakuraShop.ready()){say('Could not open Sakura. Please try the door again.',5);return false;}
  // Buildings remain accessible; business hours govern staff and service only.
  if((s.id==='izakaya'||(s.id==='ramen'))&&!izakayaReady('interior')){
-  say('Opening '+s.title+'…',20);
   await preloadIzakaya(['interior']);
   if(!izakayaReady('interior')){say('Could not open '+s.title+'. Please try the door again.',5);return false;}
  }
@@ -1590,7 +1594,6 @@ async function enterRoom(s,arrival=null){
   if(!await kitahamaShopRoomReady()){say('Could not open '+s.title+'. Please try the door again.',5);return false;}
  }
  if(!roomAssetsReady(s)){
-  say('Opening '+s.title+'…',20);
   if(!await loadRoomAssets(s)){say('Could not open '+s.title+'. Please try the door again.',5);return false;}
  }
  }catch(error){
@@ -1612,7 +1615,7 @@ async function enterRoom(s,arrival=null){
  // level pitch is the single thing that most makes an interior read as a different
  // place: you walk in looking where you were looking, not where the room says.
  yaw=Number.isFinite(arrival?.yaw)?arrival.yaw:roomyHeading(streetToRoom(streetYaw,s,activeRoomLayout));player.quaternion.setFromAxisAngle(yAxis,yaw);
- pitch=THREE.MathUtils.clamp(streetPitch,-.55,.55);$('#exitRoomButton').classList.remove('hidden');syncView();active=null;$('#place').textContent=s.title;$('#placeSub').textContent=`${s.jp} · ${s.sub}`;$('#timeText').textContent=s.line;if(!s.arrival)say(s.id==='crystal-room'&&activeRoomLayout?'The timber door closes. Something here does not belong to the street.':`${s.title} · Explore the room. Tap objects nearby to examine them.`,s.id==='crystal-room'?5:3);camera.position.copy(player.position);camera.position.y+=1.7;
+ pitch=THREE.MathUtils.clamp(streetPitch,-.55,.55);$('#exitRoomButton').classList.remove('hidden');syncView();active=null;$('#place').textContent=s.title;$('#placeSub').textContent=`${s.jp} · ${s.sub}`;$('#timeText').textContent=s.line;if(!s.arrival&&s.id==='crystal-room'&&activeRoomLayout)say('The timber door closes. Something here does not belong to the street.',5);camera.position.copy(player.position);camera.position.y+=1.7;
  }catch(error){
   // A rejected room build must not leave the frame loop inside a half-built
   // venue. Restore the normal street lifetime and keep the door usable.
@@ -1622,7 +1625,11 @@ async function enterRoom(s,arrival=null){
   return false;
  }
  return true;
- }finally{roomLoading=false;}
+ }finally{
+  clearTimeout(loadingHint);
+  if(loadingLine&&lastSaid===loadingLine){subtitleTimer=0;$('#subtitle').classList.remove('on');}
+  roomLoading=false;
+ }
 }
 function leaveRoom(destination=null){if(!current)return;if(current.linuxResidence)linuxLife?.leaveHome();replayInterrupted();lowerPocket();spawnScene?.cancel('room');if(!photoStudio?.active&&!photoReturning&&current.id===NAHA_ARRIVALS.id&&activities.state.island?.journey.location==='naha'){islandPlay.returnFlight();return;}wearSwim(false);inspector?.close();activities.close();resetInput();$('#directory').classList.add('hidden');document.body.classList.remove('town-menu-open');$('#exitRoomButton').classList.add('hidden');seated=false;parkSeat=null;active=null;const s=sharedDining(current)&&['izakaya','ramen'].includes(destination)?SITES.find(site=>site.id===destination)||current:current;
  const roomYaw=yaw,roomPitch=pitch,roomLayout=activeRoomLayout;
@@ -1633,7 +1640,7 @@ function leaveRoom(destination=null){if(!current)return;if(current.linuxResidenc
  // and back out again the same way, by the same rotation: you leave facing where you
  // were facing inside, which for somebody who walked at the door is the street.
  if(s){yaw=roomToStreet(roomYaw,s,roomLayout);pitch=THREE.MathUtils.clamp(roomPitch,-.55,.55);player.quaternion.setFromAxisAngle(yAxis,yaw);}
- say(syncExteriorPlace(),1.5);}
+ syncExteriorPlace();}
 
 function leaveNearbyDoor(){leaveRoom(activeRoomLayout?.exitSiteAt?.(player.position.x,player.position.z));}
 
@@ -2161,9 +2168,9 @@ function enterWorld(){
  startWeather();
 let opening=beginAtOpening();
 if(window.johanssonDesktop){const cp=recoverSakuraBenchCheckpoint(activities.state.desktopCheckpoint);if(cp!==activities.state.desktopCheckpoint)activities.state.desktopCheckpoint=cp;if(cp&&!cp.ship&&[cp.x,cp.z,cp.yaw].every(Number.isFinite)&&Math.abs(cp.x)<1000&&Math.abs(cp.z)<1000&&!environmentBlocked(cp.x,cp.z,PLAYER_RADIUS)){
- seated=false;parkSeat=null;player.position.set(cp.x,groundHeight(cp.x,cp.z),cp.z);yaw=cp.yaw;pitch=Number.isFinite(cp.pitch)?Math.max(-1.25,Math.min(1.15,cp.pitch)):0;opening={caption:'Welcome back. Your island progress is restored.'};
+ seated=false;parkSeat=null;player.position.set(cp.x,groundHeight(cp.x,cp.z),cp.z);yaw=cp.yaw;pitch=Number.isFinite(cp.pitch)?Math.max(-1.25,Math.min(1.15,cp.pitch)):0;opening={};
 }}
-started=true;controlsTouchedAt=performance.now();if(mobile){touchSticks.hint(true);stickHintUntil=performance.now()+4500;}if(!window.__JOHANSSON_BOOTING__)$('#start').classList.add('hidden');$('#hud').classList.remove('hidden');window.__JOHANSSON_RUNNING__=true;camera.position.copy(player.position);camera.position.y+=seated?(parkSeat?.eyeY??1.16):1.7;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);say(opening?.caption||'Welcome to Minato.',5);runStabilityChecks();
+started=true;controlsTouchedAt=performance.now();if(mobile){touchSticks.hint(true);stickHintUntil=performance.now()+4500;}if(!window.__JOHANSSON_BOOTING__)$('#start').classList.add('hidden');$('#hud').classList.remove('hidden');window.__JOHANSSON_RUNNING__=true;camera.position.copy(player.position);camera.position.y+=seated?(parkSeat?.eyeY??1.16):1.7;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);if(opening?.caption&&!opening.room)say(opening.caption,5);runStabilityChecks();
 if(playingResident()){linuxLife.start().then(placed=>{if(!placed){if(opening?.room)openInside(opening);else startArrivalScene(opening);}}).catch(error=>say(error.message,6));}else if(opening?.room)openInside(opening);else startArrivalScene(opening);
 }
 

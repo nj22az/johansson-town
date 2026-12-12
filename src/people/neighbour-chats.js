@@ -158,11 +158,22 @@ export function createNeighbourChats({world,observer,blocked=()=>false,state=()=
 const PLACE_NAMES={street:'the harbour street',izakaya:'the izakaya',onsen:'the bathhouse',market:'the market',ramen:'Mrs Sato’s ramen counter',home:'a neighbour’s home'};
 const placeName=p=>PLACE_NAMES[place(p)]||'the '+String(place(p)).replace(/-/g,' ');
 
-export function createChatBubble({camera,canvas,target,blocked=()=>false,project=null}){
+export function createChatBubble({camera,canvas,target,listener=null,blocked=()=>false,project=null}){
  const bubble=document.createElement('div'),name=document.createElement('strong'),line=document.createElement('span');bubble.className='neighbour-chat';bubble.hidden=true;bubble.setAttribute('aria-hidden','true');bubble.append(name,line);document.body.append(bubble);
  const placement=createBalloonPresenter(bubble,{ambient:true});
+ // Conversations still happen beyond earshot. Judge distance from Johansson,
+ // even when a third-person camera swings closer than he is.
+ const feet=new THREE.Vector3();
+ let heard=null;
  return {render(chat,dt=0){
-  bubble.hidden=true;if(!chat||!visible(chat.speaker.g))return;
+  bubble.hidden=true;
+  if(!chat||!visible(chat.speaker.g)){heard=null;return;}
+  if(listener){
+   const here=listener(),there=chat.speaker.g.getWorldPosition(feet);
+   const range=heard===chat.speaker?4.5:4;
+   if(Math.abs(here.y-there.y)>1.5||here.distanceToSquared(there)>range*range){heard=null;return;}
+   heard=chat.speaker;
+  }
   const head=target(chat.speaker.g),eye=camera.getWorldPosition(new THREE.Vector3());if(head.distanceTo(eye)>12||blocked(eye,head))return;
   const p=head.clone().project(camera);if(p.z< -1||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1)return;
   const rect=canvas.getBoundingClientRect?.()||{left:0,top:0,width:innerWidth,height:innerHeight};
@@ -172,5 +183,5 @@ export function createChatBubble({camera,canvas,target,blocked=()=>false,project
   const controls=[...document.querySelectorAll?.('#contextActions,#directoryButton,#waypoint,#stick,#movementActions')||[]].filter(e=>!e.hidden&&e.getClientRects?.().length&&globalThis.getComputedStyle?.(e).visibility!=='hidden').map(e=>({...e.getBoundingClientRect().toJSON(),weight:80}));
   bubble.balloonActors=[{name:chat.speaker.profile.name,...person},...others.map(p=>({...p}))].filter(p=>p.face);
   placement.place({person,obstacles:[...others.flatMap(p=>[p.face,p.body]),...controls],viewport:balloonViewport(rect,{top:56,element:bubble}),key:chat.speaker.profile.name,text:chat.text,line,dt,reduced:!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
- },hide(){bubble.hidden=true;placement.reset();}};
+ },hide(){heard=null;bubble.hidden=true;placement.reset();}};
 }
