@@ -108,6 +108,7 @@ export function headTilt(){
 
 export function dangoPortrait(){
  const avatar=buildAvatar(recipeFor('Thao'),{faceSize:768});
+ avatar.root.rotation.y=0;
  avatar.bones.head.rotation.set(.02,-.02,-.03);
  avatar.paintFace({expression:'happy',gaze:[0,0]});
  const group=new T.Group();group.add(avatar.root);

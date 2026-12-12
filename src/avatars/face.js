@@ -665,13 +665,14 @@ function drawMouth(ctx,x,y,s,mouth,moodMouth,talk,line,width=1,syllable){
  const shape=talk>.5?'talk':moodMouth||mouth.style;
  // Keep the character's own smile through the small changes of expression.
  // Speech and open expressions still use the rig's phonemes below.
- if(mouth.curves&&[mouth.style,'small','smile'].includes(shape)){
-  const curve=shape==='smile'?mouth.curves.smile:mouth.curves.rest;
-  if(shape==='small')ctx.scale(.8,.68);
-  ctx.strokeStyle=shade(lips,.58);ctx.lineWidth=2.1;
+ if(mouth.curves&&(moodMouth==='smile'||(mouth.curves.rest&&(!moodMouth||moodMouth==='small')))&&shape!=='talk'){
+  const curve=moodMouth==='smile'?mouth.curves.smile:mouth.curves.rest;
+  if(moodMouth==='small')ctx.scale(.8,.68);
+  ctx.strokeStyle=lipstick?shade(lips,.58):line;ctx.lineWidth=mouth.curves.pen;
   ctx.beginPath();ctx.moveTo(curve[0],curve[1]);ctx.bezierCurveTo(...curve.slice(2));ctx.stroke();
+  if(!lipstick){ctx.restore();return;}
   ctx.globalAlpha=.7;ctx.fillStyle=lips;ctx.beginPath();
-  const y=shape==='smile'?4:2;
+  const y=moodMouth==='smile'?4:2;
   ctx.moveTo(-6,y);ctx.quadraticCurveTo(0,y+1.5,6,y);
   ctx.quadraticCurveTo(0,y+6,-6,y);ctx.fill();ctx.restore();return;
  }

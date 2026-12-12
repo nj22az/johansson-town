@@ -15,7 +15,7 @@ export const RESIDENT_PERSONALITIES=Object.freeze(Object.fromEntries(Object.entr
  'Cold-storage kid':{source:'worker',top:'#87a5b2',trousers:'#495e71',hair:'#664634',skin:'#d4a982',helmet:'#658499',width:.90,accessory:'scarf',accent:'#ddd6ba'},
  Hana:{source:'female_formal',top:'#c58176',trousers:'#c58176',hair:'#76503e',skin:'#dcb594',width:.92,accessory:'headband',accent:'#eee0ae'},
  Daichi:{source:'casual_2',top:'#bba153',trousers:'#5d614c',hair:'#634f34',skin:'#cea276',width:.93,accessory:'satchel',accent:'#655337'},
- 'Mr Fujita':{source:'suit',top:'#648a80',trousers:'#455d5c',hair:'#d2ccba',skin:'#b08461',width:1.08,accessory:'glasses'},
+ 'Mr Fujita':{source:'suit',top:'#648a80',trousers:'#455d5c',hair:'#d2ccba',skin:'#e6bd98',width:1.08,accessory:'glasses'},
  Masaru:{source:'worker',top:'#a56545',trousers:'#485970',hair:'#514335',skin:'#ac7655',helmet:'#ad9264',width:1.15,accessory:'scarf',accent:'#caba8a'},
  Yoshiko:{source:'female_formal',top:'#859263',trousers:'#859263',hair:'#b3ada0',skin:'#c59b79',width:1.04,accessory:'bun-apron'},
  Emi:{source:'female_casual',top:'#c08d97',trousers:'#68657b',hair:'#775746',skin:'#d3a884',width:.95,accessory:'ponytail-satchel',accent:'#ded0ab'},

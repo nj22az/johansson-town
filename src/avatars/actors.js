@@ -6,7 +6,7 @@ import * as THREE from '../../vendor/three.module.js';
 import {buildAvatar,measure} from './build.js';
 import {createAvatarAnimator,GESTURES} from './animate.js';
 import {recipeFor} from './cast.js';
-import {APPEARANCE_REVISIONS} from './wardrobe.js';
+import {APPEARANCE_REVISIONS,revisedAppearance} from './wardrobe.js';
 import {normalizeRecipe,decodeRecipe,encodeRecipe} from './recipe.js';
 import {fitAvatarHeldProp,gripWheel} from './consume.js';
 import {finishOpening} from './open-can.js';
@@ -44,7 +44,7 @@ export function playerRecipe(storage=globalThis.localStorage){
   if(r){
    // A drawing redone since this look was saved is adopted once (wardrobe.js APPEARANCE_REVISIONS); a later edit is kept.
    const who=r.name||'Johansson',revision=APPEARANCE_REVISIONS[who];
-   if(revision&&Number(storage?.getItem(revisionKey(who,storage))||0)<revision){const adopted=normalizeRecipe({...recipeFor(who),profile:r.profile});savePlayerRecipe(adopted,storage);return adopted;}
+   if(revision&&Number(storage?.getItem(revisionKey(who,storage))||0)<revision){const adopted=revisedAppearance(recipeFor(who),r);savePlayerRecipe(adopted,storage);return adopted;}
    return {...r,outfit:appropriateOutfit(r.name||'Johansson',r.outfit)};
   }
  }catch{}

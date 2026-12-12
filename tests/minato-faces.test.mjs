@@ -91,3 +91,23 @@ test('Thuan and Vy have independent face parts and wardrobe overrides still work
   assert.equal(changed.cheekWidth,cartoonFace(r).cheekWidth);
  }
 });
+
+test('every resident has individual brows and smile curves without locking wardrobe choices',()=>{
+ const brows=new Set(),smiles=new Set(),rests=new Set();
+ for(const name of RESIDENT_NAMES){
+  const r=recipeFor(name),a=cartoonFace(r);
+  const check=(set,curve,length)=>{
+   assert.equal(curve.length,length,name);
+   assert.ok(curve.every(Number.isFinite),name);
+   assert.ok(!set.has(JSON.stringify(curve)),name);
+   set.add(JSON.stringify(curve));
+  };
+  check(brows,a.brows.curve,14);
+  check(smiles,a.mouth.curves.smile,8);
+  if(a.mouth.curves.rest)check(rests,a.mouth.curves.rest,8);
+  else assert.ok(['grin','cat','teeth'].includes(a.mouth.style),name);
+  const edited=cartoonFace({...r,brows:{...r.brows,style:'none'},mouth:{...r.mouth,style:'open'===r.mouth.style?'soft':'open'}});
+  assert.equal(edited.brows.curve,null,name);
+  assert.equal(edited.mouth.curves,null,name);
+ }
+});

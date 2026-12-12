@@ -3,7 +3,7 @@
 // cloud session's software Chromium.
 //   node tools/avatar-turnaround.mjs [--name Johansson] [--look flat] [--body] [--views front,side] [--set eyes.style=almond;eyes.size=.6] [out.png]
 // --expressions smile,laugh,sad (or `all`): the face from the front in each expression instead of the six views.
-// --cast: every resident's face on one sheet (three-quarter), in the order of the cast.
+// --cast: every resident's face on one sheet (three-quarter), including residents outside the guide.
 // --set tries values on the resident's recipe without editing it (a design pass); --views keeps only those views.
 // --body frames the whole figure instead of the head; --feet the legs and feet; --focus h,d a height (a share of the
 // head's) from a distance (the same). Default out: output/turnaround-<name>.png
@@ -31,14 +31,15 @@ try{
  const data=await page.evaluate(async([name,look,body,set,only,faces,feet,cast])=>{
   const base='/johansson-town/',T=await import(base+'vendor/three.module.js'),{buildAvatar}=await import(base+'src/avatars/build.js'),{recipeFor}=await import(base+'src/avatars/cast.js'),{createInkPipeline}=await import(base+'src/render/ink-pipeline.js');
   if(cast){
-   const names=(await (await fetch(base+'guide/residents.json')).json()).map(r=>r.name),F=300,cols=6;
+   const names=(await import(base+'src/avatars/cast.js')).RESIDENT_NAMES,F=300,cols=6,row=F+36;
    const renderer=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true});renderer.setSize(F,F);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;
    const pipeline=createInkPipeline(renderer,{superScale:1,samples:0,fxaa:true});pipeline.setLook(look);
-   const sheet=document.createElement('canvas');sheet.width=F*cols;sheet.height=F*Math.ceil(names.length/cols);const ctx=sheet.getContext('2d'),camera=new T.PerspectiveCamera(28,1,.05,60);
-   names.forEach((n,i)=>{const scene=new T.Scene();scene.background=new T.Color('#cfe3ee');const a=buildAvatar(recipeFor(n),{shadows:false});a.root.rotation.y=0;a.paintFace({expression:'neutral',blink:0,talk:0});scene.add(a.root);
+   const sheet=document.createElement('canvas');sheet.width=F*cols;sheet.height=row*Math.ceil(names.length/cols);const ctx=sheet.getContext('2d'),camera=new T.PerspectiveCamera(28,1,.05,60);
+   ctx.fillStyle="#faf5ea";ctx.fillRect(0,0,sheet.width,sheet.height);
+   names.forEach((n,i)=>{const scene=new T.Scene();scene.background=new T.Color('#cfe3ee');const a=buildAvatar(recipeFor(n),{shadows:false});a.root.rotation.y=0;a.paintFace({expression:faces||'neutral',blink:0,talk:0});scene.add(a.root);
     scene.add(new T.HemisphereLight(0xffffff,0xd8cdbd,2.4));const sun=new T.DirectionalLight(0xffffff,2.2);sun.position.set(2,5,4);scene.add(sun);scene.updateMatrixWorld(true);
     const m=a.measure,R=m.Rh,target=new T.Vector3(0,m.headCentre-R*.1,0),d=R*6.6;camera.position.set(Math.sin(.5)*d,target.y+R*.3,Math.cos(.5)*d);camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    pipeline.setCamera(camera);pipeline.render(r=>r.render(scene,camera));ctx.drawImage(renderer.domElement,(i%cols)*F,Math.floor(i/cols)*F,F,F);ctx.fillStyle='#253b3d';ctx.font='16px sans-serif';ctx.fillText(n,(i%cols)*F+8,Math.floor(i/cols)*F+20);a.dispose();});
+    pipeline.setCamera(camera);pipeline.render(r=>r.render(scene,camera));ctx.drawImage(renderer.domElement,(i%cols)*F,Math.floor(i/cols)*row,F,F);ctx.fillStyle='#253b3d';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText(n,(i%cols+.5)*F,Math.floor(i/cols)*row+F+24);a.dispose();});
    return sheet.toDataURL('image/png');
   }
   const S=520,renderer=new T.WebGLRenderer({preserveDrawingBuffer:true,antialias:true});renderer.setSize(S,S);

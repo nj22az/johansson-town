@@ -87,3 +87,18 @@ test('a drawing redone since a device saved its copy replaces that copy once: th
  assert.equal(adoptResidentAppearance('Thao',thao,storage).hair.style,thao.hair.style);
  assert.equal(adoptResidentAppearance('Thao',thao,storage).head.form,thao.head.form);
 });
+
+test('Fujita adopts the lighter default while keeping custom colours and clothes',async()=>{
+ const {encodeRecipe}=await import('../src/avatars/recipe.js');
+ const f=recipeFor('Mr Fujita');
+ assert.equal(f.body.skin,'#e6bd98');
+ for(const skin of ['#b08461','#d19170']){
+  const saved=normalizeRecipe({...f,body:{...f.body,skin},outfit:{...f.outfit,topColour:'#259ca1'}});
+  const entries=new Map([[WARDROBE_KEY,JSON.stringify({[f.name]:encodeRecipe(saved)})]]);
+  const storage={getItem:k=>entries.get(k),setItem:(k,v)=>entries.set(k,v)};
+  const adopted=adoptResidentAppearance(f.name,f,storage);
+  assert.equal(adopted.body.skin,skin==='#b08461'?f.body.skin:skin);
+  assert.deepEqual(adopted.outfit,saved.outfit);
+  assert.deepEqual(residentRecipe(f.name,storage),adopted);
+ }
+});
