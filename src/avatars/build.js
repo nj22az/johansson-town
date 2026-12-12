@@ -2070,7 +2070,10 @@ function buildHead(recipe,m,faceSize){
  // is: a sphere's own normals put a hard shadow line straight across the cheeks.
  const nrm=g.attributes.normal,n=new THREE.Vector3(),toward=new THREE.Vector3(0,.4,.92).normalize();
  // (A sculpted head keeps most of its own normals: its brow, sockets and nose are there to catch the light.)
- const lean=m.profile.sculpt?.28:.7;
+ // Johansson’s sculpt supplies its own brow, cheek and nose planes. Keep those
+ // normals rather than pushing them toward a flatter lit face.
+ const groundedJohansson=recipe.name==='Johansson'&&recipe.head.form==='rugged';
+ const lean=groundedJohansson?.12:m.profile.sculpt?.28:.7;
  for(let i=0;i<nrm.count;i++){n.fromBufferAttribute(nrm,i);n.lerp(toward,THREE.MathUtils.smoothstep(n.z,-.35,.45)*lean).normalize();nrm.setXYZ(i,n.x,n.y,n.z);}
  // atan2 wraps on the rear/side seam. Interpolating from u=0 to u=1
  // across a triangle paints the whole face there, including red lips.
@@ -2089,7 +2092,10 @@ function buildHead(recipe,m,faceSize){
  // Keep the painted eyes, brows and mouth readable in dim scenes before any Look converts the picture to paper/ink: a
  // floor on albedo lighting leaves daylight unchanged, unlike adding more emission to every face at every hour. The body
  // takes the same floor (figure-light.js lightFigure), so the face is the colour of the neck and arms in every light.
- const material=figureLight(celFrom(new THREE.MeshStandardMaterial({map:texture,roughness:.82,emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.05}),{bands:'soft3'}));
+ // The shared figure-light floor already keeps him legible. The extra face-only
+ // emission lifted the crown and cheeks away from his neck and hands at dusk.
+ const faceGlow=groundedJohansson?{}:{emissive:0xffffff,emissiveMap:texture,emissiveIntensity:.05};
+ const material=figureLight(celFrom(new THREE.MeshStandardMaterial({map:texture,roughness:.82,...faceGlow}),{bands:'soft3'}));
  const head=new THREE.Mesh(g,material);head.name='Shimanchu head';
  head.position.y=m.headCentre-m.headY;
  // (A sculpted head has its nose in its own surface: the drawn line lies on that, with no second bump.)
