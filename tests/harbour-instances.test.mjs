@@ -49,3 +49,11 @@ test('actual harbour retains anchors, colliders and weather updates across batch
  // consolidate; batching may never add a draw.
  assert.ok(count(after.world)<=count(before.world));
 });
+
+test('one finish scattered across quay cells stays a single draw',()=>{
+ const geo=new THREE.BoxGeometry(),mat=new THREE.MeshStandardMaterial({color:0xaa7833});
+ const matrices=[-50,0,50].map(x=>new THREE.Matrix4().makeTranslation(x,0,0));
+ const meshes=createHarbourInstances([{geo,mat,matrices}]);
+ assert.equal(meshes.length,1);assert.equal(meshes[0].count,3);
+ assert.equal(meshes[0].material,mat);
+});
