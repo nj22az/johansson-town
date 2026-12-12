@@ -1,0 +1,79 @@
+import * as THREE from '../../vendor/three.module.js';
+import {ridgeX,ridgeZ,shoreZ} from './mainland-plan.js';
+
+const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+const noise=(x,z)=>Math.sin(x*.327+z*.208)*Math.sin(z*.547-x*.109);
+const yAt=(x,z)=>{
+ const side=Math.abs(x)-ridgeX(z),back=z-ridgeZ(x);
+ // The walkable edge sits in the solid-looking rock face, not on a line in grass.
+ const flank=ease((side+1.9)/6.7)*(4.2+1.2*noise(x,z));
+ const crest=ease((back+2.4)/6.8)*(8.3+2.1*noise(x,z)+3*Math.sin(x*.083)**2);
+ const inland=ease((z-60)/17)*(13+5*Math.sin(x*.064+.8)**2);
+ return Math.max(flank,crest,inland);
+};
+
+export function buildShiosakiTerrain(parent){
+ const g=new THREE.Group();g.name='Shiosaki · limestone headland';parent.add(g);
+ let P=[],C=[],I=[];
+ const cols=64,rows=62;
+ const flat=new THREE.Color('#a7ae77'),sand=new THREE.Color('#c4b383'),grass=new THREE.Color('#547662'),face=new THREE.Color('#909185'),shade=new THREE.Color('#5a7365');
+ const color=new THREE.Color();
+ for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+  const x=-62+124*i/cols;
+  const front=shoreZ(x),z=front+(89-front)*j/rows;
+  const y=yAt(x,z),n=noise(x,z);
+  color.copy(flat).lerp(sand,.65*(1-ease((z-front)/9)));
+  if(y>.05)color.lerp(y>3.1?grass:face,ease(y/2.1));
+  color.lerp(shade,Math.max(0,n)*.14);
+  P.push(x,y,z);C.push(color.r,color.g,color.b);
+  if(i<cols&&j<rows){const k=j*(cols+1)+i,a=k+cols+1;I.push(k,a,k+1,k+1,a,a+1);}
+ }
+ // The tide reveals a continuous limestone face rather than a floating edge.
+ {const n=P.length/3,low=new THREE.Color('#717966');
+  for(let i=0;i<=cols;i++){
+   const k=i*3;P.push(P[k],-.78,P[k+2]-.075);C.push(low.r,low.g,low.b);
+   if(i<cols)I.push(i,i+1,n+i,i+1,n+i+1,n+i);
+  }}
+ const geo=new THREE.BufferGeometry();geo.setIndex(I);geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));geo.computeVertexNormals();
+ const land=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96}));
+ land.name='Raised coral terrace behind seawall';land.receiveShadow=true;g.add(land);
+ const limestone=new THREE.MeshStandardMaterial({color:'#aaa18c',roughness:1});
+ const rock=new THREE.IcosahedronGeometry(1,1);
+ const stone=new THREE.InstancedMesh(rock,limestone,102);stone.name='Salt-streaked angular rock at both shoulders';g.add(stone);
+ const matrix=new THREE.Object3D();
+ for(let i=0;i<102;i++){
+  const row=i%51,side=i<51?-1:1;
+  let z=-9+row*1.35,x=side*(ridgeX(z)+1.85+1.1*Math.sin(i*1.7)),y=yAt(x,z);
+  matrix.position.set(x,y+.10,z);matrix.rotation.set(.16*Math.sin(i),i*2.39,.14*Math.cos(i));
+  matrix.scale.set(1.7+Math.sin(i*1.2)*.7,.8+Math.sin(i*.77)**2,1.3+Math.sin(i*.45)**2*.7);
+  matrix.updateMatrix();stone.setMatrixAt(i,matrix.matrix);
+  stone.setColorAt(i,new THREE.Color().setRGB(.83+.12*Math.sin(i),.89+.10*Math.sin(i),.85+.09*Math.sin(i)));
+ }
+ stone.computeBoundingSphere();stone.receiveShadow=true;
+ const leaves=new THREE.MeshStandardMaterial({color:'#577656',roughness:1});
+ const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),leaves,165);
+ trees.name='Continuous wind-shaped fukugi canopy above the ridge';g.add(trees);
+ for(let i=0;i<165;i++){
+  const rank=Math.floor(i/55),x=-56+(i%55)*2.12+Math.sin(i*2.4)*.7,
+   z=64+rank*6+Math.sin(i*.91)*2.4,y=yAt(x,z);
+  matrix.position.set(x,y+.98,z);matrix.rotation.set(.25*Math.sin(i*.35),i*2.399,.12);
+  matrix.scale.set(1.65+Math.sin(i*.88)*.5,2.1+Math.sin(i*.32)*.65,1.70+Math.sin(i*.22)*.42);
+  matrix.updateMatrix();trees.setMatrixAt(i,matrix.matrix);trees.setColorAt(i,new THREE.Color().setRGB(.79+.20*Math.sin(i),.87+.09*Math.sin(i),.80+.19*Math.sin(i)));
+ }
+ trees.computeBoundingSphere();trees.receiveShadow=true;
+ const roadMat=new THREE.MeshStandardMaterial({color:'#b9ad8e',roughness:1});
+ const walk=(name,x,z,w,d)=>{
+  const o=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),roadMat);o.position.set(x,.004,z);o.name=name;o.receiveShadow=true;g.add(o);return o;
+ };
+ // Lane is lined up with the gangway and the station doors. Short side lanes
+ // go somewhere: past the market to the school, and through Fukugi Terrace.
+ walk('Port to railway street',0,13.3,4.7,27.2);
+ walk('School lane from the harbour street',10.52,16.75,21.05,2.1);
+ walk('Turn to the school gate',21.03,18.86,1.8,4.35);
+ walk('School approach',21.95,21,1.8,1.9);
+ walk('Fukugi Terrace turn',-11.55,25.6,19.5,1.18);
+ walk('Fukugi Terrace approach',-20.7,28.17,2.2,5.25);
+ walk('Utility service approach',30.5,13.4,17.4,2.6);
+ walk('Utility road from school lane',22.4,17.4,2.55,5.6);
+ return g;
+}

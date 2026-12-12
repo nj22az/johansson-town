@@ -268,20 +268,6 @@ export const TOWN_PAPERS=[
     "source": "notice:Mr Fujita is asleep"
   },
   {
-    "type": "Flyer",
-    "title": "School noticeboard",
-    "organisation": "Town Hall Classroom",
-    "text": "Pinned in the entrance of the town hall, one over another: Typhoon shelter -- in a typhoon, the school gym and the community hall are the shelters, check your emergency bag. Port Safety -- do not play on the quay or the tetrapods. From the fishing co-op, the youth section is taking crews for the harbour boat race (Harbour Boat Race) on the fourth day of the fifth month. A felt-pen map of the town with the shelters in red. This month's kyūshoku: goya champuru, sōki-jiru, fried aji. Lost: one blue sandal, left foot.",
-    "source": "notice:School noticeboard"
-  },
-  {
-    "type": "Notice",
-    "title": "Minato power station",
-    "organisation": "Town Services",
-    "text": "The two diesel generators feed the island at 6,600 volts through a buried cable to the outgoing pole. The northern feeder serves the terminal and homes; the eastern feeder serves Kitahama and the eastern neighbourhood, and a buried cable runs up the hill to Aoba Radio. Pole transformers reduce the voltage for shops and houses. The station keeps a standby generator for storms.",
-    "source": "notice:Minato power station"
-  },
-  {
     "type": "Notice",
     "title": "The west-shore bank",
     "organisation": "Town Services",

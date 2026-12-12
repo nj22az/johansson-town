@@ -9,9 +9,9 @@ import {SCHOOL} from './school-layout.js';
 /** A tree's collider is its trunk; its crown spreads well past it. */
 const TREE=/fukugi|tree|gajumaru|banyan|palm|pine|crown/i;
 /** One 6.6 kV radial network, with the diesel station as its source. */
-export function buildTownPower(world,{register,onAction,shadows=false}={}){
+export function buildTownPower(world,{register,onAction,shadows=false,mainland=false}={}){
  const nodes=[],spans=[];world.group.traverse(o=>{const n=o.userData.powerNetwork;if(n){nodes.push(...n.nodes);spans.push(...n.spans);}});
- const group=new THREE.Group();group.name='Minato power station outgoing feeders';world.group.add(group);const kit=createKit({shadows});
+ const group=new THREE.Group();group.name=mainland?'Minato shore cable receiving and distribution':'Minato power station outgoing feeders';world.group.add(group);const kit=createKit({shadows});
  const solid=c=>world.colliders.push(c);
  // Poles the quarters planned (props.js) join the network here, and are drawn below.
  const planned=takePowerPlan();if(planned)nodes.push(...planned.poles);
@@ -21,7 +21,7 @@ export function buildTownPower(world,{register,onAction,shadows=false}={}){
  for(const s of planned?.spans||[])link(s.a,s.b,s.sag);
  // The outgoing pole beside the cable riser at the power compound's north-west corner (23.34, 32.1, below), on the school
  // ground north of the fence: at (24, 34) it stood inside the school's east corridor column and in the passage beside it.
- const root=pole(23.34,32.75,{transformer:false});root.source=true;
+ const root=pole(23.34,32.75,{transformer:false});root.source=true;root.infeed=mainland?'shiosaki-submarine-cable':'minato-diesel';
  const nearest=(x,z)=>nodes.reduce((a,b)=>Math.hypot(b.x-x,b.z-z)<Math.hypot(a.x-x,a.z-z)?b:a);
  // Follow the terminal's northern verge; never put a feeder pole through a house.
  const west=nearest(-36.7,20),main=nearest(5,19.6);
@@ -65,8 +65,8 @@ export function buildTownPower(world,{register,onAction,shadows=false}={}){
  kit.rod([23.34,.1,32.1],[23.34,8.9,32.1],.045,0x2b2a30);
  kit.rod([ph.maxX+.15,-.45,SW],[23.34,-.45,32.1],.065,0x2b2a30);
  kit.wire(new THREE.Vector3(23.34,8.9,32.1).toArray(),root.anchors[0].toArray(),.02,.025,0x2b2a30);
- kit.sign(poster({title:'港町発電所',lines:['MINATO POWER STATION','6.6 kV · 島内配電','Island distribution · 1997'],band:'#315c60',bg:'#e9e7d5'}),1.4,.85,ph.maxX+.08,2.35,BOARD,{ry:Math.PI/2,name:'Power distribution board'});
+ kit.sign(poster({title:mainland?'港町 受電所':'港町発電所',lines:[mainland?'MINATO CABLE LANDING':'MINATO POWER STATION','6.6 kV · 島内配電','Island distribution · 1997'],band:'#315c60',bg:'#e9e7d5'}),1.4,.85,ph.maxX+.08,2.35,BOARD,{ry:Math.PI/2,name:'Power distribution board'});
  kit.finish(group,'Island distribution equipment');
- const a=new THREE.Object3D();a.position.set(21,1.3,31);group.add(a);register?.(a,'Read the island power network',()=>onAction?.('read','Minato power station','The two diesel generators feed the island at 6,600 volts through a buried cable to the outgoing pole. The northern feeder serves the terminal and homes; the eastern feeder serves Kitahama and the eastern neighbourhood, and a buried cable runs up the hill to Aoba Radio. Pole transformers reduce the voltage for shops and houses. The station keeps a standby generator for storms.'));
+ const a=new THREE.Object3D();a.position.set(21,1.3,31);group.add(a);register?.(a,'Read the island power network',()=>onAction?.('read',mainland?'Minato cable landing':'Minato power station',mainland?'Minato receives power from Shiosaki through its undersea cable. The standby generator supplies essential loads only if the cable is out.':'The two diesel generators feed the island at 6,600 volts through a buried cable to the outgoing pole. The northern feeder serves the terminal and homes; the eastern feeder serves Kitahama and the eastern neighbourhood, and a buried cable runs up the hill to Aoba Radio. Pole transformers reduce the voltage for shops and houses. The station keeps a standby generator for storms.'));
  return {group,source:root.id,nodes,spans,wires,clipped,connected:connected().size};
 }
