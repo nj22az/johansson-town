@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs';
 import {LAST_LANTERN as L,LAST_LANTERN_SHOP,LANTERN_TRAIL,LANTERN_FLOORS,LANTERN_SOLIDS,lanternIsland} from '../src/world/last-lantern-plan.js';
 import {airportWorld,airportSurface,AIRPORT_LANDING} from '../src/world/airport-ground.js';
 import {canStepBetween,standingHitsRect} from '../physics.js';
-import {lanternCollider} from '../src/world/last-lantern.js';
+import * as THREE from '../vendor/three.module.js';
+import {batchStaticProps} from '../src/render/static-props.js';
+import {buildLastLanternFar,lanternCollider} from '../src/world/last-lantern.js';
 import {tropicHeight,tropicalPlantings,TROPIC_PLACES} from '../src/world/tropical-island.js';
 const at=([x,z])=>airportWorld(...lanternIsland(x,z));
 const colliders=LANTERN_SOLIDS.map(lanternCollider);
@@ -45,4 +47,12 @@ test('game GLB has 27 named bottles, packed images and no diorama scenery',()=>{
  assert.ok(bytes.length<2_700_000,`GLB is ${bytes.length} bytes`);
  const tris=doc.meshes.reduce((sum,m)=>sum+m.primitives.reduce((t,p)=>t+doc.accessors[p.indices].count/3,0),0);
  assert.ok(tris<175_000,`GLB has ${tris} triangles`);
+});
+
+test('the distant roof and deck cannot leak into permanent static batches',()=>{
+ const island=new THREE.Group(),far=buildLastLanternFar(island);
+ assert.equal(far.children.length,4);
+ assert.equal(batchStaticProps(island).sourceMeshes,0);
+ far.removeFromParent();
+ assert.equal(island.children.length,0);
 });

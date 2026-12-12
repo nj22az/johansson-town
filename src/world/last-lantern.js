@@ -21,6 +21,9 @@ function cabinRoot(root){
 }
 export function buildLastLanternFar(root){
  const g=cabinRoot(root);g.name='The Last Lantern · distant roofline';
+ // Keep this removable. Static batching would copy the low-detail roof and deck
+ // out of the group and leave them cutting through the real cabana on arrival.
+ g.userData.dynamicProp=true;
  box(g,'Raised deck',[9.15,.42,5.95],[0,.14,.12],0xa37a50);
  box(g,'Sheltered counter',[5,1.1,.65],[0,.9,-.45],0x367b76);
  // Two roof pitches, with the same ridge direction and span as the Blender model.
