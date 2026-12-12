@@ -1,11 +1,13 @@
-import {hangingShirt} from './hanging-shirt.js';
+import {hangingShirt,changePrint} from './hanging-shirt.js';
 import * as T from '../../../vendor/three.module.js';
-import {SHIRTS} from '../../commerce/harbour-threads.js';
+import {SHIRTS,dailyShirts} from '../../commerce/harbour-threads.js';
 
 // Face the aisle. Two samples hang on pegs above the baseboard, between
 // the copier and the chiller, with the prices printed on swing tags.
 export const samples=SHIRTS.filter(s=>['lagoon','shell'].includes(s.id));
-export function shirtDisplay(){
+export function shirtDisplay(day){
+ const stock=day===undefined?samples:dailyShirts(day).slice(0,2);
+ const shirts=[];
  const rail=new T.Group();rail.name='Harbour Threads · wall display';
  const brass=new T.MeshStandardMaterial({color:0xb18950,metalness:.4,roughness:.5});
  function mesh(g,m,x,y,z){
@@ -41,7 +43,7 @@ export function shirtDisplay(){
  const wood=new T.MeshStandardMaterial({color:0xb76d34,roughness:.72});
  const pegY=1.69,pegRadius=.017,hookRadius=.005,bend=.041;
  const centreY=pegY+pegRadius+hookRadius-bend;
- for(const [i,s] of samples.entries()){
+ for(const [i,s] of stock.entries()){
   const x=i?.314:-.314,y=1.245,z=.068;
   // The wall pin continues through the hook, with a round stop on its end.
   mesh(new T.CylinderGeometry(pegRadius,pegRadius,z+.019,20),brass,x,pegY,(z+.019)/2).rotation.x=Math.PI/2;
@@ -54,9 +56,16 @@ export function shirtDisplay(){
   cord(hook,hookRadius,brass).name='Hook · '+s.id;
   mesh(new T.ExtrudeGeometry(hanger,{depth:.014,bevelSize:.003,bevelThickness:.003,bevelSegments:2}),wood,x,y,z-.007).name='Hanger · '+s.id;
   const shirt=hangingShirt(s,i);
-  shirt.position.set(x,y,z);rail.add(shirt);
+  shirt.position.set(x,y,z);rail.add(shirt);shirts.push(shirt);
   cord([[x+.14,1.032,.098],[x+.14,1.018,.126],[x+.14,1.005,.134]],.002,brass);
   card('¥'+s.price,.156,.078,x+.14,.97,.134,'#803324','#fff1d2').rotation.z=-.1;
  }
+ // All daily prints share the same price and cut.
+ rail.refreshPrints=next=>{
+  if(next===day)return;
+  day=next;
+  const items=dailyShirts(day);
+  shirts.forEach((shirt,i)=>changePrint(shirt,items[i],i));
+ };
  return rail;
 }

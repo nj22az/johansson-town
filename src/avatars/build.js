@@ -209,7 +209,11 @@ function alohaBody(list,m,prof,colour,share){
   for(const [y,rx,rz] of rs)for(const a of angles){const span=Math.abs(from-hemY),v=vent(a),Y=span?y+v*Math.abs(from-y)/span:y+v;
    // (the row's own radii, moved as the cloth's change between where it was and where it lands)
    let RX=rx,RZ=rz;if(Y!==y){const p=radiiAt(y),q=radiiAt(Y);RX+=q[0]-p[0];RZ+=q[1]-p[1];}
-   pos.push(RX*Math.sin(a),Y,RZ*Math.cos(a));}
+   // The same pleats on both sides of the cloth and its turned edge.
+   // Fade out before the fitted chest, side vents and central placket.
+   const fall=THREE.MathUtils.smoothstep(rows[0][0]-Y,0,rows[0][0]-hemY);
+   const ripple=.005*k*fall*Math.sin(2*a)**2*Math.sin(12*a+.45*fall);
+   pos.push((RX+ripple)*Math.sin(a),Y,(RZ+ripple)*Math.cos(a));}
   for(let j=0;j<rs.length-1;j++)for(let i=0;i<cols-1;i++){const a=j*cols+i,b=a+cols;idx.push(a,b,a+1,b,b+1,a+1);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
   // the seam's two columns are one line: one normal there
@@ -1428,7 +1432,7 @@ function addBody(list,recipe,m,swim=false){
   for(let i=0;i<P.count;i++)ink.setX(i,ink.getX(i)*THREE.MathUtils.smoothstep(P.getY(i),meet,meet+fade));}
  // A kariyushi's open camp collar is modelled, not painted (alohaCollar): one piece of cloth round the nape and down to
  // its two points, a real edge in silhouette that catches the light, so it reads as a collar, not a bib.
- if(!swim&&o.top==='kariyushi')alohaCollar(list,m,prof,top);
+ if(!swim&&o.top==='kariyushi')alohaCollar(list,m,prof,'#'+new THREE.Color(top).lerp(new THREE.Color(o.accent),.13).getHexString());
  // The contrasting polo's collar is authored in Blender and fitted to this body.
  if(!swim&&o.top==='contrastpolo'){
   const ri=m.armR*1.08+.004*m.k;

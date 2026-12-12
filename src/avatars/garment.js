@@ -1,3 +1,4 @@
+import {islandPrint,printRandom,printFlower,frond} from './island-print.js';
 import * as THREE from '../../vendor/three.module.js';
 import {hemSpec} from './springs.js';
 import {POLICE_UNIFORM} from './police-data.js';
@@ -148,17 +149,28 @@ const PRINTS=new Map();
  * asks at its height, so the print thins out going up. Each blossom has leaves behind it, turning round it, and free
  * leaves fill what blue is left.
  */
-export function alohaPrint(m,radiusAt,top='kariyushi',hemT=null){
- const key=[top,hemT,m.width,m.depth,m.torso,m.hipY,m.k,m.armR,m.upper,m.shoulderX,m.shoulderY,...Array.from({length:23},(_,i)=>radiusAt(-.1+i*.05))].map(v=>typeof v==='number'?v.toFixed(5):String(v)).join();
+export function alohaPrint(m,radiusAt,top='kariyushi',hemT=null,offset=0){
+ const key=[top,offset,hemT,m.width,m.depth,m.torso,m.hipY,m.k,m.armR,m.upper,m.shoulderX,m.shoulderY,...Array.from({length:23},(_,i)=>radiusAt(-.1+i*.05))].map(v=>typeof v==='number'?v.toFixed(5):String(v)).join();
  if(PRINTS.has(key))return PRINTS.get(key);
  if(PRINTS.size>32)PRINTS.clear();
  const A=ALOHA,F=A.fill,k=m.k,TW=GARMENT.width,TAU=Math.PI*2,S=THREE.MathUtils.smoothstep,lerp=THREE.MathUtils.lerp;
  const ht=hemT??(top==='kariyushi'?(kariyushiHemY(m)-m.hipY)/m.torso:.15),bands=printBands(m,radiusAt,top,ht),B=bands.body;
- const frac=x=>x-Math.floor(x),g=1.32471795724474602596,R2=n=>[frac(.5+n/g),frac(.5+n/(g*g))];
+ const frac=x=>x-Math.floor(x),g=1.32471795724474602596,R2=n=>[frac(.5+(n+offset)/g),frac(.5+(n+offset)/(g*g))];
  const motif=(kind,band,U,V,r,turn,extra={})=>{const b=bands[band],W=((U%TW)+TW)%TW,Vc=THREE.MathUtils.clamp(V,b.box[1],b.box[3]);return {kind,band,U:W,V,r,turn,at:b.at(W,Vc),...extra};};
  const blooms=[],leaves=[];
- // the heroes
- for(const h of A.blooms){
+ // Keep the original blue shirt's hand-placed arrangement. For printed
+ // yardage, mirror the clusters and slide them along each panel before
+ // packing the smaller blossoms around them. Never mutate the shared cut.
+ const random=printRandom(offset),mirror=random()<.5?-1:1;
+ const frontLift=random()*.22,backLift=random()*.25;
+ for(const original of A.blooms){
+  let h=original;
+  if(offset){
+   if(h.on==='body'){
+    const back=h.a>2;
+    h={...h,a:mirror*(h.a+(back ? .32 : .13)*(random()-.5)),t:h.t+(back?backLift:frontLift),r:h.r*(.75+random()*.25)};
+   }else h={...h,on:mirror<0?'sleeveL':h.on,along:.46+random()*.37};
+  }
   if(h.on==='body')blooms.push(motif('bloom','body',(.5+h.a/TAU)*TW,B.Y(h.t),h.r*k,h.turn,{id:h.id,hero:true,why:h.why}));
   else{const b=bands[h.on];blooms.push(motif('bloom',h.on,(.5+h.a/TAU)*TW,b.yTop+b.h*h.along,h.r*k,h.turn,{id:h.id,hero:true,why:h.why,along:h.along*b.length,length:b.length}));}
  }
@@ -235,20 +247,44 @@ function stamp(ctx,at,U,V,r,turn,{out,up,clip,wrap=false,draw=blossom}){
  const {a,b,c,d,det}=clothFrame(at,U,V,out,up),TW=GARMENT.width;
  if(!(Math.abs(det)>1e-12))return;   // (no cloth there to lay it on)
  ctx.save();ctx.beginPath();ctx.rect(...clip);ctx.clip();
- for(const off of wrap?[0,-TW,TW]:[0]){ctx.save();ctx.transform(d/det,-c/det,-b/det,a/det,U+off,V);ctx.scale(r,r);ctx.rotate(turn);draw(ctx);ctx.restore();}
+ for(const off of wrap?[0,-TW,TW]:[0]){ctx.save();ctx.transform(d/det,-c/det,-b/det,a/det,U+off,V);ctx.scale(r,r);ctx.rotate(turn);draw(ctx,off!==0);ctx.restore();}
  ctx.restore();
 }
 /** Paints the print's motifs of one band (alohaPrint): its leaves, then its blossoms over them. */
 // Preserve Johansson's original blue print. New colourways have their own
 // flower and foliage dyes, with the same seam placement and sleeve cut.
 export function alohaDyes(o){
+ if(o.printSeed!==undefined){
+  const print=islandPrint(o.printSeed);
+  return {...ALOHA,print,petal:print.petal,leaf:print.leaf,vein:lighten(print.leaf,.25)};
+ }
  if(o.topColour==='#7fb0d8'||!o.accent)return ALOHA;
  return {...ALOHA,petal:o.accent,crease:shade(o.accent,.7),leaf:lighten(o.topColour,.23),vein:lighten(o.topColour,.46)};
+}
+// A local stream keeps the fabric identical in the mirror, on the player
+// and after a reload, without touching the town's random state.
+export function motifBrush(dyes,seed){
+ const p=dyes.print;
+ if(!p)return {flower:c=>blossom(c,dyes),foliage:c=>leaf(c,dyes)};
+ const random=printRandom(seed);let variant;
+ return {
+  flower(c,repeat){
+   c.scale(p.scale,p.scale);
+   if(!repeat)variant=random()<p.mix;
+   printFlower(c,dyes,variant);
+  },
+  foliage:c=>p.fern?frond(c,dyes):leaf(c,dyes)
+ };
 }
 function paintPrint(ctx,print,band,outfit){
  const dyes=alohaDyes(outfit);
  const b=print.bands[band],[x0,y0,x1,y1]=b.box,clip=[x0,y0,x1-x0,y1-y0];
- for(const [list,draw] of [[print.leaves,leaf],[print.blooms,blossom]])for(const q of list)if(q.band===band)stamp(ctx,b.at,q.U,q.V,q.r,q.turn,{out:b.out,up:b.up,clip,wrap:true,draw:c=>draw(c,dyes)});
+ const {flower,foliage}=motifBrush(dyes,outfit.printSeed);
+ for(const [list,brush] of [[print.leaves,foliage],[print.blooms,flower]])for(const q of list)if(q.band===band){
+  // The repeated copies at the rear seam must use exactly the same dye.
+  stamp(ctx,b.at,q.U,q.V,q.r,q.turn,{out:b.out,up:b.up,clip,wrap:true,draw:brush});
+ }
+
 }
 /**
  * The island shirt (the kariyushi, an aloha shirt), shaped as a garment before anything is printed on it (the owner's
@@ -522,7 +558,7 @@ export function paintGarment(ctx,recipe,m,radiusAt){
  // motif lying on the cloth as it is worn (shirtSurface: on a kariyushi its body below the chest hangs clear of the waist,
  // and a flower there is drawn for that cloth). On a kariyushi the print runs to the hem, which ends the cloth and cuts
  // what it crosses; on any other top it stops at its hem line. The sleeves' are drawn with the sleeves, below.
- const aloha=o.pattern==='aloha'&&!['tank','overalls','sundress'].includes(o.top)?alohaPrint(m,radiusAt,o.top,o.top==='kariyushi'?null:hem):null;
+ const aloha=o.pattern==='aloha'&&!['tank','overalls','sundress'].includes(o.top)?alohaPrint(m,radiusAt,o.top,o.top==='kariyushi'?null:hem,o.printSeed===undefined?0:islandPrint(o.printSeed).offset):null;
  if(aloha){paintPrint(ctx,aloha,'body',o);marks.push('aloha');}
 
  // Fold creases (owner, 11 Dec 2026: prettier characters): a few quiet ink-weighted lines
@@ -615,21 +651,32 @@ export function paintGarment(ctx,recipe,m,radiusAt){
     path(u.map(([x,t])=>[x,t-.008]),shade(white,.9),line*2.4);path(u,shade(white,.5),line*1.25);path(u.map(([x,t])=>[x,t-.017]),shade(white,.78),line*.55);
     ctx.restore();marks.push('tank top under');
    });
-   // A centred placket from the V's bottom to the hem. The top button, just under the V, is a wooden one; the rest are
-   // shell, a hand's width apart down to the hem. All of it quieter than his face (the owner's brief: "Make the button and
-   // pocket lines quieter than the facial features"): its seams a blue a little darker than the cloth and finer than any
-   // ink, the shell buttons a pale blue close to the cloth, the wooden one a small, soft brown; the placket still reads as
-   // a line of buttons down the front.
-   const seam=shade(top,.72),seamW=line*.65,quiet={stroke:seam,width:seamW};
-   placket(vBottom,hem+.03,.02,quiet);buttons([vBottom-.03],.0095,'#8c6a50',{stroke:shade('#8c6a50',.8),width:line*.5});
-   // Under an all-over aloha print they are coconut, as a real aloha shirt's are, a soft brown that reads on the blue and
-   // on a cream petal alike (a pale shell button vanished on the petals), small and with no ink.
-   const shell=[];for(let t=vBottom-.165;t>hem+.06;t-=.135)shell.push(t);
-   if(aloha)buttons(shell,.0072,'#a07d5c',{stroke:shade('#a07d5c',.82),width:line*.45});else buttons(shell,.0078,lighten(top,.45),{stroke:shade(top,.82),width:line*.5});
-   // The small patch pocket on the wearer's left chest (+x: the viewer's right from the front), below the collar's point.
-   // Under the aloha print it is pattern-matched, as a good aloha shirt's is: cut so the print runs on across it, only its
-   // stitching drawn (a plain patch of blue broke the print there).
-   pocket(W*.24,.665,W*.18,.13,aloha?null:top,{...quiet,mouth:shade(top,.82),mouthW:line*.5});if(aloha)marks.push('pattern-matched pocket');
+   // Long folds from the arms, a stitched back yoke and a flat centre
+   // strip. These live on the skinning atlas and follow the hem bones.
+   const seam=shade(top,.48),glint=lighten(top,.22);
+   for(const side of [-1,1]){
+    for(const back of [false,true]){
+     const x=side*W;
+     poly([[x*.34,.63],[x*.38,hem+.035],[x*.31,hem+.035]],'rgba(20,18,38,.15)',{back,stroke:null});
+     poly([[x*.34,.63],[x*.31,hem+.035],[x*.28,hem+.035]],'rgba(255,244,208,.12)',{back,stroke:null});
+    }
+   }
+   wrapped(true,()=>path([[-W*.39,.82],[0,.77],[W*.39,.82]],seam,line*.65,true));
+   const strip=.018*k;
+   poly([[-strip,vBottom],[strip,vBottom],[strip,hem+.03],[-strip,hem+.03]],top,{stroke:seam,width:line*.74});
+   path([[strip*.75,vBottom],[strip*.75,hem+.035]],glint,line*.52);
+   marks.push('placket');
+   const shell=[];
+   for(let t=vBottom-.165;t>hem+.06;t-=.135)shell.push(t);
+   buttons([vBottom-.03],.0095,'#c38b54',{stroke:'#64402d',width:line*.55});
+   buttons(shell,.0084,'#ffeac4',{stroke:'#755239',width:line*.56});
+   for(const t of [vBottom-.03,...shell])for(const side of [-1,1])dotAt(side*.0026*k,t,.00125*k,'#714931');
+   // The pocket is cut on the repeat so the flowers match across its lip.
+   const left=W*.125,right=W*.333;
+   poly([[left,.72],[right,.72],[right,.555],[W*.229,.52],[left,.555]],'rgba(12,21,32,.09)',{stroke:seam,width:line*.8});
+   path([[left,.71],[right,.71]],glint,line*.86);
+   path([[left,.688],[right,.688]],seam,line*.55);
+   marks.push('pocket');if(aloha)marks.push('pattern-matched pocket');
    hemRound({stroke:shade(top,.82),width:line*.55});break;
   }
   case 'jacket':{

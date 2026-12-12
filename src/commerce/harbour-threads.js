@@ -1,3 +1,4 @@
+import {islandPrint,printRandom} from '../avatars/island-print.js';
 import * as THREE from '../../vendor/three.module.js';
 import {buildAvatar} from '../avatars/build.js';
 import {CAST_RECIPES} from '../avatars/cast.js';
@@ -28,13 +29,46 @@ export const SHIRTS=Object.freeze([
  shirt('mangrove','Mangrove shade',1180,'kariyushi','#23543c','#edcb68','aloha'),
  shirt('home','Blue Hawaiian shirt',0,original.top,original.topColour,original.accent,original.pattern,original.under)
 ]);
-export const restoreShirts=ids=>SHIRTS.filter(s=>s.price&&Array.isArray(ids)&&ids.includes(s.id)).map(s=>s.id);
-export const wearing=(r,s)=>Object.entries(s.fit).every(([k,v])=>r.outfit[k]===v);
-export const dressed=(r,s)=>({...r,outfit:{...r.outfit,...s.fit}});
+// Save one versioned seed per purchase, never a texture or today's slot.
+export function printedShirt(seed){
+ const p=islandPrint(seed),code=seed.toString(36);
+ return {id:'aloha1-'+code,name:p.name+' · '+code.toUpperCase(),price:980,
+  fit:{top:'kariyushi',pattern:'aloha',printSeed:seed,topColour:p.base,accent:p.petal,under:'tank'}};
+}
+export function dailyShirts(day){
+ const next=printRandom(day),items=[];
+ while(items.length<4){
+  const item=printedShirt(Math.floor(next()*4294967296));
+  if(items.every(s=>s.fit.topColour!==item.fit.topColour))items.push(item);
+ }
+ return items;
+}
+// The bedroom's optional rotating shirt has its own print. Choosing a
+// regular shirt stops the rotation. Purchases always keep their design.
+function dailyLook(day){
+ const seed=Math.floor(printRandom(day^0x6ab4e291)()*4294967296);
+ return {...printedShirt(seed),id:'daily',price:0,name:'Daily aloha'};
+}
+function savedPrint(id){
+ if(typeof id!=='string'||!/^aloha1-[0-9a-z]{1,7}$/.test(id))return null;
+ const seed=parseInt(id.slice(7),36);
+ if(seed>0xffffffff||seed.toString(36)!==id.slice(7))return null;
+ return printedShirt(seed);
+}
+export function restoreShirts(ids){
+ const owned=new Set(Array.isArray(ids)?ids:[]);
+ return [...SHIRTS.filter(s=>s.price&&owned.has(s.id)).map(s=>s.id),...[...owned].filter(savedPrint)];
+}
+export const wearing=(r,s)=>r.outfit.printSeed===s.fit.printSeed&&Object.entries(s.fit).every(([k,v])=>r.outfit[k]===v);
+export function dressed(r,s){
+ const outfit={...r.outfit};
+ delete outfit.printSeed;
+ return {...r,outfit:{...outfit,...s.fit}};
+}
 
 // Render a front and a back view together. The live player is untouched until
 // checkout. Reuse this context while browsing and release it on leaving.
-export function fittingRoom({state,show,body,close,spend,save,changed}){
+export function fittingRoom({state,show,body,close,spend,save,changed,getMinutes=()=>0,random=Math.random}){
  let renderer;
  function dispose(){renderer?.dispose();renderer?.forceContextLoss();renderer=null;}
  function preview(recipe,label,portrait=false){
@@ -94,9 +128,31 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
   }
   tryOn(current);
  }
+ function rotate(){
+  const previous=state.alohaDay;
+  if(!Number.isInteger(previous))return;
+  const day=Math.floor(getMinutes()/1440);
+  if(day===previous)return;
+  const r=playerRecipe();
+  if(!wearing(r,dailyLook(previous))){delete state.alohaDay;return;}
+  const item=dailyLook(day);
+  savePlayerRecipe(dressed(r,item));
+  if(!wearing(playerRecipe(),item)){delete state.alohaDay;return;}
+  state.alohaDay=day;changed(true);save();
+ }
  function open(shop,canBuy=()=>true){
   const owns=s=>!s.price||state.shirts.includes(s.id);
-  const items=shop?SHIRTS:SHIRTS.filter(owns);
+  const day=Math.floor(getMinutes()/1440);
+  const daily=shop?dailyShirts(day):[];
+  const items=shop?[...daily,...SHIRTS]:[...SHIRTS.filter(owns),...state.shirts.map(savedPrint).filter(Boolean),dailyLook(day)];
+  // Only keep the last preview. Purchased seeds live in the wardrobe.
+  function roll(){
+   let seed=Math.floor(random()*4294967296);
+   while(items.some(s=>s.fit.printSeed===seed)||state.shirts.includes('aloha1-'+seed.toString(36)))seed=(seed+1)>>>0;
+   const slot=daily.length+SHIRTS.length;
+   items[slot]=printedShirt(seed);
+   view(slot);
+  }
   const title=shop?'Harbour Threads':'Bedroom wardrobe';
   function view(i){
    const item=items[i],r=playerRecipe(),owned=owns(item),on=wearing(r,item);
@@ -113,15 +169,20 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
     if(!wearing(playerRecipe(),item)){
      show(title,'The shirt is yours, but the outfit could not be saved on this device.',[['Close',close]]);return;
     }
+    if(item.id==='daily')state.alohaDay=day;
+    else delete state.alohaDay;
     changed();
     const saved=save();
     show(title,item.name+' · Now wearing'+(saved?'':' · Saving unavailable'),[['Done',close],['Keep browsing',()=>view((i+1)%items.length)]]);
    }
    const buttons=[[on?'Wearing now':owned?'Wear this shirt':'Buy & wear · '+price,wear,on]];
    if(items.length>1)buttons.push(['‹ Previous',()=>view((i+items.length-1)%items.length)],['Next ›',()=>view((i+1)%items.length)]);
+   if(shop)buttons.push(['New print',roll]);
+   if(!shop&&item.id!=='daily')buttons.push(['Daily aloha',()=>view(items.length-1)]);
    if(!shop)buttons.push(['Hairstyles',()=>mirror('hair')],['Hats',()=>mirror('hat')]);
    buttons.push(['Leave',close]);
-   const hint=shop?'J-Mart':items.length===1?'Find more at J-Mart in Kitahama.':'Your collection';
+   const hint=item.id==='daily'?'A new print each morning. Wear another shirt to stop.'
+    :shop?(daily.includes(item)?'Today at J-Mart':'J-Mart'):'Your collection';
    show(title,item.name+' · '+price+'\n'+hint+'   '+(i+1)+' / '+items.length,buttons);
    if(body&&items.length>2){
     const select=document.createElement('select');
@@ -137,5 +198,5 @@ export function fittingRoom({state,show,body,close,spend,save,changed}){
   }
   view(0);
  }
- return {open,dispose};
+ return {open,rotate,dispose};
 }

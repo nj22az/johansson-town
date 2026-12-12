@@ -4,8 +4,8 @@ import * as THREE from '../vendor/three.module.js';
 import {createActivities} from '../activities.js';
 import {installDOM} from './fixtures.mjs';
 import {playerRecipe} from '../src/avatars/actors.js';
-import {normalizeRecipe} from '../src/avatars/recipe.js';
-import {SHIRTS,restoreShirts,wearing,dressed,fittingRoom} from '../src/commerce/harbour-threads.js';
+import {normalizeRecipe,encodeRecipe,decodeRecipe} from '../src/avatars/recipe.js';
+import {SHIRTS,dailyShirts,printedShirt,restoreShirts,wearing,dressed,fittingRoom} from '../src/commerce/harbour-threads.js';
 import {addPlayer} from '../src/save.js';
 import {buildKitahamaShopRoom} from '../src/world/interiors/kitahama-shop-room.js';
 import {kitahamaShopOpen} from '../src/world/okinawa/kitahama-shop.js';
@@ -24,7 +24,13 @@ test('browse without changing, buy once, wear at the mirror and keep the origina
  }
  a.action('clothing-shop');ui.button('Next ›');ui.button('Leave');
  assert.equal(changes,0);assert.deepEqual(a.state.shirts,[]);
- a.action('clothing-shop');ui.button('Next ›');
+ function chooseGuava(){
+  a.action('clothing-shop');
+  const menu=document.querySelector('#activityBody').lastChild;
+  menu.value=menu.children.find(o=>o.textContent.startsWith('Guava polo')).value;
+  menu.onchange();
+ }
+ chooseGuava();
  const stale=document.querySelector('#activityActions').children[0];
  ui.button('Buy & wear · ¥780');stale.onclick();
  assert.equal(changes,1);assert.ok(wearing(playerRecipe(),SHIRTS[1]));
@@ -33,7 +39,7 @@ test('browse without changing, buy once, wear at the mirror and keep the origina
  assert.ok(wearing(playerRecipe(),SHIRTS[1]));
  a.action('bedroom-wardrobe');ui.button('Next ›');ui.button('Wear this shirt');ui.button('Done');
  assert.deepEqual(playerRecipe().outfit,original.outfit);
- a.action('clothing-shop');ui.button('Next ›');ui.button('Wear this shirt');
+ chooseGuava();ui.button('Wear this shirt');
  assert.ok(wearing(playerRecipe(),SHIRTS[1]));
  assert.deepEqual(openYear({loopYear:1997,shirts:a.state.shirts}).saved.shirts,['guava']);
  addPlayer(localStorage,'Neighbour');assert.deepEqual(start().state.shirts,[]);
@@ -111,4 +117,66 @@ test('the bedroom mirror preserves bald and hatted looks independently',()=>{
  assert.equal(playerRecipe().hair.style,'bald');assert.equal(playerRecipe().outfit.hat,'none');
  assert.equal(playerRecipe().outfit.top,initial.outfit.top);assert.equal(changes,3);
  assert.deepEqual(a.state.shirts,[]);
+});
+
+test('daily prints vary by town day and all seed bits survive old and new wardrobe operations',()=>{
+ installDOM();
+ const r=playerRecipe(),ids=new Set();
+ for(let day=0;day<365;day++){
+  const rack=dailyShirts(day);
+  assert.deepEqual(rack,dailyShirts(day));
+  assert.equal(new Set(rack.map(i=>i.fit.topColour)).size,4);
+  for(const s of rack)ids.add(s.id);
+ }
+ assert.ok(ids.size>1400);
+ for(const seed of [0,1,1234567,0xffffffff]){
+  const item=printedShirt(seed);
+  const a=decodeRecipe(encodeRecipe(dressed(r,item)));
+  assert.ok(wearing(a,item));
+  assert.deepEqual(restoreShirts([item.id,item.id,'aloha1-00','aloha1-zzzzzzz',null]),[item.id]);
+  assert.equal(dressed(a,SHIRTS.at(-1)).outfit.printSeed,undefined);
+ }
+});
+
+test('preview, reroll, buy and recover a one-off print after the shop has changed',()=>{
+ const ui=installDOM();let minute=10*1440;
+ const start=()=>createActivities({say(){},onTime(){},onWeather(){},getMinutes:()=>minute});
+ let a=start();const before=playerRecipe();
+ a.action('clothing-shop');ui.button('New print');ui.button('New print');
+ assert.deepEqual(playerRecipe(),before);assert.deepEqual(a.state.shirts,[]);
+ ui.button('Buy & wear · ¥980');ui.button('Done');
+ const bought=playerRecipe(),seed=bought.outfit.printSeed;
+ assert.ok(Number.isInteger(seed));assert.deepEqual(a.state.shirts,[printedShirt(seed).id]);
+ minute+=1440;a=start();a.rotateShirt();assert.deepEqual(playerRecipe(),bought);
+ a.action('bedroom-wardrobe');ui.button('Wear this shirt');ui.button('Done');
+ assert.equal(playerRecipe().outfit.printSeed,undefined);
+ a.action('bedroom-wardrobe');ui.button('Next ›');ui.button('Wear this shirt');ui.button('Done');
+ assert.deepEqual(playerRecipe(),bought);
+});
+
+test('Daily aloha rotates once per day by choice, even across a reload, until a fixed top is selected',()=>{
+ const ui=installDOM();let minute=1300,changes=0;
+ const start=()=>createActivities({say(){},onTime(){},onWeather(){},getMinutes:()=>minute,onShirtChange:()=>changes++});
+ let a=start();
+ a.action('bedroom-wardrobe');ui.button('‹ Previous');ui.button('Wear this shirt');ui.button('Done');
+ const first=playerRecipe().outfit.printSeed;
+ assert.ok(Number.isInteger(first));a.rotateShirt();assert.equal(changes,1);
+ minute=1440;a=start();a.rotateShirt();a.rotateShirt();
+ assert.equal(changes,2);assert.notEqual(playerRecipe().outfit.printSeed,first);
+ a.action('bedroom-wardrobe');ui.button('Wear this shirt');ui.button('Done');
+ minute+=1440;a.rotateShirt();assert.equal(changes,3);
+ assert.equal(playerRecipe().outfit.printSeed,undefined);
+});
+
+test('the two hangers match the daily selection and reuse their canvases at midnight',async()=>{
+ installDOM();const {shirtDisplay}=await import('../src/world/interiors/shirt-display.js');
+ const rail=shirtDisplay(32),first=dailyShirts(32),next=dailyShirts(33);
+ const meshes=first.slice(0,2).map(s=>rail.getObjectByName('Sample · '+s.id));
+ const maps=meshes.map(m=>m.material.map),version=maps[0].version;
+ rail.refreshPrints(32);assert.equal(maps[0].version,version);
+ rail.refreshPrints(33);
+ meshes.forEach((m,i)=>{
+  assert.equal(m.name,'Sample · '+next[i].id);assert.equal(m.material.map,maps[i]);
+  assert.ok(maps[i].version>version);
+ });
 });

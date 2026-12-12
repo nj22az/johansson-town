@@ -1,5 +1,5 @@
 import * as T from '../../../vendor/three.module.js';
-import {blossom,leaf,alohaDyes} from '../../avatars/garment.js';
+import {motifBrush,alohaDyes} from '../../avatars/garment.js';
 
 // Paper pattern in metres. The shoulder sits on the slope of the wooden
 // hanger. The two sides share a seam, but the front opens into a V.
@@ -56,20 +56,21 @@ function clothGeometry(phase){
 
 // Print, stitching and occlusion are on the cloth itself so they follow the
 // folds and never fight with a second layer of geometry at a distance.
-function cotton(fit,phase){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=768;
+function paintCotton(canvas,fit,phase){
+ canvas.width=canvas.height=768;
  const c=canvas.getContext('2d'),dyes=alohaDyes(fit);
+ const {flower,foliage}=motifBrush(dyes,fit.printSeed);
  c.fillStyle=fit.topColour;c.fillRect(0,0,768,768);
  c.translate(384,384);c.scale(1.2,-1.2);
  for(let row=0;row<6;row++)for(let col=0;col<6;col++){
-  const a=phase+row*4.8+col*1.95;
+  const a=phase+(dyes.print?.angle||0)+row*4.8+col*1.95;
   const x=-300+col*112+(row%2)*52+14*Math.sin(a),y=-242+row*94+17*Math.cos(a);
   const r=29+9*Math.sin(a*2);
   c.save();c.translate(x,y);c.rotate(a);
   for(const angle of [1.2,2.1,4.6]){
-   c.save();c.rotate(angle);c.translate(0,r*1.25);c.scale(r*.73,r*.96);leaf(c,dyes);c.restore();
+   c.save();c.rotate(angle);c.translate(0,r*1.25);c.scale(r*.73,r*.96);foliage(c);c.restore();
   }
-  c.scale(r,r);blossom(c,dyes);c.restore();
+  c.scale(r,r);flower(c);c.restore();
  }
  function line(points,colour,width,fill=false){
   c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
@@ -106,6 +107,11 @@ function cotton(fit,phase){
  c.fillStyle='rgba(15,22,32,.34)';c.fillRect(-320,212,84,108);
  c.fillStyle='#ffefd2';c.fillRect(-282,301,8,5);
  c.fillStyle='#72442d';c.fillRect(-281,303,6,1);
+}
+
+function cotton(fit,phase){
+ const canvas=document.createElement('canvas');
+ paintCotton(canvas,fit,phase);
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
  return new T.MeshStandardMaterial({map,side:T.DoubleSide});
 }
@@ -125,4 +131,13 @@ export function hangingShirt({fit,id},index){
   const flap=new T.Mesh(g,collar);flap.name='Camp collar';shirt.add(flap);
  }
  return shirt;
+}
+
+// Repaint the two existing canvases at midnight without rebuilding meshes,
+// replacing converted cel materials, or retaining textures from past days.
+export function changePrint(shirt,{id,fit},index){
+ const map=shirt.material.map;
+ paintCotton(map.image,fit,index?2.45:.35);map.needsUpdate=true;
+ shirt.name='Sample · '+id;
+ for(const flap of shirt.children)flap.material.color.set(fit.topColour).lerp(new T.Color(fit.accent),.13);
 }

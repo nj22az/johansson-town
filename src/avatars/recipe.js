@@ -210,6 +210,7 @@ function facialHair(src,out){
  */
 function legacyDressed(src,out){
  if(!src||typeof src!=='object')return out;
+ if(out.top==='kariyushi'&&out.pattern==='aloha'&&Number.isInteger(src.printSeed)&&src.printSeed>=0&&src.printSeed<=0xffffffff)out.printSeed=src.printSeed;
  if(src.top===undefined){out.top='tee';if(src.topColour===undefined)out.topColour='#3fa0c8';}
  if(src.bottom===undefined){out.bottom='trousers';if(src.bottomColour===undefined)out.bottomColour='#27304d';}
  if(!PARTS.footwear.includes(src.footwear))out.footwear='sneakers';
