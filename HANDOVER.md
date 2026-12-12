@@ -1,3 +1,18 @@
+# Minato publication and Kitahama follow-up · 12 December 2026
+
+The cast update is live at https://nj22az.github.io/johansson-town/ from main at 47b2c11. GitHub Pages published successfully and the public boot asset and source hash matched. The thirteen gallery photographs use that build in local Chromium with staged poses, camera and placement. They show Johansson and sixteen residents. The Sakura Shōten spinoff is unchanged.
+
+## Local neighbourhood build
+
+Branch minato-neighbourhood, game commit 3c9c476. The patch alternatives start at 47b2c11. Kitahama-game.patch includes the rebuilt runtime. Kitahama-source.patch needs npm run build:runtime. Apply only one.
+
+On a dry day, visit Harbour Park between 17:00 and 18:30. Stay near Vy and Riku through the whole conversation. Read the page on the left wall at 1 Kitahama, return to the park on a later dry afternoon and check the page again. The text changes with completed conversations. The drawing stays the same. The other three gates have spoons, floats and a glass chime that sounds outdoors within nine metres on dry days from 06:00 to 19:00.
+
+The build passed with a chunk-size warning. Ten distinct test files passed covering routines, conversations, the residential quarter, pedestrian access, soundscape and packaging. The new gate test checks all four actions and the position of the sound. Chime balance on real speakers and the complete two-day sequence in live play remain unverified.
+Local Chromium also loaded the rebuilt game, found the homework prompt at 1.22 metres and opened the expected text.
+
+---
+
 # Minato cast review · Second pass · 12 December 2026
 
 Local branch `minato-character-acting`, game commit `be91288` on top of `b1fba32`. No push, pull request or publication. Sakura Shōten is unchanged.
