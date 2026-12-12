@@ -44,13 +44,13 @@ function buildHotCase(room,anchor,action){
  add(room,new THREE.BoxGeometry(C.w+.02,.05,C.d+.02),frame,cx,y0+C.h,cz,'Sakura hot case');
  add(room,new THREE.BoxGeometry(.02,C.h-.025,C.d),frame,cx+C.w/2,y0+(C.h-.025)/2,cz,'Sakura hot case');
  const glass=new THREE.MeshStandardMaterial({color:0xfff3d6,transparent:true,opacity:.22,roughness:.05,depthWrite:false});
- add(room,new THREE.BoxGeometry(.012,C.h-.05,C.d),glass,cx-C.w/2,y0+C.h/2,cz,'Sakura hot case glass');
- for(const s of [-1,1])add(room,new THREE.BoxGeometry(C.w,C.h-.05,.012),glass,cx,y0+C.h/2,cz+s*C.d/2,'Sakura hot case glass');
+ add(room,new THREE.BoxGeometry(.012,C.h-.05,C.d),glass,cx-C.w/2,y0+C.h/2,cz,'Sakura hot case glass').userData.shelfGlass=true;
+ for(const s of [-1,1])add(room,new THREE.BoxGeometry(C.w,C.h-.05,.012),glass,cx,y0+C.h/2,cz+s*C.d/2,'Sakura hot case glass').userData.shelfGlass=true;
  const warm=new THREE.MeshStandardMaterial({color:0xffc46b,emissive:0xff9a3c,emissiveIntensity:.55});
  add(room,new THREE.BoxGeometry(C.w-.04,.01,C.d-.04),warm,cx,y0+.055,cz,'Sakura hot case tray');
  add(room,new THREE.BoxGeometry(C.w-.04,.008,C.d-.04),new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffd89a,emissiveIntensity:.9}),cx,y0+C.h-.03,cz,'Sakura hot case lamp');
  // Three occupied racks share one geometry/material batch instead of a draw per snack.
- buildSakuraHotFood(room,C);
+ buildSakuraHotFood(room,C,action);
  // A header card facing the customer.
  const header=sign(512,128,(ctx,w,h)=>{ctx.fillStyle='#d7263d';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ffe28a';ctx.fillRect(0,h-14,w,14);signText(ctx,"Hot snack",w/2,h*.42,58,'#ffffff');signText(ctx,"HOT SNACKS · Hot!",w/2,h*.8,24,'#ffe28a');});
  card(room,header,C.d,C.d/4,cx-C.w/2-.012,y0+C.h+.07,cz,-Math.PI/2,'Sakura hot case header');

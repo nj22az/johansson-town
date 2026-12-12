@@ -1310,10 +1310,11 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   function storeItem(item){
     // Prefer the Field-book orbit when the game wired an inspector; tests keep the dialogue path.
     if(typeof onInspectShopGood==='function'){
+      if(item.selection?.length===0)return receipt('Sakura Shōten',item.name+' is sold out.');
       const brand=item.brand||'',jp=item.jp||'',name=item.name||item.id;
       const caption=[brand,jp,name].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')+' · ¥'+item.cost;
       onInspectShopGood({
-        kind:'shop-good',id:'shop-'+item.id,productId:item.id,title:name+' · ¥'+item.cost,caption,
+        kind:'shop-good',selection:item.selection,index:item.index,id:'shop-'+item.id,productId:item.id,title:name+' · ¥'+item.cost,caption,
         liftLine:EXAMINE_LINES[item.id]||'Shelf price is the price.',
         canTalk:()=>getSocialContext().inside==='market'&&getSocialContext().thuanAvailable!==false,
         onBuy:()=>{
@@ -1469,6 +1470,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
       case 'stepwise':if(isWorkshopSite(getSocialContext().inside))inspectItem({id:'stepwise',note:'Checked the workshop calculator.'});workshopUI.stepwise();break;
       case 'document-archive':documentArchive();break;
       case 'office-records':officeRecords(detail);break;
+      case 'inspect-stock':onInspectShopGood?.({...detail,section:name});break;
       case 'store-item':storeItem(detail);break;
       case 'shop-ledger':shopLedger();break;
       case 'magazine-rack':magazineRack();break;

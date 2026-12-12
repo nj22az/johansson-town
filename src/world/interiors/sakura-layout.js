@@ -96,6 +96,8 @@ export const FRONT_ENDCAPS=Object.freeze([
 export const CASH_CORNER=Object.freeze({atm:Object.freeze({x:-2.66,z:-3.66,w:.58,d:.5,h:1.42}),film:Object.freeze({x:-3.42,z:-3.72,w:.44,d:.38,h:1.12})});
 /** The copy machine by the east window, its fax on a table beside it. */
 export const COPY_MACHINE=Object.freeze({x:2.1,z:3.5,w:.62,d:.56});
+// Two sliding doors, two catalogue columns per door.
+export const COLD_CASE=Object.freeze({x:.395,pitch:1.52,width:3.13});
 export const BASKET_STACK=Object.freeze({x:-1.84,z:3.48,w:.36,d:.42,height:.53});
 export const SAKURA_LAYOUT={
  bounds:{minX:-6.8,maxX:6.8,minZ:-6.78,maxZ:3.88},
@@ -120,7 +122,7 @@ export const SAKURA_LAYOUT={
   ...GONDOLA.map(([id,r])=>turned(id,r)),
   rect(CASH_CORNER.atm.x,CASH_CORNER.atm.z,CASH_CORNER.atm.w,CASH_CORNER.atm.d,1.6),rect(CASH_CORNER.film.x,CASH_CORNER.film.z,CASH_CORNER.film.w,CASH_CORNER.film.d,1.2),
   ...(MAGAZINE_RACK.placed?[rect(MAGAZINE_RACK.x,MAGAZINE_RACK.z,MAGAZINE_RACK.width,MAGAZINE_RACK.depth,MAGAZINE_RACK.height)]:[]),rect(-5.17,-2.16,2.04,.61,1.5),
-  rect(-6.4,.43,.9,4.03,2.25),rect(.4,-3.55,5.35,.8,2.3),
+  rect(-6.4,.43,.9,4.03,2.25),rect(COLD_CASE.x,-3.55,COLD_CASE.width,.8,2.3),
   rect(4.8,1.97,.52,3.78,FURNITURE_HEIGHTS.serviceCounter),rect(6.74,2.08,.18,3.48,2.0),
   rect(-.66,-3.99,7.82,.12),rect(5.62,-3.99,2.46,.12),
   // The restroom's east wall: two jambs either side of its doorway (z -3.66..-2.78).
@@ -227,10 +229,10 @@ for(const [name,b] of Object.entries(AISLE_BAYS)){
  */
 export const FRIDGE_COLUMNS=4;
 for(let column=0;column<FRIDGE_COLUMNS;column++){
- const x=-1.60+column*1.33,stand=standBack(x,-3.48,[x,0,-2.78]);
+ const x=COLD_CASE.x+(column-1.5)*COLD_CASE.pitch/2,stand=standBack(x,-3.48,[x,0,-2.78]);
  for(const {id,shelf:{levels}} of shelved('fridge').filter(p=>p.shelf.column===column).sort((a,b)=>a.shelf.levels[0]-b.shelf.levels[0])){
   const perLevel=shelfCapacity(id)/levels.length;
-  SAKURA_SHELVES[id]={x,z:-3.48,levels:levels.map(l=>FRIDGE_LEVELS[l]),yaw:0,stand,spacing:.19,depth:.12,columns:facingsFor(perLevel,6),fridge:column,width:1.2,fitting:'fridge'};
+  SAKURA_SHELVES[id]={x,z:-3.48,levels:levels.map(l=>FRIDGE_LEVELS[l]),yaw:0,stand,spacing:.112,depth:.12,columns:facingsFor(perLevel,6),fridge:column,width:.69,fitting:'fridge'};
  }
 }
 /**
@@ -257,8 +259,7 @@ for(const {id} of shelved('steamer'))SAKURA_SHELVES[id]={x:BUN_STEAMER.x,z:BUN_S
  * is its own piece now, in sakura-magazine-rack.js.)
  * Empty shelving reads as an unfinished shop.
  *
- * None of it is stock: the delivery cartons are the shop's own. So it is dressed here
- * rather than listed in SAKURA_SHELVES: it never depletes and never needs restocking.
+ * Only the delivery cartons are props. The end caps share the shelf supply.
  * Shelf heights and the depth each level actually has are measured off the model.
  */
 function dressed(piece){
@@ -270,14 +271,14 @@ export const SAKURA_DRESSING=[
  {id:'delivery',template:'stock',levels:[.088,.357,.670,.983,1.296],x:-5.165,z:-2.28,yaw:0,columns:5,rows:1,spacing:.365,depth:.25,
   look:[-5.165,1.44,-2.09],title:'Look over the delivery shelf',
   text:'Cartons off the morning van, waiting to be priced up and put out. Thuan works down them after closing.'},
- {id:'promotion',template:'curry',island:'middle',levels:[.202,.334,.805,.937],x:2.112,z:1.355,yaw:Math.PI/2,columns:5,rows:1,spacing:.18,depth:.05,
+ {id:'promotion',template:'curry',island:'middle',levels:[.202,.805],x:2.112,z:1.355,yaw:Math.PI/2,columns:3,rows:1,spacing:.24,depth:.05,
   look:[2.302,1.08,1.355],title:'Read the end-cap promotion',
-  text:"Hinode Curry Roux — the month’s offer, stacked at the end of the aisle with a hand-lettered card."},
+  text:"Hinode Curry Roux — the month’s offer, at the end of the aisle with a hand-lettered card."},
  // The front end caps (FRONT_ENDCAPS): this week's ramen offer, and the new crisps.
- {id:'ramen-week',template:'noodles',levels:[.35,.82],x:-4.05,z:1.80,yaw:0,columns:5,rows:2,spacing:.18,depth:.15,
+ {id:'ramen-week',template:'noodles',levels:[.35,.82],x:-4.05,z:1.80,yaw:0,columns:3,rows:1,spacing:.25,depth:.15,
   look:[-4.05,1.3,2.3],title:'Read the ramen-week card',
   text:'Ramen week: any two YUNAGI cups for ¥280. Thuan has written underneath, in smaller letters, that the kettle by the till is for customers.'},
- {id:'new-crisps',template:'chips',levels:[.35,.82],x:-1.55,z:1.54,yaw:0,columns:5,rows:2,spacing:.18,depth:.12,
+ {id:'new-crisps',template:'chips',levels:[.35,.82],x:-1.55,z:1.54,yaw:0,columns:3,rows:1,spacing:.25,depth:.12,
   look:[-1.55,1.3,2.0],title:'Read the new-release card',
   text:'New: KOGANE lightly salted. Jaga-bō on the bag, Jaga-bō on the card, Jaga-bō by the window. The rep is very proud of him.'},
 ].map(dressed);

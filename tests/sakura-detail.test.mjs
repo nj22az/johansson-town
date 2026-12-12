@@ -126,7 +126,7 @@ test('actual full-width food and flavour displays stand on real boards, share st
   for(const root of [room.getObjectByName('Sakura shōten interior'),display.refrigerator.group])root.traverse(o=>{if(o.isMesh&&!o.material.transparent)fixtures.push(o);});
   const blocked=(x,z,r=.35)=>suppliedRoomBoundsBlocked(SAKURA_LAYOUT,x,z,r)||SAKURA_LAYOUT.colliders.some(c=>circleHitsRect(x,z,r,c));
   const nav=createNavigation(blocked,{step:.2,radius:.35,heightAt:()=>0,bounds:SAKURA_LAYOUT.bounds});
-  const from={x:SAKURA_LAYOUT.entrance[0],z:SAKURA_LAYOUT.entrance[2]},targets=new Map(),down=new T.Vector3(0,-1,0),matrix=new T.Matrix4(),paired=new T.Matrix4(),drawn=[],batches=[],glassMaterials=new Set();let extras=0;
+  const from={x:SAKURA_LAYOUT.entrance[0],z:SAKURA_LAYOUT.entrance[2]},targets=new Map(),down=new T.Vector3(0,-1,0),matrix=new T.Matrix4(),paired=new T.Matrix4(),drawn=[],batches=[],glassMaterials=new Set();
   for(const spec of SHOP_STOCK){
    const goods=room.getObjectByName('Sakura '+spec.id+' goods'),packaging=room.getObjectByName('Sakura '+spec.id+' packaging'),wrapper=room.getObjectByName('Sakura '+spec.id+' clear wrapper'),template=sakuraProductTemplate(spec.id);
    assert.ok(goods&&packaging,spec.id+' is missing its actual display');
@@ -136,10 +136,9 @@ test('actual full-width food and flavour displays stand on real boards, share st
    assert.ok(goods.instanceColor&&goods.instanceColor.count===goods.count,spec.id+' lost its flavour body tint');
    assert.equal(!!wrapper,!!template.glass,spec.id+' lost its clear food wrapping');
    if(wrapper){glassMaterials.add(wrapper.material);assert.equal(wrapper.material.depthWrite,false);assert.equal(wrapper.material.transparent,true);}
-   assert.ok(goods.count>=spec.capacity);extras+=goods.count-spec.capacity;
-   const matrices=[];
+   assert.equal(goods.count,spec.capacity);
    for(let slot=0;slot<goods.count;slot++){
-    goods.getMatrixAt(slot,matrix);matrices.push(matrix.clone());assert.ok(Math.abs(matrix.determinant())>.9,spec.id+':'+slot+' is absent on a full shelf');
+    goods.getMatrixAt(slot,matrix);assert.ok(Math.abs(matrix.determinant())>.9,spec.id+':'+slot+' is absent on a full shelf');
     for(const m of pair){assert.equal(m.count,goods.count);m.getMatrixAt(slot,paired);assert.deepEqual(paired.elements,matrix.elements,spec.id+':'+slot+' wrapper/art drifted from the food');}
     const bounds=template.bounds.clone().applyMatrix4(matrix),centre=bounds.getCenter(new T.Vector3());drawn.push({id:spec.id+':'+slot,bounds});
     for(const [x,z] of [[centre.x,centre.z],[bounds.min.x+.003,bounds.min.z+.003],[bounds.max.x-.003,bounds.max.z-.003],[bounds.min.x+.003,bounds.max.z-.003],[bounds.max.x-.003,bounds.min.z+.003]]){
@@ -148,32 +147,29 @@ test('actual full-width food and flavour displays stand on real boards, share st
     }
     const u=packaging.geometry.attributes.uv,du=shift.getX(slot),dv=shift.getY(slot);
     for(let i=0;i<u.count;i++)assert.ok(u.getX(i)+du>0&&u.getX(i)+du<1&&u.getY(i)+dv>0&&u.getY(i)+dv<1,spec.id+':'+slot+' flavour print leaves the atlas');
-    if(slot<spec.capacity){
-     const key=spec.id+':'+slot,position=display.unitPositions.get(key),approach=display.unitApproaches.get(key),placed=new T.Vector3().setFromMatrixPosition(matrix);
-     assert.ok(position&&approach,key+' loses its actual stock reach target');
-     assert.ok(Math.hypot(position[0]-placed.x,position[2]-placed.z)<1e-6,key+' reach target differs from its drawn slot');
-     targets.set(approach[0]+','+approach[2],{id:key,approach:{x:approach[0],z:approach[2]}});
-    }
+    const key=spec.id+':'+slot,position=display.unitPositions.get(key),approach=display.unitApproaches.get(key),placed=new T.Vector3().setFromMatrixPosition(matrix);
+    assert.ok(position&&approach,key+' loses its actual stock reach target');
+    assert.ok(Math.hypot(position[0]-placed.x,position[2]-placed.z)<1e-6,key+' reach target differs from its drawn slot');
+    targets.set(approach[0]+','+approach[2],{id:key,approach:{x:approach[0],z:approach[2]}});
    }
-   batches.push({spec,pair,matrices});
+   batches.push({spec,pair});
   }
-  assert.ok(extras>0,'the upstream full-width decorative flavour facings were lost');assert.equal(glassMaterials.size,1,'food wrappers should share one material');
+  assert.equal(glassMaterials.size,1,'food wrappers should share one material');
   assert.equal(display.unitPositions.size,SHOP_STOCK.reduce((n,s)=>n+s.capacity,0),'decorative flavours must not become sellable stock');
   const overlaps=[];
   for(let i=0;i<drawn.length;i++)for(let j=i+1;j<drawn.length;j++){
    const a=drawn[i].bounds,b=drawn[j].bounds;
    if(['x','y','z'].every(axis=>Math.min(a.max[axis],b.max[axis])-Math.max(a.min[axis],b.min[axis])>.003))overlaps.push(drawn[i].id+' / '+drawn[j].id);
   }
-  assert.deepEqual(overlaps,[],'full-width decorative goods overlap sellable packs');
+  assert.deepEqual(overlaps,[],'stocked goods overlap');
   for(const {id,approach} of targets.values()){
    assert.ok(!blocked(approach.x,approach.z,.35),id+' moves its customer into a fixture');
    const path=nav.path(from,approach),end=path.at(-1);assert.ok(end&&Math.hypot(end[0]-approach.x,end[1]-approach.z)<.25,id+' loses its actual shelf approach');
   }
   for(const s of Object.values(stock))s.shelf=0;display.updateStock(stock);
-  for(const {spec,pair,matrices} of batches)for(const m of pair)for(let slot=0;slot<m.count;slot++){
+  for(const {spec,pair} of batches)for(const m of pair)for(let slot=0;slot<m.count;slot++){
    m.getMatrixAt(slot,matrix);
-   if(slot<spec.capacity)assert.ok(Math.abs(matrix.determinant())<1e-9,spec.id+':'+slot+' leaves a sold-out food/label/wrapper visible');
-   else assert.deepEqual(matrix.elements,matrices[slot].elements,spec.id+':'+slot+' decorative flavour disappeared with stock');
+   assert.ok(Math.abs(matrix.determinant())<1e-9,spec.id+':'+slot+' leaves a sold-out food/label/wrapper visible');
   }
  }finally{display?.dispose();globalThis.fetch=oldFetch;}
 });

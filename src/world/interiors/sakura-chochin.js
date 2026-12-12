@@ -67,16 +67,17 @@ function pleatedShade(index){
  return g;
 }
 
-export function hangChochin(room,mat,pos){
+export function hangChochin(room,mat,pos,collect=()=>{}){
  const map=washi();
  const paper=new THREE.MeshStandardMaterial({map,roughness:1});
  const lacquer=0x291e23,gilt=0xe6a24b;
  for(const [slot,index] of [3,1,0,1,2].entries()){
   const {h}=styles[index],u=(slot-2)*.46,y=[1.605,1.66,1.68,1.62,1.605][slot];
+  const pieces=[];
   const turned=(name,geometry,colour,at=y)=>{
    const m=new THREE.Mesh(geometry,typeof colour==='number'?mat(colour):colour);
    m.name=name;m.position.set(...pos(1.58,at,u));room.add(m);
-   return m;
+   pieces.push(m);return m;
   };
   const shade=turned('Festival lantern',pleatedShade(index),map?paper:(index===1?0xffefce:0xcd4432));
   // The door is 1.58 m from the rail. Turn the outer prints toward
@@ -97,6 +98,12 @@ export function hangChochin(room,mat,pos){
   }
   const base=y+h+.023;
   turned('Lantern handle',new THREE.TorusGeometry(.098,.004,5,16,Math.PI).rotateY(Math.PI/2),lacquer,base);
+  if(slot===3){
+   const uv=shade.geometry.attributes.uv;
+   for(let j=0;j<uv.count;j++)uv.setX(j,1.5-uv.getX(j));
+   shade.geometry.scale(.94,1,.94);
+  }
+  collect(['Quiet shisa','Hibiscus · west','Festival','Hibiscus · east','Roaring shisa'][slot]+' lantern','Pleated paper · lacquer and brass',pieces.slice());
   const length=2.206-base-.098;
   turned('Lantern cord',new THREE.CylinderGeometry(.005,.005,length,6),0x71412c,2.206-length/2);
  }

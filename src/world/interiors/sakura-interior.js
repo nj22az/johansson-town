@@ -1,3 +1,4 @@
+import {heldModel,counterPrints} from './sakura-pickup.js';
 import {readyIllustrations} from './sakura-illustrations.js';
 import {sakuraCarton} from './sakura-carton.js';
 import {preloadTradePosters,mountTradePosters} from './sakura-trade-posters.js';
@@ -55,18 +56,40 @@ function dressBackbar(room,anchor,action,materials){
   for(const y of C.boards)box(w-back,.022,inner,cx-back/2,y-.011,cz,wood);
   for(const z of [C.z0+.011,C.z1-.011])box(w,top,.022,cx,top/2,z,wood);
   box(back,top,inner,C.x1-back/2,top/2,cz,0x6f553b);box(.02,.08,inner,C.x0+.02,.04,cz,0x5c4631);}
+ const selection=[],print=counterPrints();
+ const counter=(pieces,title,note)=>{
+  const index=selection.length;
+  for(const piece of pieces)piece.userData.pickStock=()=>action('inspect-stock','Till counter',{index,selection});
+  selection.push({title,note,model(){
+   const held=heldModel(pieces);
+   if(pieces.length===1)held.rotation.x=1.27;
+   return held;
+  }});
+ };
+ const card=(mesh,title,legend)=>{
+  print(mesh,title,legend);counter([mesh],title,legend);
+ };
  for(const prop of SAKURA_BACKBAR){
   const {id,x,y,z}=prop;
-  if(id==='ferry-tickets'){for(let i=0;i<6;i++)box(.10,.003,.055,x,y+i*.004,z-i*.008,0xc45c48);}
-  else if(id==='phone-cards'){for(let i=0;i<5;i++)box(.08,.003,.045,x,y+i*.0035,z,0x2f6f9a);}
-  else if(id==='stamps'){for(let i=0;i<4;i++)box(.028,.002,.032,x,y,z+i*.038,i%2?0xd4a0b0:0xe8c96a);}
-  else if(id==='gum'){box(.05,.04,.03,x,y,z,0x7aab6e);box(.05,.04,.03,x,y,z-.08,0xe8d48a);}
-  else if(id==='matches'){box(.045,.014,.022,x,y,z,0x6b4030);box(.018,.048,.014,x,y+.01,z-.07,0xb8bec2);}
+  if(id==='ferry-tickets'){
+   for(let i=0;i<6;i++)card(box(.10,.003,.055,x,y+i*.004,z-i*.008,0xc45c48),'Minato Ferry','11 rides   •   No. '+(171+i));
+  }else if(id==='phone-cards'){
+   for(let i=0;i<5;i++)card(box(.08,.003,.045,x,y+i*.0035,z,0x2f6f9a),'Telephone','105 units   •   No. '+(540+i));
+  }else if(id==='stamps'){
+   for(let i=0;i<4;i++)card(box(.028,.002,.032,x,y,z+i*.038,i%2?0xd4a0b0:0xe8c96a),'日本郵便',i%2?'¥50':'¥80');
+  }else if(id==='gum'){
+   card(box(.05,.04,.03,x,y,z,0x7aab6e),'Mint gum','Sakura   •   ¥100');
+   card(box(.05,.04,.03,x,y,z-.08,0xe8d48a),'Lemon gum','Sakura   •   ¥100');
+  }else if(id==='matches'){
+   card(box(.045,.014,.022,x,y,z,0x6b4030),'Minato','Matches   •   ¥20');
+   card(box(.018,.048,.014,x,y+.01,z-.07,0xb8bec2),'Minato','Lighter   •   ¥100');
+  }
   else if(id==='osusume'){box(.15,.11,.006,x,y,z,0xf3e7cf);box(.12,.004,.004,x,y+.02,z+.004,0xc45c48);}
   else if(id==='postcard-stand'){
    const tpl=shopProductTemplate('postcard'),group=new THREE.Group();group.position.set(x,y,z);group.rotation.y=-Math.PI/2;group.rotation.x=-.35;
    group.name='Sakura postcard stand';group.userData.sharedAsset=true;room.add(group);
    group.add(new THREE.Mesh(tpl.body,materials[0]),new THREE.Mesh(tpl.art,materials[1]));
+   counter(group.children,prop.note,'Sakura Shōten');
    box(.12,.02,.06,x,y-.04,z,0x5a5044);
   }
   else if(id==='radio'){
@@ -77,6 +100,7 @@ function dressBackbar(room,anchor,action,materials){
    const tpl=shopProductTemplate('battery'),group=new THREE.Group();group.position.set(x,y,z);group.rotation.y=-Math.PI/2;
    group.name='Sakura backbar batteries';group.userData.sharedAsset=true;room.add(group);
    group.add(new THREE.Mesh(tpl.body,materials[0]),new THREE.Mesh(tpl.art,materials[1]));
+   counter(group.children,prop.note,'Sakura Shōten');
   }
  }
  const look=SAKURA_BACKBAR.find(p=>p.id==='osusume');
@@ -88,70 +112,97 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
  const advertising=createStoreAdvertising({room,reg,action,posterSpecs:[]});
  const anchor=(pos,label,fn)=>{const o=new THREE.Object3D();o.position.set(...pos);room.add(o);reg(o,label,fn,true);return o;};
  for(const spec of SHOP_STOCK){const shelf=SAKURA_SHELVES[spec.id];if(!shelf)continue;
-  const template=sakuraProductTemplate(spec.id),perLevel=spec.capacity/shelf.levels.length,columns=shelf.columns||6,rows=perLevel/columns;
+  const template=sakuraProductTemplate(spec.id),perLevel=spec.capacity/shelf.levels.length,columns=shelf.columns||6,shelfRows=perLevel/columns;
   // Faced by the pack's own size: never closer than its width across or its depth back.
-  const size=template.bounds.getSize(new THREE.Vector3()),gap={spacing:Math.max(shelf.spacing,size.x+.012),depth:Math.max(shelf.depth,size.z+.01)};
-  // A konbini board is full from upright to upright. Where the shelf says how wide it is,
-  // the packs stand shoulder to shoulder and the rest of the board is filled with the
-  // line's other flavours: on display, never counted as stock, never sold out.
-  const tight=size.x+.015,across=shelf.width?Math.max(columns,Math.floor(shelf.width/tight)):columns;
-  if(across>columns)gap.spacing=tight;
-  const first=Math.floor((across-columns)/2),extra=(across-columns)*rows*shelf.levels.length;
-  const art=flavouredArt(template.art,spec.capacity+extra);
-  const pair=[template.body,art].map((geometry,i)=>{const mesh=new THREE.InstancedMesh(geometry,i?shelfArtMaterial():materials[0],spec.capacity+extra);mesh.name='Sakura '+spec.id+(i?' packaging':' goods');room.add(mesh);return mesh;});
+  const size=template.bounds.getSize(new THREE.Vector3()),shelfGap={spacing:Math.max(shelf.spacing,size.x+.012),depth:Math.max(shelf.depth,size.z+.01)};
+  // The number drawn is the number for sale. Leave room at the ends
+  // for fingers instead of filling the gaps with unsellable copies.
+  if(shelf.width)shelfGap.spacing=Math.max(size.x+.012,Math.min(shelfGap.spacing,(shelf.width-size.x-.018)/Math.max(1,columns-1)));
+  const feature=SAKURA_DRESSING.find(piece=>piece.template===spec.id);
+  const flavours=[];
+  const art=flavouredArt(template.art,spec.capacity);
+  const pair=[template.body,art].map((geometry,i)=>{const mesh=new THREE.InstancedMesh(geometry,i?shelfArtMaterial():materials[0],spec.capacity);mesh.name='Sakura '+spec.id+(i?' packaging':' goods');room.add(mesh);return mesh;});
   if(template.glass){
-   const mesh=new THREE.InstancedMesh(template.glass,sakuraFoodGlass,spec.capacity+extra);mesh.name='Sakura '+spec.id+' clear wrapper';mesh.userData.preserveMaterial=true;mesh.renderOrder=2;room.add(mesh);pair.push(mesh);
+   const mesh=new THREE.InstancedMesh(template.glass,sakuraFoodGlass,spec.capacity);mesh.name='Sakura '+spec.id+' clear wrapper';mesh.userData.preserveMaterial=true;mesh.renderOrder=2;room.add(mesh);pair.push(mesh);
   }
   const matrices=[];
-  const place=(slot,level,column,row)=>{
-   const along=(column-(across-1)/2)*gap.spacing,depth=(row-(rows-1)/2)*gap.depth;
-   const x=shelf.x+Math.cos(shelf.yaw)*along+Math.sin(shelf.yaw)*depth,z=shelf.z-Math.sin(shelf.yaw)*along+Math.cos(shelf.yaw)*depth;
-   const y=shelf.levels[level]+.002-template.bounds.min.y;
-   // Slightly turned packs after hand facing. Keep the corners inside
-   // half the free space on both axes, including the rear row.
-   const slack=Math.max(0,Math.min(gap.spacing-size.x,gap.depth-size.z));
-   const turn=Math.min(.09,.65*slack/Math.max(size.x,size.z)) * Math.sin(slot*37+column*17+level);
-   dummy.position.set(x,y,z);dummy.rotation.set(0,shelf.yaw+turn,0);dummy.updateMatrix();pair.forEach(m=>m.setMatrixAt(slot,dummy.matrix));
-   const k=flavourForColumn(spec.id,column,across);setFlavour(art,slot,spec.id,k);pair[0].setColorAt(slot,flavourTint(spec.id,k));
+  const place=(slot,level,column,row,board)=>{
+   const offer=board!==shelf,columns=board.columns||6;
+   const gap=offer?{spacing:board.spacing,depth:size.z+.024}:shelfGap;
+   const rows=offer?1:shelfRows;
+   // Stable hand placement bounded by the space around each package.
+   const phase=slot*2.39996+spec.id.charCodeAt(0)*.7+level;
+   const side=Math.max(0,gap.spacing-size.x),back=Math.max(0,gap.depth-size.z);
+   const slack=Math.min(side,back);
+   const turn=Math.min(.16,.48*slack/Math.max(size.x,size.z))*Math.sin(phase);
+   const along=(column-(columns-1)/2)*gap.spacing+Math.min(side*.16,.004)*Math.sin(phase*3);
+   const depth=(row-(rows-1)/2)*gap.depth-(spec.id==='tissues'?.009:0)+Math.min(back*.17,.006)*Math.cos(phase*2);
+   const x=board.x+Math.cos(board.yaw)*along+Math.sin(board.yaw)*depth,z=board.z-Math.sin(board.yaw)*along+Math.cos(board.yaw)*depth;
+   const y=board.levels[level]+.002-template.bounds.min.y;
+   dummy.position.set(x,y,z);dummy.rotation.set(0,board.yaw+turn,0);dummy.updateMatrix();pair.forEach(m=>m.setMatrixAt(slot,dummy.matrix));
+   const k=flavourForColumn(spec.id,column,columns);flavours.push(k);setFlavour(art,slot,spec.id,k);
+   pair[0].setColorAt(slot,flavourTint(spec.id,k).clone().multiplyScalar(.96+.04*Math.cos(phase)));
    return {x,y,z,along};
   };
+  // Restock the front row across all levels before filling behind it.
   for(let slot=0;slot<spec.capacity;slot++){
-   const local=slot%perLevel,{x,y,z,along}=place(slot,Math.floor(slot/perLevel),first+local%columns,Math.floor(local/columns));
+   // Move the last few packs to the promotion board. They retain their
+   // slot, flavour, sellout behaviour and customer reach target.
+   const onOffer=feature&&slot>=spec.capacity-feature.columns*feature.levels.length;
+   const board=onOffer?feature:shelf,level=slot%board.levels.length,lane=Math.floor(slot/board.levels.length);
+   const {x,y,z,along}=place(slot,level,lane%(board.columns||6),onOffer?0:shelfRows-1-Math.floor(lane/columns),board);
    matrices.push(dummy.matrix.clone());
-   unitPositions.set(spec.id+':'+slot,[x,y+Math.min(.15,template.bounds.max.y*.6),z]);unitApproaches.set(spec.id+':'+slot,[shelf.stand[0]+Math.cos(shelf.yaw)*along,0,shelf.stand[2]-Math.sin(shelf.yaw)*along]);
+   const stand=onOffer?[board.x+.78*Math.sin(board.yaw),0,board.z+.78*Math.cos(board.yaw)]:board.stand;
+   unitPositions.set(spec.id+':'+slot,[x,y+Math.min(.15,template.bounds.max.y*.6),z]);
+   unitApproaches.set(spec.id+':'+slot,[stand[0]+Math.cos(board.yaw)*along,0,stand[2]-Math.sin(board.yaw)*along]);
   }
-  let slot=spec.capacity;
-  for(let level=0;level<shelf.levels.length;level++)for(let column=0;column<across;column++){
-   if(column>=first&&column<first+columns)continue;
-   for(let row=0;row<rows;row++)place(slot++,level,column,row);
-  }
-  pair.forEach(m=>m.computeBoundingSphere());batches.push({spec,pair,matrices});
+  pair.forEach(m=>m.computeBoundingSphere());const batch={spec,pair,matrices,available:spec.capacity};batches.push(batch);
   const front=new THREE.Vector3(Math.sin(shelf.yaw),0,Math.cos(shelf.yaw));
   for(const level of shelf.levels)advertising.label(spec.id==='bun'?'buns':spec.id,[shelf.x+front.x*.12,level-.025,shelf.fridge!=null?COLD_LABEL_Z:shelf.z+front.z*.12],.23,.075,{price:spec.id!=='bun',yaw:shelf.yaw});
-  const o=anchor([shelf.x+front.x*.17,shelf.levels.at(-1)+.14,shelf.z+front.z*.17],'Examine '+(spec.brand||'SAKURA')+' · '+spec.name,()=>action('store-item',spec.name,{...spec,jp:spec.jp||"Meat bun",text:spec.text||'A wrapped steamed bun to take away.'}));o.userData.storeItem=spec.id;
+  const pickStock=(index=0)=>{
+   if(index>=batch.available&&batch.available>0)return;
+   if(shelf.fridge!=null)refrigerator.open(shelf.fridge);
+   const selection=flavours.slice(0,batch.available).map((flavour,i)=>({
+    flavour,tint:new THREE.Color().fromArray(pair[0].instanceColor.array,3*i),
+    lift(held){
+     for(const mesh of pair){
+      mesh.setMatrixAt(i,held||i>=batch.available?zero:matrices[i]);
+      mesh.instanceMatrix.needsUpdate=true;
+     }
+    }
+   }));
+   action('store-item',spec.name,{...spec,index,selection,jp:spec.jp||'Meat bun',text:spec.text||'A wrapped steamed bun to take away.'});
+  };
+  for(const mesh of pair)mesh.userData.pickStock=pickStock;
+  const o=anchor([shelf.x+front.x*.17,shelf.levels.at(-1)+.14,shelf.z+front.z*.17],'Examine '+(spec.brand||'SAKURA')+' · '+spec.name,()=>pickStock());o.userData.storeItem=spec.id;
  }
  buildShelfEdges(room);
  buildSakuraCorners(room,{anchor,action});
  buildSakuraSurfaces(room);
  // The cap tree by the east window: Johansson's trucker caps, World's catalogue's model (commerce/sakura-caps.js).
  const capStand=buildCapStand(room,{anchor,action});
- // Fittings the model came with that nothing stood on (SAKURA_DRESSING). Instanced the
- // same way as the goods, but never restocked: none of it is for sale.
+ // Only the unopened delivery cartons are props. Offers use real shelf stock.
  for(const piece of SAKURA_DRESSING){
-  const template=shopProductTemplate(piece.template),count=piece.levels.length*piece.columns*piece.rows;
-  const pair=[template.body,template.art].map((geometry,i)=>{const mesh=new THREE.InstancedMesh(geometry,materials[i],count);mesh.name='Sakura '+piece.id+(i?' print':' display');room.add(mesh);return mesh;});
-  let slot=0;
-  for(const level of piece.levels)for(let column=0;column<piece.columns;column++)for(let row=0;row<piece.rows;row++){
-   const along=(column-(piece.columns-1)/2)*piece.spacing,depth=(row-(piece.rows-1)/2)*piece.depth;
-   dummy.position.set(piece.x+Math.cos(piece.yaw)*along+Math.sin(piece.yaw)*depth,level+.002-template.bounds.min.y,piece.z-Math.sin(piece.yaw)*along+Math.cos(piece.yaw)*depth);
-   dummy.rotation.set(0,piece.yaw,0);dummy.updateMatrix();pair.forEach(m=>m.setMatrixAt(slot,dummy.matrix));slot++;
+  if(piece.id==='delivery'){
+   const template=shopProductTemplate(piece.template),count=piece.levels.length*piece.columns*piece.rows;
+   const pair=[template.body,template.art].map((geometry,i)=>{const mesh=new THREE.InstancedMesh(geometry,materials[i],count);mesh.name='Sakura '+piece.id+(i?' print':' display');room.add(mesh);return mesh;});
+   let slot=0;
+   for(const level of piece.levels)for(let column=0;column<piece.columns;column++)for(let row=0;row<piece.rows;row++){
+    const along=(column-(piece.columns-1)/2)*piece.spacing,depth=(row-(piece.rows-1)/2)*piece.depth;
+    dummy.position.set(piece.x+Math.cos(piece.yaw)*along+Math.sin(piece.yaw)*depth,level+.002-template.bounds.min.y,piece.z-Math.sin(piece.yaw)*along+Math.cos(piece.yaw)*depth);
+    dummy.rotation.set(0,piece.yaw+.025*Math.sin(slot*2.4),0);dummy.updateMatrix();pair.forEach(m=>m.setMatrixAt(slot,dummy.matrix));slot++;
+   }
+   pair.forEach(m=>m.computeBoundingSphere());
+   const selection=Array.from({length:count},(_,i)=>({
+    title:'Delivery carton '+(i+1),note:piece.text,model:()=>heldModel(pair)
+   }));
+   for(const mesh of pair)mesh.userData.pickStock=index=>action('inspect-stock','Delivery shelf',{selection,index});
   }
-  pair.forEach(m=>m.computeBoundingSphere());
   if(piece.look)anchor(piece.look,piece.title,()=>action('inspect',piece.title.replace(/^(Read|Look over) (the )?/,'Sakura · '),piece.text));
  }
  // The bun steamer's glass, and the copy machine (their frames are in sakura-shell.js).
  {const B=BUN_STEAMER,glass=new THREE.MeshStandardMaterial({color:0xf4fbfb,transparent:true,opacity:.22,roughness:.05,depthWrite:false});
-  const pane=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),glass);m.position.set(x,y,z);m.name='Sakura bun steamer glass';room.add(m);};
+  const pane=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),glass);m.position.set(x,y,z);m.name='Sakura bun steamer glass';m.userData.shelfGlass=true;room.add(m);};
   const y=B.top+.06+(B.h-.1)/2,h=B.h-.1;
   // The front and back panes stop at the steel side (x1 - 0.02), rather than running flush to its outer face.
   pane(.008,h,B.d,B.x-B.w/2,y,B.z);for(const s of [-1,1])pane(B.w-.02,h,.008,B.x-.01,y,B.z+s*B.d/2);
@@ -163,7 +214,7 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
  // The posters hang on the shop's own walls, not across its windows (sakura-dressing.js):
  // the glass is for seeing in, and for the paper decorations that change with the season.
  hangWallPosters(room,{anchor,action});
- buildMedicineShelf(room);
+ buildMedicineShelf(room,action);
  anchor([5.55,1.35,2.3],'Ask Thuan for something from the medicine shelf',()=>action('sakura-medicine'));
  const decorations=createWindowDecorations(room);
  // The ledger lives on Thuan's desk in the small office behind the till (sakura-small-office.js); the counter carries
@@ -209,6 +260,16 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
    }});
    room.add(interior);mounted=true;
   }return ok;},
-  updateStock(stock){const key=JSON.stringify(Object.values(stock).map(s=>s.shelf));if(last===key)return;last=key;for(const {spec,pair,matrices} of batches)for(const mesh of pair){for(let i=0;i<spec.capacity;i++)mesh.setMatrixAt(i,i<(stock[spec.id]?.shelf||0)?matrices[i]:zero);mesh.instanceMatrix.needsUpdate=true;}},
+  updateStock(stock){
+   const key=JSON.stringify(batches.map(({spec})=>stock[spec.id]?.shelf));if(last===key)return;last=key;
+   for(const batch of batches){
+    const {spec,pair,matrices}=batch;
+    batch.available=Math.min(spec.capacity,stock[spec.id]?.shelf||0);
+    for(const mesh of pair){
+     for(let i=0;i<spec.capacity;i++)mesh.setMatrixAt(i,i<batch.available?matrices[i]:zero);
+     mesh.instanceMatrix.needsUpdate=true;
+    }
+   }
+  },
  };
 }

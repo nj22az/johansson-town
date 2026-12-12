@@ -96,11 +96,20 @@ for(const [site,keys] of Object.entries({izakaya:['alcohol'],ramen:['alcohol','w
 {const {FRIDGE_LEVELS}=await import('../src/world/interiors/sakura-layout.js'),mirror=y=>FRIDGE_LEVELS[FRIDGE_LEVELS.length-1-FRIDGE_LEVELS.indexOf(y)];
  const fridge=Object.keys(legacy.SAKURA_SHELVES).filter(id=>legacy.SAKURA_SHELVES[id].fitting==='fridge');
  for(const id of fridge){const was=legacy.SAKURA_SHELVES[id],is=now.SAKURA_SHELVES[id];
-  assert.deepEqual(is.levels,was.levels.map(mirror).sort((a,b)=>a-b),id+' stands mirrored in its column');legacy.SAKURA_SHELVES[id]={...was,levels:is.levels};}
+  assert.deepEqual(is.levels,was.levels.map(mirror).sort((a,b)=>a-b),id+' stands mirrored in its column');const x=.395+(was.fridge-1.5)*.76;
+  legacy.SAKURA_SHELVES[id]={...was,x,stand:[+x.toFixed(3),0,-2.66],width:.69,spacing:.112,levels:is.levels};}
  const order=Object.keys(now.SAKURA_SHELVES).filter(id=>fridge.includes(id));let i=0;
  legacy.SAKURA_SHELVES=Object.fromEntries(Object.entries(legacy.SAKURA_SHELVES).map(([id,s])=>fridge.includes(id)?[order[i],legacy.SAKURA_SHELVES[order[i++]]]:[id,s]));}
 for(const name of Object.keys(legacy.linesFor))if(!live(name))delete legacy.linesFor[name];
 for(const [name,want] of Object.entries(now.linesFor)){assert.ok(castMember(name),name+' buys at Sakura but is not in the cast');for(const line of legacy.linesFor[name]||[])assert.ok(want.includes(line),name+' keeps the '+line);legacy.linesFor[name]=want;}
+// End caps now borrow three packs per board from the actual shelf stock.
+for(const piece of legacy.SAKURA_DRESSING){
+ if(piece.id==='delivery')continue;
+ piece.columns=3;piece.rows=1;piece.spacing=.25;
+ if(piece.id==='promotion'){
+  piece.spacing=.24;piece.levels=[.202,.805];piece.text=piece.text.replace('stacked at','at');
+ }
+}
 // 30 October 2026 (the owner, AGENTS.md "Kissa Higa in the shut Higa Liquor"): Christina's morning coffee shop is a new
 // Sakura account: bread and milk on its shelf lines, the beans, eggs and butter with Sakura Trading's order
 // (commerce/kissa-higa.js). No other account changes for it.

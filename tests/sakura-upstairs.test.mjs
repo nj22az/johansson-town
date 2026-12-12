@@ -169,7 +169,7 @@ test('the dressing: every piece has its owner and its reason; the departures boa
  for(const n of ['Departures whiteboard','Route map poster','Desk mat','Hanko tray','Pen can','Binoculars barrel','Shisa','Archive box','Mosquito-coil pig','Binder spine label','Typhoon safety poster','Electric thermo pot','Thermo pot gauge','Sanpin-cha tin','Dish drainer','Cup noodles','Tenugui','Garbage schedule','Bamboo mat','Yunomi','Open manga','Chinsuko tin','Television','Rabbit-ear aerial','Sakura Trading carton','Skirting','Office light switch','Door mat'])assert.ok(names.has(n),'built: '+n);
  assert.ok(prompts.some(p=>p.label==='Read the departures board')&&prompts.some(p=>p.label==='Watch the television'));
  const printed=[];room.traverse(o=>{if(o.isMesh&&o.material.map&&o.name==='Sakura upstairs fittings')printed.push(o);});
- assert.ok(printed.length<=2,'the printed sheet and the room’s other texture merge, not a mesh per print');
+ assert.ok(printed.length<=3,'floor, lanterns and flower stock each share a single sheet');
 });
 
 test('staff glazing looks onto actual stock behind each locked door',()=>{

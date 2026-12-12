@@ -1,9 +1,11 @@
+import {sakuraProductTemplate} from './sakura-food-products.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {assetURL} from '../../assets.js';
 import {shopProductTemplate} from '../../commerce/shop-product.js';
 import {drawBack} from '../../commerce/packaging-art.js';
 import {drawFreshLabel} from '../../commerce/fresh-labels.js';
-import {getLabelMaterial,packagingSlot,ATLAS_COLS,ATLAS_ROWS,ATLAS_SPAN} from './store-advertising.js';
+import {FLAVOURS} from "../../commerce/flavours.js";
+import {getLabelMaterial,flavourShift,packagingSlot,ATLAS_COLS,ATLAS_ROWS,ATLAS_SPAN} from './store-advertising.js';
 import {STORE_BRANDS} from '../../commerce/brands.js';
 import {stockSpec} from '../../commerce/shop-stock.js';
 import {PRODUCTS,PRODUCT_BY_ID,PRINTS} from '../../commerce/products-data.js';
@@ -50,7 +52,18 @@ const CSS=`
 #itemViewer .iv-view-tools button{min-height:44px;background:#fff}
 #itemViewer .iv-paper{position:absolute;inset:0;z-index:2;background:#f5f4ee;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box;touch-action:pan-y}
 #itemViewer .iv-paper .pv-stage{height:clamp(180px,calc(100dvh - 230px),820px)}
-#itemViewer .iv-paper[hidden]{display:none}
+#itemViewer [hidden]{display:none!important}
+#itemViewer .iv-pick{background:#fff;color:#24504b;font:inherit;font-size:15px;max-width:100%;width:100%;min-height:42px;border:1px solid #bdd0ca;border-radius:8px;padding:4px 8px;margin-bottom:6px}
+#itemViewer canvas{position:relative;flex:1;min-height:0;height:0;margin-top:110px}
+#itemViewer .iv-card{max-height:46%;overflow:auto;touch-action:pan-y}
+@media (orientation:landscape) and (max-height:650px){
+ #itemViewer{flex-direction:row}
+ #itemViewer .iv-card{width:42%;max-height:calc(100% - 78px);margin:60px 10px 8px 0;padding:10px}
+ #itemViewer .iv-hint{display:none}
+ #itemViewer .iv-view-tools{left:0;top:8px;width:54%;padding:0}
+ #itemViewer canvas{height:calc(100% - 76px);margin-top:60px;width:0;min-width:0}
+ #itemViewer button{font-size:13px;padding:0 7px;min-height:44px}
+}
 `;
 
 
@@ -79,8 +92,10 @@ function sourceImage(path){
  */
 export function buildPack(target,options={}){
  const draft=target&&typeof target==='object'?target:null,id=draft?draft.id:target,product=draft||PRODUCT_BY_ID[id]||null;
- const {renderer=null,labelCanvas=null}=options?.isWebGLRenderer?{renderer:options}:options||{};
- const t=shopProductTemplate(draft||id,{sides:64}),slot=draft?draft.cells.brand:packagingSlot(id),col=slot%ATLAS_COLS,row=Math.floor(slot/ATLAS_COLS);
+ const {renderer=null,labelCanvas=null,flavour=0,tint=0xffffff}=options?.isWebGLRenderer?{renderer:options}:options||{};
+ const shelf=options.lift?sakuraProductTemplate(id):null;
+ const t=shelf?.art.userData.labelSurfaces?.length?shelf:shopProductTemplate(draft||id,{sides:64});
+ const slot=draft?draft.cells.brand:packagingSlot(id),col=slot%ATLAS_COLS,row=Math.floor(slot/ATLAS_COLS);
  const printed=product?.label,painted=printed?.source==='painted'?printed:null,designed=printed?.source==='designed'?printed:null;
  const art=t.art.clone(),uv=art.attributes.uv;
  for(let i=0;i<uv.count;i++){
@@ -92,19 +107,25 @@ export function buildPack(target,options={}){
  // At once: the shelf's own copy, scaled up; then the original painting when it has loaded.
  const atlas=getLabelMaterial().map.image,TW=atlas.width/ATLAS_SPAN,TH=atlas.height/ATLAS_ROWS;
  if(labelCanvas)ctx.drawImage(labelCanvas,0,0,label.width,label.height);
+ else if(flavour){
+  const [du,dv]=flavourShift(id,flavour);
+  ctx.drawImage(atlas,(col+du*ATLAS_SPAN)*TW,(row-dv*ATLAS_ROWS)*TH,TW,TH,0,0,label.width,label.height);
+ }
  else if(!drawFreshLabel(ctx,id,label.width,label.height))ctx.drawImage(atlas,col*TW,row*TH,TW,TH,0,0,label.width,label.height);
  const map=new THREE.CanvasTexture(label);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=renderer?.capabilities?.getMaxAnisotropy?.()||4;
  // The original painting, cut from its sheet at full size (a painted label says which sheet and which cell).
  let labelReady=Promise.resolve();
- if(painted&&!labelCanvas)labelReady=sourceImage('konbini/'+SOURCES[painted.sheet]).then(image=>{
+ if(painted&&!labelCanvas&&!flavour)labelReady=sourceImage('konbini/'+SOURCES[painted.sheet]).then(image=>{
   if(!image)return;const cw=image.width/ATLAS_COLS,ch=image.height/4;
   ctx.drawImage(image,painted.cell%ATLAS_COLS*cw,Math.floor(painted.cell/ATLAS_COLS)*ch,cw,ch,0,0,label.width,label.height);map.needsUpdate=true;
  });
  // A label designed in Studio: the picture it was baked as, at full size.
- if(designed&&!labelCanvas)labelReady=sourceImage(designed.image).then(image=>{if(!image)return;ctx.drawImage(image,0,0,label.width,label.height);map.needsUpdate=true;});
+ if(designed&&!labelCanvas&&!flavour)labelReady=sourceImage(designed.image).then(image=>{if(!image)return;ctx.drawImage(image,0,0,label.width,label.height);map.needsUpdate=true;});
  const body=t.body.clone(),group=new THREE.Group(),inner=new THREE.Group();
- inner.add(new THREE.Mesh(body,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55})));
+ inner.add(new THREE.Mesh(body,new THREE.MeshStandardMaterial({color:tint,vertexColors:true,roughness:.55})));
  inner.add(new THREE.Mesh(art,new THREE.MeshStandardMaterial({map,roughness:.42,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.35})));
+ const film=t.glass?.clone();
+ if(film)inner.add(new THREE.Mesh(film,new THREE.MeshStandardMaterial({color:0xf1f7ef,transparent:true,opacity:.09,roughness:.12,depthWrite:false,side:THREE.DoubleSide})));
  const box=t.bounds,centre=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
  // Turned over: the 一括表示 panel every pack carries, ingredients, contents, maker and
  // barcode, printed from the item's own data (packaging-art.js drawBack).
@@ -113,10 +134,10 @@ export function buildPack(target,options={}){
  const backMap=new THREE.CanvasTexture(drawBack(draft||id,768,Math.round(THREE.MathUtils.clamp(768*faceH/Math.max(faceW,.01),512,1536))));backMap.colorSpace=THREE.SRGBColorSpace;backMap.anisotropy=map.anisotropy;
  const backMaterial=new THREE.MeshStandardMaterial({map:backMap,roughness:.5,emissive:0xffffff,emissiveMap:backMap,emissiveIntensity:.3});
  let panel=null;
- if(round){
+ if(round&&t!==shelf){
   const r=Math.max(Math.abs(a.min.x),Math.abs(a.max.x))+.0006,hgt=(a.max.y-a.min.y)*.96,arc=Math.PI*.38;
   panel=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hgt,24,1,true,Math.PI-arc/2,arc),backMaterial);panel.position.y=(a.min.y+a.max.y)/2;
- }else if(a.min.z<-.002&&!(draft?TOP_SHAPES.has(draft.pack.shape):TOP_PRINTED.has(id))){
+ }else if(t!==shelf&&a.min.z<-.002&&!(draft?TOP_SHAPES.has(draft.pack.shape):TOP_PRINTED.has(id))){
   const pw=faceW+.001,ph=faceH+.001;
   panel=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),backMaterial);panel.rotation.y=Math.PI;panel.position.set((a.min.x+a.max.x)/2,(a.min.y+a.max.y)/2,a.min.z-.0008);
  }
@@ -126,7 +147,7 @@ export function buildPack(target,options={}){
  if(draft?TOP_SHAPES.has(draft.pack.shape):TOP_PRINTED.has(id))group.rotation.x=Math.PI*.38;
  group.userData.radius=size.length()/2;
  group.userData.frontLabel=label;group.userData.frontLabelReady=labelReady;group.userData.backLabel=backMap.image;
- group.userData.dispose=()=>{body.dispose();art.dispose();map.dispose();backMap.dispose();panel?.geometry.dispose();backMaterial.dispose();inner.traverse(o=>{if(o.isMesh)o.material.dispose();});};
+ group.userData.dispose=()=>{body.dispose();art.dispose();film?.dispose();map.dispose();backMap.dispose();panel?.geometry.dispose();backMaterial.dispose();inner.traverse(o=>{if(o.isMesh)o.material.dispose();});};
  return group;
 }
 export function createItemViewer({onClose=()=>{}}={}){
@@ -135,7 +156,7 @@ export function createItemViewer({onClose=()=>{}}={}){
  root.innerHTML=`<canvas aria-hidden="true"></canvas><div class="iv-hint">Drag to turn it · pinch to look closer</div>
  <div class="iv-view-tools"><button class="iv-zoom-out" aria-label="Zoom out">−</button><button class="iv-zoom-in" aria-label="Zoom in">+</button><button class="iv-reset">Fit item</button><button class="iv-read">Read label</button></div>
  <button class="iv-close" aria-label="Put it back">×</button>
- <div class="iv-card"><div class="iv-brand"></div><div class="iv-row"><div class="iv-name"></div><div class="iv-price"></div></div><p class="iv-line"></p>
+ <div class="iv-card"><select class="iv-pick" aria-label="Pick another item"></select><div class="iv-brand"></div><div class="iv-row"><div class="iv-name"></div><div class="iv-price"></div></div><p class="iv-line"></p>
  <div class="iv-actions"><button class="iv-turn">Turn over</button><button class="iv-back">Put back</button><button class="iv-talk">Ask Thuan</button><button class="iv-buy">Into basket</button></div></div>`;
  document.body.append(root);
  const canvas=root.querySelector('canvas'),$=s=>root.querySelector(s);
@@ -149,7 +170,7 @@ export function createItemViewer({onClose=()=>{}}={}){
  let held=null,item=null,raf=0,yaw=0,pitch=0,targetYaw=0,targetPitch=0,zoom=1,targetZoom=1,last=0,idle=0,paperView=null,previousFocus=null;
  const paper=document.createElement('div');paper.className='iv-paper';paper.hidden=true;root.append(paper);
  const pointers=new Map();let drag=null,pinch=null;
- function resize(){const w=root.clientWidth||innerWidth,h=root.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  function frame(time){
   raf=requestAnimationFrame(frame);const dt=Math.min(.05,(time-last)/1000||0);last=time;idle+=dt;
   if(paperView)return;
@@ -157,30 +178,42 @@ export function createItemViewer({onClose=()=>{}}={}){
   yaw+=(targetYaw-yaw)*Math.min(1,dt*10);pitch+=(targetPitch-pitch)*Math.min(1,dt*10);zoom+=(targetZoom-zoom)*Math.min(1,dt*8);
   pivot.rotation.set(pitch,yaw,0);
   // Framed so the pack fills about two thirds of the height above the card.
-  const r=held?.userData.radius||.15,fit=r/Math.tan(camera.fov*Math.PI/360)*1.35/zoom;
-  camera.position.set(0,-r*.18,fit);camera.lookAt(0,-r*.18,0);
+  const r=held?.userData.radius||.15,fit=r/Math.tan(camera.fov*Math.PI/360)*1.14/Math.min(1,camera.aspect)/zoom;
+  camera.position.set(0,0,fit);camera.lookAt(0,0,0);
   renderer.render(scene,camera);
  }
- function open(data){
-  close(true);previousFocus=document.activeElement;item=data;const id=data.productId||data.id;
+ const picker=$('.iv-pick');
+ picker.onchange=()=>open({...item,index:picker.selectedIndex},true);
+ function open(data,browsing=false){
+  close(true);if(!browsing)previousFocus=document.activeElement;
+  item=data;const id=data.productId||data.id,index=data.index??0,list=data.selection||[],choice=list[index]||{};
+  const flavourName=entry=>FLAVOURS[id]?.[entry.flavour-1]?.[0];
+  if(!browsing){
+   picker.hidden=list.length<2;
+   picker.replaceChildren(...list.map((entry,i)=>new Option((i+1)+' / '+list.length+' · '+(entry.title||flavourName(entry)||'Original'),i)));
+  }
+  picker.selectedIndex=index;
   const spec=stockSpec(id)||{},brand=STORE_BRANDS[id==='bun'?'buns':id]||{};
-  held=buildPack(id,renderer);pivot.add(held);
+  held=choice.model?choice.model():buildPack(id,{renderer,...choice});
+  $('.iv-buy').hidden=$('.iv-read').hidden=!!choice.model;
+  choice.lift?.(true);pivot.add(held);
   yaw=targetYaw=-.35;pitch=targetPitch=.12;zoom=targetZoom=1;idle=0;
   const same=(a,b)=>String(a||'').replace(/\s/g,'').toLowerCase()===String(b||'').replace(/\s/g,'').toLowerCase();
-  $('.iv-brand').textContent=[brand.name,same(brand.jp,brand.name)?'':brand.jp,brand.line].filter(Boolean).join(' · ');
-  $('.iv-name').textContent=spec.name||data.title||id;
+  $('.iv-brand').textContent=choice.model?'Sakura · '+data.section:[brand.name,same(brand.jp,brand.name)?'':brand.jp,brand.line].filter(Boolean).join(' · ');
+  $('.iv-name').textContent=choice.title||[spec.name||data.title||id,flavourName(choice)].filter(Boolean).join(' · ');
   $('.iv-price').textContent=spec.cost!=null?'¥'+spec.cost:'';
   // The stock text opens with the brand, which the card already shows above it.
   const about=(spec.text&&!spec.text.includes(spec.name)?spec.text:'').replace(/^[A-Z0-9 ]+ · \S+\s*/,'');
-  $('.iv-line').textContent=[data.liftLine?'Thuan: “'+data.liftLine+'”':'',about].filter(Boolean).join(' ');
+  $('.iv-line').textContent=choice.note||[data.liftLine?'Thuan: “'+data.liftLine+'”':'',about].filter(Boolean).join(' ');
   $('.iv-buy').textContent=spec.cost!=null?'Into basket · ¥'+spec.cost:'Into basket';
-  $('.iv-talk').hidden=!(data.canTalk?.()??true);
+  $('.iv-talk').hidden=!!choice.model||!(data.canTalk?.()??true);
   root.hidden=false;resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
   $('.iv-read').disabled=false;$('.iv-read').textContent='Read label';
-  $('.iv-back').focus({preventScroll:true});
+  (browsing?picker:$('.iv-back')).focus({preventScroll:true});
  }
  function close(silent=false){
   if(!held)return;closePaper(false);pointers.clear();drag=pinch=null;cancelAnimationFrame(raf);pivot.remove(held);held.userData.dispose();held=null;root.hidden=true;
+  item.selection?.[item.index??0]?.lift?.(false);
   const was=item;item=null;if(!silent)onClose(was);
   if(!silent)previousFocus?.focus?.({preventScroll:true});
  }
@@ -210,8 +243,9 @@ export function createItemViewer({onClose=()=>{}}={}){
  canvas.addEventListener('wheel',e=>{e.preventDefault();idle=0;targetZoom=THREE.MathUtils.clamp(targetZoom*Math.exp(-e.deltaY*.0015),.7,3);},{passive:false});
  root.addEventListener('keydown',e=>{
   if(paperView){if(e.key==='Escape'){e.preventDefault();closePaper();}else if(e.key==='Tab'){const items=[paper.querySelector('.pv-stage'),...paper.querySelectorAll('button')].filter(b=>b&&!b.hidden&&!b.disabled),i=items.indexOf(document.activeElement);e.preventDefault();items[(i+(e.shiftKey?-1:1)+items.length)%items.length]?.focus();}e.stopPropagation();return;}
-  if(e.key==='Tab'){const buttons=[...root.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled&&!paper.contains(b)),i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length]?.focus();}
+  if(e.key==='Tab'){const buttons=[...root.querySelectorAll('button,select')].filter(b=>!b.hidden&&!b.disabled&&!paper.contains(b)),i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length]?.focus();}
   else if(e.key==='Escape'||e.key==='q'||e.key==='Q'){e.preventDefault();close();}
+  else if(e.target===picker){e.stopPropagation();return;}
   else if(e.key==='ArrowLeft'){targetYaw-=.3;idle=0;}else if(e.key==='ArrowRight'){targetYaw+=.3;idle=0;}
   else if(e.key==='ArrowUp'){targetPitch-=.2;idle=0;}else if(e.key==='ArrowDown'){targetPitch+=.2;idle=0;}
   e.stopPropagation();

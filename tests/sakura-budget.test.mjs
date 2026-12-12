@@ -28,18 +28,18 @@ test('the shop interior keeps within its draw and triangle budget',async()=>{
  assert.ok(triangles<=MOST_TRIANGLES,`${Math.round(triangles)} triangles, budget ${MOST_TRIANGLES}`);
 });
 
-test('every board shows its line in more than one flavour, and the extra facings are never stock',async()=>{
+test('flavours share actual stock and disappear on sellout',async()=>{
  installDOM();
  const room=new THREE.Group(),display=buildSakuraInterior({room,reg(){},action(){},exit(){}});
  const chips=room.getObjectByName('Sakura chips packaging');
  const shifts=new Set();for(let i=0;i<chips.count;i++)shifts.add(chips.geometry.attributes.atlasShift.getX(i).toFixed(4));
  assert.ok(shifts.size>=3,'Crisps stand in several flavours');
- // Selling out a line empties only its stock slots; the display facings stay.
+ assert.equal(chips.count,24);
  const stock=Object.fromEntries([...room.children].filter(o=>o.isInstancedMesh&&/ goods$/.test(o.name)).map(o=>[o.name.replace(/^Sakura | goods$/g,''),{shelf:0}]));
  display.updateStock(stock);
  const goods=room.getObjectByName('Sakura chips goods'),m=new THREE.Matrix4(),p=new THREE.Vector3();
  let shown=0;for(let i=0;i<goods.count;i++){goods.getMatrixAt(i,m);p.setFromMatrixScale(m);if(p.x>0)shown++;}
- assert.ok(shown>0&&shown===goods.count-24,'Only the 24 stocked crisps go when they sell out');
+ assert.equal(shown,0);
 });
 
 test('the delivery door has a clear trolley route and incoming cartons rest on timber',async()=>{
@@ -61,6 +61,7 @@ test('cold case tickets stay on the shelves and sliding doors clear one another'
  const room=new THREE.Group(),shop=buildSakuraInterior({room,reg(){},action(){},exit(){}});
  await shop.ready();
  const fridge=shop.refrigerator;
+ assert.equal(fridge.doors.length,2);fridge.open(3);assert.ok(fridge.doors[1].timer>0);
  const tickets=shop.advertising.labels.filter(l=>l.price&&SAKURA_SHELVES[l.id]?.fridge!=null);
  const shelves=Object.values(SAKURA_SHELVES).filter(s=>s.fridge!=null);
  assert.equal(tickets.length,shelves.reduce((n,s)=>n+s.levels.length,0));

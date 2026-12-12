@@ -101,7 +101,7 @@ const JP='"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';
  * door's (the only door out of the office besides the stair: it opens from inside only). `merge` false keeps every piece
  * a mesh of its own, for the flashing-surface scan.
  */
-export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstairs=()=>{},evacuate=null,merge=true}){
+export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstairs=()=>{},evacuate=null,merge=true,onInspectStock=null}){
  const U=SAKURA_UPSTAIRS,O=SAKURA_OFFICE,hw=O.width/2,back=U.shell.minZ,front=U.shell.maxZ,H=U.shell.ceiling,T=.1,mats=new Map();
  const mat=(c,extra)=>{const key=c+JSON.stringify(extra||{});if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial({color:c,roughness:.83,...extra}));return mats.get(key);};
  const box=(size,pos,c,name,solid=false)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...size),typeof c==='number'?mat(c):c);m.position.set(...pos);m.name=name||'';room.add(m);if(solid)collider(pos[0],pos[2],size[0],size[2],pos[1]+size[1]/2);return m;};
@@ -166,10 +166,11 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  wallX(A.door.at,A.minZ+T/2,front,[{...A.door,head:2.1},{from:K.minZ,to:K.maxZ,head:K.head}],PLASTER,'Store wall');
  wallX(B.door.at,back,front,[{...B.door,head:2.1},D.office,D.restRoom],PLASTER,'Office wall');
  wallZ(A.minZ,-hw,A.door.at+T/2,PLASTER,'Store wall');wallZ(R.minZ,R.minX,R.maxX,PLASTER,'Rest room wall');wallZ(OF.minZ,OF.minX,hw,PLASTER,'Office back wall');
- for(const store of U.stores)fitStaffStore(store,{room,box,cyl,mat,collider,sign});
- const hangStored=canPaint()?storeCutouts(room,A.door):null;
+ const selection=[];
+ for(const store of U.stores)fitStaffStore(store,{room,box,cyl,mat,collider,sign,selection});
+ const hangStored=canPaint()?storeCutouts(room,A.door,selection):null;
  let storageDay=null;
- anchor([A.door.at+.3,1.1,(A.door.from+A.door.to)/2],'Look in the decorations store',()=>action('read','Sakura decorations store',
+ anchor([A.door.at+.3,1.1,(A.door.from+A.door.to)/2],'Look in the decorations store',()=>onInspectStock?onInspectStock({selection,section:'Decorations store'}):action('read','Sakura decorations store',
   'Thuan keeps the paper cutouts between the festival lanterns, above the ribbon and vases. The shisa with the bell goes in the window for Christmas. The morning after, she swaps it for a daruma and paper rice cakes. Sakura has supplied the town’s flowers and decorations since Mrs Kinjō retired.'));
 
  anchor([B.door.at-.3,1.1,(B.door.from+B.door.to)/2],'Look in the archive',()=>action('read','Sakura archive','Seven years of account books and supplier slips, which the shop must keep, and paper supplies by the case: till rolls, carrier bags, price labels.'));

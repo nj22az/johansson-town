@@ -1,3 +1,4 @@
+import {heldModel} from './sakura-pickup.js';
 import {illustrate} from './sakura-illustrations.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
@@ -33,21 +34,21 @@ export const MEDICINE_SHELF=Object.freeze({front:6.50,back:6.70,levels:Object.fr
  * the same kind of thing cost over a Japanese counter in 1997, tax included.
  */
 export const MEDICINES=Object.freeze([
- {id:'kaze',jp:"Minato cold medicine",sub:"Comprehensive cold medicine Granules",en:'Minato cold granules',price:1380,size:[.09,.13,.045],bg:'#f7f4ec',band:'#c8312c',ink:'#1d2a55',side:'#f2eee2'},
- {id:'itami',jp:"Itaminon",sub:"Antipyretic analgesic 20Lock",en:'Itaminon pain tablets',price:880,size:[.08,.11,.035],bg:'#f6d24a',band:'#2d5aa6',ink:'#1b1b1b',side:'#f0c83a'},
- {id:'ichou',jp:"Shiokaze gastrointestinal medicine",sub:"Eating too much/leaning back",en:'Shiokaze stomach medicine',price:1100,size:[.1,.12,.045],bg:'#3f8a5e',band:'#f4efe0',ink:'#ffffff',side:'#377a53'},
+ {id:'kaze',jp:"Minato cold medicine",sub:"Granules",en:'Minato cold granules',price:1380,size:[.09,.13,.045],bg:'#f7f4ec',band:'#c8312c',ink:'#1d2a55',side:'#f2eee2'},
+ {id:'itami',jp:"Itaminon",sub:"20 tablets",en:'Itaminon pain tablets',price:880,size:[.08,.11,.035],bg:'#f6d24a',band:'#2d5aa6',ink:'#1b1b1b',side:'#f0c83a'},
+ {id:'ichou',jp:"Shiokaze gastrointestinal medicine",sub:"Stomach care",en:'Shiokaze stomach medicine',price:1100,size:[.1,.12,.045],bg:'#3f8a5e',band:'#f4efe0',ink:'#ffffff',side:'#377a53'},
  {id:'megusuri',jp:"Eye Cool",sub:"Eye drops 15ml",en:'Eye Cool eye drops',price:480,size:[.05,.09,.03],bg:'#8ed0ea',band:'#1e6ea8',ink:'#0f3355',side:'#7fc4df'},
  {id:'nodo',jp:"Island lemon throat candy",sub:"Throat candy",en:'Island-lemon throat sweets',price:150,size:[.1,.13,.03],bg:'#f39a2e',band:'#fff3c2',ink:'#6b2a0c',side:'#e98c22'},
  {id:'bansoko',jp:"Kizuban",sub:"First aid bandage 30pieces",en:'Kizuban plasters',price:350,size:[.09,.07,.035],bg:'#f2a6b4',band:'#ffffff',ink:'#7a1f33',side:'#eb97a7'},
  {id:'shippu',jp:"Hiyatsu poultice",sub:"Stiff shoulders/back pain",en:'Hiyatto cooling compresses',price:980,size:[.12,.16,.03],bg:'#ffffff',band:'#2f6fb6',ink:'#123b75',side:'#e8eef6'},
- {id:'katori',jp:"Mosquito coil",sub:"Swirl 10Volume",en:'Mosquito coils',price:320,size:[.15,.15,.1],bg:'#2e7a3c',band:'#d7342a',ink:'#fff7d6',side:'#276a33'},
- {id:'mushi',jp:"Insect spray",sub:"Beware of jellyfish",en:'Insect repellent',price:640,size:[.07,.16,.05],bg:'#a8d94a',band:'#1f5a2c',ink:'#16361b',side:'#99c93e'},
+ {id:'katori',jp:"Mosquito coil",sub:"10 coils",en:'Mosquito coils',price:320,size:[.15,.15,.1],bg:'#2e7a3c',band:'#d7342a',ink:'#fff7d6',side:'#276a33'},
+ {id:'mushi',jp:"Insect spray",sub:"Insect repellent",en:'Insect repellent',price:640,size:[.07,.16,.05],bg:'#a8d94a',band:'#1f5a2c',ink:'#16361b',side:'#99c93e'},
  {id:'ugai',jp:"Mouthwash",sub:"Throat sterilization",en:'Throat gargle',price:720,size:[.07,.15,.05],bg:'#8a4a1c',band:'#f5e2b4',ink:'#fff4dc',side:'#7a4018'},
- {id:'vitamin',jp:"VitaminC 1000",sub:"60grain",en:'Vitamin C tablets',price:900,size:[.08,.12,.05],bg:'#ffb21f',band:'#e2442b',ink:'#ffffff',side:'#f5a414'},
+ {id:'vitamin',jp:"VitaminC 1000",sub:"60 tablets",en:'Vitamin C tablets',price:900,size:[.08,.12,.05],bg:'#ffb21f',band:'#e2442b',ink:'#ffffff',side:'#f5a414'},
  {id:'taionkei',jp:"Thermometer",sub:"Electronic thermometer",en:'Digital thermometer',price:1800,size:[.05,.17,.03],bg:'#ffffff',band:'#1c3a78',ink:'#1c3a78',side:'#eef1f6'},
- {id:'houtai',jp:"Bandage",sub:"Stretching 5cm",en:'Bandage roll',price:280,size:[.07,.07,.07],bg:'#e9eef0',band:'#3c8a9c',ink:'#1d4550',side:'#dde4e6'},
- {id:'menbou',jp:"Cotton swab",sub:"200items",en:'Cotton buds',price:180,size:[.09,.1,.09],bg:'#bfe6f5',band:'#ffffff',ink:'#1e5b76',side:'#aedcef'},
- {id:'drink10',jp:"HarborD",sub:"10Book pack",en:'Harbour-D stamina drink, 10 pack',price:1500,size:[.14,.13,.1],bg:'#6a2f14',band:'#f2c230',ink:'#fff3c8',side:'#5c2911'},
+ {id:'houtai',jp:"Bandage",sub:"5 cm elastic",en:'Bandage roll',price:280,size:[.07,.07,.07],bg:'#e9eef0',band:'#3c8a9c',ink:'#1d4550',side:'#dde4e6'},
+ {id:'menbou',jp:"Cotton swab",sub:"200 buds",en:'Cotton buds',price:180,size:[.09,.1,.09],bg:'#bfe6f5',band:'#ffffff',ink:'#1e5b76',side:'#aedcef'},
+ {id:'drink10',jp:"HarborD",sub:"10 bottles",en:'Harbour-D stamina drink, 10 pack',price:1500,size:[.14,.13,.1],bg:'#6a2f14',band:'#f2c230',ink:'#fff3c8',side:'#5c2911'},
 ]);
 const byId=new Map(MEDICINES.map(m=>[m.id,m]));
 /** The single bottle, sold one at a time from the row on the drinks board. */
@@ -55,10 +56,10 @@ export const STAMINA_DRINK=Object.freeze({id:'drink',jp:"HarborD",en:'Harbour-D 
 
 /** Board by board, bottom to top: which boxes, and how many facings of each. */
 const PLANOGRAM=[
- [['megusuri',4],['bansoko',3],['houtai',3],['nodo',4],['menbou',2],['mushi',3],['megusuri',3]],
- [['kaze',5],['itami',5],['ichou',4],['ugai',3],['nodo',3]],
- [['bottles',30],['vitamin',5],['drink10',4]],
- [['katori',5],['shippu',6],['taionkei',4],['katori',2],['houtai',2]],
+ [['megusuri',3],['bansoko',2],['houtai',3],['nodo',2],['menbou',2],['mushi',3]],
+ [['kaze',4],['itami',3],['ichou',3],['ugai',2],['nodo',2]],
+ [['bottles',7],['vitamin',4],['drink10',3]],
+ [['katori',3],['shippu',4],['taionkei',3],['houtai',2]],
 ];
 
 const CELL=256,ATLAS_COLS=4;
@@ -73,12 +74,12 @@ function medicineAtlas(){
    // A diagonal band, the device every box on a Japanese medicine shelf seems to share.
    ctx.fillStyle=m.band;ctx.beginPath();ctx.moveTo(0,H*.62);ctx.lineTo(W,H*.42);ctx.lineTo(W,H*.56);ctx.lineTo(0,H*.76);ctx.fill();
    ctx.fillStyle=m.ink;ctx.textAlign='center';ctx.textBaseline='middle';
-   const tall=m.size[1]/m.size[0]>1.6;
-   if(tall){const chars=[...m.jp].slice(0,7),s=Math.min(52,H*.62/chars.length);ctx.font=`bold ${s}px ${GOTHIC}`;chars.forEach((c,k)=>ctx.fillText(c,W/2,H*.08+s*(k+.6)));}
-   else{let s=64;ctx.font=`bold ${s}px ${GOTHIC}`;while(ctx.measureText(m.jp).width>W*.9&&s>20){s-=2;ctx.font=`bold ${s}px ${GOTHIC}`;}ctx.fillText(m.jp,W/2,H*.28);}
-   ctx.font=`bold 22px ${GOTHIC}`;ctx.fillStyle=m.ink;ctx.fillText(m.sub,W/2,H*.88,W*.9);
-   // The regulatory mark: 第2類医薬品 did not exist until 2009; in 1997 the box said 医薬品.
-   ctx.strokeStyle=m.ink;ctx.lineWidth=3;ctx.strokeRect(W*.06,H*.05,64,26);ctx.font=`bold 16px ${GOTHIC}`;ctx.fillText("Pharmaceuticals",W*.06+32,H*.05+14);
+   ctx.font='bold 21px '+GOTHIC;ctx.fillText('さくら  •  '+String(i+1).padStart(2,'0'),W/2,H*.11,W*.8);
+   ctx.font='bold 48px '+GOTHIC;ctx.fillText(m.jp,W/2,H*.33,W*.9);
+   ctx.font='bold 23px '+GOTHIC;ctx.fillText(m.sub,W/2,H*.89,W*.9);
+   ctx.fillStyle=m.bg;ctx.beginPath();ctx.arc(W*.7,H*.53,26,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle=m.ink;ctx.lineWidth=3;ctx.stroke();
+   ctx.fillStyle=m.ink;ctx.font='bold 24px '+GOTHIC;ctx.fillText('✿',W*.7,H*.53);
    ctx.fillStyle=m.side;ctx.fillRect(0,H,W,24);
    ctx.restore();
   });
@@ -99,21 +100,24 @@ function boxWithArt(m,index,rows){
  return g;
 }
 
-export function buildMedicineShelf(room){
+export function buildMedicineShelf(room,action){
+ const layout=[];
  const S=MEDICINE_SHELF,rows=Math.ceil(MEDICINES.length/ATLAS_COLS);
  const atlas=medicineAtlas(),pieces=[],bottles=[];
  PLANOGRAM.forEach((board,level)=>{
   const y=S.levels[level]+.002;
   const width=board.reduce((sum,[id,n])=>sum+(id==='bottles'?.042:(byId.get(id).size[0]+.006))*n,0);
-  let z=S.minZ+Math.max(0,(S.maxZ-S.minZ-width)/2);
+
+  const gap=(Math.min(2.12,S.maxZ-S.minZ)-width)/(board.length-1);
+  let z=S.minZ+(S.maxZ-S.minZ-2.12)/2;
   for(const [id,n] of board)for(let k=0;k<n;k++){
-   if(id==='bottles'){bottles.push([S.front+.03,y,z+.021]);z+=.042;continue;}
+   if(!k&&id!==board[0][0])z+=gap;
+   if(id==='bottles'){bottles.push([S.front+.036+.009*Math.sin(k*4),y,z+.021]);z+=.042;continue;}
    const m=byId.get(id),[w,h,d]=m.size,g=boxWithArt(m,MEDICINES.indexOf(m),rows);
-   // Stacked two deep where the board is deep enough, the front one a hair proud.
-   for(const [depth,lean] of [[0,0],[d+.004,.0]]){
-    if(S.front+depth+d>S.back+.01)continue;
-    const piece=g.clone();piece.translate(S.front+depth+d/2,y+h/2,z+w/2);pieces.push(piece);
-   }
+   const phase=layout.length*2.4;
+   const piece=g.clone().rotateY(.038*Math.sin(phase));
+   piece.translate(S.front+.018+.014*Math.cos(phase)+d/2,y+h/2,z+w/2);
+   pieces.push(piece);layout.push(m);
    g.dispose();z+=w+.006;
   }
  });
@@ -137,6 +141,19 @@ export function buildMedicineShelf(room){
  const licence=canvasTexture(300,190,(ctx,w,h)=>{ctx.fillStyle='#7a5a32';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fbf7ea';ctx.fillRect(12,12,w-24,h-24);ctx.fillStyle='#222';ctx.textAlign='center';ctx.font=`bold 22px ${SERIF}`;ctx.fillText("Pharmaceutical sales business license",w/2,48);ctx.font=`15px ${SERIF}`;ctx.fillText("Special sales business",w/2,78);ctx.fillText("Sakura Shop　Thuan",w/2,104);ctx.fillText("Governor of Okinawa Prefecture",w/2,130);ctx.fillText("1 April 1997",w/2,156);ctx.fillStyle='#c0322c';ctx.beginPath();ctx.arc(w-54,146,16,0,Math.PI*2);ctx.fill();});
  const frame=new THREE.Mesh(new THREE.PlaneGeometry(.34,.215),new THREE.MeshStandardMaterial({map:licence,roughness:.5}));
  frame.position.set(S.back-.005,2.3,3.05);frame.rotation.y=-Math.PI/2;frame.name='Medicine licence';frame.userData.sharedAsset=true;room.add(frame);
+ if(action){
+  const selection=layout.map((m,i)=>({title:m.en,note:'¥'+m.price+' · Ask at the till',
+   model:()=>heldModel([new THREE.Mesh(pieces[i],boxes.material)],Math.PI/2)}));
+  bottles.forEach((_,i)=>selection.push({title:STAMINA_DRINK.en,note:'¥'+STAMINA_DRINK.price+' · Ask at the till',
+   model:()=>heldModel([glass,neck,cap,label].map(mesh=>{
+    const copy=new THREE.Mesh(mesh.geometry,mesh.material);
+    mesh.getMatrixAt(i,copy.matrix);copy.matrix.decompose(copy.position,copy.quaternion,copy.scale);return copy;
+   }))}));
+  const pick=index=>action('inspect-stock','Daily care',{index,selection});
+  const faces=pieces[0].index.count/3;
+  boxes.userData.pickStock=(_,face)=>pick(Math.floor(face/faces));
+  for(const mesh of [glass,neck,cap,label])mesh.userData.pickStock=i=>pick(layout.length+i);
+ }
  return {boxes,bottles:glass,sign,licence:frame};
 }
 
@@ -249,7 +266,34 @@ const SHAPES={
  ume:(c,s)=>{flower(c,s,5,'#ffffff','#f3c0cd','#e3405e',true);},
  momo:(c,s)=>{flower(c,s,5,'#ff9fb8','#f07a98','#ffe37a');},
  kagami:(c,s)=>{c.fillStyle='#f7f3ea';blob(c,s*.5,s*.66,s*.36,s*.16);blob(c,s*.5,s*.5,s*.28,s*.13);c.fillStyle='#f39a2e';c.beginPath();c.arc(s*.5,s*.33,s*.12,0,Math.PI*2);c.fill();c.fillStyle='#3e8a3a';c.beginPath();c.ellipse(s*.56,s*.23,s*.07,s*.03,-.6,0,Math.PI*2);c.fill();c.fillStyle='#c8312c';c.fillRect(s*.2,s*.78,s*.6,s*.08);},
- daruma:(c,s)=>{c.fillStyle='#d7342a';blob(c,s*.5,s*.55,s*.32,s*.36);c.fillStyle='#f7ead4';blob(c,s*.5,s*.46,s*.18,s*.14);c.fillStyle='#1b1b1b';for(const x of [.43,.57]){c.beginPath();c.arc(s*x,s*.45,s*.035,0,Math.PI*2);c.fill();}c.fillStyle='#f2c230';c.fillRect(s*.36,s*.72,s*.28,s*.05);},
+ daruma:(c,s)=>{
+  c.save();c.scale(s/200,s/200);c.lineCap='round';
+  const ink='#412226',gold='#ffd454';
+  const oval=(x,y,w,h,fill,edge=ink)=>{
+   c.fillStyle=fill;blob(c,x,y,w,h);
+   if(edge){c.strokeStyle=edge;c.lineWidth=4;c.stroke();}
+  };
+  const arc=(x,y,r,a,b,color=ink,width=4)=>{
+   c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.arc(x,y,r,a,b);c.stroke();
+  };
+  oval(100,103,78,87,'#e53526');
+  oval(100,81,62,47,'#fff0c8');
+  for(const side of [-1,1]){
+   c.save();c.translate(100,0);c.scale(side,1);
+   arc(31,80,28,4.12,5.25,ink,8);
+   arc(38,77,24,4.95,5.45,ink,5);
+   oval(27,79,16,16,'#fffaf1');oval(24,80,9,10,ink,null);
+   oval(21,76,3,3,'white',null);
+   oval(44,100,9,5,'#ff9681',null);
+   arc(14,101,12,.48,2.4,ink,5);
+   for(let j=0;j<3;j++)arc(17,105,38+j*9,.58,.98,gold,5);
+   c.restore();
+  }
+  oval(100,96,7,5,'#ed5c39',null);arc(100,106,11,.83,2.31);
+  oval(100,153,23,23,gold);c.fillStyle=ink;c.font='bold 34px '+GOTHIC;
+  c.textAlign='center';c.textBaseline='middle';c.fillText('福',100,155);
+  c.restore();
+ },
  oni:(c,s)=>{c.fillStyle='#e0453a';blob(c,s*.5,s*.55,s*.3,s*.3);c.fillStyle='#f2c230';for(const x of [.37,.63]){c.beginPath();c.moveTo(s*x-s*.05,s*.32);c.lineTo(s*x,s*.14);c.lineTo(s*x+s*.05,s*.32);c.fill();}c.fillStyle='#fff';for(const x of [.42,.58]){c.beginPath();c.arc(s*x,s*.5,s*.06,0,Math.PI*2);c.fill();}c.fillStyle='#1b1b1b';for(const x of [.42,.58]){c.beginPath();c.arc(s*x,s*.51,s*.03,0,Math.PI*2);c.fill();}c.fillStyle='#fff';c.beginPath();c.arc(s*.5,s*.66,s*.1,0,Math.PI);c.fill();},
  hina:(c,s)=>{for(const [x,col] of [[.32,'#3a3f8a'],[.68,'#c8312c']]){c.fillStyle=col;c.beginPath();c.moveTo(s*x,s*.36);c.lineTo(s*x-s*.17,s*.86);c.lineTo(s*x+s*.17,s*.86);c.fill();c.fillStyle='#fbf1e2';c.beginPath();c.arc(s*x,s*.3,s*.1,0,Math.PI*2);c.fill();c.fillStyle='#1b1b1b';c.beginPath();c.arc(s*x,s*.25,s*.1,Math.PI,0);c.fill();}},
  chick:(c,s)=>{c.fillStyle='#ffd83a';blob(c,s*.5,s*.56,s*.28,s*.26);blob(c,s*.5,s*.3,s*.16,s*.15);c.fillStyle='#f39a2e';c.beginPath();c.moveTo(s*.5,s*.3);c.lineTo(s*.56,s*.34);c.lineTo(s*.5,s*.37);c.fill();c.fillStyle='#1b1b1b';for(const x of [.44,.56]){c.beginPath();c.arc(s*x,s*.27,s*.02,0,Math.PI*2);c.fill();}},
@@ -302,7 +346,7 @@ export function paperCutout(id){
 
 // Off-season paper sets hang on the same rail as the festival lanterns.
 // As Christmas moves downstairs Thuan takes out the New Year set to air.
-export function storeCutouts(room,door){
+export function storeCutouts(room,door,selection=[]){
  const group=new THREE.Group();group.name='Sakura seasonal storage';room.add(group);
  const x=door.at-1.58,z=(door.from+door.to)/2;
  const string=new THREE.MeshStandardMaterial({color:0xb2824a});
@@ -311,6 +355,8 @@ export function storeCutouts(room,door){
   cord.position.set(x,2.153,z+(i-1.5)*.46);group.add(cord);
   const piece=new THREE.Mesh(new THREE.PlaneGeometry(.19,.19),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,alphaTest:.45}));
   piece.rotation.y=Math.PI/2;piece.position.set(x,2.04,cord.position.z);group.add(piece);
+  selection.push({get title(){return piece.name.replace('Stored ','').replaceAll('-',' ')+' · '+(i+1);},
+   note:'Window decoration · paper cutout',model:()=>heldModel([piece],-Math.PI/2)});
   return piece;
  });
  return date=>{
@@ -321,6 +367,8 @@ export function storeCutouts(room,door){
   const shapes=preparing?['ume','kagami','daruma','ume']:CHRISTMAS;
   cuts.forEach((piece,i)=>{
    piece.name='Stored '+shapes[i];
+   piece.material.color.set(preparing&&i===3?0xffbac6:0xffffff);
+   piece.rotation.z=(i-1.5)*.11;
    piece.material.map?.dispose();
    piece.material.map=paperCutout(shapes[i]);piece.material.needsUpdate=true;
   });

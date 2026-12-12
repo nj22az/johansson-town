@@ -1,3 +1,4 @@
+import {heldModel} from './sakura-pickup.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {placeAsset,catalogCard} from '../../catalog/catalog.js';
 import {JOHANSSON_TRUCKER} from '../../commerce/sakura-caps.js';
@@ -70,7 +71,7 @@ export function buildCapStand(room,{anchor,action}={}){
  // the cap, and so the arm reaches it through the snapback's opening, above the strap, as a real cap tree's does.
  const centre=A['head-centre'],radii=[A['head-left'][0]-centre[0],A['head-top'][1]-centre[1],A['head-front'][2]-centre[2]].map(r=>r*.97);
  const form=capForm(),rimBack=FORM_RIM.mid-FORM_RIM.tilt;
- const caps=[],ready=[];
+ const caps=[],ready=[],selection=[];
  for(const {form:tier,caps:colours} of C.stock){
   const y0=S.forms[tier],cy=y0+centre[1];
   const dome=add(form,plastic,0,cy,S.reach,'Cap form');dome.scale.set(...radii);
@@ -78,10 +79,23 @@ export function buildCapStand(room,{anchor,action}={}){
   const arm=add(new THREE.CylinderGeometry(.009,.009,back+.03,10),chrome,0,armY,(back+.03)/2,'Cap tree arm');arm.rotation.x=Math.PI/2;
   colours.forEach((way,i)=>{
    const {hatColour,accent}=C.colourways.find(w=>w.name===way);
+   const index=selection.length;
+   selection.push({title:'Johansson · '+way,note:'JH-712 · Naha · ¥'+C.price,model(){
+    const pieces=[];
+    cap.object.updateWorldMatrix(true,true);
+    const inverse=cap.object.matrixWorld.clone().invert();
+    cap.object.traverse(o=>{
+     if(!o.isMesh)return;
+     const m=new THREE.Mesh(o.geometry,o.material);
+     new THREE.Matrix4().multiplyMatrices(inverse,o.matrixWorld).decompose(m.position,m.quaternion,m.scale);
+     pieces.push(m);
+    });
+    return heldModel(pieces);
+   }});
    const cap=placeAsset(C.displayAsset,{parent:group,x:0,y:y0+i*S.nest.up,z:S.reach+i*S.nest.out,yaw:0,
     // Each copy has its own materials: they take this cap's colourway as a head's hatColour and accent do (the model's
     // `wear.tint`: the front and bill the hat colour, the mesh, undervisor, piping, rope and J the accent).
-    onModel:copy=>copy.traverse(o=>{if(!o.isMesh)return;const n=o.material?.name;if(n==='front')o.material.color.set(hatColour);else if(n==='mesh'||n==='accent')o.material.color.set(accent);})});
+    onModel:copy=>copy.traverse(o=>{if(!o.isMesh)return;o.userData.pickStock=()=>action?.('inspect-stock','Johansson caps',{selection,index});const n=o.material?.name;if(n==='front')o.material.color.set(hatColour);else if(n==='mesh'||n==='accent')o.material.color.set(accent);})});
    cap.object.name=`Johansson trucker cap on the stand (${tier} ${i+1}, ${way})`;caps.push(cap);ready.push(cap.ready);
   });
  }

@@ -1,9 +1,11 @@
+import {heldModel} from './sakura-pickup.js';
+import {flowerStock} from './sakura-flower-stock.js';
 import {hangChochin} from './sakura-chochin.js';
 import * as THREE from '../../../vendor/three.module.js';
 
 // Behind the two glazed staff doors. Work in metres from the threshold,
 // with positive depth into the store and the shelves facing the hall.
-export function fitStaffStore(s,{room,box,cyl,mat,collider,sign}){
+export function fitStaffStore(s,{room,box,cyl,mat,collider,sign,selection}){
  const {at,from,to}=s.door,z=(from+to)/2,dir=Math.sign(at),width=to-from-.02;
  const pos=(d,y,u)=>[at+dir*d,y,z+u];
  const part=(d,y,u,w,h,l,c,n)=>box([w,h,l],pos(d,y,u),c,n);
@@ -56,23 +58,12 @@ export function fitStaffStore(s,{room,box,cyl,mat,collider,sign}){
   }
  }else{
   rack(2.86,0);
-  for(let row=0;row<4;row++)for(let i=0;i<6;i++){
-   const u=(i-2.5)*.28,y=.169+row*.44;
-   if(row<2){
-    const c=[0xc3443b,0x447e76,0xe2a035][(row+i)%3];
-    for(let n=0;n<3;n++){
-     round(2.79,y+.05+n*.105,u,.109,.09,c,'Ribbon spool');
-     round(2.79,y+.098+n*.105,u,.12,.006,cream,'Spool flange');
-    }
-   }else{
-    round(2.81,y+.055,u,.095,.11,0x306769,'Vase foot');
-    round(2.81,y+.169,u,.121,.19,0x437e80,'Vase body');
-    round(2.81,y+.31,u,.076,.092,0x306769,'Vase neck');
-    round(2.81,y+.364,u,.087,.016,cream,'Vase lip');
-   }
-  }
+  // Keep the constituent shapes before the room batches them by material.
+  // The viewer owns its copies, but the texture sheets belong to the store.
+  const collect=(title,note,pieces)=>selection.push({title,note,model:()=>heldModel(pieces,-Math.PI/2)});
   part(1.58,2.23,0,.046,.048,2.6,wood,'Lantern rail');
   for(const u of [-1.22,1.22])round(1.58,2.527,u,.013,.546,steel,'Rail hanger');
-  hangChochin(room,mat,pos);
+  hangChochin(room,mat,pos,collect);
+  flowerStock(room,pos,collect);
  }
 }
