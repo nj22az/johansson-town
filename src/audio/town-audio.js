@@ -4,6 +4,7 @@ import {GATE_CHIME} from '../world/kitahama-layout.js';
 import {BEACH_CORNER} from '../world/beach-layout.js';
 import {ambience} from './soundscape.js';
 import {naturalNightCall} from './night-texture.js';
+import {kitanoSurfLevel} from './kitano-shore.js';
 // ducked: how much of the town's sound plays under something else (the izakaya's TV once listened to: world/izakaya-tv-youtube.js).
 let ctx=null,master=null,enabled=true,ducked=1,buffers=new Map(),loops=new Map(),lastTrain=-1,speech=null,speechRequest=0;
 const LEVEL=.38;
@@ -54,18 +55,20 @@ function shoreSplash(at){
 }
 function updateShore(player,{inside,paused,relax}){
  const d=Math.hypot(player.x-BEACH_CORNER.x,player.z-BEACH_CORNER.z),near=Math.max(0,1-d/BEACH_CORNER.radius);
- const level=paused||inside?0:relax?.85:near*near*.6;
+ const kitano=kitanoSurfLevel(player.x,player.z);
+ const level=paused||inside?0:Math.max(relax&&near>0?.85:near*near*.6,kitano);
  if(!shore){if(level<=0)return;shore=startShore();}
  const t=ctx.currentTime;shore.out.gain.setTargetAtTime(level,t,.4);if(level<=0)return;
  // The swell: build for six seconds, break, then slide back.
  const phase=(t%9)/9,build=phase<.66?phase/.66:1-(phase-.66)/.34;
  shore.swell.gain.setTargetAtTime(.25+build*build*.75,t,.25);shore.filter.frequency.setTargetAtTime(380+(phase>.6&&phase<.75?1400:build*500),t,.2);
- if(t>shore.nextBird){
+ // Kitano uses the existing seasonal soundscape for wildlife, not the Minato beach's spot effects.
+ if(near>0&&t>shore.nextBird){
   if(Math.random()<.6){for(let k=0;k<2+Math.floor(Math.random()*3);k++)shoreNote(t+k*.13,3600+Math.random()*500,3000,.08,.07);}
   else shoreNote(t,1500,900,.42,.05,'sawtooth');
   shore.nextBird=t+3+Math.random()*7;
  }
- if(t>shore.nextSplash){shoreSplash(t);shore.nextSplash=t+12+Math.random()*16;}
+ if(near>0&&t>shore.nextSplash){shoreSplash(t);shore.nextSplash=t+12+Math.random()*16;}
 }
 /**
  * The living soundscape (soundscape.js decides the levels; this plays them). Two cicada

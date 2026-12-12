@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
+import {paintKitanoSlab} from './kitano-painted-look.js';
 import {SEA_LEVEL} from './ocean.js';
 import {TROPIC_OUTLINE,buildTropicalIsland,shoreSigned} from './tropical-island.js';
 
@@ -89,7 +90,7 @@ export function buildAirportIsland({parent,shadows=false,plants=true}={}){
  // The ferry pier off the quay, on the island's town-facing west end.
  const J=AIRPORT_JETTY;
  const jetty=add(new THREE.BoxGeometry(J.maxX-J.minX,J.thickness,J.maxZ-J.minZ),mat(0x9a958a),(J.minX+J.maxX)/2,J.top-J.thickness/2,(J.minZ+J.maxZ)/2);
- jetty.name='Airport shared ferry pier';
+ jetty.name='Airport shared ferry pier';paintKitanoSlab(jetty,'concrete');
  const approach=add(new THREE.BoxGeometry(88,.08,1.4),mat(0xc4c0aa),0,1.1,20.1);approach.name='Airport terminal approach';
  // Rails along the sides leave a broad, unobstructed route into the arrival plaza.
  for(const z of [J.minZ+.12,J.maxZ-.12]){

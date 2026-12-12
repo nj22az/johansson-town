@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
+import {kitanoPaint} from './kitano-painted-look.js';
 import {createKit} from './okinawa/kit.js';
 import {nameplate} from './okinawa/signs.js';
 import {redTileHouse,concreteHouse,coralWall,blockWall,shisa,hinpun,fukugi,hibiscus,potPlant,banana,gajumaru} from './okinawa/houses.js';
@@ -58,15 +59,18 @@ export function buildKitanoHamlet(world,options){
 function buildHamletHouses(world,options){
  const island=world.airportIsland.group,H=KITANO_HAMLET,kit=createKit({shadows:options.shadows}),A=AIRPORT_ISLAND;
  const colliders=[];
+ const plaster=kitanoPaint('plaster'),sand=kitanoPaint('sand');
+ if(plaster)kit.surface('plaster',plaster);
+ if(sand)kit.surface('coral yard',sand);
  /** A collider from the kit (island frame) into the world: turned with the island, lifted to the sea's level. */
  const solid=list=>{for(const c of [].concat(list)){if(!c)continue;const [x,z]=airportWorld(c.x,c.z);colliders.push({...c,x,z,yaw:(c.yaw??0)+A.yaw,minY:SEA_LEVEL+(c.minY??0)});}};
  // The lane: crushed coral between the row and Johansson's plot.
- kit.block(H.lane.minX,H.lane.maxX,.6,H.laneTop,H.lane.minZ,H.lane.maxZ,CORAL_SAND);
+ kit.block(H.lane.minX,H.lane.maxX,.6,H.laneTop,H.lane.minZ,H.lane.maxZ,CORAL_SAND,'coral yard');
  for(const [i,p] of H.plots.entries()){
   const W=p.maxX-p.minX,D=p.maxZ-p.minZ,hw=W/2,hd=D/2,ry=p.gate==='north'?0:Math.PI,seed=30+i;
   // The yard's slab (cut where Johansson's court and lightwell are dug), then everything else in the plot's frame on
   // top of it, the gate at local +z.
-  for(const r of cutOut({minX:p.minX,maxX:p.maxX,minZ:p.minZ,maxZ:p.maxZ},KITANO_DUG))kit.block(r.minX,r.maxX,p.base??.6,H.yardTop,r.minZ,r.maxZ,SAND);
+  for(const r of cutOut({minX:p.minX,maxX:p.maxX,minZ:p.minZ,maxZ:p.maxZ},KITANO_DUG))kit.block(r.minX,r.maxX,p.base??.6,H.yardTop,r.minZ,r.maxZ,SAND,'coral yard');
   kit.at((p.minX+p.maxX)/2,(p.minZ+p.maxZ)/2,ry,()=>{
    const gate=[-.95,.95],wall=p.wall==='block'?(x0,z0,x1,z1,o)=>blockWall(kit,x0,z0,x1,z1,o):(x0,z0,x1,z1,o)=>coralWall(kit,x0,z0,x1,z1,o);
    solid(wall(-hw,hd,hw,hd,{gaps:[gate],seed:50+seed,flowers:i%2===0}));
@@ -88,7 +92,7 @@ function buildHamletHouses(world,options){
     solid(planterBoxes(kit,2.2,hd-.65,{count:3,seed}));
    }else{
     const d=6.2,w=6.8,houseZ=-hd+.35+d/2,houseX=-hw+.35+w/2;
-    kit.at(houseX,houseZ,0,()=>solid(concreteHouse(kit,{w,d,seed})));
+    kit.at(houseX,houseZ,0,()=>solid(concreteHouse(kit,{w,d,seed,colour:0xd9d9c5,leeWall:true})));
     solid(laundry(kit,1.7,hd-1.7,{length:2.2}));
     // As in Minato's concrete yards (okinawa/quarters.js): the bicycle inside the front wall right of the gate, the pot
     // by the gate pier, the hibiscus in the left-hand corner, none of them in another or in the washing.

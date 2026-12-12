@@ -1,6 +1,6 @@
-import {STAMPS,stampById,normalizeStampState,nearbyStamp,collectStamp,drawStampFace,buildStampMarkers} from './stamps.js';
+import {STAMPS,stampById,normalizeStampState,collectStamp,drawStampFace,buildStampMarkers} from './stamps.js';
 import {normalizeErrandState,offerErrands,acceptErrand,abandonErrand,briskRemaining,errandTarget,checkArrival,errandTemplate,errandPlace,errandDayKey,pointsFor} from './errands.js';
-import {normalizeProgress,award,recordStat,visitDay,progressView,achievementList,dailyWelcome,deviceDayKey,UNLOCKS,CURRENCY} from './progress.js';
+import {normalizeProgress,award,recordStat,progressView,achievementList,deviceDayKey,UNLOCKS,CURRENCY} from './progress.js';
 import {createPlayHud} from './play-hud.js';
 import {createJuice} from './juice.js';
 import {satoRamenOpen} from '../world/sato-ramen-layout.js';
@@ -13,22 +13,12 @@ import {clinicOpenAt} from '../people/clinic-hours.js';
 import {onsenOpen} from '../world/onsen-layout.js';
 
 /**
- * Island play (the owner, 9 December 2026: "gamify Johansson world make it fun to play"): three small loops over the
- * town as it is, none of which can be failed.
- *
- * - The Shima stamp card (stamps.js): twenty stamp stands at public places in every quarter. Walk up to one and it
- *   presses itself onto the card.
- * - Errands (errands.js): five a day, from the town's own keepers, carried door to door. Accepted from the journal;
- *   picked up and handed over by walking to the door. Quick hands earn a "brisk" bonus; slow ones still earn the rest.
- * - Kukuru, the island's goodwill (progress.js): points from both, levels with warm titles, keepsakes and stamp card
- *   covers, and a daily welcome that grows with a streak of days.
- *
- * Progress stays in the journal and save. Only a chosen errand gets live directions.
+ * The journal tracks deliberate interactions: use the stamp stand, or collect
+ * and hand over an accepted errand at its destination. Nothing is awarded
+ * for loading, walking, waiting or opening the journal.
  */
-
 export const STAMP_POINTS=10,QUARTER_POINTS=15,CARD_POINTS=50;
-const WALK_BATCH=50,CHECK_EVERY=.2,TELEPORT=6;
-
+export const STAMP_REACH=1.85,ERRAND_REACH=2.15;
 /** The saved shape, from anything (a missing save, an old one, junk). */
 export function restorePlay(raw){
  const r=raw&&typeof raw==='object'?raw:{};
@@ -62,35 +52,47 @@ const placeName=id=>errandPlace(id)?.name||id;
  * builds it without drawing anything.
  */
 export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.document,state,save=()=>{},say=()=>{},
- diary=()=>{},audio=null,audioEnabled=null,groundHeight=()=>0,reducedMotion=()=>false,journalKey='KeyT',now=()=>Date.now()}={}){
+ diary=()=>{},audio=null,audioEnabled=null,groundHeight=()=>0,reducedMotion=()=>false,journalKey='KeyT',now=()=>Date.now(),
+ register=null,getPlayer=null,canOpenJournal=()=>true,onJournal=()=>{}}={}){
  const play=state;
- let hud=null,juice=null,markers=null,ring=null,welcomed=false,checkIn=0,walkStep=0,last=null,minutesNow=NaN,dirty=false;
- const v3=(x,y,z)=>THREE?new THREE.Vector3(x,y,z):{x,y,z};
+ let hud=null,juice=null,markers=null,errandAnchor=null,dirty=false,frame={paused:true,minutes:NaN};
+ const journalOpen=()=>!!hud?.journalOpen;
+ const current=()=>getPlayer?.()||frame;
+ const canUse=p=>!!p&&!p.paused&&!p.inside&&!journalOpen()&&Number.isFinite(p.x)&&Number.isFinite(p.z);
+ const canReach=(p,x,z,r)=>canUse(p)&&Math.hypot(p.x-x,p.z-z)<=r
+  &&(!Number.isFinite(p.y)||Math.abs(p.y-groundHeight(x,z))<.8);
 
- try{
-  hud=createPlayHud({doc,root:doc?.body,journalKey,currency:CURRENCY,reducedMotion,
-   onAcceptErrand:id=>accept(id),
-   onSetAsideErrand:setAside,
-   onJournal:open=>{if(open)refreshJournal();juice?.sfx('tick');}});
- }catch(e){console.warn('Play HUD unavailable',e);hud=null;}
- try{juice=createJuice({THREE,scene,camera,audio,reducedMotion,enabled:audioEnabled});}catch(e){console.warn('Play feedback unavailable',e);juice=null;}
+ if(doc)try{
+  hud=createPlayHud({doc,root:doc.body,journalKey,currency:CURRENCY,reducedMotion,minimal:true,canOpen:canOpenJournal,
+   onAcceptErrand:id=>accept(id),onSetAsideErrand:setAside,
+   onJournal:open=>{if(open)refreshJournal();juice?.sfx('tick');onJournal(open);}});
+ }catch(e){console.warn('Play journal unavailable',e);}
+ try{juice=createJuice({THREE,scene,camera,audio,reducedMotion,enabled:audioEnabled});}catch(e){console.warn('Play feedback unavailable',e);}
  try{
   if(THREE&&scene&&doc?.createElement){
-   markers=buildStampMarkers(THREE,STAMPS,{groundHeight,reducedMotion,makeCanvas:()=>doc.createElement('canvas')});
-   if(markers?.group){markers.group.name='stamp-stands';scene.add(markers.group);}
+   markers=buildStampMarkers(THREE,STAMPS,{groundHeight,reducedMotion,makeCanvas:()=>doc.createElement('canvas'),quiet:true});
+   const stands=markers?.group;
+   if(stands){stands.name='stamp-stands';scene.add(stands);}
+   for(const {root,stamp} of markers?.markers||[]){
+    root.userData.reach=STAMP_REACH;root.userData.sameLevel=true;root.userData.explicitReach=true;
+    register?.(root,'Press stamp: '+stamp.name,()=>useStamp(stamp.id));
+   }
+   if(register){
+    errandAnchor=new THREE.Group();errandAnchor.name='Errand handover at doorway';errandAnchor.visible=false;
+    errandAnchor.userData.reach=ERRAND_REACH;errandAnchor.userData.sameLevel=true;errandAnchor.userData.explicitReach=true;errandAnchor.userData.promptPenalty=-1.05;
+    scene.add(errandAnchor);register(errandAnchor,'Collect errand',()=>useErrand(errandAnchor.userData.placeId));
+   }
   }
- }catch(e){console.warn('Stamp stands unavailable',e);markers=null;}
+ }catch(e){console.warn('Stamp stands unavailable',e);}
 
  const cover=()=>{const got=UNLOCKS.filter(u=>u.kind==='cover'&&play.progress.unlocked.includes(u.id));return got.at(-1)?.id||null;};
  function showProgress(){hud?.setProgress(progressView(play.progress));hud?.setCover?.(cover());}
- // Passive discoveries never interrupt a walk or compete with a conversation.
  function give(points,reason,kind,stats=[]){
   const day=deviceDayKey();
   award(play.progress,{points,reason,kind,dayKey:day});
   for(const [key,n=1] of stats)recordStat(play.progress,key,n,day);
   showProgress();
  }
-
  function stampCards(){
   return STAMPS.map(s=>({id:s.id,name:s.name,quarter:s.quarter,collected:!!play.stamps.collected[s.id],
    drawFace:(ctx,size)=>drawStampFace(ctx,s,size,{inked:true})}));
@@ -109,7 +111,7 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
     out.push({id:t.id,title:capital(t.item),detail:stage,points:pointsFor(t),brisk:true,briskLabel,state:'active'});
    }
   }
-  for(const t of offerErrands(play.errands,errandDayKey(),{isOpen:giverOpen,minutes:minutesNow}))
+  for(const t of offerErrands(play.errands,errandDayKey(),{isOpen:giverOpen,minutes:current().minutes}))
    out.push({id:t.id,title:capital(t.item),detail:`${t.giver} at ${placeName(t.from)}, for ${t.receiver} at ${placeName(t.to)}`,points:pointsFor(t),brisk:false,state:'available'});
   return out;
  }
@@ -140,16 +142,17 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   return true;
  }
 
- function pressStamp(id){
+ function useStamp(id){
+  const s=stampById(id);if(!s||!canReach(current(),s.x,s.z,STAMP_REACH))return false;
   const res=collectStamp(play.stamps,id,new Date(now()));
-  if(!res.fresh)return;
-  const s=stampById(id);
+  if(!res.fresh)return false;
   markers?.markCollected(id);
+  juice?.sfx('stamp');
   diary(`Pressed the ${s.name} stamp on the island stamp card.`,{kind:'discovery',weight:1,id:'stamp-'+id});
   give(STAMP_POINTS,`Stamp: ${s.name}`,'stamp',[['stamps']]);
   if(res.completedQuarter){give(QUARTER_POINTS,`Every stamp in ${res.completedQuarter}`,'stamp',[['quartersComplete']]);}
-  if(res.completedAll)give(CARD_POINTS,'The whole stamp card!','stamp',[['stampCardsComplete']]);
-  dirty=true;save();
+  if(res.completedAll)give(CARD_POINTS,'The whole stamp card','stamp',[['stampCardsComplete']]);
+  dirty=true;save();return true;
  }
 
  function arrive(ev){
@@ -167,70 +170,54 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   dirty=true;save();
  }
 
- function welcome(){
-  welcomed=true;
-  const v=visitDay(play.progress,deviceDayKey());
-  if(v.firstVisitToday){
-   const pts=dailyWelcome(v.streak);
-   const reason=v.streak>1?`Welcome back · ${v.streak} days in a row`:'Welcome to the island';
-   give(pts,reason,'welcome');
-   save();
-  }
-  showProgress();
+ function useErrand(placeId){
+  const p=current(),target=errandTarget(play.errands);
+  if(!target||target.placeId!==placeId||!canReach(p,target.x,target.z,ERRAND_REACH)||!giverOpen(target.placeId,p.minutes))return false;
+  const ev=checkArrival(play.errands,p.x,p.z,now(),ERRAND_REACH);
+  if(!ev)return false;
+  syncErrandAnchor(p);arrive(ev);return true;
  }
 
- function objective(x,z,yaw){
+ function syncErrandAnchor(p){
+  if(!errandAnchor)return;
   const target=errandTarget(play.errands);
-  if(target){
-   const d=Math.hypot(target.x-x,target.z-z);
-   ring?.setPosition(v3(target.x,groundHeight(target.x,target.z),target.z));ring?.setVisible(true);
-   hud?.setObjective({text:target.label,distance:d,bearing:bearingTo(yaw,x,z,target.x,target.z),icon:'errand'});
-   return;
-  }
-  ring?.setVisible(false);
-  hud?.clearObjective();
+  errandAnchor.visible=!!(target&&canUse(p)&&giverOpen(target.placeId,p.minutes));
+  if(!errandAnchor.visible)return;
+  errandAnchor.position.set(target.x,groundHeight(target.x,target.z)+.9,target.z);
+  errandAnchor.userData.placeId=target.placeId;
+  if(errandAnchor.userData.hit)errandAnchor.userData.hit.label=target.label;
  }
 
  let shownSecond=null;
- function update(dt,{paused=false,x=0,z=0,yaw=0,inside=null,minutes=NaN}={}){
-  minutesNow=minutes;
+ function update(dt,view={}){
+  frame=view;
   if(hud?.journalOpen&&play.errands.active?.stage==='carry'){
    const seconds=Math.ceil(briskRemaining(play.errands,now()));
    if(seconds!==shownSecond){shownSecond=seconds;hud.setErrands(errandCards());}
   }
-  if(!welcomed)welcome();
-  const outdoors=!inside;
-  if(markers?.group)markers.group.visible=outdoors;
-  if(outdoors)markers?.update(dt,x,z,play.stamps,camera);
-  juice?.update(paused?0:dt);
-  if(paused||!outdoors){hud?.clearObjective();ring?.setVisible(false);last=null;return;}
-  // Metres walked, in batches; a jump (a door, a ferry crossing, a respawn) is not a walk.
-  if(last){const step=Math.hypot(x-last.x,z-last.z);if(step<TELEPORT)walkStep+=step;}
-  last={x,z};
-  if(walkStep>=WALK_BATCH){const n=Math.floor(walkStep);walkStep-=n;recordStat(play.progress,'walkedMetres',n,deviceDayKey());showProgress();dirty=true;}
-  if((checkIn-=dt)>0)return;
-  checkIn=CHECK_EVERY;
-  if(!ring&&juice&&THREE){try{ring=juice.ring(v3(0,0,0),{colour:0xffd27a});ring.setVisible(false);}catch{ring=null;}}
-  const s=nearbyStamp(play.stamps,x,z);
-  if(s)pressStamp(s.id);
-  const ev=checkArrival(play.errands,x,z,now());
-  if(ev){arrive(ev);if(hud?.journalOpen)refreshJournal();}
-  objective(x,z,yaw);
+  if(markers?.group)markers.group.visible=!view.inside;
+  if(!view.inside){
+   markers?.update(dt,view.x,view.z,play.stamps,camera);
+   for(const {root,stamp} of markers?.markers||[])root.userData.visualReady=!play.stamps.collected[stamp.id];
+  }
+  syncErrandAnchor(view);
+  juice?.update(view.paused?0:dt);
  }
 
  function dispose(){
   try{markers?.dispose();}catch{}
-  try{ring?.dispose();juice?.dispose();}catch{}
+  try{errandAnchor?.removeFromParent();juice?.dispose();}catch{}
   try{hud?.destroy();}catch{}
  }
 
  showProgress();
  return {
-  update,dispose,accept,
+  update,dispose,accept,useStamp,useErrand,
+  closeJournal(){hud?.closeJournal();},
   openJournal(page){refreshJournal();hud?.openJournal(page);},
   toggleJournal(){if(!hud?.journalOpen)refreshJournal();hud?.toggleJournal();},
   get journalOpen(){return !!hud?.journalOpen;},
-  /** True once since the last call when something worth saving changed (walked metres). */
+  /** True once since the last deliberate change. */
   takeDirty(){const d=dirty;dirty=false;return d;},
   get state(){return play;},
  };

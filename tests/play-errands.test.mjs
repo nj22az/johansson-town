@@ -115,7 +115,7 @@ test('pick up, carry, deliver: lines, points and the record',()=>{
  const up=checkArrival(s,from.x+1,from.z-1,t0+60_000);
  assert.equal(up.type,'picked-up');assert.equal(up.line,t.ask);assert.equal(up.points,0);
  assert.equal(s.active.stage,'carry');assert.equal(s.active.startedAt,t0+60_000);
- assert.equal(errandTarget(s).label,'Take '+t.item+' to '+to.name);
+ assert.equal(errandTarget(s).label,'Hand over '+t.item+' at '+to.name);
  assert.equal(checkArrival(s,to.x+3,to.z,t0+70_000),null,'outside the radius');
  const done=checkArrival(s,to.x,to.z,t0+70_000);
  assert.equal(done.type,'delivered');assert.equal(done.line,t.thanks);assert.equal(done.brisk,true);

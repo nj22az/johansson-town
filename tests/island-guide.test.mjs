@@ -27,8 +27,9 @@ test('every place is whole, and each of its facts is still in the game', () => {
 
 test('she never promises what is not built', () => {
  const all=ISLAND_PLACES.map(p=>placeSays(p)).join(' ');
- // No live turtles: she only repeats what the cove's own sign says, and that she has never seen one.
- assert.match(placeSays(islandPlace('turtle-cove')),/they say/);
+ // A quiet viewpoint, not a scripted wildlife encounter.
+ assert.match(placeSays(islandPlace('turtle-cove')),/quiet seat/);
+ assert.doesNotMatch(placeSays(islandPlace('turtle-cove')),/sighting|rising tide|surfaces/i);
  // No village bus, no guesthouse, no keeper, no summer flight, no fare.
  for(const id of ['hoshizaki','fumoto','aoba','aoba-radio','west-cape','oshiro-stand'])assert.equal(islandPlace(id),null);
  assert.match(placeSays(islandPlace('kitano-hamlet')),/Chief/);assert.doesNotMatch(placeSays(islandPlace('kitano-hamlet')),/Mayor/,'Nils is the chief engineer, not the mayor (docs/CAST-CONSOLIDATION.md §3)');

@@ -19,6 +19,21 @@ Choose one patch against commit 293de19. Minato.patch contains the rebuilt game 
 ## Verification
 
 The public site’s source digest matched the 293de19 build. Publication, iPhone startup, all three ferry checks and the island tree review passed. The published guard reported six failures. Local changes in 065477a passed the six previously failing checks covering Mr Fujita’s towel, chair and hand contacts, glass and wrist motion, the animation baseline and the resident guide. No thresholds or baselines were relaxed. The complete remote guard has not run on the local revision. The runtime package, street lighting, signage, park, residential layout, rigged eyes, face lighting, wardrobe and posed skewer checks passed locally. The runtime build still warns about large chunks.
+# Kitano’s trail benches · 12 December 2026
+
+[Three bench designs and their checks](docs/KITANO-TRAIL-BENCHES.md). Four public seats rebuilt in the Kitano review draft; no publication.
+
+---
+
+# Kitano’s painted arrival · 12 December 2026
+
+[Art direction and verification](docs/KITANO-PAINTED-ARRIVAL.md). This is a local interactive-anime art pass in Kitano’s review draft, not a town-wide filter or a published release.
+
+---
+
+# Kitano's working day and quieter play · 12 December 2026
+
+[Kitano review notes and test walk](docs/KITANO-QUIET-LIFE.md). The working day and deliberate-only progress sit in the Kitano cleanup draft, not on the published main branch.
 
 ---
 
