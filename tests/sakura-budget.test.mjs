@@ -41,3 +41,16 @@ test('every board shows its line in more than one flavour, and the extra facings
  let shown=0;for(let i=0;i<goods.count;i++){goods.getMatrixAt(i,m);p.setFromMatrixScale(m);if(p.x>0)shown++;}
  assert.ok(shown>0&&shown===goods.count-24,'Only the 24 stocked crisps go when they sell out');
 });
+
+test('the delivery door has a clear trolley route and incoming cartons rest on timber',async()=>{
+ installDOM();
+ const room=new THREE.Group(),shop=buildSakuraInterior({room,reg(){},action(){},exit(){}});
+ await shop.ready();
+ for(const r of shop.layout.colliders){
+  assert.ok(Math.abs(r.x-3.65)>=r.w/2+.32||r.z-r.d/2>=-4.1||r.z+r.d/2<=-6.57,'blocked by '+JSON.stringify(r));
+ }
+ const cases=room.children.filter(o=>o.isGroup&&Math.abs(o.position.z+6.1)<.16&&o.position.x>=0&&o.position.x<=1.2);
+ assert.equal(cases.length,6);
+ for(const c of cases)assert.ok(Math.abs(new THREE.Box3().setFromObject(c).min.y-.129)<.001);
+ shop.dispose();
+});

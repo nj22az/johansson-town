@@ -179,7 +179,7 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
  anchor(layout.exit,'Exit to street',exit);
  // Back-room cartons: open Thuan's Storage restock (navigate, not iframe).
  // Stock cartons carry the same generated Sakura label as delivered cartons.
- const carton=shopProductTemplate('stock');for(const z of [-5.95,-6.25])for(const x of [.15,.65,1.15]){const group=new THREE.Group();group.position.set(x,.25,z);room.add(group);group.add(new THREE.Mesh(carton.body,materials[0]),new THREE.Mesh(carton.art,materials[1]));}
+ const carton=shopProductTemplate('stock');for(const z of [-5.95,-6.25])for(const x of [.15,.65,1.15]){const group=new THREE.Group();group.position.set(x,.129-carton.bounds.min.y,z);room.add(group);group.add(new THREE.Mesh(carton.body,materials[0]),new THREE.Mesh(carton.art,materials[1]));}
  // SK-ST-004: supplier campaigns above the stockroom's old stand-ups, with clear aisle Look anchors.
  mountTradePosters('stockroom',{parent:room,register:reg,onView:id=>action('trade-poster',id)});
  // Bright, even konbini light: warm white from the tubes, a pale floor bounce rather

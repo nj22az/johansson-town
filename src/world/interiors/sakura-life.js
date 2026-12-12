@@ -1,3 +1,7 @@
+import {SAKURA_ISLANDS} from './sakura-shell.js';
+import {FRONT_ENDCAPS} from './sakura-layout.js';
+import {refreshSakuraPrint} from './sakura-print.js';
+import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import {addOwnedCharacter} from '../../people/owned-characters.js';
 import {addSakuraFlyer} from '../sakura-flyers.js';
@@ -116,6 +120,49 @@ function buildMascot(parent,anchor,action){
 export const PLANT=Object.freeze({x:-1.35,z:3.18});
 function buildShopFloor(parent,anchor,action){
  const {group,mesh,box,print}=kit(parent,'Sakura lived-in');
+ // A little screen-printed ferry scene on the long wall beside the till.
+ // Reuse the shop's existing mascot for the hand-lettered aisle cards.
+ const ink='#213f4d',paper='#fff1cd',red='#bc4438';
+ const card=(w,h,draw)=>{
+  const t=canvasTex(w,h,draw);
+  refreshSakuraPrint(t,draw,'港町さくら商店おかえりなさい毎日のくらしおやつの時間いただきます');
+  return t;
+ };
+ const sea=card(960,480,(c,w,h)=>{
+  const rect=(x,y,a,b,col)=>{c.fillStyle=col;c.fillRect(x,y,a,b);};
+  const disc=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();};
+  rect(0,0,w,h,paper);rect(14,14,932,452,'#ffc079');disc(730,187,115,'#ffe9ac');
+  for(let i=0;i<60;i++)rect(14+i*15.54,190+25*Math.sin(i*.18)+8*Math.cos(i*.52),16,112,'#608783');
+  rect(14,232,932,234,'#29888d');
+  for(let i=0;i<48;i++)rect(24+(i*137)%834,243+(i*53)%213,24+(i*11)%59,4,i%2?paper:'#75c3ad');
+  rect(362,166,52,84,red);rect(362,163,52,17,ink);rect(469,132,6,95,ink);rect(447,148,49,6,ink);
+  rect(305,233,324,49,paper);rect(428,194,133,40,paper);rect(417,188,154,9,ink);
+  for(let i=0;i<9;i++)rect(329+32*i,244,20,19,ink);
+  for(let i=0;i<4;i++)rect(444+28*i,204,17,18,ink);
+  c.fillStyle=ink;c.beginPath();c.moveTo(246,279);c.lineTo(710,266);c.lineTo(660,320);c.lineTo(285,320);c.closePath();c.fill();
+  rect(274,323,405,7,paper);
+  text(c,'おかえりなさい',257,75,54,ink);
+  rect(101,371,758,70,paper);text(c,'港町  •  SAKURA SHŌTEN  •  さくら商店',480,407,36,red);
+ });
+ box(.04,1.05,2.06,4.54,1.56,-2.61,0x855536,'Ferry print frame');
+ print(sea,2,1,4.511,1.56,-2.61,-Math.PI/2,'Welcome home to Minato');
+ anchor([4.1,1.42,-2.61],'Look at the ferry print',()=>action('inspect','Welcome home','Thuan knows which boat it is by the sound of the engine. When the late one comes in, she can put the kettle on and have a cup ready by the time the crew reach the shop.'));
+ for(const [id,title,sub,colour] of [
+  ['east','毎日のくらし','DAILY ESSENTIALS','#267d8d'],
+  ['middle','おやつの時間','SNACK TIME',red],
+  ['west','いただきます','PANTRY','#a4472a']]){
+  const R=SAKURA_ISLANDS[id],z=R.z+R.d/2;
+  if([SAKURA_ISLANDS.endcap,...FRONT_ENDCAPS].some(E=>Math.abs(R.x-E.x)<E.w/2+.1&&Math.abs(z-E.z)<E.d/2+.25))continue;
+  const art=card(400,464,(c,w,h)=>{
+   c.fillStyle=paper;c.fillRect(0,0,w,h);c.fillStyle=colour;c.fillRect(10,10,w-20,h-20);
+   for(let i=0;i<20;i++){c.fillStyle='#ffda89';c.beginPath();c.arc(38+((i*71)%323),110+((i*97)%245),6,0,2*Math.PI);c.fill();}
+   text(c,title,200,58,43,paper);drawJagabo(c,200,224,1.21);
+   text(c,sub,200,403,30,paper);
+  });
+  const w=Math.min(.64,R.w-.15);
+  print(art,w,w*1.16,R.x,.632,z+.012,0,'Jaga-bo aisle print');
+  for(const s of [-1,1])box(.095,.031,.006,R.x+s*(w/2-.055),.63+w*.58,z+.018,0xf5dfaa,'Paper tape').rotation.z=s*.28;
+ }
  // The assistant manager: a rubber plant (Ficus elastica) in a glazed pot on a saucer.
  // Three stems of different heights, each with broad glossy leaves set alternately up
  // it, held out and up the way a healthy one holds them, older leaves lower and wider.
@@ -247,7 +294,7 @@ function buildFrontDoor(parent){
 function standee(width,height,draw){
  return canvasTex(width,height,(ctx,w,h)=>{draw(ctx,w,h);});
 }
-function buildStorage(parent){
+function buildStorage(parent,anchor){
  const {group,mesh,box,print}=kit(parent,'Sakura storage life');
  const cardboard=0xc8a473;
  const cutouts=[
@@ -270,16 +317,86 @@ function buildStorage(parent){
   // The strut behind it, so it reads as cardboard from the side.
   const strut=box(.02,h*.6,.3,x,h*.3,z-.14,cardboard,'Cardboard stand-up strut');strut.rotation.y=tilt;
  }
- // A hand truck against the east wall, a mop in a yellow bucket, crates and a ladder.
- box(.05,1.1,.05,5.45,.55,-5.2,0x3b3f55,'Hand truck');box(.05,1.1,.05,5.45,.55,-4.8,0x3b3f55,'Hand truck');box(.3,.03,.44,5.3,.02,-5.0,0x8a969a,'Hand truck plate');
- for(const s of [-1,1])mesh(new THREE.CylinderGeometry(.08,.08,.05,12),std(0x222222),5.5,.08,-5+s*.24,'Hand truck wheel').rotation.x=Math.PI/2;
- mesh(new THREE.CylinderGeometry(.16,.14,.3,14,1,true),std(0xffc93c,{side:THREE.DoubleSide}),5.45,.15,-6.2,'Mop bucket');
- const mop=mesh(new THREE.CylinderGeometry(.012,.012,1.3,6),std(0x9b7650),5.47,.75,-6.22,'Mop');mop.rotation.z=.18;
- [[0xd7263d,0],[0x2a8fcc,1],[0x7ccc4a,2]].forEach(([c,i])=>box(.45,.28,.34,1.65+(i%2)*.05,.14+i*.29,-6.35,c,'Plastic crate'));
- // Step ladder, folded open.
- for(const s of [-1,1]){const rail=box(.04,1.2,.04,3.6+s*.16,.58,-5.5,0xc9ced2,'Step ladder');rail.rotation.x=.18;const back=box(.04,1.2,.04,3.6+s*.16,.58,-5.9,0xc9ced2,'Step ladder');back.rotation.x=-.18;}
- for(let i=0;i<3;i++)box(.28,.03,.12,3.6,.3+i*.32,-5.6+i*.04,0xc9ced2,'Step ladder step');// between the rails
- void group;
+ // A hand-written sorting guide over the hand truck and bundled board.
+ const drawGuide=(c,w=768,h=392)=>{
+  c.fillStyle='#275750';c.fillRect(0,0,w,h);
+  text(c,'資源回収',384,61,64,'#ffde84');
+  c.fillStyle='#e7e4c2';c.fillRect(36,105,696,4);
+  for(const [i,label] of ['空きびん','段ボール','空き箱'].entries()){
+   const x=136+248*i;
+   c.strokeStyle='#ffefc9';c.lineWidth=5;
+   if(i===0){
+    for(const dx of [-28,28]){
+     c.beginPath();c.moveTo(x+dx-10,143);c.lineTo(x+dx-10,174);c.lineTo(x+dx-21,192);c.lineTo(x+dx-21,252);c.lineTo(x+dx+21,252);c.lineTo(x+dx+21,192);c.lineTo(x+dx+10,174);c.lineTo(x+dx+10,143);c.closePath();c.stroke();
+    }
+    c.beginPath();c.arc(x+28,216,11,0,Math.PI);c.stroke();
+    for(const dx of [21,33])c.fillRect(x+dx-2,206,4,5);
+   }else if(i===1){
+    for(let n=0;n<4;n++)c.strokeRect(x-70,178+n*18,140,17);
+    for(const dx of [-44,44])c.fillRect(x+dx,166,7,96);
+   }else{
+    c.strokeRect(x-72,166,144,82);c.strokeRect(x-79,149,158,17);
+    for(let n=-2;n<=2;n++)c.strokeRect(x+n*26-7,186,14,44);
+   }
+   text(c,label,x,300,35,'#fff5da');
+   text(c,['BOTTLES','CARDBOARD','CRATES'][i],x,348,24,'#ffe899');
+  }
+ };
+ const guide=canvasTex(768,392,drawGuide);
+ refreshSakuraPrint(guide,drawGuide,'資源回収 空きびん 段ボール 空き箱');
+ box(.038,.79,1.52,5.701,1.78,-5.24,0x855536,'Returns board frame');
+ print(guide,1.46,.738,5.675,1.78,-5.24,-Math.PI/2,'Sorting guide');
+ box(.102,.035,1.49,5.625,1.403,-5.24,0xa4724b,'Chalk ledge');
+ box(.064,.046,.128,5.62,1.444,-4.76,0xbb8941,'Chalk eraser');
+ anchor([4.55,1.33,-5.22],'Read the returns board',()=>action('inspect','Before the van comes','Bottles back in the yellow cases. Flatten the cartons and tie them twice. Stack the empty crates by colour. Someone has drawn a tiny smile on the last bottle.'));
+ // Keep the entire delivery door clear. Park cleaning gear between the
+ // hand truck and the returns, with the ladder folded along the partition.
+ const stock=[];
+ function piece(g,x,y,z,colour,angle=0){
+  g.rotateX(angle);g.translate(x,y,z);g.deleteAttribute('uv');
+  const c=new THREE.Color(colour),a=new Float32Array(g.attributes.position.count*3);
+  for(let i=0;i<a.length;i+=3)c.toArray(a,i);
+  g.setAttribute('color',new THREE.BufferAttribute(a,3));stock.push(g);
+ }
+ const slat=(w,h,d,x,y,z,c,a)=>piece(new THREE.BoxGeometry(w,h,d),x,y,z,c,a);
+ const steel=0x9ca8a9;
+ for(const side of [-1,1]){
+  const z=-5+side*.19;
+  slat(.038,1,.038,5.46,.57,z,0x354854);
+  piece(new THREE.CylinderGeometry(.085,.085,.045,12),5.51,.086,z+side*.05,0x2a292c,Math.PI/2);
+  piece(new THREE.CylinderGeometry(.035,.035,.057,10),5.51,.086,z+side*.05,steel,Math.PI/2);
+ }
+ for(const y of [.29,.66,1.05])slat(.035,.04,.342,5.46,y,-5,steel);
+ slat(.315,.025,.44,5.31,.026,-5,steel);
+ const bx=4.96,bz=-5.66;
+ mesh(new THREE.CylinderGeometry(.157,.125,.29,16,1,true),std(0xe3aa38,{side:THREE.DoubleSide}),bx,.146,bz,'Mop bucket');
+ piece(new THREE.TorusGeometry(.157,.012,6,16),bx,.29,bz,0xbc7529,Math.PI/2);
+ piece(new THREE.CylinderGeometry(.143,.143,.01,16),bx,.2,bz,0x7d978c);
+ const mop=mesh(new THREE.CylinderGeometry(.014,.014,1.3,8),std(0x9b7650),bx+.065,.74,bz,'Mop');mop.rotation.z=-.16;
+ for(let i=0;i<3;i++){
+  const c=[0xb4473b,0x386585,0x498069][i],x=1.64+i*.012,z=-6.325,y=.002+i*.276;
+  slat(.444,.022,.34,x,y+.011,z,c);
+  for(const a of [-1,1]){
+   for(const b of [-1,1])slat(.03,.254,.03,x+a*.206,y+.149,z+b*.154,c);
+   for(const h of [.052,.117,.247]){
+    slat(.38,.044,.022,x,y+h,z+a*.155,c);
+    slat(.022,.044,.278,x+a*.207,y+h,z,c);
+   }
+   for(const b of [-1,1])slat(.023,.2,.018,x+b*.112,y+.122,z+a*.15,c);
+  }
+ }
+ for(const side of [-1,1]){
+  const x=2.57+side*.182;
+  slat(.043,1.27,.055,x,.637,-4.23,steel,-.095);
+  slat(.05,.07,.07,x,.038,-4.173,0x414547);
+  piece(new THREE.CylinderGeometry(.038,.038,.063,10),x,1.22,-4.29,0xae4934,Math.PI/2);
+ }
+ for(let i=0;i<4;i++)slat(.321,.03,.105,2.57,.267+i*.286,-4.195-i*.027,steel);
+ // The six incoming cases sit on a slatted duckboard, off the damp concrete.
+ for(const x of [.03,.65,1.27])slat(.068,.102,.568,x,.052,-6.10,0x755038);
+ for(let i=0;i<5;i++)slat(1.38,.026,.097,.65,.116,-6.34+.12*i,0xb38b5c);
+ mesh(mergeGeometries(stock),std(0xffffff,{vertexColors:true}),0,0,0,'Delivery equipment and ventilated crates');
+ stock.forEach(g=>g.dispose());
 }
 
 export function buildSakuraLife(room,{anchor,action}){
@@ -288,7 +405,7 @@ export function buildSakuraLife(room,{anchor,action}){
  anchor([4.4,FURNITURE_HEIGHTS.serviceCounter+.2,2.875],'Pick up Thuan’s shop flyer',()=>action('sakura-flyer','Sakura counter'));
  const mascot=buildMascot(room,anchor,action);
  const floor=buildShopFloor(room,anchor,action);
- buildStorage(room);
+ buildStorage(room,anchor);
  const backroom=buildSakuraBackroom(room,{anchor,action});
  const restroom=buildSakuraRestroom(room,{anchor,action});
  const officeDoor=buildOfficeDoor(room);

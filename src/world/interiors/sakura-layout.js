@@ -136,7 +136,7 @@ export const SAKURA_LAYOUT={
   // The cap tree by the east window, its base and the caps on it (sakura-cap-stand.js).
   (({x,z,w,d,height})=>rect(x,z,w,d,height))(JOHANSSON_TRUCKER.stand.collider),
   rect(-2.45,3.42,.72,.72,1.3),rect(-1.35,3.45,.42,.42,1.2),rect(1.2,3.55,.3,.3,1.0),
-  rect(5.35,-5.0,.4,.6,1.1),rect(1.65,-6.35,.5,.4,.9),rect(3.6,-5.7,.45,.6,1.2),
+  rect(5.35,-5.0,.4,.6,1.1),rect(1.65,-6.35,.5,.4,.9),rect(2.57,-4.23,.43,.24,1.29),rect(4.96,-5.66,.35,.35,1.4),rect(.65,-6.10,1.38,.58,.35),
   // The stocked back room (sakura-backroom.js BACKROOM): bottle crates and the daisha at the
   // west end, the cardboard bundle on the east wall, the extinguisher by the delivery door.
   // In the restroom (sakura-restroom.js): the pedestal basin on the south wall.
