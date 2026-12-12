@@ -1,3 +1,4 @@
+import {residentContour} from './resident-portraits.js';
 import {authoredSkirtGeometry,authoredSkirtMaterial} from './authored-skirt.js';
 import {skirtSpec,skirtRadiusAt,tailoredSkirtGeometry} from './skirt-shape.js';
 import {longFringeGeometry} from './long-fringe.js';
@@ -67,7 +68,7 @@ export function measure(recipe){
  const stage=STAGES[r.age]||STAGES.adult;
  const studio=r.body.proportion==='studio';
  const H=stage.base+r.body.height*stage.span,k=H/1.6,build=r.body.build;
- const profile=headProfile(r.head),Rh=(.19+r.head.size*.055)*k*stage.head*(studio?.82:1)*(r.body.proportion==='rounded'?1.30:1)*(r.head.scale??1),headSX=profile.width,headSY=profile.height;
+ const profile=residentContour(r,headProfile(r.head)),Rh=(.19+r.head.size*.055)*k*stage.head*(studio?.82:1)*(r.body.proportion==='rounded'?1.30:1)*(r.head.scale??1),headSX=profile.width,headSY=profile.height;
  const rounded=r.body.proportion==='rounded';
  // (A sturdy frame has a neck that shows: the owner, 26 November 2026, of Johansson: "he should have a neck".)
  const neck=.055*k*(r.body.frame==='sturdy'?1.9:1),body=H-Rh*2*headSY-neck;

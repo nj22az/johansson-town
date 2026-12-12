@@ -1,3 +1,4 @@
+import {reactionEye} from './resident-portraits.js';
 import {cartoonFace} from './minato-faces.js';
 import * as THREE from '../../vendor/three.module.js';
 import {faceLayout,eyesOf} from './face.js';
@@ -88,11 +89,12 @@ export function eyeShape(style,eyes,own=null,drawn=null){
   // 26 November 2026: "Their eyes too no need avatar creator eyes draw the characters in blender".)
   if(drawn)Object.assign(s,drawn);
  }
- // The big reaction eyes are the same for every style, as painted: wide whites, a coloured iris (shock: a dot of a pupil).
+ // Stock eye styles use the shared reaction drawings.
  const big=own?{wide:[own.rx*1.06,own.ry*1.4,own.iris*.97,own.iris*.97,.46],worry:[own.rx*1.03,own.ry*1.22,own.iris,own.iris,.52],
   shock:[own.rx*1.08,own.ry*1.45,own.iris*.9,own.iris*.9,.2]}[eyes]
   :{wide:[15,19,8.7,11.8,.62],worry:[13,16,7.5,9.9,.62],shock:[14,18,3.2,3.2,1]}[eyes];
- if(big){
+ if(big&&drawn)Object.assign(s,reactionEye(drawn,eyes));
+ else if(big){
   // (a modelled face's eye opens wider in its own socket: the lids part, the corners stay, its own lashes frame it)
   const [rx,ry,irx,iry,pupil]=big;
   Object.assign(s,{kind:0,rx,ry,topAmp:ry,botAmp:ry,pTop:.5,pBot:.5,corner:0,off:0,cut:0,slant:0,irx,iry,iy:0,pupil,lash:own?.lash??3.4,flick:own?.flick??3,lower:1,
@@ -253,7 +255,7 @@ const GRID=[10,12];
  * (true while the discs draw the eyes) and `dispose()`.
  */
 /** The eye drawn with this head in Blender, for a recipe whose eyes are 'drawn' (null for a creator's style). */
-export const drawnEye=(recipe,m)=>recipe.eyes.style==='drawn'?m?.profile?.sculpt?.eye||null:null;
+export const drawnEye=(recipe,m)=>recipe.eyes.drawn??(recipe.eyes.style==='drawn'?m?.profile?.sculpt?.eye||null:null);
 export function buildEyes3d(recipe,m){
  const L=faceLayout(recipe);
  recipe=cartoonFace(recipe);

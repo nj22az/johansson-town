@@ -43,3 +43,36 @@ test('eyes find a speaker early and changing vowels invalidate the painted mouth
   assert.equal(a.faceState.talk,0);
  }finally{a.dispose();}
 });
+
+import {measure} from '../src/avatars/build.js';
+import {shapeHeadPoint} from '../src/avatars/head-profile.js';
+import {drawnEye,eyeShape} from '../src/avatars/eyes3d.js';
+import {paintedEyes} from '../src/avatars/face.js';
+import {castPerformance} from '../src/avatars/minato-faces.js';
+
+test('individual silhouettes and lid curves survive a change of expression',()=>{
+ const seen=new Map();
+ function unique(group,name,shape){
+  const key=group+JSON.stringify(shape);
+  assert.ok(!seen.has(key),name+' shares '+group+' with '+seen.get(key));
+  seen.set(key,name);
+ }
+ for(const name of RESIDENT_NAMES){
+  const r=recipeFor(name),m=measure(r),p=cartoonFace(r),e=drawnEye(p,m);
+  const widths=[-.8,-.6,-.35,-.1,.15,.4,.65].map(y=>
+   shapeHeadPoint({x:Math.sqrt(1-y*y),y,z:0},m.profile).x);
+  // Remove scale so differently sized copies of the same head fail.
+  unique('silhouette',name,widths.map(w=>Math.round(100*w/widths[3])));
+  unique('smile',name,p.mouth.drawing.slice(0,3));
+  unique('gasp',name,p.mouth.drawing.slice(3));
+  const acting=castPerformance(name);
+  unique('line reading',name,[acting.pace,acting.tilt]);
+  if(!e){assert.equal(name,'Mr Fujita');assert.equal(p.eyes.style,'squint');continue;}
+  assert.deepEqual(paintedEyes(p).drawn,e);
+  for(const mood of ['open','wide','worry','shock']){
+   const s=eyeShape(p.eyes.style,mood,null,e);
+   unique(mood,name,[s.topAmp,s.botAmp,s.corner,s.pTop,s.pBot]);
+   assert.ok(s.rx>0&&s.iry>0&&s.rx<17&&s.ry<=17);
+  }
+ }
+});

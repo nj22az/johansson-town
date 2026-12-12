@@ -1,3 +1,4 @@
+import {reactionEye} from './resident-portraits.js';
 import {cartoonFace} from './minato-faces.js';
 import {headProfile} from './head-profile.js';
 /**
@@ -213,7 +214,7 @@ export function drawFace(ctx,recipe,state={}){
  * the eyes are the head's own, so a painted face (a baked one, a sticker, a face with the rigged eyes off) shows the same
  * eye the rigged eyes draw.
  */
-export const paintedEyes=recipe=>recipe.eyes.style==='drawn'?{...recipe.eyes,drawn:headProfile(recipe.head).sculpt?.eye||null}:recipe.eyes;
+export const paintedEyes=recipe=>recipe.eyes.drawn?recipe.eyes:recipe.eyes.style==='drawn'?{...recipe.eyes,drawn:headProfile(recipe.head).sculpt?.eye||null}:recipe.eyes;
 /** The head's own eye, open (and narrowed for the feelings that lower or tip the lid), in the painter's units. */
 function drawnOpenEye(ctx,side,eyes,state,look){
  const E=eyes.drawn,line='#2b2623',N=24;
@@ -249,6 +250,9 @@ export function drawEye(ctx,x,y,s,side,eyes,state,look,tilt,width=1){
  if(style==='squint'&&SQUINT_STATES.has(state)){squintEye(ctx,side,state,look);ctx.restore();return;}
  // Pain: squeezed shut, the two eyes chevrons pointing at the nose (> <), whatever the eyes are like open.
  if(state==='pain'){ctx.lineWidth=4;const tip=-side*8;ctx.beginPath();ctx.moveTo(-tip,-8);ctx.lineTo(tip,0);ctx.lineTo(-tip,8);ctx.stroke();ctx.restore();return;}
+ if(eyes.drawn&&['wide','worry','shock'].includes(state)){
+  drawnOpenEye(ctx,side,{...eyes,drawn:reactionEye(eyes.drawn,state)},state,look);ctx.restore();return;
+ }
  // Shock: wide whites with the pupils shrunk to dots.
  if(state==='shock'){
   ctx.fillStyle='#fbfaf6';ctx.beginPath();ctx.ellipse(0,0,14,18,0,0,TAU);ctx.fill();ctx.stroke();
@@ -654,12 +658,23 @@ function drawMouth(ctx,x,y,s,mouth,moodMouth,talk,line,width=1,syllable){
    const big=['grin','laugh','o','jawdrop','wail'].includes(moodMouth);open(big?19:12,(big?13:7)+talk*3,big?6:2);break;}
   case 'grin':open(24,15,5);break;
   case 'laugh':open(28,23,7);break;
-  case 'o':ctx.fillStyle=inside;ctx.ellipse(0,3,13,20,0,0,TAU);ctx.fill();ctx.stroke();break;
+  case 'o':{
+   if(mouth.drawing){
+    const [,,,w,h,skew]=mouth.drawing;
+    ctx.fillStyle=inside;ctx.moveTo(-w,2);
+    ctx.bezierCurveTo(-w,2-1.3*h,w,2-1.3*h,w,2);
+    ctx.bezierCurveTo(w+skew,2+1.35*h,-w+skew,2+1.35*h,-w,2);
+    ctx.fill();ctx.stroke();break;
+   }
+   ctx.fillStyle=inside;ctx.ellipse(0,3,13,20,0,0,TAU);ctx.fill();ctx.stroke();break;}
   case 'frown':ctx.arc(0,12,13,Math.PI*1.2,Math.PI*1.8);ctx.stroke();break;
   case 'snarl':ctx.moveTo(-12,4);ctx.lineTo(-4,0);ctx.lineTo(4,0);ctx.lineTo(12,4);ctx.stroke();break;
   case 'wobble':ctx.moveTo(-14,1);ctx.quadraticCurveTo(0,5,14,1);ctx.moveTo(-14,-4);ctx.quadraticCurveTo(-10,1,-14,7);ctx.moveTo(14,-4);ctx.quadraticCurveTo(10,1,14,7);ctx.stroke();break;
   case 'hmm':ctx.moveTo(-8,2);ctx.lineTo(8,-1);ctx.stroke();break;
-  case 'smile':ctx.moveTo(-16,-1);ctx.quadraticCurveTo(0,15,16,-1);ctx.stroke();break;
+  case 'smile':{
+   const [w,depth,skew]=mouth.drawing||[16,8,0];
+   ctx.moveTo(-w,-1-skew*.5);ctx.quadraticCurveTo(skew,2*depth-1,w,-1+skew*.5);ctx.stroke();break;
+  }
   case 'flat':ctx.moveTo(-11,1);ctx.lineTo(11,1);ctx.stroke();break;
   case 'small':ctx.arc(0,-3,6,Math.PI*.25,Math.PI*.75);ctx.stroke();break;
   case 'wide':ctx.arc(0,-10,18,Math.PI*.22,Math.PI*.78);ctx.stroke();break;
