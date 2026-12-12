@@ -218,15 +218,10 @@ const mobile=!window.johanssonDesktop&&(isIOS||touch);
 // Drawing detail follows the screen, not the input: a touchscreen laptop whose main pointer is a mouse or
 // trackpad draws like a desktop.
 const handheld=!window.johanssonDesktop&&(isIOS||matchMedia('(pointer:coarse)').matches);
-const graphics=graphicsProfile({mobile:handheld,tablet:handheld&&Math.min(innerWidth,innerHeight)>=700,safe:startupRecovery.safe,reduced:startupRecovery.reduced});
+const graphics=graphicsProfile({mobile:handheld,ios:isIOS,tablet:handheld&&Math.min(innerWidth,innerHeight)>=700,safe:startupRecovery.safe,reduced:startupRecovery.reduced});
 const highTier=graphics.shadows,shadows=graphics.shadows,canvas=$('#game');
-const dprGovernor=createResolutionGovernor();
-const renderDpr=()=>drawingDpr({width:innerWidth,height:innerHeight,deviceDpr:window.johanssonDesktop?1:window.devicePixelRatio||1,profile:graphics,scale:dprGovernor.scale});
-/**
- * Keeps the frame rate up on slower devices: if frames average slower than about 24 a
- * second for a few seconds, the drawing buffer steps down a notch. Sustained
- * headroom restores detail slowly, with a settling interval between changes.
- */
+const dprGovernor=createResolutionGovernor(graphics);
+const renderDpr=(width=innerWidth,height=innerHeight)=>drawingDpr({width,height,deviceDpr:window.johanssonDesktop?1:window.devicePixelRatio||1,profile:graphics,scale:dprGovernor.scale});
 /**
  * A "!" card over anyone who wants something today (people/friendship.js), the way a
  * life sim shows who has something to ask. Checked every couple of seconds, not every frame.
@@ -2387,7 +2382,14 @@ const contextRail=createContextRail({onAction:(id,event)=>{
 }});
 
 graphicsReady=true;
-function resizeRenderer(){if(concert?.active){concert.render();return;}const view=conversationViewport(innerWidth,innerHeight);renderer.setPixelRatio(renderDpr());renderer.setSize(view.width,view.height,false);canvas.style.width=view.width+'px';canvas.style.height=view.height+'px';camera.aspect=view.width/view.height;camera.updateProjectionMatrix()}
+function resizeRenderer(){if(concert?.active){concert.render();return;}const view=conversationViewport(innerWidth,innerHeight);const ratio=renderDpr(view.width,view.height);
+ // setPixelRatio also resizes at the previous orientation. Allocate the
+ // final buffer once and leave an unchanged canvas alone during dialogue.
+ if(renderer.setDrawingBufferSize){
+  if(renderer.getPixelRatio()!==ratio||canvas.width!==Math.floor(view.width*ratio)||canvas.height!==Math.floor(view.height*ratio))
+   renderer.setDrawingBufferSize(view.width,view.height,ratio);
+ }else{renderer.setPixelRatio(ratio);renderer.setSize(view.width,view.height,false);}
+ canvas.style.width=view.width+'px';canvas.style.height=view.height+'px';camera.aspect=view.width/view.height;camera.updateProjectionMatrix()}
 function setConversation(name,text=''){for(const g of [...world.people.map(p=>p.g),...(world.neighbours||[])])if(g.userData.playerConversation){delete g.userData.playerConversation;delete g.userData.chatHold;delete g.userData.speakingUntil;}if(name){neighbourChats.cancel();chatBubble.hide();}
  if(name&&!conversationName){conversationSide=0;shotCut=true;conversationShot='speaker';conversationCamera={rotation:camera.quaternion.clone(),playerVisible:player.visible};johansson?.play('Nod');}
  // Johansson's mouth moves on his own lines (onDialoguePhase), not on the other person's.
@@ -2747,7 +2749,7 @@ if(new URLSearchParams(location.search).has('audit'))window.__JOHANSSON_AUDIT__=
  /** What the renderer is carrying: shader programs, draw calls, triangles, geometries, textures. */
  get programKeys(){return (renderer.info.programs||[]).map(p=>p.name+' | '+p.cacheKey.slice(0,600));},
  get lightBudget(){return lightBudget.most;},
- get renderInfo(){const i=renderer.info;return {programs:i.programs?.length??0,calls:i.render.calls,triangles:i.render.triangles,geometries:i.memory.geometries,textures:i.memory.textures,releasedCanvases:releasedCanvasCount()};},
+ get renderInfo(){const i=renderer.info;return {resolutionScale:dprGovernor.scale,dpr:renderer.getPixelRatio(),buffer:[canvas.width,canvas.height],shadowSize:graphics.shadowSize,programs:i.programs?.length??0,calls:i.render.calls,triangles:i.render.triangles,geometries:i.memory.geometries,textures:i.memory.textures,releasedCanvases:releasedCanvasCount()};},
  concert:()=>openKaraoke(),
  get concertState(){return concert?.snapshot()||{active:false};},
  photo:()=>openPhotoStudio(),

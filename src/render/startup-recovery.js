@@ -33,21 +33,26 @@ export function createStartupRecovery({storage,now=()=>Date.now(),search='',even
 /** The 16 October 2026 look on every device (the creator, 2026-10-19: "pre October 18 standard graphics is
  * what we are looking for"): desktop, tablet and phone differ only in drawing resolution and shadow detail.
  * Reduced graphics is a recovery mode or the player's own choice, never a device class. */
-export function graphicsProfile({mobile=false,tablet=false,safe=false,reduced=safe}={}){
+export function graphicsProfile({mobile=false,tablet=false,ios=false,safe=false,reduced=safe}={}){
  const phone=mobile&&!tablet;
- return Object.freeze({dpr:safe?1:phone?1.5:mobile?1.85:2,shadows:!safe&&!phone,
-  shadowSize:safe||phone?0:mobile?1024:2048,shadowRadius:26,
+ // Safari doesn't report the chip. Allow native 1206×2622 or 1488×2266
+ // only after measuring sustained headroom. Cap larger iPads before scaling.
+ const retina=mobile&&ios&&!safe;
+ const canvasPixels=safe?650000:retina?3400000:null;
+ return Object.freeze({dpr:safe?1:retina?3:phone?1.5:mobile?1.85:2,shadows:!safe&&(!phone||retina),
+  shadowSize:safe?0:retina?1536:phone?0:mobile?1024:2048,shadowRadius:26,
   // The cartoon pipeline draws offscreen and reaches the canvas as one FXAA quad, so a
   // multisampled canvas would only hold memory (a 4x canvas on an iPad was about 150 MB).
   antialias:false,
-  samples:safe?0:4,pixelBudget:safe?650000:mobile?2.4e6:4.6e6,superScale:safe||mobile?1:1.25,
+  samples:safe?0:4,pixelBudget:canvasPixels??(mobile?2.4e6:4.6e6),superScale:safe||mobile?1:1.25,
   precompile:!safe,preferHalfFloat:true,postprocess:!reduced,
   streamDetails:!safe,cinematic:!safe,quietOpening:safe,
-  canvasPixels:safe?650000:null});
+  canvasPixels,retina});
 }
 /** Bound the screen buffer too; an offscreen cap alone leaves the native canvas large. */
 export function drawingDpr({width,height,deviceDpr=1,profile,scale=1}){
  // Retain the old one-scene-pixel-per-CSS-pixel floor within the hard budget.
- const base=Math.max(1,Math.min(deviceDpr||1,profile.dpr)*scale);
- return profile.canvasPixels?Math.min(base,Math.sqrt(profile.canvasPixels/Math.max(1,width*height))):base;
+ const limit=profile.canvasPixels?Math.sqrt(profile.canvasPixels/Math.max(1,width*height)):Infinity;
+ const native=Math.min(limit,deviceDpr||1,profile.dpr);
+ return Math.min(limit,Math.max(1,native*scale));
 }

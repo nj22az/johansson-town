@@ -79,6 +79,19 @@ float idEdge(vec2 uv){
  // Within one object a line too where a part of it stands well in front of the part beside it: what was modelled as
  // one mesh (the engine room's machinery, merged in Blender) still has its outlines, and an arm across a body its own.
  float tol=0.05+0.03*z;
+ // The ID and depth maps use nearest sampling at the composite resolution.
+ // At these radii the 16 spokes hit exactly the eight adjacent texels.
+ // Half-spokes can only repeat a neighbour or the centre. Stay clear of
+ // rounding boundaries and retain the full ring for wider foreground ink.
+ if(r>=0.75&&r<=1.49){
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+   if(x==0&&y==0)continue;
+   vec2 q=uv+vec2(float(x),float(y))*uTexel;
+   if(any(greaterThan(abs(texture2D(tId,q).rgb-c),vec3(0.001))))return 1.0;
+   if(abs(idViewZ(q)-z)>tol)return 1.0;
+  }
+  return 0.0;
+ }
  for(int i=0;i<16;i++){
   float a=float(i)*0.39269908;
   vec2 d=vec2(cos(a),sin(a))*uTexel*r;
@@ -110,6 +123,8 @@ vec3 inkColour(vec2 uv){
  // pass can clear it, and then the depth ink below sees nothing).
  // (at its own full strength: the town turns uStrength, its depth ink, down where that ink is busy)
  float idE=uIdOn>0.5?idEdge(uv):0.0;
+ // A full ID line already wins the max below. Skip five depth reads.
+ if(idE>0.5)return mix(uInk,col*0.42,0.22);
  float dc=linearDepth(uv);
  if(dc>uSkyDepth){return mix(col,mix(uInk,col*0.42,0.22),clamp(idE,0.0,1.0));}
 
@@ -206,6 +221,8 @@ void main(){
  float lMin=min(lM,min(min(lNW,lNE),min(lSW,lSE)));
  float lMax=max(lM,max(max(lNW,lNE),max(lSW,lSE)));
  vec2 dir=vec2(-((lNW+lNE)-(lSW+lSE)),((lNW+lSW)-(lNE+lSE)));
+ // In flat colours the four directional samples all point at cM.
+ if(all(equal(dir,vec2(0.0)))){gl_FragColor=vec4(cM,1.0);return;}
  float reduce=max((lNW+lNE+lSW+lSE)*0.25*0.18,1.0/128.0);
  float rcp=1.0/(min(abs(dir.x),abs(dir.y))+reduce);
  dir=clamp(dir*rcp,vec2(-8.0),vec2(8.0))*uTexel;
