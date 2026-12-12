@@ -11,7 +11,13 @@ test('airport signs present their textured front to the actual customer and gate
  installDOM();
  const group=new THREE.Group(),island=new THREE.Group(),anchors=new Map(),benches=[];
  island.position.set(AIRPORT_ISLAND.x,SEA_LEVEL,AIRPORT_ISLAND.z);island.rotation.y=AIRPORT_ISLAND.yaw;group.add(island);
- buildAirportDistrict({world:{group,airportIsland:{group:island},colliders:[]},register:(a,label)=>{anchors.set(label,a);if(label==='Sit on the bench')benches.push(a);},onAction(){}});
+ const actions=new Map(),world={group,airportIsland:{group:island},colliders:[],minutes:721};
+ let read;
+ buildAirportDistrict({world,register:(a,label,action)=>{anchors.set(label,a);actions.set(label,action);if(label==='Sit on the bench')benches.push(a);},onAction(kind,title,text){read={kind,title,text};}});
+ actions.get('Read the landing board')();
+ assert.equal(read.kind,'read');assert.match(read.text,/Next scheduled boat to Minato: 14:08/);
+ world.minutes=23*60;actions.get('Read the landing board')();
+ assert.match(read.text,/tomorrow: 08:08/);
  group.updateMatrixWorld(true);
  const ray=new THREE.Raycaster();
  function facesCustomer(text,label){

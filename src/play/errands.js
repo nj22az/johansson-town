@@ -213,11 +213,11 @@ export function errandTarget(state){
  if(!t)return null;
  const pickup=a.stage==='pickup',p=PLACE_BY_ID.get(pickup?t.from:t.to);
  return {x:p.x,z:p.z,stage:a.stage,placeId:p.id,
-  label:pickup?'Collect '+t.item+' at '+p.name:'Take '+t.item+' to '+p.name};
+  label:pickup?'Collect '+t.item+' at '+p.name:'Hand over '+t.item+' at '+p.name};
 }
 
 /**
- * Call as the player moves. At the giver's door the item is handed over ('picked-up', the giver's line, and the brisk
+ * Call only after deliberate interaction at the door. At the giver’s door the item is handed over ('picked-up', the giver's line, and the brisk
  * time starts); at the receiver's it is delivered ('delivered', the thank-you, the points). Otherwise null.
  */
 export function checkArrival(state,x,z,nowMs,radius=2.5){

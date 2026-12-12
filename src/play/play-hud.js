@@ -60,7 +60,7 @@ const fmt=n=>Math.max(0,Math.floor(Number(n)||0)).toLocaleString('en-GB');
 const detach=n=>{if(!n)return;if(typeof n.remove==="function")n.remove();else n.parentNode?.removeChild?.(n);};
 export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptErrand=()=>{},onJournal=()=>{},
  journalKey='KeyJ',currency={name:'Kukuru',glyph:'♥'},schedule=(fn,ms)=>setTimeout(fn,ms),cancel=id=>clearTimeout(id),
- reducedMotion}={}){
+ reducedMotion,minimal=false,canOpen=()=>true}={}){
  const el=(tag,cls,attrs={})=>{const e=doc.createElement(tag);if(cls)e.className=cls;for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
  const text=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
  const timers=new Set();
@@ -119,7 +119,8 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
  journal.append(head,tabs,body);
  backdrop.append(journal);
 
- host.append(strip,toasts,cards,backdrop);
+ if(!minimal)host.append(strip,toasts,cards);
+ host.append(backdrop);
  root?.append?.(host);
 
  // --- state ---
@@ -385,10 +386,10 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
    if(e.code==='Tab'){e.preventDefault?.();e.stopPropagation?.();moveFocus(e.shiftKey?-1:1);return;}
    if((e.code==='ArrowLeft'||e.code==='ArrowRight')&&Object.values(tabButtons).includes(doc.activeElement)){e.preventDefault?.();nextPage(e.code==='ArrowLeft'?-1:1);return;}
    // The journal is open: keys stay with it, so the walk keys do not move the player behind it.
-   if(/^(Key[WASDIJKL]|Arrow)/.test(e.code||''))e.stopPropagation?.();
+   e.stopPropagation?.();
    return;
   }
-  if(journalKey&&e.code===journalKey&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e.target)){
+  if(journalKey&&e.code===journalKey&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e.target)&&canOpen()){
    if(doc.documentElement?.classList?.contains?.('hud-photo'))return;
    openJournal();
   }

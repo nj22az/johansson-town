@@ -4,8 +4,7 @@ import {AIRPORT_PLAZA as P,AIRPORT_SHOPS,AIRPORT_GATES} from './airport-district
 import {airportWorld,AIRPORT_HEIGHT,AIRPORT_PUBLIC_FLOORS} from './airport-ground.js';
 import {TROPIC_PLACES,tropicHeight,tropicalPlantings} from './tropical-island.js';
 import {SEA_LEVEL} from './ocean.js';
-import {FERRY_TIMETABLE} from './ferry-timetable.js';
-import {serviceTime} from '../people/commuter-schedule.js';
+import {KITANO_BOARD,kitanoLandingNotice} from './kitano-pier-life.js';
 import {AIRPORT_ISLAND} from './airport-island.js';
 import {TREE_REBUILD,treeBarkEnvelope,PALM_VARIANTS,FOREST_VARIANTS} from './tree-designs.js';
 import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,shelfGoods} from './island-architecture.js';
@@ -13,7 +12,6 @@ import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,s
 import {buildLastLantern,buildLastLanternFar} from './last-lantern.js';
 
 /** Kitano's working terminal and the public stopping places along its walking trail. */
-const LAST_BOAT=serviceTime(FERRY_TIMETABLE.filter(s=>s.from==='airport'&&s.to==='town').at(-1).departs);
 const KIOSK_COLOUR=0x5fb7b0,KIOSK_ROOF=0x6f9a9c;
 export function buildAirportDistrict({world,register,onAction}){
  const root=world.airportIsland.group,materials=new Map(),yaw=root.rotation.y;
@@ -25,7 +23,7 @@ export function buildAirportDistrict({world,register,onAction}){
  const sign=(text,x,z,width=8,y=4,color=0x2f6f7a,turn=0)=>{const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=160;const c=canvas.getContext('2d');c.fillStyle='#'+color.toString(16).padStart(6,'0');c.fillRect(0,0,1024,160);c.fillStyle='#fff6e0';c.font='bold 46px sans-serif';c.textAlign='center';c.fillText(text,512,98,995);const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(width,1.2),new THREE.MeshBasicMaterial({map:t}));m.name=text+' sign';m.position.set(x,y,z);m.rotation.y=turn;root.add(m);
   // Read the right way round from behind as well: a second face, not the mirror of the first.
   const back=new THREE.Mesh(m.geometry,m.material);back.name=text+' sign back';back.rotation.y=Math.PI;back.position.z=-.01;m.add(back);return m;};
- const anchor=(x,z,label,kind,title,text,y=ground(x,z)+1)=>{const p=airportWorld(x,z),a=new THREE.Object3D();a.position.set(p[0],SEA_LEVEL+y,p[1]);world.group.add(a);register(a,label,()=>onAction(kind,title,text));return a;};
+ const anchor=(x,z,label,kind,title,text,y=ground(x,z)+1)=>{const p=airportWorld(x,z),a=new THREE.Object3D();a.position.set(p[0],SEA_LEVEL+y,p[1]);world.group.add(a);register(a,label,()=>onAction(kind,title,typeof text==='function'?text():text));return a;};
  /** A bench and its seat. `facing` 1 looks toward -v (the runway), -1 toward +v (the sea). */
  const bench=(id,x,z,facing,title,text,level)=>{
   const floor=level??Math.max(...[-.9,.9].map(dx=>tropicHeight(x+dx,z)));
@@ -76,7 +74,8 @@ export function buildAirportDistrict({world,register,onAction}){
   for(const d of [-1.68,1.68])box('Kitano trail sign post',[.12,1.8,.12],[u+c*d,floor+.9,v-s*d],0x72583d,true);
   anchor(u+s*1.1,v+c*1.1,label,'read','Kitano-jima',text,floor+.95);
  }
- routeBoard(-45,34.4,Math.PI,'Read the landing board',`For The Last Lantern, Coral Bay and Hinata lookout: follow the passenger walk to the terminal plaza and look for the timber trail gate. The two houses on the lane behind the cargo court are private homes. For Minato, board here. Last scheduled ferry: ${LAST_BOAT}. Be aboard before the departure horn.`,'KITANO-JIMA · ISLAND WALKS',1.22);
+ const b=KITANO_BOARD;
+ routeBoard(b.u,b.v,b.angle,'Read the landing board',()=>kitanoLandingNotice(world.minutes??720),'KITANO-JIMA · ISLAND WALKS',b.level);
  routeBoard(-8.8,45.4,Math.PI/2,'Read the trail fork sign','Continue downhill between the palms to Coral Bay and The Last Lantern. Turn uphill for Hinata lookout and Turtle Cove. Return uphill to the terminal plaza for the ferry.','CORAL BAY  /  HINATA',tropicHeight(-8.8,45.4));
  // The airport fence, all the way across the island, so the runway is never somewhere you walk.
  const F=TROPIC_PLACES.fence;let east=38;while(east<118&&tropicHeight(east+1,F)>.3)east++;

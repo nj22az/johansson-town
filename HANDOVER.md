@@ -1,3 +1,9 @@
+# Kitano's working day and quieter play · 12 December 2026
+
+[Kitano review notes and test walk](docs/KITANO-QUIET-LIFE.md). The working day and deliberate-only progress sit in the Kitano cleanup draft, not on the published main branch.
+
+---
+
 # Minato publication and Kitahama follow-up · 12 December 2026
 
 The cast update is live at https://nj22az.github.io/johansson-town/ from main at 47b2c11. GitHub Pages published successfully and the public boot asset and source hash matched. The thirteen gallery photographs use that build in local Chromium with staged poses, camera and placement. They show Johansson and sixteen residents. The Sakura Shōten spinoff is unchanged.
