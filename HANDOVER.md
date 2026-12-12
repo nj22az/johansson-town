@@ -1,3 +1,27 @@
+# Minato street life and character studies
+
+Johansson Town · 12 December 2026
+
+The interiors and the separate Sakura Shōten game were left alone. Kitahama’s gate stories and two-part park conversation were published at 293de19. This second pass is on the local branch minato-street-life at 065477a.
+
+## Review route
+
+Start by Sato Ramen and walk along the shop side of Main Street. Look up from both directions for the two printed pennants. At dusk, follow the seawall to see the shorter marine fittings. From the beach, walk north toward Johansson Mart and take the turn at the blue Kitahama sign. The illustrated sign is at Kitahama Pocket Park.
+
+## Portraits
+
+The photographs use the game’s WebGL renderer and three posed characters. They include an alternate cuffed shirt, name badge and finger pose for Vy, a head tilt for Thuan and a 3D mitarashi skewer held by Thao. The helper outfit and dango are portrait assets. They do not replace the default clothes or create a new restaurant order. The three portrait helpers in tools/minato-portraits.js use game modules and local coordinates. Place their root or group in a scene looking from positive Z. The posed portraits use a daylight setup with character shadow reception reduced for close-ups.
+
+## Files
+
+Choose one patch against commit 293de19. Minato.patch contains the rebuilt game and the source. Minato-source.patch contains the editable files and guide images. Run npm run build:runtime after applying the source patch. The images in the gallery and Photos.zip are real local renders with the HUD hidden. The gallery runs offline.
+
+## Verification
+
+The public site’s source digest matched the 293de19 build. Publication, iPhone startup, all three ferry checks and the island tree review passed. The published guard reported six failures. Local changes in 065477a passed the six previously failing checks covering Mr Fujita’s towel, chair and hand contacts, glass and wrist motion, the animation baseline and the resident guide. No thresholds or baselines were relaxed. The complete remote guard has not run on the local revision. The runtime package, street lighting, signage, park, residential layout, rigged eyes, face lighting, wardrobe and posed skewer checks passed locally. The runtime build still warns about large chunks.
+
+---
+
 # Minato publication and Kitahama follow-up · 12 December 2026
 
 The cast update is live at https://nj22az.github.io/johansson-town/ from main at 47b2c11. GitHub Pages published successfully and the public boot asset and source hash matched. The thirteen gallery photographs use that build in local Chromium with staged poses, camera and placement. They show Johansson and sixteen residents. The Sakura Shōten spinoff is unchanged.
