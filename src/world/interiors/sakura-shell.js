@@ -1,3 +1,4 @@
+import {floorFinish} from './sakura-floor-finish.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
@@ -158,19 +159,15 @@ function buildCeilingAndFloor(page){
  // A shade under white, so the tubes' sheen (sakura-surfaces.js) shows on it.
  const floorMat=new THREE.MeshStandardMaterial({color:0xd9d6cf,roughness:.6});
  if(page){
-  // One 60 cm tile: a pale, slightly cool terrazzo with a fine joint round it, as a
-  // konbini floor is laid. Brighter than it was, so the tubes' sheen reads on it.
-  const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');
-  ctx.fillStyle='#efebe2';ctx.fillRect(0,0,512,512);
-  let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let i=0;i<2600;i++){ctx.fillStyle=['#cfc6b4','#bdb3a0','#faf8f2','#aea493','#d9d0bf','#c3cbc9'][i%6];const s=1+rnd()*4;ctx.fillRect(rnd()*512,rnd()*512,s,s);}
-  ctx.strokeStyle='#d2c9b6';ctx.lineWidth=4;ctx.strokeRect(0,0,512,512);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((S.eastX-S.westX)/.6,(S.floorFront-S.partitionZ)/.6);t.anisotropy=8;
-  floorMat.map=t;
+  floorMat.map=floorFinish('shop',S.westX,S.eastX,S.partitionZ,S.floorFront,SAKURA_LAYOUT.colliders);
  }else floorMat.color.setHex(0xe9e1cf);
  const shopFloor=new THREE.Mesh(floorWithout(S.westX,S.eastX,S.partitionZ,S.floorFront,SAKURA_FLOOR_INSETS),floorMat);
  shopFloor.name='sakura-floor';shopFloor.receiveShadow=true;out.push(shopFloor);
  const back=new THREE.Mesh(new THREE.PlaneGeometry(S.backEastX-S.backWestX,S.partitionZ-S.backZ),new THREE.MeshStandardMaterial({color:0xb4b1a8,roughness:.9}));
+ if(page){
+  back.material.color.setHex(0xffffff);
+  back.material.map=floorFinish('stockroom',S.backWestX,S.backEastX,S.backZ,S.partitionZ,SAKURA_LAYOUT.colliders);
+ }
  back.rotation.x=-Math.PI/2;back.position.set(0,.001,(S.partitionZ+S.backZ)/2);back.name='sakura-floor back room';back.receiveShadow=true;out.push(back);
  return out;
 }

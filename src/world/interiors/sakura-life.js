@@ -204,7 +204,7 @@ function buildShopFloor(parent,anchor,action){
   mesh(new THREE.BoxGeometry(.52,.04,.24),tray,U.x,.02,U.z,'Umbrella stand tray');
   for(const sx of [-1,1])for(const sz of [-1,1])mesh(new THREE.CylinderGeometry(.01,.01,.52,6),steel,U.x+sx*.24,.28,U.z+sz*.1,'Umbrella stand post');
   for(const y of [.3,.52])for(const sz of [-1,1])mesh(new THREE.BoxGeometry(.5,.015,.015),steel,U.x,y,U.z+sz*.1,'Umbrella stand rail');
-  for(let i=0;i<4;i++){const ring=mesh(new THREE.TorusGeometry(.045,.007,6,16),steel,U.x-.18+i*.12,.52,U.z,'Umbrella stand ring');ring.rotation.x=Math.PI/2;}
+  for(let i=0;i<4;i++){const ring=mesh(new THREE.TorusGeometry(.045,.007,5,12),steel,U.x-.18+i*.12,.52,U.z,'Umbrella stand ring');ring.rotation.x=Math.PI/2;}
   const umbrella=(colour,i,lean,clear=false)=>{
    const g=new THREE.Group();g.position.set(U.x-.18+i*.12,.06,U.z);g.rotation.set(lean,0,lean*.6);g.name='Umbrella';group.add(g);
    const cloth=clear?std(0xeef4f6,{transparent:true,opacity:.55,roughness:.15}):std(colour,{roughness:.55});
@@ -213,7 +213,7 @@ function buildShopFloor(parent,anchor,action){
    const strap=new THREE.Mesh(new THREE.CylinderGeometry(.037,.037,.03,8),clear?std(0xd8e2e6):std(new THREE.Color(colour).multiplyScalar(.7).getHex()));strap.position.y=.48;g.add(strap);
    const tip=new THREE.Mesh(new THREE.CylinderGeometry(.006,.004,.06,6),std(0x9aa1a4,{metalness:.5}));tip.position.y=.03;g.add(tip);
    const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.24,6),std(0x9aa1a4,{metalness:.5}));shaft.position.y=.78;g.add(shaft);
-   const handle=new THREE.Mesh(new THREE.TorusGeometry(.04,.011,8,14,Math.PI),std(clear?0xe8e2d6:0x3a2a1e,{roughness:.4}));handle.position.set(.04,.9,0);handle.rotation.z=Math.PI;g.add(handle);
+   const handle=new THREE.Mesh(new THREE.TorusGeometry(.04,.011,6,12,Math.PI),std(clear?0xe8e2d6:0x3a2a1e,{roughness:.4}));handle.position.set(.04,.9,0);handle.rotation.z=Math.PI;g.add(handle);
    const grip=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.09,8),handle.material);grip.position.y=.86;g.add(grip);
   };
   umbrella(0xd7263d,0,.05);umbrella(0x27304d,1,-.04);umbrella(0xffffff,3,.06,true);

@@ -54,3 +54,25 @@ test('the delivery door has a clear trolley route and incoming cartons rest on t
  for(const c of cases)assert.ok(Math.abs(new THREE.Box3().setFromObject(c).min.y-.129)<.001);
  shop.dispose();
 });
+
+test('cold case tickets stay on the shelves and sliding doors clear one another',async()=>{
+ installDOM();
+ const {SAKURA_SHELVES}=await import('../src/world/interiors/sakura-layout.js');
+ const room=new THREE.Group(),shop=buildSakuraInterior({room,reg(){},action(){},exit(){}});
+ await shop.ready();
+ const fridge=shop.refrigerator;
+ const tickets=shop.advertising.labels.filter(l=>l.price&&SAKURA_SHELVES[l.id]?.fridge!=null);
+ const shelves=Object.values(SAKURA_SHELVES).filter(s=>s.fridge!=null);
+ assert.equal(tickets.length,shelves.reduce((n,s)=>n+s.levels.length,0));
+ for(const amount of [0,.5,1]){
+  const doors=fridge.doors.map(({door},i)=>{
+   fridge.hold(i,amount);
+   return new THREE.Box3().setFromObject(door);
+  });
+  for(const [i,d] of doors.entries()){
+   assert.ok(doors.slice(i+1).every(other=>!d.intersectsBox(other)));
+   for(const {position:[,,z]} of tickets)assert.ok(z<d.min.z&&z> -3.227);
+  }
+ }
+ shop.dispose();
+});

@@ -1,3 +1,4 @@
+import {sakuraCarton} from './sakura-carton.js';
 import {preloadTradePosters,mountTradePosters} from './sakura-trade-posters.js';
 import {buildSakuraBaskets} from './sakura-baskets.js';
 import * as THREE from '../../../vendor/three.module.js';
@@ -7,7 +8,7 @@ import {shopProductTemplate,shopProductMaterials} from '../../commerce/shop-prod
 import {sakuraProductTemplate} from './sakura-food-products.js';
 import {buildSakuraCounterDetail} from './sakura-counter-detail.js';
 import {createStoreAdvertising} from './store-advertising.js';
-import {createShopRefrigerator} from './shop-refrigerator.js';
+import {createShopRefrigerator,COLD_LABEL_Z} from './shop-refrigerator.js';
 import {townCalendarAt} from '../../town-clock.js';
 import {buildMedicineShelf,hangWallPosters,createWindowDecorations} from './sakura-dressing.js';
 import {SAKURA_LAYOUT,SAKURA_SHELVES,SAKURA_DRESSING,SAKURA_BACKBAR,SAKURA_TILL_CABINET,BUN_STEAMER,COPY_MACHINE} from './sakura-layout.js';
@@ -105,7 +106,11 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
    const along=(column-(across-1)/2)*gap.spacing,depth=(row-(rows-1)/2)*gap.depth;
    const x=shelf.x+Math.cos(shelf.yaw)*along+Math.sin(shelf.yaw)*depth,z=shelf.z-Math.sin(shelf.yaw)*along+Math.cos(shelf.yaw)*depth;
    const y=shelf.levels[level]+.002-template.bounds.min.y;
-   dummy.position.set(x,y,z);dummy.rotation.set(0,shelf.yaw,0);dummy.updateMatrix();pair.forEach(m=>m.setMatrixAt(slot,dummy.matrix));
+   // Slightly turned packs after hand facing. Keep the corners inside
+   // half the free space on both axes, including the rear row.
+   const slack=Math.max(0,Math.min(gap.spacing-size.x,gap.depth-size.z));
+   const turn=Math.min(.09,.65*slack/Math.max(size.x,size.z)) * Math.sin(slot*37+column*17+level);
+   dummy.position.set(x,y,z);dummy.rotation.set(0,shelf.yaw+turn,0);dummy.updateMatrix();pair.forEach(m=>m.setMatrixAt(slot,dummy.matrix));
    const k=flavourForColumn(spec.id,column,across);setFlavour(art,slot,spec.id,k);pair[0].setColorAt(slot,flavourTint(spec.id,k));
    return {x,y,z,along};
   };
@@ -121,7 +126,7 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
   }
   pair.forEach(m=>m.computeBoundingSphere());batches.push({spec,pair,matrices});
   const front=new THREE.Vector3(Math.sin(shelf.yaw),0,Math.cos(shelf.yaw));
-  for(const level of shelf.levels)advertising.label(spec.id==='bun'?'buns':spec.id,[shelf.x+front.x*(shelf.fridge!=null?.34:.12),level-.025,shelf.z+front.z*(shelf.fridge!=null?.34:.12)],.23,.075,{price:spec.id!=='bun',yaw:shelf.yaw});
+  for(const level of shelf.levels)advertising.label(spec.id==='bun'?'buns':spec.id,[shelf.x+front.x*.12,level-.025,shelf.fridge!=null?COLD_LABEL_Z:shelf.z+front.z*.12],.23,.075,{price:spec.id!=='bun',yaw:shelf.yaw});
   const o=anchor([shelf.x+front.x*.17,shelf.levels.at(-1)+.14,shelf.z+front.z*.17],'Examine '+(spec.brand||'SAKURA')+' · '+spec.name,()=>action('store-item',spec.name,{...spec,jp:spec.jp||"Meat bun",text:spec.text||'A wrapped steamed bun to take away.'}));o.userData.storeItem=spec.id;
  }
  buildShelfEdges(room);
@@ -179,7 +184,7 @@ export function buildSakuraInterior({room,reg,action,exit,stair=()=>{}}){
  anchor(layout.exit,'Exit to street',exit);
  // Back-room cartons: open Thuan's Storage restock (navigate, not iframe).
  // Stock cartons carry the same generated Sakura label as delivered cartons.
- const carton=shopProductTemplate('stock');for(const z of [-5.95,-6.25])for(const x of [.15,.65,1.15]){const group=new THREE.Group();group.position.set(x,.129-carton.bounds.min.y,z);room.add(group);group.add(new THREE.Mesh(carton.body,materials[0]),new THREE.Mesh(carton.art,materials[1]));}
+ const carton=sakuraCarton();for(const z of [-5.95,-6.25])for(const x of [.15,.65,1.15]){const group=new THREE.Group();group.position.set(x,.129-carton.bounds.min.y,z);room.add(group);group.add(new THREE.Mesh(carton.body,materials[0]),new THREE.Mesh(carton.art,materials[1]));}
  // SK-ST-004: supplier campaigns above the stockroom's old stand-ups, with clear aisle Look anchors.
  mountTradePosters('stockroom',{parent:room,register:reg,onView:id=>action('trade-poster',id)});
  // Bright, even konbini light: warm white from the tubes, a pale floor bounce rather

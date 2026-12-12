@@ -1,3 +1,4 @@
+import {sakuraCarton} from './sakura-carton.js';
 import {addOwnedCharacter} from '../../people/owned-characters.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {stockroomBeerBatch,deliveryOnigiri} from './stockroom-products.js';
@@ -123,7 +124,7 @@ function stockRack(k){
   ['rolls','tissue','rolls','flat','tissue','rolls','flat','tissue'],
  ];
  const width={orikon:.53,water:.33,tea:.40,coffee:.38,noodles:.46,coffeeTray:.42,beerTray:.42,teaTray:.42,stock:.34,rolls:.46,tissue:.48,flat:.64};
- const stock=shopProductTemplate('stock');
+ const stock=sakuraCarton();
  const stockAt=[];
  R.levels.forEach((top,level)=>{
   R.units.forEach(([x0,x1],u)=>{

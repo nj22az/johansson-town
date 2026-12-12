@@ -1,3 +1,4 @@
+import {buildCounterCards} from './sakura-counter-cards.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {buildSakuraHotFood} from './sakura-counter-detail.js';
@@ -73,7 +74,7 @@ function buildCheer(room){
  // the whole ceiling did (docs/SAKURA-SHOP-PLAN.md).
  // Round POP cards hanging on threads over the islands: sale, new, oden, stamp card.
  // One card, over what it is about: the new crisps. The till canopy already says oden.
- const pops=[["New release!",'NEW',0xf06ba8,-1.55,1.9]];
+ const pops=[["新発売",'NEW',0xf06ba8,-1.55,1.9]];
  for(const [jp,en,colour,x,z] of pops){
   const hex='#'+colour.toString(16).padStart(6,'0');
   // Lettered to fit inside the white disc, with the corners left clear.
@@ -87,7 +88,7 @@ function buildCheer(room){
   add(room,new THREE.CylinderGeometry(.003,.003,.5,4),string,x,2.7,z,'Sakura POP thread');
  }
  // Welcome mat inside the door, and paw-print stickers from the door to the till.
- const matTex=sign(512,256,(ctx,w,h)=>{ctx.fillStyle='#2a8fcc';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff';ctx.lineWidth=12;ctx.strokeRect(14,14,w-28,h-28);signText(ctx,"Welcome",w/2,h*.45,62,'#ffffff');signText(ctx,'SAKURA SHOP',w/2,h*.75,30,'#ffe28a');});
+ const matTex=sign(512,256,(ctx,w,h)=>{ctx.fillStyle='#12685e';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff';ctx.lineWidth=12;ctx.strokeRect(14,14,w-28,h-28);signText(ctx,"いらっしゃいませ",w/2,h*.43,52,'#ffffff');signText(ctx,'SAKURA SHOP',w/2,h*.75,30,'#ffe28a');});
  const welcome=add(room,new THREE.PlaneGeometry(1.5,.75),new THREE.MeshStandardMaterial({map:matTex,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),0,.010,3.35,'Sakura welcome mat');welcome.rotation.x=-Math.PI/2;
  const paw=sign(128,128,(ctx,w,h)=>{ctx.fillStyle='#f06ba8';ctx.beginPath();ctx.ellipse(w/2,h*.62,26,22,0,0,Math.PI*2);ctx.fill();for(const [dx,dy] of [[-30,-14],[-11,-30],[11,-30],[30,-14]]){ctx.beginPath();ctx.arc(w/2+dx,h*.5+dy,10,0,Math.PI*2);ctx.fill();}});
  const pawMat=new THREE.MeshStandardMaterial({map:paw,transparent:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,depthWrite:false});
@@ -168,7 +169,7 @@ function buildBand(room){
 export function buildSakuraBand(room){
  buildBand(room);
  // The shop's crest now rides on the till canopy, once, rather than on the counter too.
- buildTillCanopy(room);buildCigaretteRack(room);buildTillFloor(room);
+ buildTillCanopy(room);buildCounterCards(room);buildCigaretteRack(room);buildTillFloor(room);
 }
 
 /**
@@ -183,12 +184,15 @@ function buildTillCanopy(room){
  const T=TILL_CANOPY,len=T.z1-T.z0,h=T.y1-T.y0;
  const face=sign(2048,Math.round(2048*h/len),(ctx,w,H)=>{
   ctx.fillStyle='#fbf8f0';ctx.fillRect(0,0,w,H);
-  const band=H*.17;
-  [['#f2c21a',H-band*3],['#f08a1c',H-band*2],['#d7263d',H-band]].forEach(([c,y])=>{ctx.fillStyle=c;ctx.fillRect(0,y,w,band);});
-  ctx.fillStyle='#d7263d';ctx.fillRect(0,0,w,H*.05);
-  const textY=(H-band*3)*.55;
-  signText(ctx,'Tobacco · Stamps · Ferry tickets',w*.2,textY,Math.round(H*.24),'#3a2a1e');
-  signText(ctx,'Hot snacks · Oden',w*.8,textY,Math.round(H*.24),'#3a2a1e');
+  for(const [i,col] of ['#ffbe13','#f07021','#d7263d'].entries()){
+   ctx.fillStyle=col;ctx.fillRect(0,H*(.70+i*.10),w,H*.105);
+  }
+  ctx.fillStyle='#d7263d';ctx.fillRect(0,0,w,H*.045);
+  for(const [x,jp,en] of [[.23,'たばこ ・ 切手 ・ 船のきっぷ','TOBACCO    /    STAMPS    /    FERRY TICKETS'],
+    [.77,'肉まん ・ おでん ・ からあげ','STEAMED BUNS    /    ODEN    /    FRIED CHICKEN']]){
+   signText(ctx,jp,w*x,H*.26,Math.round(H*.31),'#a32132');
+   signText(ctx,en,w*x,H*.55,Math.round(H*.147),'#184f48');
+  }
   // The crest: a round badge breaking over the stripes, as the chains' logos did.
   const cx=w/2,cy=H*.5,r=H*.47;
   ctx.fillStyle='#d7263d';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
@@ -197,7 +201,7 @@ function buildTillCanopy(room){
   ctx.fillStyle='#f2a6b8';for(let k=0;k<5;k++){const a=k*Math.PI*2/5-Math.PI/2;ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*r*.3,cy-r*.12+Math.sin(a)*r*.3,r*.2,r*.13,a,0,Math.PI*2);ctx.fill();}
   ctx.fillStyle='#f2c21a';ctx.beginPath();ctx.arc(cx,cy-r*.12,r*.1,0,Math.PI*2);ctx.fill();
   signText(ctx,'Sakura',cx,cy+r*.5,Math.round(r*.4),'#d7263d');
-  signText(ctx,'SAKURA SHOP',cx-w*.11,H*.14+band*.1,Math.round(H*.1),'#fbf8f0');
+
  });
  const plain=new THREE.MeshStandardMaterial({color:0xf3eee2,roughness:.8});
  const front=new THREE.MeshBasicMaterial({map:face,toneMapped:false});

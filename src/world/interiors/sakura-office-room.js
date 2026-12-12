@@ -1,3 +1,4 @@
+import {floorFinish} from './sakura-floor-finish.js';
 import {fitStaffStore} from './sakura-stores.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {mergeGeometries} from '../../../vendor/BufferGeometryUtils.js';
@@ -119,7 +120,13 @@ export function buildSakuraOfficeRoom({room,reg,action,collider=()=>{},downstair
  // -1.8 at the hall's back): four boards that meet edge to edge, none over another (the top landing used to be a second
  // floor laid in the hall's, and flashed on the phone).
  // West of the stairwell the floor and the rear wall run under its wall (x -5.73..-5.65), which goes up to the ceiling.
- for(const [x0,x1,z0,z1] of [[-hw,hw,-3.36,front],[-hw,-5.73,back,-3.36],[-2.05,hw,-4.96,-3.36],[-1.8,hw,back,-4.96]])box([x1-x0,.12,z1-z0],[(x0+x1)/2,-.06,(z0+z1)/2],0x947354,'Office timber floor');
+ const fittings=U.items.filter(p=>p.at[1]===0).map(({at:[x,,z],size:[w,,d]})=>({x,z,w,d}));
+ const boards=new THREE.MeshStandardMaterial({roughness:.74,map:canPaint()?floorFinish('timber',-hw,hw,back,front,fittings):null});
+ for(const [x0,x1,z0,z1] of [[-hw,hw,-3.36,front],[-hw,-5.73,back,-3.36],[-2.05,hw,-4.96,-3.36],[-1.8,hw,back,-4.96]]){
+  const piece=box([x1-x0,.12,z1-z0],[(x0+x1)/2,-.06,(z0+z1)/2],boards,'Office timber floor');
+  const {uv,position:p}=piece.geometry.attributes;
+  for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+piece.position.x+hw)/O.width,(front-p.getZ(i)-piece.position.z)/(front-back));
+ }
  box([.12,H,front-back],[-hw,H/2,(front+back)/2],PLASTER,'Office north wall');
  box([O.width,.12,front-back],[0,H+.06,(front+back)/2],0xf1eadb,'Office ceiling');
  // The back wall: the stairwell opens behind it (sakura-stairs.js buildSakuraStairHead) under a lintel; the fire door is a door.
