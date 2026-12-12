@@ -1,5 +1,5 @@
 /**
- * The island game loop's HUD: the objective chip with its compass arrow, the level badge, reward toasts, the level-up
+ * The island game loop's HUD: the objective chip with its compass arrow, the journal button, reward toasts, the level-up
  * and keepsake cards, and the stamp card / journal panel. Plain DOM, no three.js; styled by play-hud.css.
  *
  * It keeps to the quiet HUD's ruling (src/ui/quiet-hud.js, the owner, 20 October 2026: "this nice picture is almost
@@ -72,7 +72,7 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
  const host=el('div','play-hud',{id:'playHud'});
  if(reduced())host.classList.add('play-reduced');
 
- // --- the strip: objective chip and level badge (top right) ---
+ // --- the strip: objective chip and journal button (top right) ---
  const strip=el('div','play-strip');
  const objective=el('div','play-objective',{id:'playObjective',role:'status','aria-live':'off'});
  objective.hidden=true;
@@ -83,10 +83,10 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
  objective.append(objIcon,objText,objDist,compass);
 
  const badge=el('button','play-badge',{id:'playBadge',type:'button','aria-haspopup':'dialog','aria-controls':'playJournal','aria-expanded':'false'});
- const badgeLevel=el('span','play-badge-level');
- const badgeTitle=el('span','play-badge-title');
- const bar=el('span','play-bar',{'aria-hidden':'true'});const barFill=el('span','play-bar-fill');bar.append(barFill);
- badge.append(badgeLevel,badgeTitle,bar);
+ const journalLabel=el('span','play-badge-level');
+ journalLabel.textContent='Journal';
+ badge.setAttribute('aria-label','Open the island journal');
+ badge.append(journalLabel);
  strip.append(objective,badge);
 
  // --- toasts and cards ---
@@ -153,17 +153,14 @@ export function createPlayHud({doc=globalThis.document,root=doc?.body,onAcceptEr
  }
  function clearObjective(){setObjective({text:''});angleKey=null;}
 
- // ---------- level badge ----------
+ // ---------- progress inside the journal ----------
  function setProgress({level=1,title='',points=0,into=0,span=0}={}){
   const frac=span>0?Math.min(1,Math.max(0,into/span)):1;
   const key=`${level}|${title}|${points}|${Math.round(frac*1000)}`;
   if(key===progKey)return;progKey=key;
-  text(badgeLevel,`Lv ${level}`);
-  text(badgeTitle,title);
   const scale=`scaleX(${frac.toFixed(3)})`;
-  barFill.style.transform=scale;jBarFill.style.transform=scale;
+  jBarFill.style.transform=scale;
   const toNext=span>0?`${fmt(span-into)} ${currency.name} to level ${level+1}`:'Top level';
-  badge.setAttribute('aria-label',`Level ${level}, ${title}. ${toNext}. Open the island journal`);
   text(jLevel,`Level ${level} · ${title} · ${fmt(points)} ${currency.name}`);
   jBar.setAttribute('aria-valuenow',String(Math.round(frac*100)));
   jBar.setAttribute('aria-valuetext',toNext);

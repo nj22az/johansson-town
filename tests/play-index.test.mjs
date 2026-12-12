@@ -51,7 +51,7 @@ test('walking up to a stamp stand presses the stamp once and gives Kukuru',()=>{
  assert.ok(state.stamps.collected[s.id],'stamped');
  assert.equal(state.progress.stats.stamps,1);
  assert.ok(state.progress.points>=welcome+STAMP_POINTS);
- assert.ok(lines.some(l=>l.startsWith(`Stamped: ${s.name}`)));
+ assert.deepEqual(lines,[],'welcome and stamp collection leave the conversation channel clear');
  const pts=state.progress.points;
  play.update(.5,{x:s.x+.4,z:s.z,yaw:0,minutes:600});
  assert.equal(state.progress.points,pts,'a stamp is pressed once');

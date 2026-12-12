@@ -168,7 +168,7 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   function save(){
     if(globalThis.__JOHANSSON_TITLE_PREVIEW__)return false;
     let saved=false;
-    if(travelProgress(state).unlocked&&!state.quickTravelNotified){state.quickTravelNotified=true;state.notes.push('Earned the town shortcuts: Tama is home and Chin’s workshop route is complete.');say('Town shortcuts unlocked! Quick travel is now in your Town Book.',7);}
+    if(travelProgress(state).unlocked&&!state.quickTravelNotified){state.quickTravelNotified=true;state.notes.push('Earned the town shortcuts: Tama is home and Chin’s workshop route is complete.');}
     try {state.avatarRecipe=encodeRecipe(playerRecipe());retainArchive(state.documentArchive,getMinutes());const locations=getResidentLocations();if(locations)state.residentLocations=locations;state.minutes=getMinutes();const savedAt=Date.now();saved=writeSave(localStorage,activeSlot(localStorage),JSON.stringify({...state,savedAt}));if(!saved)throw Error('storage full');state.savedAt=savedAt;touchPlayer(localStorage,savedAt);$('#saveState').textContent='PROGRESS SAVED';}
     catch {$('#saveState').textContent='SAVING UNAVAILABLE';}
     $('#wallet').textContent=purse();

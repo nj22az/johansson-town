@@ -1,4 +1,4 @@
-import {STAMPS,stampById,normalizeStampState,nearbyStamp,collectStamp,nearestUncollected,drawStampFace,buildStampMarkers} from './stamps.js';
+import {STAMPS,stampById,normalizeStampState,nearbyStamp,collectStamp,drawStampFace,buildStampMarkers} from './stamps.js';
 import {normalizeErrandState,offerErrands,acceptErrand,abandonErrand,briskRemaining,errandTarget,checkArrival,errandTemplate,errandPlace,errandDayKey,pointsFor} from './errands.js';
 import {normalizeProgress,award,recordStat,visitDay,progressView,achievementList,dailyWelcome,deviceDayKey,UNLOCKS,CURRENCY} from './progress.js';
 import {createPlayHud} from './play-hud.js';
@@ -23,9 +23,7 @@ import {onsenOpen} from '../world/onsen-layout.js';
  * - Kukuru, the island's goodwill (progress.js): points from both, levels with warm titles, keepsakes and stamp card
  *   covers, and a daily welcome that grows with a streak of days.
  *
- * The journal (play-hud.js) holds the card, the day's errands and the keepsakes; the HUD's objective chip points the way
- * to the errand's next door or the nearest stamp not yet pressed. Feedback (juice.js) is quiet: a soft chime, a puff of
- * paper, a "+10" that rises and goes. Kept in the save as `state.play`, per player, through the year's turn.
+ * Progress stays in the journal and save. Only a chosen errand gets live directions.
  */
 
 export const STAMP_POINTS=10,QUARTER_POINTS=15,CARD_POINTS=50;
@@ -85,18 +83,12 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
 
  const cover=()=>{const got=UNLOCKS.filter(u=>u.kind==='cover'&&play.progress.unlocked.includes(u.id));return got.at(-1)?.id||null;};
  function showProgress(){hud?.setProgress(progressView(play.progress));hud?.setCover?.(cover());}
- function report(result,info){
-  if(!result)return;
-  hud?.showAward(result,info);
-  if(result.levelUp){juice?.sfx('levelup');diary(`Reached level ${result.levelUp.to}: ${result.levelUp.title}.`,{kind:'discovery',weight:2,id:'play-level-'+result.levelUp.to});}
-  else if(result.newAchievements?.length)juice?.sfx('achievement');
-  showProgress();
- }
- /** Award points, then the stats that go with them, reporting each level-up and keepsake once. */
+ // Passive discoveries never interrupt a walk or compete with a conversation.
  function give(points,reason,kind,stats=[]){
   const day=deviceDayKey();
-  report(award(play.progress,{points,reason,kind,dayKey:day}),{points,reason});
-  for(const [key,n=1] of stats)report(recordStat(play.progress,key,n,day),{});
+  award(play.progress,{points,reason,kind,dayKey:day});
+  for(const [key,n=1] of stats)recordStat(play.progress,key,n,day);
+  showProgress();
  }
 
  function stampCards(){
@@ -148,30 +140,25 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   return true;
  }
 
- function pressStamp(id,x,z){
+ function pressStamp(id){
   const res=collectStamp(play.stamps,id,new Date(now()));
   if(!res.fresh)return;
   const s=stampById(id);
   markers?.markCollected(id);
-  const y=groundHeight(s.x,s.z)+1.6;
-  juice?.sfx('stamp');juice?.burst(v3(s.x,y,s.z),{kind:'stamp',colour:0xc0262d});juice?.floatText(v3(s.x,y+.3,s.z),`+${STAMP_POINTS}`);
-  say(`Stamped: ${s.name} (${res.count} of ${res.total}). ${s.flavour}`,4);
   diary(`Pressed the ${s.name} stamp on the island stamp card.`,{kind:'discovery',weight:1,id:'stamp-'+id});
   give(STAMP_POINTS,`Stamp: ${s.name}`,'stamp',[['stamps']]);
   if(res.completedQuarter){give(QUARTER_POINTS,`Every stamp in ${res.completedQuarter}`,'stamp',[['quartersComplete']]);}
-  if(res.completedAll){give(CARD_POINTS,'The whole stamp card!','stamp',[['stampCardsComplete']]);juice?.burst(v3(s.x,y,s.z),{kind:'levelup'});}
+  if(res.completedAll)give(CARD_POINTS,'The whole stamp card!','stamp',[['stampCardsComplete']]);
   dirty=true;save();
  }
 
  function arrive(ev){
-  const t=ev.errand,p=errandPlace(ev.type==='picked-up'?t.from:t.to);
-  const at=p?v3(p.x,groundHeight(p.x,p.z)+1.5,p.z):null;
+  const t=ev.errand;
   if(ev.type==='picked-up'){
    juice?.sfx('pickup');
    say(`${ev.who}: "${ev.line}"`,4);
   }else{
    juice?.sfx('deliver');
-   if(at){juice?.burst(at,{kind:'deliver'});juice?.floatText(at,`+${ev.points}`);}
    say(`${ev.who}: "${ev.line}"`,4);
    diary(`Carried ${t.item} from ${t.giver} to ${t.receiver}.`,{kind:'discovery',weight:1,id:'errand-'+t.id,who:[t.receiver]});
    const stats=[['errands']];if(ev.brisk)stats.push(['briskErrands']);
@@ -186,7 +173,6 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   if(v.firstVisitToday){
    const pts=dailyWelcome(v.streak);
    const reason=v.streak>1?`Welcome back · ${v.streak} days in a row`:'Welcome to the island';
-   report(v,{});
    give(pts,reason,'welcome');
    save();
   }
@@ -202,9 +188,7 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
    return;
   }
   ring?.setVisible(false);
-  const n=nearestUncollected(play.stamps,x,z);
-  if(n)hud?.setObjective({text:`Stamp: ${n.stamp.name}`,distance:n.distance,bearing:bearingTo(yaw,x,z,n.stamp.x,n.stamp.z),icon:'stamp'});
-  else hud?.clearObjective();
+  hud?.clearObjective();
  }
 
  let shownSecond=null;
@@ -223,12 +207,12 @@ export function createPlay({THREE=null,scene=null,camera=null,doc=globalThis.doc
   // Metres walked, in batches; a jump (a door, a ferry crossing, a respawn) is not a walk.
   if(last){const step=Math.hypot(x-last.x,z-last.z);if(step<TELEPORT)walkStep+=step;}
   last={x,z};
-  if(walkStep>=WALK_BATCH){const n=Math.floor(walkStep);walkStep-=n;report(recordStat(play.progress,'walkedMetres',n,deviceDayKey()),{});dirty=true;}
+  if(walkStep>=WALK_BATCH){const n=Math.floor(walkStep);walkStep-=n;recordStat(play.progress,'walkedMetres',n,deviceDayKey());showProgress();dirty=true;}
   if((checkIn-=dt)>0)return;
   checkIn=CHECK_EVERY;
   if(!ring&&juice&&THREE){try{ring=juice.ring(v3(0,0,0),{colour:0xffd27a});ring.setVisible(false);}catch{ring=null;}}
   const s=nearbyStamp(play.stamps,x,z);
-  if(s)pressStamp(s.id,x,z);
+  if(s)pressStamp(s.id);
   const ev=checkArrival(play.errands,x,z,now());
   if(ev){arrive(ev);if(hud?.journalOpen)refreshJournal();}
   objective(x,z,yaw);

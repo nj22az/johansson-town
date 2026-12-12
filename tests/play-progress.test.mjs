@@ -195,8 +195,9 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  const p=newProgress();award(p,{points:60});
  hud.setProgress(progressView(p));
  const badge=host.find(e=>e.id==='playBadge');
- assert.match(badge.textContent,/Lv 2Friendly Stranger/);
- assert.match(badge.getAttribute('aria-label'),/Level 2, Friendly Stranger\. \d+ Kukuru to level 3/);
+ assert.equal(badge.textContent,'Journal');
+ assert.equal(badge.getAttribute('aria-label'),'Open the island journal');
+ assert.match(byClass(host,'play-journal-level')[0].textContent,/Level 2 · Friendly Stranger/);
 
  // Rewards: a toast, a keepsake card, then the level-up card after it.
  const result=award(newProgress(),{points:LEVEL_POINTS[3]});
@@ -257,4 +258,22 @@ test('the play HUD builds, shows the objective and progress, queues rewards and 
  hud.destroy();
  assert.equal(doc.body.children.length,0);assert.equal(clock.pending,0);
  assert.equal((doc.listeners.keydown||[]).length,0);
+});
+
+test('walking, a welcome, stamps and a level change stay in the journal',async()=>{
+ const {createPlay,restorePlay}=await import('../src/play/index.js');
+ const {STAMPS}=await import('../src/play/stamps.js');
+ const doc=fakeDocument(),state=restorePlay(),lines=[];
+ const play=createPlay({doc,state,say:line=>lines.push(line)});
+ try{
+  for(const s of STAMPS.slice(0,6))play.update(.5,{x:s.x,z:s.z,yaw:0,minutes:600});
+  assert.ok(state.progress.level>1);
+  assert.ok(Object.keys(state.progress.achievements).length);
+  assert.deepEqual(lines,[]);
+  for(const id of ['playCards','playToasts'])assert.equal(doc.body.find(e=>e.id===id).children.length,0);
+  assert.equal(doc.body.find(e=>e.id==='playObjective').hidden,true);
+  play.openJournal();
+  assert.ok(play.journalOpen);
+  assert.match(byClass(doc.body,'play-journal-level')[0].textContent,new RegExp('Level '+state.progress.level+' '));
+ }finally{play.dispose();}
 });
