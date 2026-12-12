@@ -47,19 +47,19 @@
 <link rel="modulepreload" data-town-runtime href="./runtime/preload-helper-PPVm8Dsz.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/fish-_u_zQYcw.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-Da2eB3Ng.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-Cqr8IkGq.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-BAUm7Puh.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/game-Duqd7ORj.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/halloween-FUlS6sjD.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/actors-Dwk_VhVT.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/game-Dkysr6B_.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/halloween-BzxPEeJ8.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/actors-jd08OeZV.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/animate-BoHWxPvx.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/pixar-Jby6CVmN.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/onsen-NoWzf7PK.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/sakura-interior-Bbq5jpGQ.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/sato-ramen-DSFzQkDZ.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/onsen-sdpIKbTw.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/sakura-interior-B2tNxfID.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/sato-ramen-DChDaw4h.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/storyteller-CF3AfRLJ.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/town-hall-DBT1sPdN.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/town-hall-9EW7O_5L.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/studio-handoff-BQdx8Vcn.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/thuan-voice-Dz-XGNqd.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/hat-models-BgENk28N.js">
@@ -405,8 +405,8 @@
 <div id="fatal" class="modal hidden"><div class="modal-card"><h2>JOHANSSON WORLD</h2><p>Unable to start the graphics engine.</p><button id="retry">RETRY</button></div></div>
 <div id="iosFullscreen" class="modal hidden"><div class="modal-card"><h2>INSTALL JOHANSSON WORLD</h2><p>On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen, and turn on Open as Web App if offered. Open the town from its new icon. Your save stays on this device; installed apps and Safari may have separate saves. Reopen while online to get the latest town updates. Previously visited content can load offline.</p><button id="closeFullscreenHelp">CLOSE</button></div></div>
 <script src="./resident-guide.js?h=ef68a2da"></script>
-<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-CY8de8sp.js";</script>
-<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-S7jEAgDT.js";</script>
+<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-GB8uOxrA.js";</script>
+<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-CnCTK0XK.js";</script>
 <script src="./landing.js?h=6eab0b5e"></script>
 <script>
 // Title screen: the Johansson Co. splash, the START menu, and the town guide page
@@ -639,7 +639,7 @@ import {unlockTownAudio} from './runtime/audio-BumOedt4.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-Da2eB3Ng.js'); } catch (error) {
+    try { await import('./runtime/boot-Cqr8IkGq.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;

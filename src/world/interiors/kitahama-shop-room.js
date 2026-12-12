@@ -1,5 +1,6 @@
+import {shirtDisplay} from './shirt-display.js';
 import * as THREE from '../../../vendor/three.module.js';
-import {BUILDING,FIXTURES,PARTITIONS,INNER_DOORS,OPENINGS,INSIDE,SHOP,HOURS,kitahamaShopOnDuty} from '../okinawa/kitahama-shop.js';
+import {BUILDING,FIXTURES,PARTITIONS,INNER_DOORS,OPENINGS,INSIDE,SHOP,HOURS,kitahamaShopOpen,kitahamaShopOnDuty} from '../okinawa/kitahama-shop.js';
 import {createAvatarActor,updateAvatarActor} from '../../avatars/actors.js';
 import {loadKitahamaShopModels,kitahamaShopModel} from '../kitahama-shop-build.js';
 
@@ -58,6 +59,11 @@ export function buildKitahamaShopRoom({site,room,reg,collider=()=>{},action,exit
  // What can be looked at and done: the till, the hot case, the greens, the cooler, the magazines, the copier.
  const anchor=(x,y,z,label,fn)=>{const a=new THREE.Object3D();a.position.set(x,y,z);group.add(a);reg?.(a,label,fn);};
  const F=id=>FIXTURES.find(f=>f.id===id),mid=f=>[(f.min[0]+f.max[0])/2,(f.min[1]+f.max[1])/2];
+ const rack=shirtDisplay(),centre=(F('F8').max[1]+F('F5').min[1])/2;
+ rack.position.set(I.u0+.006,0,centre);rack.rotation.y=Math.PI/2;group.add(rack);
+ const trading=()=>kitahamaShopOpen(getMinutes());
+ anchor(I.u0+.52,1.35,centre,'Browse shirts · Harbour Threads',()=>trading()
+  ?action?.('clothing-shop','Harbour Threads',trading):action?.('read',SHOP.name,HOURS.signEnglish));
  const say=(title,text)=>()=>action?.('read',title,text);
  {const [,z]=mid(F('F1'));anchor(F('F1').min[0]-.45,1.1,2.3,'Look at the till',say(SHOP.name+' · the till','A cash register with a green pole display, the hot case beside it, and at the customer’s end a tray of gōyā and island greens from Christina’s garden, picked that morning.'));}
  {const [x,z]=mid(F('F3'));anchor(x,1.2,F('F3').min[1]-.5,'Look in the drinks cooler',say('The drinks cooler','Three glass doors: tea, water, milk coffee and sports drinks, and the beer and chūhai that are sold here when Sakura is shut.'));}

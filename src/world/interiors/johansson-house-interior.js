@@ -685,7 +685,7 @@ function furnishUpper(s,{action,sleep,owned}){
   s.anchor(fx,fy,.6,'Lie down on the futon',()=>sleep?sleep():action('inspect','Futon','Folded square every morning, the way the harbour master taught you.'));
   s.blk(x0,3.3,0,x0+.6,4.4,1.9,0x7a5a3e);s.solid(x0,3.3,x0+.62,4.4,0,1.9);
   const mirror=new THREE.Mesh(new THREE.PlaneGeometry(.38,1.3),new THREE.MeshStandardMaterial({color:0xcfe0e6,roughness:.08,metalness:.6}));mirror.position.set(...s.at(x0+.61,3.85,1.05));mirror.rotation.y=Math.PI/2;mirror.name='Wardrobe mirror';s.group.add(mirror);
-  s.anchor(x0+.9,3.85,1.3,'Look in the wardrobe mirror',say('Wardrobe','Three kariyushi shirts, a suit for assembly days and a straw hat. Thuan’s áo dài in its bag at the end.'));
+  s.anchor(x0+.9,3.85,1.3,'Change shirts at the wardrobe mirror',()=>action('bedroom-wardrobe'));
   s.blk(x1-.45,y0+1,0,x1,y0+1.8,.75,C.timberDark);s.box(.04,.6,.7,x1-.43,y0+1.4,1.15,0xcfe0e6,{finish:'gloss'});s.solid(x1-.47,y0+1,x1,y0+1.8,0,.8);
   s.box(.22,.22,.4,x0+.35,y0+.35,.2,0xf3e7c4,{finish:'glow'});
   s.box(.85,.24,.28,2.25,y0+.14,2.28,C.white);}
