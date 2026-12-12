@@ -2740,6 +2740,13 @@ if(new URLSearchParams(location.search).has('audit'))window.__JOHANSSON_AUDIT__=
  get held(){return johansson?.avatar?.root?(()=>{let found=null;johansson.avatar.root.traverse(o=>{if(o.userData?.bought)found=o.userData.bought;});return found;})():null;},
  get drinking(){return johansson?.drinkingState||null;},
  teleport(x,z,facing,tilt){spawnScene?.cancel('placement');ensureKitanoAt(x,z);if(seated){seated=false;parkSeat=null;johansson?.seat?.(null);}player.position.set(x,groundHeight(x,z),z);if(Number.isFinite(facing))yaw=facing;if(Number.isFinite(tilt))pitch=tilt;},
+ /** Read-only wildlife audit of the actual loaded island, not another simulation. */
+ get kitanoWildlife(){
+  const life=world.airportIsland?.tropic.wildlife;
+  if(!life)return null;
+  const show=o=>({place:o.spec.place,visible:o.root.visible&&life.root.visible,position:o.root.getWorldPosition(new THREE.Vector3()).toArray()});
+  return {hermits:life.crabs.map(o=>({...show(o),cover:o.cover,pose:o.body.scale.x})),butterflies:life.butterflies.map(o=>({...show(o),lift:o.lift}))};
+ },
  get lensOcclusion(){return lensOcclusion;},
  /** The izakaya television's YouTube player (world/izakaya-tv-youtube.js): its state, for tools/tv-overlay-shots.mjs. */
  get television(){const y=izakayaTV?.youtube;if(!y)return izakayaTV?{youtube:false}:null;return {bodies:y.bodies,phase:y.phase,video:y.video,videos:y.ids.length,fromUploads:y.fromUploads,muted:y.muted,listening:y.listening,opacity:y.opacity,decision:{...y.decision},transform:y.transform,failure:y.failure,errors:y.errors,states:y.states,triangles:y.triangles,sightReady:y.sightReady,buildMs:+y.buildMs.toFixed(1),placeMs:+y.placeMs.toFixed(2),sightMs:+y.sightMs.toFixed(2),coverMs:+y.coverMs.toFixed(2),prompt:izakayaTV.anchor?.userData?.hit?.label||null,controls:izakayaTV.controls?.()||null};},

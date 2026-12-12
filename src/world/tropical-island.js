@@ -1,3 +1,4 @@
+import {buildKitanoWildlife} from './kitano-wildlife.js';
 import {kitanoPaint} from './kitano-painted-look.js';
 import {LAST_LANTERN,LANTERN_TRAIL,clearLanternPlant} from './last-lantern-plan.js';
 import * as THREE from '../../vendor/three.module.js';
@@ -299,7 +300,7 @@ export function buildTropicalIsland(group,{plants=true}={}){
  // The ferry quay's face, where the cargo court meets deep water.
  const quay=new THREE.Mesh(new THREE.BoxGeometry(1.2,4,19),mat(0xa8a396));quay.name='Kitano-jima ferry quay wall';quay.position.set(TROPIC_PLACES.quayU-.2,-.92,28);quay.userData.staticProp=true;group.add(quay);
  const P=tropicalPlantings(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
- const detail=[],treeLods=[];let real=null,far=null;
+ const detail=[],treeLods=[];let real=null,far=null,wildlife=null;
  /** One instanced draw per plant model into `parent`; `angle` turns it, `variant` picks which model of a kind. */
  const plantInto=parent=>(name,models,list,{material,angle=it=>it.turn,small=false}={})=>models.forEach((geometry,variant)=>{
   const items=list.filter(it=>(it.kind??0)%models.length===variant);if(!items.length)return;
@@ -325,6 +326,7 @@ export function buildTropicalIsland(group,{plants=true}={}){
   plant('Coral-limestone rocks',[rock({seed:1,size:.9}),rock({seed:2,size:.8,flat:.55}),rock({seed:5,size:1,flat:.8,light:0xcfc6b0,dark:0x7f7a70})],P.rocks,{material:solid});
   plant('Driftwood',[driftwood({seed:3})],P.driftwood,{material:solid,small:true});
   plant('Shells',[shell({seed:1}),shell({seed:2})],P.shells,{small:true});
+  wildlife=buildKitanoWildlife(group,{heightAt:tropicHeight});
   return real;
  }
  if(plants)addPlants();else far=farPlants(group,P);
@@ -336,7 +338,7 @@ export function buildTropicalIsland(group,{plants=true}={}){
   if(TREE_REBUILD){closeTrees=d<(closeTrees?135:120);for(const tree of treeLods)tree.mesh.geometry=closeTrees?tree.near:tree.mid;}
   if(real&&far){near=d<(near?260:240);real.visible=near;far.visible=!near;}
  };
- return {terrain,plantings:P,lod,addPlants,get plants(){return real;},get farPlants(){return far;}};
+ return {terrain,plantings:P,lod,addPlants,get wildlife(){return wildlife;},get plants(){return real;},get farPlants(){return far;}};
 }
 
 /**
