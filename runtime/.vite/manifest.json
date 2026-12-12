@@ -143,8 +143,8 @@
       "src/world/tree-design-data.js"
     ]
   },
-  "_startup-recovery-BAUm7Puh.js": {
-    "file": "startup-recovery-BAUm7Puh.js",
+  "_startup-recovery-B8lmxPhR.js": {
+    "file": "startup-recovery-B8lmxPhR.js",
     "name": "startup-recovery"
   },
   "_storyteller-BNz3dAAm.js": {
@@ -196,13 +196,13 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-CvN1YBsK.js",
+    "file": "boot-D1b6m8fN.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
     "imports": [
       "_preload-helper-PPVm8Dsz.js",
-      "_startup-recovery-BAUm7Puh.js"
+      "_startup-recovery-B8lmxPhR.js"
     ],
     "dynamicImports": [
       "_pixar-BgFcBWPH.js",
@@ -233,7 +233,7 @@
     ]
   },
   "src/game.js?snappy=1": {
-    "file": "game-DWt8Jif3.js",
+    "file": "game-BOxOU_8h.js",
     "name": "game",
     "src": "src/game.js?snappy=1",
     "isDynamicEntry": true,
@@ -245,7 +245,7 @@
       "_fish-BZDTVLQE.js",
       "_resident-personalities-DTP-lULU.js",
       "_actors-Cz-zNm0q.js",
-      "_startup-recovery-BAUm7Puh.js",
+      "_startup-recovery-B8lmxPhR.js",
       "_staff-bench-DUFUW0FO.js",
       "_animate-dRNV1hkg.js",
       "_pixar-BgFcBWPH.js",
