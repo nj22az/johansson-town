@@ -1,6 +1,8 @@
 import * as THREE from '../../vendor/three.module.js';
 import {applyWorldUV} from '../render/world-uv.js';
 import {signRaster} from '../render/sign-layout.js';
+import {SHIOSAKI_LUMINAIRES,SHIOSAKI_STATION_SERVICES} from './shiosaki-station-services.js';
+import {realityPowered} from './reality-audit.js';
 
 // A fictional coastal terminal, not a reconstruction of a real 1990s Okinawan railway.
 export const MAINLAND_STATION_NAME='Shiosaki Station';
@@ -35,6 +37,7 @@ export const stationSignRaster=signRaster;
 export function buildMainlandStation({parent,colliders=[],register=()=>{},origin=[0,0,0],state={},shadows=false}={}){
  const group=new THREE.Group();group.name=MAINLAND_STATION_NAME;group.position.set(...origin);parent?.add(group);
  const batches=new Map(),paint=new Map(),solids=[],textures=[],moving=[];
+ const wired=new Map(),circuitMaterials=new Map();let upstreamOpen=[];
  const [ox,oy,oz]=origin;
  const palette={lime:0xe6e1d3,shadow:0xc3bca7,stone:0xb8b8ac,terra:0xa95742,terraLight:0xc67453,terraDark:0x8e493c,
   beam:0x563e31,joinery:0x294e50,paint:0x487574,rail:0x3c4748,cream:0xf9edd1,floor:0xd1c4ab,line:0xdba851,
@@ -84,14 +87,15 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  }
  const swatchByTone=new Map([[palette.lime,'plaster'],[palette.plinth,'aggregate'],[palette.floor,'aggregate'],[palette.stone,'aggregate'],
   [palette.hinoki,'timber'],[palette.glass,'glass'],[palette.roof,'roof'],...pavers.map(p=>[p,'aggregate'])]);
- const mk=(hex,glow=false)=>{
-  const key=hex+(glow?'!':'');
+ const mk=(hex,circuit=null)=>{
+  const key=hex+(circuit?'!'+circuit:'');
   if(!paint.has(key)){
    const kind=swatchByTone.get(hex),map=kind?swatch(kind):null;
    const mat=new THREE.MeshStandardMaterial({color:hex,map,roughness:kind==='glass'?.64:.91,
-    ...(glow?{emissive:hex,emissiveIntensity:.42}:{})});
+    ...(circuit?{emissive:hex,emissiveIntensity:.42}:{})});
    const metres={plaster:2.5,aggregate:1.55,roof:2.0,timber:1.6}[kind];
    if(map&&metres)applyWorldUV(mat,metres);
+   if(circuit){mat.userData.powerCircuit=circuit;circuitMaterials.set(circuit,mat);}
    paint.set(key,mat);
   }
   return paint.get(key);
@@ -112,8 +116,31 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  function collider(id,x,z,w,d,y=0,h=1.2,yaw=0){
   const c={id:'Mainland station: '+id,x:ox+x,z:oz+z,w,d,minY:oy+y,height:h,yaw};solids.push(c);colliders.push(c);return c;
  }
- const box=(tone,p,s,r)=>inst(mk(palette[tone]??tone,tone==='paper'),cube,p,s,r);
- const pole=(tone,p,s,r)=>inst(mk(palette[tone]??tone,tone==='paper'),cyl,p,s,r);
+ const box=(tone,p,s,r)=>inst(mk(palette[tone]??tone),cube,p,s,r);
+ const pole=(tone,p,s,r)=>inst(mk(palette[tone]??tone),cyl,p,s,r);
+ function lightPart(id,dimensions,geometry=cube,parent=null){
+  const fit=SHIOSAKI_LUMINAIRES.get(id);
+  if(!fit||wired.has(id))throw Error('Missing or duplicate wired fixture: '+id);
+  const material=mk(palette.paper,fit.feed);wired.set(id,fit);
+  if(parent){
+   const mesh=new THREE.Mesh(geometry,material);mesh.name='Cab running lamp';mesh.userData.powerLoad=id;
+   mesh.position.set(...fit.at);mesh.scale.set(...dimensions);parent.add(mesh);
+  }else inst(material,geometry,fit.at,dimensions);
+ }
+ // A visible enclosure makes the concealed service entry inspectable without
+ // asking players to handle switchgear or adding hidden gameplay progress.
+ box('plinth',[14.04,1.36,36.75],[.18,.71,.55]);
+ box('steel',[13.91,1.36,36.75],[.08,.64,.48]);
+ box('rib',[13.858,1.36,36.75],[.025,.55,.41]);
+ group.userData.utilities={get fixtures(){return [...wired.values()];},
+  setOpen(ids=[]){
+   upstreamOpen=Array.from(new Set(ids));
+   for(const [id,mat] of circuitMaterials){
+    mat.emissiveIntensity=realityPowered(SHIOSAKI_STATION_SERVICES,id,{open:upstreamOpen})?.42:0;
+   }
+  },
+  isPowered:id=>realityPowered(SHIOSAKI_STATION_SERVICES,id,{open:upstreamOpen})};
+ 
  function rail(x,z,w){box('rail',[x,.62,z],[w,.08,.08]);box('rail',[x,1.14,z],[w,.07,.07]);for(let i=0;i<=Math.ceil(w/2);i++){const px=x-w/2+w*i/Math.ceil(w/2);pole('rail',[px,.6,z],[.09,1.2,.09]);}}
  function face(x,y,z,w,h,top,small,back=false){
   const front=back?1:-1;
@@ -289,7 +316,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
     // Two short hangers bridge the sloped cedar ceiling to each level luminaire.
     for(const dz of [-.68,.68])box('rib',[s*1.53,5.735,z+dz],[.072,.162,.09]);
     box('beam',[s*1.53,5.58,z],[.32,.19,1.94]);
-    box('paper',[s*1.53,5.464,z],[.231,.043,1.72]);
+    lightPart('vault-'+s+'-'+[28.85,32.22,35.65].indexOf(z),[.231,.043,1.72]);
    }
   }
  }
@@ -334,8 +361,9 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  function hand(length,width,z){const g=new THREE.Group(),h=new THREE.Mesh(cube,mk(palette.beam));
   g.position.set(0,5.44,z);h.position.y=length/2;h.scale.set(width,length,.014);g.add(h);group.add(g);return g;}
  const hour=hand(.178,.033,26.623),minute=hand(.258,.023,26.604);
- for(const x of [-12.8,-7.2,7.2,12.8]){
-  box('steel',[x,3.785,27.06],[.52,.083,.15]);box('paper',[x,3.729,27.06],[.42,.042,.105]);
+ for(const [i,x] of [-12.8,-7.2,7.2,12.8].entries()){
+  box('rib',[x,3.805,27.205],[.081,.067,.38]);
+  box('steel',[x,3.785,27.06],[.52,.083,.15]);lightPart('porch-'+i,[.42,.042,.105]);
  }
  for(const x of [-16,16])planter(x,29.3);
  for(const x of [-11.4,11.4])bench(x,27.05,2.1);
@@ -423,8 +451,9 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-10.85,-6.9])bench(x,37.14,2.5);
  for(const z of [29.3,31.25,33.2,35.15,37.1])box('beam',[-8.6,3.54,z],[11.03,.15,.17]);
  for(const x of [-12.64,-8.6,-4.55])box('beam',[x,3.37,33],[.14,.16,9.25]);
- for(const x of [-10.7,-6.55]){
-  pole('beam',[x,3.10,33],[.027,.7,.027]);pole('shadow',[x,2.76,33],[.46,.11,.46]);pole('paper',[x,2.685,33],[.35,.105,.35]);
+ box('beam',[-8.6,3.444,33],[8.04,.11,.138]);
+ for(const [i,x] of [-10.7,-6.55].entries()){
+  pole('beam',[x,3.10,33],[.027,.7,.027]);pole('shadow',[x,2.76,33],[.46,.11,.46]);lightPart('waiting-'+i,[.35,.105,.35],cyl);
  }
  box('beam',[-8.6,.68,37.733],[10.95,.099,.085]);
  for(let j=0;j<21;j++)box(j%5?'shadow':'floor',[-13.83+j*.516,.322,37.733],[.487,.60,.074]);
@@ -471,9 +500,10 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   g.fillStyle='#b46e45';g.font='600 12px sans-serif';g.fillText('YOU ARE HERE',w*.18,168);
  });
  anchor('station-line-map','Study the coastal line map',[-10.68,1.14,37.03],'A paper line diagram and local passenger notices.','route-map');
- for(const x of [-10,-4,4,10]){
+ for(const [i,x] of [-10,-4,4,10].entries()){
+  box('rib',[x,3.24,43.15],[.075,.18,.075]);
   box('beam',[x,3.12,43.15],[.31,.1,.18]);
-  box('paper',[x,3.025,43.15],[.21,.13,.115]);
+  lightPart('platform-'+i,[.21,.13,.115]);
  }
  const redrawTrain=face(-4.3,2.55,43.22,3.64,.72,'次の列車','NEXT TRAIN',true);
  for(let i=0;i<36;i++)box(i%3?'line':0xe1b971,[-17.5+i,.027,47.79],[.994,.014,.33]);
@@ -497,7 +527,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const z of [50.34,51.76]){box('rail',[0,-.077,z],[36,.13,.082]);box(0x929998,[0,.004,z],[36,.036,.091]);}
  const run=new THREE.Group();run.name='Coastal Line motor coach';run.position.set(-43,0,51.1);group.add(run);
  const doors=[];
- function carPart(name,tone,p,s,dest=run){const m=new THREE.Mesh(cube,mk(palette[tone]??tone,tone==='paper'));m.name=name;m.position.set(...p);m.scale.set(...s);dest.add(m);return m;}
+ function carPart(name,tone,p,s,dest=run){const m=new THREE.Mesh(cube,mk(palette[tone]??tone));m.name=name;m.position.set(...p);m.scale.set(...s);dest.add(m);return m;}
  carPart('Underframe','rail',[0,.46,0],[13.2,.36,2.35]);carPart('Passenger floor','shadow',[0,.85,0],[13.1,.13,2.28]);
  const roofShape=new THREE.Shape();roofShape.moveTo(-1.28,3);roofShape.lineTo(-1.2,3.12);
  roofShape.quadraticCurveTo(-.97,3.37,-.59,3.39);roofShape.lineTo(.59,3.39);
@@ -516,7 +546,10 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    const wiper=carPart('Cab windscreen wiper','rail',[x+Math.sign(x)*.106,2.37,z+.08],[.015,.285,.022]);wiper.rotation.x=.45;
   }
   carPart('Destination box','joinery',[x+Math.sign(x)*.079,2.99,0],[.027,.13,.85]);
-  for(const z of [-.86,.86])carPart('Running lamp','paper',[x+Math.sign(x)*.075,1.31,z],[.035,.13,.15]);
+  for(const [i,z] of [-.86,.86].entries()){
+   carPart('Cab end lamp socket','rib',[x+Math.sign(x)*.05,1.35,z],[.091,.167,.195]);
+   lightPart('coach-'+Math.sign(x)+'-'+i,[.035,.13,.15],cube,run);
+  }
  }
  for(const side of [-1,1]){
   for(const x of [-3.83,3.83])carPart('Belt line','cream',[x,1.7,side*1.242],[5.53,.19,.055]);

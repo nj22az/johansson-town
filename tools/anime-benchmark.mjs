@@ -146,6 +146,23 @@ try{
      await capture('shiosaki-'+name,focus);
     }
     await walk('shiosaki-concourse-walk','Gate and train reveal in the normal camera.');
+    if(args.includes('--inspect-grid')){
+     await point(...mainlandWorld(0,30.5),...mainlandWorld(0,45),1115);
+     const setOpen=ids=>page.evaluate(ids=>{
+      const a=__JOHANSSON_AUDIT__,station=a.scene.getObjectByName('Shiosaki Station'),u=station.userData.utilities;
+      u.setOpen(ids);
+      const glow=[];
+      station.traverse(o=>{if(o.material?.userData?.powerCircuit?.startsWith('vault-'))glow.push(o.material.emissiveIntensity);});
+      return {vault:u.isPowered('vault-1-0'),waiting:u.isPowered('waiting-0'),coach:u.isPowered('coach-1-0'),glow};
+     },ids);
+     const on=await setOpen([]);
+     await capture('new-grid-energized','Station and coach supplies independent; all station branches energized.');
+     const isolated=await setOpen(['vault-junction']);
+     await capture('new-grid-vault-off','Only the vault branch is isolated; waiting room and coach remain fed.');
+     assert.ok(on.vault&&on.waiting&&on.coach&&on.glow.some(n=>n>0));
+     assert.ok(!isolated.vault&&isolated.waiting&&isolated.coach&&isolated.glow.length&&isolated.glow.every(n=>n===0));
+     await setOpen([]);
+    }
     if(args.includes('--inspect-atlas')){
      const atlasReady=()=>{const m=__JOHANSSON_AUDIT__.scene.getObjectByName('Shiosaki concourse · unwrapped paving');return m?.material.aoMap?.image?.width===1024&&m.material.aoMap.channel===1&&m.geometry.hasAttribute('uv1');};
      await page.waitForFunction(atlasReady);

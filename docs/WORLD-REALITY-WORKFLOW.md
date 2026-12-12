@@ -1,0 +1,25 @@
+# Build Johansson World as a real place
+A drawing is not finished when it looks right from the front. It must still make sense when a player walks behind it, backs out of a door, follows its cable, or arrives after dark. Keep small working places rather than filling empty ground.
+
+## Before modelling
+1. **Purpose and users.** Name each proposed building or prop, what it is for and who uses it. Name the action, the weather it protects against, or the work it supports. Remove duplicates and props that cannot answer the question. A paper notice isn't a light.
+2. **Measured plan.** Work in metres and give the site a local datum. Mark the public and staff routes, level changes, exits, door swings, loading/service access and no-build space. Walk both sides of the route, including a return trip. A staffed station has a way to receive supplies without taking passengers across the rails.
+3. **Construction.** Trace roof/cladding → beams → columns/walls → bases → ground. Name what holds each hanging or cantilevered prop and model the join for visible parts. Check intersections and overhangs from ground level and one overhead view. Don't make visible clutter to represent hidden services.
+4. **Services.** Allocate a visible or plausibly accessible service enclosure. Start each route at its actual source. Carry it in slab ducts, risers, ceiling voids or mounted conduit, with an endpoint on a real support. Separate supply/distribution/lights, water or waste, rain and ventilation; keep them from dead-ending at a wall, floating across an opening or crossing a public path unsupported. For drainage show an actual fall, gutter/outlet and destination; for ventilation name intake and discharge and leave clearance.
+5. **What to simulate.** Mark each system as **geometry**, **documented concealed route**, **runtime state**, or **not yet modeled**. Show what a person can see; simulate only where it changes an interaction or communicates a state. Passive things get a support but no circuit. Moving vehicles use their own supply. No interaction advances until the player chooses it.
+
+## Review and merge gate
+- Put stable IDs, physical support, purpose, source and route endpoints in the district source. Use `auditReality(register)` from `src/world/reality-audit.js` for wired elements. Add a test for each new building that **its rendered emitter set** matches its register, batch by circuit, and use the register-backed builder instead of adding glow to a generic material. A connected graph does not prove a cable clears geometry: inspect concealed plans and visible intersections from camera/overhead views before art sign-off.
+- Test normal operation, isolate a branch, and interrupt the normal feed. Both a dark light and a working neighbouring branch should be visible in the proof. Check the same route at noon/dusk and walk through the regular player entry with normal controls. Existing `tests/town-power-wires.test.mjs` also ray-checks Minato's exterior spans for hits against building and tree geometry.
+- Conduit sizes, protections and other electrical values here are fictional game design, not requirements for real electrical work. Do not mark a system fully simulated, approved or built solely because it is in the register.
+
+## Worked example: Shiosaki railway station
+| Service | Source and support | Proof and limits |
+| --- | --- | --- |
+| Public station lights | Shiosaki generating station → underground service → east wing panel → vault, porch, waiting and platform junctions → fixture contacts. Cedar hangers, porch brackets, timber blocking and canopy stems are geometry. | 16 fixed light fittings are in `shiosaki-station-services.js` and built from their registered endpoints. Materials can be individually isolated by branch in the runtime; the conductors inside structure are documented routes, not visible mesh. This pass controls the fittings' glow, not photometric lighting or a player breaker/no-power event. |
+| Train marker lamps | Coach auxiliary source → underframe → fixed sockets at the cab ends. | Four fittings, separate coordinate frame and circuit; a mainland station outage doesn't switch off the coach. |
+| Passive paper and maps | Ticket tray, reading table, wall. | Consume no power; paper materials do not emit. |
+| Ticketing, gates, departure information | Existing player interactions retained. | Not a simulated electrical dependency in this pass. Don't claim a functional ticket-machine or signalling supply. |
+| Minato normal and standby | Power station and shore lead → undersea feeder → Minato landfall cabinet; local generator is normally idle. | Existing rule stands: loss of cable can transfer the hall, clinic and essential harbour lights only. It never powers Shiosaki or overlays a healthy feeder. Street-level supply transfer and outage propagation are not added here. |
+
+To carry this through the World without guessing, onboard one building at a time: Shiosaki station first, then the school and ferry berth, then Minato's hall/clinic and other powered streets. Extend the register to water and ventilation only where rooms need those systems, and use the same test-and-walk process.

@@ -63,6 +63,12 @@ void main(){
 /** Whether a material is left out of the IDs: see-through, a decal, or not drawn at all. */
 export function idSkips(m){return !!(!m||m.visible===false||m.colorWrite===false||m.userData?.noInk||m.opacity<.5||m.depthWrite===false||(m.transparent&&!m.map&&!m.alphaMap&&m.opacity<1));}
 
+// A continuous surface can be authored as separate posed meshes. A weak
+// association keeps it opt-in and out of exported scenes/saves.
+const continuousSurface=new WeakMap();
+export function joinKikkouSurface(mesh, owner){continuousSurface.set(mesh,owner);}
+export const kikkouSurface=mesh=>continuousSurface.get(mesh)??mesh;
+
 export function createKikkouIds(renderer){
  let target=null;
  const ids=new WeakMap();let next=1;
@@ -90,7 +96,7 @@ export function createKikkouIds(renderer){
    n.name='Kikkou ID';
    // Each object writes its own ID: set just before it draws (three calls a material's onBeforeRender per object).
    n.onBeforeRender=function(_r,_s,_c,_g,object){
-    const v=idOf(object);this.uniforms.uId.value.set((v%256)/255,Math.floor(v/256)/255,0);debugDrawn?.set(v,object);
+    const v=idOf(kikkouSurface(object));this.uniforms.uId.value.set((v%256)/255,Math.floor(v/256)/255,0);debugDrawn?.set(v,object);
     const t=this.uniforms.uIdMap.value;if(t){if(t.matrixAutoUpdate)t.updateMatrix();this.uniforms.uIdMapTransform.value.copy(t.matrix);}else this.uniforms.uIdMapTransform.value.copy(blank);
     this.uniformsNeedUpdate=true;
    };
