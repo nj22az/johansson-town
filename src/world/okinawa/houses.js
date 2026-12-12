@@ -97,12 +97,31 @@ export function redTileHouse(kit,{w=8.4,d=6.8,seed=1,wall=C.plaster}={}){
  * The concrete house of the seventies: two storeys, flat roof, an outside stair up the
  * side to the roof, a black water tank on it and flower-block screens on the balcony.
  */
-export function concreteHouse(kit,{w=7.6,d=7,colour=C.concrete,seed=2}={}){
+export function concreteHouse(kit,{w=7.6,d=7,colour=C.concrete,seed=2,leeWall=false}={}){
  const r=rng(seed),W=w/2,D=d/2,storey=2.8,H=storey*2;
  kit.block(-W,W,0,H,-D,D,colour,'plaster');
  kit.block(-W-.02,W+.02,0,.35,-D-.02,D+.02,0xb9b3a6);                // a darker plinth
  kit.block(-W-.12,W+.12,H-.01,H+.1,-D-.12,D+.12,0xc8c2b5);               // roof slab lip
  for(const [x0,x1,z0,z1] of [[-W,W,-D,-D+.14],[-W,W,D-.14,D],[-W,-W+.14,-D,D],[W-.14,W,-D,D-1.0]])kit.block(x0,x1,H+.1,H+.55,z0,z1,colour,'plaster');
+ // Kitano's quay-facing wall is the back, not a second house entrance. High
+ // typhoon louvres ventilate from the strait while retaining privacy at the lane.
+ if(leeWall){
+  const z=-D;
+  for(const [x,y,width,height] of [[-W*.38,1.98,1.55,.65],[W*.40,4.45,1.85,.85]]){
+   kit.box(width+.22,height+.17,.075,x,y,z-.0375,0xaab5b0);
+   kit.box(width,height,.038,x,y,z-.094,0x3e5a5a);
+   for(let j=0;j<4;j++)kit.box(width-.08,.043,.037,x,y-height*.34+j*height*.22,z-.136,0x83a59c);
+   // Fixed rain lip and a projecting sill carry water away from the render.
+   kit.box(width+.30,.085,.23,x,y+height/2+.116,z-.153,0xb7c1af);
+   kit.box(width+.23,.07,.155,x,y-height/2-.078,z-.1,0xcac6af);
+  }
+  // The downpipe drops from the roof's rear edge and ends above the yard drain.
+  const x=W-.48;
+  kit.rod([x,H+.135,z-.118],[x,H-.045,z-.20],.043,0x647f7d);
+  kit.rod([x,H-.045,z-.20],[x,.29,z-.20],.043,0x647f7d);
+  kit.rod([x,.29,z-.20],[x,.19,z-.295],.043,0x647f7d);
+  for(const y of [1.15,3.0,4.85])kit.box(.14,.08,.18,x,y,z-.11,0x8da199);
+ }
  // Ground floor: aluminium sliding windows either side of a door under a thin concrete
  // canopy. The openings are laid out from the house's own width, left to right with a
  // pier of wall between each, so a narrow plot's house cannot put a window over its door.

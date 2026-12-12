@@ -267,3 +267,4 @@ play-index.test.mjs
 
 last-lantern.test.mjs
 kitano-pier-life.test.mjs
+kitano-painted-look.test.mjs

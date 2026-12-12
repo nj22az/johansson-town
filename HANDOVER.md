@@ -1,3 +1,9 @@
+# Kitano’s painted arrival · 12 December 2026
+
+[Art direction and verification](docs/KITANO-PAINTED-ARRIVAL.md). This is a local interactive-anime art pass in Kitano’s review draft, not a town-wide filter or a published release.
+
+---
+
 # Kitano's working day and quieter play · 12 December 2026
 
 [Kitano review notes and test walk](docs/KITANO-QUIET-LIFE.md). The working day and deliberate-only progress sit in the Kitano cleanup draft, not on the published main branch.

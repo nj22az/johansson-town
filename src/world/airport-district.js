@@ -2,13 +2,14 @@ import * as THREE from '../../vendor/three.module.js';
 import {benchSeat} from './seat-slots.js';
 import {AIRPORT_PLAZA as P,AIRPORT_SHOPS,AIRPORT_GATES} from './airport-district-plan.js';
 import {airportWorld,AIRPORT_HEIGHT,AIRPORT_PUBLIC_FLOORS} from './airport-ground.js';
-import {TROPIC_PLACES,tropicHeight,tropicalPlantings} from './tropical-island.js';
+import {TROPIC_OUTLINE,TROPIC_PLACES,TROPIC_TRAILS,tropicHeight,tropicalPlantings} from './tropical-island.js';
 import {SEA_LEVEL} from './ocean.js';
 import {KITANO_BOARD,kitanoLandingNotice} from './kitano-pier-life.js';
-import {AIRPORT_ISLAND} from './airport-island.js';
+import {AIRPORT_ISLAND,AIRPORT_JETTY} from './airport-island.js';
 import {TREE_REBUILD,treeBarkEnvelope,PALM_VARIANTS,FOREST_VARIANTS} from './tree-designs.js';
 import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,shelfGoods} from './island-architecture.js';
 
+import {kitanoLandingArt,paintKitanoSlab} from './kitano-painted-look.js';
 import {buildLastLantern,buildLastLanternFar} from './last-lantern.js';
 
 /** Kitano's working terminal and the public stopping places along its walking trail. */
@@ -40,7 +41,7 @@ export function buildAirportDistrict({world,register,onAction}){
  };
  // The plaza: one paved floor from check-in to the kiosks, at the height its walk record gives.
  const plazaY=AIRPORT_PUBLIC_FLOORS[0].y-SEA_LEVEL;
- box('Airport terminal plaza',[P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7dcc2);
+ paintKitanoSlab(box('Airport terminal plaza',[P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7e1ce),'concrete');
  // One staffed counter is enough for the commuter service; both practical purchases stay.
  const STOCK={kind:'cans',palette:[0x6b4a2e,0xe9e2d2,0xb8352e,0x2f5f8a]};
  AIRPORT_SHOPS.forEach(shop=>{
@@ -69,7 +70,17 @@ export function buildAirportDistrict({world,register,onAction}){
  // A ferry arrival board and a fork marker have a job: orient arrivals without sending them through the cargo stacks.
  function routeBoard(u,v,angle,label,text,caption,floor=tropicHeight(u,v)){
   const tone=0x365742;
-  sign(caption,u,v,3.8,floor+1.65,tone,angle);
+  if(label==='Read the landing board'){
+   const t=kitanoLandingArt({outline:TROPIC_OUTLINE,trails:TROPIC_TRAILS,places:TROPIC_PLACES,landing:AIRPORT_JETTY.landing});
+   const edge=new THREE.MeshStandardMaterial({color:0x435758,roughness:.86});
+   // The map and the timber edge are faces of one solid board. No coplanar decals.
+   const printed=new THREE.MeshStandardMaterial({map:t,color:0xffffff,roughness:.84});
+   const back=new THREE.MeshStandardMaterial({color:0x799086,roughness:.86});
+   const m=new THREE.Mesh(new THREE.BoxGeometry(3.8,1.3,.085),[edge,edge,edge,edge,printed,back]);
+   m.name=caption+' sign';m.position.set(u,floor+1.65,v);m.rotation.y=angle;root.add(m);
+   const [x,z]=airportWorld(u,v);
+   world.colliders.push({id:'Landing trail map panel',x,z,yaw:yaw+angle,w:3.8,d:.085,minY:SEA_LEVEL+floor+1,height:1.3});
+  }else sign(caption,u,v,3.8,floor+1.65,tone,angle);
   const c=Math.cos(angle),s=Math.sin(angle);
   for(const d of [-1.68,1.68])box('Kitano trail sign post',[.12,1.8,.12],[u+c*d,floor+.9,v-s*d],0x72583d,true);
   anchor(u+s*1.1,v+c*1.1,label,'read','Kitano-jima',text,floor+.95);
