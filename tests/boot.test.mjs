@@ -132,7 +132,7 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
     assert.deepEqual(api.SITES.map(s=>s.id).sort(),EXPECTED_SITES);
     assert.equal(api.SITES.some(s=>s.id==='home-nakamura'),false,'The retired family has no live residence entry');
     assert.equal(api.world.people.some(p=>['Mrs Nakamura','Mai'].includes(p.profile.name)),false,'The retired ice-cream family is not spawned');
-    assert.deepEqual(api.world.landmarks.map(s=>s.id).sort(),['airport-island','ferry-terminal','fujita-houseboat','harbour-park','home-higa','home-kitahama-flat-3','home-kitahama-flat-4','nakamura','warehouse']);
+    assert.deepEqual(api.world.landmarks.map(s=>s.id).sort(),['airport-island','coral-bay-bar','ferry-terminal','fujita-houseboat','harbour-park','home-higa','home-kitahama-flat-3','home-kitahama-flat-4','nakamura','warehouse']);
     assert.deepEqual(api.world.harbourShops.map(s=>s.id).sort(),['form3d','frontrow','office']);
     assert.ok(api.world.group.getObjectByName('west-shop:frontrow'));
     assert.equal(api.world.group.getObjectByName('west-shop:form3d'),undefined,'Only one bookshop/workshop exterior');

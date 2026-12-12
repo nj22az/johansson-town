@@ -37,7 +37,7 @@ test('every palm and forest variant retains its size and crown centre in the dis
 });
 test('near and distant tropical trees use the same positions, variant partition and palm lean',()=>{
  const group=new THREE.Group(),tropic=buildTropicalIsland(group,{plants:false});tropic.addPlants();
- for(const [name,farName,total] of [['Coconut palms','palms',75],['Rainforest trees','trees',82],['Adan (pandanus)','pandanus',31],['Banana plants','bananas',34]]){
+ for(const [name,farName,total] of [['Coconut palms','palms',76],['Rainforest trees','trees',81],['Adan (pandanus)','pandanus',35],['Banana plants','bananas',34]]){
   const near=tropic.plants.children.filter(m=>m.name===name),far=tropic.farPlants.children.filter(m=>m.name==='Kitano-jima distant '+farName);
   assert.equal(near.length,far.length);assert.equal(near.reduce((a,m)=>a+m.count,0),total);
   near.forEach((mesh,i)=>{assert.equal(mesh.count,far[i].count);assert.deepEqual([...mesh.instanceMatrix.array],[...far[i].instanceMatrix.array],name+' matrices');});
@@ -46,7 +46,7 @@ test('near and distant tropical trees use the same positions, variant partition 
  tropic.lod(new THREE.Vector3(0,0,170));assert.ok(tropic.plants.children.filter(m=>m.geometry?.userData.treeDesign).every(m=>m.geometry.userData.treeDesign.lod==='mid'),'approach uses the middle geometry');
  tropic.lod(new THREE.Vector3(0,0,20));assert.ok(tropic.plants.children.filter(m=>m.geometry?.userData.treeDesign).every(m=>m.geometry.userData.treeDesign.lod==='near'),'walking on the island restores the near geometry');
  tropic.lod(new THREE.Vector3(0,0,270));assert.equal(tropic.plants.visible,false);assert.equal(tropic.farPlants.visible,true);
- const P=tropicalPlantings();assert.deepEqual([P.palms.length,P.trees.length,P.pandanus.length,P.bananas.length],[75,82,31,34]);
+ const P=tropicalPlantings();assert.deepEqual([P.palms.length,P.trees.length,P.pandanus.length,P.bananas.length],[76,81,35,34]);
 });
 test('trunk envelopes use bark and retain a positive standing footprint without making the crown solid',()=>{
  for(const family of TREE_FAMILIES){const b=treeBarkEnvelope(family),g=treeDesignGeometry(family),size=g.boundingBox.getSize(new THREE.Vector3());assert.ok(b);assert.ok(b.maxX>b.minX&&b.maxZ>b.minZ);assert.ok(b.maxX-b.minX<size.x&&b.maxZ-b.minZ<size.z);}
@@ -62,7 +62,7 @@ test('full preview keeps the island populations and typed tropical trunks while 
  installDOM();globalThis.self=globalThis;
  const {createTown}=await import('../src/world/town.js'),{createBusinesses}=await import('../src/world/businesses.js');
  const town=createTown({scene:new THREE.Scene(),sites:createBusinesses(),townMode:'peninsula',mobile:true,shadows:false,register(){},enter(){},onAction(){},getPlayerPosition:()=>new THREE.Vector3()});
- const trunks=town.colliders.filter(c=>c.treeFamily);assert.equal(trunks.length,222);
+ const trunks=town.colliders.filter(c=>c.treeFamily);assert.equal(trunks.length,226);
  for(const c of trunks){assert.ok(c.w>0&&c.d>0&&c.height>0&&Number.isFinite(c.yaw));assert.ok(!/rock/.test(c.id));}
  assert.equal(town.colliders.filter(c=>c.id==='Island hill rock').length,4);
  const cherry=town.colliders.find(c=>c.id==='harbour-cherry');assert.equal(cherry.w,1.12);assert.equal(cherry.d,1.12);
