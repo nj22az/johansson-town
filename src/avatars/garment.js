@@ -518,6 +518,22 @@ export function paintGarment(ctx,recipe,m,radiusAt){
  const aloha=o.pattern==='aloha'&&!['tank','overalls','sundress'].includes(o.top)?alohaPrint(m,radiusAt,o.top,o.top==='kariyushi'?null:hem):null;
  if(aloha){paintPrint(ctx,aloha,'body');marks.push('aloha');}
 
+ // Fold creases (owner, 11 Dec 2026: prettier characters): a few quiet ink-weighted lines
+ // where cloth actually folds — under the arm, at the waist, above the hem — in the cloth's
+ // own shade and finer than any seam, so a top reads as worn cloth and not paint. Never over
+ // Johansson's aloha print, whose rhythm is already placed; collars and pockets sit over them.
+ if(!aloha&&!['tank','overalls','sundress','running'].includes(o.top)){
+  ctx.save();ctx.globalAlpha=.32;
+  const crease=shade(top,.68);
+  for(const s of [-1,1]){
+   path([[s*W*.40,.86],[s*W*.36,.62],[s*W*.38,.40]],crease,line*.65);
+   path([[s*W*.24,.58],[s*W*.27,.38],[s*W*.25,hem+.06]],crease,line*.55);
+   path([[s*W*.40,.86],[s*W*.36,.62],[s*W*.38,.40]],crease,line*.65,true);
+  }
+  path([[-W*.30,hem+.10],[-W*.10,hem+.075],[W*.12,hem+.10],[W*.30,hem+.08]],crease,line*.5);
+  ctx.restore();marks.push('fold creases');
+ }
+
  // The neckline: a rib round a crew neck, the opening of a shirt.
  const rib=(colour=shade(top,.86))=>{ctx.fillStyle=colour;ctx.fillRect(0,Y(1.03),TW,Y(.985)-Y(1.03));ctx.strokeStyle=ink;ctx.lineWidth=line*.8;ctx.beginPath();ctx.moveTo(0,Y(.985));ctx.lineTo(TW,Y(.985));ctx.stroke();marks.push('neckline');};
  // A pair of folded collar points either side of the front, out from the neck.
