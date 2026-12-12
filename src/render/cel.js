@@ -216,8 +216,8 @@ const converted=new WeakMap();
 
 /**
  * MeshStandardMaterial -> MeshToonMaterial, carrying across everything toon can
- * still honour. Roughness, metalness and the normal/AO/roughness maps have no
- * meaning under a ramp and are dropped on purpose.
+ * still honour. Authored, uniquely unwrapped contact maps opt in; legacy
+ * tile AO and physical response maps stay out of the toon conversion.
  */
 export function celFrom(material,{tint=DEFAULT_TINT,bands=null}={}){
  if(converted.has(material))return converted.get(material);
@@ -225,6 +225,8 @@ export function celFrom(material,{tint=DEFAULT_TINT,bands=null}={}){
   color:material.color?material.color.clone():new THREE.Color(0xffffff),
   map:material.map||null,
   alphaMap:material.alphaMap||null,
+  aoMap:material.userData?.authoredContactAtlas===true ? material.aoMap : null,
+  aoMapIntensity:material.aoMapIntensity??1,
   gradientMap:gradientMap(bands??bandsFor(material)),
   transparent:material.transparent,
   opacity:material.opacity,
@@ -266,7 +268,7 @@ export function celFrom(material,{tint=DEFAULT_TINT,bands=null}={}){
  const metres=material.userData?.worldTextureScale;
  if(Number.isFinite(metres))applyWorldUV(toon,metres);
  const base=typeof toon.onBeforeCompile==='function'?toon.onBeforeCompile:null;
- const baseKey=Number.isFinite(metres)?'worlduv'+metres:'';
+ const baseKey=Number.isFinite(metres)?'worlduv'+metres+(toon.userData.authoredContactAtlas?'_atlas':''):'';
  const architectural=material.userData?.keepPhysical===true;
  applyShadowTint(toon,tint,photographic(material)?(architectural?ARCH_FLATTEN:FLATTEN):1,{base,baseKey});
  converted.set(material,toon);

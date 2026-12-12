@@ -146,6 +146,18 @@ try{
      await capture('shiosaki-'+name,focus);
     }
     await walk('shiosaki-concourse-walk','Gate and train reveal in the normal camera.');
+    if(args.includes('--inspect-atlas')){
+     const atlasReady=()=>{const m=__JOHANSSON_AUDIT__.scene.getObjectByName('Shiosaki concourse · unwrapped paving');return m?.material.aoMap?.image?.width===1024&&m.material.aoMap.channel===1&&m.geometry.hasAttribute('uv1');};
+     await page.waitForFunction(atlasReady);
+     await point(...mainlandWorld(0,30.5),...mainlandWorld(0,45),615);
+     await capture('new-apron-day','New ceiling and atlas in daylight.');
+     await page.evaluate(()=>__JOHANSSON_AUDIT__.scene.traverse(o=>{if(o.name==='Shiosaki concourse · unwrapped paving')o.material.aoMapIntensity=0;}));
+     await capture('new-apron-ao-off','Same view and materials, contact bake disabled.');
+     await page.evaluate(()=>__JOHANSSON_AUDIT__.scene.traverse(o=>{if(o.name==='Shiosaki concourse · unwrapped paving')o.material.aoMapIntensity=.84;}));
+     await point(...mainlandWorld(0,30.5),...mainlandWorld(0,45),1115);
+     await capture('new-apron-dusk','Same station under dusk lights.');
+    }
+
    }
   }
  }

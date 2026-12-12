@@ -46,3 +46,20 @@ Sign off each route's art separately from runtime correctness. Keep a visually r
 ## First candidate
 
 Shiosaki's approach is the first place the workflow is applied: the harbour and fish-lane signs use metre-proportioned panels and uniform text fitting, the fish counter has a real lane-facing recess, the station materials tile in world metres, and the station's major members cast or receive sun shadows in full graphics. Sign mounts, pedestrian collision, schedules, ticket actions, and the cast were retained. This is not a redesign of every district; full World art remains unapproved.
+
+### Shiosaki playable art slice: roof and ground contact
+
+The central concourse now has fitted cedar lining, curved exposed ribs and
+recessed strip fixtures. The existing route, fare, gate and tracks are unchanged.
+The paving has two UV sets: repeating aggregate at walking scale and one unique
+contact atlas across the whole stone apron. The small-scale occlusion is baked
+headless in Blender; time-of-day lighting remains in the game's renderer.
+Rebuild the atlas from the repo root with:
+`blender -b -t 6 --python tools/blender/bake-shiosaki-apron.py`.
+The measurement geometry in that script must follow the station layout when
+its columns or walls move.
+
+Add `--inspect-atlas` to the mainland benchmark to verify the real texture
+arrives in the normal game, and to capture the same camera with and without
+the bake, plus a dusk shot. This is a local art slice, not a graphics upgrade to
+the entire World or a physical-device performance certification.

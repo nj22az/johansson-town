@@ -3,6 +3,7 @@
 // UV-authored imported GLBs never pass through this helper.
 export function applyWorldUV(material, metres=2){
   material.userData.worldTextureScale=metres;
+  const atlas=material.userData.authoredContactAtlas===true;
   material.onBeforeCompile=shader=>{
     shader.uniforms.townTileMetres={value:metres};
     shader.vertexShader='uniform float townTileMetres;\n'+shader.vertexShader;
@@ -30,13 +31,13 @@ export function applyWorldUV(material, metres=2){
       #ifdef USE_ROUGHNESSMAP
         vRoughnessMapUv=(roughnessMapTransform*vec3(townUV,1.0)).xy;
       #endif
-      #ifdef USE_AOMAP
+      ${atlas?'':`#ifdef USE_AOMAP
         vAoMapUv=(aoMapTransform*vec3(townUV,1.0)).xy;
-      #endif
+      #endif`}
       #ifdef USE_BUMPMAP
         vBumpMapUv=(bumpMapTransform*vec3(townUV,1.0)).xy;
       #endif`);
   };
-  material.customProgramCacheKey=()=> 'town-world-uv-v1';
+  material.customProgramCacheKey=()=> atlas?'town-world-uv-v1-atlas':'town-world-uv-v1';
   return material;
 }

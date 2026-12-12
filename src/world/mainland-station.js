@@ -39,6 +39,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  const palette={lime:0xe6e1d3,shadow:0xc3bca7,stone:0xb8b8ac,terra:0xa95742,terraLight:0xc67453,terraDark:0x8e493c,
   beam:0x563e31,joinery:0x294e50,paint:0x487574,rail:0x3c4748,cream:0xf9edd1,floor:0xd1c4ab,line:0xdba851,
   paper:0xffe9ba,blue:0x92b5b4,glass:0x638d93,roof:0x547977,roofSeam:0x6a908a,soffit:0xece0ca,steel:0x577478,rib:0x365256,plinth:0xaaa799,
+  cedar:0xbc916b,cedarLight:0xc39c77,cedarShade:0xb28865,bronze:0x8e6150,
   plant:0x345f4b,leaf:0x56816a,soil:0x66544a,hinoki:0xa27149, ink:0x21353a, rubber:0x333e3e, oldYellow:0xe5bd67};
  // Small, original painted swatches shared by all surfaces of each kind.
  // A fixed generator keeps each swatch stable across saves and screenshots.
@@ -190,9 +191,35 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  }
  // The broad paved walk is flush to its surrounding grade. The lit passage crosses the hall.
  box('floor',[0,-.035,35.8],[32,.11,19.5]);box('stone',[0,-.036,46.62],[36,.11,4.14]);
- for(let i=0;i<20;i++)for(let j=0;j<11;j++){
-  const n=(i*17+j*31)%9,tone=pavers[n%4];
-  box(tone,[-15.2+i*1.6,.022,26.86+j*1.72],[1.578,.008,1.698]);
+ // The joints are geometry; this unwrap is one continuous atlas regardless
+ // of the four tile colours or the repeating close-up aggregate.
+ let contact=null;
+ if(globalThis.document?.baseURI){
+  contact=new THREE.TextureLoader().load(new URL('assets/textures/shiosaki/apron-contact.png',document.baseURI).href);
+  contact.name='Shiosaki · Blender apron contact';contact.channel=1;contact.anisotropy=4;
+  textures.push(contact);
+ }
+ for(const tone of pavers){
+  const vertices=[],indices=[],uv=[],uv1=[];
+  for(let i=0;i<20;i++)for(let j=0;j<11;j++){
+   if(pavers[((i*17+j*31)%9)%4]!==tone)continue;
+   const x=-15.2+i*1.6,z=26.86+j*1.72,k=vertices.length/3;
+   for(const [a,b] of [[-.789,.849],[.789,.849],[.789,-.849],[-.789,-.849]]){
+    vertices.push(x+a,.026,z+b);uv.push((a+.789)/1.578,(.849-b)/1.698);
+    uv1.push((x+a+16)/32,(44.91-z-b)/18.91);
+   }
+   indices.push(k,k+1,k+2,k,k+2,k+3);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.setAttribute('uv1',new THREE.Float32BufferAttribute(uv1,2));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const mat=mk(tone);
+  mat.aoMap=contact;mat.aoMapIntensity=.84;mat.userData.authoredContactAtlas=true;
+  applyWorldUV(mat,1.55);
+  const surface=new THREE.Mesh(geo,mat);
+  surface.name='Shiosaki concourse · unwrapped paving';surface.receiveShadow=shadows;group.add(surface);
  }
  for(const s of [-1,1]){
   const x=s*8.6;
@@ -233,6 +260,38 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  // A high central vault announces the through-route. Reinforced portal jambs
  // carry it, and open clerestory bays admit light under the canopy.
  roofShell(0,32.48,7.86,14.4,4.65,1.6);
+ // Purpose-built vault lining: closely spaced cedar boards follow the metal
+ // skin; curved ribs carry the lining back to the existing portal columns.
+ // No change to the ticket route or the station’s navigable envelope.
+ {
+  const half=3.93, soffit=x=>4.65+1.6*(1-(x/half)**2)-.232;
+  for(let i=0;i<38;i++){
+   const x=(i-18.5)*.198;
+   const angle=Math.atan(-3.2*x/(half*half));
+   box(['cedar','cedarLight','cedar','cedarShade'][i%4],[x,soffit(x),32.48],[.191,.046,14.15],[0,0,angle]);
+  }
+  const arch=new THREE.Shape();
+  for(let i=0;i<=36;i++){
+   const x=-3.71+i*7.42/36,y=soffit(x)-.025;
+   i?arch.lineTo(x,y):arch.moveTo(x,y);
+  }
+  for(let i=36;i>=0;i--){
+   const x=-3.71+i*7.42/36;arch.lineTo(x,soffit(x)-.223);
+  }
+  arch.closePath();
+  const ribs=new THREE.ExtrudeGeometry(arch,{depth:.125,bevelEnabled:true,bevelSize:.014,bevelThickness:.014,bevelSegments:1});
+  for(const z of [25.58,26.98,30.46,33.94,37.42,39.32]){
+   const rib=new THREE.Mesh(ribs,mk(palette.rib));rib.name='Exposed curved roof rib';rib.position.z=z;group.add(rib);
+  }
+  for(const s of [-1,1]){
+   box('bronze',[s*3.71,4.507,32.48],[.145,.24,14.05]);
+   for(const z of [28.85,32.22,35.65]){
+    box('beam',[s*1.53,5.58,z],[.32,.19,1.94]);
+    box('paper',[s*1.53,5.464,z],[.231,.043,1.72]);
+   }
+  }
+ }
+
  for(let i=0;i<4;i++){
   const z=26.98+i*3.48;
   for(const e of [-1,1]){
