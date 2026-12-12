@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
+import {signRaster,signLine} from '../render/sign-layout.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 
 // Locally surveyed in metres, with z increasing from the water into town.
@@ -79,11 +80,13 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  }
  function sign({name,x,y,z,w,h,fill='#143b46',headline,sub='',stripe='#d4a961',normalZ=-1}){
   box('timber',x,y,z,w+.14,h+.12,.095,0x513b2b);
-  const t=texture(doc,name,512,256,(c,W,H)=>{
-   c.fillStyle=fill;c.fillRect(0,0,W,H);c.strokeStyle=stripe;c.lineWidth=5;c.strokeRect(12,13,W-24,H-26);
-   const ft=name.includes('Board')?50:60;c.textBaseline='middle';c.textAlign='center';c.fillStyle='#fff3d4';c.font='bold '+ft+'px system-ui, sans-serif';
-   c.fillText(headline,W/2,sub?H*.37:H/2,W-48);
-   if(sub){c.font='bold 27px system-ui, sans-serif';c.fillStyle='#eeddad';c.fillText(sub,W/2,H*.70,W-46);}
+  const {width,height}=signRaster(w,h);
+  const t=texture(doc,name,width,height,(c,W,H)=>{
+   c.fillStyle=fill;c.fillRect(0,0,W,H);c.strokeStyle=stripe;c.lineWidth=4;c.strokeRect(10,11,W-20,H-22);
+   const compact=w/h<1.6;
+   c.textBaseline='middle';c.textAlign='center';
+   signLine(c,headline,W/2,sub?H*.37:H/2,W-34,compact?48:68,'system-ui, sans-serif','#fff3d4');
+   if(sub)signLine(c,sub,W/2,H*.71,W-34,29,'system-ui, sans-serif','#eeddad');
   },textures);
   const m=material({color:t?0xffffff:0x17424a,map:t,roughness:.88,emissive:0xffe6a3,emissiveIntensity:0,emissiveMap:t??null});
   const o=mesh(name,new THREE.PlaneGeometry(w,h),m,x,y,z+normalZ*.052,0,normalZ===-1?Math.PI:0);

@@ -1,4 +1,8 @@
 import * as THREE from '../../vendor/three.module.js';
+import {applyWorldUV} from '../render/world-uv.js';
+import {signRaster} from '../render/sign-layout.js';
+import {SHIOSAKI_LUMINAIRES,SHIOSAKI_STATION_SERVICES} from './shiosaki-station-services.js';
+import {realityPowered} from './reality-audit.js';
 
 // A fictional coastal terminal, not a reconstruction of a real 1990s Okinawan railway.
 export const MAINLAND_STATION_NAME='Shiosaki Station';
@@ -25,21 +29,20 @@ export function mainlandTrainAt(minutes){
 }
 
 /** Raster and panel share their physical aspect ratio; type is fitted uniformly. */
-export function stationSignRaster(w,h){
- const H=192;
- return {width:Math.max(1,Math.round(H*w/h)),height:H};
-}
+export const stationSignRaster=signRaster;
 
 /** Geometry, clearances and inspection points all share the same local datum. World colliders
  * receive the translation rather than inheriting the model transform. Interaction reach is
  * distinct from decoration and never climbs the roof, steps onto the track or grants progress. */
-export function buildMainlandStation({parent,colliders=[],register=()=>{},origin=[0,0,0],state={}}={}){
+export function buildMainlandStation({parent,colliders=[],register=()=>{},origin=[0,0,0],state={},shadows=false}={}){
  const group=new THREE.Group();group.name=MAINLAND_STATION_NAME;group.position.set(...origin);parent?.add(group);
  const batches=new Map(),paint=new Map(),solids=[],textures=[],moving=[];
+ const wired=new Map(),circuitMaterials=new Map();let upstreamOpen=[];
  const [ox,oy,oz]=origin;
  const palette={lime:0xe6e1d3,shadow:0xc3bca7,stone:0xb8b8ac,terra:0xa95742,terraLight:0xc67453,terraDark:0x8e493c,
   beam:0x563e31,joinery:0x294e50,paint:0x487574,rail:0x3c4748,cream:0xf9edd1,floor:0xd1c4ab,line:0xdba851,
   paper:0xffe9ba,blue:0x92b5b4,glass:0x638d93,roof:0x547977,roofSeam:0x6a908a,soffit:0xece0ca,steel:0x577478,rib:0x365256,plinth:0xaaa799,
+  cedar:0xbc916b,cedarLight:0xc39c77,cedarShade:0xb28865,bronze:0x8e6150,
   plant:0x345f4b,leaf:0x56816a,soil:0x66544a,hinoki:0xa27149, ink:0x21353a, rubber:0x333e3e, oldYellow:0xe5bd67};
  // Small, original painted swatches shared by all surfaces of each kind.
  // A fixed generator keeps each swatch stable across saves and screenshots.
@@ -79,32 +82,65 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    }
   }
   const t=new THREE.CanvasTexture(c);t.name='Shiosaki '+kind+' paint';t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
-  if(kind==='roof')t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  if(kind!=='glass')t.wrapS=t.wrapT=THREE.RepeatWrapping;
   textures.push(t);swatches.set(kind,t);return t;
  }
  const swatchByTone=new Map([[palette.lime,'plaster'],[palette.plinth,'aggregate'],[palette.floor,'aggregate'],[palette.stone,'aggregate'],
   [palette.hinoki,'timber'],[palette.glass,'glass'],[palette.roof,'roof'],...pavers.map(p=>[p,'aggregate'])]);
- const mk=(hex,glow=false)=>{
-  const key=hex+(glow?'!':'');
+ const mk=(hex,circuit=null)=>{
+  const key=hex+(circuit?'!'+circuit:'');
   if(!paint.has(key)){
    const kind=swatchByTone.get(hex),map=kind?swatch(kind):null;
-   paint.set(key,new THREE.MeshStandardMaterial({color:hex,map,roughness:kind==='glass'?.64:.91,
-    ...(glow?{emissive:hex,emissiveIntensity:.42}:{})}));
+   const mat=new THREE.MeshStandardMaterial({color:hex,map,roughness:kind==='glass'?.64:.91,
+    ...(circuit?{emissive:hex,emissiveIntensity:.42}:{})});
+   const metres={plaster:2.5,aggregate:1.55,roof:2.0,timber:1.6}[kind];
+   if(map&&metres)applyWorldUV(mat,metres);
+   if(circuit){mat.userData.powerCircuit=circuit;circuitMaterials.set(circuit,mat);}
+   paint.set(key,mat);
   }
   return paint.get(key);
  };
  const cube=new THREE.BoxGeometry(), cyl=new THREE.CylinderGeometry(.5,.5,1,10);
+ // Only architectural materials opt in; small bolts, sign faces and seat
+ // slats neither cast nor multiply submissions in the sun shadow pass.
+ const primaryCaster=new Set([palette.steel,palette.rib,palette.lime]);
+ const receiver=new Set([palette.stone,palette.floor,palette.lime,palette.plinth,palette.soffit,...pavers]);
  const rotate=new THREE.Quaternion(), euler=new THREE.Euler(), matrix=new THREE.Matrix4(), pos=new THREE.Vector3(), scale=new THREE.Vector3();
  function inst(mat,geometry,p,s,r=[0,0,0]){
-  const key=mat.uuid+geometry.uuid;
-  if(!batches.has(key))batches.set(key,{mat,geometry,matrices:[]});
+  const casts=shadows&&primaryCaster.has(mat.color.getHex())&&s[1]>=1.1;
+  const receives=shadows&&receiver.has(mat.color.getHex());
+  const key=mat.uuid+geometry.uuid+':'+Number(casts)+Number(receives);
+  if(!batches.has(key))batches.set(key,{mat,geometry,casts,receives,matrices:[]});
   batches.get(key).matrices.push(new THREE.Matrix4().compose(pos.set(...p),rotate.setFromEuler(euler.set(...r)),scale.set(...s)));
  }
  function collider(id,x,z,w,d,y=0,h=1.2,yaw=0){
   const c={id:'Mainland station: '+id,x:ox+x,z:oz+z,w,d,minY:oy+y,height:h,yaw};solids.push(c);colliders.push(c);return c;
  }
- const box=(tone,p,s,r)=>inst(mk(palette[tone]??tone,tone==='paper'),cube,p,s,r);
- const pole=(tone,p,s,r)=>inst(mk(palette[tone]??tone,tone==='paper'),cyl,p,s,r);
+ const box=(tone,p,s,r)=>inst(mk(palette[tone]??tone),cube,p,s,r);
+ const pole=(tone,p,s,r)=>inst(mk(palette[tone]??tone),cyl,p,s,r);
+ function lightPart(id,dimensions,geometry=cube,parent=null){
+  const fit=SHIOSAKI_LUMINAIRES.get(id);
+  if(!fit||wired.has(id))throw Error('Missing or duplicate wired fixture: '+id);
+  const material=mk(palette.paper,fit.feed);wired.set(id,fit);
+  if(parent){
+   const mesh=new THREE.Mesh(geometry,material);mesh.name='Cab running lamp';mesh.userData.powerLoad=id;
+   mesh.position.set(...fit.at);mesh.scale.set(...dimensions);parent.add(mesh);
+  }else inst(material,geometry,fit.at,dimensions);
+ }
+ // A visible enclosure makes the concealed service entry inspectable without
+ // asking players to handle switchgear or adding hidden gameplay progress.
+ box('plinth',[14.04,1.36,36.75],[.18,.71,.55]);
+ box('steel',[13.91,1.36,36.75],[.08,.64,.48]);
+ box('rib',[13.858,1.36,36.75],[.025,.55,.41]);
+ group.userData.utilities={get fixtures(){return [...wired.values()];},
+  setOpen(ids=[]){
+   upstreamOpen=Array.from(new Set(ids));
+   for(const [id,mat] of circuitMaterials){
+    mat.emissiveIntensity=realityPowered(SHIOSAKI_STATION_SERVICES,id,{open:upstreamOpen})?.42:0;
+   }
+  },
+  isPowered:id=>realityPowered(SHIOSAKI_STATION_SERVICES,id,{open:upstreamOpen})};
+ 
  function rail(x,z,w){box('rail',[x,.62,z],[w,.08,.08]);box('rail',[x,1.14,z],[w,.07,.07]);for(let i=0;i<=Math.ceil(w/2);i++){const px=x-w/2+w*i/Math.ceil(w/2);pole('rail',[px,.6,z],[.09,1.2,.09]);}}
  function face(x,y,z,w,h,top,small,back=false){
   const front=back?1:-1;
@@ -151,7 +187,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   };
   const make=(shape,depth,tone,start,name)=>{
    const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false});
-   const mesh=new THREE.Mesh(geo,mk(palette[tone]));mesh.position.set(cx,0,start);mesh.name=name;group.add(mesh);
+   const mesh=new THREE.Mesh(geo,mk(palette[tone]));mesh.position.set(cx,0,start);mesh.name=name;mesh.castShadow=shadows&&tone==='roof';group.add(mesh);
   };
   make(profile(),d,'roof',z-d/2,'Standing-seam aluminium shell');
   for(const e of [-1,1])make(profile(.036),.105,'rib',z+e*(d/2+.015)-.052,'Curved folded-metal fascia');
@@ -182,9 +218,35 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  }
  // The broad paved walk is flush to its surrounding grade. The lit passage crosses the hall.
  box('floor',[0,-.035,35.8],[32,.11,19.5]);box('stone',[0,-.036,46.62],[36,.11,4.14]);
- for(let i=0;i<20;i++)for(let j=0;j<11;j++){
-  const n=(i*17+j*31)%9,tone=pavers[n%4];
-  box(tone,[-15.2+i*1.6,.022,26.86+j*1.72],[1.578,.008,1.698]);
+ // The joints are geometry; this unwrap is one continuous atlas regardless
+ // of the four tile colours or the repeating close-up aggregate.
+ let contact=null;
+ if(globalThis.document?.baseURI){
+  contact=new THREE.TextureLoader().load(new URL('assets/textures/shiosaki/apron-contact.png',document.baseURI).href);
+  contact.name='Shiosaki · Blender apron contact';contact.channel=1;contact.anisotropy=4;
+  textures.push(contact);
+ }
+ for(const tone of pavers){
+  const vertices=[],indices=[],uv=[],uv1=[];
+  for(let i=0;i<20;i++)for(let j=0;j<11;j++){
+   if(pavers[((i*17+j*31)%9)%4]!==tone)continue;
+   const x=-15.2+i*1.6,z=26.86+j*1.72,k=vertices.length/3;
+   for(const [a,b] of [[-.789,.849],[.789,.849],[.789,-.849],[-.789,-.849]]){
+    vertices.push(x+a,.026,z+b);uv.push((a+.789)/1.578,(.849-b)/1.698);
+    uv1.push((x+a+16)/32,(44.91-z-b)/18.91);
+   }
+   indices.push(k,k+1,k+2,k,k+2,k+3);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.setAttribute('uv1',new THREE.Float32BufferAttribute(uv1,2));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const mat=mk(tone);
+  mat.aoMap=contact;mat.aoMapIntensity=.84;mat.userData.authoredContactAtlas=true;
+  applyWorldUV(mat,1.55);
+  const surface=new THREE.Mesh(geo,mat);
+  surface.name='Shiosaki concourse · unwrapped paving';surface.receiveShadow=shadows;group.add(surface);
  }
  for(const s of [-1,1]){
   const x=s*8.6;
@@ -225,6 +287,40 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  // A high central vault announces the through-route. Reinforced portal jambs
  // carry it, and open clerestory bays admit light under the canopy.
  roofShell(0,32.48,7.86,14.4,4.65,1.6);
+ // Purpose-built vault lining: closely spaced cedar boards follow the metal
+ // skin; curved ribs carry the lining back to the existing portal columns.
+ // No change to the ticket route or the station’s navigable envelope.
+ {
+  const half=3.93, soffit=x=>4.65+1.6*(1-(x/half)**2)-.232;
+  for(let i=0;i<38;i++){
+   const x=(i-18.5)*.198;
+   const angle=Math.atan(-3.2*x/(half*half));
+   box(['cedar','cedarLight','cedar','cedarShade'][i%4],[x,soffit(x),32.48],[.191,.046,14.15],[0,0,angle]);
+  }
+  const arch=new THREE.Shape();
+  for(let i=0;i<=36;i++){
+   const x=-3.71+i*7.42/36,y=soffit(x)-.025;
+   i?arch.lineTo(x,y):arch.moveTo(x,y);
+  }
+  for(let i=36;i>=0;i--){
+   const x=-3.71+i*7.42/36;arch.lineTo(x,soffit(x)-.223);
+  }
+  arch.closePath();
+  const ribs=new THREE.ExtrudeGeometry(arch,{depth:.125,bevelEnabled:true,bevelSize:.014,bevelThickness:.014,bevelSegments:1});
+  for(const z of [25.58,26.98,30.46,33.94,37.42,39.32]){
+   const rib=new THREE.Mesh(ribs,mk(palette.rib));rib.name='Exposed curved roof rib';rib.position.z=z;group.add(rib);
+  }
+  for(const s of [-1,1]){
+   box('bronze',[s*3.71,4.507,32.48],[.145,.24,14.05]);
+   for(const z of [28.85,32.22,35.65]){
+    // Two short hangers bridge the sloped cedar ceiling to each level luminaire.
+    for(const dz of [-.68,.68])box('rib',[s*1.53,5.735,z+dz],[.072,.162,.09]);
+    box('beam',[s*1.53,5.58,z],[.32,.19,1.94]);
+    lightPart('vault-'+s+'-'+[28.85,32.22,35.65].indexOf(z),[.231,.043,1.72]);
+   }
+  }
+ }
+
  for(let i=0;i<4;i++){
   const z=26.98+i*3.48;
   for(const e of [-1,1]){
@@ -234,7 +330,6 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    box('rib',[e*3.14,4.66,z],[1.36,.18,.2],[0,0,-e*.67]);
   }
   box('steel',[0,4.75,z],[5.48,.125,.18]);
-  box('paper',[0,4.655,z],[2.6,.06,.12]);
  }
  box('rib',[0,4.12,26.86],[5.9,.13,.27]);
  for(const x of [-1.74,1.74])box('steel',[x,4.26,26.78],[.07,.26,.115]);
@@ -266,8 +361,9 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  function hand(length,width,z){const g=new THREE.Group(),h=new THREE.Mesh(cube,mk(palette.beam));
   g.position.set(0,5.44,z);h.position.y=length/2;h.scale.set(width,length,.014);g.add(h);group.add(g);return g;}
  const hour=hand(.178,.033,26.623),minute=hand(.258,.023,26.604);
- for(const x of [-12.8,-7.2,7.2,12.8]){
-  box('steel',[x,3.785,27.06],[.52,.083,.15]);box('paper',[x,3.729,27.06],[.42,.042,.105]);
+ for(const [i,x] of [-12.8,-7.2,7.2,12.8].entries()){
+  box('rib',[x,3.805,27.205],[.081,.067,.38]);
+  box('steel',[x,3.785,27.06],[.52,.083,.15]);lightPart('porch-'+i,[.42,.042,.105]);
  }
  for(const x of [-16,16])planter(x,29.3);
  for(const x of [-11.4,11.4])bench(x,27.05,2.1);
@@ -355,8 +451,9 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-10.85,-6.9])bench(x,37.14,2.5);
  for(const z of [29.3,31.25,33.2,35.15,37.1])box('beam',[-8.6,3.54,z],[11.03,.15,.17]);
  for(const x of [-12.64,-8.6,-4.55])box('beam',[x,3.37,33],[.14,.16,9.25]);
- for(const x of [-10.7,-6.55]){
-  pole('beam',[x,3.10,33],[.027,.7,.027]);pole('shadow',[x,2.76,33],[.46,.11,.46]);pole('paper',[x,2.685,33],[.35,.105,.35]);
+ box('beam',[-8.6,3.444,33],[8.04,.11,.138]);
+ for(const [i,x] of [-10.7,-6.55].entries()){
+  pole('beam',[x,3.10,33],[.027,.7,.027]);pole('shadow',[x,2.76,33],[.46,.11,.46]);lightPart('waiting-'+i,[.35,.105,.35],cyl);
  }
  box('beam',[-8.6,.68,37.733],[10.95,.099,.085]);
  for(let j=0;j<21;j++)box(j%5?'shadow':'floor',[-13.83+j*.516,.322,37.733],[.487,.60,.074]);
@@ -403,9 +500,10 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   g.fillStyle='#b46e45';g.font='600 12px sans-serif';g.fillText('YOU ARE HERE',w*.18,168);
  });
  anchor('station-line-map','Study the coastal line map',[-10.68,1.14,37.03],'A paper line diagram and local passenger notices.','route-map');
- for(const x of [-10,-4,4,10]){
+ for(const [i,x] of [-10,-4,4,10].entries()){
+  box('rib',[x,3.24,43.15],[.075,.18,.075]);
   box('beam',[x,3.12,43.15],[.31,.1,.18]);
-  box('paper',[x,3.025,43.15],[.21,.13,.115]);
+  lightPart('platform-'+i,[.21,.13,.115]);
  }
  const redrawTrain=face(-4.3,2.55,43.22,3.64,.72,'次の列車','NEXT TRAIN',true);
  for(let i=0;i<36;i++)box(i%3?'line':0xe1b971,[-17.5+i,.027,47.79],[.994,.014,.33]);
@@ -429,7 +527,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const z of [50.34,51.76]){box('rail',[0,-.077,z],[36,.13,.082]);box(0x929998,[0,.004,z],[36,.036,.091]);}
  const run=new THREE.Group();run.name='Coastal Line motor coach';run.position.set(-43,0,51.1);group.add(run);
  const doors=[];
- function carPart(name,tone,p,s,dest=run){const m=new THREE.Mesh(cube,mk(palette[tone]??tone,tone==='paper'));m.name=name;m.position.set(...p);m.scale.set(...s);dest.add(m);return m;}
+ function carPart(name,tone,p,s,dest=run){const m=new THREE.Mesh(cube,mk(palette[tone]??tone));m.name=name;m.position.set(...p);m.scale.set(...s);dest.add(m);return m;}
  carPart('Underframe','rail',[0,.46,0],[13.2,.36,2.35]);carPart('Passenger floor','shadow',[0,.85,0],[13.1,.13,2.28]);
  const roofShape=new THREE.Shape();roofShape.moveTo(-1.28,3);roofShape.lineTo(-1.2,3.12);
  roofShape.quadraticCurveTo(-.97,3.37,-.59,3.39);roofShape.lineTo(.59,3.39);
@@ -448,7 +546,10 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    const wiper=carPart('Cab windscreen wiper','rail',[x+Math.sign(x)*.106,2.37,z+.08],[.015,.285,.022]);wiper.rotation.x=.45;
   }
   carPart('Destination box','joinery',[x+Math.sign(x)*.079,2.99,0],[.027,.13,.85]);
-  for(const z of [-.86,.86])carPart('Running lamp','paper',[x+Math.sign(x)*.075,1.31,z],[.035,.13,.15]);
+  for(const [i,z] of [-.86,.86].entries()){
+   carPart('Cab end lamp socket','rib',[x+Math.sign(x)*.05,1.35,z],[.091,.167,.195]);
+   lightPart('coach-'+Math.sign(x)+'-'+i,[.035,.13,.15],cube,run);
+  }
  }
  for(const side of [-1,1]){
   for(const x of [-3.83,3.83])carPart('Belt line','cream',[x,1.7,side*1.242],[5.53,.19,.055]);
@@ -470,8 +571,8 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-4.62,-3.3,3.3,4.62])for(const z of [-.78,.78]){
   const wheel=new THREE.Mesh(wheelGeo,mk(palette.rail));wheel.rotation.x=Math.PI/2;wheel.position.set(x,.31,z);run.add(wheel);
  }
- for(const {mat,geometry,matrices} of batches.values()){
-  const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;
+ for(const {mat,geometry,matrices,casts,receives} of batches.values()){
+  const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;m.castShadow=casts;m.receiveShadow=receives;
   matrices.forEach((v,i)=>m.setMatrixAt(i,v));m.instanceMatrix.needsUpdate=true;group.add(m);
  }
  let purchased=state.purchased===true,validated=purchased&&state.validated===true,openness=validated?1:0,train=mainlandTrainAt(0),lastSign='',lastMinute=0;

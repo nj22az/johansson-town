@@ -1325,6 +1325,16 @@ export function createAvatarAnimator(avatar,{lively=false,random=Math.random,bow
    set('elbowL',run?-1.35:-.25-G.elbow-Math.max(0,-sp)*.3);set('elbowR',run?-1.35:-.25-G.elbow-Math.max(0,sp)*.3);
    set('hips',0,sp*.14*G.swagger,Math.sin(phase)*G.sway);set('chest',(run?.22:.05)+G.lean,-sp*.18*G.swagger,-Math.sin(phase)*G.sway*.6);
    set('head',(run?-.12:-.02)-G.lean*.5+Math.abs(cp)*G.headBob,sp*.08,0);
+   if(G.stableLook&&!run&&!backing){
+    // Pelvis transfers the weight; shoulders and wrists follow a beat later.
+    // The neck follows the shoulders but the head keeps an eye on the path.
+    const followChest=Math.sin(phase-.22),followHand=Math.sin(phase-.31);
+    set('chest',.044+G.lean,-followChest*.15*G.swagger,-followChest*G.sway*.58);
+    set('neck',-.017,followChest*.027,sp*G.sway*.13);
+    set('head',-.017+Math.abs(cp)*G.headBob,followChest*.055,sp*G.sway*.22);
+    set('shoulderL',followHand*swing,0,.12+clear);set('shoulderR',-followHand*swing*.96,0,-.12-clear);
+   }
+
    if(!s.carrying&&!run)carryArms(G.carry,sp,A);
    targetHips=Math.abs(cp)*(run?.055:.025)*m.k*G.bounce-(run?.02:0);
    // Now and then, their walking tic.
