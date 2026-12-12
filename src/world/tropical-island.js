@@ -1,3 +1,4 @@
+import {LAST_LANTERN,LANTERN_TRAIL,clearLanternPlant} from './last-lantern-plan.js';
 import * as THREE from '../../vendor/three.module.js';
 import {coconutPalm,rainforestTree,pandanus,bananaPlant,fern,shrub,grassTuft,rock,driftwood,shell} from './vegetation-kit.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
@@ -52,7 +53,7 @@ export const TROPIC_PLACES=Object.freeze({
  lounge:Object.freeze([29.5,26.5]),
  coralBay:Object.freeze([-14,80]),
  /** The beach bar at the top of Coral Bay's sand, where the trail comes out of the palms. */
- beachBar:Object.freeze([-25,74]),
+ beachBar:Object.freeze([LAST_LANTERN.u,LAST_LANTERN.v]),
  /** Parasols and towels the bar rents out, on the dry sand below it. */
  parasols:Object.freeze([[-30,82],[-22,84.5],[-6,82.5]].map(Object.freeze)),
  lookout:Object.freeze([54,68]),
@@ -62,6 +63,7 @@ export const TROPIC_PLACES=Object.freeze({
 /** The trail: plaza → Coral Bay, and from the fork up the hill to the lookout and down to Turtle Cove. */
 export const TROPIC_TRAILS=Object.freeze([
  [[-4,34],[-6,44],[-9,56],[-12,68],[-13,76]],
+ LANTERN_TRAIL,
  [[-6,44],[6,49],[20,54],[32,60],[44,66],[54,68]],
  [[54,68],[64,70],[76,68],[86,64],[92,64]],
 ].map(t=>Object.freeze(t.map(Object.freeze))));
@@ -88,7 +90,10 @@ export function shoreSigned(u,v){
  for(let x=bx-n;x<=bx+n;x++)for(let z=bz-n;z<=bz+n;z++){const list=B.get((x+64)*256+z+64);if(list)for(let i=0;i<list.length;i+=2)d=Math.min(d,segDist(u,v,list[i],list[i+1]));}
  return inside(u,v,TROPIC_OUTLINE)?d:-d;
 }
-export function trailDistance(u,v){let d=Infinity;for(const t of TROPIC_TRAILS)for(let i=0;i+1<t.length;i++)d=Math.min(d,segDist(u,v,t[i],t[i+1]));return d;}
+function distanceToTrails(u,v,paths){let d=Infinity;for(const t of paths)for(let i=0;i+1<t.length;i++)d=Math.min(d,segDist(u,v,t[i],t[i+1]));return d;}
+export const trailDistance=(u,v)=>distanceToTrails(u,v,TROPIC_TRAILS);
+const oldTrails=TROPIC_TRAILS.filter((_,i)=>i!==1);
+const plantingTrailDistance=(u,v)=>distanceToTrails(u,v,oldTrails);
 function smooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
 function plateauWeight(u,v){const P=PLATEAU,ex=Math.max(P.minX-u,0,u-P.maxX),ez=Math.max(P.minZ-v,0,v-P.maxZ);return 1-smooth(0,P.feather,Math.hypot(ex,ez));}
 function hills(u,v){let h=0;for(const [x,z,a,r] of HILLS)h+=a*Math.exp(-((u-x)**2+(v-z)**2)/(r*r));return h+.6*Math.sin(u*.11+v*.07)*Math.cos(v*.09-u*.05);}
@@ -166,7 +171,7 @@ export function tropicalPlantings(){
   if(Math.hypot(u-P.coralBay[0],v-P.coralBay[1])<5+r)return false;
   if(Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<6+r)return false;
   if(P.parasols.some(([x,z])=>Math.hypot(u-x,v-z)<3+r))return false;
-  return trailDistance(u,v)>1.6+r;
+  return plantingTrailDistance(u,v)>1.6+r;
  };
  const airside=(u,v)=>v<P.fence+1.5&&v>-16;
  const pick=()=>[TROPIC_GRID.minX+rand()*(TROPIC_GRID.maxX-TROPIC_GRID.minX),TROPIC_GRID.minZ+rand()*(TROPIC_GRID.maxZ-TROPIC_GRID.minZ)];
@@ -192,7 +197,7 @@ export function tropicalPlantings(){
  }
  // Banana plants in the clearings by the trail, and a stand behind the beach bar.
  for(let n=0;n<4000&&bananas.length<34;n++){
-  const [u,v]=pick(),d=shoreAt(u,v),t=trailDistance(u,v),bar=Math.hypot(u-P.beachBar[0]+1,v-P.beachBar[1]+7);
+  const [u,v]=pick(),d=shoreAt(u,v),t=plantingTrailDistance(u,v),bar=Math.hypot(u-P.beachBar[0]+1,v-P.beachBar[1]+7);
   if(!(t>2.6&&t<7&&d>10||bar<6)||airside(u,v)||!clearOfPlaces(u,v,.9)||!apart(bananas,u,v,2.4)||!apart(trees,u,v,2.6)||!apart(palms,u,v,2))continue;
   bananas.push({u,v,y:tropicHeight(u,v),scale:.85+rand()*.35,turn:rand()*Math.PI*2});
  }
@@ -202,7 +207,7 @@ export function tropicalPlantings(){
   if(d<5||airside(u,v)||v<P.fence+1||!clearOfPlaces(u,v,.6))continue;
   if(plateauWeight(u,v)>.5&&!(u>P.plaza.minX-4&&u<P.plaza.maxX+4&&v>P.plaza.maxZ&&v<P.plaza.maxZ+4))continue;
   if(!apart(bushes,u,v,2.2)||!apart(trees,u,v,1.8)||!apart(palms,u,v,1.4)||!apart(pandanus,u,v,1.8)||!apart(bananas,u,v,1.5))continue;
-  const near=trailDistance(u,v)<5||v<P.plaza.maxZ+5;
+  const near=plantingTrailDistance(u,v)<5||v<P.plaza.maxZ+5;
   const flower=near&&rand()<.4;bushes.push({u,v,y:tropicHeight(u,v),scale:(flower?.7:.75)+rand()*.5,turn:rand()*Math.PI*2,flower,kind:flower?(rand()<.6?1:2):0});
  }
  // Ferns on the forest floor, in the trees' shade.
@@ -216,7 +221,7 @@ export function tropicalPlantings(){
   const [u,v]=pick(),d=shoreAt(u,v);
   // Only on ground that is earth: never the quay, the cargo court, the walks or the plaza.
   if(v<P.plaza.minZ+.5&&u<P.plaza.maxX+2||u<-44&&v<40||u>-54&&u<-9&&v>19&&v<37)continue;
-  if(d<3.5||airside(u,v)||trailDistance(u,v)<1.2||(u>P.plaza.minX-1&&u<P.plaza.maxX+1&&v>P.plaza.minZ-1&&v<P.plaza.maxZ+1)||Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<3.5)continue;
+  if(d<3.5||airside(u,v)||plantingTrailDistance(u,v)<1.2||(u>P.plaza.minX-1&&u<P.plaza.maxX+1&&v>P.plaza.minZ-1&&v<P.plaza.maxZ+1)||Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<3.5)continue;
   if(d>9&&d<12&&rand()<.5)continue;
   // Not through the hamlet's slabs (the yards, the lane): grass there stood up through the paving.
   if(inHamlet(u,v,.3))continue;
@@ -234,7 +239,12 @@ export function tropicalPlantings(){
  // What the tide leaves: bleached driftwood and shells on the sand.
  for(let n=0;n<3000&&driftwood.length<9;n++){const [u,v]=pick(),d=shoreAt(u,v);if(d<1.2||d>4||airside(u,v)||plateauWeight(u,v)>.3||!clearOfPlaces(u,v,1)||!apart(driftwood,u,v,10))continue;driftwood.push({u,v,y:tropicHeight(u,v),scale:.7+rand()*.5,turn:rand()*Math.PI*2});}
  for(let n=0;n<5000&&shells.length<80;n++){const [u,v]=pick(),d=shoreAt(u,v);if(d<.8||d>5||airside(u,v)||plateauWeight(u,v)>.3||inHamlet(u,v,.3)||!apart(shells,u,v,.8))continue;shells.push({u,v,y:tropicHeight(u,v),scale:.8+rand()*.6,turn:rand()*Math.PI*2,kind:Math.floor(rand()*2)});}
- plantings={palms,trees,bushes,pandanus,bananas,ferns,grass,rocks,driftwood,shells};
+ // Only clear plants that could touch the pub or its landing. Do this after
+ // placement so the fixed seed elsewhere on the island does not change.
+ const clear=(list,r)=>list.filter(p=>clearLanternPlant(p.u,p.v,r*p.scale)&&distanceToTrails(p.u,p.v,[LANTERN_TRAIL])>1.0+Math.min(r*p.scale,.8));
+ plantings={palms:clear(palms,4.8),trees:clear(trees,4.4),bushes:clear(bushes,.48),
+  pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2),
+  rocks:clear(rocks,.75),driftwood:clear(driftwood,.65),shells};
  return plantings;
 }
 

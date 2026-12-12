@@ -6,7 +6,9 @@ import {TROPIC_PLACES,tropicHeight,tropicalPlantings} from './tropical-island.js
 import {SEA_LEVEL} from './ocean.js';
 import {AIRPORT_ISLAND} from './airport-island.js';
 import {TREE_REBUILD,treeBarkEnvelope,PALM_VARIANTS,FOREST_VARIANTS} from './tree-designs.js';
-import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,planks,shelfGoods} from './island-architecture.js';
+import {islandBuildMaterial,thatchRoof,bambooPost,corrugatedRoof,stripedAwning,shelfGoods} from './island-architecture.js';
+
+import {buildLastLantern,buildLastLanternFar} from './last-lantern.js';
 
 /**
  * The airport's public side and the island's stopping places, in Kitano-jima's frame.
@@ -84,22 +86,9 @@ export function buildAirportDistrict({world,register,onAction}){
  bench('kitano-coral-bay-0',bx-2,bz,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. Plenty of people come over on the morning ferry just for this.');
  bench('kitano-coral-bay-1',bx+2.6,bz+.4,-1,'Coral Bay','Warm sand, palm shade and water so clear you can see the ripples on the bottom. Plenty of people come over on the morning ferry just for this.');
  anchor(bx,bz-1.8,'Read the Coral Bay notice','read','Coral Bay','Swimming between the palms only. The reef beyond the turquoise is for looking at, not standing on. Last ferry to Minato leaves after the evening flight.');
- // The Coral Bay beach bar: a thatched hut where the trail comes out onto the sand. Cold
- // Umineko lager from Sakura Trading for the people who came over for the day, shikuwasa juice
- // from Sakura's depot for the children and the drivers; it rents out the parasols below.
- {const [hx,hz]=TROPIC_PLACES.beachBar,hy=ground(hx,hz);
-  box('Beach bar floor',[5,.3,4],[hx,hy+.05,hz],0xb08a5e);
-  for(const [dx,dz] of [[-2.3,-1.8],[2.3,-1.8],[-2.3,1.8],[2.3,1.8]]){piece('Beach bar bamboo post',bambooPost(2.9,.09),hx+dx,hy+.15,hz+dz);const [cx,cz]=airportWorld(hx+dx,hz+dz);world.colliders.push({id:'Beach bar post',x:cx,z:cz,yaw,w:.25,d:.25,minY:SEA_LEVEL+hy-.2,height:3.2});}
-  piece('Beach bar bottles',shelfGoods({w:4,rows:2,rowGap:.5,seed:9,palette:[0x3a7d3a,0x8a5a2a,0xd9e6ea,0xc9a44a]}),hx,hy+1.85,hz+1.6);
-  piece('Beach bar counter planks',planks({w:4.6,d:.75,n:7,seed:3}),hx,hy+1.24,hz-1.5);
-  box('Beach bar counter',[4.4,.9,.6],[hx,hy+.65,hz-1.5],0xe6d2a8,true);box('Beach bar back shelf',[4.4,1.6,.4],[hx,hy+1,hz+1.7],0x9a6b45,true);
-  for(let i=0;i<4;i++)box('Beach bar cool box',[.7,.5,.5],[hx-1.6+i*1.05,hy+.45,hz+1.1],i%2?0x3f7fb0:0xd9e6ea);
-  piece('Beach bar thatch',thatchRoof({w:5.4,d:4.4,height:1.9,overhang:.55,seed:7}),hx,hy+2.95,hz);
-  sign('UMINEKO ¥300 · SHIKUWASA ¥150',hx+2.42,hz,3.2,hy+1.95,0x23302b,Math.PI/2);
-  sign('CORAL BAY BAR',hx,hz-2.15,3.8,hy+2.55,0x2f6f7a,Math.PI);
-  for(const dx of [-1.4,0,1.4]){box('Beach bar stool seat',[.42,.08,.42],[hx+dx,hy+.72,hz-2.3],0x9a6b45);box('Beach bar stool leg',[.08,.68,.08],[hx+dx,hy+.34,hz-2.3],0x6a4a32);}
-  anchor(hx,hz-3.4,'Visit the Coral Bay Bar','airport-shop','Coral Bay Bar',{id:'coral-bay-bar',title:'Coral Bay Bar',line:'A thatched beach bar at the top of the sand. The juice comes over from Sakura’s depot on the morning ferry, the Umineko twice a week on the afternoon boat, packed in ice. The parasols below are rented from the counter.',items:[['Umineko lager, cold bottle',300],['Shikuwasa juice',150]]},hy+1);
-  for(const [px,pz] of TROPIC_PLACES.parasols){const py=ground(px,pz);box('Rental parasol pole',[.07,2.4,.07],[px,py+1.2,pz],0xe8e2d2);const top=new THREE.Mesh(new THREE.ConeGeometry(1.5,.55,8,1),material(px<-20?0xe0705a:0x3f9fb0));top.name='Rental parasol';top.position.set(px,py+2.45,pz);top.userData.staticProp=true;root.add(top);box('Beach towel',[.9,.02,1.9],[px+.9,py+.03,pz+.3],px<-20?0xf2c84b:0xf4ecd8);}
+ // The Last Lantern replaces the old Coral Bay hut, keeping its rental beach.
+ world.lastLantern=buildLastLantern({world,register,onAction});
+ {  for(const [px,pz] of TROPIC_PLACES.parasols){const py=ground(px,pz);box('Rental parasol pole',[.07,2.4,.07],[px,py+1.2,pz],0xe8e2d2);const top=new THREE.Mesh(new THREE.ConeGeometry(1.5,.55,8,1),material(px<-20?0xe0705a:0x3f9fb0));top.name='Rental parasol';top.position.set(px,py+2.45,pz);top.userData.staticProp=true;root.add(top);box('Beach towel',[.9,.02,1.9],[px+.9,py+.03,pz+.3],px<-20?0xf2c84b:0xf4ecd8);}
  }
  const [tx,tz]=TROPIC_PLACES.turtleCove;
  bench('kitano-turtle-cove',tx-3,tz+1.5,-1,'Turtle Cove','You sit still and wait. After a while a dark shape surfaces in the green water, breathes, and slips under again.');
@@ -129,7 +118,7 @@ export function buildAirportDistrictFar(world){
  box([P.maxX-P.minX,.12,P.maxZ-P.minZ],[(P.minX+P.maxX)/2,plazaY-.06,(P.minZ+P.maxZ)/2],0xe7dcc2);
  AIRPORT_SHOPS.forEach((shop,i)=>{box([6,2.8,2.8],[shop.x,plazaY+1.4,shop.z+.4],KIOSK_COLOURS[i]);box([6.8,.25,4],[shop.x,plazaY+3.05,shop.z+.3],[0x6f9a9c,0xa86a4a,0x7c8f6a][i]);});
  const thatch=0xc8a868,[lx,lz]=TROPIC_PLACES.lounge;box([8.6,1.2,6.6],[lx,plazaY+3.4,lz],thatch);
- const [hx,hz]=TROPIC_PLACES.beachBar,hy=ground(hx,hz);box([5,1.6,4],[hx,hy+.8,hz],0xe6d2a8);box([5.4,1,4.4],[hx,hy+3.1,hz],thatch);
+ buildLastLanternFar(far);
  for(const [px,pz] of TROPIC_PLACES.parasols){const py=ground(px,pz),top=new THREE.Mesh(new THREE.ConeGeometry(1.5,.55,8,1),mat(px<-20?0xe0705a:0x3f9fb0));top.position.set(px,py+2.45,pz);far.add(top);}
  const [ox,oz]=TROPIC_PLACES.lookout,look=AIRPORT_PUBLIC_FLOORS.find(f=>f.id==='kitano-lookout');box([look.maxX-look.minX,1.2,look.maxZ-look.minZ],[ox,look.y-SEA_LEVEL-.6,oz],0x9c7650);
  return far;
