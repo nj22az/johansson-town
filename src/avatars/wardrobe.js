@@ -8,7 +8,7 @@ export const APPEARANCE_REVISION_KEY='johansson-town-resident-appearance-revisio
  * Tetsuo, Vy and Thao were redrawn in Blender, and the owner's phone went on showing the Johansson it had saved before
  * ("Johansson's face??").
  */
-export const APPEARANCE_REVISIONS=Object.freeze({Vy:2,Johansson:1,Thuan:1,Tetsuo:1,Thao:1});
+export const APPEARANCE_REVISIONS=Object.freeze({Vy:3,Johansson:1,Thuan:1,Tetsuo:1,Thao:1});
 const REVISIONS=APPEARANCE_REVISIONS;
 function revisionMap(storage){try{return JSON.parse(storage?.getItem(APPEARANCE_REVISION_KEY)||'{}')||{};}catch{return {};}}
 /** Adopt an owner-approved default once, preserving the resident's voice and

@@ -189,8 +189,9 @@ export const NEIGHBOUR_RECIPES=castSet({
  // body kit's small upturned one ("Vy needs a cute nose"), her lips a small rosebud ('bud', face.js). "Disregard the avatar creator it's only for prototype", "Have
  // full artistic freedom creating her", "She needs to be cute like the real Vy": parts are made for her where the
  // creator's list has none.)
+ // Her original loose black hair again, with the sculpted child head and dewy eyes.
  Vy:R({name:'Vy',age:'child',body:{proportion:'studio',silhouette:'feminine',height:.42,build:.3,skin:'#f3d3b8'},head:{size:.5,scale:.84,shape:.5,form:'child'},
-  hair:{style:'softbob',colour:'#8a6f58'},eyes:{style:'dewy',colour:'#80532f',size:.72,width:.56,spacing:.6,height:.3,tilt:.5},brows:{style:'thin',colour:'#7a6250',size:.5,height:.4,tilt:.46},
+  hair:{style:'longfringe',colour:'#17141f',length:.72,volume:.55},eyes:{style:'dewy',colour:'#80532f',size:.72,width:.56,spacing:.6,height:.3,tilt:.5},brows:{style:'thin',colour:'#3c2931',size:.5,height:.4,tilt:.46},
   nose:{style:'snub',size:.4,height:.33},mouth:{style:'bud',colour:'#e58b93',size:.5,height:.25},blush:.42,mole:true,moleSpot:{x:.42,height:.1,size:.4},
   outfit:{skirtCut:'panel',top:'stripedvest',topColour:'#24252b',bottom:'skirt',bottomColour:'#24252b',footwear:'sneakers',shoes:'#f4f1ea',accent:'#f4f1ea'}}),
  Riku:R({body:{silhouette:'masculine',height:.56,build:.55,skin:'#c89a74'},hair:{style:'crop',colour:'#33271f'},eyes:{style:'round'},brows:{style:'thick'},mouth:{style:'smile'},outfit:{top:'polo',topColour:'#587d83',bottom:'trousers',bottomColour:'#505f65',hat:'helmet',hatColour:'#dabb55'}}),

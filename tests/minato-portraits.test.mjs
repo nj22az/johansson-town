@@ -16,5 +16,7 @@ test('portrait poses keep the skewer in the hand and the badge on the shirt',()=
  assert.equal(vy.recipe.outfit.top,'shirt');
  assert.ok(vy.bones.chest.children.some(o=>o.isMesh&&o.material.map));
  assert.equal(vy.body.skeleton.bones.includes(vy.bones.handL),true);
- assert.equal(headTilt().face.head.receiveShadow,false);
+ const thuan=headTilt();
+ assert.equal(thuan.root.rotation.y,0);
+ assert.equal(thuan.face.head.receiveShadow,false);
 });

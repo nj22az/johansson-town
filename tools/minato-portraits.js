@@ -99,6 +99,7 @@ export function helper(){
 
 export function headTilt(){
  const avatar=buildAvatar(recipeFor('Thuan'),{faceSize:768});
+ avatar.root.rotation.y=0;
  avatar.bones.neck.rotation.set(0,0,.355*.22);
  avatar.bones.head.rotation.set(-.137,.138,.355*.78,'ZXY');
  avatar.paintFace({expression:'hope',gaze:[.02,.15]});

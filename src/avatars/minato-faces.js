@@ -3,7 +3,7 @@ import {residentEyes,mouthDrawings} from './resident-portraits.js';
 // sliders and the player's own drawings keep their original data.
 const performers={
  Johansson:{originalSize:0,fromBrow:'strong',eyes:'heavy',size:.42,width:.54,spacing:.64,brows:'strong',pace:.78,tilt:-.032},
- Thuan:{originalSize:.62,originalSpacing:.6,originalWidth:.78,fromBrow:'straight',eyes:'almond',size:.98,width:.72,spacing:.94,brows:'arched',pace:1.04,tilt:.055},
+ Thuan:{originalSize:.62,originalSpacing:.6,originalWidth:.78,fromBrow:'straight',eyes:'almond',size:.94,width:.71,spacing:.82,brows:'arched',pace:1.04,tilt:.055},
  Thao:{originalSpacing:.54,originalWidth:.6,fromBrow:'tapered',eyes:'drawn',size:.97,width:.75,spacing:.92,brows:'arched',pace:.91,tilt:-.065},
  Vy:{originalSize:.72,originalSpacing:.6,originalWidth:.56,fromBrow:'thin',eyes:'dewy',size:.98,width:.63,spacing:.85,brows:'straight',pace:1.18,tilt:.09},
  Riku:{fromBrow:'thick',eyes:'round',size:.68,width:.54,spacing:.81,brows:'thick',pace:1.12,tilt:-.08},

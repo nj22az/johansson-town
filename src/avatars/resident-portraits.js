@@ -47,7 +47,7 @@ function eye(rx,topAmp,botAmp,pTop,pBot,corner,iris,lash,detail={}){
 }
 export const residentEyes={
  Johansson:eye(12,10,9,.48,.52,-.65,7,4.2,{cut:.38,iy:-1,lower:1}),
- Thuan:eye(12.4,8.2,5.8,.89,.76,.95,7.5,3.7,{flick:4.8,iy:.45}),
+ Thuan:eye(12.6,8.6,6.6,.76,.79,1.05,7.6,3.3,{flick:3.9,iy:-.25,lashes:.45,pupil:.46}),
  Nhung:eye(10.9,8.6,6.1,.71,.86,1.15,6.7,3.1,{flick:2.5}),
  Chin:eye(13,8,6,.45,.95,-.3,6.4,3.8,{cut:.35,slant:.09}),
  Tetsuo:eye(11.5,6.8,5.9,.68,.78,1.4,5.1,3.2,{cut:.23,slant:.26,lower:1}),

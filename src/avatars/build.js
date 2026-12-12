@@ -739,6 +739,15 @@ function cutHairCap(style,flip,spec){
   if(spec.field)return spec.field(v);
   // The fringe: straight across (arched a little, so it frames the brow), or swept down to one side from a parting.
   let front=spec.front+.06*(v.x/spec.faceHalf)**2;
+  if(spec.locks){
+   const x=v.x*side;
+   if(style==='braids')front+=.12*(1-smooth(x,-.48,.3))-.11*smooth(x,.36,.71);
+   const baseline=front;
+   for(const [part,height,width] of spec.locks){
+    const dx=x-part+spec.sweep*(v.y-baseline);
+    front+=height*(1-smooth(Math.abs(dx),0,width));
+   }
+  }
   if(spec.fringe)front+=spec.fringe*Math.pow(.5+.5*Math.cos((v.x+.08)*24),10);
   if(spec.swoop)front-=spec.swoop*smooth(v.x*side,-.3,.5);
   if(spec.centre)front-=spec.centre*smooth(Math.abs(v.x),.04,.42);
@@ -801,18 +810,22 @@ function addHair(list,recipe,m){
  const R=m.Rh,cx=0,cy=m.headCentre-m.headY,S=[m.headSX*R,m.headSY*R,R*.98];
  // Hair and hat are built in head-bone space, then carried to model space.
  const at=(x,y,z)=>[x,m.headY+y,z];
- const cap=style==='longbraids'?null:hairCap(style,recipe.hair.flip);
+ const thuan=style==='braids'&&recipe.name==='Thuan',vy=style==='longfringe'&&recipe.name==='Vy';
+ // Cut the fringe into the fitted crown. The notches taper towards the parting.
+ const cut=thuan?{...HAIR[style],fine:true,front:.245,swoop:0,locks:[[-.39,.09,.13],[-.21,.06,.05],[.26,.04,.06],[.55,.09,.07]],sweep:.36}
+  :vy?{...HAIR[style],fringe:0,fine:true,front:.22,locks:[[-.46,.06,.06],[-.26,.105,.07],[-.18,.05,.04],[.08,.065,.045],[.34,.14,.08],[.5,.04,.04]],sweep:.1}:undefined;
+ const cap=style==='longbraids'?null:hairCap(style,recipe.hair.flip,cut);
  const capInk=cap&&HAIR[style]?.radiusAt?new Float32Array(cap.attributes.position.count):null;
  if(cap){const p=cap.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);if(capInk)capInk[i]=THREE.MathUtils.smoothstep(v.length()-1.004,.006,.022);shapeHeadPoint(v,m.profile);p.setXYZ(i,v.x,v.y,v.z);}cap.computeVertexNormals();
   // The cap's own field, laid out the way part() lays out its triangles (one vertex per corner, in index order).
   const hf=cap.userData.hairField,index=cap.index;
   // (A sculpted bob has a gloss: a paler band on the crown, as a cartoon draws shining hair.)
   // Break the sheen at the part, with a second short reflection at the temple.
-  const shine=SCULPTED_HAIR.has(style)||style==='braids'||style==='longbraids';
+  const shine=vy||SCULPTED_HAIR.has(style)||style==='braids'||style==='longbraids';
   const gloss='#'+new THREE.Color(c).lerp(new THREE.Color('#ffe3cb'),.17).getHexString();
   const capColour=shine?p=>{
    const y=(p.y-(m.headY+cy))/S[1],a=side*Math.atan2(p.x,p.z);
-   const band=style==='softbob'?.54:.79;
+   const band=cut ? .61 :style==='softbob'?.54:.79;
    const lit=(a>-.99&&a<-.36)||(a>-.29&&a<.05)||(a>.37&&a<.67);
    return lit&&Math.abs(y-band+.028*Math.sin(a*6))<.045?gloss:c;
   }:c;
@@ -853,7 +866,7 @@ function addHair(list,recipe,m){
    const x0=s*R*.8,z0=-R*.35;let y=cy-R*.35;
    const side=s>0?'L':'R',chain=swing.chains.find(ch=>ch.bones[0]==='braid'+side+'1');
    const share=chainShare('head',['braid'+side+'1','braid'+side+'2'],[swing.rest['braid'+side+'1'],swing.rest['braid'+side+'2'],chain.tip]);
-   for(let i=0;i<6;i++){const r=R*(.2-i*.012);ball(list,r,at(x0+s*R*.05,y,z0+R*.05*i),share,i%2?c:dark,[1,1.3,1],8,6);y-=r*1.5;}
+   for(let i=0;i<6;i++){const r=R*(.2-i*.012);ball(list,r,at(x0+s*R*(thuan&&i%2?.005:.05),y,z0+R*.05*i),share,i%2?c:dark,[1,1.3,1],thuan?12:8,6);y-=r*1.5;}
    ball(list,R*.13,at(x0+s*R*.05,y+R*.05,z0+R*.3),share,recipe.hair.tieColour,[1.2,.7,1.2],8,6);
    ball(list,R*.12,at(x0+s*R*.05,y-R*.12,z0+R*.3),share,c,[1,1.4,1],8,6);
   }
@@ -891,22 +904,29 @@ function addHair(list,recipe,m){
    part(list,new THREE.TubeGeometry(curve,8,R*.012,4,false),'head',i===1?dark:c);
   }
  }
- // The two sweeps frame Thao's face from the front while the low bun stays visible in profile.
- if(style==='tiedback'&&recipe.name==='Thao')for(const side of [-1,1]){
-  const curve=new THREE.CatmullRomCurve3([
+ // Taper from the temples to the cheeks, leaving each distinct silhouette clear in profile.
+ if(thuan||vy||(style==='tiedback'&&recipe.name==='Thao'))for(const s of [-1,1]){
+  const side=s*(thuan&&recipe.hair.flip?-1:1);
+  const curve=new THREE.CatmullRomCurve3((thuan?[
+   [side*.52,.55,.60],[side*.75,.30,.71],[side*.78,.02,.68],
+   [side*.82,-.25,.56],[side*.75,side>0?-.63:-.58,.59]
+  ]:vy?[
+   [side*.59,.48,.54],[side*.74,.16,.69],[side*.76,-.28,.6],
+   [side*.82,-.7,.45],[side*.73,-1.13,.37]
+  ]:[
    [-.12,.8,.50],[side*.39,.79,.64],[side*.75,.47,.59],
    [side*.90,.04,.45],[side*.98,-.38,.29],[side*.79,side>0?-.69:-.6,.19]
-  ].map(([x,y,z])=>new THREE.Vector3(x*S[0],m.headCentre+y*S[1],z*S[2])));
-  const lock=new THREE.TubeGeometry(curve,22,R*.18,9,false),pos=lock.attributes.position;
+  ]).map(([x,y,z])=>new THREE.Vector3(x*S[0],m.headCentre+y*S[1],z*S[2])));
+  const lock=new THREE.TubeGeometry(curve,22,R*(thuan?.078:vy?.095:.18),9,false),pos=lock.attributes.position;
   const v=new THREE.Vector3();
   for(let i=0;i<pos.count;i++){
    const t=Math.floor(i/10)/22,centre=curve.getPointAt(t);
-   v.fromBufferAttribute(pos,i).sub(centre).multiplyScalar((1-.96*t**5)*(.5+.5*THREE.MathUtils.smoothstep(t,0,.24))).add(centre);
+   v.fromBufferAttribute(pos,i).sub(centre).multiplyScalar((1-.96*t**(thuan||vy?2:5))*(.5+.5*THREE.MathUtils.smoothstep(t,0,.24))).add(centre);
    pos.setXYZ(i,v.x,v.y,v.z);
   }
   lock.computeVertexNormals();part(list,lock,'head',c);
  }
- if(style==='sidepart'||style==='braids'){ball(list,R*.34,at(side*R*.5,cy+R*.62,R*.62),'head',c,[1.4,.55,.7],10,6);}
+ if(style==='sidepart'||(style==='braids'&&!thuan)){ball(list,R*.34,at(side*R*.5,cy+R*.62,R*.62),'head',c,[1.4,.55,.7],10,6);}
  if(FRINGE_ROLL[style]){const {y,z,r,scale}=FRINGE_ROLL[style];ball(list,R*r,at(0,cy+R*y,R*z),'head',c,scale,10,6);}
  // Hair is tucked under full hats, while fringes, braids and tails stay below them.
  // How much each hair point is tucked (head-cover.js): a fitted cap from its band up, a kerchief under its cloth, the

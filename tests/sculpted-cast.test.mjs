@@ -43,11 +43,11 @@ test('Vy, from her photograph: a soft oval head that is not a balloon, a round c
  const cheek=V.half(100),chin=V.half(150);assert.ok(V.half(128)>cheek*.6&&V.half(128)<cheek*.8&&chin>cheek*.34,`a heart with a small round chin: jaw ${(V.half(128)/cheek).toFixed(2)}, chin ${(chin/cheek).toFixed(2)}`);
  for(let t=95;t<=150;t+=5)assert.ok(V.half(t)-V.half(t+10)<cheek*.2,'no corner at θ '+t);
  const nose=V.at(0,V.tip-1.5).z-V.at(14,V.tip-1.5).z;assert.ok(nose>.008&&nose<.08,'a small soft nose: '+nose.toFixed(3));
- // Her hair: a chin-length bob with a fringe to the brows, sculpted (softbob), fair brown; and her face as the photograph has it.
- assert.equal(V.R.hair.style,'softbob');assert.equal(V.R.eyes.style,'dewy');assert.equal(V.R.mouth.style,'bud');assert.equal(V.R.mole,true);assert.equal(V.R.age,'child');
+ // Long black hair by default. Keep the optional sculpted bob available in the wardrobe.
+ assert.equal(V.R.hair.style,'longfringe');assert.equal(V.R.eyes.style,'dewy');assert.equal(V.R.mouth.style,'bud');assert.equal(V.R.mole,true);assert.equal(V.R.age,'child');
  // Her face is her own, not her aunt's (the owner: "she shouldn't be a clone of Thuan"): no feature's style is shared.
  const aunt=recipeFor('Thuan');for(const part of ['eyes','nose','mouth'])assert.notEqual(V.R[part].style,aunt[part].style,part);assert.notEqual(V.R.hair.style,aunt.hair.style);assert.notEqual(V.R.head.form,aunt.head.form);
- const lum=h=>{const n=parseInt(h.slice(1),16);return (.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))/255;};assert.ok(lum(V.R.hair.colour)>.38&&lum(V.R.hair.colour)<.6,'brown, not black');
+ const lum=h=>{const n=parseInt(h.slice(1),16);return (.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))/255;};assert.ok(lum(V.R.hair.colour)<.14,'black hair');
  const {SOFTBOB_HAIR:S}=await import('../src/avatars/sculpts/softbob-hair.js'),raw=atob(S.field.data);
  const field=(a,t)=>{const i=Math.round(t/180*(S.nt-1))*S.na+Math.round((a+180)/360*(S.na-1));return S.field.min+(S.field.max-S.field.min)*(raw.charCodeAt(i*2)|raw.charCodeAt(i*2+1)<<8)/65535;};
  assert.ok(field(0,40)>0&&field(180,100)>0&&field(90,120)>0,'over the crown, down the back, beside the cheeks');
