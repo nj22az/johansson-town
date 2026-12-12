@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
+import {signRaster,signLine} from '../render/sign-layout.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 
 // Measured site plan in mainland-local metres. x east, z inland, y=0 at the street.
@@ -59,18 +60,18 @@ function painted(kind){
  return tex;
 }
 
-function calligraphy(makeCanvas,jp,en,field='#ede0bf',ink='#294445'){
+function calligraphy(makeCanvas,jp,en,w,h,field='#ede0bf',ink='#294445'){
  const cnv=makeCanvas?.();if(!cnv)return null;
- cnv.width=512;cnv.height=192;
+ const {width:W,height:H}=signRaster(w,h);cnv.width=W;cnv.height=H;
  const c=cnv.getContext?.('2d');if(!c)return null;
- c.fillStyle=field;c.fillRect(0,0,512,192);
+ c.fillStyle=field;c.fillRect(0,0,W,H);
  c.globalAlpha=.12;for(let i=0;i<200;i++){
-  c.fillStyle=i%2?'#ffffff':'#5f4835';c.fillRect(grain(i)*512,grain(i+901)*192,24+grain(i+501)*140,1+grain(i+68)*3);
+  c.fillStyle=i%2?'#ffffff':'#5f4835';c.fillRect(grain(i)*W,grain(i+901)*H,24+grain(i+501)*140,1+grain(i+68)*3);
  }
- c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(12,12,488,168);
+ c.globalAlpha=1;c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(10,10,W-20,H-20);
  c.textAlign='center';c.textBaseline='middle';
- c.fillStyle=ink;c.font='bold 59px "Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif';c.fillText(jp,256,69,448);
- c.font='bold 27px system-ui, sans-serif';c.fillText(en,256,136,446);
+ signLine(c,jp,W/2,H*.36,W-36,61,'"Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif',ink);
+ signLine(c,en,W/2,H*.72,W-36,28,'system-ui, sans-serif',ink);
  const tex=new THREE.CanvasTexture(cnv);tex.colorSpace=THREE.SRGBColorSpace;return tex;
 }
 
@@ -102,7 +103,7 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
  const physical=(id,zone,key,x,y,z,w,h,d)=>{box(zone,key,x,y,z,w,h,d);solid(id,x,z,w,d,h,y-h/2);};
  const sign=(zone,key,where,yaw,jp,en,w,h,descriptor=null)=>{
   const [x,y,z]=where;
-  const tx=calligraphy(makeCanvas,jp,en);if(tx)textures.set('sign-'+en,tx);
+  const tx=calligraphy(makeCanvas,jp,en,w,h);if(tx)textures.set('sign-'+en,tx);
   // One boxed physical sign with a separate painted face; the picked object is the face, not a floating hotspot.
   box(zone,key,x,y,z,w+.085,h+.085,.05,0,yaw);
   const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({
@@ -138,10 +139,24 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
   }
   cyl(zone,kind,x,wallY+drop+.085,z,.18,w+.88,0,0,Math.PI/2);
  }
- function shell(zone,s,{wall='lime',roofColor='tile'}={}){
+ function shell(zone,s,{wall='lime',roofColor='tile',serviceRecess=false}={}){
   const {x,z,w,d}=s;
   box(zone,'stone',x,.042,z,w+.12,.1,d+.12);
-  box(zone,wall,x,1.37,z,w,2.7,d);
+  if(!serviceRecess)box(zone,wall,x,1.37,z,w,2.7,d);
+  else{
+   const right=x+w/2, openingZ=z, openingW=2.98, lip=1.04, lintel=2.15, inset=.62;
+   box(zone,wall,x-inset/2,1.37,z,w-inset,2.7,d);
+   box(zone,'saltwood',right-inset+.009,(lip+lintel)/2,z,.028,lintel-lip,openingW);
+   box(zone,wall,right-inset/2,lip/2,z,inset,lip,openingW);
+   box(zone,'darkwood',right-inset/2,lintel+.05,z,inset,.14,openingW+.17);
+   box(zone,wall,right-inset/2,(lintel+.12+2.72)/2,z,inset,2.72-lintel-.12,openingW);
+   for(const side of [-1,1]){
+    const pier=(d-openingW)/2;
+    box(zone,wall,right-inset/2,1.37,openingZ+side*(openingW+pier)/2,inset,2.7,pier);
+    box(zone,'darkwood',right-inset/2,(lip+lintel)/2,z+side*openingW/2,inset,lintel-lip,.092);
+   }
+   box(zone,'steel',right-inset/2+.065,lip,z,inset+.16,.047,openingW+.12);
+  }
   const gable=new THREE.Shape();
   gable.moveTo(-d/2,0);gable.lineTo(d/2,0);gable.lineTo(0,.84);gable.closePath();
   add(zone,wall,new THREE.ExtrudeGeometry(gable,{depth:w-.10,bevelEnabled:false}),x+w/2-.05,2.705,z,0,-Math.PI/2);
@@ -163,6 +178,7 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
    box(zone,'paving',wx,1.02,south-.105,1.55,.085,.19);
   }
   for(const side of [-1,1]){
+   if(serviceRecess&&side===1)continue;
    const xx=x+side*(w/2+.031);
    box(zone,'trim',xx,1.62,z+.55,.062,.76,1.2);
    box(zone,'window',xx+side*.037,1.62,z+.55,.026,.64,1.05);
@@ -171,7 +187,7 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
   for(const xx of [x-w/2+.16,x+w/2-.18])cyl(zone,'iron',xx,1.38,south-.093,.027,2.65);
  }
  // Fish counter: building stays closed to guests; the service bay opens onto the lane.
- shell(west,MAINLAND_TOWN.market);
+ shell(west,MAINLAND_TOWN.market,{serviceRecess:true});
  {
   const x=-6.66,z=11.15;
   box(west,'paving',x,.018,z,3.8,.046,4.75);

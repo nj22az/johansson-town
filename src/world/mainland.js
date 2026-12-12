@@ -22,7 +22,7 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  buildShiosakiTerrain(group);
  buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});
  worldSolids.push(...shifted);
- const station=buildMainlandStation({parent,colliders,register:onRead,origin:MAINLAND.origin,state:stationState});
+ const station=buildMainlandStation({parent,colliders,register:onRead,origin:MAINLAND.origin,state:stationState,shadows});
  const school=buildMainlandSchool({parent,colliders,origin:MAINLAND.origin,register:onRead});
  const lane=buildMainlandResidentialLane({parent,colliders,origin:MAINLAND.origin,register:onRead,sites,enter,shadows});
  // The station gate, coach and school clock have their own dynamic transforms.

@@ -80,9 +80,13 @@ test('browser-material pass creates all five paint maps and readable service gra
   {get(target,key){return target[key]??(()=>{});}});
  globalThis.document={createElement:()=>({getContext:()=>ctx})};
  try{
-  const s=buildMainlandStation();
-  const maps=new Set(), graphics=new Set();
-  s.group.traverse(o=>{if(o.material?.map?.name)maps.add(o.material.map.name);graphics.add(o.name);});
+  const s=buildMainlandStation({shadows:true});
+  const maps=new Map(), graphics=new Set(), roof=[];
+  s.group.traverse(o=>{if(o.material?.map?.name)maps.set(o.material.map.name,o.material);graphics.add(o.name);
+   if(o.name==='Standing-seam aluminium shell')roof.push(o);});
+  assert.ok(roof.length>=3&&roof.every(o=>o.castShadow),'main canopies cast real shadows');
+  assert.equal(maps.get('Shiosaki plaster paint')?.userData.worldTextureScale,2.5);
+  assert.equal(maps.get('Shiosaki glass paint')?.userData.worldTextureScale,undefined,'glass preserves its authored reflection coordinates');
   for(const kind of ['glass','timber','plaster','aggregate','roof'])assert.ok(maps.has('Shiosaki '+kind+' paint'));
   for(const name of ['Coastal Line printed timetable','Physical coastal route map','Concourse platform direction'])
    assert.ok(graphics.has(name));
