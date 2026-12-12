@@ -11,11 +11,11 @@ const ease=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10);};
 const tod=m=>((m%1440)+1440)%1440;
 const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 export const STATION_DEPARTURES=Object.freeze(Array.from({length:14},(_,i)=>STATION_PLAN.first+i*STATION_PLAN.headway));
+const destination=d=>STATION_PLAN.destinations[(Math.round((d-STATION_PLAN.first)/60)+2)%2];
 export function mainlandTrainAt(minutes){
  const t=tod(minutes);
  const departure=STATION_DEPARTURES.find(v=>t<=v+4&&t>=v-12)??null;
  const next=STATION_DEPARTURES.find(v=>v>=t)??null;
- const destination=d=>STATION_PLAN.destinations[(Math.round((d-STATION_PLAN.first)/60)+2)%2];
  if(departure===null)return {phase:'between trains',x:-39,doors:0,visible:false,departure:next,destination:next===null?null:destination(next)};
  const n=t-departure;
  return {phase:n<-7?'approaching':n<=0?'alongside':'departing',
@@ -37,10 +37,62 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  const group=new THREE.Group();group.name=MAINLAND_STATION_NAME;group.position.set(...origin);parent?.add(group);
  const batches=new Map(),paint=new Map(),solids=[],textures=[],moving=[];
  const [ox,oy,oz]=origin;
- const mk=(hex,glow=false)=>{const key=hex+(glow?'!':'');if(!paint.has(key))paint.set(key,new THREE.MeshStandardMaterial({color:hex,roughness:.94, ...(glow?{emissive:hex,emissiveIntensity:.42}:{})}));return paint.get(key);};
  const palette={lime:0xe6e1d3,shadow:0xc3bca7,stone:0xb8b8ac,terra:0xa95742,terraLight:0xc67453,terraDark:0x8e493c,
   beam:0x563e31,joinery:0x294e50,paint:0x487574,rail:0x3c4748,cream:0xf9edd1,floor:0xd1c4ab,line:0xdba851,
-  paper:0xffe9ba,blue:0x92b5b4,glass:0x638d93,roof:0x547977,roofSeam:0x6a908a,soffit:0xece0ca,steel:0x577478,rib:0x365256,plinth:0xaaa799,plant:0x345f4b,leaf:0x56816a,soil:0x66544a};
+  paper:0xffe9ba,blue:0x92b5b4,glass:0x638d93,roof:0x547977,roofSeam:0x6a908a,soffit:0xece0ca,steel:0x577478,rib:0x365256,plinth:0xaaa799,
+  plant:0x345f4b,leaf:0x56816a,soil:0x66544a,hinoki:0xa27149, ink:0x21353a, rubber:0x333e3e, oldYellow:0xe5bd67};
+ // Small, original painted swatches shared by all surfaces of each kind.
+ // A fixed generator keeps each swatch stable across saves and screenshots.
+ const swatches=new Map(),pavers=[0xb8b3a5,0xbeb9ac,0xc3bdb0,0xc7c0b3];
+ function swatch(kind){
+  if(swatches.has(kind))return swatches.get(kind);
+  const c=globalThis.document?.createElement?.('canvas');if(!c)return null;
+  c.width=c.height=128;const g=c.getContext('2d');if(!g)return null;
+  let seed=3279;
+  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  g.fillStyle=kind==='glass'?'#dce9e9':'#efebe4';g.fillRect(0,0,128,128);
+  if(kind==='glass'){
+   g.fillStyle='#f9ffff';g.beginPath();g.moveTo(-26,22);g.lineTo(128,70);g.lineTo(128,92);g.lineTo(-26,44);g.fill();
+   g.fillStyle='rgba(73,116,124,.12)';g.fillRect(0,0,128,24);
+   g.fillStyle='rgba(52,87,98,.19)';g.fillRect(0,102,128,26);
+  }else if(kind==='timber'){
+   for(let i=0;i<58;i++){
+    const y=rand()*128;
+    g.strokeStyle=i%3?'rgba(75,41,20,.14)':'rgba(255,244,218,.36)';
+    g.lineWidth=i%8===0?2.5:.65;g.beginPath();g.moveTo(0,y);
+    g.bezierCurveTo(31,y+4*rand(),85,y-4*rand(),128,y);g.stroke();
+   }
+  }else{
+   const roof=kind==='roof', plaster=kind==='plaster';
+   for(let i=0;i<275;i++){
+    const x=rand()*128,y=rand()*128;
+    g.fillStyle=i%3?'rgba(91,79,61,.19)':'rgba(255,255,255,.6)';
+    g.fillRect(x,y,roof?5+rand()*12:1+rand()*2,roof?.52:1+rand()*1.7);
+   }
+   if(!roof){
+    for(let i=0;i<15;i++){
+     const x=rand()*128,y=plaster?74+rand()*50:rand()*128;
+     const r=8+rand()*24,d=g.createRadialGradient(x,y,0,x,y,r);
+     d.addColorStop(0,plaster?'rgba(111,102,78,.115)':'rgba(85,92,85,.11)');d.addColorStop(1,'rgba(100,91,71,0)');
+     g.fillStyle=d;g.fillRect(x-r,y-r,r*2,r*2);
+    }
+   }
+  }
+  const t=new THREE.CanvasTexture(c);t.name='Shiosaki '+kind+' paint';t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  if(kind==='roof')t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  textures.push(t);swatches.set(kind,t);return t;
+ }
+ const swatchByTone=new Map([[palette.lime,'plaster'],[palette.plinth,'aggregate'],[palette.floor,'aggregate'],[palette.stone,'aggregate'],
+  [palette.hinoki,'timber'],[palette.glass,'glass'],[palette.roof,'roof'],...pavers.map(p=>[p,'aggregate'])]);
+ const mk=(hex,glow=false)=>{
+  const key=hex+(glow?'!':'');
+  if(!paint.has(key)){
+   const kind=swatchByTone.get(hex),map=kind?swatch(kind):null;
+   paint.set(key,new THREE.MeshStandardMaterial({color:hex,map,roughness:kind==='glass'?.64:.91,
+    ...(glow?{emissive:hex,emissiveIntensity:.42}:{})}));
+  }
+  return paint.get(key);
+ };
  const cube=new THREE.BoxGeometry(), cyl=new THREE.CylinderGeometry(.5,.5,1,10);
  const rotate=new THREE.Quaternion(), euler=new THREE.Euler(), matrix=new THREE.Matrix4(), pos=new THREE.Vector3(), scale=new THREE.Vector3();
  function inst(mat,geometry,p,s,r=[0,0,0]){
@@ -113,8 +165,13 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   box('rib',[x,h+.07,z],[.38,.18,.38]);collider('porch post',x,z,.48,.48,0,h);
  }
  function bench(x,z,w=2.3){
-  box('beam',[x,.46,z],[w,.09,.46]);box('beam',[x,.83,z+.19],[w,.2,.08]);box('joinery',[x,.68,z+.19],[w,.11,.08]);
-  for(const dx of [-w*.37,w*.37]){box('stone',[x+dx,.225,z],[.24,.45,.36]);box('joinery',[x+dx,.68,z+.2],[.07,.6,.07]);}
+  for(let i=0;i<4;i++)box('hinoki',[x,.462,z-.18+i*.105],[w,.065,.09]);
+  for(let i=0;i<3;i++)box('hinoki',[x,.65+i*.093,z+.196],[w,.075,.045],[.1,0,0]);
+  for(const dx of [-w*.37,w*.37]){
+   box('stone',[x+dx,.194,z],[.19,.388,.335]);
+   box('rib',[x+dx,.657,z+.217],[.055,.46,.057]);
+   for(const dy of [.655,.841])box('rail',[x+dx,dy,z+.168],[.032,.023,.013]);
+  }
   collider('bench',x,z,w,.52,0,.98);
  }
  function planter(x,z){
@@ -126,7 +183,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  // The broad paved walk is flush to its surrounding grade. The lit passage crosses the hall.
  box('floor',[0,-.035,35.8],[32,.11,19.5]);box('stone',[0,-.036,46.62],[36,.11,4.14]);
  for(let i=0;i<20;i++)for(let j=0;j<11;j++){
-  const n=(i*17+j*31)%9,tone=[0xb8b3a5,0xbeb9ac,0xc3bdb0,0xc7c0b3][n%4];
+  const n=(i*17+j*31)%9,tone=pavers[n%4];
   box(tone,[-15.2+i*1.6,.022,26.86+j*1.72],[1.578,.008,1.698]);
  }
  for(const s of [-1,1]){
@@ -186,7 +243,9 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-8.85,8.85])box('steel',[x,3.805,27.35],[11.5,.18,.23]);
  // Drainage strip and tactile route from the town to the existing ticket gate.
  for(let i=0;i<30;i++){
-  box(i%5?'line':0xe1b971,[-.84,.029,24.3+i*.46],[.28,.014,.45]);
+  const z=24.3+i*.46;
+  box(i%5?'line':0xe1b971,[-.84,.029,z],[.28,.014,.45]);
+  for(let ridge=0;ridge<4;ridge++)box('oldYellow',[-.929+.059*ridge,.037,z],[.017,.009,.4]);
  }
  box('rail',[0,.024,25.9],[28,.012,.085]);
  for(let i=0;i<64;i++)box('plinth',[-13.55+i*.43,.032,25.9],[.036,.008,.063]);
@@ -197,6 +256,8 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  face(0,2.65,38.65,3,.47,'改札口','PLATFORM 1 · TICKET GATE');
  face(0,2.9,42.68,3.05,.61,'潮崎駅','SHIOSAKI · PLATFORM 1',true);
  // Clock above the skylit breezeway. Its two hands are actual pivoted meshes.
+ const bezel=new THREE.Mesh(new THREE.RingGeometry(.351,.392,32),mk(palette.steel));
+ bezel.name='Painted steel clock bezel';bezel.rotation.y=Math.PI;bezel.position.set(0,5.44,26.653);group.add(bezel);
  const clockFace=new THREE.Mesh(new THREE.CircleGeometry(.36,30),mk(palette.cream));clockFace.rotation.y=Math.PI;clockFace.position.set(0,5.44,26.66);group.add(clockFace);
  for(let i=0;i<12;i++){
   const a=i/12*Math.PI*2;
@@ -211,11 +272,51 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-16,16])planter(x,29.3);
  for(const x of [-11.4,11.4])bench(x,27.05,2.1);
  // The timetable and ticket machine are on the weather-sheltered front.
- box('joinery',[-5.74,.64,28.1],[1.17,1.28,.45]);box('cream',[-5.74,.92,27.86],[.77,.27,.055]);
- box('rail',[-5.73,.69,27.82],[.33,.037,.04]);box('paper',[-5.99,1.02,27.812],[.13,.09,.013]);
+ // The machine looks like a 1990s cash machine, with a price strip, physical
+ // buttons, two coin/bill apertures and a return tray on the player-facing side.
+ box('plinth',[-5.74,.07,28.1],[1.13,.14,.42]);
+ box('steel',[-5.74,.68,28.1],[1.146,1.22,.44]);
+ box('joinery',[-5.74,1.14,27.866],[1.083,.177,.045]);
+ box('cream',[-5.74,.896,27.856],[1.013,.32,.052]);
+ box('ink',[-5.99,.963,27.820],[.355,.092,.03]);
+ box('oldYellow',[-5.99,.965,27.801],[.249,.027,.014]);
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++)
+  box(i===0&&j===0?'oldYellow':'paint',[-6.087+i*.112,.832-j*.064,27.818],[.079,.039,.037]);
+ box('rail',[-5.409,.995,27.818],[.12,.129,.054]);
+ box('oldYellow',[-5.408,.999,27.778],[.019,.067,.012]);
+ box('ink',[-5.412,.854,27.804],[.185,.033,.036]);
+ box('rib',[-5.741,.606,27.852],[.465,.162,.062]);
+ box('ink',[-5.741,.614,27.815],[.392,.103,.015]);
+ box('paper',[-5.771,.576,27.799],[.131,.024,.021]);
  collider('ticket machine',-5.74,28.1,1.17,.48,0,1.28);
- box('beam',[5.74,1.31,28.12],[1.99,1.27,.12]);box('cream',[5.74,1.31,28.047],[1.86,1.14,.028]);
- for(let i=0;i<7;i++)box(i%2?'shadow':'joinery',[5.74,.9+i*.132,28.025],[1.66,.018,.012]);
+ // Printed timetable sits behind a teal frame and illustrates the same service
+ // as the live interaction, with rows generated from the real departures.
+ function printed(name,x,y,z,w,h,draw,yaw=Math.PI){
+  if(!globalThis.document?.createElement)return;
+  const canvas=document.createElement('canvas'), {width,height}=stationSignRaster(w,h);
+  canvas.width=width;canvas.height=height;const g=canvas.getContext('2d');if(!g)return;
+  g.fillStyle='#f9eed1';g.fillRect(0,0,width,height);draw(g,width,height);
+  const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;textures.push(t);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.name=name;
+  m.rotation.y=yaw;m.position.set(x,y,z);group.add(m);
+ }
+ printed('Single-line fare strip',-5.74,1.146,27.84,.93,.133,(g,w,h)=>{
+  g.fillStyle='#29465a';g.fillRect(0,0,w,h);g.fillStyle='#fcf1d2';g.textAlign='center';g.textBaseline='middle';
+  g.font='600 85px sans-serif';g.fillText('きっぷ  •  ¥180',w/2,h*.50);
+ });
+ box('joinery',[5.74,1.31,28.12],[1.99,1.27,.12]);
+ printed('Coastal Line printed timetable',5.74,1.31,28.053,1.865,1.139,(g,w,h)=>{
+  g.fillStyle='#234d55';g.fillRect(0,0,w,35);g.fillStyle='#fff5db';g.font='600 19px sans-serif';
+  g.fillText('沿岸線   COASTAL LINE',14,25);
+  for(let i=0;i<STATION_DEPARTURES.length;i++){
+   const columns=2,x=14+(i%columns)*w/2,y=52+Math.floor(i/columns)*18;
+   g.fillStyle=i%4<2?'#e1e4d7':'#f9eed1';g.fillRect(x-3,y-12,w/2-13,17);
+   g.fillStyle='#254451';g.font='600 13px monospace';g.fillText(clock(STATION_DEPARTURES[i]),x,y);
+   g.font='10px sans-serif';g.fillText(destination(STATION_DEPARTURES[i]),x+47,y);
+  }
+  g.fillStyle='#a76438';g.fillRect(14,h-19,w-28,2);
+  g.font='11px sans-serif';g.fillText('PLATFORM 1   •   ONE COASTAL LINE',14,h-7);
+ });
  anchor('station-ticket','Buy a coastal line ticket',[-5.74,.94,27.55],'Platform ticket · ¥180','ticket');
  anchor('station-board','Read the departures board',[5.74,1.12,27.7],'One platform. Two coastal destinations.','board');
  anchor('station-gate','Use the ticket gate',[0,1.03,38.25],'Present your ticket for Platform 1.','gate');
@@ -228,6 +329,10 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  }
  for(const x of [-1.57,1.57]){
   box('joinery',[x,.53,38.85],[.38,1.06,.53]);box('cream',[x,1.08,38.85],[.45,.09,.56]);
+  box('rubber',[x,1.138,38.73],[.21,.029,.121]);
+  box('oldYellow',[x,1.159,38.719],[.081,.018,.039]);
+  box('rail',[x,.872,38.566],[.198,.161,.046]);
+  box('ink',[x,.872,38.538],[.123,.042,.024]);
   collider('ticket reader cabinet',x,38.85,.45,.56,0,1.13);
  }
  const gateSolid=collider('swing gates',0,38.85,2.74,.18,0,1.23);
@@ -267,6 +372,16 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  // platform direction panel prevent the sealed wall reading as a featureless box.
  box('plinth',[2.811,.34,33],[.058,.67,9.35]);
  box('steel',[2.802,.69,33],[.072,.043,9.36]);
+ for(const z of [29.9,32.85,35.8]){
+  box('shadow',[2.834,1.93,z],[.016,2.4,.022]);
+ }
+ box('rib',[2.805,1.44,31.25],[.075,.405,.98]);
+ // Platform arrow belongs at the turn from the ticket counter into the hall.
+ printed('Concourse platform direction',2.76,1.44,31.25,.913,.339,(g,w,h)=>{
+  g.fillStyle='#19404b';g.fillRect(0,0,w,h);g.fillStyle='#fffae9';
+  g.font='600 64px sans-serif';g.textAlign='center';g.fillText('1 · のりば  →',w/2,80);
+  g.font='600 38px sans-serif';g.fillText('PLATFORM 1',w/2,145);
+ },-Math.PI/2);
  for(let i=0;i<14;i++)box('shadow',[2.777,.34,28.65+i*.67],[.007,.635,.019]);
 
 
@@ -274,7 +389,19 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  box('paper',[-12.88,1.001,33.73],[.42,.022,.28],[0,.12,0]);
  box('shadow',[-12.32,1.003,33.68],[.33,.025,.31],[0,-.17,0]);
  collider('waiting-room reading table',-12.6,33.7,1.95,.63,0,.99);
- face(-10.68,1.77,37.71,2.75,.7,'沿岸線','COASTAL LINE · TWO STOPS');
+ box('joinery',[-10.68,1.775,37.74],[2.12,1.03,.095]);
+ printed('Physical coastal route map',-10.68,1.775,37.685,2.02,.92,(g,w,h)=>{
+  g.fillStyle='#234d55';g.fillRect(0,0,w,40);g.fillStyle='#fff5db';g.font='600 22px sans-serif';
+  g.fillText('沿岸線   COASTAL LINE',16,29);
+  g.strokeStyle='#28786e';g.lineWidth=7;g.beginPath();g.moveTo(w*.18,106);g.lineTo(w*.82,106);g.stroke();
+  const names=['Shiosaki','Inlet Mouth','North Cape'];
+  g.textAlign='center';
+  for(let i=0;i<3;i++){
+   const x=w*(.18+i*.32);g.beginPath();g.arc(x,106,9,0,Math.PI*2);g.fillStyle=i===0?'#b46e45':'#324f56';g.fill();
+   g.font='600 17px sans-serif';g.fillText(names[i],x,145);
+  }
+  g.fillStyle='#b46e45';g.font='600 12px sans-serif';g.fillText('YOU ARE HERE',w*.18,168);
+ });
  anchor('station-line-map','Study the coastal line map',[-10.68,1.14,37.03],'A paper line diagram and local passenger notices.','route-map');
  for(const x of [-10,-4,4,10]){
   box('beam',[x,3.12,43.15],[.31,.1,.18]);

@@ -72,3 +72,21 @@ test('the station name, wayfinding and departure panels keep square texels',()=>
   assert.ok(Math.abs(raster.width-raster.height*w/h)<=.5);
  }
 });
+
+test('browser-material pass creates all five paint maps and readable service graphics',()=>{
+ const original=globalThis.document,labels=[];
+ const gradient={addColorStop(){}};
+ const ctx=new Proxy({measureText:s=>({width:s.length*25}), fillText:s=>labels.push(s), createRadialGradient:()=>gradient},
+  {get(target,key){return target[key]??(()=>{});}});
+ globalThis.document={createElement:()=>({getContext:()=>ctx})};
+ try{
+  const s=buildMainlandStation();
+  const maps=new Set(), graphics=new Set();
+  s.group.traverse(o=>{if(o.material?.map?.name)maps.add(o.material.map.name);graphics.add(o.name);});
+  for(const kind of ['glass','timber','plaster','aggregate','roof'])assert.ok(maps.has('Shiosaki '+kind+' paint'));
+  for(const name of ['Coastal Line printed timetable','Physical coastal route map','Concourse platform direction'])
+   assert.ok(graphics.has(name));
+  for(const label of ['07:20','20:20','North Cape','YOU ARE HERE'])assert.ok(labels.includes(label));
+  s.dispose();
+ }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
+});
