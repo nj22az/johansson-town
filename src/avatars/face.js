@@ -174,7 +174,15 @@ export function drawFace(ctx,recipe,state={}){
  if(recipe.mole){ctx.fillStyle='#4a3024';ctx.beginPath();ctx.arc(L.moleX,L.moleY,L.moleR,0,TAU);ctx.fill();}
  // Blush: the recipe's own, and more when shy or pleased.
  const blush=Math.min(1,recipe.blush*.8+mood.blush);
- if(blush>.02){for(const s of [-1,1]){const x=128+s*(L.spread+8),y=L.noseY+2;const g=ctx.createRadialGradient(x,y,1,x,y,17);g.addColorStop(0,`rgba(236,110,120,${.55*blush})`);g.addColorStop(1,'rgba(236,110,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,18,12,0,0,TAU);ctx.fill();}
+ if(blush>.02&&recipe.cheekWidth){
+  for(const s of [-1,1]){
+   ctx.save();ctx.translate(128+s*(L.spread+10),L.noseY+4);
+   ctx.scale(recipe.cheekWidth,.78);
+   const g=ctx.createRadialGradient(0,0,0,0,0,18);
+   g.addColorStop(0,`rgba(246,102,115,${.6*blush})`);g.addColorStop(1,'rgba(246,102,115,0)');
+   ctx.fillStyle=g;ctx.fillRect(-18,-18,36,36);ctx.restore();
+  }
+ }else if(blush>.02){for(const s of [-1,1]){const x=128+s*(L.spread+8),y=L.noseY+2;const g=ctx.createRadialGradient(x,y,1,x,y,17);g.addColorStop(0,`rgba(236,110,120,${.55*blush})`);g.addColorStop(1,'rgba(236,110,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,18,12,0,0,TAU);ctx.fill();}
   }
  // The blush you can see across a room (the creator, 2026-10-14: "characters need to be able to blush"): a pink oval on
  // each cheek with four hatched strokes across it, stencil-drawn, when they are shy, embarrassed, smitten or laughing hard,
@@ -236,7 +244,7 @@ function drawnOpenEye(ctx,side,eyes,state,look){
  ctx.beginPath();xs.forEach((x,i)=>{const [px,py]=P(x,Math.max(lid(x)[0],lid(x)[1]));i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();
  const [ox,oy]=P(E.rx,lid(E.rx)[0]);
  if(E.flick>0){ctx.lineWidth=E.lash*.8;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+side*E.flick,oy-E.flick*.45);ctx.stroke();}
- if(E.lashes>0){ctx.lineWidth=2.2;for(let i=0;i<2;i++){const x=E.rx*(.55+.25*i),[px,py]=P(x,lid(x)[0]);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+side*(3.5+i),py-4.5-i);ctx.stroke();}}
+ if(E.lashes>0){ctx.lineWidth=2.2*E.lashes;for(let i=0;i<2;i++){const x=E.rx*(.55+.25*i),[px,py]=P(x,lid(x)[0]);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+side*(3.5+i),py-4.5-i);ctx.stroke();}}
  if(E.lower>0){ctx.lineWidth=1.6;ctx.globalAlpha=.6;ctx.beginPath();xs.slice(5,N-4).forEach((x,i)=>{const [px,py]=P(x,lid(x)[1]-1.2);i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();ctx.globalAlpha=1;}
 }
 /** One eye, as drawFace draws it (also Pocket Camera's face stickers, camera/face-stamps.js). */
@@ -500,6 +508,12 @@ export function drawBrow(ctx,x,y,s,side,brows,tilt,mood){
  // round, and every angry face wore worried brows; the creator, 2026-10-12: "Tetsuos eye brows look worried instead of evil").
  ctx.rotate(side*-tilt-side*mood*.48);
  const ink=shade(brows.colour,.68);ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineCap='round';
+ if(brows.curve){
+  const b=brows.curve;
+  ctx.scale(side,1);ctx.beginPath();ctx.moveTo(b[0],b[1]);
+  ctx.bezierCurveTo(...b.slice(2,8));ctx.bezierCurveTo(...b.slice(8));
+  ctx.closePath();ctx.fill();ctx.restore();return;
+ }
  const style=brows.style;
  const w=style==='thick'||style==='bushy'?7:style==='thin'?2.4:style==='short'?5.4:style==='feathered'?3:4.2;
  ctx.lineWidth=w;ctx.beginPath();
@@ -649,6 +663,18 @@ function drawMouth(ctx,x,y,s,mouth,moodMouth,talk,line,width=1,syllable){
   ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-curve,w,0);ctx.quadraticCurveTo(0,h*2,-w,0);ctx.stroke();
  };
  const shape=talk>.5?'talk':moodMouth||mouth.style;
+ // Keep the character's own smile through the small changes of expression.
+ // Speech and open expressions still use the rig's phonemes below.
+ if(mouth.curves&&[mouth.style,'small','smile'].includes(shape)){
+  const curve=shape==='smile'?mouth.curves.smile:mouth.curves.rest;
+  if(shape==='small')ctx.scale(.8,.68);
+  ctx.strokeStyle=shade(lips,.58);ctx.lineWidth=2.1;
+  ctx.beginPath();ctx.moveTo(curve[0],curve[1]);ctx.bezierCurveTo(...curve.slice(2));ctx.stroke();
+  ctx.globalAlpha=.7;ctx.fillStyle=lips;ctx.beginPath();
+  const y=shape==='smile'?4:2;
+  ctx.moveTo(-6,y);ctx.quadraticCurveTo(0,y+1.5,6,y);
+  ctx.quadraticCurveTo(0,y+6,-6,y);ctx.fill();ctx.restore();return;
+ }
  ctx.beginPath();
  switch(shape){
   case 'talk':{

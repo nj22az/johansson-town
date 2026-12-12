@@ -198,7 +198,7 @@ vec4 eyesPaint(vec2 deep){
    if(E_highlight>0.){
     // the highlights are on the eye's wet surface: with E_still they stay where the light is and the iris slides under them
     float r=min(ir.x,ir.y);vec2 hc=mix(ic,vec2(0.,E_iy),E_still);
-    inside=mix(inside,vec3(1.),eyeCover(.3*r-length(p-hc-vec2(.38*ir.x*side,.4*ir.y)),w));
+    inside=mix(inside,vec3(1.),eyeCover(.3*r*E_highlight-length(p-hc-vec2(.38*ir.x*side,.4*ir.y)),w));
     inside=mix(inside,vec3(1.),eyeCover(.14*r-length(p-hc-vec2(-.35*ir.x*side,-.45*ir.y)),w));
    }
   }
@@ -240,7 +240,15 @@ vec4 eyesPaint(vec2 deep){
   vec2 a=vec2(E_rx-1.5,eyeLids(E_rx-1.5,c).x+follow.x+th*.35);
   eyeOver(col,uEyeInk,eyeCover(eyeSegment(p,a,a+vec2(E_flick,E_flick*.6),th*.5,.35),w));
  }
- if(E_lashes>0.)for(int i=0;i<2;i++){float f=float(i);eyeOver(col,uEyeInk,(1.-c)*eyeCover(eyeSegment(p,vec2(5.,5.+3.*f),vec2(11.+2.*f,8.+4.*f),1.4,1.4),w));}
+ // Fractional lash lengths use the moving lid as the root, tapering to a fine tip.
+ if(E_lashes>0.&&E_lashes<1.){
+  for(int i=0;i<2;i++){
+   float f=float(i),x=E_rx*(.58+.22*f);
+   vec2 root=vec2(x,eyeLids(x,c).x+follow.x+th*.55);
+   vec2 tip=root+vec2(3.2+f,5.3-f)*E_lashes;
+   eyeOver(col,uEyeInk,(1.-c)*eyeCover(eyeSegment(p,root,tip,1.15,.12),w));
+  }
+ }else if(E_lashes>0.)for(int i=0;i<2;i++){float f=float(i);eyeOver(col,uEyeInk,(1.-c)*eyeCover(eyeSegment(p,vec2(5.,5.+3.*f),vec2(11.+2.*f,8.+4.*f),1.4,1.4),w));}
  if(E_bright>0.){float e=eyeEllipse(p,vec2(0.,2.),vec2(12.,E_ry+3.));eyeOver(col,uEyeInk,.22*eyeCover(.5-abs(e),w)*step(2.+(E_ry+3.)*.37,p.y));}
  return vec4(col.rgb/max(col.a,1e-4),col.a);
 }

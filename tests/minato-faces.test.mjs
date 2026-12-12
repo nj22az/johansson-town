@@ -76,3 +76,18 @@ test('individual silhouettes and lid curves survive a change of expression',()=>
   }
  }
 });
+
+test('Thuan and Vy have independent face parts and wardrobe overrides still work',()=>{
+ const [a,b]=['Thuan','Vy'].map(n=>cartoonFace(recipeFor(n)));
+ assert.notDeepEqual(a.brows.curve,b.brows.curve);
+ assert.notDeepEqual(a.mouth.curves.rest,b.mouth.curves.rest);
+ assert.notDeepEqual(a.mouth.curves.smile,b.mouth.curves.smile);
+ assert.ok(a.eyes.drawn.corner>b.eyes.drawn.corner);
+ for(const name of ['Thuan','Vy']){
+  const r=recipeFor(name);
+  const changed=cartoonFace({...r,brows:{...r.brows,style:'thick'},mouth:{...r.mouth,style:'flat'}});
+  assert.equal(changed.brows.curve,null);
+  assert.equal(changed.mouth.curves,null);
+  assert.equal(changed.cheekWidth,cartoonFace(r).cheekWidth);
+ }
+});

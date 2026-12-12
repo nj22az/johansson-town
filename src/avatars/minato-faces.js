@@ -3,9 +3,9 @@ import {residentEyes,mouthDrawings} from './resident-portraits.js';
 // sliders and the player's own drawings keep their original data.
 const performers={
  Johansson:{originalSize:0,fromBrow:'strong',eyes:'heavy',size:.42,width:.54,spacing:.64,brows:'strong',pace:.78,tilt:-.032},
- Thuan:{originalSize:.62,originalSpacing:.6,originalWidth:.78,fromBrow:'straight',eyes:'almond',size:.94,width:.71,spacing:.82,brows:'arched',pace:1.04,tilt:.055},
+ Thuan:{originalSize:.62,originalSpacing:.6,originalWidth:.78,fromBrow:'straight',eyes:'almond',size:.96,width:.68,spacing:.76,brows:'arched',pace:1.04,tilt:.055},
  Thao:{originalSpacing:.54,originalWidth:.6,fromBrow:'tapered',eyes:'drawn',size:.97,width:.75,spacing:.92,brows:'arched',pace:.91,tilt:-.065},
- Vy:{originalSize:.72,originalSpacing:.6,originalWidth:.56,fromBrow:'thin',eyes:'dewy',size:.98,width:.63,spacing:.85,brows:'straight',pace:1.18,tilt:.09},
+ Vy:{originalSize:.72,originalSpacing:.6,originalWidth:.56,fromBrow:'thin',eyes:'dewy',size:.96,width:.60,spacing:.74,brows:'straight',pace:1.18,tilt:.09},
  Riku:{fromBrow:'thick',eyes:'round',size:.68,width:.54,spacing:.81,brows:'thick',pace:1.12,tilt:-.08},
  Nhung:{fromBrow:'straight',eyes:'almond',size:.68,spacing:.67,brows:'arched',pace:.96,tilt:.04},
  Chin:{originalSize:.45,fromBrow:'straight',eyes:'narrow',size:.74,spacing:.79,brows:'thick',pace:1.09,tilt:-.05},
@@ -42,11 +42,20 @@ export function castPerformance(name){
  return Object.hasOwn(performers,name)?performers[name]:null;
 }
 
+// Each brow is a closed pair of cubic curves, from the bridge to the temple
+// and back. The mouth has an independent outline for rest and a lifted smile.
+const portraitParts={
+ Thuan:{brow:[-14,2,-6,-5,6,-6,16,2,6,-2,-3,-1,-14,5],
+  cheek:1.6,style:'soft',rest:[-11,-1,-5,3,4,4,11,-2],smile:[-14,-2,-8,6,6,7,14,-3],nose:'curve'},
+ Vy:{brow:[-12,0,-6,-3,7,-4,13,3,6,0,-3,1,-12,3],
+  cheek:1.25,style:'bud',rest:[-9,-1,-4,3,3,4,10,-2],smile:[-12,-1,-6,8,6,6,12,-3],nose:'snub'}
+};
 export function cartoonFace(r){
  const p=castPerformance(r.name);
  if(!p)return r;
  const glasses=r.glasses.style!=='none'&&r.glasses.enabled;
  const eyes=r.eyes,brows=r.brows,mouth=r.mouth;
+ const parts=portraitParts[r.name];
  const match=eyes.style===p.eyes;
  const drawn=match?residentEyes[r.name]:null;
  // Keep the Studio's adjustments relative to the character's neutral drawing.
@@ -59,10 +68,11 @@ export function cartoonFace(r){
    size:match?fit(eyes.size,p.originalSize??.5,p.size):boost(eyes.size,glasses?.18:.53),
    spacing:match?fit(eyes.spacing,p.originalSpacing??.5,p.spacing):boost(eyes.spacing,glasses?.25:.54),
    width:match&&p.width!=null?fit(eyes.width,p.originalWidth??.5,p.width):eyes.width})},
-  brows:{...brows,style:match&&brows.style===p.fromBrow?p.brows:brows.style,
-   size:boost(brows.size,.78),height:r.name==='Thuan'?brows.height:boost(brows.height,glasses?.07:.13)},
-  mouth:{...mouth,drawing:mouthDrawings[r.name],style:mouth.style===p.fromMouth?p.mouth:mouth.style,size:boost(mouth.size,.56),width:boost(mouth.width,mouth.style==='small'?.55:.23)},
-  blush:boost(r.blush,r.age==='child'?.32:.12)};
+  nose:parts&&r.nose.style===parts.nose?{...r.nose,size:r.nose.size*.42}:r.nose,
+  brows:{...brows,curve:brows.style===p.fromBrow?parts?.brow:null,style:match&&brows.style===p.fromBrow?p.brows:brows.style,
+   size:boost(brows.size,.78),height:parts&&brows.style===p.fromBrow?brows.height*.84:boost(brows.height,glasses?.07:.13)},
+  mouth:{...mouth,curves:parts?.style===mouth.style?parts:null,drawing:mouthDrawings[r.name],style:mouth.style===p.fromMouth?p.mouth:mouth.style,size:boost(mouth.size,.56),width:boost(mouth.width,mouth.style==='small'?.55:.23)},
+  cheekWidth:parts?.cheek,blush:boost(r.blush,r.age==='child'?.32:.12)};
 }
 
 // Dialogue is text only. Pose the mouth on held drawings, with a breath

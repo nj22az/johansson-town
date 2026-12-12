@@ -47,14 +47,14 @@ function eye(rx,topAmp,botAmp,pTop,pBot,corner,iris,lash,detail={}){
 }
 export const residentEyes={
  Johansson:eye(12,10,9,.48,.52,-.65,7,4.2,{cut:.38,iy:-1,lower:1}),
- Thuan:eye(12.6,8.6,6.6,.76,.79,1.05,7.6,3.3,{flick:3.9,iy:-.25,lashes:.45,pupil:.46}),
+ Thuan:eye(12.7,9.3,7.3,.73,.85,.82,8.1,2.85,{iry:8.7,flick:3.4,iy:.35,lashes:.76,pupil:.51,highlight:.87}),
  Nhung:eye(10.9,8.6,6.1,.71,.86,1.15,6.7,3.1,{flick:2.5}),
  Chin:eye(13,8,6,.45,.95,-.3,6.4,3.8,{cut:.35,slant:.09}),
  Tetsuo:eye(11.5,6.8,5.9,.68,.78,1.4,5.1,3.2,{cut:.23,slant:.26,lower:1}),
  'Mrs Sato':eye(10.8,8.5,4.7,.74,.98,-1.7,6.6,3,{iy:.85}),
  'Miss Higa':eye(10.6,10.8,7.4,.51,.86,.75,7.4,3.3,{flick:2.3,lashes:1}),
  'Officer Mori':eye(10.2,10,8.2,.69,.52,-2.35,6.2,3.3,{lower:1}),
- Vy:eye(12.8,11.8,10.8,.52,.57,.45,9,3.2,{cut:.14,slant:-.06,flick:3.2,pupil:.44}),
+ Vy:eye(12.2,10.7,9.2,.56,.67,.22,8.45,2.65,{iry:9.7,iy:.42,cut:.075,slant:-.03,flick:2.4,pupil:.54,lashes:.48,highlight:1.04}),
  Riku:eye(11.7,13.4,11.9,.43,.48,1.2,9.3,3.5,{iy:.7,pupil:.6}),
  'Kōji':eye(11.9,7.2,7.6,.64,.44,-.8,6.8,3.1,{cut:.14,slant:-.18,lower:1}),
  'Ms Uezu':eye(12.9,7.4,5.9,.94,.88,2.7,6.9,3.8,{flick:5.5}),
