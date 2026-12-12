@@ -6,7 +6,7 @@ import {airportWorld,airportSurface,AIRPORT_LANDING} from '../src/world/airport-
 import {canStepBetween,standingHitsRect} from '../physics.js';
 import * as THREE from '../vendor/three.module.js';
 import {batchStaticProps} from '../src/render/static-props.js';
-import {buildLastLanternFar,lanternCollider} from '../src/world/last-lantern.js';
+import {buildLastLantern,buildLastLanternFar,lanternCollider} from '../src/world/last-lantern.js';
 import {tropicHeight,tropicalPlantings,TROPIC_PLACES} from '../src/world/tropical-island.js';
 const at=([x,z])=>airportWorld(...lanternIsland(x,z));
 const colliders=LANTERN_SOLIDS.map(lanternCollider);
@@ -55,4 +55,35 @@ test('the distant roof and deck cannot leak into permanent static batches',()=>{
  assert.equal(batchStaticProps(island).sourceMeshes,0);
  far.removeFromParent();
  assert.equal(island.children.length,0);
+});
+
+test('a cold arrival keeps the roofline and can recover after a failed first download', async()=>{
+ const world={group:new THREE.Group(),airportIsland:{group:new THREE.Group()},colliders:[]};
+ const connection=new EventTarget(),registered=new Map(),actions=[];
+ let downloads=0,rejectModel,resolveModel;
+ const house=buildLastLantern({world,connection,register:(o,label,action)=>registered.set(label,{o,action}),
+  onAction:(...args)=>actions.push(args),
+  loadModel:()=>new Promise((resolve,reject)=>{downloads++;rejectModel=reject;resolveModel=resolve;})});
+ await Promise.resolve();
+ assert.equal(downloads,1);
+ const fallback=house.group.getObjectByName('The Last Lantern · distant roofline');
+ const order=registered.get('Order at The Last Lantern');
+ const status=registered.get('Check The Last Lantern');
+ assert.ok(fallback?.visible);
+ assert.equal(order.o.userData.visualReady,false);
+ status.action();assert.match(actions.at(-1)[2],/still loading/);
+ rejectModel(Error('simulated dropped connection'));
+ assert.equal(await house.ready,null);
+ assert.ok(fallback.parent);
+ assert.equal(order.o.userData.visualReady,false);
+ connection.dispatchEvent(new Event('online'));
+ connection.dispatchEvent(new Event('online'));
+ await Promise.resolve();
+ assert.equal(downloads,2,'joining the network triggers one retry');
+ resolveModel(new THREE.Group());
+ assert.ok(await house.ready);
+ assert.equal(fallback.parent,null);
+ assert.equal(status.o.parent,null);
+ assert.equal(order.o.userData.visualReady,true);
+ order.action();assert.equal(actions.at(-1)[0],'airport-shop');
 });

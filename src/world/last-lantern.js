@@ -19,8 +19,9 @@ function cabinRoot(root){
  const g=new THREE.Group();
  g.position.set(L.u,L.base,L.v);g.rotation.y=L.yaw;root.add(g);return g;
 }
-export function buildLastLanternFar(root){
- const g=cabinRoot(root);g.name='The Last Lantern · distant roofline';
+export function buildLastLanternFar(root){return drawRoofline(cabinRoot(root));}
+function drawRoofline(g){
+ g.name='The Last Lantern · distant roofline';
  // Keep this removable. Static batching would copy the low-detail roof and deck
  // out of the group and leave them cutting through the real cabana on arrival.
  g.userData.dynamicProp=true;
@@ -35,10 +36,24 @@ export function buildLastLanternFar(root){
 }
 
 let source;
+async function downloadLastLantern(){
+ const controller=new AbortController();
+ const deadline=setTimeout(()=>controller.abort(),20000);
+ const url=assetURL(LANTERN_MODEL);
+ try{
+  const [loader,bytes]=await Promise.all([
+   Promise.all([import('../../vendor/GLTFLoader.js'),import('meshoptimizer/decoder')])
+    .then(([{GLTFLoader},{MeshoptDecoder}])=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)),
+   fetch(url,{signal:controller.signal}).then(response=>{
+    if(!response.ok)throw Error('Cabana download returned '+response.status);
+    return response.arrayBuffer();
+   }),
+  ]);
+  return (await loader.parseAsync(bytes,new URL('.',url).href)).scene;
+ }finally{clearTimeout(deadline);}
+}
 export async function fetchLastLantern(){
- if(!source)source=Promise.all([import('../../vendor/GLTFLoader.js'),import('meshoptimizer/decoder')])
-  .then(([{GLTFLoader},{MeshoptDecoder}])=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(assetURL(LANTERN_MODEL)))
-  .then(gltf=>gltf.scene).catch(err=>{source=null;throw err;});
+ if(!source)source=downloadLastLantern().catch(err=>{source=null;throw err;});
  return (await source).clone(true);
 }
 export function lanternCollider([id,x,z,w,d,top]){
@@ -47,13 +62,15 @@ export function lanternCollider([id,x,z,w,d,top]){
  const minY=SEA_LEVEL+(atGround?L.base-.28:L.deckTop-.025);
  return {id:'Last Lantern '+id,x:wx,z:wz,yaw:AIRPORT_ISLAND.yaw+L.yaw,w,d,minY,height:top+.03};
 }
-export function buildLastLantern({world,register,onAction,loadModel=typeof Window!=='undefined'&&window instanceof Window?fetchLastLantern:null}){
+const browser=()=>typeof Window!=='undefined'&&globalThis.window instanceof Window?globalThis.window:null;
+export function buildLastLantern({world,register,onAction,connection=browser(),loadModel=connection?fetchLastLantern:null}){
  const root=world.airportIsland.group,g=cabinRoot(root);
  g.name=LAST_LANTERN_TITLE;
+ let state=loadModel?'waiting':'unloaded',ready;
  const clock=minutes=>{
-  const glow=lanternGlow(minutes);
+  const glow=state==='ready'?lanternGlow(minutes):0;
   for(const material of lanterns)material.emissiveIntensity=.08+glow*.92;
-  heads.update(glow);pools.update(poolGlow(minutes));
+  heads.update(glow);pools.update(state==='ready'?poolGlow(minutes):0);
  };
  // One deck entry. Short landing laid over the sand and three solid timber treads.
  for(const [i,s] of L.steps.entries()){
@@ -94,20 +111,49 @@ export function buildLastLantern({world,register,onAction,loadModel=typeof Windo
    surfaceY:SEA_LEVEL+L.deckTop+.734,eyeY:SEA_LEVEL+L.deckTop+1.39,yaw:AIRPORT_ISLAND.yaw+L.yaw,pitch:0};
  }
  clock(world.minutes??720);
- const ready=loadModel?.().then(model=>{
-  model.name='The Last Lantern · Blender cabana';
-  model.traverse(o=>{
-   if(!o.isMesh)return;
-   o.receiveShadow=true;o.userData.walkSurface=false;
-   if(o.material.name==='Lantern glow'){
-    o.material=o.material.clone();o.material.emissive.set(0xff9a43);lanterns.add(o.material);
-   }
-  });
-  // This asset is fetched only with the near district. It may resolve after Kitano's shading pass.
-  applyCelShading(model);
-  model.traverse(o=>{if(o.isMesh&&o.material.name==='Lantern glow')lanterns.add(o.material);});
-  g.add(model);for(const p of prompts)p.userData.visualReady=true;clock(world.minutes??720);
-  return model;
- }).catch(error=>{console.warn('The Last Lantern model could not load',error);return null;});
- return {group:g,ready};
+ if(!loadModel)return {group:g,ready};
+ // The island and ferry stay playable even when the first model request fails.
+ // A temporary local copy keeps the roofline without drawing two pubs after recovery.
+ const fallback=drawRoofline(new THREE.Group());g.add(fallback);
+ const status=prompt(0,4.87,'Check The Last Lantern',()=>{
+  if(state==='failed'){
+   start();
+   onAction('read',LAST_LANTERN_TITLE,'Retrying the pub download. The beach and ferry are still open.');
+  }else if(state==='loading'){
+   onAction('read',LAST_LANTERN_TITLE,'The pub is still loading. The beach and ferry are open.');
+  }
+ });
+ status.userData.visualReady=true;
+ status.userData.reach=2;
+ function onReconnect(){if(state==='failed')start();}
+ connection?.addEventListener('online',onReconnect);
+ function start(){
+  if(state==='loading'||state==='ready')return ready;
+  state='loading';
+  ready=Promise.resolve().then(loadModel).then(model=>{
+   model.name='The Last Lantern · Blender cabana';
+   model.traverse(o=>{
+    if(!o.isMesh)return;
+    o.receiveShadow=true;o.userData.walkSurface=false;
+    if(o.material.name==='Lantern glow'){
+     o.material=o.material.clone();o.material.emissive.set(0xff9a43);
+    }
+   });
+   // The asset may resolve after Kitano's shading pass.
+   applyCelShading(model);
+   model.traverse(o=>{if(o.isMesh&&o.material.name==='Lantern glow')lanterns.add(o.material);});
+   g.add(model);
+   fallback.removeFromParent();
+   fallback.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
+   for(const p of prompts)p.userData.visualReady=true;
+   // The game keeps registered anchors in a flat list, so hide it explicitly too.
+   status.visible=false;status.userData.visualReady=false;status.removeFromParent();
+   connection?.removeEventListener('online',onReconnect);
+   state='ready';clock(world.minutes??720);
+   return model;
+  }).catch(error=>{state='failed';console.warn('The Last Lantern model could not load',error);return null;});
+  return ready;
+ }
+ start();
+ return {group:g,get ready(){return ready;}};
 }
