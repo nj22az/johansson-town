@@ -32,7 +32,7 @@ export const THUAN_PROFILE={...residentialHome('Thuan'),"name":"Thuan","age":25,
 const CLINIC_STEP=Object.freeze([34.1,SCHOOL.building.minZ-1.4]);
 export const ACTIVE_RESIDENT_NAMES=Object.freeze(['Nhung','Chin','Mrs Sato','Sverker','Tetsuo','Officer Mori','Thao','Thuan']);
 const NEIGHBOURHOOD={
- Nhung:{friend:'Thao',role:'the island doctor',gossip:'I put Tama in the paper. He has been sitting on the entire edition ever since.',clue:'Surgery is nine to twelve and two to five. In the evening I set the town’s paper at the old Front-Row shop; Sakura sells the books now.'},
+ Nhung:{friend:'Thao',role:'the island doctor',gossip:'I put Tama in the paper. He has been sitting on the entire edition ever since.',clue:'Surgery is nine to twelve and two to five. I’m on call after surgery. The weekly Minato Shimbun is on the Community Hall noticeboard.'},
  'Mrs Sato':{friend:'Thuan',gossip:'Thuan calls her plant the assistant manager. I am still waiting for it to help with the stock.'},
  'Sverker':{friend:'Mrs Sato',gossip:'Ms Ganaha sends the sailing list up from the terminal every morning. I check it against the harbour clock.'},
  Thao:{friend:'Thuan',gossip:'Thuan is my little sister; she takes the last boat home to Kitano-jima every night and is back on the half past eight. Nhung says I am stubborn. I say I am right.'},

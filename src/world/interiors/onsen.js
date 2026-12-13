@@ -1,3 +1,4 @@
+import {bathhouseCoffeeOpen,bathhouseAttendantAt,LOBBY_COFFEE} from '../../people/bathhouse-duty.js';
 import {FURNITURE_HEIGHTS} from '../furniture-standards.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {benchSeat} from '../seat-slots.js';
@@ -146,7 +147,7 @@ function canvasSign(lines,{w=512,h=256,bg='#efe6cf',fg='#2b2520',size=64}={}){
  * @param {()=>{name:string|null,x:number,z:number}[]} [shared.people] who is in the room and where (the player
  *   with no name): the street door opens for them, and the residents' shoes are at the step once they are past it.
  */
-export function buildOnsenInterior({room,reg,action,exit,people=()=>[]}){
+export function buildOnsenInterior({room,reg,action,exit,people=()=>[],getMinutes=()=>720,playerIdentity=()=>null}){
  room.name='Umi-no-yu interior';
  const colliders=[],mats=new Map(),animated=[];
  const mat=(color,rough=.8,extra={})=>{const key=color+':'+rough+JSON.stringify(Object.keys(extra));if(!mats.has(key)||Object.keys(extra).length){const m=new THREE.MeshStandardMaterial({color,roughness:rough,...extra});if(Object.keys(extra).length)return m;mats.set(key,m);}return mats.get(key);};
@@ -249,10 +250,40 @@ export function buildOnsenInterior({room,reg,action,exit,people=()=>[]}){
  box([.44,.4,.44],[-4.5,.55,2.6],wood,'Attendant stool');rect(-4.45,2.6,.9,1.4,1.2);
  const attendant=new THREE.Group();attendant.name='Umi-no-yu attendant';attendant.position.set(-4.5,.35,2.6);attendant.rotation.y=-Math.PI/2;room.add(attendant);
  // Her face is painted on a canvas, so without a page (the room tests) the stool is empty.
- const higa=typeof document!=='undefined'&&document.createElement?buildAvatar(recipeFor('Miss Higa'),{shadows:true,faceSize:256}):null,higaMotion=higa&&createAvatarAnimator(higa);if(higa)attendant.add(higa.root);
+ const attendants=new Map();
+ function keeperAt(minutes){const name=bathhouseAttendantAt(minutes);return name===playerIdentity()?null:name;}
+ function showKeeper(name,dt=0,pose='Sit'){
+  for(const [key,model] of attendants)model.actor.root.visible=key===name;
+  if(!name||typeof document==='undefined'||!document.createElement)return;
+  if(!attendants.has(name)){
+   const actor=buildAvatar(recipeFor(name),{shadows:true,faceSize:256});
+   attendant.add(actor.root); attendants.set(name,{actor,motion:createAvatarAnimator(actor)});
+  }
+  attendants.get(name).motion.update(dt,{speed:0,seated:true,seatHeight:.4,pose,expression:'neutral'});
+ }
  anchor([-3.5,1.25,2.55],'Pay at the bandai · ¥300',()=>action('onsen-pay'));
- anchor([-3.5,1.25,3.1],'Talk to the attendant',()=>action('inspect','Umi-no-yu attendant',
-  'Miss Higa teaches at the island school and keeps the bandai in the evenings and at weekends; her grandmother, who owns the house, has kept it in the afternoons for decades. She takes your coins without looking up from her account book. "Gentlemen through the indigo noren, ladies the crimson. Past the bath doors it is swimwear or a bath wrap, please: the washing room and the rock bath are for everybody. The rock bath is best after dark."'));
+ anchor([-3.5,1.25,3.1],'Read the bandai notice',()=>{
+  const keeper=keeperAt(getMinutes());
+  return action('inspect','Umi-no-yu bandai',(keeper?keeper+' is on duty.':'Leave the bath fee in the ticket tray when the desk is unattended.')+
+   ' Indigo noren on the men’s side, crimson on the women’s. Swimwear or a bath wrap for the shared rock bath.');
+ });
+ const counterY=FURNITURE_HEIGHTS.serviceCounter,enamel=mat(0xe4ddca,.39),steel=mat(0x687579,.39);
+ cyl(.107,.025,[-3.86,counterY+.014,1.97],darkWood,'Coffee pot trivet');
+ cyl(.075,.17,[-3.86,counterY+.112,1.97],enamel,'Enamel coffee pot');
+ cyl(.081,.022,[-3.86,counterY+.206,1.97],steel,'Coffee pot lid');
+ cyl(.02,.019,[-3.86,counterY+.226,1.97],darkWood,'Coffee pot lid knob');
+ const handle=new THREE.Mesh(new THREE.TorusGeometry(.051,.008,8,20),steel);
+ handle.name='Coffee pot loop handle';handle.rotation.y=Math.PI/2;handle.position.set(-3.86,counterY+.122,1.876);room.add(handle);
+ for(const z of [2.08,2.17]){
+  cyl(.033,.011,[-3.91,counterY+.007,z],enamel,'Coffee saucer');
+  cyl(.024,.043,[-3.91,counterY+.032,z],enamel,'Lobby coffee cup');
+ }
+ const coffeeAllowed=()=>bathhouseCoffeeOpen(getMinutes());
+ const coffee=anchor([-3.49,1.04,1.98],'Order Christina’s morning coffee · ¥300',()=>{
+  if(!coffeeAllowed())return action('inspect','Coffee at Umi-no-yu','Christina serves coffee here on weekdays from 10:00 to 11:30.');
+  return action('buy','Christina’s lobby coffee',{cost:LOBBY_COFFEE.price,item:'Blend coffee',
+   text:'A hot cup of Christina’s blend from the enamel coffee pot. You can sit in the lobby without buying a bath ticket.',canBuy:coffeeAllowed});
+ });
  // The price board on the counter's front, under the top (ONSEN_SIGNS.fee): read from the genkan while you count your
  // coins, and never between Miss Higa's face and the people she is talking to.
  const fee=canvasSign(ONSEN_SIGNS.fee.lines.map((text,i)=>[text,i?.5:1]),{w:384,h:192,bg:'#fbf6ea',size:60});
@@ -421,9 +452,10 @@ export function buildOnsenInterior({room,reg,action,exit,people=()=>[]}){
   const m=((minutes%1440)+1440)%1440;hands[0].rotation.z=-(m%720)/720*Math.PI*2;hands[1].rotation.z=-(m%60)/60*Math.PI*2;
   // Seated at the bandai; now and then she looks up from her account book. Until the town has a seated Read pose
   // she holds it up the way a seated person holds a glass (SitHold), one forearm up before her.
-  higaMotion?.update(dt,{speed:0,seated:true,seatHeight:.4,pose:Math.floor(time/9)%3===2?'Sit':'SitHold',expression:'neutral'});
+  showKeeper(keeperAt(minutes),dt,Math.floor(time/9)%3===2?'Sit':'SitHold');
+  coffee.visible=bathhouseCoffeeOpen(minutes);
  }
- tick(0);
+ tick(0,getMinutes());
  /**
   * The story's state of the room's things, by name (the film and capture-room.mjs `onsen.props`):
   * - offering: 'none' | 'full' | 'empty' (Fujita's three coffee milks on the chair's arm);

@@ -1,3 +1,4 @@
+import {bathhouseAttendantAt,bathhouseCoffeeOpen} from './bathhouse-duty.js';
 import {canonicalRest} from './canonical-rest.js';
 import {NAKAMURA_DESSERTS,HARBOUR_PARK_STUDY} from '../world/harbour-park-plan.js';
 import {ONSEN_DOOR} from '../world/onsen-layout.js';
@@ -18,7 +19,7 @@ import {boilerDutyAt} from './onsen-boiler.js';
 import {shopDayPlan,LAUNDRY_STANDS} from './shop-days.js';
 import {kitahamaShopOnDuty,kitahamaShopOpen,DOOR_POINT as KITAHAMA_SHOP_DOOR} from '../world/okinawa/kitahama-shop.js';
 import {YUNTAKU} from '../commerce/higa-liquor.js';
-import {KISSA,KISSA_KEEPER,kissaVisitAt} from '../commerce/kissa-higa.js';
+import {KISSA_KEEPER} from '../commerce/kissa-higa.js';
 import {EAST_QUAY} from '../world/okinawa/layout.js';
 
 const HOME_TARGETS=new Map();
@@ -53,7 +54,8 @@ export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}
  const m=((minutes%1440)+1440)%1440,phases=DAYS.get(p.name);
  const phase=phases.filter(s=>s.from<=m).at(-1)||phases.at(-1),isHome=(phase.place===p.home||p.alsoAt.includes(phase.place))&&!/sweeping|the garden|at her gate/.test(phase.activity)&&(p.home!==p.work||/home|breakfast|asleep|sleep/.test(phase.activity));
  const homePlan=activity=>{const h=activeTarget(name);return {place:'home',target:[h.x,h.z],activity,rain:!!rain};};
- if(name===KISSA.keeper&&kissaClosingHeld)return shopDayPlan(name,minutes,{kissaClosingHeld:true});
+ if(['Christina','Miss Higa'].includes(name)&&bathhouseAttendantAt(minutes)===name)
+  return {place:'onsen-duty',target:[...ONSEN_DOOR],activity:bathhouseCoffeeOpen(minutes)?'serving coffee in the Umi-no-yu lobby':'keeping the bathhouse bandai',rain:!!rain};
  // The bosun's rota (ferry-crew.js bosunFor): Ms Uezu's week on and week off, Kōji her relief. On his week the ship has
  // him for her whole working day (FERRY_WORKING_DAY, the crew controller draws him aboard and hides this body), so he
  // is never at the auction, the ice plant or his own sabani while he is signed on, and his fisherman's early night
@@ -68,7 +70,7 @@ export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}
   return {place:'ferry',target:[...points.ferry],activity:m<365||m>=1395?'resting aboard between watches':'aboard as bosun'};
  const rest=canonicalRest(name,minutes);
  // Breakfast at Kissa Higa's counter instead of at home, for a regular whose morning it is (Yui on weekdays; shop-days.js).
- if(rest&&!(rest.id==='breakfast'&&kissaVisitAt(name,minutes)))return {...homePlan(rest.activity),rest:rest.id};
+ if(rest)return {...homePlan(rest.activity),rest:rest.id};
  // J-Mart, Kitahama (world/okinawa/kitahama-shop.js; the owner, 27 October 2026): Christina keeps its till
  // on weekday evenings and Saturdays, when Sakura is shut and Miss Higa has the bandai. It comes before the shops below:
  // while the shop has her, she is behind its counter (its hours and Kissa Higa's mornings never meet).
@@ -84,7 +86,7 @@ export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}
  const weekday=townCalendarAt(minutes).weekday,weekend=weekday===0||weekday===6;
  if(name==='Ms Uezu'&&rotaWeek(minutes)===1&&phase.place==='ferry')return homePlan('off watch at her shore home');
  if(weekend&&phase.place==='school'){
-  if(name==='Miss Higa')return {place:'onsen',target:[...points.onsen],activity:'weekend bandai duty'};
+  if(name==='Miss Higa')return homePlan('a school-free morning at home');
   return rain?homePlan('a rainy school-free day at home'):{place:'park',target:parkSpot(name),activity:'weekend in Harbour Park'};
  }
  if(rain&&['park','quay'].includes(phase.place))return homePlan('sheltering at home until the rain clears');

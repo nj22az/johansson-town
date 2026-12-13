@@ -6,11 +6,11 @@ const job=(first,last,note,release='blocked')=>Object.freeze({first,last,note,re
 /** Existing public commitments are not erased to make the ferry fit. */
 export const MIGRANT_COMMITMENTS=Object.freeze({
  'Mrs Sato':job(H(5,30),H(15),'Fish before the stock pot; keeps the ramen counter and its wash-up.','shuttle'),
- 'Nhung':job(H(8,45),H(21),'Clinic and evening paper. The 19:20 return misses the evening page.'),
+ 'Nhung':job(H(8,45),H(17),'Minato emergency room and the after-hours telephone require island coverage.'),
  'Kōji':job(H(4,30),H(18,30),'The earliest launch lands after auction; ship relief weeks keep the working berth.'),
  Riku:job(H(8,15),H(15,30),'School is on his new shore once his guardians are rehoused.','household-gate'),
- 'Miss Higa':job(H(8),H(22),'Mainland classroom and late bandai on Minato; the return launch misses closing.'),
- Christina:job(H(6,45),H(20),'Kissa opens early, followed by the bathhouse, with some evening shop shifts.'),
+ 'Miss Higa':job(H(8,15),H(15,48),'Teaches on the mainland and commutes from Minato; retain her household until a move is coordinated.'),
+ Christina:job(H(6,45),H(20),'Coffee is served in the bathhouse lobby; Minato also needs her established J-Mart shifts.'),
  Erik:job(H(5,30),H(21),'Must cover the chief watch, sleeps aboard when on relief, late izakaya on shore days.'),
  'Ms Uezu':job(H(6,5),H(23,15),'Commutes at rota change; the week on and existing ship controls remain aboard.','rota'),
  'Ms Ganaha':job(H(8),H(22,15),'Laundry before post; the last launch leaves before her window closes.'),

@@ -1,3 +1,4 @@
+import {BULLETIN_TITLE,communityBulletin} from '../people/community-bulletin.js';
 import * as THREE from '../../vendor/three.module.js';
 import {GROUND_LAYER} from './ground-layers.js';
 import {SCHOOL,SCHOOL_COLUMNS,FUKUGI,TOWN_HALL_BUILDINGS,TOWN_HALL_PASSAGES,schoolColliders} from './school-layout.js';
@@ -376,6 +377,7 @@ export function buildSchool(world,options){
  const say=(title,text)=>()=>options.onAction?.('inspect',title,text);
  options.register?.(board,'Read the noticeboard',()=>options.onAction?.('read',options.relocated?'Community Hall noticeboard':'School noticeboard',
   options.relocated?"The emergency room is at the east end of Minato Community Hall. The hospital is in Shiosaki. Children attend school in Shiosaki. Read ferry departures at the outer pier. The old classroom is now a community study room and the hall is the local shelter.":"Pinned in the entrance of the town hall, one over another: Typhoon shelter -- in a typhoon, the school gym and the community hall are the shelters, check your emergency bag. Port Safety -- do not play on the quay or the tetrapods. From the fishing co-op, the youth section is taking crews for the harbour boat race (Harbour Boat Race) on the fourth day of the fifth month. A felt-pen map of the town with the shelters in red. This month's kyūshoku: goya champuru, sōki-jiru, fried aji. Lost: one blue sandal, left foot."));
+ if(options.relocated)anchor([SCHOOL.genkan.x-2.40,1.32,B.minZ-.55],'Read the weekly Minato Shimbun',()=>options.onAction?.('read',BULLETIN_TITLE,communityBulletin(world.minutes??720)));
  anchor([SCHOOL.gate.x-SCHOOL.gate.half,1.9,SCHOOL.gate.z-.9],'Greet the shisa',say('Shisa on the gateposts',
   'A pair of glazed shisa, one on each post: the one on the right with its mouth open to take in good fortune, the one on the left with its mouth shut to keep it. Somebody has put a hibiscus flower behind the left one\'s ear.'));
  anchor([SCHOOL.gate.x-SCHOOL.gate.half,1,SCHOOL.gate.z-.7],'Read the gate plates',say(options.relocated?'Minato Community Hall':"Minato Elementary School · Minato Community Hall",

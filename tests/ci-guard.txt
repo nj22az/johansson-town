@@ -269,4 +269,5 @@ last-lantern.test.mjs
 kitano-pier-life.test.mjs
 kitano-painted-look.test.mjs
 island-cast.test.mjs
+cast-focus.test.mjs
 thao-pack.test.mjs

@@ -10,7 +10,7 @@ import {MARKET_DOOR} from '../src/world/town-grid.js';
 import {westShopDoor} from '../src/world/west-shops.js';
 import {PORT_BUILDING} from '../src/world/port-building.js';
 import {FISH_COUNTER} from '../src/world/fish-market.js';
-import {KISSA_KEEPER} from '../src/commerce/kissa-higa.js';
+import {ONSEN_DOOR} from '../src/world/onsen-layout.js';
 import {SCHOOL} from '../src/world/school-layout.js';
 
 const DAY='2026-12-09';
@@ -67,7 +67,7 @@ test('copied door points match their sources',()=>{
  assert.ok(near(at('port').x,PORT_BUILDING.hallDoor[0])&&near(at('port').z,PORT_BUILDING.hallDoor[2]));
  // The customer's side of the fish counter (okinawa/quarters.js: C.z + C.d/2 + .9).
  assert.ok(near(at('fish-auction').x,FISH_COUNTER.x)&&near(at('fish-auction').z,FISH_COUNTER.z+FISH_COUNTER.d/2+.9,.4));
- assert.ok(near(at('kissa-higa').x,KISSA_KEEPER.front[0])&&near(at('kissa-higa').z,KISSA_KEEPER.front[1]));
+ assert.ok(near(at('kissa-higa').x,ONSEN_DOOR[0])&&near(at('kissa-higa').z,ONSEN_DOOR[1]));
  // The clinic door on the town hall's field face, inside the clinic wing.
  const wing={minX:33.0,maxX:SCHOOL.building.maxX};
  assert.ok(at('clinic').x>=wing.minX&&at('clinic').x<=wing.maxX);

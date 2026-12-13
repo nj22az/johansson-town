@@ -1,7 +1,6 @@
 import {yuntakuSeatAt} from '../commerce/higa-liquor.js';
 import {roundAt} from '../commerce/trade-round.js';
 import {laundryVisitAt} from '../commerce/coin-laundry.js';
-import {KISSA,KISSA_KEEPER,KISSA_MENU,kissaDay,kissaOnDuty,kissaVisitAt} from '../commerce/kissa-higa.js';
 
 /**
  * Where the shops of 21 October 2026 put the residents (the owner's decision: no new people; commerce/coin-laundry.js,
@@ -43,26 +42,6 @@ export function shopDayPlan(name,minutes,{pointFor=()=>null,kissaClosingHeld=fal
  const m=minute(minutes);
  // Sakura Trading's round, Kōji's on his weeks ashore.
  if(name==='Kōji'){const leg=roundAt(minutes);if(leg){const target=leg.point?[...leg.point]:pointFor(leg.place);if(target)return {place:'trade-round',target,activity:leg.activity};}}
- // Kissa Higa of a weekday morning: Christina behind the counter, then up Kitano Road to open the bath at ten.
- if(name===KISSA.keeper){
-  if(kissaClosingHeld)return {place:'kissa-higa',target:[...KISSA_KEEPER.front],activity:'waiting for the last customer, then closing Kissa Higa',
-   stand:Object.freeze({yaw:KISSA_KEEPER.frontYaw,pose:'Interact',why:'Nobody is shut inside: she waits outside until the room and doorway are clear.'})};
-  if(kissaOnDuty(minutes)){
-   // At the front while the shutter goes up and comes down (she is out before it does: commerce/kissa-higa.js KISSA),
-   // behind the counter between.
-   const outside=m<KISSA.shutterUp+KISSA.roll||m>=KISSA.out;
-   if(outside)return {place:'kissa-higa',target:[...KISSA_KEEPER.front],activity:m<KISSA.open?'lifting the shutter at Kissa Higa':'pulling the shutter down at Kissa Higa',
-    stand:Object.freeze({yaw:KISSA_KEEPER.frontYaw,pose:'Interact',why:KISSA.why})};
-   const activity=m<KISSA.open?'lighting the spirit lamps at Kissa Higa':m<KISSA.close?'behind the counter at Kissa Higa: the siphons and the toast':'washing up at Kissa Higa';
-   return {place:'kissa-higa',target:[...KISSA_KEEPER.at],activity,stand:Object.freeze({yaw:KISSA_KEEPER.yaw,pose:'CounterIdle',why:KISSA.why})};
-  }
-  if(kissaDay(minutes)&&m>=KISSA.leave&&m<600){const target=pointFor('onsen');if(target)return {place:'onsen',target,activity:'up Kitano Road from Kissa Higa to open the bath'};}
- }
- // A regular on their stool or chair at Kissa Higa, with what they ordered.
- const regular=kissaVisitAt(name,minutes);
- if(regular){const order=KISSA_MENU.find(i=>i.id===regular.order);
-  return {place:'kissa-higa',target:[...regular.stand],activity:`${order.name.toLowerCase()} at Kissa Higa`,
-   stand:Object.freeze({yaw:regular.yaw,pose:'Drink',held:'coffee',seat:Object.freeze({key:'kissa-'+regular.id,at:regular.at,height:regular.height,front:regular.front}),why:regular.why})};}
  // The yuntaku bench of an evening, outside the old liquor shop.
  const seat=yuntakuSeatAt(name,minutes);
  if(seat)return {place:'higa-bench',target:[...seat.stand],activity:'a bottle on the bench outside Kissa Higa',

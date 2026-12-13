@@ -92,8 +92,8 @@ export function createKissaClosing(){
  * line the old closing notice carried, so the liquor shop's regulars still know). Japanese on the paper, English for the
  * player.
  */
-export const KISSA_NOTICE=Object.freeze({jp:'喫茶ひが',jpLines:Object.freeze(['モーニング 朝7時〜9時半','月曜〜金曜','お酒は さくら商店へ']),
- en:'Kissa Higa. Morning coffee and the morning set, 7:00 to 9:30, Monday to Friday. For beer, awamori and sake, please go to Sakura Shōten, down Main Street towards the harbour. The Higa family',
+export const KISSA_NOTICE=Object.freeze({jp:'喫茶ひが',jpLines:Object.freeze(['珈琲は 海の湯へ','平日 10時〜11時半','お酒は さくら商店へ']),
+ en:'Morning coffee has moved to the Umi-no-yu lobby, weekdays 10:00–11:30. For beer, awamori and sake, please go to Sakura Shōten, down Main Street towards the harbour. The Higa family',
  who:'Christina',
  why:'The shutter is down outside the kissaten’s hours. The paper says when it opens, and keeps the old notice’s last line: the drink is Sakura’s.',
  period:'A hand-written paper on the shutter is how a small shop gave its hours and pointed its customers on.'});

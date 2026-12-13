@@ -37,6 +37,8 @@ import {namesOf} from './roster.js';
 const person=(name,o)=>Object.freeze({name,sex:o.sex,age:o.age??null,home:o.home,alsoAt:Object.freeze(o.alsoAt||[]),
  purpose:o.purpose,work:o.work,family:o.family||null,was:Object.freeze(o.was||[]),supporting:!!o.supporting,day:Object.freeze(o.day.map(s=>Object.freeze(s)))});
 
+// Story focus only. The rest of the roster remains visible and keeps its working posts.
+export const FOCUS_CAST=Object.freeze(['Johansson','Thuan','Thao','Tetsuo','Vy','Miss Higa','Nhung','Officer Mori']);
 export const CAST=Object.freeze([
  // Johansson's family, on Kitano-jima.
  person('Johansson',{sex:'m',home:'kitano-1',alsoAt:['ferry-chief-cabin'],work:'ferry',family:'Johansson',purpose:'chief engineer of the Minato Maru; shares his primary tropical home with Thuan and keeps his duty cabin aboard',
@@ -60,23 +62,23 @@ export const CAST=Object.freeze([
  // 1 Front-Row Yard is history, their friendship is not. Since 22 October 2026 (the owner) she is the island doctor,
  // Dr Kakazu's post and patients hers (people/clinic-hours.js): surgery weekdays and Saturday morning, and the town's
  // paper in the evening at the back bench of the old Front-Row shop, whose books and stationery Sakura sells now.
- person('Nhung',{sex:'f',age:37,home:'kitahama-3',work:'clinic',family:'Nguyen',purpose:'the island doctor: the emergency room at the town hall, house calls, on call at night; prints the town’s small paper in the evenings at the old Front-Row shop; the eldest sister; Sakura’s Sunday clerk; Kōji’s wife and Riku’s mother',
-  day:[['07:00','kitahama-3','breakfast with Kōji and Riku'],['08:45','clinic','morning surgery'],['12:00','clinic','the morning’s notes, then lunch'],['13:00','park','lunch with her sisters'],['14:00','clinic','afternoon surgery and house calls'],['17:00','sakura','Thuan at Sakura’s counter'],['18:00','kitahama-3','supper with Kōji and Riku'],['19:30','books','the paper’s page at the back bench',{stand:'frontrow-paper'}],['21:00','kitahama-3','home, on call']]}),
+ person('Nhung',{sex:'f',age:37,home:'kitahama-3',work:'clinic',family:'Nguyen',purpose:'the island doctor: the emergency room at the town hall, house calls, on call at night; contributes occasional health notices to the Minato Shimbun’s weekly community bulletin; the eldest sister; Sakura’s Sunday clerk; Kōji’s wife and Riku’s mother',
+  day:[['07:00','kitahama-3','breakfast with Kōji and Riku'],['08:45','clinic','morning surgery'],['12:00','clinic','the morning’s notes, then lunch'],['13:00','park','lunch with her sisters'],['14:00','clinic','afternoon surgery and house calls'],['17:00','sakura','Thuan at Sakura’s counter'],['18:00','kitahama-3','supper with Kōji and Riku'],['21:00','kitahama-3','home, on call']]}),
  person('Kōji',{sex:'m',age:38,home:'kitahama-3',work:'fish-auction',family:'Nguyen',purpose:'fishes on his own sabani and sorts the catch at the fish auction and the ice plant; the ferry’s relief bosun on Ms Uezu’s week off; drives Sakura Trading’s round in his kei truck on his weeks ashore (Tuesdays and Fridays from 10:30, paid by the round; Higa Liquor’s until it closed; commerce/trade-round.js)',
   day:[['04:30','fish-auction','the morning auction'],['09:00','ice-plant','ice for the boats'],['12:00','kitahama-3','home to sleep'],['15:00','net-ground','the nets at his net ground: mending, and taking them down before dark',{stand:'koji-nets'}],['17:30','boatyard','his own sabani on the west quay'],['18:30','kitahama-3','supper with Nhung and Riku']]}),
  person('Riku',{sex:'m',age:9,home:'kitahama-3',work:'school',family:'Nguyen',purpose:'Nhung and Kōji’s son; a pupil at the island school; Vy’s cousin',
   day:[['07:00','kitahama-3','breakfast'],['08:15','school','school'],['15:30','quay','watching the boats come in'],['17:00','park','football in the park'],['18:30','kitahama-3','home']]}),
  // The Higas, in Nishi-machi.
- person('Miss Higa',{sex:'f',age:29,home:'higa',work:'school',family:'Higa',was:['Mrs Higa','Yonamine-sensei'],purpose:'teaches the island school; keeps the bandai at Umi-no-yu in the evenings and at weekends',
+ person('Miss Higa',{sex:'f',age:29,home:'higa',work:'school',family:'Higa',was:['Mrs Higa','Yonamine-sensei'],purpose:'teaches at Shiosaki Elementary on weekdays; travels on Vy’s launch; helps her grandmother at Umi-no-yu on weekends',
   // On weekdays her breakfast is at her grandmother's counter at Kissa Higa (commerce/kissa-higa.js), and she walks on to
   // school from there.
-  day:[['07:00','higa','breakfast with her grandmother'],['07:45','school','the walk to school'],['08:00','school','teaching'],['15:30','school','marking'],['17:00','onsen','the bandai at Umi-no-yu'],['22:00','higa','home']]}),
+  day:[['07:00','higa','breakfast with her grandmother'],['07:06','school','walking to the Shiosaki launch'],['08:15','school','teaching at Shiosaki Elementary'],['15:30','school','marking'],['16:35','higa','home after the Shiosaki launch']]}),
  // Higa Liquor closed on 22 October 2026 (the owner: Sakura sells and supplies the drink; commerce/higa-liquor.js); the
  // bath is hers by day, from its opening at ten, Yui's from five. Since 30 October 2026 the shut shop is Kissa Higa, hers
  // from 06:45 to 09:50 on weekdays (commerce/kissa-higa.js; canonical-day.js puts her behind its counter), so her garden
  // round starts after her breakfast (up at half past five, canonical-rest.js) and on weekdays ends when she goes down to
  // open the shutter.
- person('Christina',{sex:'f',age:78,home:'higa',work:'onsen',family:'Higa',purpose:'owns Umi-no-yu and keeps its bandai by day, 10:00–17:00; keeps Kissa Higa, the morning coffee shop in her old liquor shop on Main Street, 07:00–09:30 on weekdays (the drink is Sakura’s); since 27 October 2026 she keeps the till at J-Mart in Kitahama on weekday evenings and Saturdays, when Sakura is shut',
+ person('Christina',{sex:'f',age:78,home:'higa',work:'onsen',family:'Higa',purpose:'owns Umi-no-yu and keeps its bandai by day, 10:00–17:00; serves coffee at the bathhouse lobby on weekdays, 10:00–11:30; since 27 October 2026 she keeps the till at J-Mart in Kitahama on weekday evenings and Saturdays, when Sakura is shut',
   day:[['06:00','higa','the garden across the lane: the vines, the beds and the altar flowers',{stand:'higa-garden'}],['08:30','higa','the verandah'],['10:00','onsen','the bandai at Umi-no-yu, the bath’s opening'],['12:00','higa','lunch'],['13:00','onsen','the bandai at Umi-no-yu'],['17:00','higa','home to the verandah']]}),
  // The Front-Row yard. Tetsuo keeps the island's electrics since the power house lost its keeper (roster.js RETIRED).
  person('Tetsuo',{sex:'m',age:40,home:'resident-home-kenji',work:'workshop',family:'Chinen',purpose:'radio repairer at the Chin & Tetsuo workshop; the ferry’s electrician under contract; tends the onsen’s boiler and pumps and the power house’s switchboard',

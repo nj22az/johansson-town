@@ -186,11 +186,11 @@ const AFTER_WORK=Object.freeze({
  Nhung:Object.freeze([
   {until:60,place:'market',target:MARKET_THRESHOLD,activity:'visiting her little sister Thuan at the Sakura counter'},
   {until:150,place:'home',home:true,activity:'supper at home with Kōji and Riku'},
-  {until:175,place:'paper',get target(){return TOWN_DESTINATIONS.books;},activity:'setting the town’s paper at the back bench of the old Front-Row shop'},
+  {until:175,place:'home',home:true,activity:'at home, on call for the emergency room'},
   {until:180,place:'stroll',target:SAKURA_FREEZER[1],activity:'waiting outside Sakura for Thuan to lock up'},
   {until:195,place:'stroll',target:SAKURA_FREEZER[1],activity:'talking with Thuan outside Sakura'},
   {until:255,place:'izakaya',target:IZAKAYA_DOOR,activity:'at Minato with her sisters Thao and Thuan',withThuan:true,
-   otherwise:{place:'paper',get target(){return TOWN_DESTINATIONS.books;},activity:'printing the town’s paper at the back bench of the old Front-Row shop'}},
+   otherwise:{place:'home',home:true,activity:'at home, on call for the emergency room'}},
  ]),
  Chin:Object.freeze([
   {until:55,place:'market',target:MARKET_THRESHOLD,activity:'buying a cold soda after work'},
@@ -509,7 +509,7 @@ export function residentPlan(profile,minutes,rain=false,state=null){
 }
 export const GOSSIP=[
  {id:'yuri-evening',a:'Thuan',b:'Thao',line:'Thuan: I told the assistant manager I would be on the last ferry.\nThao: The plant?\nThuan: He looked very disappointed. I watered him twice.',clue:'Thuan leaves Sakura for the Harbour Line after closing. Check the terminal timetable for her evening service.'},
- {id:'apron',a:'Nhung',b:'Chin',line:'Nhung: Tama needs his own column.\nChin: What would he write, bro?\nNhung: Strong opinions about the window chair.',clue:'Nhung prints a page of town news at the old bookshop in the evenings.'},
+ {id:'apron',a:'Nhung',b:'Chin',line:'Nhung: Tama needs his own column.\nChin: What would he write, bro?\nNhung: Strong opinions about the window chair.',clue:'The weekly community bulletin is pinned at the hall.'},
  {id:'radio',a:'Chin',b:'Tetsuo',line:'Chin: Hey, bro, I fixed the crackling.\nTetsuo: That was the music.\nChin: Totally improved it, then, dude.',clue:'Find the street radio and try the other stations.'},
  {id:'fish',a:'Sverker',b:'Tetsuo',line:'Tetsuo: The harbour radio crackled at nine.\nSverker: That was the weather.\nTetsuo: The weather has never crackled before.',clue:'The harbour master keeps the office radio; Tetsuo keeps every radio on the island.'},
  {id:'special',a:'Thao',b:'Mrs Sato',line:'Mrs Sato: Is that a proper supper?\nThao: You taught me the portions.\nMrs Sato: Good. Then there will be seconds.',clue:'Try Thao’s supper special at the counter.'}

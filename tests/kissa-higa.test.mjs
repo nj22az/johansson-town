@@ -62,35 +62,15 @@ test('the shutter goes up while she is at the front, and comes down only once sh
  assert.ok(kissaPassable(at(tue,0,KISSA.open))&&kissaPassable(at(tue,0,KISSA.close-1)),'open the whole time it serves');
 });
 
-test('Christina’s weekday: the garden, the front, the counter, the front again, the bath; at the weekend no kissaten',()=>{
- const mon=dayWith(1),sun=dayWith(0),sat=dayWith(6);
- const plan=(day,h,m=0)=>canonicalDay('Christina',at(day,h,m));
- assert.equal(plan(mon,6,30).place,'higa','the garden round after breakfast');assert.ok(plan(mon,6,30).stand,'on her garden stand round');
- const front=plan(mon,6,47);assert.equal(front.place,'kissa-higa');assert.deepEqual(front.target,[...KISSA_KEEPER.front],'at the shutter');
- const counter=plan(mon,7,30);assert.deepEqual(counter.target,[...KISSA_KEEPER.at],'behind the counter');assert.equal(counter.stand.pose,'CounterIdle');
- assert.deepEqual(plan(mon,9,42).target,[...KISSA_KEEPER.front],'out on the pavement while the shutter comes down');
- assert.equal(plan(mon,9,55).place,'onsen','up Kitano Road to the bath');assert.equal(plan(mon,10,30).place,'onsen');
- for(const day of [sat,sun])for(const h of [6.75,7.5,9])assert.notEqual(plan(day,h).place,'kissa-higa');
- assert.equal(castMember('Christina').work,'onsen','the bath is still her work');
-});
-
-test('the regulars come from their own days: free and near at the hour, and on to what they were doing next',()=>{
- const mon=dayWith(1,1),wed=dayWith(3,0),tue=dayWith(2,0);
- // [name, a day they come, a minute they are there, where they are just before, where they are just after]
- for(const [name,day,there,beforeAt,before,afterAt,after] of [
-  ['Miss Higa',mon,450,420,'home',480,'school'],
-  ['Ms Ganaha',mon,460,435,'home',480,'coin-laundry'],
-  ['Tetsuo',mon,480,450,'home',540,'workshop'],
-  ['Officer Mori',mon,525,495,'home',545,'home'],
-  ['Ms Uezu',mon,500,470,'home',545,'home'],
- ]){
-  assert.equal(canonicalDay(name,day+there).place,'kissa-higa',name+' is at Kissa Higa');
-  assert.equal(canonicalDay(name,day+beforeAt).place,before,name+' before');assert.equal(canonicalDay(name,day+afterAt).place,after,name+' after');
- }
- assert.notEqual(canonicalDay('Tetsuo',tue+480).place,'kissa-higa','Tetsuo comes Monday, Wednesday and Friday');
- assert.equal(canonicalDay('Tetsuo',wed+480).place,'kissa-higa');
- assert.notEqual(canonicalDay('Ms Uezu',wed+500).place,'kissa-higa','Ms Uezu only on her weeks off watch');
- for(const r of KISSA_REGULARS){assert.ok(castMember(r.name),r.name+' lives here');assert.ok(KISSA_SEATS[r.seat],r.name+' has a seat');assert.ok(KISSA_MENU.some(i=>i.id===r.order));assert.ok(r.why.length>40,r.name+' says why');}
+test('Christina works the bathhouse lobby, not the old shop, with Saturday J-Mart unchanged',()=>{
+ const mon=dayWith(1),sat=dayWith(6);
+ assert.equal(canonicalDay('Christina',mon+390).stand.sequence,'higa-garden');
+ assert.equal(canonicalDay('Christina',mon+630).place,'onsen-duty');
+ assert.match(canonicalDay('Christina',mon+630).activity,/coffee/);
+ assert.doesNotMatch(canonicalDay('Christina',mon+700).activity,/coffee/);
+ assert.equal(canonicalDay('Christina',sat+660).place,'kitahama-shop');
+ for(const name of ['Christina',...KISSA_REGULARS.map(r=>r.name)])for(let m=405;m<590;m+=5)
+  assert.notEqual(canonicalDay(name,mon+m).place,'kissa-higa',name+' does not visit the closed storefront');
 });
 
 test('nobody shares a seat, and everybody seated is there while it is open',()=>{
@@ -103,57 +83,21 @@ test('nobody shares a seat, and everybody seated is there while it is open',()=>
  }
 });
 
-test('a shutter replan leaves a seated neighbour on the same seat, attended or out of sight',()=>{
- let attended=true;
- const system=createNeighbours({parent:new THREE.Group(),attends:()=>attended});
- const yui=system.people.find(p=>p.spec.name==='Miss Higa');system.people.splice(0,system.people.length,yui);
- const time=4*DAY+440;
- for(let i=0;i<200;i++)system.update(.1,time);
- assert.equal(yui.g.userData.standSeat?.key,'kissa-stool-1');
- const before=yui.g.position.clone(),key=yui.phaseKey;
- for(const visible of [true,false]){
-  attended=visible;system.replan();
-  for(let i=0;i<10;i++)system.update(.1,time);
-  assert.ok(yui.g.position.distanceTo(before)<1e-9,'a seated body does not walk or jump to its standing point');
-  assert.equal(yui.phaseKey,key);assert.equal(yui.g.userData.standSeat?.key,'kissa-stool-1');
-  assert.equal(yui.g.userData.walking,false);
- }
-});
-
-test('a kissaten passage change leaves distant neighbours’ journeys intact',()=>{
- const system=createNeighbours({parent:new THREE.Group()});system.update(0,4*DAY+500);
- const door=[5.85,8.4],near=p=>Math.hypot(p[0]-door[0],p[1]-door[1])<=12;
- const far=system.people.find(p=>!p.spec.stair&&!p.g.userData.standSeat&&!near([p.g.position.x,p.g.position.z])&&!near(p.target)&&!p.path?.some(near));
- assert.ok(far,'there is an unrelated resident outside the shop’s area');
- const key=far.phaseKey,path=far.path;
- system.replan({at:door,radius:12});
- assert.equal(far.phaseKey,key,far.spec.name+' keeps the same journey');assert.equal(far.path,path);
- assert.equal(system.people.find(p=>p.spec.name===KISSA.keeper).phaseKey,null,'the keeper’s local path is invalidated');
-});
-
-test('closed-shutter prompts are hidden and refuse actions; the frontage names actual bodies',()=>{
+test('the relocated frontage remains shut and tells the player where coffee moved',()=>{
  globalThis.self=globalThis;const entries=[],actions=[];
  const world=createTown({scene:new THREE.Scene(),sites:createBusinesses(),mobile:true,shadows:false,
   register:(o,label,fn)=>entries.push({o,label,fn}),enter(){},onAction:(...args)=>actions.push(args),getPlayerPosition:()=>null});
- const inside=entries.filter(e=>KISSA_MENU.some(i=>i.label===e.label)||['Sit at the table in Kissa Higa','Look at the records','Ask about the jar behind the counter'].includes(e.label));
- assert.equal(inside.length,6);
- const time=m=>{world.minutes=4*DAY+m;world.updateHours(world.minutes);};
- time(600);
- for(const e of inside){assert.equal(e.o.visible,false,e.label+' is not offered through steel');e.fn();assert.equal(actions.at(-1)[0],'read','a stale action cannot seat or sell');}
- time(462);for(const e of inside)assert.equal(e.o.visible,true,e.label+' is offered with the doors open');
- const look=entries.find(e=>e.label==='Look at Kissa Higa'),body=world.people.find(p=>p.profile.name==='Tetsuo').g;
- for(const p of world.people)p.g.visible=false;
- body.visible=true;body.position.set(...[KISSA_SEATS['stool-2'].at[0],.08,KISSA_SEATS['stool-2'].at[1]]);
- look.fn();assert.match(actions.at(-1)[2],/Tetsuo is in/);assert.doesNotMatch(actions.at(-1)[2],/Miss Higa|Ms Ganaha|Officer Mori/);
- time(415);look.fn();assert.match(actions.at(-1)[1],/opening up/,'the paper is rolled away before service');
- time(580);look.fn();assert.match(actions.at(-1)[1],/closing up/,'the shutter is still up after service');
- const board=world.quarters.higa.aboardSolid,door=world.quarters.higa.doorSolid;
- assert.ok(Math.abs(board.z-door.z)>door.d/2+board.d/2,'the board is beside the leaf, not across its opening');
- for(const c of world.quarters.colliders.filter(c=>['higa-empties','higa-liquor-bicycle'].includes(c.id)))
-  assert.ok(Math.abs(board.x-c.x)>=(board.w+c.w)/2||Math.abs(board.z-c.z)>=(board.d+c.d)/2,'the board clears '+c.id);
- const local=world.colliders.filter(c=>Math.abs(c.x-8)<8&&Math.abs(c.z-8)<8),nav=createNavigation((x,z,r)=>local.some(c=>standingHitsRect(x,z,r,.08,c)),{step:.5});
- const path=nav.path({x:5,z:8.4},{x:KISSA_KEEPER.at[0],z:KISSA_KEEPER.at[1]});
- assert.deepEqual(path.at(-1),[...KISSA_KEEPER.at],'the more visible keeper mark is reachable on the neighbours’ 0.5 m grid');
+ const frontage=world.quarters.higa;
+ const buy=entries.find(e=>e.label==='Order the morning set'),look=entries.find(e=>e.label==='Look at Kissa Higa');
+ assert.ok(buy&&look);
+ for(const m of [405,460,600,660,720]){
+  world.minutes=4*DAY+m;world.updateHours(world.minutes);
+  assert.equal(frontage.shutter.scale.y,1);
+  assert.equal(frontage.aboard.visible,false);
+  assert.equal(buy.o.visible,false);
+  buy.fn();assert.equal(actions.at(-1)[0],'read');
+  look.fn();assert.match(actions.at(-1)[2],/Umi-no-yu/);
+ }
 });
 
 test('the notice rolls on its slats without shrinking; the lamps and board follow the keeper’s opening and closing',()=>{
@@ -191,39 +135,12 @@ test('shop-frame conversions and facings point at the counter, table and shutter
  }
 });
 
-test('the actual street planner seats Tetsuo and Mori too, and their sleep does not overlap a visit',()=>{
- for(const day of [4,6,11])for(const name of ['Tetsuo','Officer Mori']){
+test('the actual street planner keeps former customers away from the closed frontage',()=>{
+ const mon=dayWith(1);
+ for(const name of ['Tetsuo','Officer Mori']){
   const profile=WORLD_CAST.find(p=>p.name===name);
-  for(let m=420;m<570;m++){
-   const visit=kissaVisitAt(name,day*DAY+m);if(!visit)continue;
-   assert.notEqual(homeRoutine(profile,day*DAY+m).id,'sleep',name+' is awake for breakfast');
-   const plan=residentPlan(profile,day*DAY+m);
-   assert.equal(plan.place,'kissa-higa',name+' uses the running street planner, not just canonicalDay');
-   assert.equal(plan.stand.seat.key,'kissa-'+visit.id);
-  }
-  if(name==='Officer Mori')assert.equal(homeRoutine(profile,day*DAY+540).id,'sleep','Mori goes to bed after the morning set');
-  else assert.equal(residentPlan(profile,day*DAY+540).place,'work','Tetsuo opens the radio bench at nine');
+  for(let m=420;m<570;m+=5)assert.notEqual(residentPlan(profile,mon+m).place,'kissa-higa');
  }
-});
-
-test('street walkers discard a cached closed entrance when the passage opens; sitters stay seated',()=>{
- const profile=WORLD_CAST.find(p=>p.name==='Tetsuo'),g=new THREE.Group();g.userData.name=profile.name;
- let closed=true;
- const system=createCastAI({world:{people:[{g,profile}],homes:new Map()},player:{position:new THREE.Vector3(100,0,100)},
-  state:()=>({residentLocations:{Tetsuo:{position:[4,8]}}}),paused:()=>false,
-  collides:(x,z,r)=>closed&&Math.abs(x-6)<.2+r});
- const time=4*DAY+500;
- for(let i=0;i<10;i++)system.update(.1,time,false);
- assert.equal(g.userData.standSeat,undefined,'the closed frontage stops the journey');
- closed=false;system.replan();
- for(let i=0;i<300;i++)system.update(.1,time,false);
- assert.equal(g.userData.standSeat?.key,'kissa-stool-2','the open entrance is searched afresh');
- const at=g.position.clone();system.replan();system.update(.1,time,false);
- assert.ok(g.position.distanceTo(at)<1e-9,'a main-cast sitter also stays on the seat');
- const front=higaFrontage();front.update(4*DAY+409);
- assert.equal(front.update(4*DAY+410),true,'putting out the A-board invalidates paths too');
- front.update(4*DAY+411);assert.equal(front.update(4*DAY+412),false,'an unchanged board does not restart journeys each frame');
- assert.equal(front.update(4*DAY+584),true,'taking it in invalidates the cached obstacle');
 });
 
 test('the drawn shutter and doors stay open for an occupant, then close slowly with the keeper still outside',()=>{
@@ -233,14 +150,12 @@ test('the drawn shutter and doors stay open for an occupant, then close slowly w
  assert.equal(front.shutter.visible,false,'a customer is not shut in at 09:50');
  assert.ok(front.shutterSolid.minY>100&&front.doorSolid.minY>100,'both colliders allow egress');
  assert.equal(front.closingHeld,true);assert.equal(front.aboard.visible,false,'service still ends at 09:30');
- assert.deepEqual(canonicalDay(KISSA.keeper,mon+590,false,{kissaClosingHeld:true}).target,[...KISSA_KEEPER.front]);
  assert.equal(inKissaHiga({x:5.6,y:.08,z:8.4}),true,'a body crossing the threshold has not cleared it');
  assert.equal(inKissaHiga({x:5.4,y:0,z:8.4}),false,'a body wholly on the pavement has cleared it');
  assert.equal(inKissaHiga({x:8,y:3.4,z:8.4}),false,'the upper floor is not a customer');
  people=[];front.update(mon+591);assert.equal(front.shutter.visible,false,'no instant slam after they step out');
  front.update(mon+591+KISSA.roll/2);assert.ok(Math.abs(front.shutter.scale.y-.5)<1e-8);assert.equal(front.closingHeld,true);
  front.update(mon+591+KISSA.roll+.001);assert.equal(front.shutter.scale.y,1);assert.equal(front.closingHeld,false);
- assert.equal(canonicalDay(KISSA.keeper,mon+595).place,'onsen','her normal day resumes');
  const closing=createKissaClosing();closing.update(mon+590,true);closing.update(mon+591);
  assert.equal(closing.update(mon+592,true),0,'someone re-entering stops the close');
  assert.equal(closing.update(5*DAY,true),0,'a clock/day change cannot shut somebody in either');
@@ -274,7 +189,7 @@ test('the seats are where the room draws them, at the heights the room has',asyn
 test('the menu: the coffee at one price, the morning set at the coffee’s; English for the player, Japanese on the paper',()=>{
  assert.deepEqual(KISSA_MENU.map(i=>i.id),['morning-set','blend','iced']);
  for(const i of KISSA_MENU){assert.equal(i.cost,300,i.name);assert.ok(!/[぀-ヿ一-龯]/.test(i.name+i.text+i.label),i.name+' reads English');assert.ok(/[ァ-ヿ]/.test(i.jp));}
- assert.ok(!/[぀-ヿ一-龯]/.test(KISSA_NOTICE.en));assert.match(KISSA_NOTICE.en,/7:00 to 9:30, Monday to Friday/);
+ assert.ok(!/[぀-ヿ一-龯]/.test(KISSA_NOTICE.en));assert.match(KISSA_NOTICE.en,/Umi-no-yu lobby, weekdays 10:00–11:30/);
 });
 
 test('each printed sign has its own atlas rectangle, so the shutter notice cannot overwrite the menu',()=>{

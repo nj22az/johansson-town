@@ -41,7 +41,7 @@ export const MAGAZINE_TITLES=Object.freeze([
  {id:'katsuo',name:"Fishing and the sea",en:'Tsuri to Umi — angling',kind:'katsuo',cadence:'monthly',price:450,thick:.01,
   heads:["Bonito pole and line fishing Accompanying note","Rock fishing First step","Autumn bigfin squid","Aiming for winter Taman"],
   subs:["With tide chart","Mechanism illustration","Fishing spotMAP","Proud of your fishing results"]},
- {id:'minato',name:"Minato Shimbun",en:'Minato Shimbun (evening)',kind:'paper',cadence:'daily',price:80,paper:true,colour:'#8d3f31',edition:"Evening edition",
+ {id:'minato',name:"Minato Shimbun",en:'Minato Shimbun (weekly)',kind:'paper',cadence:'weekly',price:80,paper:true,colour:'#8d3f31',edition:"Weekly bulletin",
   heads:["Typhoon Prospects for Kitakami","New ship in port Arrival","Shopping Street Autumn festival preparations","Increased ferry service Decided","Breakwater To repair work","Fisheries cooperative First auction boom","New bus route Trial run"],
   subs:["Weekend Will it affect shipping?","Made by an island carpenter","Lantern 200pieces","From the end of the month 1Day4Flight","Completed by next spring","Bonito High prices continue","From the port to the airport"]},
  {id:'shimaspo',name:"Island Sports",en:'Shima Sports',kind:'paper',cadence:'daily',price:110,paper:true,colour:'#1b5fb4',edition:"Sports",
