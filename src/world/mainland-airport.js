@@ -1,3 +1,5 @@
+import {mountCampusShell} from './shiosaki-campus.js';
+import {terminalRoof} from './shiosaki-campus-mesh.js';
 import * as THREE from '../../vendor/three.module.js';
 import {buildPlane} from './airport-island.js';
 import {SHIOSAKI_AIRPORT as A,SHIOSAKI_AIRPORT_COAST as COAST,mainlandAirportPose,SHIOSAKI_AIRPORT_DEPARTURES} from './shiosaki-airport-plan.js';
@@ -67,25 +69,56 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  // Clear, open passenger forecourt: walk under the canopy to check in, but
  // the terminal's rear wall and continuous airside barrier stay secure.
  const [x,z]=A.terminal;
- fixed('Terminal rear service wall',x,1.7,z+5.25,28,3.4,.33,'plaster');
- for(const s of [-1,1]){
-  fixed('Terminal end wall',x+s*14,1.65,z+2.2,.30,3.3,6.1,'plaster');
-  const u=x+s*10;
-  box('Recessed airside office window surround',u,1.86,z+5.037,4.23,1.43,.168,'dark');
-  box('Office window glazing',u,1.86,z+4.946,3.98,1.19,.027,'glass');
-  box('Office window drip edge',u,1.237,z+4.903,4.22,.086,.30,'concrete');
-  for(const d of [-2.025,-.67,.67,2.025])box('Office window steel mullion',u+d,1.86,z+4.914,.064,1.28,.074,'enamel');
-  box('Office window transom',u,2.09,z+4.907,4.07,.06,.073,'enamel');
-  box('Lower wall salt splash plinth',x+s*7.85,.237,z+5.062,11.9,.45,.10,'concrete');
+ // Keep the rear barrier and end walls solid to passengers. The outer bays
+ // now have punched openings: apron, sky and passing aircraft show through.
+ materials.glass=new THREE.MeshStandardMaterial({color:'#86c8c7',roughness:.23,transparent:true,opacity:.37,depthWrite:false});
+ colliders.push({id:'Terminal rear service wall',x,z:z+5.25,w:28,d:.33,height:3.4,minY:0});
+ box('Terminal rear service wall',x,1.69,z+5.25,15.92,3.38,.33,'plaster',true);
+ for(const d of [-1,1]){
+  const end=x+d*14,u=x+d*10;
+  colliders.push({id:'Terminal end wall',x:end,z:z+2.2,w:.30,d:6.1,height:3.3,minY:0});
+  box('Terminal end wall',end,.581,z+2.2,.30,1.144,6.1,'plaster',true);
+  box('End beam',end,3.054,z+2.2,.328,.522,6.07,'plaster',true);
+  for(const off of [-.705,4.935])box('Corner bearing pier',end,1.985,z+off,.364,1.68,.343,'concrete',true);
+  for(let k=0;k<5;k++){
+   const v=z-.52+(k+.5)*1.06;
+   box('End light',end,1.974,v,.025,1.66,1.036,'glass');
+   box('End light jamb',end,1.963,v-.53,.143,1.692,.051,'dark');
+  }
+  for(const h of [1.207,2.31,2.751])box('End light rail',end,h,z+2.128,.175,.064,5.384,'enamel');
+  box('Apron glazing sill wall',u,.574,z+5.25,4.08,1.148,.33,'plaster',true);
+  box('Apron window head',u,3.038,z+5.25,4.08,.693,.33,'plaster',true);
+  box('Terminal shear pier',x+d*13.02,1.703,z+5.25,1.96,3.406,.33,'plaster',true);
+  box('Office window glazing',u,1.921,z+5.24,4.08,1.57,.026,'glass');
+  box('Office window drip edge',u,1.169,z+5.102,4.22,.086,.438,'concrete');
+  for(const t of [-2.025,-.67,.67,2.025])box('Office window steel mullion',u+t,1.933,z+5.226,.064,1.59,.183,'enamel');
+  for(const h of [1.247,2.235,2.665])box('Office window transom',u,h,z+5.208,4.07,.06,.154,'dark');
+  box('Lower wall salt splash plinth',x+d*7.85,.237,z+5.062,11.9,.45,.10,'concrete');
  }
- box('Deep projecting terminal canopy',x,3.20,z+1.30,29.3,.24,10.05,'roof',true);
- box('Terminal cap flashing',x,3.355,z+1.30,29.45,.065,10.17,'enamel');
+ mountCampusShell(g,'Terminal · three vaulted bays',terminalRoof,x,z,materials.roof.map,shadows);
+ // The arched screen follows the eighteen folded bays above the secure wall.
+ // One uninterrupted glass skin keeps internal pane edges out of the depth pass.
+ const spanY=u=>5.7-1.42*(u/7.2)**2-.31;
+ const panel=new THREE.Shape();
+ panel.moveTo(-7.12,3.396);panel.lineTo(7.12,3.396);
+ for(let i=9;i>=-9;i--){
+  const u=Math.max(-7.12,Math.min(7.12,i*.8));
+  panel.lineTo(u,spanY(u));
+ }
+ panel.closePath();
+ const screen=new THREE.ShapeGeometry(panel);
+ screen.rotateY(Math.PI);
+ mesh('North light over the check-in hall',screen,'glass',x,0,z+5.206);
+ box('Clerestory sill',x,3.405,z+5.222,14.18,.098,.253,'enamel');
+ for(let i=-4;i<=4;i++){
+  const u=i*1.6,h=spanY(u)-3.4;
+  box('Clerestory jamb',x+u,3.4+h/2,z+5.21,.079,h,.105,'dark');
+ }
  for(const q of [-13,-7.2,7.2,13]){
   fixed('Canopy column',x+q,1.57,z-2.28,.25,3.05,.24,'enamel');
   box('Column anchor shoe',x+q,.17,z-2.28,.34,.27,.31,'concrete');
  }
  for(const q of [-10.2,-4.7,4.7,10.2]){
-  box('Canopy rafters',x+q,3.01,z+.72,.13,.16,8.6,'dark',true);
   const lamp=box('Fixed passenger porch lamp',x+q,2.88,z+.44,.72,.078,.17,'mark');
   lamp.material=new THREE.MeshStandardMaterial({color:'#ddd8c3',emissive:'#ffe4b2',emissiveIntensity:.42});
  }
@@ -161,7 +194,7 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
   geometry.clearGroups();geometry.addGroup(0,30,0);geometry.addGroup(30,6,1);
   panel.name=name;panel.material=[materials.enamel,new THREE.MeshBasicMaterial({map})];
  }
- sign('Shiosaki Airport fascia','潮崎空港','SHIOSAKI AIRPORT',[x,2.77,z-2.27],6.35,.61);
+ sign('Shiosaki Airport fascia','潮崎空港','SHIOSAKI AIRPORT',[x,3.066,z-2.27],6.35,.61);
  sign('Check-in lettering','搭乗受付','CHECK-IN · NAHA',[x,1.30,z+2.33],1.8,.33);
  sign('Passenger timetable board','出発案内','NAHA · ASK AT THE DESK',[x-5.25,1.80,z+4.98],2.42,.64);
  sign('Landside carriage instruction','お手荷物','ONE CABIN BAG',[x+5.16,1.79,z+4.98],1.96,.54);

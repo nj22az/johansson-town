@@ -1,3 +1,5 @@
+import {mountCampusShell} from './shiosaki-campus.js';
+import {schoolRoof} from './shiosaki-campus-mesh.js';
 import {vySatchel} from '../avatars/vy-satchel.js';
 import {townCalendarAt} from '../town-clock.js';
 import * as THREE from '../../vendor/three.module.js';
@@ -69,7 +71,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  }
  const plaster=finish(0xfaf5e9,'School salt-worn lime plaster',742,[2,2]);
  const ground=finish(0xc5b494,'Packed shell and coral-sand',981,[16,20]);
- const roofFinish=finish(0xb17e68,'Amber concrete roof membrane',756,[6,4]);
+ const roofFinish=finish(0xffffff,'Lime and tile grain',756,[1,1]);
  const layer=(name,g,m,{shadow=true,rot=0,pos=[0,0,0]}={})=>{
   if(rot)g.rotateX(rot);g.translate(...pos);
   const key=m.uuid+'|'+shadow;
@@ -201,12 +203,11 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   }
  }
  winds(29.4,31.31,37.43);winds(37.65,28.12,40.88);
- // Flat roof with a shaded green eave. The veranda has its own rain collector.
- box('Typhoon concrete roof slab',[13.72,.24,8.92],[34.5,2.92,33.51],O);
- box('Weathered roof waterproofing',[13.75,.09,8.95],[34.5,3.07,33.51],roofFinish);
- for(let i=0;i<7;i++)box('Roof waterproofing lap seams',[.027,.007,8.48],[28.51+i*1.98,3.116,33.55],0x895f43,false);
- box('Shallow veranda canopy',[13.81,.16,3.03],[34.5,2.82,27.96],0x9ba991);
- box('Rain drip fascia',[13.93,.16,.12],[34.5,2.81,26.44],B);
+ // The eave returns to the front gutter at z=26.37; the classroom keeps
+ // the level concrete diaphragm, now protected by the four-pitch over-roof.
+ box('Typhoon concrete roof slab',[13.22,.24,8.35],[34.5,2.921,33.51],O);
+ mountCampusShell(group,'School · tiled hip and veranda',schoolRoof,34.5,32.43,roofFinish.map,true);
+ if(roofFinish.map)roofFinish.dispose();
  for(const x of [28.15,33.05,40.86]){
   box('Reinforced veranda columns',[.24,2.77,.24],[x,1.385,26.83],O);
   box('Veranda column foot',[.31,.24,.31],[x,.12,26.83],T);
@@ -295,7 +296,48 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  for(const x of [23.19,24.31])box('Timetable board post',[.075,1.58,.09],[x,.79,22.95],B);
  print([23.75,1.246,22.882],1.23,.72,'notice',Math.PI);
  // Windbreak provides genuine lee-side shade; no branches cross classroom or play paths.
- cyl('Fukugi crown trunk',.24,3.58,[25.83,1.79,37.75],0x756951,.116);
+ const limb=(from,to,r0,r1)=>{
+  const dir=to.clone().sub(from);
+  const bark=new THREE.CylinderGeometry(r1,r0,dir.length(),7);
+  bark.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize()));
+  layer('School fukugi branches',bark,mat(0x73604b),{pos:from.clone().lerp(to,.5).toArray()});
+ };
+ const base=new THREE.Vector3(25.83,0,37.75),crown=base.clone().add(new THREE.Vector3(-.14,4.96,.14));
+ limb(base,crown,.221,.042);
+ // Wind-pruned foliage in tiers, with colour and planes varied within each spray.
+ const leaves=[],tints=[],jitter=rng(317);
+ function spray(p,tone){
+  for(let n=0;n<16;n++){
+   const yaw=n*2.39996+p.x*4.283+p.z*2.419,reach=.24+jitter()*.33;
+   const tip=p.clone().add(new THREE.Vector3(Math.cos(yaw)*reach,jitter()*.57-.29,Math.sin(yaw)*reach));
+   const span=new THREE.Vector3(-Math.sin(yaw)*.143,.047,Math.cos(yaw)*.143);
+   const mid=p.clone().lerp(tip,.54);mid.y+=.076;
+   const a=mid.clone().add(span),b=mid.clone().sub(span);
+   const colour=new THREE.Color(tone).multiplyScalar(.73+jitter()*.5);
+   for(const v of [p,a,mid,a,tip,mid,tip,b,mid,b,p,mid]){
+    leaves.push(v.x,v.y,v.z);tints.push(colour.r,colour.g,colour.b);
+   }
+  }
+ }
+ for(let k=0;k<23;k++){
+  const t=k/23,ang=k*2.39996,r=.96-.71*t*t;
+  const start=base.clone().lerp(crown,.37+t*.57);
+  const end=start.clone().add(new THREE.Vector3(Math.cos(ang)*r,.78,Math.sin(ang)*r));
+  limb(start,end,.064-.032*t,.017);
+  spray(end,0x557844);
+  for(const d of [-1,1]){
+   const fork=start.clone().lerp(end,.64);
+   const tip=fork.clone().add(new THREE.Vector3(Math.cos(ang+d)*.47,.54,Math.sin(ang+d)*.47));
+   limb(fork,tip,.027,.014);
+   spray(tip,d>0?0x72954f:0x5d8344);
+  }
+ }
+ const foliage=new THREE.BufferGeometry();
+ foliage.setAttribute('position',new THREE.Float32BufferAttribute(leaves,3));
+ foliage.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));
+ foliage.computeVertexNormals();
+ const shadeTree=new THREE.Mesh(foliage,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.93}));
+ shadeTree.castShadow=shadeTree.receiveShadow=true;shadeTree.name='School · fukugi beside the reading wall';group.add(shadeTree);
  // The small class has made this sheltered display from field notes, not a row of filler posters.
  box('Classroom student-work pinboard',[.06,.81,1.69],[40.82,1.93,31.0],W);
  for(let i=0;i<4;i++){
@@ -304,13 +346,6 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   box('Pupil graphite waterline',[.02,.014,.141],[40.772,y+.038,z],0x668178);
   box('Pupil coloured tide annotation',[.02,.012,.095],[40.772,y-.050,z-.028],0xbc8660);
   box('Pinboard thumbtack',[.022,.025,.025],[40.771,y+.147,z],0x805047);
- }
- const foliage=[
-  [-.52,3.66,.08,.95,0x6c8455],[.55,3.89,.1,.91,0x506f4e],
-  [0,4.29,-.39,1.07,0x80915d],[0,4.83,.08,.82,0x708b56],[.28,3.93,.65,.87,0x638054],
- ];
- for(const [x,y,z,r,c] of foliage){
-  const g=new THREE.IcosahedronGeometry(r,2);g.scale(1.13,.97,1.08);layer('Fukugi layered windbreak foliage',g,mat(c),{pos:[25.83+x,y,37.75+z]});
  }
  cyl('Assembly flag mast',.04,5.48,[38.2,2.74,21.5],0x969b81,.037);
  cyl('Assembly flag mast footing',.22,.105,[38.2,.0525,21.5],0xb0a689,.17);

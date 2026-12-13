@@ -2,6 +2,7 @@ import * as THREE from '../../vendor/three.module.js';
 import {MAINLAND} from './mainland-plan.js';
 import {buildShiosakiTerrain} from './mainland-terrain.js';
 import {buildMainlandPort} from './mainland-port.js';
+import {buildShiosakiCoop} from './mainland-coop.js';
 import {buildMainlandFishingTown} from './mainland-fishing-town.js';
 import {buildMainlandStation} from './mainland-station.js';
 import {buildMainlandSchool} from './mainland-school.js';
@@ -25,7 +26,8 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  const shifted=[];
  const port=buildMainlandPort({parent:group,colliders:shifted,register:onRead,shadows});
  const town=buildMainlandFishingTown({parent:group,colliders:shifted,register:onRead,shadows});
- const terrain=buildShiosakiTerrain(group,{shadows});
+ const coop=buildShiosakiCoop({parent:group,colliders:shifted,register:onRead,shadows});
+ const terrain=buildShiosakiTerrain(group,{shadows,colliders:shifted});
  buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});
  const airport=buildMainlandAirport({parent:group,colliders:shifted,register:onRead,shadows});
  worldSolids.push(...shifted);
@@ -35,5 +37,5 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  // The station gate, coach and school clock have their own dynamic transforms.
  for(const staticGroup of [group,lane.group])batchStaticProps(staticGroup);
  function update(dt,minutes,{suppressAirport=false}={}){port.update(minutes);airport.update(dt,minutes,{suppress:suppressAirport});station.update(dt,{minutes});town.update(minutes);school.update(dt,{minutes});}
- return {group,station,school,lane,port,town,terrain,airport,update};
+ return {group,station,school,lane,port,town,coop,terrain,airport,update};
 }

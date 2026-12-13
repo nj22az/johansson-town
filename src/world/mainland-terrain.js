@@ -6,6 +6,8 @@ import {applyWorldUV} from '../render/world-uv.js';
 
 import {buildHeadland} from './mainland-headland.js';
 
+import {gradeGround,buildLandform} from './mainland-landform.js';
+
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
 const noise=(x,z)=>Math.sin(x*.327+z*.208)*Math.sin(z*.547-x*.109);
 const yAt=(x,z)=>{
@@ -22,7 +24,14 @@ const yAt=(x,z)=>{
  const apron=ease((side-.9)/2.8);
  const salt=1-apron*(1-ease((z-shoreZ(x))/9));
  const divide=ease((z-60)/10)*(1.3*Math.sin(x*.15+z*.13)+.84*noise(x*.58,z*.55));
- const relief=Math.max(flank*salt,crest,inland)+divide;
+ // Sculpt two limestone spurs, with an eroded saddle between them.
+ // The leading folds break up the skyline without touching the rail datum.
+ const ravine=7*Math.exp(-((x-9-.42*(z-65))**2)/88);
+ const spurs=ease((z-60)/13)*(7.8*Math.exp(-((x+22)**2)/247)+
+  5.3*Math.exp(-((x-34)**2)/146)-ravine);
+ const buttress=ease((side-.9)/4.3)*(1-quarryRoad)*salt*
+  (2.65+1.83*Math.sin(z*.28+x*.29)+.85*Math.cos(x*1.52+z*.67));
+ const relief=Math.max(flank*salt+buttress,crest,inland)+divide+spurs;
  return relief*(1-ease((Math.abs(x)-56)/6))*(1-ease((z-79)/10));
 };
 
@@ -61,7 +70,7 @@ export function buildShiosakiTerrain(parent,opts={}){
   color.lerp(sand,.23*wash).lerp(grass,.41*(1-wash)*ease((z-front)/12));
   if(y>.05){
    const steep=Math.max(Math.abs(yAt(x-.5,z)-yAt(x+.5,z)),Math.abs(yAt(x,z-.5)-yAt(x,z+.5)));
-   color.lerp(grass,ease(y/1.3)).lerp(face,ease((steep-.32)/.88)*.88);
+   color.lerp(grass,ease(y/1.3)).lerp(face,ease((steep-.55)/1.25)*(.55+.35*wash)*(1-.7*ease((y-4)/8)));
   }
   const verge=(1-ease((Math.abs(x)-3.0)/5.5))*ease((z+11)/8)*(1-ease((z-26)/7));
   color.lerp(worn,verge*.64);
@@ -75,6 +84,7 @@ export function buildShiosakiTerrain(parent,opts={}){
    color.lerp(shade,.21*ease((-seam-.55)/.45));
    color.lerp(worn,.16*ease((Math.sin(x*.31+Math.sin(z*.8))-.35)/.65));
   }
+  if(y<.05)gradeGround(color,x,z,SHIOSAKI_STREETS,worn,shade);
   // The graded road bed sits 20 mm below finished grade.
   // Soften the joint into the playable terrace without changing its surface.
   const rockVariation=ease((y-.18)/1.8)*.21*(noise(x*1.3,z*1.3)+.58*Math.sin(z*1.7+x*.73));
@@ -92,6 +102,7 @@ export function buildShiosakiTerrain(parent,opts={}){
  land.name='Raised coral terrace behind seawall';land.receiveShadow=true;g.add(land);
  const breakwater=buildShiosakiBreakwater(g,opts);
  buildHeadland(g,P,cols,rows,land.material);
+ buildLandform(g,land.material,opts.colliders);
  // The road mesh lays wear, paving joints and flush inlets into the
  // same owner cells. Pedestrian surfaces and routing stay as surveyed.
  g.add(buildShiosakiStreetSurface(SHIOSAKI_STREETS.filter(r=>r.pave)));

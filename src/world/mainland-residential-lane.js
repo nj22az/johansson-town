@@ -1,3 +1,4 @@
+import {remodelBrowser,fetchShiosakiRemodel,attachShiosakiRemodel} from './shiosaki-remodel-asset.js';
 import {gateStory} from './okinawa/gate-stories.js';
 import * as THREE from '../../vendor/three.module.js';
 import {MAINLAND_HOME_PLOTS,RESIDENTIAL_LANES,mainlandHomeTarget,replacementHome} from './mainland-addresses.js';
@@ -56,16 +57,18 @@ function limeRender(){
 /** Two short quiet rows of actual homes, the same building kit as Minato.
  * Object activation is a real existing family-house entry when enter+sites
  * are wired. Without that contract, only the household plate can be read. */
-export function buildMainlandResidentialLane({parent,colliders=[],register,registerStory,origin=[0,0,0],sites,enter,shadows=false}={}){
+export function buildMainlandResidentialLane({parent,colliders=[],register,registerStory,origin=[0,0,0],sites,enter,shadows=false,loadHomes=remodelBrowser()?()=>fetchShiosakiRemodel('fukugi-homes'):null}={}){
  const group=new THREE.Group();group.name='Mainland Fukugi Terrace';group.position.set(...origin);parent?.add(group);
- const kit=createKit({shadows}),built=[],solids=[],textures=[],[ox,oy,oz]=origin;
+ const kit=createKit({shadows}),fallbackKit=createKit({shadows}),built=[],solids=[],textures=[],[ox,oy,oz]=origin;
  const solid=(c,id)=>{const record={...c,id,x:c.x+ox,z:c.z+oz,minY:(c.minY??0)+oy};colliders.push(record);solids.push(record);};
  const canvas=typeof document!=='undefined'&&typeof document.createElement==='function';
  if(canvas){
   const tile=terraceTiles(document),coral=coralStone(),lime=limeRender();textures.push(tile,coral,lime);
-  kit.surface('tile',{map:tile,metres:2.55,side:THREE.DoubleSide});
-  kit.surface('coral',{map:coral,metres:1.6});
-  kit.surface('plaster',{map:lime,metres:1.77});
+  for(const k of [kit,fallbackKit]){
+   k.surface('tile',{map:tile,metres:2.55,side:THREE.DoubleSide});
+   k.surface('coral',{map:coral,metres:1.6});
+   k.surface('plaster',{map:lime,metres:1.77});
+  }
  }
  for(const lane of RESIDENTIAL_LANES)kit.box(lane.w,lane.h,lane.d,lane.x,lane.h/2,lane.z,0xbbaf96);
  for(const p of MAINLAND_HOME_PLOTS){
@@ -74,8 +77,8 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,regis
   // starting in the private verge and never across the through walk.
   for(const [j,h] of [.455,.305,.15].entries())kit.box(.96,h,.225,p.x,h/2,p.z+p.side*(p.d/2+.137+j*.23),0xaba891,{finish:'coral'});
   let hull=[];
-  kit.at(p.x,p.z,p.side<0?Math.PI:0,()=>{
-   hull=redTileHouse(kit,{w:p.w,d:p.d,seed:220+i,wall:p.colour});
+  fallbackKit.at(p.x,p.z,p.side<0?Math.PI:0,()=>{
+   hull=redTileHouse(fallbackKit,{w:p.w,d:p.d,seed:220+i,wall:p.colour});
   });
   // The actual solid includes the footing. The prompt stands on the outside
   // of it; no cosmetic step changes the collision surface of the lane.
@@ -158,13 +161,18 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,regis
   fukugi(kit,x,z,{h:3.05+(seed%5)*.24,seed});
   solid({x,z,w:.4,d:.4,height:2.5},'fukugi-terrace-shelter-tree');
  }
- kit.finish(group,'Fukugi Terrace · painted Okinawan homes');
+ kit.finish(group,'Fukugi Terrace · yards and shared details');
+ const fallback=new THREE.Group();fallback.name='Fukugi Terrace · offline house shells';group.add(fallback);
+ fallbackKit.finish(fallback,'Fukugi Terrace · painted Okinawan homes');
+ const model=attachShiosakiRemodel({load:loadHomes,parent:group,fallback,anchor:'Fukugi_Authored',
+  box:[-45,-18,29,46],shadows});
  function dispose(){
+  model.dispose();
   for(const c of solids){const i=colliders.indexOf(c);if(i!==-1)colliders.splice(i,1);}
   if(sites)for(const s of built){const i=sites.indexOf(s);if(i!==-1)sites.splice(i,1);}
   group.removeFromParent();
   group.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])if(m&&!m.userData?.sharedAsset)m.dispose();});
   for(const t of textures)if(!t.userData?.sharedAsset)t.dispose();
  }
- return {group,sites:built,colliders:solids,dispose};
+ return {group,sites:built,colliders:solids,ready:model.ready,dispose};
 }
