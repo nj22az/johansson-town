@@ -6,8 +6,8 @@ import {TROPIC_OUTLINE,buildTropicalIsland,shoreSigned} from './tropical-island.
 /** Kitano-jima, the ferry-only tropical island across the strait. */
 export const AIRPORT_ISLAND=Object.freeze({
  id:'kitano-jima',title:'Kitano-jima',jp:'北野島',
- // Far across the strait: from the quay it is a low green island on the horizon, palms and a
- // control tower just made out, 360 m off. The car ferry takes half an hour of game time over it.
+ // Far across the strait: from the quay it is a low green island on the horizon, a low ridge and palms
+ // just made out, 360 m off. The car ferry takes half an hour of game time over it.
  x:270,z:-290,yaw:-.22,
  /** Passenger pier's shoreward landing, in world metres. */
  dock:Object.freeze([270+Math.cos(-.22)*-51+Math.sin(-.22)*33,-290-Math.sin(-.22)*-51+Math.cos(-.22)*33]),

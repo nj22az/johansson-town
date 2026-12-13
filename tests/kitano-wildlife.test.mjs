@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
 import {WAVE_REACH} from '../src/world/ocean.js';
-import {buildTropicalIsland,tropicHeight,tropicSurface,trailDistance,tropicalPlantings} from '../src/world/tropical-island.js';
+import {TROPIC_PLACES,buildTropicalIsland,tropicHeight,tropicSurface,trailDistance,tropicalPlantings} from '../src/world/tropical-island.js';
 import {KITANO_WILDLIFE,hermitPoint,hermitShelter,paperKitePoint} from '../src/world/kitano-wildlife.js';
 
 test('Kitano hermits stay on sand above the modeled swell and clear of established trail, palms and rocks',()=>{
@@ -38,7 +38,7 @@ test('paper kites visit real flowering shrubs, stay away from the deck and rise 
    assert.ok(calm.height>.8&&alert.height>calm.height+.74);
    assert.ok(trailDistance(calm.u,calm.v)>1.25,spec.place+' keeps flight off the footpath');
    assert.ok(tropicalPlantings().pandanus.every(p=>Math.hypot(calm.u-p.u,calm.v-p.v)>1.6*p.scale+.1),spec.place+' clears pandanus fronds');
-   assert.ok(Math.hypot(calm.u-54,calm.v-68)>5,spec.place+' keeps flight clear of lookout');
+   assert.ok(Math.hypot(calm.u-TROPIC_PLACES.lookout[0],calm.v-TROPIC_PLACES.lookout[1])>5,spec.place+' keeps flight clear of lookout');
   }
  }
 });
@@ -65,9 +65,9 @@ test('Kitano streaming builds wildlife once and uses rotated island coordinates 
  const base=crab.root.getWorldPosition(new THREE.Vector3()).y;
  const shellBottom=new THREE.Box3().setFromObject(crab.shell,true).min.y;
  assert.ok(shellBottom-base>-.008&&shellBottom-base<.018,'closed shell sits on the beach, not buried in it');
- wildlife.tick(.016,720,place(91.5,66.1),false);assert.equal(wildlife.butterflies[1].root.visible,true);
- wildlife.tick(.016,720,place(91.5,66.1),true);assert.equal(wildlife.butterflies[1].root.visible,false);
- wildlife.tick(.016,1230,place(91.5,66.1),false);assert.equal(wildlife.butterflies[1].root.visible,false);
+ wildlife.tick(.016,720,place(KITANO_WILDLIFE.butterflies[1].u,KITANO_WILDLIFE.butterflies[1].v),false);assert.equal(wildlife.butterflies[1].root.visible,true);
+ wildlife.tick(.016,720,place(KITANO_WILDLIFE.butterflies[1].u,KITANO_WILDLIFE.butterflies[1].v),true);assert.equal(wildlife.butterflies[1].root.visible,false);
+ wildlife.tick(.016,1230,place(KITANO_WILDLIFE.butterflies[1].u,KITANO_WILDLIFE.butterflies[1].v),false);assert.equal(wildlife.butterflies[1].root.visible,false);
  wildlife.tick(.016,720,null);assert.equal(wildlife.root.visible,false);
  let triangles=0,draws=0;
  wildlife.root.traverse(o=>{if(o.isMesh){draws++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;

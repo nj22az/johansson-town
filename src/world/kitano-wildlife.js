@@ -5,11 +5,11 @@ import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 export const KITANO_WILDLIFE = Object.freeze({
   hermits: Object.freeze([
     Object.freeze({place:'Coral Bay', u:-18.5, v:84.6, du:.78, dv:.51, scale:1, phase:.12, shell:0}),
-    Object.freeze({place:'Turtle Cove', u:93.7, v:61.5, du:-.65, dv:-.53, scale:.84, phase:.61, shell:1}),
+    Object.freeze({place:'Turtle Cove', u:56, v:52, du:-.65, dv:-.53, scale:.84, phase:.61, shell:1}),
   ]),
   butterflies: Object.freeze([
-    Object.freeze({place:'Hinata trail', u:65.44, v:74.80, radius:1.75, phase:.4, scale:1}),
-    Object.freeze({place:'Turtle Cove', u:86.38, v:59.42, radius:1.5, phase:2.9, scale:.88}),
+    Object.freeze({place:'Hinata trail', u:43, v:65, radius:1.75, phase:.4, scale:1}),
+    Object.freeze({place:'Turtle Cove', u:43, v:55, radius:1.5, phase:2.9, scale:.88}),
   ]),
 });
 const TAU=Math.PI*2;
