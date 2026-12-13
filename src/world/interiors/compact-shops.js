@@ -78,9 +78,9 @@ export function buildCompactShop({site,room,reg:register,collider:addCollider,ac
   // Unstaffed since 22 October 2026: Nhung is the island doctor, Sakura sells the books and the stationery, and what is
   // left here (the reading copies, the paper, the last second-hand books) goes by the honesty tin (無人販売).
   anchor([-2.55,1,2.12],'Read the note on the counter','read','A note on the counter','“The books and the stationery are at Sakura Shōten now. The reading copies stay: please put each one back in its place. The paper is ¥80, the paperbacks ¥300; the tin is by the till. Surgery is 9–12 and 2–5 at the town hall. Nhung”','Nhung');
-  const newspaper=anchor([-1.85,1,2.12],'Buy newspaper · ¥80','buy','Evening newspaper',{cost:80,item:'Evening newspaper',text:'Nhung’s small town paper, a page of harbour news and corrections, printed at the back bench in the evening. You leave ¥80 in the tin by the till.'});newspaper.userData.npcInteraction=false;
+  const newspaper=anchor([-1.85,1,2.12],'Buy a bulletin copy · ¥80','buy','Minato Shimbun',{cost:80,item:'Evening newspaper',text:'A spare copy of the weekly Minato Shimbun. The current bulletin is also free to read at the Community Hall. You leave ¥80 in the tin by the till.'});newspaper.userData.npcInteraction=false;
   bench('Newspaper and book wrapping desk',-2.55,-2.84,2.45,.5,FURNITURE_HEIGHTS.table);
-  box('Evening newspaper proofs',[.48,.025,.36],[-2.0,FURNITURE_HEIGHTS.table+.0125,-2.84],0xf1ead8);
+  box('Archived newspaper proofs',[.48,.025,.36],[-2.0,FURNITURE_HEIGHTS.table+.0125,-2.84],0xf1ead8);
   anchor([-1.65,1,-2.55],'Read the editor’s proofs','read','Editor’s desk','Corrections and harbour reports for the next edition, in Nhung’s hand.','Nhung');
   bench('New arrivals display',1.62,-2.84,4.0,.5,FURNITURE_HEIGHTS.table);
   const usedBook=anchor([-1.4,1,2.12],'Buy a second-hand paperback · ¥300','buy','Second-hand paperback',{cost:300,item:'Second-hand paperback',text:'One of the last of the shop’s second-hand paperbacks, wrapped in brown paper from the roll; ¥300 in the tin by the till.'});usedBook.userData.npcInteraction=false;

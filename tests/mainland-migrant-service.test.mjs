@@ -11,10 +11,11 @@ test('all eleven assignments are measured; blocked shifts are not silently short
  assert.equal(Object.keys(MIGRANT_COMMITMENTS).length,11);
  assert.ok(MAINLAND_RESIDENCES.flatMap(h=>h.names).every(n=>migrantCommitment(n)?.home.startsWith('mainland-home-')));
  assert.equal(migrantCommitment('Kōji').latestIn,null);
- for(const n of ['Nhung','Ms Ganaha','Officer Mori','Sverker','Erik','Miss Higa','Christina']){
+ for(const n of ['Ms Ganaha','Officer Mori','Sverker','Erik','Christina']){
   assert.equal(migrantCommitment(n).earliestHome,null,n);
   assert.equal(mainlandMigrantPhase(n,h(21)),null,n);
  }
+ for(const n of ['Nhung','Miss Higa']){assert.equal(migrantCommitment(n).release,'blocked');assert.equal(mainlandMigrantPhase(n,h(21)),null,n);}
  assert.equal(migrantCommitment('Mrs Sato').canKeepDailyPublicWork,true);
  assert.equal(migrantCommitment('Ms Uezu').release,'rota');
  assert.deepEqual(ACTIVE_MIGRANTS,['Mrs Sato','Ms Uezu']);

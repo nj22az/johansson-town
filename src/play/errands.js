@@ -48,7 +48,7 @@ export const ERRAND_PLACES=Object.freeze([
  place('books','the Front-Row press','Nhung',[-6.9,1.6],"world/west-shops.js westShopDoor('frontrow')"),
  place('onsen','Umi-no-yu','Christina',ONSEN_DOOR,'world/onsen-layout.js ONSEN_DOOR'),
  // Christina's spot out front of the old liquor shop (commerce/kissa-higa.js KISSA_KEEPER.front, copied).
- place('kissa-higa','Kissa Higa','Christina',[5.43,8.7],'commerce/kissa-higa.js KISSA_KEEPER.front'),
+ place('kissa-higa','Umi-no-yu morning coffee','Christina',ONSEN_DOOR,'world/onsen-layout.js ONSEN_DOOR'),
  place('koban','the police station','Officer Mori',[POLICE_STATION.face-.65,POLICE_STATION.entrance.z],'world/police-station-layout.js POLICE_STATION entrance'),
  place('school','the island school','Miss Higa',[SCHOOL.genkan.x,SCHOOL.building.minZ-1.4],'world/school-layout.js SCHOOL.genkan'),
  // The clinic's own door on the town hall's field face (school.js; people/canonical-day.js points.clinic).

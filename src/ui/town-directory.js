@@ -1,3 +1,4 @@
+import {FOCUS_CAST} from '../people/cast.js';
 import {addThaoWardrobe} from './thao-wardrobe.js';
 /** The Town Book keeps a home's address separate from a person's current whereabouts. */
 const mounted=new WeakMap();
@@ -110,7 +111,8 @@ export function renderTownDirectory(container,{cards=[],places=[],progress={},on
   const q=fold(query.trim()),matches=text=>!q||fold(text).includes(q),homes=new Map();
   for(const card of currentCards)for(const home of [card.home,...card.secondaryHomes||[]])if(home?.target&&!homes.has(home.id))homes.set(home.id,{home,card});
   const allHomes=[...homes.values()].sort((a,b)=>compare(a.home.district||'',b.home.district||'')||compare(a.home.address,b.home.address));
-  const allPeople=[...currentCards].sort((a,b)=>compare(a.name,b.name));
+  const focus=name=>{const i=FOCUS_CAST.indexOf(name);return i<0?Infinity:i;};
+  const allPeople=[...currentCards].sort((a,b)=>focus(a.name)-focus(b.name)||compare(a.name,b.name));
   const entries={
    places:distinctPlaces.filter(p=>matches([p.title,p.line,p.sub,p.category,p.directions].join(' '))),
    homes:allHomes.filter(({home})=>matches(textOfHome(home))),

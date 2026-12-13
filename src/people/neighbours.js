@@ -254,7 +254,7 @@ export function createNeighbours({parent,register,onAction,characters,blocked=()
      const arrived=Math.hypot(g.position.x-phase.target[0],g.position.z-phase.target[1])<.35;
      // Indoors on arriving: at home, or behind a counter she keeps (Christina at J-Mart's till,
      // world/okinawa/kitahama-shop.js; the shop's room draws her there, interiors/kitahama-shop-room.js).
-     const goesIn=phase.place==='home'||phase.place==='kitahama-shop';
+     const goesIn=phase.place==='home'||phase.place==='kitahama-shop'||phase.place==='onsen-duty';
      if(arrived&&goesIn)g.userData.indoors=phase.place;else delete g.userData.indoors;
      g.userData.sleeping=arrived&&phase.place==='home'&&phase.rest==='sleep';
      g.userData.walking=!arrived&&!!p.path?.length&&!g.userData.chatHold&&!g.userData.aboardFerry;

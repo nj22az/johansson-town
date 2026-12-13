@@ -603,7 +603,7 @@ let stickHintUntil=0;
 // A control under a finger must not be hidden out from under it. Any pointer release
 // ends every press, so a control can never stay pinned on by a touch we lost track of.
 const pressedControls=new Set();
-let neighbours=null,ferryCrew=null,islandPlay=null,ferryOperations=null,play=null,skiff=null,vyCommute=null;let photoOrigin=null,photoReturning=false;
+let neighbours=null,ferryCrew=null,islandPlay=null,ferryOperations=null,play=null,skiff=null,vyCommute=null,higaCommute=null;let photoOrigin=null,photoReturning=false;
 let conversationName=null,conversationCamera=null,navigationTarget=null,beerService=null,tipsy=0,tipsyClock=null;
 let navigationPlan=null,navigationPath=[],navigationLeg=null,navigationIndex=1,navigationGeneration=0,navigationRecheck=0,navigationCorridorCheck=0,navigationStarted=0,directoryView=null,directoryResidents=[],mapMode='local';
 let activeRoomLayout=null;
@@ -1163,6 +1163,12 @@ vyCommute=createVyMainlandCommute({person:()=>neighbours?.people.find(p=>p.spec.
  groundAt:groundHeight,minatoPath:schoolWalk.path,gangwayRoute:launchGangwayPlan,
  launchPose:(from,progress)=>islandPlay?.mainland?.livePose(from)||vyOnShiosakiLaunch(from,progress),
  isPlayer:()=>playerRecipe().name==='Vy'});
+higaCommute=createVyMainlandCommute({teacher:true,person:()=>neighbours?.people.find(p=>p.spec.name==='Miss Higa'),
+ minatoHome:()=>neighbours?.people.find(p=>p.spec.name==='Miss Higa')?.spec.home,
+ groundAt:groundHeight,minatoPath:schoolWalk.path,gangwayRoute:launchGangwayPlan,
+ launchPose:(from,progress)=>islandPlay?.mainland?.livePose(from)||vyOnShiosakiLaunch(from,progress),
+ ensureMainland:()=>{islandPlay?.mainland?.ensure().catch(()=>{});},
+ isPlayer:()=>playerRecipe().name==='Miss Higa'});
 
 world.neighbours=neighbours.entities;world.homeNeighbours=neighbours.people;
 loadingProgress?.complete('residents');
@@ -1437,7 +1443,7 @@ function roomShell(s){
   activeRoomLayout.redress=()=>{decor.snapshot();furniture.reload();};
   activeRoomLayout.snapshot=()=>({decor:decor.snapshot(),furniture:furniture.placements.list()});return;}
  // Who is at the street door and who is past the step (their shoes are there): the player, unnamed, and the bathers.
- if(s.id==='onsen'){activeRoomLayout=buildOnsenInterior({...shared,people:()=>[{name:null,x:player.position.x,z:player.position.z},...world.people.filter(p=>p.g.userData.inOnsen&&p.g.visible).map(p=>({name:p.profile.name,x:p.g.position.x,z:p.g.position.z}))]});return;}
+ if(s.id==='onsen'){activeRoomLayout=buildOnsenInterior({...shared,getMinutes:()=>minutes,playerIdentity:()=>playerRecipe().name,people:()=>[{name:null,x:player.position.x,z:player.position.z},...world.people.filter(p=>p.g.userData.inOnsen&&p.g.visible).map(p=>({name:p.profile.name,x:p.g.position.x,z:p.g.position.z}))]});return;}
  if(s.id==='koban'){activeRoomLayout=buildPoliceStationInterior(shared);return;}
  // J-Mart, Kitahama (world/interiors/kitahama-shop-room.js): its own models, in the shop's own frame.
  if(s.id==='kitahama-shop'){activeRoomLayout=buildKitahamaShopRoom({...shared,onInspectStock:inspectStock,getMinutes:()=>minutes});return;}
@@ -2623,7 +2629,7 @@ function advanceTown(dt,playerPaused,fastForward=false){
     migrantService.update(dt,minutes);
     castAI?.update(dt,minutes,weather);sakuraShop.update(dt);ramenGuests.sync(minutes,dt);ramenMeals.update(dt);satoKitchen?.update(dt);if(BUDGET.neighbourChats&&!catchingUp&&!playerPaused)neighbourChats.update(dt,minutes,weather);else neighbourChats.cancel();
     if(current&&!catchingUp)world.updateLife(dt,elapsed,daylight(minutes),minutes);
-    if(!catchingUp){ferryCrew?.update(dt,minutes);vyCommute?.update(dt,minutes);neighbours?.update(dt,minutes,current?null:player.position);}
+    if(!catchingUp){ferryCrew?.update(dt,minutes);vyCommute?.update(dt,minutes);higaCommute?.update(dt,minutes);neighbours?.update(dt,minutes,current?null:player.position);}
     if(!current&&!catchingUp){const swell=hold();world.update(dt,elapsed,daylight(minutes),minutes);carry(swell);if(!activities.state.quickTravelNotified&&travelProgress(activities.state).unlocked)activities.save();world.beats?.update(dt,elapsed,minutes);}
 }
 /** Keeps the town on the device clock; a gap of more than a minute is caught up, not jumped. */
@@ -3015,7 +3021,7 @@ if(window.__JOHANSSON_AUDIT__){
  window.__JOHANSSON_AUDIT__.replay.root=window.__JOHANSSON_AUDIT__;
  window.__JOHANSSON_GRAPHICS__=createGraphicsInspector({canvas,renderer,canCapture:()=>!graphicsLifecycle?.lost&&started&&!document.hidden});
  window.advanceTime=ms=>window.__JOHANSSON_AUDIT__.step(ms);
- window.render_game_to_text=()=>JSON.stringify({coordinates:'x/z in metres; y is height; interiors use local coordinates',room:current?.id||null,...(window.johanssonDesktopUI?{desktop:window.johanssonDesktopUI.snapshot()}:{}),home:activeRoomLayout?.snapshot?.()||null,calendar:activeRoomLayout?.calendar?.()||null,discoveries:activeRoomLayout?.discoveries?.()||null,minutes,cargoBerth:world.oilJetty?.snapshot?.()||null,player:player.position.toArray(),seat:seated&&parkSeat?{surfaceY:parkSeat.surfaceY,position:parkSeat.position,stand:parkSeat.stand}:null,customers:bookshopCustomers.snapshot(),island:islandPlay?.snapshot(),vyCommute:vyCommute?.snapshot(),skiff:skiff?.active?skiff.pose:null,arrival:spawnScene?.snapshot()});
+ window.render_game_to_text=()=>JSON.stringify({coordinates:'x/z in metres; y is height; interiors use local coordinates',room:current?.id||null,...(window.johanssonDesktopUI?{desktop:window.johanssonDesktopUI.snapshot()}:{}),home:activeRoomLayout?.snapshot?.()||null,calendar:activeRoomLayout?.calendar?.()||null,discoveries:activeRoomLayout?.discoveries?.()||null,minutes,cargoBerth:world.oilJetty?.snapshot?.()||null,player:player.position.toArray(),seat:seated&&parkSeat?{surfaceY:parkSeat.surfaceY,position:parkSeat.position,stand:parkSeat.stand}:null,customers:bookshopCustomers.snapshot(),island:islandPlay?.snapshot(),vyCommute:vyCommute?.snapshot(),higaCommute:higaCommute?.snapshot(),skiff:skiff?.active?skiff.pose:null,arrival:spawnScene?.snapshot()});
 }
 // Where the player is standing and what they are standing on. Read-only, and the same
 // answer the simulation uses, so a screenshot can be tied to a place on the ground.

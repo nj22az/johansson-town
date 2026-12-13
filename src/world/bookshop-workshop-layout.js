@@ -13,6 +13,6 @@ export const BOOKSHOP_WORKSHOP=Object.freeze({
  // Since 22 October 2026 (the owner) Nhung is the island doctor and Sakura sells the books and the stationery: the shop
  // floor is unstaffed, the reading copies and the last second-hand books sold from an honesty tin, and the back bench
  // prints the town's paper in the evenings. The room is as it was drawn.
- line:'The old bookshop, where Nhung prints the town’s small paper in the evenings; the reading copies stay, the last second-hand books go by the honesty tin, and the new ones are at Sakura.',
+ line:'The old bookshop and press archive, with the current bulletin posted at the Community Hall; the reading copies stay, the last second-hand books go by the honesty tin, and the new ones are at Sakura.',
  directions:'On the west pavement, north of Minato Izakaya. The window reading chair is still there; leave the coins in the tin on the counter.',
 });

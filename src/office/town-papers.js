@@ -255,6 +255,13 @@ export const TOWN_PAPERS=[
   },
   {
     "type": "Notice",
+    "title": "Kissa Higa has moved",
+    "organisation": "Town Services",
+    "text": "Christina now serves morning coffee in the Umi-no-yu bathhouse lobby, weekdays 10:00–11:30. This shopfront is closed.",
+    "source": "notice:Kissa Higa has moved"
+  },
+  {
+    "type": "Notice",
     "title": "The fish counter is closed",
     "organisation": "Town Services",
     "text": "Kōji sells what the buyers left from 07:00, when the floor is washed, until he goes to the ice plant at nine; not on his weeks as the ferry's bosun.",

@@ -371,7 +371,7 @@ function norenCloth(){
  * (commerce/kissa-higa.js): the shutter rolls up and down, the doors slide open while it is up, the tubes light while
  * Christina is in, the lamps burn and the board is out while it is open. It returns true when the way in or the A-board obstacle changes, so nearby routes can be searched again.
  */
-export function higaFrontage({origin=HIGA_FRAME.origin,trim=0x8a3b2e,shadows=false,getOccupants=()=>[]}={}){
+export function higaFrontage({origin=HIGA_FRAME.origin,trim=0x8a3b2e,shadows=false,getOccupants=()=>[],relocated=false}={}){
  const group=new THREE.Group();group.name='Kissa Higa frontage';group.position.set(origin[0],0,origin[1]);group.rotation.y=-Math.PI/2;
  group.userData.placeId='kissa-higa';
  const F=HIGA_FRAME.floor,sheet=paintLettering(),letters=new THREE.MeshStandardMaterial({map:sheet,roughness:.8});
@@ -439,8 +439,8 @@ export function higaFrontage({origin=HIGA_FRAME.origin,trim=0x8a3b2e,shadows=fal
  const aboardSolid={id:'kissa-a-board',x:board.x,z:board.z,w:.44,d:.34,height:.7,minY:1e3};
  let passage=null,boardOut=null;const closing=createKissaClosing();
  const update=minutes=>{
-  const occupied=getOccupants().some(p=>p&&inKissaHiga(p)),down=closing.update(minutes,occupied),open=kissaOpen(minutes),pass=down<=.4;
-  const m=((minutes%1440)+1440)%1440,boardVisible=kissaDay(minutes)&&m>=KISSA.shutterUp&&m<KISSA.shutterDown;
+  const occupied=getOccupants().some(p=>p&&inKissaHiga(p)),down=relocated&&!occupied?1:relocated?0:closing.update(minutes,occupied),open=!relocated&&kissaOpen(minutes),pass=down<=.4;
+  const m=((minutes%1440)+1440)%1440,boardVisible=!relocated&&kissaDay(minutes)&&m>=KISSA.shutterUp&&m<KISSA.shutterDown;
   shutter.visible=down>0;shutter.scale.y=Math.max(down,.001);shutter.position.set(0,opening.head-tall*down/2,opening.z);
   steel.repeat.set(1,Math.max(down,.001));steel.offset.set(0,0);
   shutterSolid.minY=pass?1e3:0;doorSolid.minY=pass?1e3:0;
@@ -455,7 +455,7 @@ export function higaFrontage({origin=HIGA_FRAME.origin,trim=0x8a3b2e,shadows=fal
   const changed=passage!==null&&(passage!==pass||boardOut!==boardVisible);passage=pass;boardOut=boardVisible;return changed;
  };
  update(720);
- return {group,leaves:leaves.map(l=>l.leaf),shutter,lights:lit,noren,flames,aboard,paper,lettering,shutterSolid,doorSolid,aboardSolid,update,get closingHeld(){return closing.waiting;}};
+ return {group,leaves:leaves.map(l=>l.leaf),shutter,lights:lit,noren,flames,aboard,paper,lettering,shutterSolid,doorSolid,aboardSolid,update,relocated,get closingHeld(){return closing.waiting;}};
 }
 /** The A-board's place, in the shop-house frame: under the awning beside the door on the Kitano Road side. */
 const ABOARD=Object.freeze({x:-1.55,z:D+.8});

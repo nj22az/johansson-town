@@ -1,3 +1,4 @@
+import {bathhouseAttendantAt} from './src/people/bathhouse-duty.js';
 import {bagEntries,BAG_CATEGORIES} from './src/commerce/bag-catalogue.js';
 import {personalityOf,DIALS,dialStep,hasVoiceRefinement} from './src/avatars/personality.js';
 import {personalityReference} from './src/avatars/personality-questions.js';
@@ -1120,10 +1121,10 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
   const onsenPaid=()=>state.onsenPaidDay===townDay();
   function onsenPay(){
     const m=((getMinutes()%1440)+1440)%1440;
-    if(m<600||m>=1320){show("Sea Bath · Umi-no-yu",'Higa-san is counting the day’s coins. "The bath is closed -- ten o’clock tomorrow. The footbath opens with it."',[['Back',close]]);return;}
-    if(onsenPaid()){receipt("Sea Bath · Umi-no-yu",'You have paid for today. Higa-san waves you through without looking up.');return;}
-    show("Sea Bath · Umi-no-yu",'Higa-san looks up from her account book. Adults ¥300. Gentlemen through the indigo noren, ladies the crimson; past the bath doors it is swimwear -- the washing room and the rock bath are for everybody.',[
-      ['Pay ¥300',()=>{if(!spend(300))return;state.onsenPaidDay=townDay();save();note('Bathed at Umi-no-yu.');receipt("Sea Bath · Umi-no-yu",'Three coins in the tray. "The men’s baskets are through the indigo curtain. Wash before you get in."');}],
+    if(m<600||m>=1320){show("Sea Bath · Umi-no-yu",'The bath is closed. It opens at ten tomorrow, along with the footbath.',[['Back',close]]);return;}
+    if(onsenPaid()){receipt("Sea Bath · Umi-no-yu",'You have paid for today. Keep your ticket until you leave.');return;}
+    show("Sea Bath · Umi-no-yu",(bathhouseAttendantAt(getMinutes())?'The attendant looks up from her account book. ':'The desk is unattended. Leave the bath fee in the ticket tray. ')+'Adults ¥300. Gentlemen through the indigo noren, ladies the crimson; past the bath doors it is swimwear -- the washing room and the rock bath are for everybody.',[
+      ['Pay ¥300',()=>{if(!spend(300))return;state.onsenPaidDay=townDay();save();note('Bathed at Umi-no-yu.');receipt("Sea Bath · Umi-no-yu",'Three coins in the tray. The men’s baskets are through the indigo curtain. Wash before you get in.');}],
       ['Not today',close]]);
   }
   function onsenMilk(){

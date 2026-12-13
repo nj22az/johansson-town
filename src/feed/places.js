@@ -41,13 +41,13 @@ export const FEED_PLACES=Object.freeze([
   activity:{hold:['coffee','can'],chance:.5,sit:.8},
   shot:{room:'ramen'}},
  // The shop floor closed on 22 October 2026 (Sakura sells the books; Nhung, the doctor, prints the paper here in the evening).
- {id:'books',name:'the old Front-Row shop, where the town paper is printed',short:'Front-Row',kind:'shop',regulars:['Nhung','Officer Mori'],
+ {id:'books',name:'the old Front-Row shop, the community press archive',short:'Front-Row archive',kind:'shop',regulars:['Officer Mori'],
   things:['the window seat','the town paper','the poetry shelf','a paper bookmark slip','the printing bench','Tama the cat'],
-  doing:['reading on the window seat','proofreading the town paper','tucking slips into books','negotiating with Tama the cat'],
+  doing:['reading on the window seat','reading a past issue','tucking slips into books','negotiating with Tama the cat'],
   activity:{hold:['coffee'],chance:.35,sit:0},
   shot:{room:'frontrow'}},
  {id:'onsen',name:'Umi-no-yu bathhouse',short:'Umi-no-yu',kind:'bath',regulars:['Miss Higa','Christina','Tetsuo','Mr Fujita'],
-  things:['the bandai counter','the coin tray','the milk fridge','the noren curtain','the women’s crimson noren','the men’s indigo noren','the price board','the breaker board behind the bandai','the breaker board','the men’s mirror','the comb sterilizer','the swimwear-zone sign over the rock-bath door','a stack of rental towels','the towel rail by the bath door','the three hair dryers','the massage chair','the straw jar on the milk fridge','the uchiwa rack','the giant Hārī fan','Miss Higa’s rubber plant','Miss Higa’s account book','Miss Higa’s noren pole','the box of extension cords under the bandai','the massage chair’s coin timer','the andon on the bandai','Miss Higa’s electric pot on the bandai','the supply breaker beside the board','the women’s fluorescent tube','the porch lamp','the stone lantern by the rock bath','the harbour lights across the water','the steam over the rock bath'],
+  things:['the bandai counter','the coin tray','Christina’s enamel coffee pot','the milk fridge','the noren curtain','the women’s crimson noren','the men’s indigo noren','the price board','the breaker board behind the bandai','the breaker board','the men’s mirror','the comb sterilizer','the swimwear-zone sign over the rock-bath door','a stack of rental towels','the towel rail by the bath door','the three hair dryers','the massage chair','the straw jar on the milk fridge','the uchiwa rack','the giant Hārī fan','Miss Higa’s rubber plant','Miss Higa’s account book','Miss Higa’s noren pole','the box of extension cords under the bandai','the massage chair’s coin timer','the andon on the bandai','Miss Higa’s electric pot on the bandai','the supply breaker beside the board','the women’s fluorescent tube','the porch lamp','the stone lantern by the rock bath','the harbour lights across the water','the steam over the rock bath'],
   doing:['paying at the bandai','choosing a bottle of milk','reading the price board','waiting for the bath to cool','resetting a tripped breaker','putting the supply breaker back up in the dark','making tea at the bandai','folding rental towels','drying their hair at the mirror','combing their hair at the men’s mirror','hanging a towel on the rail','fanning themselves with an uchiwa'],
   activity:{hold:['bottle','can'],chance:.6,sit:0},
   shot:{room:'onsen'}},
@@ -90,7 +90,7 @@ export const FEED_PLACES=Object.freeze([
  // October its room is Kissa Higa, Christina's on weekday mornings (commerce/kissa-higa.js): a morning place, with
  // its regulars from their own days, and the bench out front an evening one. Street shots, waiting for
  // `render-feed-backdrops.mjs kissa-higa higa-liquor coin-laundry`.
- {id:'kissa-higa',name:'Kissa Higa, Christina’s morning coffee shop in the old liquor shop',short:'Kissa Higa',kind:'shop',regulars:kissaPeopleAt(KISSA_STORY_TIME),captured:true,
+ {id:'kissa-higa',name:'Kissa Higa archive, before the move to Umi-no-yu',short:'Kissa Higa archive',kind:'shop',regulars:kissaPeopleAt(KISSA_STORY_TIME),captured:false,
   things:['the two siphons on their spirit lamps','the morning set: thick toast and a boiled egg','the white enamel kettle','the hand grinder','the record player and her husband’s 45s','the photograph of the island bus','the family kusu with its not-for-sale card','the stools along the ledge','the bentwood chairs at the table','the A-board on the pavement','the week’s town paper on the rack'],
   doing:['ordering the morning set','waiting for the siphon to draw','reading the town paper at the ledge','asking for the record with the writing on the sleeve','being told the jar is not for sale','pretending not to notice which stool Christina keeps for Yui'],
   activity:{hold:['coffee'],chance:.7,sit:.6},

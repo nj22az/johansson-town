@@ -112,7 +112,7 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
  // the doors, the tubes, the lamps and the board), its three Meshy models streamed in near it (kissa-higa-props.js), and
  // what follows the clock at the coin laundry: the machines turning, the baskets, the misted glass and the day's notices
  // (coin-laundry-dressing.js).
- const higa=higaFrontage({shadows,getOccupants:()=>[getPlayerPosition(),...(world.people||[]).map(p=>p.g),...(world.neighbours||[])]
+ const higa=higaFrontage({shadows,relocated:true,getOccupants:()=>[getPlayerPosition(),...(world.people||[]).map(p=>p.g),...(world.neighbours||[])]
   .filter(g=>g&&(!g.isObject3D||g.visible&&!g.userData.indoors&&!g.userData.inHome&&!g.userData.aboardFerry))
   .map(g=>g.position||g)}),coinLaundry=laundryFrontage({shadows});group.add(higa.group,coinLaundry.group);
  buildKissaProps({world,frontage:higa,shadows});
@@ -371,6 +371,7 @@ function shopFront(kit,solid,plot,frame,{anchor,inspect,onAction,getMinutes=()=>
 const private_=a=>{if(a)a.userData.npcInteraction=false;return a;};
 /** What the front of Kissa Higa says at this minute: who is in through the open doors, or the paper on the shutter. */
 function kissaFront(minutes,onAction,{front=null,people=[]}={}){
+ if(front?.relocated)return onAction?.('read','Kissa Higa has moved','Christina now serves morning coffee in the Umi-no-yu bathhouse lobby, weekdays 10:00–11:30. This shopfront is closed.');
  const down=front?(front.shutter.visible?front.shutter.scale.y:0):kissaShutterDown(minutes);
  if(!kissaOpen(minutes)){
   if(down===1)return onAction?.('read','Kissa Higa · the paper on the shutter',KISSA_NOTICE.en);
@@ -398,8 +399,8 @@ function higaPrompts({anchor,onAction,getMinutes,getHiga,kissaPrompts}){
  const passable=()=>{const h=getHiga();return h?h.shutterSolid.minY>100:kissaPassable(getMinutes());};
  const inside=(x,z,y,label,fn)=>{const [wx,wz]=higaPoint(x,z),a=private_(anchor(wx,y,wz,label,()=>passable()?fn():closed()));
   if(a){a.visible=passable();kissaPrompts.push(a);}return a;};
- const closed=()=>onAction?.('read','Kissa Higa is closed','Christina serves from 7:00 to 9:30, Monday to Friday. '+KISSA_NOTICE.en);
- KISSA_MENU.forEach((item,i)=>inside(-.1+i*.3,.3,1.1,item.label,()=>kissaOpen(getMinutes())?onAction?.('buy','Kissa Higa · '+item.name,{cost:item.cost,item:item.item,text:item.text}):closed()));
+ const closed=()=>onAction?.('read','Kissa Higa has moved','Christina serves coffee at Umi-no-yu, weekdays 10:00–11:30.');
+ KISSA_MENU.forEach((item,i)=>inside(-.1+i*.3,.3,1.1,item.label,()=>!getHiga()?.relocated&&kissaOpen(getMinutes())?onAction?.('buy','Kissa Higa · '+item.name,{cost:item.cost,item:item.item,text:item.text}):closed()));
  // The table's near chair is the player's (Ms Uezu takes the far one on her weeks off: KISSA_SEATS chair-1).
  const C=KISSA_SEATS['chair-0'],chair=inside(.8,1.5,1,'Sit at the table in Kissa Higa',()=>onAction?.('seat','Kissa Higa · the table','A bentwood chair at the round table by the wall, under the photograph of the island bus. The cane seat creaks the way they all do.'));
  if(chair)chair.userData.seat={id:'kissa-chair-0',position:[C.at[0],0,C.at[1]],stand:[C.stand[0],0,C.stand[1]],surfaceY:C.height+.08,eyeY:1.1,yaw:C.yaw,pitch:-.03,front:C.front};

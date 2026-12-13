@@ -42,7 +42,7 @@ test('the rock bath lights its lantern and steams more after dark',()=>{
 
 test('Higa-san at the bandai is a Shimanchu like everyone else, up where she can see over the counter',async()=>{
  const {installDOM}=await import('./fixtures.mjs');installDOM();
- const {room,layout}=build();layout.tick(1/30,720);
+ const {room,layout}=build();layout.tick(1/30,4*1440+630);
  const attendant=room.getObjectByName('Umi-no-yu attendant');
  assert.ok(attendant.getObjectByName('Shimanchu body'),'built from her recipe, not a placeholder figure');
  const head=new THREE.Vector3();attendant.getObjectByName('head')?.getWorldPosition(head);

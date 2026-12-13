@@ -6,7 +6,7 @@ import {createJuice} from './juice.js';
 import {satoRamenOpen} from '../world/sato-ramen-layout.js';
 import {izakayaOpen} from '../people/social.js';
 import {fishCounterOpen} from '../world/fish-market.js';
-import {kissaOpen} from '../commerce/kissa-higa.js';
+import {bathhouseCoffeeOpen} from '../people/bathhouse-duty.js';
 import {ganahaAtWindow} from '../people/ganaha.js';
 import {sakuraOpenAt} from '../commerce/sakura-rota.js';
 import {clinicOpenAt} from '../people/clinic-hours.js';
@@ -27,7 +27,7 @@ export function restorePlay(raw){
 
 /** Whether an errand's giver is at their place at this town minute. Places without hours here count as open. */
 const HOURS={
- 'sato-ramen':satoRamenOpen,izakaya:izakayaOpen,'fish-auction':fishCounterOpen,'kissa-higa':kissaOpen,port:ganahaAtWindow,
+ 'sato-ramen':satoRamenOpen,izakaya:izakayaOpen,'fish-auction':fishCounterOpen,'kissa-higa':bathhouseCoffeeOpen,port:ganahaAtWindow,
  sakura:sakuraOpenAt,clinic:clinicOpenAt,onsen:onsenOpen,
 };
 export function giverOpen(placeId,minutes){
