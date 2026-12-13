@@ -1,3 +1,4 @@
+import {replacementHome,relocatedDoor} from './mainland-addresses.js';
 import {householdAtHome,activeHomeForResident,homeNameplate,HEIGHTS_HOUSES} from '../people/island-households.js';
 
 /**
@@ -23,7 +24,7 @@ export const KITAHAMA=Object.freeze({
   // for the dressing pass the owner deferred (addendum 2). `family` and `romaji` are what the nameplate on the gate
   // says (the house's own sign); who lives there is the cast (people/cast.js).
   {id:'kitahama-8',kind:'concrete',family:'Uezu',romaji:'Uezu',minX:-6,maxX:2,minZ:48,maxZ:57,gate:'north'},
- ].map(p=>{const plate=homeNameplate(p.id);return Object.freeze({...p,wall:'block',family:plate.address,romaji:plate.owners});})),
+ ].filter(p=>!replacementHome(p.id)).map(p=>{const plate=homeNameplate(p.id);return Object.freeze({...p,wall:'block',family:plate.address,romaji:plate.owners});})),
  field:Object.freeze({minX:37,maxX:47,minZ:84,maxZ:88.2}),
  /** The quarter's lanes, each 3 m: the spine west from the cross lane, and two dead ends. */
  spine:Object.freeze({minX:-35,maxX:45,minZ:72,maxZ:75}),
@@ -83,6 +84,8 @@ export const ISLAND_RESIDENT_NAMES=Object.freeze(Object.values(KITAHAMA_RESIDENT
 /** The home record a walking resident's profile reads (residents.js). */
 export function kitahamaHomeFor(name){
  const h=activeHomeForResident(name),p=KITAHAMA.plots.find(q=>q.id===h?.home);
+ const next=relocatedDoor(h?.home);
+ if(next)return {door:[next.door[0],next.door[2]],address:next.address,plot:next.id};
  if(!p)return null;
  return {door:[...plotGate(p).door],address:h.address,plot:p.id};
 }
@@ -109,5 +112,5 @@ export const KITAHAMA_HEIGHTS=Object.freeze({
 export const KITAHAMA_FLATS=KITAHAMA_HEIGHTS.houses;
 
 // The bell and its sound share a point on Ms Uezu’s north wall.
-const bosunHome=KITAHAMA.plots.find(p=>p.id==='kitahama-8');
-export const GATE_CHIME=Object.freeze({x:(bosunHome.minX+bosunHome.maxX)/2-2.65,z:bosunHome.maxZ+.34});
+const bosunHome=relocatedDoor('kitahama-8').door;
+export const GATE_CHIME=Object.freeze({x:bosunHome[0]-(replacementHome('kitahama-8').w-.296)/4,z:bosunHome[2]+.59});

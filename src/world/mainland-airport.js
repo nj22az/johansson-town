@@ -35,24 +35,27 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  };
  const box=(n,x,y,z,w,h,d,m,cast=false)=>mesh(n,new THREE.BoxGeometry(w,h,d),m,x,y,z,cast);
  const fixed=(n,x,y,z,w,h,d,m)=>{box(n,x,y,z,w,h,d,m,true);colliders.push({id:n,x,z,w,d,height:h,minY:y-h/2});};
- const path=(n,x,z,w,d,m,y=.008)=>box(n,x,y,z,w,.03,d,m);
+ const path=(n,x,z,w,d,m,y=.008)=>box(n,x,y-.03,z,w,.09,d,m);
 
  // The neck meets the existing headland at x=47; no floating airfield or hard
  // invisible edge in the public route. Aircraft surfaces live past visible fences.
  const shape=new THREE.Shape();COAST.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
  const land=new THREE.ShapeGeometry(shape);land.rotateX(-Math.PI/2);
- mesh('Mainland airfield peninsula',land,'grass',0,-.013,0);
+ mesh('Mainland airfield peninsula',land,'grass',0,-.042,0);
  const p=[],i=[];
- COAST.forEach(([x,z],n)=>{p.push(x,-.014,z,x,-.89,z);const j=n*2,k=(j+2)%(COAST.length*2);i.push(j,k,k+1,j,k+1,j+1);});
+ COAST.forEach(([x,z],n)=>{p.push(x,-.042,z,x,-.89,z);const j=n*2,k=(j+2)%(COAST.length*2);i.push(j,k,k+1,j,k+1,j+1);});
  const shore=new THREE.BufferGeometry();shore.setAttribute('position',new THREE.Float32BufferAttribute(p,3));shore.setIndex(i);shore.computeVertexNormals();
  mesh('Shiosaki airfield seawall and rock edge',shore,'concrete',0,0,0);
- path('Eastern access road from Shiosaki',60,A.accessZ,37.5,5.6,'asphalt',.018);
- for(const z of [13.52,19.48])path('Access road kerb',59.9,z,36,.17,'concrete',.042);
+ // Butt the approach and kerbs against the forecourt at x=72.
+ path('Eastern access road from Shiosaki',56.625,A.accessZ,30.75,5.6,'asphalt',.018);
+ for(const z of [13.52,19.48])path('Access road kerb',56.95,z,30.1,.17,'concrete',.042);
  path('Terminal public forecourt',99,21.2,54,17.4,'concrete',.016);
  path('Service apron behind fence',104,37.4,55,14.4,'asphalt',.012);
  const R=A.runway;
  path('Airside runway', (R.from+R.to)/2,R.z,R.to-R.from,R.width,'asphalt',.015);
- path('Apron taxiway throat',134,40.5,19,8.7,'asphalt',.017);
+ // Only pave the gap between the apron edge and runway threshold.
+ const apronEast=104+55/2;
+ path('Apron taxiway throat',(apronEast+R.from)/2,40.35,R.from-apronEast,8.5,'asphalt',.015);
  const guides=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.012,1),materials.mark,36);
  guides.name='Runway threshold and centreline markings';const mark=new THREE.Object3D();
  for(let j=0;j<36;j++){
@@ -96,14 +99,16 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  for(let i=0;i<12;i++)box('Counter front replaceable boards',x+(i-5.5)*.371,.535,z+2.409,.35,.68,.038,'wood');
  box('Counter base strip',x,.128,z+2.408,4.72,.10,.060,'dark');
  box('Passenger bag scale platform',x+1.57,1.10,z+2.67,.80,.069,.51,'dark');
- box('Scale metal edge',x+1.57,1.133,z+2.43,.80,.029,.035,'enamel');
- const joints=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.003,1),materials.dark,29);
+ box('Scale metal edge',x+1.57,1.133,z+2.404,.77,.029,.035,'enamel');
+ // Inset the grid inside the forecourt; cross cuts stop at the through cuts.
+ const joints=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.003,1),materials.dark,17+10*18);
  joints.name='Saw-cut concrete expansion joints';
- for(let i=0;i<29;i++){
-  const along=i<19;
-  mark.position.set(along?72+i*3:99,.033,along?21.2:13.21+(i-19)*1.8);
-  mark.scale.set(along?.016:53.7,1,along?17.25:.013);mark.updateMatrix();joints.setMatrixAt(i,mark.matrix);
+ let cut=0;
+ function joint(x,z,w,d){
+  mark.position.set(x,.033,z);mark.scale.set(w,1,d);mark.updateMatrix();joints.setMatrixAt(cut++,mark.matrix);
  }
+ for(let i=1;i<18;i++)joint(72+i*3,21.2,.016,17.25);
+ for(let i=0;i<18;i++)for(let j=0;j<10;j++)joint(73.5+i*3,13.21+j*1.8,2.984,.013);
  joints.computeBoundingSphere();g.add(joints);
  for(const q of [-8.7,8.7]){
   fixed('Terminal waiting bench',x+q,.238,z+3.72,2.35,.46,.53,'wood');
@@ -114,7 +119,7 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  const walk=path('Tactile boarding information approach',x,21.77,.38,5.24,'yellow',.040);
  walk.name='Public guide path terminates at check-in';
  function sign(name,jp,en,[xx,yy,zz],w,h){
-  box(name+' panel back',xx,yy,zz,w+.08,h+.07,.085,'enamel');
+  const panel=box(name+' panel back',xx,yy,zz,w+.08,h+.07,.085,'enamel');
   if(!doc?.createElement)return;
   const cv=doc.createElement('canvas'),s=signRaster(w,h),c=cv.getContext('2d');if(!c)return;
   cv.width=s.width;cv.height=s.height;
@@ -122,8 +127,10 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
   signLine(c,jp,cv.width/2,cv.height*.34,cv.width-20,cv.height*.36,'sans-serif','#fff0d6');
   signLine(c,en,cv.width/2,cv.height*.71,cv.width-20,cv.height*.24,'sans-serif','#efe8d4');
   const map=new THREE.CanvasTexture(cv);map.colorSpace=THREE.SRGBColorSpace;
-  const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map}));
-  panel.name=name;panel.position.set(xx,yy,zz-.047);panel.rotation.y=Math.PI;g.add(panel);
+  // The text is the -Z face itself. Keep the opaque back and four edges in one draw.
+  const geometry=panel.geometry;
+  geometry.clearGroups();geometry.addGroup(0,30,0);geometry.addGroup(30,6,1);
+  panel.name=name;panel.material=[materials.enamel,new THREE.MeshBasicMaterial({map})];
  }
  sign('Shiosaki Airport fascia','潮崎空港','SHIOSAKI AIRPORT',[x,2.77,z-2.27],6.35,.61);
  sign('Check-in lettering','搭乗受付','CHECK-IN · NAHA',[x,1.30,z+2.33],1.8,.33);
@@ -138,9 +145,9 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  counter.userData.reach=1.7;counter.userData.explicitReach=true;g.add(counter);
  register(counter,'Check in for the Naha flight',{id:'shiosaki-airport-check-in',title:'Shiosaki Airport',text:'Passenger service to Naha.'});
  // Fences mark the passenger edge in both visuals and walking rules.
- for(const [x,z,w,d] of [[98,12.02,56,.19],[125.98,20.78,.19,17.4],[70.02,12.65,.18,1.3],[70.02,24.68,.18,9.86]]){
+ for(const [x,z,w,d] of [[98,12.02,56,.19],[125.98,20.7975,.19,17.365],[70.02,12.7075,.18,1.185],[70.02,24.68,.18,9.86]]){
   fixed('Public forecourt masonry windbreak',x,.36,z,w,.72,d,'concrete');
-  box('Windbreak rounded coping',x,.748,z,w+.06,.05,d+.06,'plaster');
+  box('Windbreak rounded coping',x,.748,z,w+.06,.05,w>d?d+.06:d-.06,'plaster');
  }
  const rails=new THREE.InstancedMesh(new THREE.BoxGeometry(.043,1.43,.045),materials.enamel,114);rails.name='Vertical bars of the airside fence';
  for(let j=0;j<114;j++){

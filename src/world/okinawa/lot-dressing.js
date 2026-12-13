@@ -320,7 +320,8 @@ function cane({kit,read},lot,put){
 /** The retained plots' planting over their walls (lots.js PLOT_PLANTING). */
 function plotPlanting({kit}){
  for(const pl of PLOT_PLANTING){
-  const p=KITAHAMA.plots.find(q=>q.id===pl.plot),z=pl.wall==='north'?p.maxZ:p.minZ,top=1.35,g=rng(801);
+  const p=KITAHAMA.plots.find(q=>q.id===pl.plot);if(!p)continue;
+  const z=pl.wall==='north'?p.maxZ:p.minZ,top=1.35,g=rng(801);
   for(const x of pl.at){
    kit.sphere(.3,x,top+.12,z,0x3f6b3a,{sx:1.5,sy:.55,sz:.5,detail:0});
    for(let k=0;k<6;k++)kit.sphere(.05+g.next()*.03,x+(g.next()-.5)*.8,top+.08+g.next()*.2,z+(g.next()-.5)*.14,k%3?C.bougainvillea:0xe0559a,{detail:0});

@@ -123,7 +123,7 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
   box(zone,key,x,y,z,w+.085,h+.085,.05,0,yaw);
   const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({
    color:tx?0xffffff:0xe9d8b0,map:tx,roughness:1,side:THREE.FrontSide,
-  }));p.name=en;p.position.set(x+Math.sin(yaw)*.029,y,z+Math.cos(yaw)*.029);p.rotation.y=yaw;
+  }));p.name=en;p.position.set(x+Math.sin(yaw)*.043,y,z+Math.cos(yaw)*.043);p.rotation.y=yaw;
   group.add(p);retained.push(p);
   if(descriptor){p.userData.reach=2.15;p.userData.explicitReach=true;register(p,descriptor.title,descriptor);}
   return p;
@@ -137,9 +137,9 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
   group.add(o);return o;
  };
  // A thin render-only surfacing, with its own pedestrian edge drains; no road-step collider.
- box(street,'asphalt',0,-.013,16,5.08,.031,22);
+ box(street,'asphalt',0,-.013,15.5,5.18,.031,21);
  for(const x of [-2.7,2.7]){
-  box(street,'paving',x,-.011,16,.22,.025,22);
+  box(street,'paving',x,-.011,15.5,.22,.025,21);
   for(const z of [6.8,11.3,15.8,20.3,24.8]){
    box(street,'iron',x,.006,z,.21,.012,.37);
    for(let i=0;i<3;i++)box(street,'steel',x,.015,z-.12+i*.12,.16,.01,.024);
@@ -170,12 +170,12 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
    box(zone,wall,x-inset/2,1.37,z,w-inset,2.7,d);
    box(zone,'saltwood',right-inset+.009,(lip+lintel)/2,z,.028,lintel-lip,openingW);
    box(zone,wall,right-inset/2,lip/2,z,inset,lip,openingW);
-   box(zone,'darkwood',right-inset/2,lintel+.05,z,inset,.14,openingW+.17);
+   box(zone,'darkwood',right-inset/2+.011,lintel+.05,z,inset,.14,openingW+.17);
    box(zone,wall,right-inset/2,(lintel+.12+2.72)/2,z,inset,2.72-lintel-.12,openingW);
    for(const side of [-1,1]){
     const pier=(d-openingW)/2;
     box(zone,wall,right-inset/2,1.37,openingZ+side*(openingW+pier)/2,inset,2.7,pier);
-    box(zone,'darkwood',right-inset/2,(lip+lintel)/2,z+side*openingW/2,inset,lintel-lip,.092);
+    box(zone,'darkwood',right-inset/2+.011,(lip+lintel)/2,z+side*openingW/2,inset,lintel-lip,.092);
    }
    box(zone,'steel',right-inset/2+.065,lip,z,inset+.16,.047,openingW+.12);
   }
@@ -220,15 +220,15 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
   box(west,'teal',-5.11,2.23,z,.13,.23,4.56);
   physical('Fish counter cabinet',west,'saltwood',-5.96,.52,z,.89,1.0,2.68);
   box(west,'steel',-5.94,1.04,z,.99,.10,2.82);
-  box(display,'ice',-5.88,1.10,z+.17,.52,.025,1.62);
+  box(display,'ice',-5.88,1.124,z+.17,.52,.039,1.62);
   for(let i=0;i<7;i++){
    const iz=z-.48+i*.217,xx=-5.91+(grain(i+345)-.5)*.11;
    const body=new THREE.SphereGeometry(1,7,5).scale(.075,.035,.15);
-   add(display,i%3?'fish':'fishPale',body,xx,1.145,iz,0,.4);
-   add(display,'fish',new THREE.ConeGeometry(.055,.105,4).scale(.75,1,.48),xx-.045,1.137,iz-.14,Math.PI/2,0,.25);
-   add(display,'eye',new THREE.SphereGeometry(.010,5,4),xx+.035,1.168,iz+.08);
+   add(display,i%3?'fish':'fishPale',body,xx,1.176,iz,0,.4);
+   add(display,'fish',new THREE.ConeGeometry(.055,.105,4).scale(.75,1,.48),xx-.045,1.168,iz-.14,Math.PI/2,0,.25);
+   add(display,'eye',new THREE.SphereGeometry(.010,5,4),xx+.035,1.199,iz+.08);
   }
-  box(fittings,'teal',-5.91,1.17,z-.95,.27,.15,.29);
+  box(fittings,'teal',-5.91,1.16,z-.95,.27,.185,.29);
   cyl(fittings,'steel',-5.91,1.266,z-.95,.18,.033);
   // Fixed runners and head box belong to the service hatch in the wall, not
   // the public path. No new collision: the same private bay stays inaccessible.
@@ -247,7 +247,7 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
   // weighing pan keeps the salt air and wash spray out until the next landing.
   counterCover=prop(new THREE.BoxGeometry(.60,.062,1.67),'cream','Morning Fish · rolled-out counter cover',[-5.88,1.136,z+.17]);
   scaleCover=prop(new THREE.CylinderGeometry(.13,.21,.23,12),'saltwood','Morning Fish · canvas scale cover',[-5.91,1.242,z-.95]);
-  for(let i=0;i<2;i++)box(fittings,'crate',-7.45,.19+i*.34,z-1.6,.56,.31,.79);
+  for(let i=0;i<2;i++)box(fittings,'crate',-7.45,.195+i*.34,z-1.6,.42,.31,.79);
   solid('Stacked fish crates',-7.45,z-1.6,.56,.79,.69);
   cyl(fittings,'steel',-6.04,.22,z+1.79,.21,.42,0,0,0,.16);
   solid('Wash bucket',-6.04,z+1.79,.42,.42,.44);

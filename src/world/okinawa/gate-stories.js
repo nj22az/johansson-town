@@ -17,9 +17,9 @@ function exerciseBook(c,w,h){
  }
 }
 
-export function gateStory(kit,id,hd,anchor,onAction){
+export function gateStory(kit,id,hd,anchor,onAction,x=-2.65){
  if(!id.startsWith('kitahama-'))return;
- const x=-2.65,z=hd+.34,at=kit.point(x,1,z+.3);
+ const z=hd+.34,at=kit.point(x,1,z+.3);
  const inspect=(label,text)=>anchor(at.x,at.y,at.z,label,()=>onAction?.('read',label,text));
  if(id==='kitahama-1'){
   kit.sign(paint(256,240,exerciseBook),.58,.54,x,.94,z,{edge:0xad7442,name:'Vy’s exercise book'});

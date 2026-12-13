@@ -1,3 +1,4 @@
+import {REHOUSED} from '../world/mainland-addresses.js';
 import {householdAtHome,householdTitle} from './island-households.js';
 
 // The walking residents' playable rooms. Historical street-entry keys survive only for archived layouts.
@@ -16,6 +17,8 @@ export const HOUSEHOLDS=Object.freeze(ROOMS.map(room=>{
 }));
 /** Existing saves and old room links resolve to the same surviving entrance. */
 export const HOME_ALIASES=Object.freeze({
+ ...Object.fromEntries(REHOUSED.flatMap(h=>[[h.old,h.id],['home-'+h.old,h.id]])),
+ 'resident-home-mrs-sato':'mainland-home-sato',
  'home-market':'home-kitahama-flat-2','home-ferry':'home-kitahama-flat-3',
  // Removed homes land at the retained public place their records go to (roster.js RETIRED_HOMES): the housing project's
  // nine (18 October 2026) and phase 4's (the three Kitahama houses, the two Nishi houses, 1 Front-Row Yard, the Chinen

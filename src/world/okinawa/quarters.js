@@ -677,7 +677,7 @@ function buildWires(kit,solid){
 function buildKitahama(kit,solid,ctx){
  const K=KITAHAMA,lane=GROUND_LAYER.lane;
  // The shared lane union is drawn by lane-surfaces.js, together with the public plot circuits.
- K.plots.forEach((p,i)=>walledHouse(kit,solid,p,{...ctx,seed:30+i,windbreak:p.gate==='north'?'south':p.gate==='south'?'north':p.gate==='west'?'east':'west'}));
+ K.plots.forEach((p,i)=>walledHouse(kit,solid,p,{...ctx,seed:29+Number(p.id.split('-')[1]),windbreak:p.gate==='north'?'south':p.gate==='south'?'north':p.gate==='west'?'east':'west'}));
  // The pole line: up the approach lane from the beach, then along the cross lane, with
  // a drop to every house. Poles stand on the lane's own verge, a quarter-metre in from its
  // edge: set outside the edge, they stood inside the garden walls.

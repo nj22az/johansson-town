@@ -22,7 +22,7 @@ export function mainlandSurface(x,z,r=0){
  if(air)return air;
  if(Math.abs(u)>52||v< -26||v>60)return null;
  if(!onMainlandGround(u,v)||r>0&&[[r,0],[-r,0],[0,r],[0,-r],[r*.71,r*.71],[-r*.71,r*.71],[r*.71,-r*.71],[-r*.71,-r*.71]].some(([dx,dz])=>!onMainlandGround(u+dx,v+dz)))return null;
- return {id:'shiosaki-shore',surface:Math.abs(u)<3.05&&v>-12?'stone':v<5?'stone':'grass',y:0};
+ return {id:'shiosaki-shore',surface:shiosakiStreetAt(u,v)?.surface??(v<5?'stone':'grass'),y:0};
 }
 export function mainlandSailing(location,minute){
  const schedule=MAINLAND.departures[location];if(!schedule)return null;
@@ -65,14 +65,54 @@ export const SHIOSAKI_OUTLINE=Object.freeze(Array.from({length:25},(_,i)=>-55+i*
  i===a.length-1?[mainlandWorld(x,shoreZ(x)),mainlandWorld(x,64)]:[mainlandWorld(x,shoreZ(x))])
  .concat(Array.from({length:15},(_,i)=>{const x=55-(i+1)*110/15;return mainlandWorld(x,64+4*Math.sin((x+55)*.028));})));
 export const SHIOSAKI_AIRFIELD_OUTLINE=Object.freeze(SHIOSAKI_AIRPORT_COAST.map(([x,z])=>mainlandWorld(x,z)));
-export const SHIOSAKI_STREETS=Object.freeze([
- {width:4.7,points:[mainlandWorld(21.3,16.75),mainlandWorld(43,A.accessZ),mainlandWorld(96,A.accessZ),mainlandWorld(96,A.counter[2])]},
- {width:6.4,surface:'wood',points:[mainlandWorld(0,-25),mainlandWorld(0,-12)]},
- {width:4.7,points:[mainlandWorld(0,-12),mainlandWorld(0,27)]},
- {width:2.45,points:[mainlandWorld(0,16.75),mainlandWorld(21.03,16.75),mainlandWorld(21.03,21),mainlandWorld(22.6,21)]},
- {width:2.45,points:[mainlandWorld(0,25.6),mainlandWorld(-20.7,25.6),mainlandWorld(-20.7,30.5)]},
+// Axis-aligned street centrelines in local metres. The map follows the full
+// pedestrian connection. Paving limits trim to the existing market drains,
+// school apron, residential paths, station tiles and airport carriageway.
+export const RESIDENTIAL_LANES=Object.freeze([
+ Object.freeze({x:-31.5,z:29.2,w:27,d:2.1,h:.025}),
+ Object.freeze({x:-31.5,z:46.5,w:27,d:2.1,h:.025}),
+ Object.freeze({x:-44.0,z:37.85,w:1.75,d:15.2,h:.025}),
 ]);
-
+function street(name,width,a,b,trim,surface='stone'){
+ const vertical=a[0]===b[0],axis=vertical?a[0]:a[1],half=width/2;
+ const [lo,hi]=trim||[vertical?a[1]:a[0],vertical?b[1]:b[0]];
+ const bounds=(start,end)=>vertical?[axis-half,axis+half,start,end]:[start,end,axis-half,axis+half];
+ return Object.freeze({name,width,surface,points:Object.freeze([a,b].map(([x,z])=>Object.freeze(mainlandWorld(x,z)))),
+  pave:!!trim,bounds:Object.freeze(bounds(lo,hi)),route:Object.freeze(bounds(vertical?a[1]:a[0],vertical?b[1]:b[0]))});
+}
+const [lower,upper,west]=RESIDENTIAL_LANES;
+export const SHIOSAKI_STREETS=Object.freeze([
+ street('Passenger pier',6.4,[0,-24],[0,-12],null,'wood'),
+ street('Harbour Lane',4.7,[0,-12],[0,27],[-.3,5]),
+ // Two blocks around the fish counter and the net loft.
+ street('Quay Road west',2.4,[-21,6.35],[0,6.35],[-22.2,-2.81],'asphalt'),
+ street('Quay Road east',2.4,[0,6.35],[19,6.35],[2.81,20.2],'asphalt'),
+ street('Market Street',2.4,[-21,6.35],[-21,lower.z],[6.35,28.15],'asphalt'),
+ street('Fishmongers’ alley',1.45,[-21,15.25],[-6,15.25],[-21,-6]),
+ street('Fishmongers’ turn',1.3,[-6,14.8],[-6,15.25],[14.15,15.975]),
+ street('Fish counter passage',1.3,[-6,14.8],[0,14.8],[-6,-2.81]),
+ street('Net Street',2.4,[19,6.35],[19,16.75],[6.35,16.75],'asphalt'),
+ street('School Lane',1.38,[0,16.75],[21.18,16.75],[2.81,21.18]),
+ street('School gate footway',1.45,[21.18,A.accessZ],[21.18,26.2],[16.06,26.925]),
+ street('School threshold',1.84,[21.18,21],[22.6,21],[21.18,22.265]),
+ // The east wing of the station already carries the first 16 m in stone.
+ street('Station Row east',1.45,[0,26.2],[21.18,26.2],[16,21.18]),
+ street('Station Row west',1.2,[-21,25.4],[0,25.4],[-21,-2.81]),
+ street('Terrace return',1.44,[-19.1,lower.z],[-19.1,upper.z],[30.25,45.45]),
+ street('Fukugi seaward lane',lower.d,[west.x,lower.z],[-19.1,lower.z]),
+ street('Fukugi inland lane',upper.d,[west.x,upper.z],[-19.1,upper.z]),
+ street('Fukugi west lane',west.w,[west.x,lower.z],[west.x,upper.z]),
+ street('Airport Road',2.5,[21.18,A.accessZ],[96,A.accessZ],[20.75,41.25],'asphalt'),
+ street('Terminal walk',2.2,[96,A.accessZ],[96,A.counter[2]]),
+ street('Power station service entry',3,[39,12.95],[39,A.accessZ],[12.6,A.accessZ],'asphalt'),
+]);
+export function shiosakiStreetAt(x,z){
+ // Harbour Lane and the airport have bespoke surfaces beyond the pavement cuts.
+ for(const road of SHIOSAKI_STREETS){
+  const b=road.route,p=road.bounds;
+  if((x>=b[0]-.001&&x<=b[1]+.001&&z>=b[2]-.001&&z<=b[3]+.001)||(x>=p[0]&&x<=p[1]&&z>=p[2]&&z<=p[3]))return road;
+ }
+}
 // Both berths are on the west side of the moored hull. Returning reverses
 // the heading, so the same aft opening uses a different set of pier posts.
 export function launchAisle(centre,dx){

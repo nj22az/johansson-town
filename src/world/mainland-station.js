@@ -152,7 +152,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const ctx=c.getContext('2d');if(!ctx)return null;
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;textures.push(t);
   const surface=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));surface.name=top;
-  surface.rotation.y=back?0:Math.PI;surface.position.set(x,y,z+front*.040);group.add(surface);
+  surface.rotation.y=back?0:Math.PI;surface.position.set(x,y,z+front*.055);group.add(surface);
   const draw=(a,b)=>{
    const split=top==='次の列車';
    ctx.fillStyle=split?'#242b32':'#19404b';ctx.fillRect(0,0,W,H);
@@ -190,11 +190,11 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    const mesh=new THREE.Mesh(geo,mk(palette[tone]));mesh.position.set(cx,0,start);mesh.name=name;mesh.castShadow=shadows&&tone==='roof';group.add(mesh);
   };
   make(profile(),d,'roof',z-d/2,'Standing-seam aluminium shell');
-  for(const e of [-1,1])make(profile(.036),.105,'rib',z+e*(d/2+.015)-.052,'Curved folded-metal fascia');
+  for(const e of [-1,1])make(profile(.036),.095,'rib',z+e*(d/2+.0475)-.0475,'Curved folded-metal fascia');
   for(let x=-half+.24;x<half-.21;x+=.59){
    box('roofSeam',[cx+x,arch(x)+.016,z],[.026,.026,d-.13],[0,0,Math.atan(-2*rise*x/half**2)]);
   }
-  for(const x of [-half,half])box('rib',[cx+x,y-.104,z],[.23,.20,d+.12]);
+  for(const x of [-half,half])box('rib',[cx+x,y-.104,z],[.14,.20,d+.12]);
  }
  function col(x,z,h=3.45){
   box('plinth',[x,.16,z],[.42,.32,.42]);pole('steel',[x,h/2+.12,z],[.245,h,.245]);
@@ -217,7 +217,8 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   }
  }
  // The broad paved walk is flush to its surrounding grade. The lit passage crosses the hall.
- box('floor',[0,-.035,35.8],[32,.11,19.5]);box('stone',[0,-.036,46.62],[36,.11,4.14]);
+ // Recess the grout bed below the paving, ending exactly at the platform.
+ box('floor',[0,-.048,35.46],[32,.11,18.92]);box('stone',[0,-.036,46.805],[36,.11,3.77]);
  // The joints are geometry; this unwrap is one continuous atlas regardless
  // of the four tile colours or the repeating close-up aggregate.
  let contact=null;
@@ -251,24 +252,24 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const s of [-1,1]){
   const x=s*8.6;
   box('shadow',[x,-.087,33],[11.3,.15,9.7]);
-  box('lime',[x,1.9,37.85],[11.3,3.8,.22]);collider('wing rear wall',x,37.85,11.3,.32,0,3.8);
-  box('lime',[s*14.23,1.9,33],[.22,3.8,9.7]);collider('wing side wall',s*14.23,33,.32,9.7,0,3.8);
+  box('lime',[s*8.59,1.9,37.85],[11.06,3.8,.22]);collider('wing rear wall',x,37.85,11.3,.32,0,3.8);
+  box('lime',[s*14.23,1.9,33.0175],[.22,3.8,9.445]);collider('wing side wall',s*14.23,33,.32,9.7,0,3.8);
   if(s<0){
    for(const z of [30.07,36.03]){
     box('lime',[s*2.95,1.9,z],[.22,3.8,3.52]);collider('waiting room passage wall',s*2.95,z,.32,3.52,0,3.8);
    }
-   box('beam',[s*2.95,2.4,33.05],[.3,.18,2.45]);
+   box('beam',[s*2.95,2.4,33.05],[.34,.18,2.45]);
    for(const z of [31.9,34.2])box('beam',[s*2.95,1.21,z],[.3,2.42,.12]);
-   box('lime',[s*2.95,3.17,33.05],[.22,1.27,2.48]);
+   box('lime',[s*2.95,3.17,33.05],[.22,1.27,2.44]);
    box('shadow',[x,.029,33],[10.95,.010,9.3]); // flush waiting room over the apron
   }else{
-   box('lime',[s*2.95,1.9,33],[.22,3.8,9.7]);collider('service wing passage wall',s*2.95,33,.32,9.7,0,3.8);
+   box('lime',[s*2.95,1.9,33.0175],[.22,3.8,9.445]);collider('service wing passage wall',s*2.95,33,.32,9.7,0,3.8);
   }
   box('lime',[x,3.25,28.17],[11.3,1.1,.25]);box('lime',[x,.49,28.17],[11.3,.98,.25]);
   collider('wing front',x,28.17,11.3,.32,0,3.8);
   for(let i=0;i<=6;i++){
    const x2=x-5.56+i*1.85;const trim=i===0||i===6?'lime':'joinery';
-   box(trim,[x2,1.94,28.1],[(i===0||i===6) ? .18 : .10,1.96,.29]);
+   box(trim,[x2,1.94,28.1],[(i===0||i===6) ? .16 : .10,1.96,.29]);
   }
   for(let i=0;i<6;i++){
    const x2=x-4.64+i*1.85;
@@ -396,12 +397,12 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.name=name;
   m.rotation.y=yaw;m.position.set(x,y,z);group.add(m);
  }
- printed('Single-line fare strip',-5.74,1.146,27.84,.93,.133,(g,w,h)=>{
+ printed('Single-line fare strip',-5.74,1.146,27.825,.93,.133,(g,w,h)=>{
   g.fillStyle='#29465a';g.fillRect(0,0,w,h);g.fillStyle='#fcf1d2';g.textAlign='center';g.textBaseline='middle';
   g.font='600 85px sans-serif';g.fillText('きっぷ  •  ¥180',w/2,h*.50);
  });
- box('joinery',[5.74,1.31,28.12],[1.99,1.27,.12]);
- printed('Coastal Line printed timetable',5.74,1.31,28.053,1.865,1.139,(g,w,h)=>{
+ box('joinery',[5.74,1.31,27.992],[1.99,1.27,.12]);
+ printed('Coastal Line printed timetable',5.74,1.31,27.914,1.865,1.139,(g,w,h)=>{
   g.fillStyle='#234d55';g.fillRect(0,0,w,35);g.fillStyle='#fff5db';g.font='600 19px sans-serif';
   g.fillText('沿岸線   COASTAL LINE',14,25);
   for(let i=0;i<STATION_DEPARTURES.length;i++){
@@ -420,7 +421,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-9.92,9.92]){rail(x,38.85,16.15);collider('platform boundary',x,38.85,16.16,.19,0,1.26);}
  for(const x of [-18,18]){
   box('rail',[x,1.04,43.53],[.08,.08,9.22]);box('rail',[x,.54,43.53],[.08,.08,9.22]);
-  for(let i=0;i<=5;i++)pole('rail',[x,.6,38.97+i*1.81],[.08,1.2,.08]);
+  for(let i=0;i<=5;i++)pole('rail',[x,.6,38.97+i*1.81],[.104,1.2,.104]);
   collider('platform end guard',x,43.53,.21,9.26,0,1.26);
  }
  for(const x of [-1.57,1.57]){
@@ -460,8 +461,8 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const z of [29.63,31.96,34.06,36.39]){
   box('beam',[-14.095,1.92,z],[.085,1.19,1.5]);
   box('blue',[-14.046,1.92,z],[.038,1,1.32]);
-  box('joinery',[-14.016,1.92,z],[.048,1,.04]);
-  box('joinery',[-14.016,1.94,z],[.048,.043,1.32]);
+  box('joinery',[-14.016,1.92,z],[.048,1.04,.04]);
+  box('joinery',[-14.016,1.94,z],[.06,.043,1.36]);
  }
  face(-6.9,1.71,37.71,1.23,.59,'待合室','WAITING ROOM');
  face(-4.5,1.51,37.71,1.11,.61,'海風','COASTAL WEATHER');
@@ -474,7 +475,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  }
  box('rib',[2.805,1.44,31.25],[.075,.405,.98]);
  // Platform arrow belongs at the turn from the ticket counter into the hall.
- printed('Concourse platform direction',2.76,1.44,31.25,.913,.339,(g,w,h)=>{
+ printed('Concourse platform direction',2.749,1.44,31.25,.913,.339,(g,w,h)=>{
   g.fillStyle='#19404b';g.fillRect(0,0,w,h);g.fillStyle='#fffae9';
   g.font='600 64px sans-serif';g.textAlign='center';g.fillText('1 · のりば  →',w/2,80);
   g.font='600 38px sans-serif';g.fillText('PLATFORM 1',w/2,145);
@@ -487,7 +488,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  box('shadow',[-12.32,1.003,33.68],[.33,.025,.31],[0,-.17,0]);
  collider('waiting-room reading table',-12.6,33.7,1.95,.63,0,.99);
  box('joinery',[-10.68,1.775,37.74],[2.12,1.03,.095]);
- printed('Physical coastal route map',-10.68,1.775,37.685,2.02,.92,(g,w,h)=>{
+ printed('Physical coastal route map',-10.68,1.775,37.674,2.02,.92,(g,w,h)=>{
   g.fillStyle='#234d55';g.fillRect(0,0,w,40);g.fillStyle='#fff5db';g.font='600 22px sans-serif';
   g.fillText('沿岸線   COASTAL LINE',16,29);
   g.strokeStyle='#28786e';g.lineWidth=7;g.beginPath();g.moveTo(w*.18,106);g.lineTo(w*.82,106);g.stroke();
@@ -548,7 +549,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   carPart('Destination box','joinery',[x+Math.sign(x)*.079,2.99,0],[.027,.13,.85]);
   for(const [i,z] of [-.86,.86].entries()){
    carPart('Cab end lamp socket','rib',[x+Math.sign(x)*.05,1.35,z],[.091,.167,.195]);
-   lightPart('coach-'+Math.sign(x)+'-'+i,[.035,.13,.15],cube,run);
+   lightPart('coach-'+Math.sign(x)+'-'+i,[.068,.13,.15],cube,run);
   }
  }
  for(const side of [-1,1]){
@@ -569,7 +570,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  }
  const wheelGeo=new THREE.CylinderGeometry(.32,.32,.13,12);moving.push(wheelGeo);
  for(const x of [-4.62,-3.3,3.3,4.62])for(const z of [-.78,.78]){
-  const wheel=new THREE.Mesh(wheelGeo,mk(palette.rail));wheel.rotation.x=Math.PI/2;wheel.position.set(x,.31,z);run.add(wheel);
+  const wheel=new THREE.Mesh(wheelGeo,mk(palette.rail));wheel.rotation.x=Math.PI/2;wheel.position.set(x,.342,z);run.add(wheel);
  }
  for(const {mat,geometry,matrices,casts,receives} of batches.values()){
   const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;m.castShadow=casts;m.receiveShadow=receives;

@@ -228,10 +228,12 @@ export function fishBox(kit,lot,{y=F,seed=1}={}){
  }
  // Drain holes low on the front wall, where the meltwater leaves.
  for(const i of [-.5,.5])kit.box(.028,.028,.008,x+i*.22,y+B.base+.035,z+B.d/2+.004,slot);
- // The co-op's label on the front wall: paper, its red band, two ruled lines for the lot.
- kit.box(.21,.085,.006,x-.15,y+B.base+wallH*.55,z+B.d/2+.008,PAPER);
- kit.box(.21,.02,.007,x-.15,y+B.base+wallH*.55+.032,z+B.d/2+.008,0xb8463a);
- for(const dy of [-.014])kit.box(.16,.008,.007,x-.15,y+B.base+wallH*.55+dy,z+B.d/2+.008,0x5c6a72);
+ // Clip the lot card to the 10 mm ribs. Raised colour strips sit on its face,
+ // not embedded in the same paper plane.
+ const cardZ=z+B.d/2+.010,cardY=y+B.base+wallH*.55;
+ kit.box(.21,.085,.006,x-.15,cardY,cardZ+.003,PAPER);
+ kit.box(.20,.02,.003,x-.15,cardY+.029,cardZ+.0075,0xb8463a);
+ kit.box(.16,.008,.003,x-.15,cardY-.014,cardZ+.0075,0x5c6a72);
  const iceTop=y+B.base+B.ice;
  kit.box(inW-.004,B.ice,inD-.004,x,y+B.base+B.ice/2,z,ICE);
  layFish(kit,lot.fish,lot.count,x,iceTop,z,inW-.04,inD-.04,seed);

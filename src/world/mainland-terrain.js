@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
-import {ridgeX,ridgeZ,shoreZ} from './mainland-plan.js';
+import {SHIOSAKI_STREETS,ridgeX,ridgeZ,shoreZ} from './mainland-plan.js';
 import {applyWorldUV} from '../render/world-uv.js';
 
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -56,7 +56,8 @@ export function buildShiosakiTerrain(parent){
    const seam=Math.sin(y*4.4+x*.095+z*.098);
    color.lerp(face,.20*ease((seam-.36)/.64)*ease(y/1.1));
   }
-  P.push(x,y,z);C.push(color.r,color.g,color.b);
+  // The graded road bed sits 20 mm below finished grade.
+  P.push(x,y-.02,z);C.push(color.r,color.g,color.b);
   if(i<cols&&j<rows){const k=j*(cols+1)+i,a=k+cols+1;I.push(k,a,k+1,k+1,a,a+1);}
  }
  // The tide reveals a continuous limestone face rather than a floating edge.
@@ -92,20 +93,36 @@ export function buildShiosakiTerrain(parent){
   matrix.updateMatrix();trees.setMatrixAt(i,matrix.matrix);trees.setColorAt(i,new THREE.Color().setRGB(.79+.20*Math.sin(i),.87+.09*Math.sin(i),.80+.19*Math.sin(i)));
  }
  trees.computeBoundingSphere();trees.receiveShadow=true;
- const roadMat=applyWorldUV(new THREE.MeshStandardMaterial({color:'#a7a08e',roughness:1,map:land.material.map}),1.9);
- const walk=(name,x,z,w,d)=>{
-  const o=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),roadMat);o.position.set(x,.004,z);o.name=name;o.receiveShadow=true;g.add(o);return o;
- };
- // Lane is lined up with the gangway and the station doors. Short side lanes
- // go somewhere: past the market to the school, and through Fukugi Terrace.
- walk('Port to railway street',0,13.3,4.7,27.2);
- walk('School lane from the harbour street',10.52,16.75,21.05,2.1);
- walk('Turn to the school gate',21.03,18.86,1.8,4.35);
- walk('School approach',21.95,21,1.8,1.9);
- walk('Fukugi Terrace turn',-11.55,25.6,19.5,1.18);
- walk('Fukugi Terrace approach',-20.7,28.17,2.2,5.25);
- walk('Utility service approach',30.5,13.4,17.4,2.6);
- walk('Utility road from school lane',22.4,17.4,2.55,5.6);
- walk('East headland road to terminal',35,16.5,27.5,4.65);
+ // Partition the road union by shared kerb lines. Each cell has one owner,
+ // so intersections have no extra top face (including in the ink pass).
+ const runs=SHIOSAKI_STREETS.filter(r=>r.pave);
+ const cuts=i=>[...new Set(runs.flatMap(r=>r.bounds.slice(i,i+2)))].sort((a,b)=>a-b);
+ const xs=cuts(0),zs=cuts(2),positions=[],colours=[];
+ const basalt=new THREE.Color('#767d79'),coral=new THREE.Color('#c7bba3');
+ const edges=new Map();
+ function edge(a,b){
+  // Paired edges are internal to the union and need no fascia.
+  if(!edges.delete(b+'|'+a))edges.set(a+'|'+b,[a,b]);
+ }
+ for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
+  const l=xs[i-1],r=xs[i],s=zs[j-1],n=zs[j];
+  const owner=runs.find(({bounds:b})=>b[0]<=l&&b[1]>=r&&b[2]<=s&&b[3]>=n);
+  if(!owner)continue;
+  const pigment=owner.surface==='asphalt'?basalt:coral;
+  edge([l,s],[l,n]);edge([l,n],[r,n]);edge([r,n],[r,s]);edge([r,s],[l,s]);
+  for(const [x,z] of [[l,s],[l,n],[r,n],[r,n],[r,s],[l,s]]){
+   positions.push(x,.006,z);colours.push(pigment.r,pigment.g,pigment.b);
+  }
+ }
+ // Close only exposed sides, down through the 20 mm recessed ground.
+ for(const [[a,b],[c,d]] of edges.values()){
+  positions.push(c,.006,d,a,.006,b,a,-.024,b,a,-.024,b,c,-.024,d,c,.006,d);
+  for(let i=0;i<6;i++)colours.push(basalt.r,basalt.g,basalt.b);
+ }
+ const paving=new THREE.BufferGeometry();
+ paving.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ paving.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));paving.computeVertexNormals();
+ const roads=new THREE.Mesh(paving,applyWorldUV(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,map:land.material.map}),1.9));
+ roads.name='Shiosaki · coastal street grid';roads.receiveShadow=true;g.add(roads);
  return g;
 }

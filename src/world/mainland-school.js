@@ -109,8 +109,9 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
 
  // Coral aggregate patio, hipped-down kerb, and open permeable court.
  box('Packed coral-sand exercise yard',[19.88,.065,23.30],[32.52,-.030,29.98],ground,false);
- box('Arrival walkway',[8.21,.055,2.34],[26.37,-.019,21],0xd0c8b3,false);
- box('Covered approach',[2.33,.055,7.53],[30.40,-.019,24.78],0xd4cab4,false);
+ // A single elbow, meeting at x=29.235 rather than stacked paving.
+ box('Arrival walkway',[6.97,.055,2.34],[25.75,-.019,21],0xd0c8b3,false);
+ box('Covered approach',[2.33,.055,6.82],[30.40,-.019,23.24],0xd4cab4,false);
  const stone=[0xa99f8c,0xa69b82,0xb7aa95,0xb1a58d,0x9c9b82];
  function wall(x,z,len,zRun){
   const rand=rng(Math.abs(x*z*401)|0);
@@ -120,44 +121,49 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
    const n=Math.ceil(len/.72),step=len/n;
    for(let i=0;i<n;i++){
     const u=-len/2+step*(i+.5);
-    box('Coral limestone yard wall',[zRun?.44:step-.035,.213,zRun?step-.035:.44],[x+(zRun?0:u),.155+row*.233,z+(zRun?u:0)],stone[Math.floor(rand()*stone.length)]);
+    box('Coral limestone yard wall',[zRun?.46:step-.035,.213,zRun?step-.035:.46],[x+(zRun?0:u),.155+row*.233,z+(zRun?u:0)],stone[Math.floor(rand()*stone.length)]);
    }
   }
   box('Yard wall cap',[w+.04,.14,d+.04],[x,.82,z],0xc4b79b);
  }
- wall(22.25,18.64,1.28,true);wall(22.25,32.15,19.5,true);wall(32.55,18.1,20.18,false);wall(42.75,30,23.84,true);wall(32.55,41.8,20.18,false);
+ wall(22.25,18.64,1.28,true);wall(22.25,32.15,19.5,true);wall(32.495,18.1,20.07,false);wall(42.75,30,23.84,true);wall(32.495,41.8,20.07,false);
  for(const z of [19.58,22.42]){
   box('School gate piers',[.63,1.47,.56],[22.25,.735,z],O);
   box('School gate pier plinths',[.71,.19,.63],[22.25,.095,z],0x999780);
   box('Stone pier cap',[.72,.13,.65],[22.25,1.525,z],0xbdb9a2);
  }
  box('School nameplate',[.06,.53,.53],[21.9,1.13,22.42],WD);
- print([21.862,1.13,22.42],.50,.48,'entry',-Math.PI/2);
+ print([21.852,1.13,22.42],.50,.48,'entry',-Math.PI/2);
  box('School entrance lintel',[.32,.22,3.57],[22.25,2.47,21],B);
  for(const z of [19.58,22.42])box('Ventilated gate uprights',[.16,.83,.16],[22.25,1.98,z],B);
  box('Gate directional plaque',[.06,.42,2.1],[22.068,2.45,21],B);
- print([22.032,2.45,21],1.96,.37,'entry',-Math.PI/2);
+ print([22.020,2.45,21],1.96,.37,'entry',-Math.PI/2);
 
  // The village classroom is clearly a typhoon-ready concrete building, not a reskinned station.
- box('Classroom slab',[13.04,.055,8.3],[34.5,-.009,33.55],F,false);
- for(let i=0;i<23;i++){
-  const z=29.62+i*.35;
-  box('Floorboard grain and join',[12.63,.002,.013],[34.5,.020,z],i%4?0xbbab8d:0xc2b39a,false);
-  box('Floorboard scarf joints',[.02,.002,.32],[28.24+(i*3.13)%12.3,.0205,z+.17],0xbaac94,false);
- }
+ // Bake board seams into the slab finish so they survive minification without a second depth layer.
+ const boards=paperTexture(doc,1024,652,'Classroom floorboards',(c,w,h)=>{
+  c.fillStyle='#d6c6a9';c.fillRect(0,0,w,h);
+  for(let i=0;i<23;i++){
+   const y=(.22+i*.35)*h/8.3;
+   c.fillStyle=i%4?'#bbab8d':'#c2b39a';c.fillRect(16,y,w-32,1);
+   c.fillStyle='#baac94';c.fillRect((.26+(i*3.13)%12.3)*w/13.04,y,1.5,26);
+  }
+ });
+ if(boards)mapTextures.add(boards);
+ box('Classroom slab',[13.04,.055,8.3],[34.5,-.009,33.55],boards?new THREE.MeshStandardMaterial({map:boards,roughness:.92}):F,false);
  box('Veranda concrete walkway',[13.64,.064,2.76],[34.5,-.019,28.03],0xc5c2ac,false);
  for(const x of [28,41]){
   box('Classroom gable plaster',[.24,2.87,8.27],[x,1.435,33.54],plaster);
-  box('Classroom teal rainsplash band',[.26,.43,8.23],[x,.215,33.55],T);
+  box('Classroom teal rainsplash band',[.28,.43,8.23],[x,.215,33.55],T);
  }
  function solidFront(x,w){
   box('Classroom front plaster',[w,2.85,.22],[x,1.425,29.4],plaster);
-  box('Classroom teal rainsplash band',[w,.58,.24],[x,.29,29.4],T);
+  box('Classroom teal rainsplash band',[w-.04,.58,.26],[x,.29,29.4],T);
  }
  solidFront(28.74,1.32);solidFront(39.96,1.7);
- box('Classroom door lintels',[13, .59,.23],[34.5,2.555,29.4],O);
+ box('Classroom door lintels',[13, .59,.26],[34.5,2.555,29.4],O);
  // Door leaves are parked inside the jambs; neither rendered panel blocks the clear door opening.
- for(const x of [29.42,31.30,37.47,39.10])box('Open sliding door jambs',[.085,2.22,.13],[x,1.11,29.4],B);
+ for(const x of [29.42,31.30,37.47,39.10])box('Open sliding door jambs',[.085,2.22,.15],[x,1.11,29.4],B);
  for(const x of [29.0,39.37]){
   box('Parked painted sliding door',[.63,2.07,.06],[x,1.045,29.516],B);
   box('Sliding door daylight pane',[.49,.79,.07],[x,1.48,29.517],0x8eaaa5);
@@ -168,7 +174,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   const w=xb-xa,x=(xa+xb)/2,panes=Math.round(w/1.26),step=w/panes;
   box('Window sill plaster',[w,.78,.22],[x,.39,z],T);
   box('Concrete sill splash edge',[w+.03,.07,.29],[x,.80,z],O);
-  box('Window head plaster',[w,.67,.22],[x,2.52,z],plaster);
+  box('Window head plaster',[w+.04,.67,.22],[x,2.52,z],plaster);
   box('Window continuous sill',[w,.07,.13],[x,.84,z],AL);
   box('Window continuous head',[w,.08,.13],[x,2.18,z],AL);
   box('Window sash transom',[w,.034,.14],[x,1.63,z],AL);
@@ -176,11 +182,11 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   for(let i=0;i<panes;i++){
    // Alternate panels drawn open; sea air still comes through the sash even when the windward panel is shut.
    const px=xa+(i+.29)*step;
-   box('Sash open alternating glass',[step*.52,1.32,.019],[px,1.525,z-.021],glass,false);
-   box('Aluminium sliding pane stile',[.034,1.34,.075],[px+step*.26,1.52,z],AL);
+   box('Sash open alternating glass',[step*.48,1.31,.012],[px,1.51,z-.008],glass,false);
+   box('Aluminium sliding pane stile',[.034,1.34,.075],[px+step*.24,1.52,z],AL);
   }
  }
- winds(29.4,31.31,37.43);winds(37.65,28.03,40.97);
+ winds(29.4,31.31,37.43);winds(37.65,28.12,40.88);
  // Low hipped brown terrazzo cap with a shaded green eave. Flat centre houses a lined gutter and service access.
  box('Typhoon concrete roof slab',[13.72,.24,8.92],[34.5,2.92,33.51],O);
  box('Weathered roof waterproofing',[13.75,.09,8.95],[34.5,3.07,33.51],roofFinish);
@@ -200,7 +206,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  }
  // Passive working clock. Minute and hour hands show the same town time as the notices.
  const clock=new THREE.Group();clock.name='Working veranda clock';clock.position.set(34.64,2.43,29.23);clock.rotation.y=Math.PI;group.add(clock);
- const disk=new THREE.Mesh(new THREE.CircleGeometry(.33,32),mat(0x596a57));clock.add(disk);
+ const disk=new THREE.Mesh(new THREE.RingGeometry(.28,.33,32),mat(0x596a57));clock.add(disk);
  const face=new THREE.Mesh(new THREE.CircleGeometry(.281,32),mat(0xf1dfbd));face.position.z=.006;clock.add(face);
  const marks=new THREE.Group();clock.add(marks);const geom=[];
  for(let i=0;i<12;i++){
@@ -241,7 +247,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  box('School pencil',[.148,.015,.014],[32.53,.732,33.29],0xb4793b);
  box('Teaching desk',[.96,.065,.58],[38.73,.79,34.98],WD);
  for(const x of [38.32,39.14])box('Teaching desk legs',[.10,.75,.49],[x,.375,34.98],W);
- box('Class-library shelves',[1.11,.11,.34],[40.3,.51,36.63],WD);
+ box('Class-library shelves',[1.036,.11,.34],[40.3,.51,36.63],WD);
  box('Class-library end cheeks',[.064,1.08,.34],[39.75,.54,36.63],W);
  box('Class-library end cheeks',[.064,1.08,.34],[40.85,.54,36.63],W);
  for(let i=0;i<14;i++){
@@ -249,7 +255,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   box('Class-library books',[.052,.22+(i%3)*.035,.188],[39.84+i*.065,.56+(.22+(i%3)*.035)/2,36.61],col);
  }
  box('Chalkboard backing',[.08,1.29,3.26],[40.824,1.65,33.44],WD);
- print([40.774,1.65,33.44],3.12,1.18,'chalk',-Math.PI/2);
+ print([40.766,1.65,33.44],3.12,1.18,'chalk',-Math.PI/2);
  box('Chalk tray',[.17,.055,3.12],[40.72,1.01,33.44],W);
  box('Chalk pieces',[.05,.019,.08],[40.70,1.053,34.15],0xe8e5cb);
  box('Chalk eraser',[.063,.044,.115],[40.70,1.06,34.34],0x8d6654);
@@ -257,7 +263,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
 
  box('Timetable notice board',[1.31,.79,.1],[23.75,1.246,22.95],WD);
  for(const x of [23.19,24.31])box('Timetable board post',[.075,1.58,.09],[x,.79,22.95],B);
- print([23.75,1.246,22.891],1.23,.72,'notice',Math.PI);
+ print([23.75,1.246,22.882],1.23,.72,'notice',Math.PI);
  // Windbreak provides genuine lee-side shade; no branches cross classroom or play paths.
  cyl('Fukugi crown trunk',.24,3.58,[25.83,1.79,37.75],0x756951,.116);
  // The small class has made this sheltered display from field notes, not a row of filler posters.
@@ -282,9 +288,9 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  box('Furled teaching flag and rain cover',[.11,.44,.11],[38.16,4.94,21.51],0x8e7358);
  // A real unoccupied exercise area, with painted running marks rather than ungrounded playground clutter.
  for(const x of [35.34,36.35,37.36]){
-  box('Exercise yard running marks',[.043,.004,3.12],[x,.015,22.75],0xddd3b1,false);
+  box('Exercise yard running marks',[.043,.019,3.034],[x,.010,22.75],0xddd3b1,false);
  }
- for(const z of [21.21,24.29])box('Exercise yard running marks',[2.05,.004,.046],[36.35,.015,z],0xddd3b1,false);
+ for(const z of [21.21,24.29])box('Exercise yard running marks',[2.064,.019,.046],[36.35,.010,z],0xddd3b1,false);
 
  // The rear of Vy’s chair is x=31.379. Keep the strap on the peg, clear of the seat.
  box('Vy’s chair peg',[.042,.012,.014],[31.358,.706,33.23],AL);

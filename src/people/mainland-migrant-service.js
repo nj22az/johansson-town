@@ -1,4 +1,4 @@
-import {MAINLAND,mainlandWorld,shiosakiLaunchPose,launchGangwayPlan} from '../world/mainland-plan.js';
+import {MAINLAND,mainlandWorld,shiosakiLaunchPose,launchGangwayPlan,launchAisle,launchRail} from '../world/mainland-plan.js';
 import {mainlandResidenceFor} from './mainland-residency.js';
 
 const H=(h,m=0)=>h*60+m, DAY=1440;
@@ -50,7 +50,7 @@ export function mainlandMigrantPhase(name,minutes){
  const m=((minutes%DAY)+DAY)%DAY,day=Math.floor(minutes/DAY),week=((Math.floor(day/7)%2)+2)%2,first=((day%7)+7)%7===0;
  if(name==='Mrs Sato'){
   if(SATO_OUT===null||SATO_IN===null)return null;
-  if(m<SATO_OUT-STAND_BEFORE||m>=SATO_IN+MAINLAND.duration+WALK_AFTER)return {...home,rest:m>=H(21,30)||m<H(4,15)};
+  if(m<SATO_OUT-STAND_BEFORE||m>=SATO_IN+MAINLAND.duration+WALK_AFTER)return {...home,rest:m>=H(20)||m<H(3,25)};
   return sailingPhase(m,SATO_OUT,'mainland','home')??sailingPhase(m,SATO_IN,'town','current');
  }
  if(name==='Ms Uezu'){
@@ -94,8 +94,7 @@ function route(points,elapsed,speed){
 const sum=points=>points.slice(1).reduce((a,p,i)=>a+dist(p,points[i]),0);
 function board(name,trip,reverse,gangway,launchPose){
  const key=reverse?trip.to:trip.from,edge=shore(key),f=reverse?1:0,c=launchPose(trip.from,f)??baseLaunch(trip.from,f),
-  [x,z]=slot[name],seat=onDeck(c,x,z),aisle=onDeck(c,x,-2.14),rails=[onDeck(c,-1.35,-2.14),onDeck(c,1.35,-2.14)];
- const rail=rails.sort((a,b)=>dist(a,edge)-dist(b,edge))[0];
+  [x,z]=slot[name],seat=onDeck(c,x,z),aisle=launchAisle(c,x),rail=launchRail(c);
  const course=[...gangway(key,edge,c,rail),aisle,seat];
  if(reverse)course.reverse();
  const speed=.83,travel=sum(course)/speed,window=(reverse?ALIGHT_AFTER:BOARD_BEFORE)*60;
@@ -151,7 +150,8 @@ export function createMainlandMigrantService({person=()=>null,home:homeAt=()=>nu
    if(a.phase==='home'){
     pose={...hp,yaw:door.entryFacing??0};visible=false;activity=a.rest?'sleeping at home on Fukugi Terrace':'at home on Fukugi Terrace';
    }else if(a.phase==='walk-to-quay'){
-    const end=shore(a.from),start=a.origin==='home'?hp:point(g.position,groundAt);
+    const end=shore(a.from),start=a.origin==='home'?hp:
+     (g.position.x< -200||!p.initialised&&g.position.lengthSq?.()===0)?point(townArrival(name),groundAt):point(g.position,groundAt);
     pose=route(madeRoute(name,key,start,end,a.from,minutes),a.elapsed,.85);activity=pose?.walking?'walking to the Shiosaki launch':'waiting beside the launch';
    }else if(a.phase==='walk-from-quay'){
     const goal=a.to==='mainland'?hp:point(townArrival(name),groundAt);
@@ -182,6 +182,6 @@ export function createMainlandMigrantService({person=()=>null,home:homeAt=()=>nu
    reports.set(name,{phase:a.phase,location:a.location,visible,x:g.position.x,z:g.position.z});
   }
  }
- return {update,release:()=>{for(const n of [...owned.keys()])relinquish(n);},
+ return {update,invalidatePaths(){routes.clear();probed.clear();},release:()=>{for(const n of [...owned.keys()])relinquish(n);},
   owns:name=>owned.has(name),snapshot:()=>Object.fromEntries(reports)};
 }

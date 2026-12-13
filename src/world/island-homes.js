@@ -1,3 +1,4 @@
+import {REHOUSED,relocatedDoor} from './mainland-addresses.js';
 import * as THREE from '../../vendor/three.module.js';
 import {KITAHAMA,KITAHAMA_FLATS,plotGate} from './kitahama-layout.js';
 
@@ -67,5 +68,9 @@ export function buildIslandHomes(world,options){
   }
  }
  (world.landmarks??=[]).push({id:'fujita-houseboat',title:'Shiosai · Mr Fujita’s home',homeId:'fujita-houseboat',isResidence:true,residents:['Mr Fujita'],x:HOUSEBOAT.gangway.maxX+.35,z:(HOUSEBOAT.gangway.minZ+HOUSEBOAT.gangway.maxZ)/2,openDwelling:true});
+ for(const h of REHOUSED){
+  const [x,,z]=relocatedDoor(h.old).door;
+  for(const name of h.names)homes.set(name,{owner:name,household:h.id,address:h.address,door:[x,z],building:h.id,occupied:false});
+ }
  world.homes=homes;
 }

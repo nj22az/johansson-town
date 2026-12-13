@@ -90,7 +90,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
    if(sub)signLine(c,sub,W/2,H*.71,W-34,29,'system-ui, sans-serif','#eeddad');
   },textures);
   const m=material({color:t?0xffffff:0x17424a,map:t,roughness:.88,emissive:0xffe6a3,emissiveIntensity:0,emissiveMap:t??null});
-  const o=mesh(name,new THREE.PlaneGeometry(w,h),m,x,y,z+normalZ*.052,0,normalZ===-1?Math.PI:0);
+  const o=mesh(name,new THREE.PlaneGeometry(w,h),m,x,y,z+normalZ*.066,0,normalZ===-1?Math.PI:0);
   signs.push(o);return o;
  }
  function lamp(x,y,z){
@@ -106,7 +106,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
    // Continuous cupped rows (not a field of separate tiny roof ornaments).
    for(let u=-w/2-.40,k=0;u<=w/2+.43;u+=.285,k++){
     const c=colour(0xa34b35,0xc97953,[.24,.59,.78,.44,.63][k%5]);
-    part('terracotta',C(.081,.081,len+.04,7),x+u,y+.063,z+rz,c,Math.PI/2+s*tilt);
+    part('terracotta',C(.081,.081,len+.096,7),x+u,y+.063,z+rz,c,Math.PI/2+s*tilt);
    }
    box('timber',x,wallY-.012,z+s*half,w+1,.13,.14,0x67503c);
   }
@@ -116,9 +116,9 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  function tiedCrate(x,z,w,d,h,y=0,c=0x48827f){
   box('timber',x,y+h*.50,z,w*.98,h,d*.98,c);
   for(const zDir of [-1,1]){
-   box('timber',x,y+h-.035,z+zDir*d*.505,w+.035,.075,.022,0x294e4d);
+   box('timber',x,y+h-.019,z+zDir*d*.505,w+.035,.075,.022,0x294e4d);
    box('timber',x,y+.06,z+zDir*d*.505,w+.045,.07,.022,0x294e4d);
-   for(const u of [-.29,.29])box('timber',x+u*w,y+h*.52,z+zDir*d*.507,.045,h*.78,.023,0x6da599);
+   for(const u of [-.29,.29])box('timber',x+u*w,y+h*.52,z+zDir*d*.54,.045,h*.78,.023,0x6da599);
   }
  }
  const {pier:p,shelter:s,fishHouse:f}=PLAN;
@@ -141,8 +141,8 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   const posts=x<0?[-24.5,-21.5,-18.5,-15.5,-12.52]:
    [-24.5,inZ-jamb,inZ+jamb,outZ-jamb,outZ+jamb,-15.5,-12.52];
   for(const z of posts){
-   post('timber',x,z,-.96,-.01,.26,0x5c4a36);post('timber',x,z,-.015,1.03,.185,0x675a42);
-   box('iron',x,.942,z,.23,.075,.23,0x4c4940);
+   post('timber',x,z,-.96,-.146,.26,0x5c4a36);post('timber',x,z,-.146,1.03,.146,0x675a42);
+   box('iron',x,.93,z,.23,.075,.23,0x4c4940);
   }
  }
  rail(-2.84,-24.5,-12.52,'Pier west rail');
@@ -154,7 +154,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   for(const y of [.48,.93])bars.push(B(.056,.06,1.66).translate(0,y,0));
   for(const d of [-.80,-.4,0,.4,.80])bars.push(B(.048,.45,.048).translate(0,.705,d));
   leaf.add(new THREE.Mesh(mergeGeometries(bars),gateMetal));bars.forEach(b=>b.dispose());
-  for(const d of [-jamb,jamb])for(const y of [.48,.93])box('iron',2.73,y,z+d,.095,.102,.13,0x45473c);
+  for(const d of [-jamb,jamb])for(const y of [.48,.93])box('iron',2.73,y,z+d,.095,.087,.13,0x45473c);
   const barrier=solid(leaf.name,leaf.position.x,z,.072,1.66,1.02);barrier.moving=true;
   gates.push({z,leaf,barrier});
   // Anti-slip amber margins leading from the painted stop line to the opening.
@@ -175,18 +175,18 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   part('iron',Q(.31,.097,12),x,-.135,z,0x3e4543,0,Math.PI/2); // hung alongside, below the walking surface
  }
  // Enamel water-level staff bolted to a pile, facing the boat channel.
- const staffZ=-15.5;
+ const staffZ=-15.59;
  post('timber',2.995,staffZ,-.95,.58,.17,0x645843);
  box('lime',3.092,-.198,staffZ,.015,1.43,.178,0xe6ddbd);
  for(let i=0;i<13;i++){
-  const y=-.82+i*.1,major=i%5===0;
+  const y=-.85+i*.1,major=i%5===0;
   box('iron',3.102,y,staffZ+(major?0:.029),.008,.016,major?.173:.113,0x344c47);
  }
  // Pebbled retaining masonry. Keep continuous sea access west/east off the public dock.
  for(const side of [-1,1])for(let i=0;i<23;i++){
   const x=side*(3.74+i*.91),r=(i*17%23)/22;
-  box('sandstone',x,-.39,-12.0,.90,.70,.38,colour(0xa99c80,0xcfc1a6,r));
-  if(i%3===0)box('sandstone',x+.19,-.122,-11.97,.45,.18,.48,0xb5ab93);
+  box('sandstone',x,-.415,-12.0,.90,.70,.38,colour(0xa99c80,0xcfc1a6,r));
+  if(i%3===0)box('sandstone',x+.19,-.133,-11.97,.45,.18,.48,0xb5ab93);
  }
  // Passenger waiting shelter: street-facing opening and genuine seating height.
  const x=s.x,z=s.z;
@@ -199,16 +199,16 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  for(const u of [x-2.10,x+.78]){
   box('timber',u,.447,z-1.42,2.33,.092,.48,0xa48460);
   box('timber',u,.78,z-1.62,2.35,.20,.09,0x85694d);
-  for(const a of [-.93,.93])box('timber',u+a,.265,z-1.43,.12,.52,.45,0x604e36);
+  for(const a of [-.93,.93])box('timber',u+a,.218,z-1.42,.12,.43,.39,0x604e36);
   solid('Passenger bench',u,z-1.42,2.34,.50,.92);
  }
- box('timber',x,2.52,z+2.03,6.51,.24,.21,0x6a543f);
- sign({name:'Passenger Landing',x,y:2.33,z:z+2.11,w:3.58,h:.58,headline:'フェリーのりば',sub:'PASSENGER LANDING',normalZ:1});
+ box('timber',x,2.52,z+2.03,6.51,.24,.26,0x6a543f);
+ sign({name:'Passenger Landing',x,y:2.33,z:z+2.21,w:3.58,h:.58,headline:'フェリーのりば',sub:'PASSENGER LANDING',normalZ:1});
  sign({name:'Pier-facing shelter sign',x,y:1.75,z:z-2.20,w:2.86,h:.53,headline:'待合所',sub:'WAITING SHELTER'});
  lamp(x-2.8,2.6,z+2.21);lamp(x+2.8,2.6,z+2.21);
  sign({name:'Board · Harbour wayfinding',x:-3.52,y:1.55,z:-7.1,w:1.88,h:.77,headline:'↑ 駅　待合所 →',sub:'↑ STATION    SHELTER →'});
  sign({name:'Board · Minato boarding',x:-3.52,y:1.55,z:-7.1,w:1.88,h:.77,headline:'↗ 港行き',sub:'↗ MINATO  •  BOARD AT PIER',normalZ:1,reverseFace:true});
- for(const q of [-4.18,-2.86])post('timber',q,-7.10,0,1.13,.105,0x70553e);
+ for(const q of [-4.18,-2.86])post('timber',q,-7.10,0,1.105,.105,0x70553e);
  solid('Harbour guide posts',-3.52,-7.10,2.02,.22,1.93);
  action(-3.67,1.05,-8.04,'Read the harbour guide',TOUR.board);
  action(0,1.05,-10.31,'Check mainland ferry departures',TOUR.crossing);
@@ -218,7 +218,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  roof(a,b,f.width,f.depth,3.14,1.01);
  box('lime',a,1.43,b+3.21,f.width,.287*10,.20,0xd7c8a9);solid('Fish house back wall',a,b+3.21,f.width,.22,2.87);
  for(const u of [a-5.94,a+5.94]){
-  box('lime',u,.47,b,.20,.94,6.48,0xd6c6a9);solid('Fish house side wall',u,b,.22,6.50,.95);
+  box('lime',u,.47,b,.17,.94,6.48,0xd6c6a9);solid('Fish house side wall',u,b,.22,6.50,.95);
  }
  for(const u of [a-5.94,a-1.96,a+1.96,a+5.94]){
   post('timber',u,b-3.17,0,3.16,.22,0x6e5542);
@@ -227,9 +227,9 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  }
  for(const z0 of [b-1.88,b+.92]){
   box('iron',a,.012,z0,10.87,.014,.078,0x53605a);
-  for(let i=0;i<32;i++)box('concrete',a-5.2+i*.333,.021,z0,.05,.012,.08,0xb1a78f);
+  for(let i=0;i<32;i++)box('concrete',a-5.2+i*.333,.021,z0,.05,.012,.093,0xb1a78f);
  }
- box('timber',a,2.90,b-3.17,12.12,.25,.24,0x775d42);
+ box('timber',a,2.90,b-3.17,12.18,.25,.27,0x775d42);
  sign({name:'Fisheries landing sign',x:a,y:2.73,z:b-3.29,w:3.70,h:.58,fill:'#3c544e',headline:'水揚げ場',sub:'FISH LANDING'});
  // Work table: drainage gap and braced legs. The tally can be read from its clear west side.
  const tx=a-1.92,tz=b+.27;
@@ -262,7 +262,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  beam('iron',[a+5.27,1.08,b-.72],[a+5.27,1.08,b-.90],.046,0x495c58);
  part('rope',Q(.275,.034,22),a+5.66,1.01,b-.91,0x5f7060,0,Math.PI/2);
  solid('Wash point',a+5.18,b-.94,.91,.76,1.09);
- lamp(a-3.8,2.69,b-3.27);lamp(a+3.8,2.69,b-3.27);
+ lamp(a-3.8,2.65,b-3.27);lamp(a+3.8,2.65,b-3.27);
  // The small wooden dory is hauled onto braced rollers for repairs. Its hull
  // has a shallow keel, separate clinker strakes, and real working thwarts.
  const dockX=20.15,dockZ=-6.45,stations=[[-2.16,.10,.53],[-1.60,.52,.62],[-.73,.79,.48],[.2,.82,.39],[1.2,.68,.39],[1.91,.54,.43]];

@@ -365,14 +365,16 @@ export function buildMinatoFacade({parent,shadows=false,anisotropy=4,colliders=[
    neck.position.set(-.16+ix*.105,.19,-.11+iz*.11);neck.userData.staticProp=true;crate.add(neck);
   }
  };
- beerCrate(-2.35,.16,front+.34,.05,0x2e4a66,false);
- beerCrate(-2.3,.48,front+.32,-.09,0x37536e,true);
- beerCrate(-1.9,.16,front+.4,.22,0x5c5142,false);
+ // Feet on the 40 mm Main Street pavers. Stack base to rim; leave a hand gap between cases.
+ const pavement=.04,lower=pavement+.15;
+ beerCrate(-2.42,lower,front+.34,.05,0x2e4a66,false);
+ beerCrate(-2.42,lower+.3125,front+.34,-.03,0x37536e,true);
+ beerCrate(-1.85,lower,front+.4,.14,0x5c5142,false);
  // A bottle case, and two bottles that never made it back into it: shoulder, neck,
  // cap and a paper label, not green pegs.
- painted([.4,.26,.3],[-2.72,.13,front+.3],0x3e5044).rotation.y=-.14;
- for(const [x,z] of [[-2.62,front+.56],[-2.44,front+.52]]){
-  const bottle=new THREE.Group();bottle.position.set(x,0,z);group.add(bottle);
+ painted([.4,.26,.3],[-2.96,pavement+.13,front+.3],0x3e5044).rotation.y=-.14;
+ for(const [x,z] of [[-3.04,front+.56],[-2.89,front+.53]]){
+  const bottle=new THREE.Group();bottle.position.set(x,pavement,z);group.add(bottle);
   const glassM=paint(0x3b4a2c,{roughness:.35});
   const body=new THREE.Mesh(new THREE.CylinderGeometry(.04,.042,.19,10),glassM);body.position.y=.095;bottle.add(body);
   const shoulder=new THREE.Mesh(new THREE.CylinderGeometry(.014,.04,.05,10),glassM);shoulder.position.y=.215;bottle.add(shoulder);
@@ -451,7 +453,7 @@ export function buildMinatoFacade({parent,shadows=false,anisotropy=4,colliders=[
   // Behind the recessed door: the doorway is scenery, and you stop at the leaf.
   {x:0,z:doorPlane-.12,w:doorWidth+.3,d:.24,height:doorHeight},
   // The crates and the kanban post, which are things in the street.
-  {x:-2.3,z:front+.36,w:1.1,d:.5,height:.8},
+  {x:-2.39,z:front+.36,w:1.6,d:.52,height:.8},
   {x:southX+.2,z:front+.48,w:.34,d:.5,height:2.3},
   // Sato Ramen, and its menu board on the pavement.
   {x:AMX,z:(AZ0+AZ1)/2,w:AX1-AX0+.2,d:AZ1-AZ0,height:AH},

@@ -151,6 +151,10 @@ test('visual fixtures can snap the shutter without changing normal interpolation
 
 test('each Kitahama gate tells its own story and the bell rings where it hangs',async()=>{
  const {labels,actions}=await town();
+ const {buildMainlandResidentialLane}=await import('../src/world/mainland-residential-lane.js');
+ const {MAINLAND}=await import('../src/world/mainland-plan.js');
+ for(const item of ['Count the soup spoons','Read the wind chime'])assert.ok(!labels.some(l=>l.label===item));
+ buildMainlandResidentialLane({parent:new THREE.Group(),origin:MAINLAND.origin,registerStory:(o,label,data)=>labels.push({o,label,fn:()=>actions.push(['read',label,data.text])})});
  const {GATE_CHIME}=await import('../src/world/kitahama-layout.js');
  for(const name of ['Look at Vy’s homework','Count the soup spoons','Inspect Kōji’s fishing floats','Read the wind chime']){
   const matches=labels.filter(l=>l.label===name);
@@ -158,7 +162,7 @@ test('each Kitahama gate tells its own story and the bell rings where it hangs',
   matches[0].fn();
  }
  assert.deepEqual(actions.slice(-4).map(a=>a[0]),['homework','read','read','read']);
- const bell=labels.find(l=>l.label==='Read the wind chime').o.position;
+ const bell=labels.find(l=>l.label==='Read the wind chime').o.getWorldPosition(new THREE.Vector3());
  assert.ok(Math.hypot(GATE_CHIME.x-bell.x,GATE_CHIME.z-bell.z)<.35);
 });
 

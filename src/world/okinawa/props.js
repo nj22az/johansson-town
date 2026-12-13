@@ -200,18 +200,23 @@ export function fishCrates(kit,x,z,{ry=0,rows=2,cols=2,height=3,seed=11,y=0}={})
     const cx=c*.66+(r.next()-.5)*.025,cz=q*.46+(r.next()-.5)*.025,cy=y+.13+k*.27,turn=(r.next()-.5)*.05;
     const blue=r.pick(blues),rib=new THREE.Color(blue).lerp(new THREE.Color(0x1c2a33),.16).getHex();
     kit.at(cx,cz,turn,()=>{
-     kit.box(.62,.26,.42,0,cy,0,blue);
-     for(const s of [-1,1]){
-      for(let i=-2;i<=2;i++)decal(.032,.2,i*.115,cy,s*.212,s>0?0:Math.PI,rib);
-      kit.box(.6,.028,.011,0,cy+.02,s*.211,rib);
-      decal(.15,.04,s*.312,cy+.07,0,s*Math.PI/2,0x1d3a52);
+     if(k<n-1){
+      kit.box(.62,.26,.42,0,cy,0,blue);
+     }else{
+      // The top crate is hollow, not a dark box over a solid lid. The
+      // four walls stop before their neighbours' inward-facing edges.
+      kit.box(.56,.036,.36,0,cy-.106,0,0x22455f);
+      for(const side of [-1,1]){
+       kit.box(.62,.26,.032,0,cy,side*.194,blue);
+       kit.box(.032,.26,.342,side*.294,cy,0,blue);
+      }
      }
-     // The open top: rim strips round a dark inside, on the top crate of the stack.
-     if(k===n-1){
-      kit.box(.54,.012,.34,0,cy+.128,0,0x22455f);
-      for(const s of [-1,1]){kit.box(.63,.025,.035,0,cy+.132,s*.2,blue);kit.box(.035,.025,.37,s*.3,cy+.132,0,blue);}
+     for(const side of [-1,1]){
+      for(let i=-2;i<=2;i++)decal(.032,.152,i*.115,cy-.023,side*.217,side>0?0:Math.PI,rib);
+      kit.box(.6,.026,.014,0,cy+.074,side*.221,rib);
+      decal(.15,.04,side*.314,cy+.07,0,side*Math.PI/2,0x1d3a52);
      }
-     if(r.next()<.45){decal(.17,.07,-.13,cy+.01,.219,0,0xf4f1e6);decal(.17,.017,-.13,cy+.037,.221,0,0xb8463a);}
+     if(r.next()<.45){decal(.17,.048,-.13,cy+.095,.232,0,0xf4f1e6);decal(.17,.010,-.13,cy+.123,.232,0,0xb8463a);}
     });
    }
   }

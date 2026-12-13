@@ -40,11 +40,11 @@ export function buildShiosakiPlant({parent,colliders,register,doc=globalThis.doc
  box('Cable cabinet flash marking',43,1.135,5.768,.23,.22,.025,clay);
  solid('shiosaki-sealed-cabinet',43,5.36,1.64,.88,1.56);
  // One fenced compound with a closed service gate, road ends at the gate.
- for(const [x,z,w,d] of [[31.1,3.5,.15,18],[46.9,3.5,.15,18],[39,-5.5,15.8,.15],[35,12.5,7.8,.15],[43,12.5,7.8,.15]]){
+ for(const [x,z,w,d] of [[31.1,3.5,.15,17.85],[46.9,3.5,.15,17.85],[39,-5.5,15.8,.15],[35,12.5,7.8,.15],[43,12.5,7.8,.15]]){
   box('Salt-safe concrete fence base',x,.115,z,w,.23,d,base);
   box('Continuous upper fence rail',x,1.67,z,w,.105,d,metal);
   const length=Math.max(w,d),span=Math.ceil(length/.30);
-  for(let i=0;i<=span;i++){const t=length*(i/span-.5);box('Galvanised fence upright',x+(w>d?t:0),.96,z+(d>w?t:0),.043,1.46,.043,metal);}
+  for(let i=0;i<=span;i++){const t=(length-.085)*(i/span-.5);box('Galvanised fence upright',x+(w>d?t:0),.96,z+(d>w?t:0),.043,1.46,.043,metal);}
   solid('shiosaki-plant-boundary',x,z,w,d,1.73);
  }
  const sign=box('Shiosaki plant sign backing',38.88,1.45,12.59,2.35,.72,.07,signTeal);
@@ -54,7 +54,7 @@ export function buildShiosakiPlant({parent,colliders,register,doc=globalThis.doc
    c.textAlign='center';c.fillStyle='#fbecd7';c.font='bold 47px sans-serif';c.fillText('潮崎 発電所',260,66);c.font='bold 30px sans-serif';c.fillText('SHIOSAKI POWER STATION',260,117);
    const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
    const o=new THREE.Mesh(new THREE.PlaneGeometry(2.315,.696),new THREE.MeshStandardMaterial({map:tex,roughness:.95,side:THREE.DoubleSide}));
-   o.name='Painted gate sign';o.position.copy(sign.position);o.position.z+=.038;g.add(o);
+   o.name='Painted gate sign';o.position.copy(sign.position);o.position.z+=.053;g.add(o);
   }
  }
  const at=new THREE.Object3D();at.position.set(38.88,1.12,13.2);at.userData.reach=1.7;at.userData.explicitReach=true;g.add(at);

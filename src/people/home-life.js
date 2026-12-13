@@ -5,6 +5,8 @@ import {householdFor,householdNames} from './households.js';
 // Repeatable household routines use the saved town clock, including night workers.
 const minute=m=>((m%1440)+1440)%1440;
 export function sleepHours(profile){
+ // The 04:45 launch needs a full hour for the futon, breakfast and dressing.
+ if(profile.name==='Mrs Sato')return {sleep:1200,wake:205};
  if(profile.canonicalDay&&CANONICAL_REST[profile.name])return CANONICAL_REST[profile.name];
  // Kissa Higa (30 October 2026): his morning set is before bed at nine, not in the middle of a seven-o'clock sleep.
  if(profile.name==='Officer Mori')return {sleep:540,wake:900};

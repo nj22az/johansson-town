@@ -55,26 +55,33 @@ export function shisa(kit,x,y,z,ry=0,scale=1){
  */
 export function redTileHouse(kit,{w=8.4,d=6.8,seed=1,wall=C.plaster}={}){
  const r=rng(seed),W=w/2,D=d/2,floor=.45,eaves=2.85,front=D-1.1,deckBottom=floor-.04;
- kit.block(-W,W,0,floor,-D,front,C.stone,'coral');                  // house footing
- // The veranda's support stops at the timber underside. The old full-height
- // footing penetrated the deck, drawing stone and timber on the same 4 cm-high
- // front and side faces; those faces flashed as the camera moved past Higa.
- kit.block(-W,W,0,deckBottom,front,D,C.stone,'coral');
- kit.block(-W+.05,W-.05,floor,eaves,-D+.05,front,wall,'plaster');               // the house body
- // The verandah deck in front of the doors, and the posts that carry the eave.
- kit.block(-W,W,deckBottom,floor+.02,front,D,C.timberLight);
- for(let i=0;i<=4;i++){const x=-W+.12+i*(w-.24)/4;kit.box(.14,eaves-floor,.14,x,(floor+eaves)/2,D-.12,C.timber);}
- kit.box(w,.18,.16,0,eaves-.09,D-.12,C.timber);                        // the beam over them
- // The front: sliding doors, a timber rail at knee height and paper-and-glass above it.
- kit.block(-W+.05,W-.05,floor,floor+.55,front,front+.04,C.timberLight);
- // Glass sliding doors (garasu-do) above the rail, with the room behind them.
- kit.block(-W+.05,W-.05,floor+.55,eaves-.25,front+.005,front+.03,C.glass,'window');
- for(let i=0;i<=6;i++){const x=-W+.1+i*(w-.2)/6;kit.box(.07,eaves-floor-.25,.05,x,(floor+eaves-.25)/2,front+.04,C.timber);}
- kit.box(w-.1,.06,.05,0,floor+1.5,front+.04,C.timber);
- kit.box(w-.1,.22,.06,0,eaves-.14,front+.04,C.timber);
- // A small window high on each side, and the back.
- for(const side of [-1,1])kit.box(.05,.7,1.1,side*(W-.03),1.95,-D*.3,C.glass,{finish:'window'});
- kit.box(1.4,.7,.05,W*.3,1.95,-D+.03,C.glass,{finish:'window'});
+ // A single continuous stone footing and a thinner timber deck on top.
+ // Join the stone and wood at the bearing without doubly drawing their face.
+ kit.block(-W+.022,W-.022,0,deckBottom,-D+.022,D-.022,C.stone,'coral');
+ kit.block(-W,W,deckBottom-.007,floor+.02,front-.05,D,C.timberLight);
+ // Render only the back and side plaster walls. The front is a real timber
+ // and glazed assembly, not panes and laths over a second plaster surface.
+ const inner=W-.05, wallT=.13, wallHeight=eaves-floor;
+ kit.box(2*(inner-wallT),wallHeight,wallT,0,(floor+eaves)/2+.009,-D+.05+wallT/2,wall,{finish:'plaster'});
+ for(const side of [-1,1])kit.box(wallT,wallHeight-.02,front+D-.05,side*(inner-wallT/2),(floor+eaves)/2+.01,(front-D+.05)/2,wall,{finish:'plaster'});
+ for(let i=0;i<=4;i++){const x=-W+.148+i*(w-.296)/4;kit.box(.14,eaves-floor-.16,.14,x,(floor+eaves-.16)/2,D-.12,C.timber);}
+ kit.box(w,.14,.16,0,eaves-.07,D-.12,C.timber);
+ const sill=floor+.55,lintel=eaves-.25,rail=floor+1.5;
+ const edge=inner-.033,upright=.062,bay=(2*edge-upright)/6,paneDepth=.025;
+ // Rails and frames use the joinery relief, not coplanar surface overlays.
+ for(let i=0;i<=6;i++)kit.box(upright,lintel-floor-.018,.09,-edge+upright/2+i*bay,(floor+lintel)/2+.009,front+.04,C.timber);
+ for(let i=0;i<6;i++){
+  const x=-edge+upright/2+(i+.5)*bay,width=bay-upright-.018;
+  kit.box(width,sill-floor,.065,x,(floor+sill)/2,front+.04,C.timberLight);
+  kit.box(width,.06,.09,x,rail,front+.04,C.timber);
+  for(const [lo,hi] of [[sill+.01,rail-.042],[rail+.042,lintel-.01]])
+   kit.box(width,hi-lo,paneDepth,x,(lo+hi)/2,front+.04,C.glass,{finish:'window'});
+ }
+ kit.block(-edge,edge,lintel+.01,eaves-.03,front-.01,front+.085,C.timber);
+ // Recess into the plaster behind the projecting face. Neither glass
+ // face shares a plane with the render, and the window cannot float.
+ for(const side of [-1,1])kit.box(.105,.7,1.1,side*(W-.019),1.95,-D*.3,C.glass,{finish:'window'});
+ kit.box(1.4,.7,.105,W*.3,1.95,-D+.019,C.glass,{finish:'window'});
  // The roof, and the white lime along its ridge and down its four hips.
  const roofH=1.55,over=.55,Wr=W+over,Dr=D+over,ridge=Math.max(Wr,Dr)*.35,long=Wr>=Dr;
  kit.hipRoof(w,d,roofH,0,eaves,0,C.roof,{overhang:over,ridgeFrac:.35,finish:'tile'});

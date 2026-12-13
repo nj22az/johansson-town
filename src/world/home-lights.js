@@ -1,3 +1,5 @@
+import {REHOUSED} from './mainland-addresses.js';
+import {MAINLAND} from './mainland-plan.js';
 import {KITAHAMA,KITAHAMA_HEIGHTS,KITAHAMA_RESIDENT_HOMES} from './kitahama-layout.js';
 
 import {registerHomeLight,setHomeLight,clearHomeLights} from '../render/window-interior.js';
@@ -50,6 +52,7 @@ export function residentUpAtHome(person,minutes){
  const u=person?.g?.userData;if(!u)return false;
  if(u.indoors!=='home'&&!u.inHome)return false;
  if(u.sleeping)return false;
+ if(u.mainlandMigrantPhase==='home')return true;
  const p=person.profile||{},m=((minutes%1440)+1440)%1440;
  if(!Number.isFinite(p.retire)||!Number.isFinite(p.start))return true;
  return between(m,p.start-75,p.retire);
@@ -70,6 +73,11 @@ export function createHomeLights({people=()=>[]}={}){
   homes.push({id:p.id,slot,residents:KITAHAMA_RESIDENT_HOMES[p.id]||null,routine:HOME_ROUTINES[p.id]||null});
  }
 
+ for(const p of REHOUSED){
+  const x=p.x+MAINLAND.origin[0],z=p.z+MAINLAND.origin[2];
+  const slot=registerHomeLight([x-p.w/2-.15,0,z-p.d/2-.15],[x+p.w/2+.15,5,z+p.d/2+.15]);
+  homes.push({id:p.id,slot,residents:p.names,routine:HOME_ROUTINES[p.old]||null});
+ }
  for(const [id,lo,hi] of heightsBoxes())homes.push({id,slot:registerHomeLight(lo,hi),residents:null,routine:HOME_ROUTINES[id]});
  const state=new Map();
  return {

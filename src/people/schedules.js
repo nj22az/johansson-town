@@ -318,6 +318,7 @@ export function createCastAI({world,player,state,paused,collides,getObserverPosi
   clockMinutes=minutes;const minute=((minutes%1440)+1440)%1440,transit=commuterMode(),day=Math.floor(minutes/1440);
   const outside=[];
   for(const p of world.people){const v=p.profile;if(!v)continue;const g=p.g;
+   if(g.userData.mainlandCommuteControlled){routes.delete(g);continue;}
    if(g.userData.playerControlled){outside.push(p);continue;}
    if(p===thuan&&staffBreak?.active){
     staffBreak.update(dt,residentPlan(v,minutes,rain,state(),transit).place==='nap');

@@ -297,15 +297,8 @@ export const clearedLot=id=>CLEARED_LOTS.find(l=>l.id===id||l.formerly===id);
 export const KITAHAMA_CLEARED=Object.freeze(CLEARED_LOTS.filter(l=>l.district==='Kitahama'));
 /** Every solid a lot's dressing puts down, with its lot: what the colliders and the clearance tests read. */
 export const LOT_PROPS=Object.freeze(CLEARED_LOTS.flatMap(l=>l.dressing.props.map(p=>Object.freeze({...p,lot:l.id,collider:p.builtBy||'lot-'+p.id}))));
-/**
- * The retained Kitahama plots' planting (addendum 2: hedges round plots 1, 2, 3, 8 and the Heights): what is on or over
- * their walls, kept to the walls' own footprints so no gate, nameplate or gutter changes. 8 Kitahama's nameplate says a
- * neighbour waters the bougainvillea while Nao is on the ferry: this is it, spilling over her front wall either side of
- * the gate. The Heights' hedge is Erik's, round lot 6 across the lane.
- */
-export const PLOT_PLANTING=Object.freeze([
- Object.freeze({plot:'kitahama-8',what:'bougainvillea over the front wall',wall:'north',at:Object.freeze([-5.15,-4.05,.75,1.5]),why:'its nameplate: “A neighbour waters the bougainvillea”'}),
-]);
+// The bosun’s wall and its planting moved to Fukugi Terrace.
+export const PLOT_PLANTING=Object.freeze([]);
 
 export const LOT_COLOURS=Object.freeze({earth:0x9a5f40,earthDry:0xb07a52,coral:0xd9cdb0,concrete:0xb9b4a8,steel:0x9aa0a4,galv:0xa9b1b3,
  timber:0x8a6a45,timberDark:0x5d4431,leaf:0x4f7d3e,leafDark:0x3c6a35,net:0x2f5a4a,roof:0x8c9ea3});

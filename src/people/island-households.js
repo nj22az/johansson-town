@@ -1,3 +1,4 @@
+import {replacementHome} from '../world/mainland-addresses.js';
 import {CAST,castMember} from './cast.js';
 import {retiredHomeFallback} from './roster.js';
 
@@ -44,9 +45,12 @@ export const ISLAND_HOMES=Object.freeze([
  home('market','Sakura main office and kitchenette','Sakura','market',{retired:true}),
  // 7, 9, 10, 11 and 12 Kitahama were removed by the housing project of 18 October 2026; 4, 5 and 6 by phase 4 of the
  // consolidation (brief §8: the postman's, Grandmother Chinen's and the former master's houses).
- ...Array.from({length:12},(_,i)=>home('kitahama-'+(i+1),(i+1)+' Kitahama','Kitahama',
+ ...Array.from({length:12},(_,i)=>{
+  const old='kitahama-'+(i+1),next=replacementHome(old);
+  if(next)return home(old,next.address,'Shiosaki',next.id,{island:'mainland'});
+  return home(old,(i+1)+' Kitahama','Kitahama',
   i===0?'resident-home-thuan':i===1?'resident-home-mrs-sato':'home-kitahama-'+(i+1),
-  {retired:[4,5,6,7,9,10,11,12].includes(i+1)})),
+  {retired:[4,5,6,7,9,10,11,12].includes(i+1)});}),
  // Unit assignments are explicit in CAST, never derived from the order of the people list.
  ...HEIGHTS_HOUSES.map(h=>home(h.id,h.name+', Fukugi Lane','Kitahama','home-'+h.id,{buildingId:'kitahama-flats',unit:h.house})),
  // The two logical units that went with the upper storey (phase 3): a save that names one lands at the roster's fallback.

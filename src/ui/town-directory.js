@@ -78,7 +78,7 @@ export function renderTownDirectory(container,{cards=[],places=[],progress={},on
  }
  function homeCard({home,card}){
   const title=home.residents.length?home.residents.join(' · '):'Vacant home';
-  const {article}=makeCard('home',title,home.island==='kitano'?'Kitano-jima':'Minato Island');article.dataset.homeId=home.id;
+  const {article}=makeCard('home',title,home.island==='mainland'?'Shiosaki · Mainland':home.island==='kitano'?'Kitano-jima':'Minato Island');article.dataset.homeId=home.id;
   article.append(el('p','town-address',home.address));
   if(home.unit)article.append(el('p','town-activity','Ground floor · its own gate and front door on Fukugi Lane'));
   if(card.secondaryHomes?.some(h=>h.id===home.id))article.append(el('p','town-activity',card.name+'’s duty berth aboard'));

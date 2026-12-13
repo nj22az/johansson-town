@@ -1,35 +1,12 @@
+import {gateStory} from './okinawa/gate-stories.js';
 import * as THREE from '../../vendor/three.module.js';
-import {MAINLAND_RESIDENCES} from '../people/mainland-residency.js';
+import {MAINLAND_HOME_PLOTS,RESIDENTIAL_LANES,mainlandHomeTarget,replacementHome} from './mainland-addresses.js';
+export {MAINLAND_HOME_PLOTS,RESIDENTIAL_LANES,mainlandHomeTarget,mainlandHomeAt} from './mainland-addresses.js';
 import {castMember} from '../people/cast.js';
 import {createKit,rng} from './okinawa/kit.js';
 import {redTileHouse,hibiscus,potPlant,fukugi} from './okinawa/houses.js';
 import {laundry,planterBoxes,fishCrates} from './okinawa/props.js';
 import {coralStone,nameplate} from './okinawa/signs.js';
-
-const LANE='Fukugi Terrace';
-export const RESIDENTIAL_LANES=Object.freeze([
- Object.freeze({x:-31.5,z:29.2,w:27,d:2.1,h:.025}),
- Object.freeze({x:-31.5,z:46.5,w:27,d:2.1,h:.025}),
- Object.freeze({x:-44.0,z:37.85,w:1.75,d:15.2,h:.025}),
-]);
-const XX=[-41,-34.85,-28.7,-22.55];
-const jp=['佐藤','上原','比嘉','上江洲','ターナー','我那覇','森','リード'];
-const colours=[0xe9dbbc,0xded7ba,0xe3ccac,0xe7d9bb,0xbecbc0,0xd0d8c6,0xe6d6bd,0xecdfc6];
-export const MAINLAND_HOME_PLOTS=Object.freeze(MAINLAND_RESIDENCES.map((h,i)=>{
- const south=i<4,x=XX[i%4],z=(south?33.45:41.95)+[.23,-.12,.36,.15,-.14,.08,-.24,.15][i],
-  d=[5.0,5.25,4.95,5.15,5.22,5.06,5.16,4.95][i],w=[4.67,4.92,4.9,4.71,4.83,4.7,4.74,4.88][i],side=south?-1:1;
- return Object.freeze({...h,x,z,w,d,side,colour:colours[i],jp:jp[i],address:`${h.houseNumber} ${LANE}`,
-  entrance:Object.freeze([x,.02,z+side*(d/2+.81)]),approach:Object.freeze([x,.025,south?29.2:46.5]),
-  facing:south?Math.PI:0});
-}));
-const rectContains=(p,x,z,r=0)=>Math.abs(x-p.x)<p.w/2+r&&Math.abs(z-p.z)<p.d/2+r;
-export const mainlandHomeAt=(x,z,r=0)=>MAINLAND_HOME_PLOTS.find(p=>rectContains(p,x,z,r))||null;
-export function mainlandHomeTarget(id,{origin=[0,0,0]}={}){
- const p=MAINLAND_HOME_PLOTS.find(p=>p.id===id);if(!p)return null;
- const [ox,oy,oz]=origin,trans=([x,y,z])=>[x+ox,y+oy,z+oz];
- return {door:trans(p.entrance),approachPosition:trans(p.approach),entryFacing:p.facing,
-  address:p.address,id:p.id,homeId:p.id,island:'mainland',residents:[...p.names]};
-}
 
 // Paint rows rather than a polka-dot "tile" print. Broken dry-brush
 // edges and dark troughs read at street level without high-contrast shimmer.
@@ -57,7 +34,7 @@ function terraceTiles(doc){
 /** Two short quiet rows of actual homes, the same building kit as Minato.
  * Object activation is a real existing family-house entry when enter+sites
  * are wired. Without that contract, only the household plate can be read. */
-export function buildMainlandResidentialLane({parent,colliders=[],register,origin=[0,0,0],sites,enter,shadows=false}={}){
+export function buildMainlandResidentialLane({parent,colliders=[],register,registerStory,origin=[0,0,0],sites,enter,shadows=false}={}){
  const group=new THREE.Group();group.name='Mainland Fukugi Terrace';group.position.set(...origin);parent?.add(group);
  const kit=createKit({shadows}),built=[],solids=[],textures=[],[ox,oy,oz]=origin;
  const solid=(c,id)=>{const record={...c,id,x:c.x+ox,z:c.z+oz,minY:(c.minY??0)+oy};colliders.push(record);solids.push(record);};
@@ -72,7 +49,7 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,origi
   const i=p.houseNumber-1;
   // Three measured stone treads reach the .47 m timber veranda,
   // starting in the private verge and never across the through walk.
-  for(const [j,h] of [.455,.305,.15].entries())kit.box(.96,h,.225,p.x,h/2,p.z+p.side*(p.d/2+.114+j*.23),0xaba891,{finish:'coral'});
+  for(const [j,h] of [.455,.305,.15].entries())kit.box(.96,h,.225,p.x,h/2,p.z+p.side*(p.d/2+.137+j*.23),0xaba891,{finish:'coral'});
   let hull=[];
   kit.at(p.x,p.z,p.side<0?Math.PI:0,()=>{
    hull=redTileHouse(kit,{w:p.w,d:p.d,seed:220+i,wall:p.colour});
@@ -83,7 +60,7 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,origi
   const borderX=p.x-1.95,borderZ=p.z+p.side*(p.d/2+.3);
   // Address-specific gardens and household objects, not a row of clones.
   // Fits beside the steps; all beds and the narrow service gaps stay private.
-  if([2,4,7].includes(i))hibiscus(kit,borderX,borderZ,{flower:i===2?0xe0b05a:0xbf5b68,size:.36,seed:504+i});
+  if([2,3,4,7].includes(i))hibiscus(kit,borderX,borderZ,{flower:i===2?0xe0b05a:0xbf5b68,size:.36,seed:504+i});
   if([0,2,5,7].includes(i))potPlant(kit,p.x+1.7,borderZ,{size:i===2?.37:.25,seed:17+i});
   if(i===0)solid(planterBoxes(kit,borderX+.2,borderZ,{count:2,seed:401}),p.id+':kitchen-herbs');
   if(i===1)solid(fishCrates(kit,p.x+1.57,p.z+p.side*(p.d/2+.34),{rows:1,cols:1,height:2,seed:96}),p.id+':drying-crates');
@@ -91,10 +68,13 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,origi
   if(i===6)potPlant(kit,p.x+1.78,borderZ,{size:.32,seed:371});
   if(canvas){
    const texture=nameplate(p.jp,p.names.join(' · ')); textures.push(texture);
-   const name=new THREE.Mesh(new THREE.PlaneGeometry(.61,.24),new THREE.MeshBasicMaterial({map:texture}));
+   // Paint directly on the timber face; a separate plane over the sign
+   // fought for depth and the old plate floated in front of the veranda.
+   const timber=new THREE.MeshStandardMaterial({color:0x6a513e,roughness:.84});
+   const painted=new THREE.MeshStandardMaterial({map:texture,roughness:.84});
+   const name=new THREE.Mesh(new THREE.BoxGeometry(.61,.24,.036),[timber,timber,timber,timber,painted,timber]);
    name.name='Household plate '+p.houseNumber;
-   kit.box(.65,.27,.055,p.x+1.14,1.43,p.z+p.side*(p.d/2-.022),0x6a513e);
-   name.position.set(p.x+1.14,1.43,p.z+p.side*(p.d/2+.008));name.rotation.y=p.side<0?Math.PI:0;group.add(name);
+   name.position.set(p.x+(p.w-.296)/4,1.43,p.z+p.side*(p.d/2-.035));name.rotation.y=p.side<0?Math.PI:0;group.add(name);
   }
   const target=mainlandHomeTarget(p.id,{origin});
   const title=p.names.length>2?p.names.slice(0,-1).join(', ')+' & '+p.names.at(-1)+'’s home':p.names.join(' & ')+'’s home';
@@ -103,6 +83,20 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,origi
    x:target.door[0],z:target.door[2],exitPosition:[...target.door],
    homeOwner:p.names[0],homeOwners:[...p.names],isResidence:true,ownRoom:true,familyHome:household,houseKind:'red-tile',opens:'00:00',
    directions:`From the station forecourt, follow the west lane to ${p.address}.`};
+  if(replacementHome(p.old)){
+   site.status='occupied';
+   const bay=(p.w-.296)/4;
+   kit.at(p.x,p.z,Math.PI,()=>{
+    if(i===0)kit.rod([bay,1.24,p.d/2-.08],[bay,1.24,p.d/2+.22],.025,0x96643a);
+    gateStory(kit,p.old,p.d/2-.12,(x,y,z,label,fn)=>{
+     const anchor=new THREE.Object3D();anchor.position.set(x,y,z);anchor.name=label;group.add(anchor);
+     registerStory?.(anchor,label,{id:p.id+'-keepsake',title:label,text:fn()});
+    },(_,label,text)=>text,bay);
+   });
+   // Keep the cook's existing playable kitchen and bedding rather than a generic room.
+   if(p.old==='kitahama-2'){site.ownRoom=false;site.homeEntry=p.old;}
+   site.directions='Take the Shiosaki launch from Minato, then follow the west lane to '+p.address+'.';
+  }
   const post=new THREE.Object3D();post.name=p.id;post.position.set(p.entrance[0],1.2,p.entrance[2]);group.add(post);
   if(enter&&sites){sites.push(site);register?.(post,'Visit '+title,()=>enter(site));}
   else register?.(post,'Read household plate',{id:p.id,title,text:p.address+'\n'+p.names.join(' · ')});

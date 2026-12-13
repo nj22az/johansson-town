@@ -10,6 +10,8 @@ import {residentPlan} from '../src/people/social.js';
 import {RESIDENTS} from '../src/people/residents.js';
 import {buildResidentHome} from '../src/world/interiors/resident-home.js';
 import {KITAHAMA,KITAHAMA_HEIGHTS,plotGate} from '../src/world/kitahama-layout.js';
+import {buildMainlandResidentialLane} from '../src/world/mainland-residential-lane.js';
+import {MAINLAND} from '../src/world/mainland-plan.js';
 import {createBusinesses} from '../src/world/businesses.js';
 import {createTown} from '../src/world/town.js';
 import {buildFamilyHome} from '../src/world/interiors/family-home.js';
@@ -25,11 +27,13 @@ installDOM();globalThis.self=globalThis;
 const sites=createBusinesses(),world=createTown({scene:new THREE.Scene(),sites,mobile:true,shadows:false,register(){},enter(){},onAction(){},getPlayerPosition:()=>new THREE.Vector3()});
 
 // Dr Kakazu retired into Nhung on 22 October 2026 (the owner), and the doctor's flat with him: 20 core, 12 Minato homes.
-test('18 core residents have 11 occupied Minato primary homes and one shared tropical home; the five supporting crew have quarters, not households',()=>{
+buildMainlandResidentialLane({parent:world.group,sites,colliders:world.colliders,origin:MAINLAND.origin,enter(){}});
+test('18 core residents have two mainland homes, nine occupied Minato primary homes and one shared tropical home; the five supporting crew have quarters, not households',()=>{
  assert.equal(CAST.length,23);assert.equal(CAST.filter(p=>!p.supporting).length,18);
- // Twelve primary home ids: eleven occupied on Minato and the Kitano house; nobody names a retired home.
+ // Twelve primary home ids: nine occupied on Minato, two in Shiosaki and the Kitano house; nobody names a retired home.
  const core=CAST.filter(p=>!p.supporting),primaries=new Set(core.map(p=>p.home));assert.equal(primaries.size,12);
- assert.equal([...primaries].filter(id=>{const h=ISLAND_HOUSEHOLDS.find(h=>h.id===id);return h.island==='minato'&&!h.retired;}).length,11);
+ assert.equal([...primaries].filter(id=>{const h=ISLAND_HOUSEHOLDS.find(h=>h.id===id);return h.island==='minato'&&!h.retired;}).length,9);
+ assert.deepEqual(CORE_HOUSEHOLDS.filter(h=>h.island==='mainland').map(h=>h.address),['1 Fukugi Terrace','4 Fukugi Terrace']);
  assert.ok([...primaries].every(id=>!ISLAND_HOUSEHOLDS.find(h=>h.id===id).retired),'no retired home is anybody’s');
  assert.deepEqual(CAST.filter(p=>p.home==='kitano-1').map(p=>p.name),['Johansson','Thuan']);
  assert.deepEqual(CAST.filter(p=>p.home==='kitahama-3').map(p=>p.name),['Nhung','Kōji','Riku'],'Nhung’s family is one household');

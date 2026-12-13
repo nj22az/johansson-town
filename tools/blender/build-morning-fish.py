@@ -57,7 +57,7 @@ def skin(n,pts,faces,m):
 # sign bracket, bay jambs and cover positions preserve the reviewed site plan.
 X,Z=-12.13,11.2
 e,w,s,n=-7.73,-16.53,8.0,14.4
-box('Stone foundation', (X,.075,Z),(8.85,.15,6.45),'stone',.015)
+box('Stone foundation', (X,.05,Z),(8.85,.20,6.45),'stone',.015)
 box('Rear structural wall',(w+.14,1.42,Z),(.28,2.61,6.4),'lime',.014)
 for edge,name in [(s,'South'),(n,'North')]:
     box(name+' lime wall',(X,1.42,edge),(8.8,2.60,.22),'lime',.018)
@@ -69,12 +69,12 @@ for side in [-1,1]:
     pier=(6.4-2.98)/2
     zz=Z+side*(2.98+pier)/2
     box('Lime side pier',(e-.12,1.415,zz),(.24,2.61,pier),'lime',.015)
-    box('Stone splash base',(e+.017,.30,zz),(.046,.49,pier),'stone',.009)
+    box('Stone splash base',(e+.01,.30,zz),(.068,.49,pier),'stone',.009)
     box('Hatch jamb',(e+.01,1.6,Z+side*1.49),(.13,1.19,.084),'cedar',.008)
     box('Steel roller channel',(e+.088,1.594,Z+side*1.461),(.061,1.13,.033),'zinc',.004)
 box('Roller shutter drum casing',(e+.046,2.232,Z),(.241,.20,3.19),'enamel',.020)
 box('Stone hatch apron',(e-.105,.595,Z),(.29,.92,3.0),'lime',.012)
-box('Stainless service sill',(e+.008,1.058,Z),(.34,.062,3.08),'basin',.012)
+box('Stainless service sill',(e+.024,1.058,Z),(.372,.062,3.08),'basin',.012)
 box('Eastern tie beam',(e-.066,2.52,Z),(.21,.41,6.47),'lime',.010)
 for side in [-1,1]:
     edge=Z+side*3.54
@@ -93,12 +93,12 @@ for side in [-1,1]:
     box('Tiled eave fascia',(X,2.691,edge),(9.58,.15,.08),'cedar',.012)
 pipe('Clay ridge cap',(w-.36,3.68,Z),(e+.37,3.68,Z),.097,'terra',14)
 # Recessed door and framed, dark textured glass on the visible return wall.
-box('Recessed timber staff door',(X,.995,s-.132),(.90,1.94,.068),'enamel',.009)
+box('Recessed timber staff door',(X,.995,s-.188),(.90,1.90,.068),'enamel',.009)
 for xx in [X-.48,X+.48]:
-    box('Door jamb',(xx,1.04,s-.127),(.090,2.00,.117),'cedar',.005)
-box('Door lintel',(X,2.015,s-.129),(1.05,.10,.123),'cedar',.005)
+    box('Door jamb',(xx,1.04,s-.136),(.090,2.00,.177),'cedar',.005)
+box('Door lintel',(X,2.015,s-.138),(1.05,.10,.183),'cedar',.005)
 box('Door threshold',(X,.038,s-.203),(1.10,.069,.29),'stone',.012)
-pipe('Service door handle',(X+.33,1.052,s-.181),(X+.48,1.052,s-.181),.016,'basin')
+pipe('Service door handle',(X+.33,1.052,s-.237),(X+.48,1.052,s-.237),.016,'basin')
 for xx in [X-2.08,X+2.17]:
     box('Recessed window shutter bay',(xx,1.52,s-.116),(1.32,.89,.075),'dark',.012)
     box('Textured window glass',(xx,1.52,s-.157),(1.15,.76,.019),'glass')
@@ -111,7 +111,7 @@ AX=-5.28; AZ=11.15
 for zz in [AZ-2.02,AZ+2.02]:
     box('Awning support bolted to paving',(AX,1.24,zz),(.135,2.45,.135),'enamel',.012)
     box('Awning shoe',(AX,.125,zz),(.162,.24,.163),'zinc',.010)
-    box('Base flange',(AX,.032,zz),(.235,.055,.237),'stone',.009)
+    box('Base flange',(AX,.011,zz),(.235,.097,.237),'stone',.009)
     pipe('Canopy diagonal brace',(AX,1.98,zz),(-5.91,2.397,zz),.035,'enamel')
 for zz in [AZ-2.09,AZ-.72,AZ+.72,AZ+2.09]:
     pipe('Awning rafter under sheets',(-7.74,2.55,zz),(-5.04,2.365,zz),.052,'cedar',6)
@@ -122,10 +122,10 @@ for j in range(121):
     for xx,yy in [(-7.8,2.60),(-5.09,2.408)]:P.append((xx,yy+wave,zz))
     if j:F.append((2*j-2,2*j,2*j+1,2*j-1))
 skin('Corrugated painted zinc awning',P,F,'enamel')
-box('Awning front crossbar',(-5.11,2.241,AZ),(.15,.168,4.59),'enamel',.012)
+box('Awning front crossbar',(-5.128,2.262,AZ),(.15,.168,4.59),'enamel',.012)
 box('Awning gutter street edge',(-5.075,2.377,AZ),(.16,.107,4.65),'zinc',.016)
 for zz in [AZ-1.10,AZ+.64]:
-    box('Enamel sign bracket',(-5.069,2.403,zz),(.123,.160,.064),'enamel',.006)
+    box('Enamel sign bracket',(-5.069,2.413,zz),(.123,.160,.064),'enamel',.006)
 # Downpipe onto the apron. It stays behind the adjacent awning post and clears signage.
 zz=AZ+2.02
 pipe('Rainwater offset elbow',(-5.07,2.36,zz),(-5.39,2.18,zz),.032,'zinc')
@@ -135,16 +135,16 @@ for yy in [.43,1.52]:
     box('Downpipe band',(AX-.10,yy,zz),(.093,.052,.082),'enamel',.005)
 # Original counter position and display height. Drain channel and raised rim
 # are separate metal, with gaps at the base for the timber to dry after washing.
-box('Counter frame',(-5.96,.513,AZ),(.86,.95,2.65),'cedar',.017)
+box('Counter frame',(-5.96,.528,AZ),(.86,.98,2.65),'cedar',.017)
 for j in range(15):
     box('Replaceable counter front board',(-5.512,.546,AZ+(j-7)*.177),(.06,.753,.166),'cedar',.005)
-box('Counter skirt rail',(-5.49,.157,AZ),(.074,.10,2.69),'dark',.006)
+box('Counter skirt rail',(-5.461,.157,AZ),(.074,.10,2.69),'dark',.006)
 box('Counter stainless top',(-5.94,1.042,AZ),(.99,.094,2.82),'basin',.024)
 box('Rounded front lip',(-5.447,1.082,AZ),(.036,.054,2.81),'basin',.012)
 box('Back retaining rim',(-6.40,1.109,AZ),(.044,.075,2.77),'basin',.009)
 box('Recessed display tray',(-5.88,1.095,AZ+.17),(.57,.020,1.676),'basin',.008)
 box('Prep return shelf',(-6.46,.931,AZ),(.23,.067,2.35),'cedar',.010)
-box('Apron original site slab',(-6.66,.016,AZ),(3.8,.046,4.75),'stone',.018)
+box('Apron original site slab',(-6.66,-.005,AZ),(3.8,.088,4.75),'stone',.018)
 for i in range(16):
     zz=AZ-.99+i*.127
     box('Washdown channel grating tooth',(-5.36,.043,zz),(.161,.017,.066),'dark',.002)

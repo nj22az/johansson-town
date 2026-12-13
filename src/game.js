@@ -1,3 +1,6 @@
+import {createMainlandMigrantService} from './people/mainland-migrant-service.js';
+import {REHOUSED,relocatedDoor} from './world/mainland-addresses.js';
+import {MAINLAND} from './world/mainland-plan.js';
 import {createNavigation} from './people/navmesh.js';
 import {createVyMainlandCommute,vyOnShiosakiLaunch} from './people/vy-mainland-commute.js';
 import {mainlandLandMass,mainlandSurface,mainlandLocal,launchGangwayPlan} from './world/mainland-plan.js';
@@ -874,7 +877,7 @@ activities=createActivities({say,onShirtChange:(quiet=false)=>{if(swimwear)wearS
   evictIfClosed();}});
 // The player's wash at the coin laundry turns its machine on the town clock (coin-laundry-dressing.js).
 world.laundryWash=activities.state.coinLaundry||null;
-islandPlay=createIslandPlay({world,player,camera,activities,register:reg,aboard:()=>!current&&!!deckUnder(),getMinutes:()=>minutes,getRain:()=>weather,passTime:value=>{minutes+=value;townClock.pass(value);activities.state.clockAhead=townClock.ahead;activities.save();},place:(x,z,_y,facing=0)=>{if(current)leaveRoom();standUpAt(x,z,facing);resetInput();},veil:run=>crossThreshold(run,{chime:false}),enterNaha:()=>crossThreshold(()=>enterRoom(NAHA_ARRIVALS)),leaveNaha:()=>leaveRoom(),mainlandOptions:{sites:SITES,enter:enterFromStreet,shadows,weekday:()=>townCalendarAt(minutes).weekday,onBuilt:m=>{for(const s of m.lane.sites)doors.set(s.id,new THREE.Vector3(...s.door));celPass.apply(scene);lightBudget.update();townSections.invalidate();shopStreetView.invalidate();}}});
+islandPlay=createIslandPlay({world,player,camera,activities,register:reg,aboard:()=>!current&&!!deckUnder(),getMinutes:()=>minutes,getRain:()=>weather,passTime:value=>{minutes+=value;townClock.pass(value);activities.state.clockAhead=townClock.ahead;activities.save();},place:(x,z,_y,facing=0)=>{if(current)leaveRoom();standUpAt(x,z,facing);resetInput();},veil:run=>crossThreshold(run,{chime:false}),enterNaha:()=>crossThreshold(()=>enterRoom(NAHA_ARRIVALS)),leaveNaha:()=>leaveRoom(),mainlandOptions:{sites:SITES,enter:enterFromStreet,shadows,weekday:()=>townCalendarAt(minutes).weekday,onBuilt:m=>{migrantWalk.clearCache();migrantService.invalidatePaths();for(const s of m.lane.sites)doors.set(s.id,new THREE.Vector3(...s.door));celPass.apply(scene);lightBudget.update();townSections.invalidate();shopStreetView.invalidate();}}});
 skiff=createMinatoSkiff({parent:world.group,register:reg,allowBoard:()=>!current&&!seated&&!islandPlay?.active,
  blocked:(x,z,r)=>mainlandLandMass(x,z,r)||!!airportSurface(x,z)||!!islandPlay?.mainland?.vesselNear(x,z,r)
   ||(world.ferry?.ferry.visible&&Math.hypot(x-world.ferry.ferry.position.x,z-world.ferry.ferry.position.z)<17+r),
@@ -1179,6 +1182,21 @@ content={items:BUSINESS_CONTENT_CATALOGUE,objects:new Map()};
 const residentLedger=createResidentLedger(()=>activities.state);
 const townCleanup=createTownCleanup({parent:town,register:reg,action:activities.action,getState:()=>activities.state,blocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>circleHitsRect(x,z,r,c))});
 const npcActivities=createTownActivities({getTargets:()=>interactables,collides:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>circleHitsRect(x,z,r,c)),getPlayerPosition:()=>current?null:player.position,ledger:residentLedger,getState:()=>activities.state});
+// The two households use the same bodies in the street, at work and at sea.
+const migrantDoors=new Map(REHOUSED.map(h=>[h.id,relocatedDoor(h.old)]));
+const [mx,,mz]=MAINLAND.origin;
+const migrantBlocked=(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>!c.moving&&(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c));
+const migrantWalk=createNavigation(migrantBlocked,{step:.45,bounds:{minX:mx-52,maxX:mx+52,minZ:mz-26,maxZ:mz+60}});
+const migrantStreet=createNavigation(migrantBlocked,{step:.45});
+const migrantService=createMainlandMigrantService({
+ person:name=>world.people.find(p=>p.profile.name===name)||neighbours.people.find(p=>p.spec.name===name),
+ home:(_,id)=>migrantDoors.get(id),enabled:(_,id)=>migrantDoors.has(id),
+ groundAt:groundHeight,path:(a,b,port)=>(port==='mainland'?migrantWalk:migrantStreet).path(a,b),
+ townArrival:name=>name==='Mrs Sato'?[25,-39.6]:[8,-38],
+ launchPose:(from,t)=>islandPlay?.mainland?.livePose(from)||vyOnShiosakiLaunch(from,t),
+ releaseActivity:(p,t)=>{if(world.people.includes(p))npcActivities.release?.(p,t);},
+ isPlayer:name=>playerRecipe().name===name,
+});
 castAI=createCastAI({activities:npcActivities,world,player,attends:g=>attention.attends(g),detourRetryMinutes:BUDGET.detourRetryMinutes||0,getObserverPosition:()=>current?doors.get(current.id):player.position,state:()=>activities.state,paused:()=>false,collides:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c))});
 // Stand points (people/stand-points.js): on Linux for everybody; on the web for the residents in view, near, or in the
 // room the player is in, and the rest keep one target a phase (edition.js, full-life.js).
@@ -1409,7 +1427,7 @@ function roomShell(s){
   say('Naha, the top floor of the Hotel Ryūsei. E for the dinner menu.',4);
   setTimeout(()=>{if(!photoStudio?.active&&current?.id===CITY_RESTAURANT.id&&activeRoomLayout?.dinner===dinner)activities.action('city-dinner',CITY_RESTAURANT.title,dinner);},1400);
   return;}
- if(s.familyHome){activeRoomLayout=(s.upperHome?buildUpperHome:buildFamilyHome)({...shared,household:s.familyHome,residents:s.residents,title:s.title,kind:s.houseKind});return;}
+ if(s.familyHome&&s.ownRoom!==false){activeRoomLayout=(s.upperHome?buildUpperHome:buildFamilyHome)({...shared,household:s.familyHome,residents:s.residents,title:s.title,kind:s.houseKind});return;}
  if(s.id==='mayor-home'){activeRoomLayout=buildMayorHome({...shared,sleep:sleepUntilMorning,player:()=>player.position.toArray(),
   // The sliding doors keep their state by id, under the house's own name (johansson-house.js RF6).
   doors:{get:id=>activities.state[HOUSE_SAVE]?.doors?.[id],set:(id,open)=>{const h=activities.state[HOUSE_SAVE]??={schema:2,doors:{}};(h.doors??={})[id]=!!open;activities.save();}},post:{unread:()=>activities.unreadPost,open:()=>activities.post()},television:()=>{const typhoon=weatherMode==='random'&&typhoonAt(minutes);if(!newsOn(minutes))return typhoon?typhoonBulletin(typhoon,minutes):null;const news=eveningNews(activities.state,minutes,{weather:weatherMode==='random'});activities.save();return news;}});
@@ -2103,7 +2121,12 @@ function startWalkingDirections(){
  }
  if(hereKitano===thereKitano)ensureKitanoAt(destination.x,destination.z);
  let goal=destination;
- if(navigationTarget.aboard||hereKitano!==thereKitano){
+ const hereMainland=!!mainlandSurface(start.x,start.z),thereMainland=navigationTarget.island==='mainland'||!!mainlandSurface(destination.x,destination.z);
+ if(!hereKitano&&hereMainland!==thereMainland){
+  goal=hereMainland?{x:mx,z:mz-10.31}:{x:MAINLAND.minato.stand[0],z:MAINLAND.minato.stand[1]};
+  navigationLeg={transfer:true,from:hereMainland?'mainland':'minato',title:'Passenger launch',goal,
+   instructions:'Take the passenger launch to '+(hereMainland?'Minato':'Shiosaki')+'. Directions continue ashore.'};
+ }else if(navigationTarget.aboard||hereKitano!==thereKitano){
   const stop=hereKitano?{id:'kitano-ferry-landing',title:'Kitano ferry landing',door:[AIRPORT_LANDING[0],AIRPORT_LANDING_HEIGHT,AIRPORT_LANDING[1]]}:[...SITES,...(world.landmarks||[])].find(s=>s.id==='ferry-terminal');
   const entrance=targetPoint(stop);
   if(entrance){goal=entrance;navigationLeg={transfer:true,from:hereKitano?'kitano':'minato',title:hereKitano?'Kitano ferry landing':'Port Terminal',goal,
@@ -2132,6 +2155,9 @@ function visitPlace(s){
  if(!s)return false;
  // The gate lives at the action itself, so stale buttons and WebMCP share it.
  if(!travelProgress(activities.state).unlocked)return markPlace(s);
+ // A street shortcut must never land in the unloaded district or skip changing ports.
+ const here=mapPlayer(),there=targetPoint(s);
+ if(!!mainlandSurface(here.x,here.z)!==(s.island==='mainland'||!!(there&&mainlandSurface(there.x,there.z))))return markPlace(s);
  if(current)leaveRoom();placeAtEntrance(s);resetInput();toggleDir(false);clearNavigation();drawMap();say(s.title+' · You took a familiar shortcut.',5);return true;
 }
 function toggleDir(open){if(inspector?.active)return;if(open){townBook?.home();updateDirectory();document.exitPointerLock?.();resetInput();}$('#directory').classList.toggle('hidden',!open);document.body.classList.toggle('town-menu-open',!!open);$('#directoryButton').setAttribute('aria-expanded',String(open));if(open)$('#closeDirectory').focus();else $('#directoryButton').focus();}
@@ -2534,7 +2560,7 @@ function updateWaypoint(){
   button.textContent=navigationTarget.title+' · '+(navigationTarget.aboard?'You’re aboard the Minato Maru. This home is aboard the ferry.':'Continue by ferry · walking directions resume ashore')+' ×';
   button.setAttribute('aria-label','Clear directions to '+navigationTarget.title);return;
  }
- if(navigationLeg?.transfer&&(navigationLeg.waitingForLanding||!navigationTarget.aboard&&navigationLeg.from!==(world.kitano.near(p.x,p.z)?'kitano':'minato'))&&!walkingSample(p)(p.x,p.z).blocked)startWalkingDirections();
+ if(navigationLeg?.transfer&&(navigationLeg.waitingForLanding||!navigationTarget.aboard&&navigationLeg.from!==(mainlandSurface(p.x,p.z)?'mainland':world.kitano.near(p.x,p.z)?'kitano':'minato'))&&!walkingSample(p)(p.x,p.z).blocked)startWalkingDirections();
  if(navigationTarget.trackPerson&&now-navigationRecheck>5000){
   navigationRecheck=now;const card=directoryCards().find(c=>c.name===navigationTarget.trackPerson),next=card?.personTarget;
   if(!next){navigationGeneration++;navigationPath=[];navigationPlan={status:'unreachable',reason:'person-unavailable'};navigationTarget.trackingUnavailable=true;}
@@ -2594,6 +2620,7 @@ function advanceTown(dt,playerPaused,fastForward=false){
     // The ramen counter: an order is cooked for five seconds, then set down in front of you.
     venueService?.update(dt);beerService?.update(dt);ramenPlayerService?.update(dt);
     workplaceResidents.update(dt,minutes,weather);bookshopCustomers.update(dt,minutes);
+    migrantService.update(dt,minutes);
     castAI?.update(dt,minutes,weather);sakuraShop.update(dt);ramenGuests.sync(minutes,dt);ramenMeals.update(dt);satoKitchen?.update(dt);if(BUDGET.neighbourChats&&!catchingUp&&!playerPaused)neighbourChats.update(dt,minutes,weather);else neighbourChats.cancel();
     if(current&&!catchingUp)world.updateLife(dt,elapsed,daylight(minutes),minutes);
     if(!catchingUp){ferryCrew?.update(dt,minutes);vyCommute?.update(dt,minutes);neighbours?.update(dt,minutes,current?null:player.position);}

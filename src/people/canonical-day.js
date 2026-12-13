@@ -62,6 +62,10 @@ export function canonicalDay(name,minutes,rain=false,{kissaClosingHeld=false}={}
   if(m>=FERRY_WORKING_DAY.signOn-15&&m<FERRY_WORKING_DAY.signOff)return {place:'ferry',target:[...points.ferry],activity:'relief bosun’s working week'};
   if(m<FERRY_WORKING_DAY.signOn-15)return homePlan('a late start on his relief week; the sabani stays on the quay');
  }
+ // On duty the bosun sleeps aboard, never walking across open water to her home.
+ // Stay near the vessel until the relief launch leaves on changeover day.
+ if(name==='Ms Uezu'&&(rotaWeek(minutes)===0||Math.floor(minutes/1440)%7===0&&m<421))
+  return {place:'ferry',target:[...points.ferry],activity:m<365||m>=1395?'resting aboard between watches':'aboard as bosun'};
  const rest=canonicalRest(name,minutes);
  // Breakfast at Kissa Higa's counter instead of at home, for a regular whose morning it is (Yui on weekdays; shop-days.js).
  if(rest&&!(rest.id==='breakfast'&&kissaVisitAt(name,minutes)))return {...homePlan(rest.activity),rest:rest.id};

@@ -5,7 +5,7 @@ export async function fetchNetLoft(){
  const {GLTFLoader}=await import('../../vendor/GLTFLoader.js');
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{
-  const path=assetURL('models/shiosaki/net-loft.glb?v=net-loft-1');
+  const path=assetURL('models/shiosaki/net-loft.glb?v=net-loft-2');
   const r=await fetch(path,{signal:controller.signal});
   if(!r.ok)throw Error('Net Loft model HTTP '+r.status);
   return (await new GLTFLoader().parseAsync(await r.arrayBuffer(),new URL('.',path).href)).scene;

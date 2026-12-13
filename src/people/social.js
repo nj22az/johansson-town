@@ -1,3 +1,4 @@
+import {mainlandMigrantPhase} from './mainland-migrant-service.js';
 import {shopDayPlan} from './shop-days.js';
 import {canonicalDay} from './canonical-day.js';
 import {calledToQuay} from './shore-duty.js';
@@ -448,6 +449,16 @@ export function standPlan(name,minutes,place){
 }
 /** Every caller shares one daily plan, including sleep in the residents' actual homes. */
 export function residentPlan(profile,minutes,rain=false,state=null){
+ if(profile?.name==='Mrs Sato'||profile?.name==='Ms Uezu'){
+  const m=minuteOfDay(minutes),trip=mainlandMigrantPhase(profile.name,minutes);
+  if(trip?.phase==='home')return {place:'home',target:profile.home,activity:trip.rest?'sleeping':'at home on Fukugi Terrace'};
+  if(trip)return {place:'stroll',target:[2.15,-76.4],activity:'travelling on the Shiosaki launch'};
+  if(profile.name==='Mrs Sato'){
+   if(m<420)return {place:'stroll',target:[25,-39.6],activity:'buying fish for the stock at the auction'};
+   if(m<900)return {place:'ramen',target:RAMEN_DOOR,activity:m<660?'preparing the stock':m<840?'cooking the lunch ramen at Sato Ramen':'washing up after the lunch shift'};
+   return {place:'stroll',target:[25,-39.6],activity:'checking tomorrow’s catch before the launch'};
+  }
+ }
  if(profile?.canonicalDay){const plan=canonicalDay(profile.name,minutes,rain);if(plan)return plan;}
  // Chin is the ferry's motorman (ferry-crew.js): signed on through the ship's day, his body the crew controller's
  // (ferry-crew-aboard.js hides this one), before any errand, happening or Saturday night; the bench and the izakaya

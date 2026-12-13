@@ -66,14 +66,14 @@ material('hemp',(.65,.56,.37))
 material('cork',(.75,.49,.25))
 # Game metres. Keep the existing private loft envelope and the public 5 m lane.
 X,Z,west,east,south,north=12.15,13,7.85,16.45,10.10,15.90
-box('Raised limestone foundation',(X,.052,Z),(8.70,.107,5.88),'stone',.026)
+box('Raised limestone foundation',(X,.032,Z),(8.70,.156,5.88),'stone',.026)
 for x,name in [(west,'Street'),(east,'Yard')]:
-    box(name+' limewashed wall',(x+(.09 if x==west else -.09),1.41,Z),(.18,2.60,5.80),'lime',.024)
+    box(name+' limewashed wall',(x+(.09 if x==west else -.09),1.39,Z),(.18,2.64,5.80),'lime',.024)
     box(name+' splash skirting',(x,.229,Z),(.066,.295,5.83),'stone',.013)
     skin(name+' plaster gable',[(x,2.700,south),(x,3.54,Z),(x,2.700,north)],[(2,1,0) if x==west else (0,1,2)],'lime')
 for z,s in [(south,-1),(north,1)]:
-    box('Limewashed return wall',(X,1.41,z-s*.09),(8.60,2.60,.18),'lime',.021)
-    box('Splash skirting at return wall',(X,.23,z),(8.60,.30,.066),'stone',.01)
+    box('Limewashed return wall',(X,1.39,z-s*.09),(8.60,2.64,.18),'lime',.021)
+    box('Splash skirting at return wall',(X,.23,z),(8.65,.30,.066),'stone',.01)
     box('Cedar eave fascia',(X,2.65,z+s*.34),(9.46,.18,.11),'cedar',.014)
     for j in range(7):
         a,b=j/7,(j+1)/7+.026
@@ -88,23 +88,23 @@ pipe('Clay ridge roll',(7.37,3.627,Z),(16.93,3.627,Z),.085,'terra',14)
 # Recess reads as depth: glazing sits behind a separate sill, rails and storm louvers.
 for z in [11.77,14.58]:
     box('Timber window box',(7.807,1.57,z),(.096,.94,1.34),'dark',.013)
-    box('Glazing behind sash',(7.748,1.58,z),(.022,.78,1.18),'glass')
-    for zz in [-.617,0,.617]:box('Painted sash stile',(7.71,1.59,z+zz),(.075,.90,.048),'enamel',.006)
-    for y in [1.15,1.58,2.02]:box('Painted sash rail',(7.707,y,z),(.08,.048,1.29),'enamel',.006)
+    box('Glazing behind sash',(7.748,1.58,z),(.022,.78,1.15),'glass')
+    for zz in [-.617,0,.617]:box('Painted sash stile',(7.678,1.59,z+zz),(.075,.90,.048),'enamel',.006)
+    for y in [1.15,1.58,2.02]:box('Painted sash rail',(7.675,y,z),(.08,.048,1.29),'enamel',.006)
     box('Sloped stone sill',(7.72,1.105,z),(.20,.08,1.41),'stone',.012)
     for zz in [z-.82,z+.82]:
-        box('Storm shutter back',(7.801,1.56,zz),(.10,.87,.28),'cedar',.01)
-        for i in range(8):box('Fixed louver blade',(7.728,1.22+i*.099,zz),(.068,.040,.224),'cedar',.005)
+        box('Storm shutter back',(7.781,1.56,zz),(.10,.87,.24),'cedar',.01)
+        for i in range(8):box('Fixed louver blade',(7.708,1.22+i*.099,zz),(.068,.040,.224),'cedar',.005)
 # Load from the south return, not through the hanging net. Keep the
 # threshold within the old staff-only frontage and clear of the repair table.
 D=9.68
-box('Loft staff door frame',(D,1.094,9.996),(1.03,2.06,.146),'dark',.016)
+box('Loft staff door frame',(D,1.094,9.971),(1.03,2.06,.146),'dark',.016)
 for i in range(7):box('Loft staff door stile board',(D-.39+i*.128,1.083,9.898),(.122,1.87,.093),'enamel',.007)
 for y in [.49,1.69]:box('Cross rail and strap backing',(D,y,9.837),(.93,.109,.045),'cedar',.008)
 box('Loading threshold',(D,.056,9.87),(1.12,.105,.38),'stone',.019)
 pipe('Wrought lever handle',(D+.29,1.07,9.81),(D+.14,1.07,9.81),.018,'zinc',10)
 # Braced work canopy. Upturned eave rim catches runoff; drain outside staff path.
-box('Concrete wash apron',(6.91,.023,13.67),(2.93,.041,4.84),'stone',.02)
+box('Concrete wash apron',(6.91,-.007,13.67),(2.93,.101,4.84),'stone',.02)
 for z in [11.88,15.52]:
     box('Net-rack and canopy post',(6.9,1.209,z),(.137,2.37,.137),'cedar',.012)
     box('Galvanised post foot',(6.9,.127,z),(.179,.235,.179),'zinc',.012)
@@ -112,7 +112,7 @@ for z in [11.88,15.52]:
     pipe('Knee brace',(6.9,1.95,z),(7.49,2.42,z),.044,'cedar',8)
 for z in [11.63,12.95,14.38,15.75]:
     pipe('Wood canopy rafter',(6.70,2.389,z),(7.92,2.55,z),.045,'cedar',8)
-box('Header carries the canopy',(6.9,2.348,13.72),(.138,.146,4.23),'enamel',.012)
+box('Header carries the canopy',(6.9,2.348,13.72),(.168,.146,4.23),'enamel',.012)
 p=[];f=[]
 for j in range(101):
     z=11.57+j*.0428

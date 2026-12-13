@@ -1,6 +1,6 @@
 import {assetURL} from '../assets.js';
 
-export const MORNING_FISH_MODEL='models/shiosaki/morning-fish.glb?v=fish-frontage-1';
+export const MORNING_FISH_MODEL='models/shiosaki/morning-fish.glb?v=fish-frontage-2';
 
 export async function fetchMorningFish(){
  const {GLTFLoader}=await import('../../vendor/GLTFLoader.js');

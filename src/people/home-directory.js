@@ -1,3 +1,4 @@
+import {relocatedDoor} from '../world/mainland-addresses.js';
 import {NAKAMURA_HOME_DOOR} from '../world/nakamura-plan.js';
 import {CAST,castMember} from './cast.js';
 import {householdAtHome,homeForResident,secondaryHomesFor,activeHomeForResident,householdTitle} from './island-households.js';
@@ -54,7 +55,8 @@ const FALLBACK_GEOMETRY=Object.freeze({
  */
 function homeGeometry(h){
  if(h.retired)return h.fallback&&FALLBACK_GEOMETRY[h.fallback]?FALLBACK_GEOMETRY[h.fallback]():null;
- const id=h.home;
+ const id=h.home,next=relocatedDoor(id);
+ if(next)return {...point(next.door),entrancePosition:next.door,entryFacing:next.entryFacing};
  const plot=KITAHAMA.plots.find(p=>p.id===id)||NISHI.plots.find(p=>p.id===id)||EAST_BACK.plots.find(p=>p.id===id);
  if(plot){const g=plotGate(plot);return {...point(g.door),y:id.startsWith('kitahama-')?KITAHAMA.y+.02:.02,entryFacing:g.inward};}
  const house=KITAHAMA_FLATS.find(p=>p.id===id);
@@ -83,9 +85,10 @@ function homeGeometry(h){
 function recordForHome(h,siteIndex){
  if(!h)return null;
  // A retired home's target is the public place its records land at (the registered site when the town is built).
- const site=h.retired?h.fallback?siteIndex.get(h.fallback):null:siteIndex.get(canonicalHomeId(h.entranceSiteId)),fallback=homeGeometry(h),p=sitePoint(site)||fallback;
+ const site=h.retired?h.fallback?siteIndex.get(h.fallback):null:siteIndex.get(canonicalHomeId(h.entranceSiteId)),fallback=homeGeometry(h),p=h.island==='mainland'?point(site?.door)||fallback:sitePoint(site)||fallback;
  const directions=h.retired?h.retainedBuilding?h.address+' is vacant; the building remains and has no private home entrance.':h.address+' has been removed; ask at '+(site?.title||'the town hall')+'.':
   h.aboard?'The home is aboard the Minato Maru. Start at the Port Terminal and check where the ferry is berthed.':
+  h.island==='mainland'?'Take the Shiosaki launch from Minato, then follow the west lane to '+h.address+'.':
   h.island==='kitano'?'Take the ferry to Kitano-jima, then follow the hamlet lane to '+h.address+'.':
   h.unit?h.address+' · its own gate and front door on Fukugi Lane.':
   'Follow the walking route to '+h.address+'. The entrance identifies the household.';
@@ -140,7 +143,7 @@ function currentRecord(person,entity,siteIndex,minutes){
   if(localPhase?.home)return {activity:u.activity||'At home',locationLabel:activeHome?.address,source:'live',indoors:true,target:activeHome?.target||null};
   const position=worldPoint(g);
   if(visibleInWorld(g)&&finite(position))return {activity:u.activity||spec?.role||phase.activity,locationLabel:u.locationLabel||'On the island',source:'live',
-   target:makeTarget('person-'+slug(person.name),person.name,position,{kind:'person',personName:person.name,island:position.x>100?'kitano':'minato'})};
+   target:makeTarget('person-'+slug(person.name),person.name,position,{kind:'person',personName:person.name,island:position.x< -200?'mainland':position.x>100?'kitano':'minato'})};
  }
  const target=placeTarget(phase.place,siteIndex);
  return {activity:phase.activity,locationLabel:target?.address||target?.title||phase.place,source:'schedule',target:target||null};

@@ -114,7 +114,7 @@ test('every dressed lot can be walked into from Main Street, and what it offers 
 });
 
 test('the retained plots keep their gates, nameplates and gutters; their planting stays on their walls',()=>{
- assert.deepEqual(KITAHAMA.plots.map(p=>p.id),['kitahama-1','kitahama-2','kitahama-3','kitahama-8']);
+ assert.deepEqual(KITAHAMA.plots.map(p=>p.id),['kitahama-1','kitahama-3']);
  for(const pl of PLOT_PLANTING){
   const p=KITAHAMA.plots.find(q=>q.id===pl.plot),gate=plotGate(p,0).door;
   for(const x of pl.at){assert.ok(x>p.minX+.3&&x<p.maxX-.3,pl.plot+' planting on its own wall');assert.ok(Math.abs(x-gate[0])>1.5,pl.plot+' planting clear of the gate, its shisa and its nameplate');}
