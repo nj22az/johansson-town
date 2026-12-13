@@ -23,7 +23,7 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  // Builders emit local colliders. Mutable station gate stays linked to the
  // walking grid by using the world-origin native constructor for that builder.
  const shifted=[];
- const port=buildMainlandPort({parent:group,colliders:shifted,register:onRead});
+ const port=buildMainlandPort({parent:group,colliders:shifted,register:onRead,shadows});
  const town=buildMainlandFishingTown({parent:group,colliders:shifted,register:onRead,shadows});
  buildShiosakiTerrain(group);
  buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});

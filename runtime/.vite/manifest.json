@@ -65,8 +65,8 @@
       "_resident-personalities-CR81pzcl.js"
     ]
   },
-  "_game-COCVEEcg.js": {
-    "file": "game-COCVEEcg.js",
+  "_game-CKRBLOCw.js": {
+    "file": "game-CKRBLOCw.js",
     "name": "game",
     "isDynamicEntry": true,
     "imports": [
@@ -232,7 +232,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-DsySxvam.js",
+    "file": "boot-Do2_oCYk.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -244,7 +244,7 @@
       "_pixar-BB1SR_3R.js",
       "_pixar-BB1SR_3R.js",
       "touch-ui.js?ui=controls-3",
-      "_game-COCVEEcg.js",
+      "_game-CKRBLOCw.js",
       "webmcp.js",
       "webmcp-characters.js"
     ]
@@ -360,13 +360,13 @@
     ]
   },
   "src/world/mainland.js": {
-    "file": "mainland-BeqB55cQ.js",
+    "file": "mainland-CcdYxdjU.js",
     "name": "mainland",
     "src": "src/world/mainland.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-DUVX4iGn.js",
-      "_game-COCVEEcg.js",
+      "_game-CKRBLOCw.js",
       "_halloween-u5q6p0bl.js",
       "_fish-DrrU54AC.js",
       "_actors-QjXXe43d.js",
@@ -387,6 +387,7 @@
       "_thuan-voice-Dz-XGNqd.js"
     ],
     "dynamicImports": [
+      "_compact-shops-DUVX4iGn.js",
       "_compact-shops-DUVX4iGn.js",
       "_compact-shops-DUVX4iGn.js"
     ]
