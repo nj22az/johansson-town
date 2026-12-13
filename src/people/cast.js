@@ -60,7 +60,7 @@ export const CAST=Object.freeze([
  // 1 Front-Row Yard is history, their friendship is not. Since 22 October 2026 (the owner) she is the island doctor,
  // Dr Kakazu's post and patients hers (people/clinic-hours.js): surgery weekdays and Saturday morning, and the town's
  // paper in the evening at the back bench of the old Front-Row shop, whose books and stationery Sakura sells now.
- person('Nhung',{sex:'f',age:37,home:'kitahama-3',work:'clinic',family:'Nguyen',purpose:'the island doctor: surgery at the town hall clinic, house calls, on call at night; prints the town’s small paper in the evenings at the old Front-Row shop; the eldest sister; Sakura’s Sunday clerk; Kōji’s wife and Riku’s mother',
+ person('Nhung',{sex:'f',age:37,home:'kitahama-3',work:'clinic',family:'Nguyen',purpose:'the island doctor: the emergency room at the town hall, house calls, on call at night; prints the town’s small paper in the evenings at the old Front-Row shop; the eldest sister; Sakura’s Sunday clerk; Kōji’s wife and Riku’s mother',
   day:[['07:00','kitahama-3','breakfast with Kōji and Riku'],['08:45','clinic','morning surgery'],['12:00','clinic','the morning’s notes, then lunch'],['13:00','park','lunch with her sisters'],['14:00','clinic','afternoon surgery and house calls'],['17:00','sakura','Thuan at Sakura’s counter'],['18:00','kitahama-3','supper with Kōji and Riku'],['19:30','books','the paper’s page at the back bench',{stand:'frontrow-paper'}],['21:00','kitahama-3','home, on call']]}),
  person('Kōji',{sex:'m',age:38,home:'kitahama-3',work:'fish-auction',family:'Nguyen',purpose:'fishes on his own sabani and sorts the catch at the fish auction and the ice plant; the ferry’s relief bosun on Ms Uezu’s week off; drives Sakura Trading’s round in his kei truck on his weeks ashore (Tuesdays and Fridays from 10:30, paid by the round; Higa Liquor’s until it closed; commerce/trade-round.js)',
   day:[['04:30','fish-auction','the morning auction'],['09:00','ice-plant','ice for the boats'],['12:00','kitahama-3','home to sleep'],['15:00','net-ground','the nets at his net ground: mending, and taking them down before dark',{stand:'koji-nets'}],['17:30','boatyard','his own sabani on the west quay'],['18:30','kitahama-3','supper with Nhung and Riku']]}),
@@ -84,8 +84,8 @@ export const CAST=Object.freeze([
  // The town's people.
  person('Mrs Sato',{sex:'f',age:68,home:'kitahama-2',work:'sato-ramen',family:'Sato',purpose:'cooks at Sato Ramen; buys fish at the morning auction; the izakaya’s rival for the evening crowd',
   day:[['05:30','fish-auction','the morning auction'],['07:00','sato-ramen','the stock pot',{stand:'ramen-stock'}],['11:00','sato-ramen','lunch service',{stand:'ramen-lunch'}],['21:00','kitahama-2','home']]}),
- person('Officer Mori',{sex:'m',age:45,home:'koban',work:'koban',family:'Mori',purpose:'the island’s police officer: the desk at Minato Police Station from four, the night patrol',
-  day:[['09:00','koban','asleep after the night patrol'],['13:00','sato-ramen','lunch'],['16:00','koban','the desk',{stand:'station-desk'}],['21:00','main-street','the night patrol'],['02:00','koban','home upstairs at the station']]}),
+ person('Officer Mori',{sex:'m',age:45,home:'koban',work:'koban',family:'Mori',purpose:'the island’s police officer: the desk at Minato Police Office from four, the night patrol',
+  day:[['09:00','koban','asleep after the night patrol'],['13:00','sato-ramen','lunch'],['16:00','koban','the desk',{stand:'station-desk'}],['21:00','main-street','the night patrol'],['02:00','koban','home upstairs at the police office']]}),
   // Sverker Reed (roster.js: the old Harbour master's keys and Mr Fujita's Minato linesman duty since phase 2): the harbour
  // agent, an American former merchant seaman long settled here; the town still calls him the harbour master.
  person('Sverker',{sex:'m',age:58,home:'office',work:'office',family:'Reed',purpose:'harbour agent: runs the harbour office, the berth radio, the moorings, the cargo yard and the freight book, and takes the Minato Maru’s lines at every call; an American former merchant seaman, long settled here',
@@ -216,7 +216,7 @@ export const PLACES=Object.freeze({
  workshop:{name:'Chin & Tetsuo Repairs',keepers:['Chin','Tetsuo']},
  office:{name:'Harbour Office, the cargo yard and the freight book',keepers:['Sverker']},
  koban:{name:'Minato Koban',keepers:['Officer Mori']},
- clinic:{name:'Town hall clinic',keepers:['Nhung']},
+ clinic:{name:'Minato Emergency Room',keepers:['Nhung']},
  'town-hall':{name:'Town hall',keepers:['Nhung']},
  school:{name:'The island school',keepers:['Miss Higa']},
  onsen:{name:'Umi-no-yu',keepers:['Christina','Miss Higa','Tetsuo']},

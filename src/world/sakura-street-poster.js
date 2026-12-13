@@ -32,18 +32,24 @@ export const SAKURA_STREET_POSTER=Object.freeze({
 });
 
 /** The poster on its board, in its place. Returns the group (added to `parent`). */
-export function addSakuraStreetPoster(parent,{load=url=>new THREE.TextureLoader().load(url)}={}){
+export function addSakuraStreetPoster(parent,{mount=null,load=url=>new THREE.TextureLoader().load(url)}={}){
  const P=SAKURA_STREET_POSTER,B=P.board,mm=v=>v/1000,out=P.normal[2];
- const g=new THREE.Group();g.name='Sakura street poster · Blue Coral';parent.add(g);
+ const x=mount?.x??P.centre.x,y=mm(mount?.y??P.centre.y),z=mount?.z??P.wallFace;
+ const g=new THREE.Group();g.name='Sakura street poster · '+(mount?'Harbour Park':'Blue Coral');parent.add(g);
  const paint=new THREE.MeshStandardMaterial({color:B.colour,roughness:.8});
  const print=new THREE.MeshBasicMaterial({color:0xfff4de,toneMapped:false});
  if(globalThis.document?.baseURI){const t=load(assetURL(P.asset));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;print.map=t;print.color.set(0xffffff);}
  // the board on the plaster, its face toward the street below (-z); the paper pasted on it, a 16 mm painted margin
  const board=new THREE.Mesh(new THREE.BoxGeometry(mm(B.w),mm(B.h),mm(B.t)),paint);
- board.name='Sakura street poster board';board.position.set(P.centre.x,mm(P.centre.y),P.wallFace+out*mm(B.t)/2);g.add(board);
+ board.name='Sakura street poster board';board.position.set(x,y,z+out*mm(B.t)/2);g.add(board);
  const paper=new THREE.Mesh(new THREE.PlaneGeometry(mm(P.paper[0]),mm(P.paper[1])),print);
  // 3 mm proud of the board's face, beyond the town's 2 mm depth guard; turned to face -z
- paper.name='Sakura street poster print';paper.rotation.y=Math.PI;paper.position.set(P.centre.x,mm(P.centre.y),P.wallFace+out*(mm(B.t)+.003));g.add(paper);
+ paper.name='Sakura street poster print';paper.rotation.y=Math.PI;paper.position.set(x,y,z+out*(mm(B.t)+.003));g.add(paper);
+ if(mount?.legs)for(const d of [-.63,.63]){
+  const h=y+mm(B.h)/2-.025;
+  const post=new THREE.Mesh(new THREE.BoxGeometry(.115,h,.12),paint);
+  post.name='Grounded poster mounting post';post.position.set(x+d,h/2,z+.045);g.add(post);
+ }
  g.userData.poster=P;
  return g;
 }

@@ -58,13 +58,13 @@ const B=SCHOOL.building;
  * The campus split into its own buildings (briefs/town-hall-zone.md, phase S; the owner, 21 October 2026: "Could this zone
  * be subdivided into individual structures"), on the old block's line (z 36.5–44.5) with a 1.5 m passage between each
  * through to Kitahama's north lane behind (kitahama-layout.js northLane, from z 44.5): the school with its entrance and clock tower, the Community Hall (the kitchen, the register, the meeting
- * room), and the clinic with the doctor's flat. Every door stands where it stood, so the rooms and the routines are the
+ * room), and the emergency room with its equipment store. Every door stands where it stood, so the rooms and the routines are the
  * same. Each has its own veranda, roof, parapet, colour and name.
  */
 export const TOWN_HALL_BUILDINGS=Object.freeze([
  {id:'school',name:'Minato Elementary School',sign:'Minato Elementary School',minX:B.minX,maxX:24.0,wall:0xece5d2,columns:[B.minX,18.07,21.64,24.0]},
  {id:'community-hall',name:'Minato Community Hall',sign:'Minato Community Hall',minX:25.5,maxX:31.5,wall:0xe3eadb,columns:[25.5,28.5,31.5]},
- {id:'clinic',name:'Minato Clinic',sign:'Minato Clinic',minX:33.0,maxX:B.maxX,wall:0xf3f1ea,columns:[33.0,36.25,B.maxX]},
+ {id:'clinic',name:'Minato Emergency Room',sign:'港救急処置室',minX:33.0,maxX:B.maxX,wall:0xf3f1ea,columns:[33.0,36.25,B.maxX]},
 ].map(b=>Object.freeze({...b,columns:Object.freeze(b.columns)})));
 /** The passages between the buildings, from the breezeway through to the lane behind. */
 export const TOWN_HALL_PASSAGES=Object.freeze(TOWN_HALL_BUILDINGS.slice(1).map((b,i)=>Object.freeze({minX:TOWN_HALL_BUILDINGS[i].maxX,maxX:b.minX,minZ:SCHOOL.corridor.minZ,maxZ:SCHOOL.seawall.south})));

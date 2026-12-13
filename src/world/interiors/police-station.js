@@ -7,7 +7,7 @@ import {sleepHours} from '../../people/home-life.js';
 import {POLICE_STATION as S} from '../police-station-layout.js';
 
 /**
- * Inside Minato Police Station (police-station-layout.js, police-station.js).
+ * Inside Minato Police Office (police-station-layout.js, police-station.js).
  *
  * The room's frame, as every room in the town has it: the street door's wall at +z, so you walk in facing -z. Its +x is
  * the plaza side (south in the world), its -x the side towards Higa Liquor (north), -z the back. One room unit is one
@@ -102,7 +102,7 @@ const clockFace=()=>paint(128,128,(ctx,w,h)=>{ctx.fillStyle='#27304d';ctx.beginP
  ctx.strokeStyle='#27304d';ctx.lineCap='round';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w/2-w*.2,h/2-h*.08);ctx.stroke();ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w/2+w*.3,h/2-h*.12);ctx.stroke();});
 
 export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action,exit}){
- const group=new THREE.Group();group.name='Minato Police Station interior';room.add(group);
+ const group=new THREE.Group();group.name='Minato Police Office interior';room.add(group);
  const ground=new THREE.Group();ground.name='Police station ground floor';group.add(ground);
  const upper=new THREE.Group();upper.name='Police station first floor';group.add(upper);
  const G=createKit(),U=createKit();
@@ -146,8 +146,8 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  };
  // Ground: the glass doors, the counter window, the lobby's side window over the stair foot, the stair's window, the
  // holding room's high window (barred outside), the WC's.
- pane(G,'+z',1.7,2.9,0,2.1);for(const x of [1.7,2.3,2.9])G.block(x-.03,x+.03,0,2.16,B.maxZ-.05,B.maxZ,0xb9bfbf);
- pane(G,'+z',-2.6,-1.0,.95,2.05);pane(G,'+x',1.0,2.6,1.0,2.0);pane(G,'+x',-1.1,-.4,1.25,1.95);pane(G,'-x',-1.1,-.5,1.9,2.3);pane(G,'-z',-3.25,-2.75,1.6,1.9);
+ pane(G,'+z',1.7,2.9,0,2.1);
+ pane(G,'+z',-2.6,-1.0,.95,2.05);pane(G,'+x',1.0,2.6,1.0,2.0);pane(G,'+x',-1.06,-.4,1.25,1.95);pane(G,'-x',-1.1,-.5,1.9,2.3);pane(G,'-z',-3.25,-2.75,1.6,1.9);
  // Upstairs: his two windows over Main Street, the plaza window by the desk, the back room's and the north ones.
  pane(U,'+z',-2.4,-.6,FLOOR2+.88,FLOOR2+2.08);pane(U,'+z',.8,2.6,FLOOR2+.88,FLOOR2+2.08);pane(U,'+x',.8,2.4,FLOOR2+.88,FLOOR2+2.08);
  pane(U,'+x',-1.6,-.4,FLOOR2+.88,FLOOR2+2.08);pane(U,'-x',1.2,2.6,FLOOR2+.88,FLOOR2+1.88);pane(U,'-x',-1.0,-.2,FLOOR2+.88,FLOOR2+1.88);
@@ -157,10 +157,10 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  // ── The lobby ──
  // The counter: public on the lobby side, the duty side behind it. Its end is open, between the counter and the
  // stair, for the officer to come round to the visitor.
- G.block(-.2,1.8,0,1.0,.55,1.05,C.counter);G.block(-.25,1.85,1.0,1.05,.5,1.1,C.counterTop);solid(-.2,1.8,.55,1.05,0,1.05);
+ G.block(-.2,1.8,0,1.0,.55,1.05,C.counter);G.block(-.23,1.85,1.0,1.05,.5,1.05,C.counterTop);solid(-.2,1.8,.55,1.05,0,1.05);
  G.box(.1,.06,.1,1.3,1.08,.95,0xc9b26a,{finish:'metal'});G.cyl(.05,.06,.05,1.3,1.12,.95,0xd9c27a,{segments:12,finish:'metal'});
  G.sign(plate('Reception'),.5,.16,.5,1.15,1.02,{name:'Reception plate',depth:.02});
- spot(ground,[1.3,1.15,1.15],'Ring the counter bell','read','The counter bell','Ding.\n\nFrom four in the afternoon until ten Officer Mori is at the desk, and he looks up from the incident log: “Lost something, or found something?”\nIn the morning he is asleep upstairs after the night patrol. The card under the bell says: Please ring once and wait. In an emergency, dial 110 from any telephone.');
+ spot(ground,[1.3,1.15,1.15],'Ring the counter bell','read','The counter bell','Ding.\n\nFrom four in the afternoon until nine Officer Mori is at the desk, and he looks up from the incident log: “Lost something, or found something?”\nIn the morning he is asleep upstairs after the night patrol. The card under the bell says: Please ring once and wait. In an emergency, dial 110 from any telephone.');
  // The partition between the lobby and the counter-window bay, with the notice board and the clock on the lobby side.
  G.block(-.25,-.15,0,CEIL1,1.05,B.maxZ,C.wall);G.block(-.15,-.13,0,.9,1.05,B.maxZ,C.wainscot);solid(-.27,-.13,1.05,B.maxZ,0,CEIL1);
  G.sign(lobbyNotices(),1.5,1.0,-.12,1.7,2.2,{ry:Math.PI/2,name:'Lobby notice board',edge:C.timber,depth:.03});
@@ -180,8 +180,8 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  G.rod([-1.0,.75,3.12],[-1.0,1.05,3.12],.015,C.green);G.box(.2,.1,.14,-1.0,1.1,3.05,C.green);
  G.box(.44,.05,.42,-1.8,.45,2.35,C.navy);G.cyl(.03,.03,.42,-1.8,.22,2.35,C.grey,{segments:6});G.box(.42,.42,.05,-1.8,.7,2.15,C.navy);
  G.sign(calendar(),.36,.5,-1.75,2.35,B.maxZ-.03,{ry:Math.PI,name:'Calendar',depth:.01});
- spot(ground,[-1.7,.95,2.75],'Read the incident log','read','Minato Police Station · incident log','13 Sep, 22:00. Night patrol: Main Street, the quay, the pier, back. Nothing to report.\n14 Sep, 01:15. A cat in a fish crate at the quay. The cat declined to give a statement.\n14 Sep, 03:30. The lamp outside Sakura flickering again; noted for the electrician.\n14 Sep, 16:20. A visitor from Naha asked the way to Umi-no-yu. Walked him to the corner.\n14 Sep, 17:15. Flag down.\n\n— Mori');
- spot(ground,[-2.4,.95,2.75],'Inspect the window telephone','inspect','The station telephone','A black desk telephone with the harbour office, the clinic, the ferry office and the town hall taped to its base. After ten at night it rings upstairs as well, and on the patrol radio.');
+ spot(ground,[-1.7,.95,2.75],'Read the incident log','read','Minato Police Office · incident log','13 Sep, 22:00. Night patrol: Main Street, the quay, the pier, back. Nothing to report.\n14 Sep, 01:15. A cat in a fish crate at the quay. The cat declined to give a statement.\n14 Sep, 03:30. The lamp outside Sakura flickering again; noted for the electrician.\n14 Sep, 16:20. A visitor from Naha asked the way to Umi-no-yu. Walked him to the corner.\n14 Sep, 17:15. Flag down.\n\n— Mori');
+ spot(ground,[-2.4,.95,2.75],'Inspect the window telephone','inspect','The station telephone','A black desk telephone with the harbour office, the clinic, the ferry office and the town hall taped to its base. After nine at night it rings upstairs as well, and on the patrol radio.');
  // The lost-property shelf against the north wall. Every item is tagged with where and when it was found.
  // An open shelf (back, two sides, four boards), so what is on it shows, each thing with its white paper tag.
  G.block(-3.8,-3.77,0,1.8,1.05,2.85,C.timberDark);for(const z of [1.05,2.82])G.block(-3.8,-3.38,0,1.8,z,z+.03,C.timberDark);
@@ -195,21 +195,21 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
 
  // ── Behind the counter: the duty desk and its radio ──
  G.block(.4,1.8,.72,.76,-1.0,-.3,C.counter);G.block(.42,.85,0,.72,-.98,-.32,C.steel);G.block(1.4,1.78,0,.72,-.98,-.32,C.steel);solid(.4,1.8,-1.0,-.3,0,.76);
- // The base radio to prefectural headquarters in Naha, through the mast on the roof, with its desk microphone.
+ // The base radio to the district station in Shiosaki, through the mast on the roof, with its desk microphone.
  G.box(.46,.18,.3,1.35,.85,-.75,0x3b3f45);G.box(.4,.1,.01,1.35,.86,-.595,0x21302c);G.cyl(.012,.02,.2,1.0,.86,-.6,C.black,{segments:6});G.box(.08,.05,.08,1.0,.97,-.6,C.black);
  G.box(.3,.03,.22,.7,.77,-.62,0xe8e1c7);
  G.box(.44,.05,.42,1.1,.45,-1.35,C.navy);G.cyl(.03,.03,.42,1.1,.22,-1.35,C.grey,{segments:6});G.box(.42,.45,.05,1.1,.72,-1.55,C.navy);
- spot(ground,[1.35,1.0,-.35],'Inspect the desk radio','inspect','The desk radio','The base set to prefectural headquarters in Naha, through the mast on the roof. Officer Mori checks in at ten at night, when the patrol starts, and at six in the morning, when it ends: “Minato. All quiet.” Nobody in Naha can remember him saying anything else.');
+ spot(ground,[1.35,1.0,-.35],'Inspect the desk radio','inspect','The desk radio','The base set to the district station in Shiosaki, through the mast on the roof. Officer Mori checks in at nine at night, when the patrol starts, and at two in the morning, when it ends: “Minato. All quiet.” Nobody in Shiosaki can remember him saying anything else.');
  // On the back wall: the filing cabinet with the duty roster pinned to it, and the tea corner, a flask and cups for
  // visitors who come in upset (and for the night shift).
- G.block(-1.6,-1.0,0,1.32,-3.25,-2.7,C.steel);for(const y of [.35,.75,1.15])G.block(-1.52,-1.08,y-.01,y+.01,-2.72,-2.7,C.grey);solid(-1.62,-.98,-3.25,-2.68,0,1.32);
+ G.block(-1.6,-1.0,0,1.32,-3.25,-2.7,C.steel);for(const y of [.35,.75,1.15])G.block(-1.52,-1.08,y-.01,y+.01,-2.70,-2.683,C.grey);solid(-1.62,-.98,-3.25,-2.68,0,1.32);
  G.box(.22,.3,.01,-1.3,1.05,-2.695,0xfff8e6);
- spot(ground,[-1.3,1.2,-2.25],'Read the duty roster','read','Duty roster, September 1997','Desk: 16:00 to 22:00. Night patrol: 22:00 to 06:00. Officer Mori.\nFlag up 08:30, down 17:15.\nRadio check-in with Naha at 22:00 and 06:00.\nPatrol car: Sunday mornings, wash.\nWhen the desk is closed, ring the bell or dial 110.');
+ spot(ground,[-1.3,1.2,-2.25],'Read the duty roster','read','Duty roster, September 1997','Desk: 16:00 to 21:00. Night patrol: 21:00 to 02:00. Officer Mori.\nFlag up 08:30, down 17:15.\nRadio check-in with Shiosaki at 21:00 and 02:00.\nPatrol car: Sunday mornings, wash.\nWhen the desk is closed, ring the bell or dial 110.');
  G.block(-.8,.6,0,.85,-3.25,-2.8,C.timber);G.block(-.82,.62,.85,.89,-3.25,-2.78,C.counterTop);solid(-.82,.62,-3.25,-2.78,0,.89);
  G.cyl(.07,.07,.3,-.5,1.04,-3.0,C.red,{segments:12});G.box(.1,.12,.1,-.25,.95,-3.05,C.green);for(const x of [0,.15,.3])G.cyl(.035,.03,.07,x,.925,-2.95,C.white,{segments:10});
  spot(ground,[-.1,1.0,-2.4],'Inspect the tea things','inspect','Tea for visitors','A flask of cold barley tea, a tin of green tea and four cups. The note on the tin says: For anybody who comes in upset. Also for me at four in the morning.');
 
- // ── The holding room: for anyone who needs looking after until morning ──
+ // ── The holding room: one temporary cell until handover to Shiosaki ──
  // Its back wall shares the WC's; its front is bars, and the barred door stands open because nobody is in it.
  G.block(-3.8,-2.0,0,CEIL1,-1.7,-1.6,C.wall);solid(-3.8,-2.0,-1.72,-1.58,0,CEIL1);
  G.block(-3.8,-2.0,0,CEIL1,.55,.65,C.wall);solid(-3.8,-2.0,.53,.67,0,CEIL1);
@@ -221,8 +221,17 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  // Inside: a low wooden platform bed with a blanket folded square and a pillow, under the high window.
  G.block(-3.8,-3.1,0,.4,-1.5,.45,C.timber);solid(-3.8,-3.1,-1.5,.45,0,.4);
  G.box(.55,.12,.45,-3.45,.46,-.95,0x8f6f5a);G.box(.45,.1,.3,-3.45,.45,.15,C.white);
- spot(ground,[-2.3,1.2,-.7],'Look into the holding room','inspect','The holding room','A wooden bench-bed, a blanket folded square, a pillow and a high barred window. It is for anyone who needs looking after until morning: a child waiting for a parent, a visitor who missed the last ferry. It is empty, and the door stands open.\n\nThe last guest in the book was Tama the cat, kept overnight for her own good and released at breakfast with a sardine.');
-
+ // The open door is attached to the jamb, not free-standing bars. Both ends
+ // of the gate have stiles; the brass latch meets the opposite jamb when closed.
+ for(const z of [-1.12,-.28])G.block(-2.033,-1.967,.06,2.30,z-.022,z+.022,C.grey);
+ for(const x of [-2.79,-2.035])G.block(x-.018,x+.018,.09,2.17,-.321,-.279,C.grey);
+ for(const y of [.32,1.92])G.cyl(.027,.027,.12,-2.045,y,-.273,C.black,{segments:10});
+ G.box(.09,.12,.064,-2.75,.95,-.30,0x927741);
+ spot(ground,[-2.3,1.2,-.7],'Look into the holding room','inspect','Temporary holding cell','One cell, with a folded blanket on the wooden bunk. Its gate stands open while it is empty. A handover sheet beside the door has spaces for the time, the officer and the boat to Shiosaki Police Station.');
+ G.sign(plate('引継票',{w:160,h:80}),.32,.16,-1.935,1.38,.29,{ry:Math.PI/2,name:'Cell handover header',depth:.018});
+ G.box(.28,.29,.012,-1.95,1.15,.29,C.white,{ry:Math.PI/2});
+ for(let i=0;i<5;i++)G.box(.008,.006,.235,-1.939,1.25-i*.048,.29,C.grey);
+ spot(ground,[-1.59,1.25,.25],'Read the handover sheet','read','Minato → Shiosaki','The island office has one temporary cell. Transfer to Shiosaki Police Station by boat. The sheet is blank today.');
  // ── The WC, in the back corner, its door off the back of the office ──
  G.block(-2.65,-2.55,0,CEIL1,-3.25,-2.35,C.wall);G.block(-2.65,-2.55,2.05,CEIL1,-2.35,-1.75,C.wall);solid(-2.67,-2.53,-3.25,-2.35,0,CEIL1);
  G.block(-3.8,-2.6,.008,.016,-3.25,-1.7,C.tile);
@@ -234,7 +243,7 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  // Closed underneath at the low end (that part is solid), open at the high end, where the back door is under it.
  const run=(st.z1-st.z0)/16,openUnder=-1.0;
  for(let i=0;i<16;i++){const zb=st.z1-i*run,za=zb-run,top=stairY(za);
-  G.block(st.x0,st.x1,za>openUnder?0:Math.max(0,top-.45),top,za,zb,0xc6c1b5);G.block(st.x0,st.x1,top-.004,top+.006,za,za+.03,0x6f6a60);}
+  G.block(st.x0,st.x1,za>openUnder?0:Math.max(0,top-.45),top,za,zb,0xc6c1b5);G.block(st.x0+.012,st.x1-.012,top,top+.008,za+.005,za+.035,0x6f6a60);}
  G.rod([st.x0+.02,.9,st.z1-.1],[st.x0+.02,H+.9,st.z0],.022,C.timberDark);
  for(const z of [st.z1-.1,0,-1.4,st.z0+.05])G.rod([st.x0+.02,stairY(z),z],[st.x0+.02,stairY(z)+.9,z],.018,C.grey);
  // Under the low end nobody fits (house-walk.js stops the player); these keep a walker out too, each set back a body's
@@ -260,10 +269,10 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  // ── Upstairs: Officer Mori's quarters ──
  const y2=FLOOR2;
  named(upper,'Upstairs tatami',[5.75,.012,2.55],[-.925,y2+.006,1.95],C.tatami);
- for(const x of [-2.85,-.85,1.15])U.block(x-.025,x+.025,y2+.012,y2+.016,.68,3.22,C.tatamiEdge);U.block(-3.78,1.93,y2+.012,y2+.016,1.93,1.97,C.tatamiEdge);
+ for(const x of [-2.85,-.85,1.15])for(const [a,b] of [[.68,1.93],[1.97,3.22]])U.block(x-.025,x+.025,y2+.012,y2+.016,a,b,C.tatamiEdge);U.block(-3.78,1.93,y2+.012,y2+.016,1.93,1.97,C.tatamiEdge);
  // The guard round the stair well: a low wall with a timber cap along the flight, and across its foot end.
  U.block(st.x0-.04,st.x0,y2,y2+1.0,st.z0,st.z1,C.wall);U.block(st.x0-.06,st.x0+.02,y2+1.0,y2+1.04,st.z0,st.z1+.04,C.timberDark);
- U.block(st.x0,st.x1,y2,y2+1.0,st.z1,st.z1+.04,C.wall);U.block(st.x0,st.x1,y2+1.0,y2+1.04,st.z1-.02,st.z1+.06,C.timberDark);
+ U.block(st.x0,st.x1,y2,y2+1.0,st.z1,st.z1+.04,C.wall);U.block(st.x0+.02,st.x1,y2+1.0,y2+1.04,st.z1-.02,st.z1+.06,C.timberDark);
  solid(st.x0-.06,st.x0+.02,st.z0,st.z1+.06,y2,y2+1.04);solid(st.x0,st.x1,st.z1-.02,st.z1+.06,y2,y2+1.04);
  // The partition between his room and the back room, open at its end, by the stair well.
  U.block(B.minX,2.0,y2,CEIL2,.56,.64,C.wall);solid(B.minX,2.02,.54,.66,y2,CEIL2);
@@ -275,7 +284,7 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  spot(upper,[1.1,y2+.5,1.85],'Inspect Officer Mori’s futon','inspect','Officer Mori’s futon','Laid out at seven in the morning, after the night patrol, and slept in until three. If he is asleep, let him be.');
  // The extension telephone by his pillow: after ten the station's calls ring up here too.
  U.box(.2,.1,.18,-.15,y2+.062,2.75,0xe8e1c7);U.box(.22,.05,.07,-.15,y2+.132,2.75,0xe8e1c7);
- spot(upper,[-.15,y2+.4,2.35],'Inspect the extension telephone','inspect','Extension telephone','A cream telephone on the tatami by his pillow, wired to the station’s line. In the morning, while he sleeps, it rings through to the prefectural headquarters in Naha instead.');
+ spot(upper,[-.15,y2+.4,2.35],'Inspect the extension telephone','inspect','Extension telephone','A cream telephone on the tatami by his pillow, wired to the station’s line. In the morning, while he sleeps, it rings through to the the district station in Shiosaki instead.');
  // His desk at the plaza window, with the notebook he keeps his days in, and the chair he sits in.
  U.block(3.3,3.8,y2+.7,y2+.74,1.8,3.0,C.timber);for(const z of [1.85,2.95])U.block(3.32,3.78,y2,y2+.7,z-.04,z+.04,C.timberDark);solid(3.3,3.8,1.8,3.0,y2,y2+.74);
  U.box(.22,.03,.3,3.55,y2+.76,2.4,0x3f5a44);U.box(.08,.12,.08,3.6,y2+.8,2.8,0x3a4a6a);
@@ -285,7 +294,7 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  seat(spot(upper,[2.3,y2+.9,1.9],'Sit at Officer Mori’s desk','seat','Officer Mori’s desk','His chair at the window over the bus plaza. From here he can see the bus come in and the yard where the car is.'),{position:[2.85,y2,2.4],stand:[2.4,y2,2.1],surfaceY:y2+.44,yaw:-Math.PI/2,front:STATION_HOME_LAYOUT.tableSeatFront});
  // The clothes rail with the spare uniform, and the peg on the partition where his cap hangs when he is home.
  U.rod([-3.6,y2+1.75,.8],[-2.2,y2+1.75,.8],.02,C.grey);U.box(.5,.7,.08,-3.2,y2+1.35,.82,C.khaki);U.box(.35,.9,.06,-2.6,y2+1.25,.84,C.navy);
- for(const x of [-3.65,-2.15])U.rod([x,y2,.8],[x,y2+1.75,.8],.018,C.grey);solid(-3.7,-2.1,.7,.9,y2,y2+1.8);
+ for(const x of [-3.65,-2.15])U.rod([x,y2+.012,.8],[x,y2+1.75,.8],.018,C.grey);solid(-3.7,-2.1,.7,.9,y2,y2+1.8);
  U.box(.1,.1,.03,1.0,y2+1.72,.655,C.timberDark);U.box(.035,.035,.14,1.0,y2+1.7,.71,C.timberDark);
  spot(upper,[-2.9,y2+1.3,1.4],'Inspect the spare uniform','inspect','Spare uniform','A pressed summer shirt and the trousers on a hanger, ready for the night patrol. His cap hangs on the peg by the door when he is home; MORI is written inside it in marker pen.');
  // The portable television on a low cabinet, for the late news and the baseball.

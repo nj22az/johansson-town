@@ -1,4 +1,4 @@
-// Minato Police Station (src/world/police-station*.js, src/world/interiors/police-station.js): the owner's ruling of
+// Minato Police Office (src/world/police-station*.js, src/world/interiors/police-station.js): the owner's ruling of
 // 19 October 2026 (AGENTS.md; docs/CAST-CONSOLIDATION.md addendum 1). A real station on the empty lot beside the kōban,
 // enterable like the shops, Officer Mori living upstairs, his home id still `koban`.
 import test from 'node:test';
@@ -52,13 +52,13 @@ test('the police box is gone: no geometry, no colliders, no plot of its own',()=
 
 test('the station door opens onto the street footway, and the way to it is clear',()=>{
  const site=sites.find(s=>s.id==='koban');
- assert.equal(site.title,'Minato Police Station');
+ assert.equal(site.title,'Minato Police Office');
  assert.deepEqual([site.door[0],site.door[2]],[...KOBAN.door]);
  const [x,z]=KOBAN.door;
  assert.ok(x<S.face&&S.face-x<1,'the door point is just outside the street face');
  assert.ok(z>S.entrance.z-S.entrance.half&&z<S.entrance.z+S.entrance.half,'in front of the glazed doors');
  for(let t=0;t<=1;t+=.05){const px=1.9+(x-1.9)*t;assert.ok(routeAt(px,z,.3),'walkable at '+px.toFixed(2));assert.equal(fixed.some(c=>standingHitsRect(px,z,.3,.04,c)),false,'clear at '+px.toFixed(2));}
- const entrance=anchors.find(a=>a.label==='Enter Minato Police Station');assert.ok(entrance,'an Enter prompt at the doors');
+ const entrance=anchors.find(a=>a.label==='Enter Minato Police Office');assert.ok(entrance,'an Enter prompt at the doors');
  const p=entrance.o.getWorldPosition(new THREE.Vector3());assert.ok(Math.hypot(p.x-x,p.z-z)<1.2);
  for(const label of ['Read the station notice board','Look in at the counter window','Inspect the patrol car','Inspect the police bicycle','Look up at the flag','Sit on the bench by the station'])
   assert.ok(anchors.some(a=>a.label===label),label);

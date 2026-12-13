@@ -1,0 +1,66 @@
+[
+  {
+    "id": "mainland-home-sato",
+    "x": -41,
+    "z": 33.68,
+    "w": 4.67,
+    "d": 5,
+    "side": -1
+  },
+  {
+    "id": "mainland-home-uehara",
+    "x": -34.85,
+    "z": 33.330000000000005,
+    "w": 4.92,
+    "d": 5.25,
+    "side": -1
+  },
+  {
+    "id": "mainland-home-higa",
+    "x": -28.7,
+    "z": 33.81,
+    "w": 4.9,
+    "d": 4.95,
+    "side": -1
+  },
+  {
+    "id": "mainland-home-uezu",
+    "x": -22.55,
+    "z": 33.6,
+    "w": 4.71,
+    "d": 5.15,
+    "side": -1
+  },
+  {
+    "id": "mainland-home-turner",
+    "x": -41,
+    "z": 41.81,
+    "w": 4.83,
+    "d": 5.22,
+    "side": 1
+  },
+  {
+    "id": "mainland-home-ganaha",
+    "x": -34.85,
+    "z": 42.03,
+    "w": 4.7,
+    "d": 5.06,
+    "side": 1
+  },
+  {
+    "id": "mainland-home-mori",
+    "x": -28.7,
+    "z": 41.71,
+    "w": 4.74,
+    "d": 5.16,
+    "side": 1
+  },
+  {
+    "id": "mainland-home-reed",
+    "x": -22.55,
+    "z": 42.1,
+    "w": 4.88,
+    "d": 4.95,
+    "side": 1
+  }
+]

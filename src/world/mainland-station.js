@@ -1,3 +1,5 @@
+import {TUNNEL,coachPose,buildRailBores} from './shiosaki-tunnels.js';
+import {stationEaves} from './shiosaki-eaves.js';
 import * as THREE from '../../vendor/three.module.js';
 import {applyWorldUV} from '../render/world-uv.js';
 import {signRaster} from '../render/sign-layout.js';
@@ -7,7 +9,7 @@ import {realityPowered} from './reality-audit.js';
 // A fictional coastal terminal, not a reconstruction of a real 1990s Okinawan railway.
 export const MAINLAND_STATION_NAME='Shiosaki Station';
 export const STATION_PLAN=Object.freeze({
- entrance:[0,27], gate:[0,38.8], track:51.1, platformEdge:48.2,
+ entrance:[0,27], gate:[0,38.8], track:TUNNEL.axis, platformEdge:48.2,
  destinations:['Inlet Mouth','North Cape'], fare:180, first:440, last:1220, headway:60,
 });
 const clamp=(v)=>Math.max(0,Math.min(1,v));
@@ -20,10 +22,10 @@ export function mainlandTrainAt(minutes){
  const t=tod(minutes);
  const departure=STATION_DEPARTURES.find(v=>t<=v+4&&t>=v-12)??null;
  const next=STATION_DEPARTURES.find(v=>v>=t)??null;
- if(departure===null)return {phase:'between trains',x:-39,doors:0,visible:false,departure:next,destination:next===null?null:destination(next)};
+ if(departure===null)return {phase:'between trains',...coachPose(-TUNNEL.handoff),doors:0,visible:false,departure:next,destination:next===null?null:destination(next)};
  const n=t-departure;
  return {phase:n<-7?'approaching':n<=0?'alongside':'departing',
-  visible:true,x:n<-7?-43+43*ease((n+12)/5):n<=0?0:43*ease(n/4),
+  visible:true,...coachPose(TUNNEL.handoff*(n<-7?ease((n+12)/5)-1:n<=0?0:ease(n/4))),
   doors:n<-7||n>0?0:ease(n+7)*ease(-n/2),
   departure,destination:destination(departure)};
 }
@@ -86,7 +88,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   textures.push(t);swatches.set(kind,t);return t;
  }
  const swatchByTone=new Map([[palette.lime,'plaster'],[palette.plinth,'aggregate'],[palette.floor,'aggregate'],[palette.stone,'aggregate'],
-  [palette.hinoki,'timber'],[palette.glass,'glass'],[palette.roof,'roof'],...pavers.map(p=>[p,'aggregate'])]);
+  [palette.hinoki,'timber'],[palette.cedar,'timber'],[palette.beam,'timber'],[palette.cedarLight,'timber'],[palette.cedarShade,'timber'],[palette.glass,'glass'],[palette.roof,'roof'],...pavers.map(p=>[p,'aggregate'])]);
  const mk=(hex,circuit=null)=>{
   const key=hex+(circuit?'!'+circuit:'');
   if(!paint.has(key)){
@@ -279,8 +281,48 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    box('blue',[x2,2.755,28.202],[1.62,.26,.016]);
    box('cream',[x2,1.28,28.03],[1.76,.085,.38]);
   }
-  box('soffit',[x,3.98,33.02],[11.52,.23,10.05]);
-  roofShell(x,32.67,11.9,11.5,4.21,.34);
+  box('soffit',[x,3.901,33.02],[11.408,.23,10.05]);
+  // A pair of seamed hip roofs frame the elevated passenger hall. Share the
+  // compiled Blender triangles and reflect the second wing about the concourse.
+  for(const [tone,xyz] of Object.entries(stationEaves)){
+   const geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+   geo.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(xyz.length/3*2),2));
+   geo.computeVertexNormals();
+   const panel=new THREE.Mesh(geo,mk(palette[tone]));panel.scale.x=s;
+   panel.name='Tern wing · '+tone;panel.castShadow=shadows&&tone==='roof';
+   panel.receiveShadow=shadows;group.add(panel);
+  }
+  // Timber rain-screen encloses the void behind the deep eave. Set each
+  // run just clear of the render, with a continuous sill below the glazing.
+  box('beam',[x,3.54,27.979],[11.03,.69,.083]);
+  for(let i=0;i<53;i++)box(['cedar','cedarLight','cedar','cedarShade'][i%4],
+   [x-5.327+i*.205,3.55,27.899],[.153,.647,.095]);
+  box('joinery',[x,3.16,27.896],[11.11,.102,.164]);
+  box('lime',[x,1.116,28.163],[11.27,.303,.205]);
+  box('rib',[x,1.247,27.966],[11.12,.071,.148]);
+  for(let i=0;i<6;i++){
+   const k=x-4.64+i*1.85;
+   box('joinery',[k,1.802,28.126],[.052,.911,.063]);
+   for(let j=0;j<3;j++)box('cedar',[k,2.78+j*.103,27.918],[1.68,.041,.19],[.24,0,0]);
+  }
+  // Drained outer wall: the leader runs from the return gutter down
+  // the existing side wall, clear of the pedestrian path.
+  for(const edge of [28.58,37.42]){
+   pole('rib',[s*14.385,1.63,edge],[.109,3.23,.109]);
+   box('rib',[s*14.894,3.69,edge],[1.47,.113,.124],[0,0,s*.724]);
+   for(const h of [.41,1.67,2.997])pole('bronze',[s*14.385,h,edge],[.133,.06,.133]);
+  }
+  box('beam',[s*14.352,.648,33],[.093,1.28,8.52]);
+  for(let i=0;i<14;i++)box(i%2?'cedarShade':'cedar',[s*14.421,.666,29.095+.597*i],[.076,1.23,.568]);
+  for(const zz of [30.07,33.02,35.97]){
+   box('rib',[s*14.367,2.29,zz],[.099,1.545,2.548]);
+   box('glass',[s*14.439,2.29,zz],[.048,1.402,2.408]);
+   for(const dz of [-.61,0,.61])box('joinery',[s*14.488,2.29,zz+dz],[.062,1.46,.065]);
+   box('joinery',[s*14.501,2.631,zz],[.067,.063,2.435]);
+   box('stone',[s*14.499,1.503,zz],[.36,.096,2.591]);
+   box('roof',[s*14.645,3.115,zz],[.727,.084,2.697],[0,0,-s*.2]);
+  }
   // Raised limestone base and subtler panel joints give the walls scale.
   box('plinth',[x,.37,28.02],[11.18,.74,.12]);
   for(let i=0;i<8;i++)box('shadow',[x-4.9+i*1.4,.37,27.953],[.018,.71,.009]);
@@ -328,7 +370,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
    const x=e*2.7;
    box('plinth',[x,.16,z],[.59,.32,.59]);
    box('steel',[x,2.35,z],[.31,4.6,.33]);collider('vault column',x,z,.49,.49,0,4.65);
-   box('rib',[e*3.14,4.66,z],[1.36,.18,.2],[0,0,-e*.67]);
+   box('rib',[e*3.14,4.706,z],[1.36,.18,.157],[0,0,-e*.67]);
   }
   box('steel',[0,4.75,z],[5.48,.125,.18]);
  }
@@ -351,6 +393,18 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  face(5.74,2.36,27.81,2.78,.65,'案内','COASTAL LINE TIMETABLE');
  face(0,2.65,38.65,3,.47,'改札口','PLATFORM 1 · TICKET GATE');
  face(0,2.9,42.68,3.05,.61,'潮崎駅','SHIOSAKI · PLATFORM 1',true);
+ for(const x of [-5.75,5.74])for(const dx of [-.88,.88])
+  box('rib',[x+dx,2.795,27.875],[.045,.761,.053]);
+ // Clock is seated on a spoke truss, not suspended in the open arch.
+ for(const s of [-1,1]){
+  box('beam',[s*1.625,4.874,26.975],[1.958,.091,.105],[0,0,s*.431]);
+  box('bronze',[s*1.23,5.184,26.906],[2.20,.074,.084],[0,0,-s*.243]);
+  for(const x of [.58,.91,1.24,1.57,1.9,2.23,2.56]){
+   const h=1.002-.105*x*x;
+   box('cedar',[s*x,4.838+h/2,27.058],[.082,h,.091]);
+  }
+ }
+ pole('rib',[0,5.44,26.788],[.832,.21,.832],[Math.PI/2,0,0]);
  // Clock above the skylit breezeway. Its two hands are actual pivoted meshes.
  const bezel=new THREE.Mesh(new THREE.RingGeometry(.351,.392,32),mk(palette.steel));
  bezel.name='Painted steel clock bezel';bezel.rotation.y=Math.PI;bezel.position.set(0,5.44,26.653);group.add(bezel);
@@ -510,23 +564,34 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(let i=0;i<36;i++)box(i%3?'line':0xe1b971,[-17.5+i,.027,47.79],[.994,.014,.33]);
  rail(0,48.2,36);collider('track edge guard',0,48.2,36,.22,0,1.26);
  anchor('station-train','Look over the coastal train',[2.2,1.08,47.72],'Watch for the arrival, then inspect the car from the platform.','train');
+ // A pair of transfer girders carry the cantilevered platform ends;
+ // the signs hang from these, with separate brackets for the ticket gate.
+ for(const z of [41.77,44.47])box('rib',[0,3.256,z],[27.49,.14,.204]);
+ for(const x of [-13,-7,7,13]){
+  box('steel',[x,3.141,43.134],[.161,.148,4.311]);
+  for(const sign of [-1,1])box('rib',[x+sign*.746,2.789,41.77],[1.731,.099,.094],[0,0,sign*.55]);
+ }
+ for(const x of [-5.64,-2.98,-1.23,1.23]){
+  box('rib',[x,3.204,43.08],[.087,.133,1.035]);
+  box('steel',[x,3.005,43.16],[.056,.432,.062]);
+ }
+ for(const x of [-1.18,1.18])box('rib',[x,3.126,42.736],[.061,.355,.053]);
+ for(const x of [-1.22,1.22])box('rib',[x,3.696,38.705],[.074,2.165,.087]);
+ box('steel',[0,4.782,38.712],[5.324,.152,.147]);
+ for(const x of [-2.57,2.57])box('rib',[x,4.677,38.39],[.118,.113,2.128]);
  // Track bed is below the promenade. End fencing prevents shortcuts onto the railway.
  box('soil',[0,-.53,51.25],[36,.5,4.7]);
  for(const x of [-18,18])for(const z of [48.84,53.35]){
   box('rail',[x,.51,z],[.1,1,1.06]);collider('track approach guard',x,z,.24,1.06,-.3,1.55);
  }
- // The motor coach comes through open railway corridors, not through an end fence.
- for(const x of [-27,27]){
-  box('soil',[x,-.53,51.25],[18,.5,4.7]);
-  for(const z of [50.34,51.76]){box('rail',[x,-.077,z],[18,.13,.082]);box(0x929998,[x,.004,z],[18,.036,.091]);}
- }
+ buildRailBores({group,box,rail,collider,shadows});
  box('rail',[0,.51,53.79],[36,.25,.13]);collider('far track fence',0,53.79,36,.22,-.3,1.55);
  for(let i=0;i<56;i++){
-  const x=-17.8+i*.642;box(i%4?'beam':'shadow',[x,-.219,51.05],[.22,.13,2.38]);
-  for(const z of [50.34,51.76])box('rail',[x,-.13,z],[.25,.04,.22]);
+  const x=-17.8+i*.642;box(i%4?'beam':'shadow',[x,-.219,51.1],[.22,.13,2.38]);
+  for(const z of [50.39,51.81])box('rail',[x,-.13,z],[.25,.04,.22]);
  }
- for(const z of [50.34,51.76]){box('rail',[0,-.077,z],[36,.13,.082]);box(0x929998,[0,.004,z],[36,.036,.091]);}
- const run=new THREE.Group();run.name='Coastal Line motor coach';run.position.set(-43,0,51.1);group.add(run);
+ for(const z of [50.39,51.81]){box('rail',[0,-.077,z],[36,.13,.082]);box(0x929998,[0,.004,z],[36,.036,.091]);}
+ const run=new THREE.Group();run.name='Coastal Line motor coach';group.add(run);
  const doors=[];
  function carPart(name,tone,p,s,dest=run){const m=new THREE.Mesh(cube,mk(palette[tone]??tone));m.name=name;m.position.set(...p);m.scale.set(...s);dest.add(m);return m;}
  carPart('Underframe','rail',[0,.46,0],[13.2,.36,2.35]);carPart('Passenger floor','shadow',[0,.85,0],[13.1,.13,2.28]);
@@ -557,16 +622,52 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   carPart('Cant rail','cream',[0,2.89,side*1.244],[13.18,.3,.055]);
   for(const x of [-5.64,-4.13,-2.62,-1.11,1.11,2.62,4.13,5.64]){
    carPart('Window pillar','cream',[x,2.32,side*1.233],[.115,1.09,.055]);
-   const seat=carPart('Coach seat','joinery',[x,1.51,side*.77],[.96,.56,.54]);seat.rotation.z=-side*.035;
+   const seat=carPart('Coach seat','joinery',[x,1.203,side*.77],[.919,.405,.494]);seat.rotation.z=-side*.035;
+  }
+  for(const x of [-5.64,-2.62,2.62,5.64]){
+   carPart('Seat back','joinery',[x,1.586,side*.966],[.931,.446,.113]);
+   carPart('Passenger grab pole','steel',[x,1.924,side*.423],[.045,2.038,.046]);
+  }
+  for(const sign of [-1,1]){
+   carPart('Vestibule jamb','rib',[sign*1.065,1.917,side*1.231],[.057,2.086,.092]);
+   carPart('Outer sill','bronze',[sign*3.897,.917,side*1.225],[5.562,.083,.086]);
+   for(const z of [1.097,1.186,1.275])carPart('Pressed body line','paint',[sign*3.899,z,side*1.241],[5.557,.036,.034]);
+  }
+  // Gasketed panes, a contrasting waist stripe and flush door pockets.
+  for(const j of [-1,1]){
+   for(const k of [1.865,3.375,4.885]){
+    carPart('Coach side glazing','glass',[j*k,2.303,side*1.221],[1.405,.928,.024]);
+    carPart('Upper sash','joinery',[j*k,2.587,side*1.248],[1.412,.041,.035]);
+   }
+   carPart('Cab side glazing','glass',[j*6.166,2.302,side*1.217],[.927,.925,.022]);
+   carPart('Ochre coach stripe','oldYellow',[j*3.905,1.503,side*1.248],[5.544,.073,.028]);
+   carPart('Wheel truck','rail',[j*3.96,.417,side*1.056],[2.279,.394,.21]);
+   carPart('Boarding tread','rail',[j*.516,.766,side*1.243],[1.021,.096,.264]);
   }
   // Separate leaves on the centre doorway. Clear of the car interior while open.
   for(const sign of [-1,1]){
-   const pivot=new THREE.Group(),closed=sign*.552;pivot.position.set(closed,0,side*1.254);run.add(pivot);
+   const pivot=new THREE.Group(),closed=sign*.552;pivot.position.set(closed,0,side*1.338);run.add(pivot);
    carPart('Coach door bottom','paint',[0,1.31,0],[1.095,.92,.07],pivot);
    carPart('Coach door glass','glass',[0,2.25,0],[.97,.91,.08],pivot);
    carPart('Coach door upper sash','cream',[0,2.84,0],[1.095,.24,.085],pivot);
+   for(const j of [-1,1])carPart('Door stile','paint',[j*.517,2.253,0],[.056,.939,.054],pivot);
    doors.push([pivot,closed,sign]);
   }
+ }
+ // The rigid car shares one draw per finish. Door leaves and powered
+ // lamps retain their own pivots and loads.
+ const fixed=new Map();
+ for(const child of [...run.children]){
+  if(child.geometry!==cube||child.userData.powerLoad)continue;
+  child.updateMatrix();run.remove(child);
+  if(!fixed.has(child.material))fixed.set(child.material,[]);
+  fixed.get(child.material).push(child);
+ }
+ for(const [mat,parts] of fixed){
+  const skin=new THREE.InstancedMesh(cube,mat,parts.length);
+  skin.name='Coastal coach · '+parts[0].name;
+  parts.forEach((part,i)=>skin.setMatrixAt(i,part.matrix));
+  run.add(skin);
  }
  const wheelGeo=new THREE.CylinderGeometry(.32,.32,.13,12);moving.push(wheelGeo);
  for(const x of [-4.62,-3.3,3.3,4.62])for(const z of [-.78,.78]){
@@ -576,6 +677,15 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;m.castShadow=casts;m.receiveShadow=receives;
   matrices.forEach((v,i)=>m.setMatrixAt(i,v));m.instanceMatrix.needsUpdate=true;group.add(m);
  }
+ // During entry the coach loses skylight progressively. Do not recolour
+ // the station's shared palette or attenuate the independent running lamps.
+ const coachFinishes=new Map();
+ run.traverse(o=>{
+  if(!o.material||o.userData.powerLoad)return;
+  const original=o.material;
+  if(!coachFinishes.has(original))coachFinishes.set(original,original.clone());
+  o.material=coachFinishes.get(original);
+ });
  let purchased=state.purchased===true,validated=purchased&&state.validated===true,openness=validated?1:0,train=mainlandTrainAt(0),lastSign='',lastMinute=0;
  function update(dt=0,{minutes=lastMinute}={}){
   lastMinute=Number.isFinite(minutes)?minutes:lastMinute;const time=((lastMinute%1440)+1440)%1440;
@@ -583,8 +693,12 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const target=validated?1:0;openness=target===1?Math.min(1,openness+dt*1.35):Math.max(0,openness-dt*1.35);
   for(const [p,s] of gates)p.rotation.y=s*ease(openness)*Math.PI*.48;
   gateSolid.w=openness>.93 ? .005 : 2.74;gateSolid.x=ox+(openness>.93?1.57:0);
-  train=mainlandTrainAt(lastMinute);run.visible=train.visible;run.position.x=train.x;
+  train=mainlandTrainAt(lastMinute);run.visible=train.visible;run.position.set(train.x,0,train.z);run.rotation.y=train.yaw;
   for(const [p,closed,s] of doors)p.position.x=closed+s*.78*train.doors;
+  if(train.visible){
+   const sky=1-.965*ease((Math.abs(train.x)-TUNNEL.mouth+2)/12);
+   for(const [original,finish] of coachFinishes)finish.color.copy(original.color).multiplyScalar(sky);
+  }
   const sign=train.departure===null?'Last train has left':clock(train.departure)+'  '+train.destination;
   if(sign!==lastSign){redrawTrain?.('Platform 1',sign);lastSign=sign;}
  }
@@ -623,7 +737,7 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   group.removeFromParent();for(const c of solids){const i=colliders.indexOf(c);if(i!==-1)colliders.splice(i,1);}
   for(const mat of paint.values())mat.dispose();for(const t of textures)t.dispose();
   const gs=new Set([cube,cyl,...moving]),ms=new Set(paint.values());
-  group.traverse(o=>{if(o.geometry&&!gs.has(o.geometry)){o.geometry.dispose();gs.add(o.geometry);}
+  group.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry&&!gs.has(o.geometry)){o.geometry.dispose();gs.add(o.geometry);}
    if(o.material&&!ms.has(o.material)){o.material.dispose();ms.add(o.material);}});
   cube.dispose();cyl.dispose();for(const g of moving)g.dispose();
  }

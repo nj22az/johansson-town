@@ -1,5 +1,7 @@
 import * as THREE from '../../vendor/three.module.js';
-import {SHIOSAKI_GATES} from './mainland-plan.js';
+import {assetURL} from '../assets.js';
+import {SHIOSAKI_GATES,shoreZ} from './mainland-plan.js';
+import {applyWorldUV} from '../render/world-uv.js';
 import {signRaster,signLine} from '../render/sign-layout.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 
@@ -47,16 +49,47 @@ function gable(w,yTop,zFront,zBack,roofRise){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();return g;
 }
 
-export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globalThis.document}={}){
+export const fetchQuayFront=()=>fetchPortModel('fish-landing');
+export const fetchHarbourShells=()=>fetchPortModel('harbour-shells');
+async function fetchPortModel(asset){
+ const {GLTFLoader}=await import('../../vendor/GLTFLoader.js');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const path=assetURL(`models/shiosaki/${asset}.glb?v=1`);
+  const r=await fetch(path,{signal:controller.signal});
+  if(!r.ok)throw Error('Shiosaki quay model HTTP '+r.status);
+  return (await new GLTFLoader().parseAsync(await r.arrayBuffer(),new URL('.',path).href)).scene;
+ }finally{clearTimeout(timer);}
+}
+function disposeQuayFront(root){
+ const materials=new Set(),textures=new Set(),geometries=new Set();
+ root.traverse(o=>{
+  if(!o.isMesh)return;
+  geometries.add(o.geometry);
+  for(const mat of Array.isArray(o.material)?o.material:[o.material]){
+   materials.add(mat);
+   for(const v of Object.values(mat))if(v?.isTexture)textures.add(v);
+  }
+ });
+ for(const g of geometries)g.dispose();
+ for(const m of materials)m.dispose();
+ for(const t of textures){t.dispose();t.source?.data?.close?.();}
+}
+
+export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globalThis.document,
+ loadQuay=typeof globalThis.window?.fetch==='function'&&doc===globalThis.document?fetchQuayFront:null,
+ loadShells=typeof globalThis.window?.fetch==='function'&&doc===globalThis.document?fetchHarbourShells:null,shadows=false}={}){
  const group=new THREE.Group();group.name='Mainland port · passenger and fish landing';parent?.add(group);
  const batches=new Map(),materials=new Set(),textures=[],anchors=[],ownedSolids=[],finishes=materialSet(doc,textures);
  const signs=[],lamps=[];
+ const quayFallback=[],shellFallback=[];let quayModel=null,shellModel=null,removed=false,withinShell=false;
  const matrix=new THREE.Matrix4(),euler=new THREE.Euler(),quat=new THREE.Quaternion(),pos=new THREE.Vector3(),unit=new THREE.Vector3(1,1,1);
  function material(options){const m=new THREE.MeshStandardMaterial(options);materials.add(m);return m;}
  function mesh(name,g,m,x,y,z,rx=0,ry=0,rz=0){
   const o=new THREE.Mesh(g,m);o.name=name;o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.receiveShadow=true;group.add(o);return o;
  }
  function part(finish,g,x,y,z,c,rx=0,ry=0,rz=0){
+  if(withinShell&&finish!=='quay-front')finish='harbour-shell';
   const plain=g.index?g.toNonIndexed():g;
   if(plain!==g)g.dispose();
   if(!plain.attributes.uv)plain.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(plain.attributes.position.count*2),2));
@@ -79,8 +112,8 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   const o=new THREE.Object3D();o.name=label;o.position.set(x,y,z);o.userData.reach=1.85;o.userData.sameLevel=true;
   group.add(o);anchors.push(o);register(o,label,data);return o;
  }
- function sign({name,x,y,z,w,h,fill='#143b46',headline,sub='',stripe='#d4a961',normalZ=-1,reverseFace=false}){
-  if(!reverseFace)box('timber',x,y,z,w+.14,h+.12,.095,0x513b2b);
+ function sign({name,x,y,z,w,h,fill='#143b46',headline,sub='',stripe='#d4a961',normalZ=-1,reverseFace=false,quayBack=false}){
+  if(!reverseFace)box(quayBack?'quay-front':'timber',x,y,z,w+.14,h+.12,.095,0x513b2b);
   const {width,height}=signRaster(w,h);
   const t=texture(doc,name,width,height,(c,W,H)=>{
    c.fillStyle=fill;c.fillRect(0,0,W,H);c.strokeStyle=stripe;c.lineWidth=4;c.strokeRect(10,11,W-20,H-22);
@@ -98,7 +131,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   const m=material({color:0xe9cc9d,roughness:.9,emissive:0xffac55,emissiveIntensity:0});
   lamps.push(mesh('Protected warm ferry light',B(.25,.20,.16),m,x,y,z));
  }
- function roof(x,z,w,d,wallY,rise){
+ function roof(x,z,w,d,wallY,rise,quayFront=false){
   const half=d/2+.46,len=Math.hypot(half,rise),tilt=Math.atan2(rise,half);
   for(const s of [-1,1]){
    const rz=s*half/2,y=wallY+rise/2;
@@ -108,7 +141,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
     const c=colour(0xa34b35,0xc97953,[.24,.59,.78,.44,.63][k%5]);
     part('terracotta',C(.081,.081,len+.096,7),x+u,y+.063,z+rz,c,Math.PI/2+s*tilt);
    }
-   box('timber',x,wallY-.012,z+s*half,w+1,.13,.14,0x67503c);
+   box(quayFront&&s===-1?'quay-front':'timber',x,wallY-.012,z+s*half,w+1,.13,.14,0x67503c);
   }
   part('terracotta',C(.116,.116,w+1.02,9),x,wallY+rise+.064,z,0xc1835e,0,0,Math.PI/2);
   part('lime',gable(d,wallY-.025,-w/2,w/2,rise),x,0,z,0xe6cc9f,0,Math.PI/2);
@@ -182,15 +215,28 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   const y=-.85+i*.1,major=i%5===0;
   box('iron',3.102,y,staffZ+(major?0:.029),.008,.016,major?.173:.113,0x344c47);
  }
- // Pebbled retaining masonry. Keep continuous sea access west/east off the public dock.
- for(const side of [-1,1])for(let i=0;i<23;i++){
-  const x=side*(3.74+i*.91),r=(i*17%23)/22;
-  box('sandstone',x,-.415,-12.0,.90,.70,.38,colour(0xa99c80,0xcfc1a6,r));
-  if(i%3===0)box('sandstone',x+.19,-.133,-11.97,.45,.18,.48,0xb5ab93);
+ // The quay face follows the actual shore profile, not a row of floating
+ // blocks at z = -12. The thin coping is entirely seaward of the walk surface.
+ for(const side of [-1,1]){
+  const ends=Array.from({length:27},(_,i)=>side*(3.28+21.08*i/26));
+  for(let i=1;i<ends.length;i++){
+   const x0=ends[i-1],x1=ends[i],x=(x0+x1)/2;
+   const z0=shoreZ(x0),z1=shoreZ(x1),z=(z0+z1)/2;
+   const turn=-Math.atan2(z1-z0,x1-x0)+(side<0?Math.PI:0);
+   const length=Math.hypot(x1-x0,z1-z0);
+   part('sandstone',B(length-.010,.65,.16),x,-.456,z-.078,0x928779,0,turn,0);
+   for(let j=0;j<2;j++){
+    const t=((i+7*j)*13%23)/22;
+    part('sandstone',B(length-.043,.224,.258),x,-.446+j*.238,z-.151,
+     colour(j===0?0x777e70:0xa99c80,j===0?0xa2a089:0xc3b89e,t),0,turn,0);
+   }
+   part('sandstone',B(length-.012,.079,.304),x,-.079,z-.185,0xbeb393,0,turn,0);
+  }
  }
  // Passenger waiting shelter: street-facing opening and genuine seating height.
  const x=s.x,z=s.z;
  box('concrete',x,-.085,z,7.25,.182,5.02,0xc8b48e);
+ withinShell=true;
  roof(x,z,s.width,s.depth,2.8,.87);
  for(const u of [x-3.18,x+3.18])for(const v of [z-2.03,z+2.03]){
   post('timber',u,v,0,2.83,.21,0x69543e);solid('Shelter column',u,v,.24,.24,2.82);
@@ -203,6 +249,7 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   solid('Passenger bench',u,z-1.42,2.34,.50,.92);
  }
  box('timber',x,2.52,z+2.03,6.51,.24,.26,0x6a543f);
+ withinShell=false;
  sign({name:'Passenger Landing',x,y:2.33,z:z+2.21,w:3.58,h:.58,headline:'フェリーのりば',sub:'PASSENGER LANDING',normalZ:1});
  sign({name:'Pier-facing shelter sign',x,y:1.75,z:z-2.20,w:2.86,h:.53,headline:'待合所',sub:'WAITING SHELTER'});
  lamp(x-2.8,2.6,z+2.21);lamp(x+2.8,2.6,z+2.21);
@@ -215,22 +262,32 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  // A roofed workhouse beside the water. Three working bays: rinse, weigh and stack.
  const a=f.x,b=f.z;
  box('concrete',a,-.093,b,f.width+.35,.2,f.depth+.28,0xb9b4a1);
- roof(a,b,f.width,f.depth,3.14,1.01);
+ withinShell=true;
+ roof(a,b,f.width,f.depth,3.14,1.01,true);
+ withinShell=false;
  box('lime',a,1.43,b+3.21,f.width,.287*10,.20,0xd7c8a9);solid('Fish house back wall',a,b+3.21,f.width,.22,2.87);
+ // Actual rear bearing line: pilasters carry a header below the overhang.
+ // Timber louvres fill the ventilation opening without sealing the wet work bay.
+ for(const u of [a-5.8,a-2.95,a,a+2.95,a+5.8])
+  box('lime',u,1.545,b+3.095,.175,3.09,.11,0xcbbb9e);
+ box('timber',a,3.164,b+3.105,f.width-.16,.152,.173,0x65533d);
+ for(const py of [2.923,2.992,3.061])
+  part('timber',B(f.width-.18,.051,.121),a,py,b+3.178,0x826b50,-.34,0,0);
+
  for(const u of [a-5.94,a+5.94]){
   box('lime',u,.47,b,.17,.94,6.48,0xd6c6a9);solid('Fish house side wall',u,b,.22,6.50,.95);
  }
  for(const u of [a-5.94,a-1.96,a+1.96,a+5.94]){
-  post('timber',u,b-3.17,0,3.16,.22,0x6e5542);
+  post('quay-front',u,b-3.17,0,3.16,.22,0x6e5542);
   solid('Fish house column',u,b-3.17,.23,.24,3.1);
-  box('timber',u,2.84,b,.1,.10,6.5,0x775d42);
+  box('harbour-shell',u,2.84,b+.12,.1,.10,6.26,0x775d42);
  }
  for(const z0 of [b-1.88,b+.92]){
   box('iron',a,.012,z0,10.87,.014,.078,0x53605a);
   for(let i=0;i<32;i++)box('concrete',a-5.2+i*.333,.021,z0,.05,.012,.093,0xb1a78f);
  }
- box('timber',a,2.90,b-3.17,12.18,.25,.27,0x775d42);
- sign({name:'Fisheries landing sign',x:a,y:2.73,z:b-3.29,w:3.70,h:.58,fill:'#3c544e',headline:'水揚げ場',sub:'FISH LANDING'});
+ box('quay-front',a,2.90,b-3.17,12.18,.25,.27,0x775d42);
+ sign({name:'Fisheries landing sign',x:a,y:2.73,z:b-3.29,w:3.70,h:.58,fill:'#3c544e',quayBack:true,headline:'水揚げ場',sub:'FISH LANDING'});
  // Work table: drainage gap and braced legs. The tally can be read from its clear west side.
  const tx=a-1.92,tz=b+.27;
  for(const u of [-.96,.96])for(const v of [-.37,.37])post('timber',tx+u,tz+v,.012,.96,.095,0x5d513f);
@@ -311,9 +368,45 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
 
  for(const [finish,parts] of batches){
   const g=mergeGeometries(parts,false);for(const q of parts)q.dispose();
-  const o=mesh('Port surfaces · '+finish,g,material({vertexColors:true,map:finishes[finish]??null,roughness:.92}),0,0,0);
+  const m=material({vertexColors:true,map:finishes[finish==='quay-front'?'timber':finish]??null,roughness:.92});
+  if(m.map&&['lime','concrete','sandstone'].includes(finish)){
+   m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;
+   applyWorldUV(m,finish==='sandstone'?1.31:1.75);
+  }
+  const o=mesh('Port surfaces · '+finish,g,m,0,0,0);
   o.castShadow=!['concrete','sandstone'].includes(finish);
+  if(finish==='quay-front')quayFallback.push(o);
+  if(finish==='harbour-shell')shellFallback.push(o);
  }
+ // Independent visual swaps: either file may fail, and procedural geometry
+ // retains identical collision, light fittings, timetable and interaction points.
+ function installPortAsset(load,shell){
+  return load?Promise.resolve().then(load).then(model=>{
+  if(!model?.isObject3D)return false;
+  let meshes=0;
+  model.traverse(o=>{
+   if(!o.isMesh)return;
+   meshes++;
+   o.castShadow=shadows;o.receiveShadow=true;
+   for(const mat of Array.isArray(o.material)?o.material:[o.material]){
+    mat.userData.keepPhysical=true;mat.userData.keepPhysicalStrict=true;
+    if(mat.map)mat.map.anisotropy=4;
+   }
+  });
+  const aabb=new THREE.Box3().setFromObject(model);
+  const invalid=shell?
+   aabb.min.x< -12.3||aabb.min.x> -11||aabb.max.x>17.5||aabb.max.x<16||aabb.min.z< -10||aabb.max.z> -1||aabb.min.y<-.12||aabb.max.y<4.7||aabb.max.y>5.9:
+   aabb.min.x<3||aabb.max.x>17.5||aabb.min.z< -10||aabb.max.z> -7.5||aabb.min.y<-.12||aabb.max.y>3.7;
+  if(removed||!meshes||aabb.isEmpty()||invalid){
+   disposeQuayFront(model);return false;
+  }
+  model.name=shell?'Shiosaki · Blender pavilion and auction hall':'Shiosaki · Blender fish landing frontage';
+  group.add(model);if(shell)shellModel=model;else quayModel=model;
+  for(const o of shell?shellFallback:quayFallback)o.visible=false;
+  return true;
+ }).catch(()=>false):Promise.resolve(false);
+ }
+ const quayReady=installPortAsset(loadQuay,false),shellsReady=installPortAsset(loadShells,true);
  const update=(minutes)=>{
   if(!Number.isFinite(minutes))return;
   const h=((minutes%1440)+1440)%1440/60;
@@ -322,10 +415,13 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   for(const o of signs)o.material.emissiveIntensity=light*.12;
  };
  const dispose=()=>{
+  removed=true;
+  if(shellModel){shellModel.removeFromParent();disposeQuayFront(shellModel);shellModel=null;}
+  if(quayModel){quayModel.removeFromParent();disposeQuayFront(quayModel);quayModel=null;}
   group.removeFromParent();group.traverse(n=>{if(n.isMesh)n.geometry.dispose();});
   for(const m of materials)m.dispose();for(const t of textures)t.dispose();
   for(const s of ownedSolids){const i=colliders.indexOf(s);if(i>=0)colliders.splice(i,1);}
  };
- return {group,update,setBrow,dispose,anchors,solids:ownedSolids,
+ return {group,quayReady,shellsReady,update,setBrow,dispose,anchors,solids:ownedSolids,
   surfaceAt:(x,z)=>Math.abs(x-p.x)<=p.width/2&&Math.abs(z-p.z)<=p.length/2?p.top:null};
 }

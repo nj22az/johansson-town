@@ -1,6 +1,6 @@
-import {HARBOUR_LINE,BUS_DWELL,CROSSING_MINUTES,serviceTime} from './commuter-schedule.js';
+import {HARBOUR_LINE,BUS_DWELL,serviceTime} from './commuter-schedule.js';
 import {FERRY_FARE} from '../island/services.js';
-import {nextSailing} from '../world/ferry-timetable.js';
+import {nextSailing,placeName} from '../world/ferry-timetable.js';
 
 /**
  * Ms Ganaha, the ticket clerk at the Minato Port Terminal's middle window (people/ferry-crew.js FERRY_SHORE), and the
@@ -32,8 +32,8 @@ export function nextBoatLine(minutes){
  if(alongside!==undefined)return `The commuter boat is alongside now, and she sails at ${serviceTime(alongside+BUS_DWELL)}. If you are going across (${fare}), get your ticket and go straight down the outer pier.`;
  // The Minato Maru keeps her timetable (world/ferry-timetable.js) and does not wait.
  const next=nextSailing(minutes,'town'),wait=Math.ceil(next.wait);
- const when=wait<=60?`in ${wait} minute${wait===1?'':'s'}`:`at ${serviceTime(next.at)}`;
- return `She keeps her timetable, love, and she does not wait: the next boat across goes ${when}, and ${fare}. Be down the outer pier before her horn, two minutes before. It is ${CROSSING_MINUTES} minutes across to Kitano-jima.`;
+ const when=`at ${serviceTime(next.at)}`+(wait<60?` (in ${wait} minute${wait===1?'':'s'})`:'');
+ return `She keeps her timetable, love, and she does not wait: the next boat to ${placeName(next.sailing.to)} goes ${when}, and ${fare}. Be down the outer pier before her horn, two minutes before. It is ${next.sailing.arrives-next.sailing.departs} town minutes across.`;
 }
 
 /** What she says first, by the hour. */

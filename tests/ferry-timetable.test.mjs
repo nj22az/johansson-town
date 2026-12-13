@@ -14,6 +14,7 @@ import {FERRY_RELIEF} from '../src/people/ferry-crew.js';
  * The Minato Maru keeps her timetable and never waits for Nils (the owner, 21 October 2026; briefs/ferry-timetable.md).
  * These drive the real run, crew, shore hands and island play (ferry-service-fixture.mjs): no ready-task shortcut.
  */
+const departuresAtBase=FERRY_TIMETABLE.filter(s=>!s.id.startsWith('district'));
 const DEPARTS=8*60+45;   // the 08:45 out of Minato (Harbour Line 08:30 + BUS_DWELL)
 const port=AIRPORT_FERRY_PORTS;
 /** game.js stepFerryWalk, for the fixture: measured on the level, his feet on her floors (or the ground), ladders climbed. */
@@ -34,9 +35,9 @@ const stageAt=(f,stage)=>{let at=null;f.until(()=>{if(at===null&&f.run.operation
 const onGangway=f=>{f.run.ferry.updateWorldMatrix(true,true);const p=f.run.ferry.userData.gangway.worldToLocal(f.player.position.clone());return p.x>=0&&p.x<=GANGWAY_LENGTH&&Math.abs(p.y-.03)<.35&&Math.abs(p.z)<.7;};
 
 test('one timetable from the Harbour Line: three calls at Minato, the first boat out and the last boat back, overnight at Minato',()=>{
- assert.equal(FERRY_TIMETABLE.length,HARBOUR_LINE.length*2+2);
+ assert.equal(departuresAtBase.length,HARBOUR_LINE.length*2+2);
  FERRY_TIMETABLE.forEach((s,i)=>{
-  assert.notEqual(s.from,s.to);assert.equal(s.arrives,s.departs+CROSSING_MINUTES);
+  assert.notEqual(s.from,s.to);assert.equal(s.arrives,s.departs+(s.from==='mainland'||s.to==='mainland'?62:CROSSING_MINUTES));
   if(i)assert.equal(s.from,FERRY_TIMETABLE[i-1].to,'each sailing leaves from where the last one went');
   if(i)assert.ok(s.departs>=FERRY_TIMETABLE[i-1].arrives+5,s.id+' leaves her time alongside');
  });
@@ -46,7 +47,7 @@ test('one timetable from the Harbour Line: three calls at Minato, the first boat
   assert.ok(FERRY_TIMETABLE.some(s=>s.from==='town'&&s.departs===call+BUS_DWELL),'out at '+(call+BUS_DWELL));
  }
  assert.ok(FERRY_TIMETABLE.some(s=>s.from==='town'&&s.departs===22*60+15),'Thuan’s boat home, the last out of Minato');
- assert.equal(timetableBerth(3*60),'town');assert.equal(timetableBerth(10*60),'airport');assert.equal(timetableBerth(8*60+31),'town');
+ assert.equal(timetableBerth(3*60),'town');assert.equal(timetableBerth(10*60),'town');assert.equal(timetableBerth(8*60+31),'town');
  assert.equal(sailingDue(DEPARTS-3,'town').at,DEPARTS);assert.equal(sailingDue(DEPARTS-3,'airport'),null);
  assert.equal(departureWarning(DEPARTS-FERRY_WARNING_MINUTES,'town').at,DEPARTS);assert.equal(departureWarning(DEPARTS-FERRY_WARNING_MINUTES-.1,'town'),null);
  assert.equal(nextSailing(23*60+30,'town').at,1440+7*60+30);

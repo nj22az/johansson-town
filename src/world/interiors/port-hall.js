@@ -168,11 +168,12 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
   x.fillStyle='#26362f';x.fillRect(0,0,cw,ch);x.strokeStyle='#c6bca7';x.lineWidth=ch*.045;x.strokeRect(0,0,cw,ch);x.fillStyle='#f0e9d8';x.textBaseline='middle';
   x.font=`700 ${ch*.15}px ${GOTHIC}`;x.textAlign='left';x.fillText(japaneseSign('Departures'),cw*.04,ch*.15);x.font=`600 ${ch*.1}px system-ui`;x.fillText('DEPARTURES',cw*.26,ch*.15);
   // The Minato Maru's sailings out of Minato (ferry-timetable.js), two to a row, then the Naha boat.
-  const out=FERRY_TIMETABLE.filter(s=>s.from==='town').map(s=>serviceTime(s.departs));
-  const rows=[[out.slice(0,2).join(' '),'KITANO-JIMA','Outer pier'],[out.slice(2).join(' '),'KITANO-JIMA','Cars & foot'],['17:00','NAHA (evening)','Outer pier']];
-  x.font=`600 ${ch*.1}px ui-monospace,monospace`;rows.forEach(([t,dest,where],i)=>{const y=ch*(.36+i*.13);x.fillText(t,cw*.04,y);x.fillText(dest,cw*.22,y);x.fillText(where,cw*.68,y);});
+  const out=FERRY_TIMETABLE.filter(s=>s.from==='town'&&s.to==='airport').map(s=>serviceTime(s.departs));
+  const shiosaki=FERRY_TIMETABLE.filter(s=>s.from==='town'&&s.to==='mainland').map(s=>serviceTime(s.departs)).join(' ');
+  const rows=[[out.slice(0,2).join(' '),'KITANO-JIMA','Outer pier'],[out.slice(2).join(' '),'KITANO-JIMA','Cars & foot'],[shiosaki,'SHIOSAKI','Cars & foot'],['17:00','NAHA (evening)','Outer pier']];
+  x.font=`600 ${ch*.1}px ui-monospace,monospace`;rows.forEach(([t,dest,where],i)=>{const y=ch*(.31+i*.144);x.fillText(t,cw*.04,y);x.fillText(dest,cw*.22,y);x.fillText(where,cw*.68,y);});
  },1024,true);
- spot([B.x,1.4,C.front+.55],'Read the departures board',()=>action('read','Ferry departures','The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.'));
+ spot([B.x,1.4,C.front+.55],'Read the departures board',()=>action('read','Ferry departures','The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Her Shiosaki car sailing leaves Minato at 10:10 and returns from the west linkspan at 11:40. The positioning trips run from Kitano at 09:32 and from Minato at 13:10. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.'));
 
  // Two rows of five moulded seats facing the pier windows (the model draws them; the plan places them).
  for(const s of portHallSeats()){
@@ -191,7 +192,7 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
   x.strokeStyle='#2b5a78';x.beginPath();x.moveTo(cw*.38,ch*.62);x.lineTo(cw*.56,ch*.62);x.stroke();x.setLineDash([]);
   x.fillStyle='#2b3436';x.font=`700 ${ch*.07}px system-ui`;x.textAlign='center';x.fillText('MINATO',cw*.3,ch*.56);x.fillText('KITANO-JIMA',cw*.62,ch*.78);x.fillText('MAINLAND',cw*.92,ch*.1);x.fillText('THE STRAIT',cw*.5,ch*.12);
  },768);
- spot([SM.x,1.4,hd-.8],'Read the map of the strait',()=>action('read','Map of the strait','The outer pier connects Minato with Kitano-jima on one shared passenger and car ferry. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.'));
+ spot([SM.x,1.4,hd-.8],'Read the map of the strait',()=>action('read','Map of the strait','The Minato Maru uses the outer pier for Kitano-jima and Shiosaki. Shiosaki’s west linkspan takes vehicles; its passenger launch uses the older timber pier. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.'));
  const PS=PL.punchShelf;
  panel('Punch card notice',.55,.4,[PS.x,PS.h+.42,hd-.012],Math.PI,(x,cw,ch)=>{x.fillStyle='#f6e7c4';x.fillRect(0,0,cw,ch);x.fillStyle='#c8392e';x.fillRect(0,0,cw,ch*.28);x.fillStyle='#fff';x.font=`700 ${ch*.18}px system-ui`;x.textAlign='center';x.fillText('SAKURA',cw/2,ch*.18);x.fillStyle='#2b2b2b';x.font=`600 ${ch*.12}px system-ui`;x.fillText('FERRY PUNCH CARDS',cw/2,ch*.48);x.fillText('sold at Sakura',cw/2,ch*.68);x.fillText('honour box',cw/2,ch*.86);},256);
  spot([PS.x,1,PS.z-.5],'Look at the punch card shelf',()=>action('read','Ferry punch cards','Ferry punch cards are sold at Sakura. Thuan keeps this shelf stocked with leaflets; the cards themselves are sold at Sakura, over the counter.'));

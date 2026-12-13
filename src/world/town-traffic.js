@@ -7,7 +7,9 @@ import {GROUND_CLASSES} from './ground-standard.js';
 const wheelsAt=(x,z)=>groundTopAt(x,z)??GROUND_CLASSES.road.top;
 import {buildVehicle,VEHICLE_SIZE} from './road-vehicles.js';
 import {MAIN_ROAD,MAIN_SERVICE_COURT} from './main-road.js';
-import {FERRY,FERRY_BERTH} from './ferry.js';
+import {LINKSPAN,linkspanLevel} from './shiosaki-linkspan-plan.js';
+import {mainlandWorld} from './mainland-plan.js';
+import {FERRY,FERRY_BERTH,MARU_PORTS} from './ferry.js';
 import {FERRY_RAMP,FERRY_DECKS,FERRY_HULL} from './ferry-model.js';
 import {MINATO_BERTH} from './minato-berth.js';
 import {AIRPORT_FERRY_PORTS} from './airport-ferry.js';
@@ -74,6 +76,11 @@ const TURN_LOOP=Object.freeze({z:14.5,reach:2.6});
 const flat=pts=>{const out=[];pts.forEach(([x,z],i)=>{
  if(i){const [px,pz]=pts[i-1],n=Math.floor(Math.hypot(x-px,z-pz));for(let k=1;k<n;k++){const qx=px+(x-px)*k/n,qz=pz+(z-pz)*k/n;out.push([qx,wheelsAt(qx,qz),qz]);}}
  out.push([x,wheelsAt(x,z),z]);});return out;};
+const mainlandPoints=pts=>pts.map(([x,z])=>{const [a,b]=mainlandWorld(x,z);return [a,linkspanLevel(z),b];});
+export const SHIOSAKI_VEHICLE_BAY=Object.freeze({x:LINKSPAN.x-1.08,z:1.75});
+const slip=LINKSPAN.x;
+const mainlandOn=()=>mainlandPoints([[SHIOSAKI_VEHICLE_BAY.x,SHIOSAKI_VEHICLE_BAY.z],[slip-.7,-1.7],[slip,-5.7],[slip,-9.6],[slip,-14.5],[slip,-17.65]]);
+const mainlandOff=()=>mainlandPoints([[slip,-16.2],[slip,-12.2],[slip,-8.4],[slip,-5.7],[slip-.62,-1.5],[SHIOSAKI_VEHICLE_BAY.x,SHIOSAKI_VEHICLE_BAY.z]]);
 const airportPts=pts=>pts.map(([u,v])=>airportVehiclePoint(u,v));
 export function buildTownNetwork(){
  const net=createRoadNetwork();
@@ -118,8 +125,12 @@ export function buildTownNetwork(){
 export function ferryLanes(ferry,slot=0,berth='town'){
  ferry.updateMatrixWorld();const world=p=>new THREE.Vector3(...p).applyMatrix4(ferry.matrixWorld);
  const deck=world([FERRY_VEHICLE_DECK_X,ferry.userData.deckY,FERRY_VEHICLE_DECK_Z]),bow=world([0,ferry.userData.deckY,FERRY.length/2]);
- const landing=berth==='airport'?AIRPORT_FERRY_PORTS.airport.height:MINATO_BERTH.landing.top,ramp=world(rampToe(landing)),foot=world(rampFoot(landing));
+ const landing=berth==='town'?MINATO_BERTH.landing.top:MARU_PORTS[berth].height,ramp=world(rampToe(landing)),foot=world(rampFoot(landing));
  const deckPts=[deck.toArray(),bow.toArray(),foot.toArray(),ramp.toArray()];
+ if(berth==='mainland'){
+  return {on:makeLane('mainland-ferry-on',[...mainlandOn().slice(-1),ramp.toArray(),foot.toArray(),bow.toArray(),deck.toArray()],{speed:1}),
+   off:makeLane('mainland-ferry-off',[...deckPts,...mainlandOff()],{speed:1.32}),deck,ramp,yaw:ferry.rotation.y};
+ }
  if(berth==='airport'){
   const lead=airportPts(smooth([Y.stage,[-48.2,29.6],[-50.2,31]]));
   return {on:makeLane('airport-ferry-on',[...lead,ramp.toArray(),foot.toArray(),bow.toArray(),deck.toArray()],{speed:1}),off:makeLane('airport-ferry-off',[...deckPts,...airportPts([[-51,31],[-47,31]])],{speed:1.4}),deck,ramp,yaw:ferry.rotation.y};
@@ -135,14 +146,16 @@ export function createTownTraffic({parent,colliders=null,ferry=null,getPlayerPos
  const obstacles=()=>{const out=[],p=getPlayerPosition?.();if(p)out.push({x:p.x,z:p.z,r:.4,player:true});for(const q of people()){const g=q?.g;if(g?.visible&&!g.userData.playerControlled&&!g.userData.inVehicle&&!g.userData.indoors)out.push({x:g.position.x,z:g.position.z,r:.35});}return out;};
  const traffic=createTraffic({obstacles});let serial=0,requestedCrossing=null;
  const make=(kind,colour,role,owner,purpose)=>{const g=buildVehicle(kind,colour);group.add(g);const v=traffic.add({g,kind,role,owner,driver:owner,purpose,id:'owned-car-'+(++serial),...VEHICLE_SIZE[kind]});Object.assign(g.userData,{owner,driver:owner,purpose,vehicleId:v.id});g.name=owner+' · '+kind;const a=new THREE.Object3D();a.position.y=1.2;g.add(a);register?.(a,'Inspect '+owner+'’s '+kind,()=>onAction?.('inspect',owner+'’s '+kind,'Owner and driver: '+owner+'. '+purpose+'.'));v.solid={id:'parked-vehicle',moving:true,x:1e6,z:1e6,w:v.width,d:v.length,yaw:0,minY:0,height:2};colliders?.push(v.solid);return v;};
- const airportTaken=new Set(),townTaken=new Set();
+ const airportTaken=new Set(),townTaken=new Set(),mainlandTaken=new Set();
  // Cars come and go, so the builder keeps their bays clear instead of asking whether one is parked now.
- const parkAt=(v,p)=>{v.where=p.where;v.bay=p.bay;v.shore=p.where==='airport'?'airport':'town';delete v.stageOrigin;traffic.park(v,p);};
+ const parkAt=(v,p)=>{v.where=p.where;v.bay=p.bay;v.shore=p.where==='mainland'?'mainland':p.where==='airport'?'airport':'town';delete v.stageOrigin;traffic.park(v,p);};
  // Leaving a bay releases its reservation, never the car's physical collision boundary.
- const unpark=v=>{if(v.where==='airport')airportTaken.delete(v.bay);if(v.where==='service')townTaken.delete(v.bay);v.where='driving';};
- const reserve=(shore)=>{const set=shore==='airport'?airportTaken:townTaken,order=shore==='airport'?[0,1,2,3,4,5]:[1,0];for(const i of order)if(!set.has(i)){set.add(i);return i;}return null;};
+ const unpark=v=>{if(v.where==='mainland')mainlandTaken.delete(v.bay);if(v.where==='airport')airportTaken.delete(v.bay);if(v.where==='service')townTaken.delete(v.bay);v.where='driving';};
+ const reserve=(shore)=>{const set=shore==='mainland'?mainlandTaken:shore==='airport'?airportTaken:townTaken,order=shore==='mainland'?[0]:shore==='airport'?[0,1,2,3,4,5]:[1,0];for(const i of order)if(!set.has(i)){set.add(i);return i;}return null;};
  const quayBay=i=>{const [x,z]=QUAY_BAYS[i];return {where:'quay',bay:i,x,y:wheelsAt(x,z),z,yaw:0};};
  const serviceBay=i=>{const [x,z]=SERVICE_BAYS[i];return {where:'service',bay:i,x,y:wheelsAt(x,z),z,yaw:Math.PI};};
+ const mainlandBay=()=>{const {x,z}=SHIOSAKI_VEHICLE_BAY,[a,b]=mainlandWorld(x,z);
+  return {where:'mainland',bay:0,x:a,y:linkspanLevel(z),z:b,yaw:0};};
  const islanders=[make('kei truck',0x5f8f5a,'islander','Tetsuo','Collect airport cargo for the workshop'),make('car',0xe9e6dc,'islander','Sverker','Inspect airport cargo manifests')];
  // (each errand on the Minato Maru's own sailings, ferry-timetable.js, one car a sailing: she sails to her timetable and
  // takes the one car on her deck; the errands still ran at the times set before it (11:30, 16:00, 10:00, 13:00), when she
@@ -166,9 +179,17 @@ export function createTownTraffic({parent,colliders=null,ferry=null,getPlayerPos
  const fleetAppointments=[{leave:14*60+8-11,back:14*60+45-20},{leave:21*60+38-11,back:22*60+15-20,weekdays:[2,5]},{leave:1280,back:1320,weekdays:[1,4]}];
  fleet.forEach((v,i)=>{v.home='airport';v.appointment=fleetAppointments[i];const bay=reserve('airport');v.homeBay=bay;parkAt(v,airportVehicleBay(bay));});
  const all=[...islanders,...fleet];
- const wantedShore=(v,minutes)=>{const m=((minutes%1440)+1440)%1440,a=v.appointment,today=!a.weekdays||a.weekdays.includes(townCalendarAt(minutes).weekday);return today&&m>=a.leave&&m<a.back?(v.home==='town'?'airport':'town'):v.home;};
+ const wantedShore=(v,minutes)=>{const m=((minutes%1440)+1440)%1440,a=v.appointment;
+  // Tetsuo's existing workshop truck, after its early morning island call.
+  // Mid-morning parts collection uses the mainland ferry's own return call.
+  if(v===islanders[0]&&[1,3,5].includes(townCalendarAt(minutes).weekday)&&m>=588&&m<687)return 'mainland';
+  const today=!a.weekdays||a.weekdays.includes(townCalendarAt(minutes).weekday);return today&&m>=a.leave&&m<a.back?(v.home==='town'?'airport':'town'):v.home;};
  function stage(v,destination){
   if(!drivers.board(v))return false;const shore=v.shore,bay=v.bay;unpark(v);v.shipDestination=destination;v.stageOrigin=shore;
+  if(shore==='mainland'){
+   traffic.drive(v,net.path([makeLane('mainland-ro-ro-stage',mainlandOn(),{speed:1.6})]),{reverse:true,
+    onArrive:()=>{v.where='waiting-ferry';v.stageOrigin=shore;}});return true;
+  }
   const path=shore==='airport'?net.path(['airport-stage-'+bay]):net.path([...(v.role==='islander'?['quay-out-'+v.homeBay,v.homeBay===LAYBY_BAY?'layby-north':'main-north','service-in-1','service-out-1']:['service-out-'+bay]),'main-south','town-ferry-stage']);
   traffic.drive(v,path,{onArrive:()=>{v.where='waiting-ferry';v.stageOrigin=shore;}});return true;
  }
@@ -177,8 +198,8 @@ export function createTownTraffic({parent,colliders=null,ferry=null,getPlayerPos
   if(!ferry.canUnload||!drivers.atWheel(v)||v.securing?.progress>0)return false;
   const shore=ferry.berth,directHome=shore==='town'&&v.role==='islander';const bay=directHome?v.homeBay:reserve(shore);if(bay===null)return false;
   const lanes=ferryLanes(ferry.ferry,0,shore);v.where='driving';v.transfer='off';v.shore=shore;v.bay=bay;v.securing=null;
-  const tail=shore==='airport'?['airport-in-'+bay]:directHome?(bay===LAYBY_BAY?['quay-in-'+bay]:['main-north','service-in-1','service-out-1','main-south','quay-in-'+bay]):['main-north','service-in-'+bay];
-  traffic.drive(v,net.path([lanes.off,...tail]),{onArrive:()=>{v.transfer=null;v.shipDestination=null;parkAt(v,shore==='airport'?airportVehicleBay(bay):directHome?quayBay(bay):serviceBay(bay));if(shore===v.home)drivers.release(v,{restore:v.home==='airport'});}});return true;
+  const tail=shore==='mainland'?[]:shore==='airport'?['airport-in-'+bay]:directHome?(bay===LAYBY_BAY?['quay-in-'+bay]:['main-north','service-in-1','service-out-1','main-south','quay-in-'+bay]):['main-north','service-in-'+bay];
+  traffic.drive(v,net.path([lanes.off,...tail]),{onArrive:()=>{v.transfer=null;v.shipDestination=null;parkAt(v,shore==='mainland'?mainlandBay():shore==='airport'?airportVehicleBay(bay):directHome?quayBay(bay):serviceBay(bay));if(shore===v.home)drivers.release(v,{restore:v.home==='airport'});}});return true;
  }
  function updateFerry(){
   if(!ferry)return;
@@ -217,7 +238,7 @@ export function createTownTraffic({parent,colliders=null,ferry=null,getPlayerPos
   readyToDisembark(){return aboardVehicles().every(v=>(v.securing?.progress??0)<=0&&drivers.atWheel(v));},
   /** Offline time settles the errands and returns each borrowed resident to town life. */
   reconcileAbsent(){
-   requestedCrossing=null;airportTaken.clear();townTaken.clear();
+   requestedCrossing=null;airportTaken.clear();townTaken.clear();mainlandTaken.clear();
    for(const v of all){drivers.release(v,{restore:true});v.securing=null;v.secureRig?.set(0);v.transfer=null;v.shipDestination=null;v.hold=false;v.blocker=null;v.waited=0;v.personWait=0;
     if(v.home==='airport'){airportTaken.add(v.homeBay);parkAt(v,airportVehicleBay(v.homeBay));}else parkAt(v,quayBay(v.homeBay));
    }
@@ -225,7 +246,7 @@ export function createTownTraffic({parent,colliders=null,ferry=null,getPlayerPos
   },
   get loadingVehicles(){return loadingCount();},
   snapshot:()=>all.map(v=>({id:v.id,owner:v.owner,driver:v.driver,purpose:v.purpose,location:v.where,shore:v.shore,destination:v.shipDestination??null,driving:!!v.trip,occupied:drivers.atWheel(v),driverState:drivers.snapshot(v),securing:v.securing?{...v.securing}:null,transfer:v.transfer??null,position:v.g.position.toArray()})),
-  update(dt,minutes){if(Number.isFinite(minutes))for(const v of all){if(!['quay','service','airport'].includes(v.where))continue;const want=wantedShore(v,minutes);if(want!==v.shore)stage(v,want);}updateFerry();drivers.update(dt);if(ferry)ferry.loadingVehicles=loadingCount();traffic.update(dt);for(const v of all)if(v.trip&&!drivers.atWheel(v)){v.hold=true;v.speed=0;}}
+  update(dt,minutes){if(Number.isFinite(minutes))for(const v of all){if(!['quay','service','airport','mainland'].includes(v.where))continue;const want=wantedShore(v,minutes);if(want!==v.shore)stage(v,want);}updateFerry();drivers.update(dt);if(ferry)ferry.loadingVehicles=loadingCount();traffic.update(dt);for(const v of all)if(v.trip&&!drivers.atWheel(v)){v.hold=true;v.speed=0;}}
  };
  ferry?.bindVehicleController?.(api);if(ferry)ferry.vehicleObstacles=vehicleObstacles;return api;
 }

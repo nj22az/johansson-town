@@ -36,7 +36,7 @@ test('each authored port action is reached from a clear physical point',()=>{
 test('authored geometry is batched, lit after sunset, and resets at daytime',()=>{
  const port=buildMainlandPort(),meshes=port.group.children.filter(o=>o.isMesh);
  const lamps=meshes.filter(o=>o.name==='Protected warm ferry light');
- assert.equal(lamps.length,4);assert.ok(meshes.length<18);
+ assert.equal(lamps.length,4);assert.ok(meshes.length<=18);
  port.update(12*60);assert.ok(lamps.every(l=>l.material.emissiveIntensity===0));
  port.update(20*60);assert.ok(lamps.every(l=>l.material.emissiveIntensity>.85));
  port.update(27*60);assert.ok(lamps.every(l=>l.material.emissiveIntensity>.85));

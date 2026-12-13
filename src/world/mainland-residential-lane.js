@@ -1,10 +1,11 @@
+import {remodelBrowser,fetchShiosakiRemodel,attachShiosakiRemodel} from './shiosaki-remodel-asset.js';
 import {gateStory} from './okinawa/gate-stories.js';
 import * as THREE from '../../vendor/three.module.js';
 import {MAINLAND_HOME_PLOTS,RESIDENTIAL_LANES,mainlandHomeTarget,replacementHome} from './mainland-addresses.js';
 export {MAINLAND_HOME_PLOTS,RESIDENTIAL_LANES,mainlandHomeTarget,mainlandHomeAt} from './mainland-addresses.js';
 import {castMember} from '../people/cast.js';
 import {createKit,rng} from './okinawa/kit.js';
-import {redTileHouse,hibiscus,potPlant,fukugi} from './okinawa/houses.js';
+import {redTileHouse,hibiscus,potPlant,fukugi,coralWall} from './okinawa/houses.js';
 import {laundry,planterBoxes,fishCrates} from './okinawa/props.js';
 import {coralStone,nameplate} from './okinawa/signs.js';
 
@@ -31,18 +32,43 @@ function terraceTiles(doc){
  map.wrapS=map.wrapT=THREE.RepeatWrapping;map.anisotropy=4;return map;
 }
 
+// Off-white mineral render: low-frequency trowel marks over fine sand,
+// designed to multiply existing house-specific colours rather than repaint them.
+function limeRender(){
+ const N=128,bytes=new Uint8Array(N*N*4);
+ const waves=[[2,5,.9],[3,-7,1.3],[6,11,2.1],[-13,26,2.5]];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const u=x/N,v=y/N,i=(y*N+x)*4;
+  let tone=237;
+  for(let k=0;k<waves.length;k++){
+   const [a,b,phase]=waves[k];
+   tone+=(5/(1+k))*Math.sin(2*Math.PI*(a*u+b*v)+phase);
+  }
+  const salt=(Math.imul(x+297*y+51,947862347)>>>13)%37;
+  tone+=(salt-18)*.4;
+  bytes[i]=Math.round(tone);bytes[i+1]=Math.round(tone-1);bytes[i+2]=Math.round(tone-4);bytes[i+3]=255;
+ }
+ const m=new THREE.DataTexture(bytes,N,N);m.colorSpace=THREE.SRGBColorSpace;
+ m.wrapS=m.wrapT=THREE.RepeatWrapping;m.magFilter=THREE.LinearFilter;
+ m.minFilter=THREE.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true;
+ return m;
+}
+
 /** Two short quiet rows of actual homes, the same building kit as Minato.
  * Object activation is a real existing family-house entry when enter+sites
  * are wired. Without that contract, only the household plate can be read. */
-export function buildMainlandResidentialLane({parent,colliders=[],register,registerStory,origin=[0,0,0],sites,enter,shadows=false}={}){
+export function buildMainlandResidentialLane({parent,colliders=[],register,registerStory,origin=[0,0,0],sites,enter,shadows=false,loadHomes=remodelBrowser()?()=>fetchShiosakiRemodel('fukugi-homes'):null}={}){
  const group=new THREE.Group();group.name='Mainland Fukugi Terrace';group.position.set(...origin);parent?.add(group);
- const kit=createKit({shadows}),built=[],solids=[],textures=[],[ox,oy,oz]=origin;
+ const kit=createKit({shadows}),fallbackKit=createKit({shadows}),built=[],solids=[],textures=[],[ox,oy,oz]=origin;
  const solid=(c,id)=>{const record={...c,id,x:c.x+ox,z:c.z+oz,minY:(c.minY??0)+oy};colliders.push(record);solids.push(record);};
  const canvas=typeof document!=='undefined'&&typeof document.createElement==='function';
  if(canvas){
-  const tile=terraceTiles(document),coral=coralStone();textures.push(tile,coral);
-  kit.surface('tile',{map:tile,metres:2.55,side:THREE.DoubleSide});
-  kit.surface('coral',{map:coral,metres:1.6});
+  const tile=terraceTiles(document),coral=coralStone(),lime=limeRender();textures.push(tile,coral,lime);
+  for(const k of [kit,fallbackKit]){
+   k.surface('tile',{map:tile,metres:2.55,side:THREE.DoubleSide});
+   k.surface('coral',{map:coral,metres:1.6});
+   k.surface('plaster',{map:lime,metres:1.77});
+  }
  }
  for(const lane of RESIDENTIAL_LANES)kit.box(lane.w,lane.h,lane.d,lane.x,lane.h/2,lane.z,0xbbaf96);
  for(const p of MAINLAND_HOME_PLOTS){
@@ -51,12 +77,40 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,regis
   // starting in the private verge and never across the through walk.
   for(const [j,h] of [.455,.305,.15].entries())kit.box(.96,h,.225,p.x,h/2,p.z+p.side*(p.d/2+.137+j*.23),0xaba891,{finish:'coral'});
   let hull=[];
-  kit.at(p.x,p.z,p.side<0?Math.PI:0,()=>{
-   hull=redTileHouse(kit,{w:p.w,d:p.d,seed:220+i,wall:p.colour});
+  fallbackKit.at(p.x,p.z,p.side<0?Math.PI:0,()=>{
+   hull=redTileHouse(fallbackKit,{w:p.w,d:p.d,seed:220+i,wall:p.colour});
   });
   // The actual solid includes the footing. The prompt stands on the outside
   // of it; no cosmetic step changes the collision surface of the lane.
   for(const c of hull)solid(c,p.id+':house');
+  if(replacementHome(p.old)){
+   // A low coral wind wall marks the occupied plot rather than running
+   // across the walking lane. The original stair and gate approach stay open.
+   const wallZ=p.side<0?30.49:45.21;
+   for(const c of coralWall(kit,p.x-2.02,wallZ,p.x+2.02,wallZ,{
+    height:.53,thickness:.18,gaps:[[p.x-.86,p.x+.86]],seed:408+i
+   }))solid(c,p.id+':wind-wall');
+   // Catch rear roof runoff above a shallow gravel soakaway, rather than
+   // projecting rainware across the front steps.
+   kit.at(p.x,p.z,p.side<0?Math.PI:0,()=>{
+    const D=p.d/2,W=p.w/2,gz=-D-.592,px=-W+.34,brown=0x516258;
+    const gutter=new THREE.Shape(),profile=[[-.070,2.85],[-.064,2.775],[.064,2.775],[.070,2.85],[.048,2.85],[.044,2.797],[-.044,2.797],[-.048,2.85]];
+    gutter.moveTo(...profile[0]);for(const q of profile.slice(1))gutter.lineTo(...q);gutter.closePath();
+    const length=p.w-.31,channel=new THREE.ExtrudeGeometry(gutter,{depth:length,bevelEnabled:false});
+    channel.rotateY(Math.PI/2);
+    kit.add(channel,new THREE.Matrix4().makeTranslation(-length/2,0,gz),brown);channel.dispose();
+    for(let n=0;n<4;n++){
+     const x=-W+.41+n*(p.w-.82)/3;
+     kit.rod([x,2.824,-D-.46],[x,2.801,gz],.024,0x535f55,{segments:5});
+    }
+    const p0=[px,2.786,gz],p1=[px,2.63,gz],p2=[px,2.48,-D-.104],p3=[px,.25,-D-.104],p4=[px,.11,-D-.294];
+    for(const [a,b] of [[p0,p1],[p1,p2],[p2,p3],[p3,p4]])kit.rod(a,b,.055,brown,{segments:8});
+    for(const y of [.83,1.66,2.28])kit.rod([px,y,-D+.067],[px,y,-D-.12],.02,0x776b59,{segments:5});
+    kit.box(.51,.035,.43,px,.014,-D-.31,0xa59b85,{finish:'coral'});
+    for(let k=0;k<8;k++)kit.box(.042,.012,.274,px-.181+k*.049,.035,-D-.306,0x5c6358);
+   });
+  }
+
   const borderX=p.x-1.95,borderZ=p.z+p.side*(p.d/2+.3);
   // Address-specific gardens and household objects, not a row of clones.
   // Fits beside the steps; all beds and the narrow service gaps stay private.
@@ -107,13 +161,18 @@ export function buildMainlandResidentialLane({parent,colliders=[],register,regis
   fukugi(kit,x,z,{h:3.05+(seed%5)*.24,seed});
   solid({x,z,w:.4,d:.4,height:2.5},'fukugi-terrace-shelter-tree');
  }
- kit.finish(group,'Fukugi Terrace · painted Okinawan homes');
+ kit.finish(group,'Fukugi Terrace · yards and shared details');
+ const fallback=new THREE.Group();fallback.name='Fukugi Terrace · offline house shells';group.add(fallback);
+ fallbackKit.finish(fallback,'Fukugi Terrace · painted Okinawan homes');
+ const model=attachShiosakiRemodel({load:loadHomes,parent:group,fallback,anchor:'Fukugi_Authored',
+  box:[-45,-18,29,46],shadows});
  function dispose(){
+  model.dispose();
   for(const c of solids){const i=colliders.indexOf(c);if(i!==-1)colliders.splice(i,1);}
   if(sites)for(const s of built){const i=sites.indexOf(s);if(i!==-1)sites.splice(i,1);}
   group.removeFromParent();
   group.traverse(o=>{o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])if(m&&!m.userData?.sharedAsset)m.dispose();});
   for(const t of textures)if(!t.userData?.sharedAsset)t.dispose();
  }
- return {group,sites:built,colliders:solids,dispose};
+ return {group,sites:built,colliders:solids,ready:model.ready,dispose};
 }

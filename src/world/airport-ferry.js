@@ -115,6 +115,6 @@ export function airportFerryPose(destination,progress){
 /** A boarding anchor on the public pier, clear of its bollards and winch. */
 export function registerAirportFerryPier({parent,register=()=>{},onBoard=()=>{}}){
  const p=AIRPORT_FERRY_PORTS.town,a=new THREE.Object3D();a.name='Shared ferry boarding point';a.position.set(p.landing[0],p.height+1,p.landing[1]);parent.add(a);
- register(a,'Board the Minato–Kitano-jima ferry',onBoard);
+ register(a,'Board the Minato Maru',onBoard);
  return a;
 }

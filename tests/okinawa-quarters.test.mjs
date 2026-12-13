@@ -49,11 +49,11 @@ test('Main Street has buildings on both kerbs, and the shops do things',async()=
  // the ice cream family now ... we need to build facilities before we populate them"): nothing is sold through an absent
  // keeper, so it has no order prompt, only its notice, which says why (blue-coral-shop.js).
  assert.equal(labels.some(l=>/^Order at Nakamura/.test(l.label)),false,'no order at the vacant dessert counter');
- const zenzai=labels.find(l=>l.label==='Read the dessert counter notice');
+ const zenzai=labels.find(l=>l.label==='Read the former dessert shop notice');
  assert.ok(zenzai,'Nakamura’s says why it sells nothing');
  zenzai.fn();
- assert.deepEqual(actions.at(-1).slice(0,2),['read','Nakamura is closed']);
- assert.match(actions.at(-1)[2],/closed until it has a keeper/);
+ assert.deepEqual(actions.at(-1).slice(0,2),['read','Former Nakamura dessert shop']);
+ assert.match(actions.at(-1)[2],/Shiosaki freight desk/);
  const higa=homeNameplate('higa'),higaPlate=labels.find(l=>l.label===higa.address+' · '+higa.owners);
  assert.ok(higaPlate,'The Higa gate names its address and actual household');
  higaPlate.fn();

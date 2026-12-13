@@ -252,7 +252,7 @@ export function shopHouse(kit,{w=6.4,d=7.4,colour=0xe9dfc4,trim=0x3f7f86,sign,up
  for(const x of [-W*.48,W*.48]){
   kit.box(1.7,1.25,.06,x,ground+1.55,D+.03,0xb8bec0,{finish:'metal'});
   kit.box(1.56,1.12,.05,x,ground+1.55,D+.05,C.glass,{finish:windowFinish});
-  kit.box(.04,1.12,.06,x,ground+1.55,D+.07,0xb8bec0,{finish:'metal'});
+  kit.box(.04,interior==='freight'?1.10:1.12,.06,x,ground+1.55,D+.07,0xb8bec0,{finish:'metal'});
   kit.box(1.8,.07,.18,x,ground+.9,D+.08,0xc9c2b4);
  }
  // (Nakamura's hangs lower, between the windows under their hoods: nakamura-dressing.js.)
@@ -471,6 +471,17 @@ function shopInterior(kit,kind,{open,back,D,r,stock}){
   // Its collider is the drawn freezer, up to its lid (1.625), standing on the counter's footprint: a hand or a held cone
   // at 1.3 m meets the case, not the counter's 1.01 top (tests/nakamura-display.test.mjs).
   furniture.push(kit.rect(displayX-.3,displayX+.3,displayZ-.27,displayZ+.27,1.625,'ice-cream-display'));
+ }else if(kind==='freight'){
+  // Sorting shelves, parcel cartons and a manifest drawer behind the trade counter.
+  const row=back+.28;
+  for(const x of [-1.62,0,1.62])kit.box(.058,1.83,.45,x,1.04,row,0x4e6766,{finish:'metal'});
+  for(const y of [.22,.86,1.52])kit.box(3.34,.056,.55,0,y,row,0x58716a,{finish:'metal'});
+  for(const [x,y,w,h] of [[-1.17,.43,.48,.36],[-.50,.43,.50,.35],[.52,.40,.65,.31],[1.18,1.105,.52,.42],[-.65,1.07,.59,.35],[.30,1.72,.44,.32]]){
+   kit.box(w,h,.40,x,y,row,0xad875b);
+   kit.box(w*.36,h*.34,.006,x+.035,y+.018,row+.205,0xe8dbc0);
+  }
+  kit.box(1.38,.65,.42,.78,.39,D-.5,0x746657);
+  for(const x of [.36,.81,1.22])kit.box(.27,.025,.02,x,.60,D-.274,0x4b5957,{finish:'metal'});
  }else if(kind==='post'){
   // The counter with its glass screen and brass scale, the wall of pigeonholes behind,
   // the form rack, and the round red post box out on the pavement.

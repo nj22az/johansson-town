@@ -19,4 +19,4 @@ export const clinicOpenAt=minutes=>{const m=minute(minutes);return sessionsOn(mi
  * at lunch with her sisters, which the street plan reads first.
  */
 export const doctorAtClinic=minutes=>{const s=sessionsOn(minutes),m=minute(minutes);return !!s.length&&m>=s[0][0]-15&&m<s[s.length-1][1];};
-export const CLINIC_HOURS_TEXT=Object.freeze(['Mon–Fri 9:00–12:00, 14:00–17:00','Sat 9:00–12:00','After hours: ring the bell; the doctor’s telephone is answered at 3 Kitahama','Emergencies to Naha by the ferry, or the prefecture helicopter from Kitano-jima']);
+export const CLINIC_HOURS_TEXT=Object.freeze(['Mon–Fri 9:00–12:00, 14:00–17:00','Sat 9:00–12:00','After hours: ring the bell; the doctor’s telephone is answered at 3 Kitahama','One treatment bed. Hospital transfers go to Shiosaki on the mainland.']);

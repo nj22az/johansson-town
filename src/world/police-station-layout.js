@@ -1,17 +1,9 @@
 /**
- * Minato Police Station (港警察署), on the lawn corner where Main Street opens into the bus plaza.
+ * Minato Police Office (港駐在所), on the lawn corner where Main Street opens into the bus plaza.
  *
- * The owner, 19 October 2026: "the police station should be a real big police station that you can interact with and go
- * inside; the police station could easily grow to the empty lot". His ruling the same day (AGENTS.md, the consolidation's
- * addendum 1): a real station on the empty lot next to the kōban, enterable like the shops, with Officer Mori's
- * accommodation inside it; his home id stays `koban` (the roster and the save migration depend on it).
- *
- * So the station takes both pieces of ground. The building stands on the lot: the empty lawn between Higa Liquor's yard
- * and the old police box, 6.9 m by 8 m, its street face on Main Street's east footway, two storeys of plain Shōwa
- * concrete with a flat roof behind a parapet, as small-town stations were built in the seventies. Where the police box
- * stood is now the station's yard on the bus plaza: the patrol-car bay, the bicycle rack, the flagpole. The old box is
- * gone; its counter window lives on in the station's front wall, under the same 交番 sign, because people still come up
- * to it to ask the way.
+ * Shiosaki has the district station. Only the ground floor is police space here: one
+ * island duty office with a reception window and one temporary cell. The upper floor
+ * is Mori’s private home. Keep both the doorway and id 'koban' for residents and saves.
  *
  * World metres, +x east (away from Main Street), +z south (away from the harbour). Everything that has to agree (the
  * building, its colliders, the yard's paving, the walk circuit, the interior, the people who live and work here) reads
@@ -72,12 +64,12 @@ export const STATION_NOTICE=Object.freeze({z0:17.4,z1:19.1,y0:1.0,y1:1.95});
  * the id `koban`, the door point on the footway in front of the glazed doors, and the heading you walk in with.
  */
 export const KOBAN=Object.freeze({
- id:S.id,title:'Minato Police Station',jp:'Police station',
+ id:S.id,title:'Minato Police Office',jp:'Police box',
  x:(S.minX+S.maxX)/2,z:(S.minZ+S.maxZ)/2,w:S.maxX-S.minX,d:S.maxZ-S.minZ,height:S.parapet,
  face:S.face,door:Object.freeze([S.face-.65,S.entrance.z]),
  /** Walking in heads east, into the lobby. */
  inward:-Math.PI/2,
- address:'Minato Police Station, top of Main Street',
+ address:'Minato Police Office, top of Main Street',
  resident:'Officer Mori',
 });
 

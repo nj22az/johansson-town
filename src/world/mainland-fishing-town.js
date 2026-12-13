@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three.module.js';
 import {signRaster,signLine} from '../render/sign-layout.js';
+import {pavementTexture} from './mainland-streets.js';
 import {applyWorldUV} from '../render/world-uv.js';
 import {fetchMorningFish,prepareMorningFish,disposeMorningFish} from './morning-fish-asset.js';
 import {fetchNetLoft,prepareNetLoft} from './net-loft-asset.js';
@@ -94,9 +95,9 @@ export function buildMainlandFishingTown({parent,colliders=[],register=()=>{},ma
  let shutter,scaleCover,counterCover,finishedPose;
  const get=(key)=>{
   if(material.has(key))return material.get(key);
-  const [color,family]=PALETTE[key];if(family&&!textures.has(family))textures.set(family,painted(family));
+  const [color,family]=PALETTE[key];if(family&&!textures.has(family))textures.set(family,family==='asphalt'?pavementTexture(family):painted(family));
   const mat=new THREE.MeshStandardMaterial({color,map:family?textures.get(family):null,roughness:.93});
-  if(family)applyWorldUV(mat,{lime:2.6,wood:1.55,tile:1.45,stone:1.85}[family]);
+  if(family)applyWorldUV(mat,{lime:2.6,wood:1.55,tile:1.45,stone:1.85,asphalt:.98}[family]);
   material.set(key,mat);return mat;
  };
  const transform=(g,x,y,z,rx=0,ry=0,rz=0)=>{

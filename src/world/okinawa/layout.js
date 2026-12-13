@@ -55,7 +55,6 @@ export const EAST_ROW=Object.freeze({
  /** The lane between them that leads up to Umi-no-yu's door. */
  onsenLane:Object.freeze({minZ:-1,maxZ:5.9}),
  plots:Object.freeze([
-  {id:'nakamura',minZ:-14.2,maxZ:-9.2,colour:0xe9dfc4,trim:0x3f7f86},
   // The post-office shop-house (z −6.6..−1.6, the barber's before that) came down in phase 4 of
   // docs/CAST-CONSOLIDATION.md (addendum 3): its counter had moved to the Port Terminal and its tenant retired. The
   // park's lawn runs out to Main Street between Nakamura's and Kitano Road now (EAST_ROW_CLEARED, lots.js).

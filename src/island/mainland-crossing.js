@@ -8,7 +8,7 @@ const minatoSign=[2.92,-76.3];
 const PIER_Y=.098,DECK_Y=.35,RIDE_SECONDS=12;
 const smooth=t=>t*t*(3-2*t);
 export function createMainlandCrossing({world,register,activities,getMinutes,passTime,place,player,camera,veil,
- sites,enter,onBuilt=()=>{},weekday=()=>1,shadows=false,onAirportCounter=()=>{},flightInProgress=()=>false}){
+ sites,enter,onBuilt=()=>{},weekday=()=>1,shadows=false,onAirportCounter=()=>{},onVehicleFerry=()=>{},flightInProgress=()=>false}){
  const state=activities.state;
  let model=null,loading=null,crossing=null,atShore=null,boat=null,brow=null;
  const menu=activities.menu,close=activities.close;
@@ -75,6 +75,7 @@ export function createMainlandCrossing({world,register,activities,getMinutes,pas
   if(typeof d==='function')return d();
   const id=d?.id;
   if(id==='mainland-ferry-return')return showCrossing('mainland');
+  if(id==='shiosaki-ro-ro-notice')return onVehicleFerry();
   if(id==='shiosaki-airport-check-in')return onAirportCounter();
   const args={minutes:getMinutes(),weekday:weekday(),spend:activities.spend,save:activities.save};
   const v=model?.station.interact(id,args)||model?.school.interact(id,args);

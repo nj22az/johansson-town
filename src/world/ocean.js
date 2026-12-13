@@ -1,6 +1,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import {COASTLINE} from './island-coast.js';
 import {airportShoreDistance} from './airport-island.js';
+import {MAINLAND,SHIOSAKI_BREAKWATER} from './mainland-plan.js';
 import {polygonTest,edgesNear} from './plan-index.js';
 
 // Cel-shaded Gerstner water for the island. Shared by the surrounding sea and
@@ -76,6 +77,14 @@ void main() {
 }
 `;
 
+// Shiosaki is west of the existing baked Minato/Kitano field. A small analytical
+// branch follows the actual new rubble arm, without resampling the existing
+// islands or drawing another surface on top of the water.
+const shiosakiArmSegments=SHIOSAKI_BREAKWATER.spine.slice(1).map((b,i)=>{
+ const a=SHIOSAKI_BREAKWATER.spine[i],vec=p=>'vec2('+p.map(n=>n.toFixed(5)).join(',')+')';
+ return 'd = min(d, segmentSDF(p, '+vec(a)+', '+vec(b)+'));';
+}).join('\n  ');
+
 const FRAGMENT = /* glsl */ `
 #include <common>
 varying vec3 vWorldPos;
@@ -117,12 +126,26 @@ float quantize(float v, float bands) {
   return floor(v * bands + 1e-4) / bands;
 }
 // Metres to the nearest land, from the baked field; open water past its edge.
+float segmentSDF(vec2 p, vec2 a, vec2 b) {
+  vec2 v = b - a;
+  return length(p - a - v * clamp(dot(p - a, v) / dot(v, v), 0.0, 1.0));
+}
+float outerShiosakiWater(vec2 xz) {
+  vec2 p = xz - vec2(${MAINLAND.origin[0].toFixed(1)}, ${MAINLAND.origin[2].toFixed(1)});
+  if (p.x < 4.0 || p.x > 67.0 || p.y < -47.0 || p.y > 0.0) return uShoreRange;
+  float d = uShoreRange;
+  ${shiosakiArmSegments}
+  // A low toe tapers toward the exposed roundhead; water advances over it.
+  float toe = mix(1.05, 2.12, smoothstep(23.8, 29.0, p.x));
+  return max(0.0, d - toe) * 2.15;
+}
 float shoreDistance(vec2 xz) {
+  float shiosaki = outerShiosakiWater(xz);
   vec2 uv = (xz - uShoreRect.xy) / uShoreRect.zw;
-  if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return uShoreRange;
+  if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return shiosaki;
   // Stored as the square root of the share of the range (shoreDistanceTexture): centimetres near the shore, metres out.
   float v = texture2D(uShore, uv).r;
-  return v * v * uShoreRange;
+  return min(shiosaki, v * v * uShoreRange);
 }
 float quayside(vec2 xz) {
   vec2 uv = (xz - uShoreRect.xy) / uShoreRect.zw;

@@ -52,10 +52,10 @@ export const TOWN_PAPERS=[
   },
   {
     "type": "Notice",
-    "title": "Minato–Kitano-jima ferry",
+    "title": "Minato Maru routes",
     "organisation": "Town Services",
-    "text": "The combined passenger and vehicle ferry connects Minato and Kitano-jima. Buy passenger tickets inside the waiting hall, then board at the outer pier. Cars join crossings when their drivers have an island errand.",
-    "source": "notice:Minato–Kitano-jima ferry"
+    "text": "The Minato Maru carries cars and passengers to Kitano-jima and Shiosaki. Board at the outer pier. Vehicles go aboard via the bow ramp when their drivers have an errand.",
+    "source": "notice:Minato Maru routes"
   },
   {
     "type": "Flyer",
@@ -110,14 +110,14 @@ export const TOWN_PAPERS=[
     "type": "Notice",
     "title": "Ferry departures",
     "organisation": "Town Services",
-    "text": "The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.",
+    "text": "The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Her Shiosaki car sailing leaves Minato at 10:10 and returns from the west linkspan at 11:40. The positioning trips run from Kitano at 09:32 and from Minato at 13:10. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.",
     "source": "notice:Ferry departures"
   },
   {
     "type": "Notice",
     "title": "Map of the strait",
     "organisation": "Town Services",
-    "text": "The outer pier connects Minato with Kitano-jima on one shared passenger and car ferry. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.",
+    "text": "The Minato Maru uses the outer pier for Kitano-jima and Shiosaki. Shiosaki’s west linkspan takes vehicles; its passenger launch uses the older timber pier. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.",
     "source": "notice:Map of the strait"
   },
   {
@@ -189,6 +189,13 @@ export const TOWN_PAPERS=[
     "organisation": "Community Hall",
     "text": "Item 3: the power house's second diesel set to be overhauled before typhoon season; the old barber's shop to be let to the post office. Item 5: the ferry company asks for a longer ramp so the new cargo trucks can board. Item 7: Mrs Sato's complaint about the gulls, again. Item 9: the sewage works on Kitano-jima to be inspected by the prefecture in November.",
     "source": "notice:Town assembly minutes, 1997"
+  },
+  {
+    "type": "Notice",
+    "title": "Minato emergency room",
+    "organisation": "Minato Emergency Room",
+    "text": "One treatment bed for immediate care. For admission, the receiving hospital is in Shiosaki. The handover slip travels with the patient.",
+    "source": "notice:Minato emergency room"
   },
   {
     "type": "Notice",
@@ -269,6 +276,13 @@ export const TOWN_PAPERS=[
   },
   {
     "type": "Notice",
+    "title": "Emergency room bell",
+    "organisation": "Minato Emergency Room",
+    "text": "The bell rings inside. The plate reads: After hours, contact Dr Nhung at 3 Kitahama. Hospital transfers go to Shiosaki.",
+    "source": "notice:Emergency room bell"
+  },
+  {
+    "type": "Notice",
     "title": "The west-shore bank",
     "organisation": "Town Services",
     "text": "North of the seawall the shore is pitched in coral stone, down to a strip of sand the waves wash over, with a chain along the top. Over the reef the water goes green, then blue; on a winter day the spray comes over the stones.",
@@ -289,11 +303,11 @@ export const TOWN_PAPERS=[
     "source": "notice:Community kitchen bookings"
   },
   {
-    "title": "Minato Clinic opening hours",
+    "title": "Minato Emergency Room opening hours",
     "type": "Schedule",
-    "organisation": "Minato Clinic",
-    "text": "Mon–Fri 9:00–12:00, 14:00–17:00\n\nSat 9:00–12:00\n\nAfter hours: ring the bell; the doctor’s telephone is answered at 3 Kitahama\n\nEmergencies to Naha by the ferry, or the prefecture helicopter from Kitano-jima",
-    "source": "notice:Minato Clinic opening hours"
+    "organisation": "Minato Emergency Room",
+    "text": "Mon–Fri 9:00–12:00, 14:00–17:00\n\nSat 9:00–12:00\n\nAfter hours: ring the bell; the doctor’s telephone is answered at 3 Kitahama\n\nOne treatment bed. Hospital transfers go to Shiosaki on the mainland.",
+    "source": "notice:Minato Emergency Room opening hours"
   },
   {
     "type": "Message",

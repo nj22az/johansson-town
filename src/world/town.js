@@ -18,7 +18,7 @@ import {buildHarbourNoticeboard,FLYER_PLACE} from './harbour-noticeboard.js';
 import {addSakuraStreetPoster} from './sakura-street-poster.js';
 import {addWoodlandPoster,WOODLAND_POSTER} from './woodland-poster.js';
 import {buildIslandLandscape} from './island-landscape.js';
-import {buildBlueCoralShop} from './blue-coral-shop.js';
+import {closedBlueCoral} from './blue-coral-shop.js';
 import {buildKitahamaShop} from './kitahama-shop-build.js';
 import {kitahamaShopOpen} from './okinawa/kitahama-shop.js';
 import {createTownTraffic} from './town-traffic.js';
@@ -224,8 +224,10 @@ function addStreetLife(world,options,factory){
   addWithCollider(group,colliders,buildHarbourNoticeboard());
   addSakuraFlyer(group,{position:FLYER_PLACE.position,width:FLYER_PLACE.width});
   addWoodlandPoster(group,{register:options.register,onAction:options.onAction});interactions++;
-  // Sakura's street poster on the ice-cream shop's south wall (sakura-street-poster.js, drawing SP-NK-001).
-  addSakuraStreetPoster(group);
+  // Retain the artwork in Minato. Its supporting shop has gone, so mount it
+  // on a low timber-backed notice fixture along the park-side lot.
+  addSakuraStreetPoster(group,{mount:{x:10.58,y:1610,z:-13.46,legs:true}});
+  for(const x of [9.95,11.21])colliders.push({id:'sakura-poster-post',x,z:-13.415,w:.115,d:.12,height:2.595,minY:0});
   anchor(group,[5.5,1,-32.5],WOODLAND_POSTER.prompt,()=>options.onAction?.('harbour-notice-board'),options.register);interactions++;
 
   addWithCollider(group,colliders,factory.utilityCabinet(.5,13.2,0));
@@ -368,7 +370,7 @@ export function createTown(options){
 
   buildIzakaya(world,options);
   buildPark(world,options);
-  world.blueCoral=buildBlueCoralShop({world,group:world.group,register:options.register,onAction:options.onAction,sites:options.sites,shadows:options.shadows});
+  world.blueCoral=closedBlueCoral({world,register:options.register,onAction:options.onAction});
   // J-Mart at the entrance to Kitahama (okinawa/kitahama-shop.js; the owner, 27 October 2026), Christina's
   // corner shop: standing and solid in this batch, walked into in the next.
   world.kitahamaShop=buildKitahamaShop({world,group:world.group,register:options.register,onAction:options.onAction,enter:options.enter,sites:options.sites,shadows:options.shadows});

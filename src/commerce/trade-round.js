@@ -1,3 +1,4 @@
+import {MINATO_RETURNS_HANDOVER} from '../world/shiosaki-distribution-plan.js';
 import {townCalendarAt} from '../town-clock.js';
 import {rotaWeek} from '../people/ferry-crew.js';
 import {ACCOUNTS,SUPPLIERS} from './merchandising.js';
@@ -36,7 +37,7 @@ export const TRADE_ROUND=Object.freeze({
   Object.freeze({account:'fujita-shed',days:Object.freeze([2,5]),at:'11:06',where:'Mr Fujita’s shed, a full crate carried out along the pier from the west quay and the empties back',place:'boatyard',
    aboard:'Thuan wheels the crate down from the depot on the hand truck after the morning boat.'}),
  ]),
- empties:Object.freeze({at:'11:30',where:'the crate yard across Main Street, Sakura Trading’s since the Higas closed',point:Object.freeze([-7.2,12.4])}),
+ empties:Object.freeze({at:'11:30',where:'the Quay Warehouse handover for the Shiosaki returns yard',point:MINATO_RETURNS_HANDOVER}),
 });
 const hm=t=>{const [h,m]=t.split(':').map(Number);return h*60+m;};
 
@@ -59,7 +60,7 @@ export function roundAt(minutes){
  const m=minute(minutes);if(m<TRADE_ROUND.start||m>=TRADE_ROUND.end)return null;
  const legs=[{from:TRADE_ROUND.start,point:TRADE_ROUND.load.at,place:TRADE_ROUND.load.place,activity:TRADE_ROUND.load.what,account:null},
   ...roundDropsOn(minutes).map(s=>({from:hm(s.at),place:s.place,activity:'Sakura Trading’s round: '+ACCOUNTS.sakura[s.account].name+', '+s.where,account:s.account})),
-  {from:hm(TRADE_ROUND.empties.at),point:TRADE_ROUND.empties.point,activity:'the empties back to the crate yard across Main Street',account:null}];
+  {from:hm(TRADE_ROUND.empties.at),point:TRADE_ROUND.empties.point,activity:'handing off empties at the Quay Warehouse for Shiosaki',account:null}];
  return legs.filter(l=>l.from<=m).at(-1);
 }
 /** The day's minutes at which a round leg starts, for tests and the film: [hm('10:30'), ...]. */
@@ -77,5 +78,6 @@ export function roundDeliveryBook(minutes){
   const a=accounts[s.account];
   lines.push(`${a.name} (${s.days.map(d=>days[d]).join(' · ')}, ${s.at})`,'  '+a.alcohol.join('; '),'  '+(ashore?'Kōji, to '+s.where+'.':s.aboard));
  }
+ lines.push('11:30 · Empty cases to the Quay Warehouse handover; bulk sorting at Shiosaki.');
  return lines.join('\n');
 }

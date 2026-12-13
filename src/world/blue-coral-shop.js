@@ -29,3 +29,15 @@ export function buildBlueCoralShop({world,group=world.group,register,onAction,sh
  if(!(world.landmarks??=[]).some(s=>s.id===landmark.id))world.landmarks.push(landmark);
  return {root,landmark,merged:true,update(value){if(Number.isFinite(value))minutes=value;frontage.update(minutes,dessertShopOpen(minutes));},frontage,isOpen(){return dessertShopOpen(minutes);}};
 }
+
+/** Active Minato map: keep the old address, but not a vacant building or merchant. */
+export function closedBlueCoral({world,register,onAction}){
+ const [x,z]=BLUE_CORAL.approach;
+ const text='The dessert shop is closed. Its frame was reused at the Shiosaki freight desk. This lot opens into Harbour Park.';
+ const landmark={id:'nakamura',title:'Former Nakamura dessert shop',aliases:['blue-coral','zenzai'],x,z,
+  exitPosition:[x,0,z],entryFacing:Math.PI/2,line:text};
+ (world.landmarks??=[]).push(landmark);
+ const at=new THREE.Object3D();at.position.set(x,1.1,z);at.name='Former dessert shop address';world.group.add(at);
+ register?.(at,'Read the former dessert shop notice',()=>onAction?.('read',landmark.title,text));
+ return {landmark,isOpen:()=>false,update(){}};
+}
