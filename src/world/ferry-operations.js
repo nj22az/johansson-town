@@ -76,7 +76,7 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
   }else if(stage==='raising-ramp'){
    // The shore hand walks out to the first bitt while the ramp comes up, so letting go starts with both ends of the line manned.
    tasks([task('ramp-up','mate','ramp','Raise the bow ramp and check both locking pins',FERRY_MACHINERY.ramp.up+4),task('bow-ready','deck','bow','Stand by the forward mooring station',4),task('aft-ready','bosun',...secondStation(op.lines,'ready')),
-    task('shore-standby','shore',`shore-${op.origin}`,'Stand by on the quay for her lines',4,op.lines[0]?.shoreTarget,true)]);
+    task('shore-standby','shore',`shore-${op.origin}`,'Stand by on the quay for her lines',4,op.lines[0]?.shoreTarget,true)].filter(t=>t.target||t.post!=='shore'));
   }else if(stage==='letting-go'||stage==='making-fast'){
    lineIndex=0;lineElapsed=0;lineTasks(stage==='making-fast');
   }else if(stage==='departing'){
@@ -89,7 +89,7 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
   }else if(stage==='arriving'){
    // The shore hand is called to the berth on the approach, so he is at the first bitt when her lines come over.
    tasks([task('bridge-arrival','master','wheelhouse','Con the ship alongside',4),task('lookout-arrival','mate','port-wing','Report the distance off the berth',4),task('bow-arrival','deck','bow','Stand by forward for mooring',4),task('aft-arrival','bosun',...secondStation(getLines(op.destination),'arrival')),
-    task('shore-standby','shore',`shore-${op.destination}`,'Stand by at the berth for her lines',4,getLines(op.destination)[0]?.shoreTarget,true)]);
+    task('shore-standby','shore',`shore-${op.destination}`,'Stand by at the berth for her lines',4,getLines(op.destination)[0]?.shoreTarget,true)].filter(t=>t.target||t.post!=='shore'));
   }else if(stage==='alongside'){
    note('master','All fast. Ramp landed and access checked; passengers may disembark.');
    const event={sequence:++completionSequence,id:op.id,destination:op.destination,origin:op.origin,automatic:op.automatic,sailing:op.sailing,departs:op.departs,startedMinute:op.startedMinute,elapsed:op.elapsed};
@@ -99,8 +99,8 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
  function lineTasks(arrival){
   const l=op.lines[lineIndex];if(!l){const where=op.lines.some(x=>x.station==='aft')?'Forward and aft':'Both bows';note('bosun',arrival?`${where}: all lines fast.`:`${where}: all lines aboard and coiled.`);note('mate',arrival?'Master, the vessel is all fast.':'Master, the deck department is ready for departure.');enter(arrival?'opening-access':'departing');return;}
   const [post,station]=LINE_POSTS[l.station]||LINE_POSTS.aft;
-  tasks([task(`line-${lineIndex}-ship`,post,station,arrival?`Pay out ${l.name} under control`:`Receive the ${l.name} eye and heave it aboard`,8),
-   task(`line-${lineIndex}-shore`,'shore',`shore-${arrival?op.destination:op.origin}`,arrival?`Make the ${l.name} eye fast`:`Lift and return the ${l.name} eye`,8,l.shoreTarget)]);
+  tasks([task(`line-${lineIndex}-ship`,post,station,l.deckWorked?(arrival?'Work the short eye onto the linkspan hook from the bow':'Release and heave the short linkspan eye'):arrival?`Pay out ${l.name} under control`:`Receive the ${l.name} eye and heave it aboard`,8),
+   ...(l.deckWorked?[]:[task(`line-${lineIndex}-shore`,'shore',`shore-${arrival?op.destination:op.origin}`,arrival?`Make the ${l.name} eye fast`:`Lift and return the ${l.name} eye`,8,l.shoreTarget)])]);
  }
  function preparePlant(){
   const warm=['mainP','mainS'].every(id=>plant.machine(id)?.state==='running'||plant.readings().temps[id]>60);op.coldStart=!warm;
@@ -189,7 +189,7 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
    if(allReady()){op.sailingElapsed=0;plant.setUnderway(true);note('master','All lines aboard. Dead slow astern.');enter('passage');}
   }else if(op.stage==='passage'||op.stage==='arriving'){
    const r=readyToMove();if(!r.ready){op.blocking=r.reasons.join('; ');for(const id of ['mainP','mainS'])plant.setTelegraph(id,'STOP');return;}
-   const sailing=sailings[op.destination];op.sailingElapsed=Math.min(sailing.duration,op.sailingElapsed+dt);
+   const sailing=sailings[op.origin+':'+op.destination]??sailings[op.destination];op.sailingElapsed=Math.min(sailing.duration,op.sailingElapsed+dt);
    const p=sailing.pose(op.sailingElapsed);op.sailingKind=p.kind;op.progress=op.sailingElapsed/sailing.duration;
    const order=p.kind==='astern'?'DEAD SLOW ASTERN':p.kind==='swing'?'STOP':p.kind==='sea'?'HALF AHEAD':p.kind==='manoeuvring'?'SLOW AHEAD':'DEAD SLOW AHEAD';
    if(p.kind==='swing'&&!command(()=>startMachine('thruster')))return;
@@ -213,11 +213,11 @@ export function createFerryOperations({plant,sailings,getBerth,getMinutes=()=>0,
   if(!op.blocking&&!allReady()&&!['passage','arriving'].includes(op.stage))op.blocking=pending();
  }
  function request(destination,{automatic=false,departs=null,sailing=null}={}){
-  if(op&&op.stage!=='alongside'||!sailings[destination]||destination===getBerth())return false;
+  if(op&&op.stage!=='alongside'||!(sailings[getBerth()+':'+destination]??sailings[destination])||destination===getBerth())return false;
   const origin=getBerth();op={id:++serial,stage:'preparing',origin,destination,automatic:!!automatic,departs:Number.isFinite(departs)?departs:null,sailing,startedMinute:getMinutes(),elapsed:0,stageElapsed:0,sailingElapsed:0,progress:0,
    tasks:[],lines:getLines(origin).map(l=>({...l,status:'fast',progress:0})),ramp:{down:1,locked:false},gangway:{out:origin==='town'?1:0},blocking:null};
   for(const id of ['mainP','mainS'])plant.setTelegraph(id,'STOP');plant.setUnderway(false);preparePlant();preparationTasks();onStage(op.stage);
-  note('master',`Prepare for departure from ${origin==='town'?'Minato':'Kitano-jima'}; report through your department.`, 'order');return true;
+  note('master',`Prepare for departure from ${origin==='town'?'Minato':origin==='mainland'?'Shiosaki':'Kitano-jima'}; report through your department.`, 'order');return true;
  }
  function snapshot(){
   if(!op)return null;const def=FERRY_PROCEDURE[op.stage],r=plant.departureReadiness();

@@ -60,7 +60,7 @@ export function drawTownMap(ctx,w,h,{sites=[],landmarks=[],homes=[],people=[],pl
   if(!priority&&labels.some(a=>box.x<a.x+a.w+5&&box.x+box.w+5>a.x&&box.y<a.y+a.h+3&&box.y+box.h+3>a.y))return;
   labels.push(box);ctx.fillStyle=priority?'#fffdf2':'rgba(255,253,243,.88)';ctx.fillRect(lx,ly,width,height);ctx.fillStyle=colour;ctx.fillText(text,lx+6,ly+size+1,width-12);
  }
- for(const [text,u,v] of [['Shiosaki Harbour',0,-7],['Coastal Line',0,37],['Fukugi Terrace',-36,37],['School',31,30],['Power station',39,9],['Shiosaki Hospital',57,27],['District police',62,7],['Freight desk',-28,5],['Returns yard',-30,21],['Shiosaki Airport',96,22]])label(text,...mainlandWorld(u,v));
+ for(const [text,u,v] of [['Shiosaki Harbour',0,-7],['Vehicle ferry',-21,-14.5],['Coastal Line',0,37],['Fukugi Terrace',-36,37],['School',31,30],['Power station',39,9],['Shiosaki Hospital',57,27],['District police',62,7],['Freight desk',-28,5],['Returns yard',-30,21],['Shiosaki Airport',96,22]])label(text,...mainlandWorld(u,v));
  const seen=new Set();const destinations=[...sites,...landmarks].filter(s=>{
   if(!Number.isFinite(s.x??s.side*11.8)||!Number.isFinite(s.z)||s.toLet||s.home||s.homeEntry||s.isResidence||s.familyHome||/^(home-|resident-home-)/.test(s.id)||s.id==='mayor-home')return false;
   const id=HARBOUR_PARK_ALIASES[s.id]||s.id;if(seen.has(id)||id!==s.id)return false;seen.add(id);return true;

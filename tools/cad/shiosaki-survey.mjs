@@ -17,6 +17,7 @@ import {buildShiosakiTerrain} from '../../src/world/mainland-terrain.js';
 import {MAINLAND_RIM} from '../../src/world/mainland-hinterland-plan.js';
 import {TUNNEL} from '../../src/world/shiosaki-tunnels.js';
 import {SHIOSAKI_RETURNS_YARD as Y,SHIOSAKI_FREIGHT_DESK as F} from '../../src/world/shiosaki-distribution-plan.js';
+import {LINKSPAN} from '../../src/world/shiosaki-linkspan-plan.js';
 import {SEA_LEVEL} from '../../src/world/ocean.js';
 const stages=[...process.argv.slice(2)]; if(!stages.length)throw Error('Provide output JSON path.');
 const extra=stages[1]?JSON.parse(fs.readFileSync(stages[1],'utf8')):{};
@@ -60,6 +61,7 @@ const buildings=[
  ['Airport passenger terminal',A.terminal[0],A.terminal[1]+2.2,28,6.1,'transport']
 ].map(([name,x,z,w,d,kind])=>({name,kind,x,z,w,d,outline:rect(x,z,w,d)}));
 const fields={
+ 'Car ferry linkspan':rect(LINKSPAN.x,(LINKSPAN.lip+LINKSPAN.crown)/2,LINKSPAN.width,LINKSPAN.crown-LINKSPAN.lip),
  'Passenger pier':rect(P.pier.x,P.pier.z,P.pier.width,P.pier.length),
  'School grounds':bounds([S.bounds.minX,S.bounds.maxX,S.bounds.minZ,S.bounds.maxZ]),
  'Co-op service yard':bounds(C.yard),

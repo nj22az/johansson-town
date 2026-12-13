@@ -17,7 +17,7 @@ import {flowerBlock,roofTile,poster} from './okinawa/signs.js';
  * The timetable poster under the canopy: the service as the ferry runs it (the same words as the
  * hall's departures board, the harbour office on the telephone and the boarding menu).
  */
-export const PORT_TIMETABLE_POSTER=Object.freeze(['MINATO ⇄ KITANO-JIMA','Minato Maru · 22 min','Out 7:30 · 8:45 · 14:45 · 22:15','Commuter boats in:','8:30 · 14:30 · 22:00','She does not wait'])
+export const PORT_TIMETABLE_POSTER=Object.freeze(['みなと丸 · MINATO MARU','KITANO 7:30 · 8:45 · 13:10','KITANO 14:45 · 22:15','SHIOSAKI 10:10 · CARS','Commuter boats in:','8:30 · 14:30 · 22:00','She does not wait'])
 export const PORT_BUILDING=Object.freeze({
  office:Object.freeze({minX:9.7,maxX:16.9,minZ:-46.9,maxZ:-38.4}),
  hall:Object.freeze({minX:5.6,maxX:9.7,minZ:-46.9,maxZ:-39.6}),

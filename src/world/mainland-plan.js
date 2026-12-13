@@ -1,3 +1,4 @@
+import {linkspanSurface,LINKSPAN} from './shiosaki-linkspan-plan.js';
 import {townShore,MAINLAND_RIM,hinterlandAt} from './mainland-hinterland-plan.js';
 import {airportWalkSurface,airportLandAt,SHIOSAKI_AIRPORT_COAST,SHIOSAKI_AIRPORT as A} from './shiosaki-airport-plan.js';
 /** Measured placement of the fictional Shiosaki coastal district, off Minato's
@@ -32,9 +33,10 @@ export const ridgeZ=x=>56.9+.9*Math.cos(x*.17)+.7*Math.sin(x*.31);
 export const ridgeX=z=>49.1+.65*Math.sin(z*.26)+.65*Math.cos(z*.13);
 export const onMainlandGround=(x,z)=> (Math.abs(x)<=ridgeX(z)&&z>=shoreZ(x)&&z<=ridgeZ(x))
  || (Math.abs(x)<=MAINLAND.pier.half&&z>=MAINLAND.pier.front&&z<=-11.9);
-export function mainlandLandMass(x,z,r=0){const [u,v]=mainlandLocal(x,z);return onMainlandGround(u,v)||hinterlandAt(u,v,r)||airportLandAt(u,v,r)||distanceToShiosakiBreakwater(u,v)<=SHIOSAKI_BREAKWATER.navigationRadius+Math.max(0,r);}
+export function mainlandLandMass(x,z,r=0){const [u,v]=mainlandLocal(x,z);return onMainlandGround(u,v)||!!linkspanSurface(u,v)||hinterlandAt(u,v,r)||airportLandAt(u,v,r)||distanceToShiosakiBreakwater(u,v)<=SHIOSAKI_BREAKWATER.navigationRadius+Math.max(0,r);}
 export function mainlandSurface(x,z,r=0){
  const [u,v]=mainlandLocal(x,z),air=airportWalkSurface(u,v,r);
+ const roRo=linkspanSurface(u,v,r);if(roRo)return roRo;
  if(air)return air;
  if(Math.abs(u)>52||v< -26||v>60)return null;
  if(!onMainlandGround(u,v)||r>0&&[[r,0],[-r,0],[0,r],[0,-r],[r*.71,r*.71],[-r*.71,r*.71],[r*.71,-r*.71],[-r*.71,-r*.71]].some(([dx,dz])=>!onMainlandGround(u+dx,v+dz)))return null;
@@ -102,6 +104,7 @@ function street(name,width,a,b,trim,surface='stone'){
 const [lower,upper,west]=RESIDENTIAL_LANES;
 export const SHIOSAKI_STREETS=Object.freeze([
  street('Passenger pier',6.4,[0,-24],[0,-12],null,'wood'),
+ street('Vehicle ferry road',5.7,[LINKSPAN.x,LINKSPAN.lip+.55],[LINKSPAN.x,6.35],null,'asphalt'),
  street('Harbour Lane',4.7,[0,-12],[0,27],[-.3,5]),
  // Two blocks around the fish counter and the net loft.
  street('Quay Road west',2.4,[-21,6.35],[0,6.35],[-22.2,-2.81],'asphalt'),

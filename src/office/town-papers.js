@@ -52,10 +52,10 @@ export const TOWN_PAPERS=[
   },
   {
     "type": "Notice",
-    "title": "Minato–Kitano-jima ferry",
+    "title": "Minato Maru routes",
     "organisation": "Town Services",
-    "text": "The combined passenger and vehicle ferry connects Minato and Kitano-jima. Buy passenger tickets inside the waiting hall, then board at the outer pier. Cars join crossings when their drivers have an island errand.",
-    "source": "notice:Minato–Kitano-jima ferry"
+    "text": "The Minato Maru carries cars and passengers to Kitano-jima and Shiosaki. Board at the outer pier. Vehicles go aboard via the bow ramp when their drivers have an errand.",
+    "source": "notice:Minato Maru routes"
   },
   {
     "type": "Flyer",
@@ -110,14 +110,14 @@ export const TOWN_PAPERS=[
     "type": "Notice",
     "title": "Ferry departures",
     "organisation": "Town Services",
-    "text": "The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.",
+    "text": "The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Her Shiosaki car sailing leaves Minato at 10:10 and returns from the west linkspan at 11:40. The positioning trips run from Kitano at 09:32 and from Minato at 13:10. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.",
     "source": "notice:Ferry departures"
   },
   {
     "type": "Notice",
     "title": "Map of the strait",
     "organisation": "Town Services",
-    "text": "The outer pier connects Minato with Kitano-jima on one shared passenger and car ferry. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.",
+    "text": "The Minato Maru uses the outer pier for Kitano-jima and Shiosaki. Shiosaki’s west linkspan takes vehicles; its passenger launch uses the older timber pier. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.",
     "source": "notice:Map of the strait"
   },
   {

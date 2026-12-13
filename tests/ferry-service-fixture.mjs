@@ -37,7 +37,7 @@ export function ferryServiceFixture({minute=600,identity=null,state:saved=null}=
  }
  const diagnostics=()=>({stage:run.operation?.stage,blocking:run.operation?.blocking,crew:crew.snapshot().filter(c=>c.blocked||c.state==='walking'),traffic:world.traffic?.snapshot()});
  function until(condition,{seconds=2400,step=.1}={}){for(let i=0;i<Math.ceil(seconds/step)&&!condition();i++)tick(step);if(!condition())throw new Error('Ferry condition did not complete: '+JSON.stringify(diagnostics()));}
- return {group,world,run,player,camera,state,play,crew,shed,agent,walk,arrivals,anchors,activities,timePasses,tick,until,aboard,
+ return {group,world,run,player,camera,state,play,crew,shed,agent,walk,arrivals,anchors,activities,timePasses,tick,until,aboard,waitUntil(at){if(at>minutes)minutes=at;tick(.1);},
   choose(prefix){const fn=menu?.buttons.find(([label])=>label.startsWith(prefix))?.[1];if(!fn)throw new Error('Missing menu action '+prefix);fn();},
   chooseDeparture(){const fn=menu?.buttons.find(([label])=>/^Board|^Request departure/.test(label))?.[1];if(!fn)throw new Error('Missing departure action');fn();},
   complete(){until(()=>!play.active);},get minutes(){return minutes;},get menu(){return menu;},diagnostics};

@@ -1,3 +1,4 @@
+import {SHIOSAKI_MARU_MINUTES} from './shiosaki-maru-course.js';
 import {HARBOUR_LINE,BUS_DWELL,CROSSING_MINUTES,serviceTime} from '../people/commuter-schedule.js';
 
 /**
@@ -19,14 +20,20 @@ export const FERRY_WARNING_MINUTES=2;
 export const FERRY_PREPARE_MINUTES=3;
 /** How late a sailing may still go (a fast town clock, a held departure); later than this it is dropped. */
 export const FERRY_LATE_MINUTES=30;
-const PLACE={town:'Minato',airport:'Kitano-jima'};
-const sailing=(id,from,to,departs,why)=>Object.freeze({id,from,to,departs,arrives:departs+CROSSING_MINUTES,why});
+const PLACE={town:'Minato',airport:'Kitano-jima',mainland:'Shiosaki'};
+const sailing=(id,from,to,departs,why,duration=CROSSING_MINUTES)=>Object.freeze({id,from,to,departs,arrives:departs+duration,why});
 export const FERRY_TIMETABLE=Object.freeze([
  sailing('first','town','airport',7*60+30,'The first boat: out from her night berth at Minato to fetch the 08:30 commuters from Kitano-jima.'),
  ...HARBOUR_LINE.flatMap((call,i)=>[
   sailing('in-'+i,'airport','town',call-CROSSING_MINUTES,'The commuter boat in, alongside at Minato at '+serviceTime(call)+' (the Harbour Line).'),
   sailing('out-'+i,'town','airport',call+BUS_DWELL,i===HARBOUR_LINE.length-1?'Thuan’s boat home: the last boat out of Minato, which does not wait.':'Back across with the island’s passengers and cars.'),
  ]),
+ // This round uses the mid-morning Kitano layover. Original passenger
+ // calls retain their times and the carrier returns before the afternoon call.
+ sailing('district-reposition','airport','town',9*60+32,'Mid-morning positioning leg for Shiosaki cars.'),
+ sailing('district-out','town','mainland',10*60+10,'Vehicle and passenger service to the western linkspan.',SHIOSAKI_MARU_MINUTES),
+ sailing('district-in','mainland','town',11*60+40,'Return vehicle and passenger service to Minato.',SHIOSAKI_MARU_MINUTES),
+ sailing('district-to-kitano','town','airport',13*60+10,'Return to Kitano-jima ahead of the afternoon commuter call.'),
  sailing('last','airport','town',22*60+45,'The last boat back to her night berth at Minato, with the crew who live there.'),
 ].sort((a,b)=>a.departs-b.departs));
 
@@ -51,10 +58,10 @@ export function sailingDue(minutes,berth){
 }
 
 /** The next sailing (from `from`, or from either side) not yet gone: the board's and the counter's "next". */
-export function nextSailing(minutes,from=null){
+export function nextSailing(minutes,from=null,to=null){
  const day=Math.floor(minutes/1440)*1440;
  for(const base of [day,day+1440])for(const s of FERRY_TIMETABLE){
-  if(from&&s.from!==from)continue;const at=base+s.departs;
+  if(from&&s.from!==from||to&&s.to!==to)continue;const at=base+s.departs;
   if(at>=minutes)return {sailing:s,at,wait:at-minutes};
  }
  return null;
@@ -73,7 +80,7 @@ export const sailingLine=s=>serviceTime(s.departs)+'  '+placeName(s.from)+' → 
 export function ferryTimetableText(minutes){
  const lines=FERRY_TIMETABLE.map(sailingLine).join('\n');
  const here=Number.isFinite(minutes)?nextSailing(minutes):null;
- return 'Minato Maru · Minato ⇄ Kitano-jima · '+CROSSING_MINUTES+'-minute crossing\nShe keeps her timetable and does not wait: be aboard two minutes before she sails, when the horn sounds.\n'
+ return 'Minato Maru · Minato · Kitano-jima · Shiosaki\nKitano: '+CROSSING_MINUTES+' town minutes · Shiosaki: '+SHIOSAKI_MARU_MINUTES+' town minutes\nShe keeps her timetable and does not wait: be aboard two minutes before she sails, when the horn sounds.\n'
   +lines+(here?'\n\nNext sailing: '+serviceTime(here.at)+' from '+placeName(here.sailing.from)+(here.wait<1?' · boarding now':' · in '+Math.ceil(here.wait)+' town minutes'):'')
   +'\nMissed her? The quick crossing at the landing sign takes Johansson across on his own.';
 }

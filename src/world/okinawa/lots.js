@@ -326,13 +326,17 @@ export function buildStreetLots(kit,solid,{anchor,onAction}){
 }
 
 /* The original crates, pallets and roof frames are reused at Shiosaki. */
-export function crateYard(kit,solid,lot,{anchor,onAction}){
+export function crateYard(kit,solid,lot,{anchor,onAction,shelter}){
  const R=lot.rect;
  // (Its concrete is the ground's: ground-plan-quarters.js lays it inside the walls.)
  lotWalls(kit,solid,lot);
  const rx0=R.minX+.3,rx1=R.minX+5,rz0=R.maxZ-2.1,rz1=R.maxZ-.25;
- for(const x of [rx0+.1,(rx0+rx1)/2,rx1-.1]){kit.box(.08,2.2,.08,x,1.1,rz0+.05,LOT_COLOURS.steel);solid(kit.rect(x-.07,x+.07,rz0,rz0+.12,2.2,'crate-roof-post'));}
- kit.box(rx1-rx0+.3,.04,rz1-rz0+.4,(rx0+rx1)/2,2.28,(rz0+rz1)/2,LOT_COLOURS.roof,{rx:.1,finish:'metal'});
+ if(shelter)shelter(rx0+.1,rz0+.05);
+ for(const x of [rx0+.1,(rx0+rx1)/2,rx1-.1]){
+  if(!shelter)kit.box(.08,2.2,.08,x,1.1,rz0+.05,LOT_COLOURS.steel);
+  solid(kit.rect(x-.07,x+.07,rz0,rz0+.12,shelter?2.65:2.2,'crate-roof-post'));
+ }
+ if(!shelter)kit.box(rx1-rx0+.3,.04,rz1-rz0+.4,(rx0+rx1)/2,2.28,(rz0+rz1)/2,LOT_COLOURS.roof,{rx:.1,finish:'metal'});
  const r=rng(371),crate=[0xd8b13c,0xc8432f,0x7a4a2a,0xd8b13c];
  for(let i=0;i<6;i++){
   const x=rx0+.45+i*.75,n=2+Math.floor(r.next()*4);
@@ -353,4 +357,3 @@ export function crateYard(kit,solid,lot,{anchor,onAction}){
  if(notice)kit.sign(notice,.56,.63,R.maxX+.019,1.20,zSign,{ry:Math.PI/2,name:'crate yard sign'});
  const at=kit.point(R.maxX+.9,0,(lot.gates.east[0][0]+lot.gates.east[0][1])/2);lotRead(anchor,onAction,at.x,at.z,'Read the Sakura returns yard board',lot);
 }
-

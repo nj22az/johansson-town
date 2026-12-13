@@ -23,7 +23,7 @@ test('every timetable in town tells the same service: her timetable, which does 
  for(const s of HARBOUR_LINE){const [h,m]=serviceTime(s).split(':');assert.ok(poster.includes(Number(h)+':'+m),'the poster lists the commuter boat in at '+serviceTime(s));}
  const notice=TOWN_PAPERS.find(p=>p.title==='Ferry departures').text;for(const t of [...out,...back])assert.ok(notice.includes(t),'the hall notice lists '+t);
  for(const text of [poster,notice,nextBoatLine(10*60),nextBoatLine(16*60),source('src/people/izakaya-play.js'),source('src/island/play.js'),source('src/world/interiors/port-hall.js')])assert.doesNotMatch(text,/on request|Request departure/i);
- assert.match(nextBoatLine(10*60),/does not wait/);assert.match(nextBoatLine(10*60),/14:45/);
+ assert.match(nextBoatLine(10*60),/does not wait/);assert.match(nextBoatLine(10*60),/Shiosaki goes at 10:10/);
  // Sakura's whiteboard: the three calls, the first boat out and the last back.
  const board=sakuraDeparturesBoard();assert.equal(board.ferry.first.out,out[0]);assert.equal(board.ferry.last.out,back.at(-1));
  assert.ok(board.english.includes(out[0])&&board.english.includes(back.at(-1)));

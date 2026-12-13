@@ -3,10 +3,10 @@ import {groundHeight} from '../world/layout.js';
 import {buildPlane} from '../world/airport-island.js';
 import {MAINLAND,mainlandWorld} from '../world/mainland-plan.js';
 import {SHIOSAKI_AIRPORT as A,mainlandAirportPose} from '../world/shiosaki-airport-plan.js';
-import {AIRPORT_FERRY,AIRPORT_FERRY_PORTS,registerAirportFerryPier} from '../world/airport-ferry.js';
-import {createFerryRun} from '../world/ferry.js';
+import {AIRPORT_FERRY,registerAirportFerryPier} from '../world/airport-ferry.js';
+import {MARU_PORTS as AIRPORT_FERRY_PORTS,createFerryRun} from '../world/ferry.js';
 import {buildQuickCrossings,QUICK_CROSSING} from '../world/ferry-quick-crossing.js';
-import {nextSailing,timetableBerth,ferryTimetableText,placeName,FERRY_WARNING_MINUTES} from '../world/ferry-timetable.js';
+import {FERRY_TIMETABLE,nextSailing,timetableBerth,ferryTimetableText,placeName,FERRY_WARNING_MINUTES} from '../world/ferry-timetable.js';
 import {serviceTime} from '../people/commuter-schedule.js';
 import {crewRoute} from '../people/ferry-crew-walk.js';
 import {GANGWAY_Z,GANGWAY_LENGTH,FERRY_RAMP,FERRY_DECKS,FERRY_HULL} from '../world/ferry-model.js';
@@ -27,11 +27,11 @@ export const NAHA_ARRIVALS={id:'naha-airport-arrivals',title:'Naha Commuter Arri
  */
 export function createIslandPlay({world,player,camera,activities,aboard=()=>false,getMinutes,getRain,passTime,place,enterNaha,leaveNaha,register=()=>{},veil=run=>run(),mainlandOptions=null}){
  let ride=null,observedVoyage=0;const a=activities,state=a.state,s=islandState(state);
- const mainland=mainlandOptions&&createMainlandCrossing({world,register,activities,getMinutes,passTime,place,player,camera,veil,...mainlandOptions,onAirportCounter:counter,flightInProgress:()=>ride?.kind==='flight'});
+ const mainland=mainlandOptions&&createMainlandCrossing({world,register,activities,getMinutes,passTime,place,player,camera,veil,...mainlandOptions,onAirportCounter:counter,onVehicleFerry:()=>ferry('mainland'),flightInProgress:()=>ride?.kind==='flight'});
  const thuan=world.people.find(p=>p.profile?.name==='Thuan'||p.g.userData.name==='Thuan')?.g;if(thuan)thuan.userData.alternativeOutfit=['nozomi','sailor'].includes(state.thuanOutfit)?state.thuanOutfit:'clothes';
  const ferryRun=world.ferry||(world.ferry=createFerryRun({parent:world.group,colliders:world.colliders})),boat=ferryRun.ferry;ferryRun.parkAt(timetableBerth(getMinutes()));ferryRun.keepTimetable();
  // His walk off her (Go ashore, or off the gangway as it closes): points in her frame (`local`) or the world's (`world`), walked by game.js.
- let walk=null,choice=null,voyage=null;
+ let walk=null,choice=null,voyage=null,mainlandRequested=false;
  registerAirportFerryPier({parent:world.group,register,onBoard:()=>ferry(false)});
  const landingSigns=buildQuickCrossings({parent:world.group,colliders:world.colliders,register,onUse:location=>quickCrossing(location)});
  const aircraft=buildPlane();aircraft.name='Boarded commuter aircraft';aircraft.userData.dynamicProp=true;aircraft.visible=false;world.group.add(aircraft);
@@ -69,7 +69,7 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   if(leaf||flap){
    const progress=leaf?leaf.z:FERRY_RAMP.leaf+flap.z;
    const toe=boat.userData.flap.localToWorld(new THREE.Vector3(0,.05,FERRY_RAMP.flap+.6));
-   walk={why:'ramp',route:progress<(FERRY_RAMP.leaf+FERRY_RAMP.flap)/2?[{local:[0,deck,FERRY_HULL.length/2-1.05]}]:[{world:ferryRun.berth==='airport'?shore:[toe.x,groundHeight(toe.x,toe.z),toe.z]}],index:0};
+   walk={why:'ramp',route:progress<(FERRY_RAMP.leaf+FERRY_RAMP.flap)/2?[{local:[0,deck,FERRY_HULL.length/2-1.05]}]:[{world:ferryRun.berth!=='town'?shore:[toe.x,groundHeight(toe.x,toe.z),toe.z]}],index:0};
    return 'Clearing the bow ramp before it is raised.';
   }
   return true;
@@ -114,18 +114,20 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
   * alongside and her gangway out, he goes aboard (or stays); otherwise he can wait for the next boat, which passes the
   * time to a few minutes before it, as waiting for a flight does. She never waits for him.
   */
- function ferry(home=false){
-  const j=s.journey,now=getMinutes(),from=home?'airport':'town',next=nextSailing(now,from),here=ferryRun.berth===from&&(ferryRun.phase==='waiting'&&!ferryRun.operation||['alongside','preparing','securing'].includes(ferryRun.operation?.stage));
-  const title=home?'Kitano-jima → Minato':'Minato → Kitano-jima',ticket=!home&&!j.roundTrip&&FERRY_FARE;
+ function ferry(home=false,requested=null){
+  const j=s.journey,now=getMinutes(),from=home==='mainland'?'mainland':home?'airport':'town',next=nextSailing(now,from,requested),here=ferryRun.berth===from&&(ferryRun.phase==='waiting'&&!ferryRun.operation||['alongside','preparing','securing'].includes(ferryRun.operation?.stage));
+  if(!next)return;
+  const title=placeName(from)+' → '+placeName(next.sailing.to),isKitano=from==='airport'||next.sailing.to==='airport',ticket=isKitano&&!home&&!j.roundTrip&&FERRY_FARE;
   const text=ferryTimetableText(now)+'\nPassengers ride the upper deck; cars go on the car deck below. You can walk her decks and go below throughout.\n'
    +(FERRY_FARE?'Return fare ¥'+FERRY_FARE+'. The return journey remains valid until used.':'No fare while the game is being built: passengers sail free.')
    +'\nMs Ganaha keeps the ticket window from noon to 22:15; before noon the deck hand sells tickets at the gangway on the outer pier.';
   const buttons=[];
   if(ticket)buttons.push(['Buy return ticket · ¥'+FERRY_FARE,()=>{if(!result('Kitano-jima ferry',buyFerry(state,getMinutes()),()=>ferry(home)))return;ferry(home);}]);
-  else if(aboard())buttons.push(['Stay aboard for the '+serviceTime(next.at),()=>{if(!home&&!j.roundTrip)buyFerry(state,getMinutes());stayAboard();a.close();}]);
-  else if(here&&next.wait<=30)buttons.push(['Go aboard for the '+serviceTime(next.at)+' to '+placeName(next.sailing.to),()=>{if(!home&&!j.roundTrip)buyFerry(state,getMinutes());a.close();standOnFerry();a.save();}]);
-  else if(next)buttons.push(['Wait for the '+serviceTime(next.at)+' boat',()=>{if(!home&&!j.roundTrip)buyFerry(state,getMinutes());a.close();
+  else if(aboard())buttons.push(['Stay aboard for the '+serviceTime(next.at),()=>{if(isKitano&&!home&&!j.roundTrip)buyFerry(state,getMinutes());stayAboard();a.close();}]);
+  else if(here&&next.wait<=30&&next.at===nextSailing(now,from)?.at)buttons.push(['Go aboard for the '+serviceTime(next.at)+' to '+placeName(next.sailing.to),()=>{if(isKitano&&!home&&!j.roundTrip)buyFerry(state,getMinutes());a.close();standOnFerry();a.save();}]);
+  else if(next)buttons.push(['Wait for the '+serviceTime(next.at)+' boat',()=>{if(isKitano&&!home&&!j.roundTrip)buyFerry(state,getMinutes());a.close();
    const wait=Math.max(0,next.wait-FERRY_WARNING_MINUTES-3);if(wait>0)passTime(wait);const port=AIRPORT_FERRY_PORTS[from];place(...port.landing,port.height);a.save();}]);
+  if(from==='town'&&next.sailing.to!=='mainland'&&mainland)buttons.push(['Shiosaki car ferry timetable',()=>ferry(false,'mainland')]);
   buttons.push(['Stay here',a.close]);
   a.menu(title,text,buttons);
  }
@@ -142,7 +144,7 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
      }else{state.inventory.push(item);a.save();a.close();}
     }]),['Keep exploring',a.close]]);
    selection();return true;
-  }if(kind==='airport-ferry'){ferry();return true;}if(kind==='airport-return'){ferry(true);return true;}if(kind==='island-projects'){projects();return true;}if(kind==='island-repair'){a.menu('Airport ground-service radio','Tetsuo supervises a service test: isolate the supply, inspect the cable, check the reference signal and record the result.',[[s.repair?'Review completed test':'Complete the supervised service test',()=>{finishRepair(state,getMinutes());a.save();passTime(15);a.menu('Airport radio service complete','The work order, test sheet and maintenance posting are filed in the Community Hall. The radio can return to service.',[['Back to the docks',a.close]]);}],['Leave it for now',a.close]]);return true;}if(kind==='island-shop'){a.menu('Hoshizaki General Store','Rice crackers, island tea and postcards. The fishing families collect their daily supplies here.',[['Buy island tea · ¥100',()=>{if(!a.spend(100))return;state.inventory.push('Hoshizaki island tea');a.save();a.close();}],['Ask about the village',()=>a.menu('Hoshizaki','Fishing boats land their catch each morning. The family guesthouse opens when the town completes its visitor programme.',[['Thank you',a.close]])],['Keep walking',a.close]]);return true;}if(kind==='island-bus'){a.menu('Coastal Harbour Line',s.projects.includes('bus')?'The local coastal service returns to Minato. Town-funded service; no fare.':'The village bus service awaits the town development programme.',s.projects.includes('bus')?[['Ride back to Minato',()=>{a.close();passTime(30);place(0,30);}],['Keep walking',a.close]]:[['Keep walking',a.close]]);return true;}return false;}
+  }if(kind==='airport-ferry'){ferry();return true;}if(kind==='airport-return'){ferry(true);return true;}if(kind==='shiosaki-maru-return'){ferry('mainland');return true;}if(kind==='island-projects'){projects();return true;}if(kind==='island-repair'){a.menu('Airport ground-service radio','Tetsuo supervises a service test: isolate the supply, inspect the cable, check the reference signal and record the result.',[[s.repair?'Review completed test':'Complete the supervised service test',()=>{finishRepair(state,getMinutes());a.save();passTime(15);a.menu('Airport radio service complete','The work order, test sheet and maintenance posting are filed in the Community Hall. The radio can return to service.',[['Back to the docks',a.close]]);}],['Leave it for now',a.close]]);return true;}if(kind==='island-shop'){a.menu('Hoshizaki General Store','Rice crackers, island tea and postcards. The fishing families collect their daily supplies here.',[['Buy island tea · ¥100',()=>{if(!a.spend(100))return;state.inventory.push('Hoshizaki island tea');a.save();a.close();}],['Ask about the village',()=>a.menu('Hoshizaki','Fishing boats land their catch each morning. The family guesthouse opens when the town completes its visitor programme.',[['Thank you',a.close]])],['Keep walking',a.close]]);return true;}if(kind==='island-bus'){a.menu('Coastal Harbour Line',s.projects.includes('bus')?'The local coastal service returns to Minato. Town-funded service; no fare.':'The village bus service awaits the town development programme.',s.projects.includes('bus')?[['Ride back to Minato',()=>{a.close();passTime(30);place(0,30);}],['Keep walking',a.close]]:[['Keep walking',a.close]]);return true;}return false;}
  ferryRun.setAccessGuard?.(clearAccess);
  /**
   * Her arrivals. With him aboard, the crossing takes the advertised minutes on his clock (the timetable's contract,
@@ -153,19 +155,23 @@ export function createIslandPlay({world,player,camera,activities,aboard=()=>fals
    if(event.sequence<=observedVoyage)continue;observedVoyage=event.sequence;
    if(!aboard()||voyage!==event.id)continue;voyage=null;
    const from=Number.isFinite(event.departs)?event.departs:event.startedMinute,passed=Math.max(0,getMinutes()-from);
-   if(passed<AIRPORT_FERRY.duration)passTime(AIRPORT_FERRY.duration-passed);
-   ferryArrival(state,event.destination,getMinutes());a.save();
+   const row=FERRY_TIMETABLE.find(q=>q.id===event.sailing),duration=row?row.arrives-row.departs:AIRPORT_FERRY.duration;
+   if(passed<duration)passTime(duration-passed);
+   ferryArrival(state,event.destination,getMinutes(),event.origin);a.save();
   }
  }
  function tick(dt){
   mainland?.tick(dt);
+  if(!mainlandRequested&&(ferryRun.destination==='mainland'||ferryRun.berth==='mainland')&&mainland){
+   mainlandRequested=true;void mainland.ensure().catch(()=>{mainlandRequested=false;});
+  }
   world.islandLandscape?.update(state,getMinutes());world.traditionalGarden?.update(getMinutes()*60);world.shoppingLane?.update(getRain());
   observeVoyages();
   // The landing sign beside where she lies reads 出港 · DEPARTING from two minutes before she sails until she has gone.
   const leaving=ferryRun.departing;for(const from of ['town','airport'])landingSigns.setDeparting(from,leaving?.from===from?serviceTime(leaving.at):null);
   // Aboard when the clock jumped (he slept or waited aboard): she was put where her timetable has her and he with her,
   // so his journey is recorded at that shore.
-  if(aboard()&&(!ferryRun.operation||ferryRun.operation.stage==='alongside')&&ferryRun.phase==='waiting'&&['town','airport'].includes(s.journey.location)&&s.journey.location!==ferryRun.berth){ferryArrival(state,ferryRun.berth,getMinutes());a.save();}
+  if(aboard()&&(!ferryRun.operation||ferryRun.operation.stage==='alongside')&&ferryRun.phase==='waiting'&&['town','airport','mainland'].includes(s.journey.location)&&s.journey.location!==ferryRun.berth){ferryArrival(state,ferryRun.berth,getMinutes(),s.journey.location);a.save();}
   // Aboard as she leaves the berth: this voyage is his (he crosses on his own feet; game.js carries him with her).
   const op=ferryRun.operation;
   if(op&&['letting-go','departing','passage'].includes(op.stage)&&aboard()&&voyage!==op.id){

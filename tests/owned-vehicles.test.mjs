@@ -73,7 +73,7 @@ test('a purposeful errand stages, reverses aboard with its resident driver, sail
  cars.traffic.finish(v);assert.equal(v.where,'airport');assert.equal(v.stageOrigin,undefined);
  cars.update(.1,MON+TETSUO_BACK);cars.traffic.finish(v);assert.equal(v.where,'waiting-ferry');cars.prepareCrossing('town');cars.traffic.finish(v);assert.equal(v.where,'aboard');assert.equal(cars.prepareCrossing('town'),true);
  sailCargo(s,v,'town');cars.traffic.finish(v);assert.equal(v.where,'quay');assert.equal(people[0].g.parent,cars.group.parent);assert.equal(people[0].g.userData.inVehicle,undefined);
- cars.update(.1,MON+10*60);assert.equal(v.trip,null,'The completed job stays parked');
+ cars.update(.1,MON+9*60);assert.equal(v.trip,null,'The completed job stays parked until the district appointment');
 });
 test('the complete combined-ferry cargo round trip finishes by ordinary timesteps without teleporting endpoints',()=>{
  const s=cargoFixture(),{cars}=s,v=cars.islanders[0],driver=s.people[0].g;

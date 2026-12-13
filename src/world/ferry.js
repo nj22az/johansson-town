@@ -1,9 +1,12 @@
+import {SHIOSAKI_MARU_PORT,SHIOSAKI_MARU_COURSES} from './shiosaki-maru-course.js';
+import {LINKSPAN} from './shiosaki-linkspan-plan.js';
+import {mainlandWorld} from './mainland-plan.js';
 import {FERRY_H1} from './ferry-engine-room-plan.js';
 import * as THREE from '../../vendor/three.module.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 import {waveHeight,SEA_LEVEL,setOceanHole} from './ocean.js';
 import {HARBOUR_LINE,BUS_DWELL,nextService} from '../people/commuter-schedule.js';
-import {AIRPORT_FERRY_PORTS,FERRY_SAILINGS} from './airport-ferry.js';
+import {AIRPORT_FERRY_PORTS as ISLAND_PORTS,FERRY_SAILINGS as ISLAND_SAILINGS} from './airport-ferry.js';
 import {sailingDue,timetableBerth,FERRY_WARNING_MINUTES} from './ferry-timetable.js';
 import {airportWorld} from './airport-ground.js';
 import {PORT_BUILDING} from './port-building.js';
@@ -99,7 +102,15 @@ export const KITANO_FERRY_BITTS=Object.freeze([[-54.55,28.45],[-51.4,28.45],[-53
 const KITANO_LINES=Object.freeze([
  ['port head line','fwd','bowP',0],['port bow line','fwd','bowP',1],['starboard bow line','fwdS','bowS',5],['starboard head line','fwdS','bowS',4],
 ].map(([name,station,lead,rope])=>Object.freeze({name,station,rope,bitt:lead,lead})));
+export const MARU_PORTS=Object.freeze({...ISLAND_PORTS,mainland:SHIOSAKI_MARU_PORT});
+const AIRPORT_FERRY_PORTS=MARU_PORTS;
+const FERRY_SAILINGS=Object.freeze({...ISLAND_SAILINGS,...SHIOSAKI_MARU_COURSES});
 export const FERRY_MOORINGS=Object.freeze({
+ mainland:Object.freeze([-1,1].map((s,i)=>{
+  const [x,z]=mainlandWorld(LINKSPAN.x+s*3.59,LINKSPAN.lip-1.10);
+  return Object.freeze({...KITANO_LINES[i?0:2],id:'linkspan-line-'+i,deckWorked:true,
+   pier:Object.freeze([x,LINKSPAN.level+.32,z])});
+ })),
  town:Object.freeze(FERRY_MOORING.lines.map((l,i)=>Object.freeze({...l,id:'line-'+i,shoreTarget:Object.freeze({x:l.pier[0]+.65,y:OUTER_PIER.height,z:l.pier[2]})}))),
  airport:Object.freeze(KITANO_FERRY_BITTS.map(([u,v],i)=>{
   const [x,z]=airportWorld(u,v),[sx,sz]=airportWorld(u,v<31?v+.65:v-.65),y=AIRPORT_FERRY_PORTS.airport.height;
@@ -212,7 +223,7 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
   register(a,l.label,()=>onAction('ferry-ladder',way));}
  // And the crossing itself, asked for at the purser's window: to Kitano-jima from Minato, home from Kitano-jima.
  if(register){const a=new THREE.Object3D();a.name='Ferry: purser';a.position.set(-2.3,FERRY_DECKS.upper.y+1.2,FERRY_DECKS.saloon.aft+3.1);a.userData.sameLevel=true;ferry.add(a);
-  register(a,'Ask the purser for the crossing',()=>onAction(run.berth==='airport'?'airport-return':'airport-ferry'));}
+  register(a,'Ask the purser for the crossing',()=>onAction(run.berth==='mainland'?'shiosaki-maru-return':run.berth==='airport'?'airport-return':'airport-ferry'));}
  let phase='away',t=0,service=null,serviceAt=null,lastMinutes=null,clock=0,yaw=0,x=FERRY_BERTH.x,z=FERRY_BERTH.z,exposure=0,shipSeconds=null,plan=null;
  let berth='town',localService=false,crossing=null,crewController=null,vehicleController=null,accessGuard=()=>true;
  // The timetable (ferry-timetable.js): whether she keeps it, the last sailing begun and warned, and the clock last seen.
@@ -263,7 +274,7 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
   pose();
   ferry.userData.gangway.visible=true;ferry.userData.setGangway?.(access);ferry.userData.setGate?.(access);
   // Down, the ramp rests on its landing: the steel plate in Minato's quay, Kitano-jima's pier.
-  const landing=berth==='airport'?AIRPORT_FERRY_PORTS.airport.height:MINATO_BERTH.landing.top,down=run.rampDown;
+  const landing=berth==='town'?MINATO_BERTH.landing.top:AIRPORT_FERRY_PORTS[berth].height,down=run.rampDown;
   if(down>=1)ferry.userData.restRamp?.(landing);else ferry.userData.setRamp?.(down,rampSlope(landing));
   ferry.userData.setRampLocked?.(operation?.ramp.locked??!moored);
   if(access>=1&&berth==='town')ferry.userData.restGangway?.(OUTER_PIER.height);
@@ -293,7 +304,7 @@ export function createFerryRun({parent,shadows=false,colliders,register=null,onA
  const operations=createFerryOperations({plant,sailings:FERRY_SAILINGS,getBerth:()=>berth,getMinutes:()=>lastMinutes??0,getLines:location=>FERRY_MOORINGS[location],
   getCrew:()=>crewController,getVehicles:()=>vehicleController,accessClear:()=>accessGuard(),
   onStage:stage=>{phase=stage==='alongside'?'waiting':['passage','departing'].includes(stage)?'crossing':['arriving','making-fast','opening-access'].includes(stage)?'arriving':stage==='held'&&operations.snapshot()?.heldFrom==='passage'?'crossing':'preparing';},
-  onPose:(p,op)=>{signalsBetween(FERRY_SAILINGS[op.destination],crossing?.seconds??-1,p.seconds+(p.progress>=1?1e-6:0));if(crossing)crossing.seconds=p.seconds;set(p.x,p.z,p.yaw);exposure=p.exposure;},
+  onPose:(p,op)=>{signalsBetween(FERRY_SAILINGS[op.origin+':'+op.destination]??FERRY_SAILINGS[op.destination],crossing?.seconds??-1,p.seconds+(p.progress>=1?1e-6:0));if(crossing)crossing.seconds=p.seconds;set(p.x,p.z,p.yaw);exposure=p.exposure;},
   onBerth:destination=>{berth=destination;exposure=0;const p=AIRPORT_FERRY_PORTS[destination];set(p.berth[0],p.berth[1],p.yaw);serviceAt=lastMinutes??0;},
  });
  /**
@@ -449,11 +460,11 @@ export function buildFerryTerminal({parent,colliders,register=()=>{},onAction=()
  const anchor=(pos,text,fn)=>{const a=new THREE.Object3D();a.position.set(...pos);group.add(a);register(a,text,fn);return a;};
  // The Port Building owns the waiting hall and its supported canopy.
  const [px,pz]=T.platform;
- anchor([T.minX-.5,1.3,-44.95],'Read the shared ferry timetable',()=>onAction('read','Minato–Kitano-jima ferry','The combined passenger and vehicle ferry connects Minato and Kitano-jima. Buy passenger tickets inside the waiting hall, then board at the outer pier. Cars join crossings when their drivers have an island errand.'));
- anchor([px,1,pz+1.1],'Board the Kitano-jima ferry',()=>onAction('airport-ferry'));
+ anchor([T.minX-.5,1.3,-44.95],'Read the shared ferry timetable',()=>onAction('read','Minato Maru routes','The Minato Maru carries cars and passengers to Kitano-jima and Shiosaki. Board at the outer pier. Vehicles go aboard via the bow ramp when their drivers have an errand.'));
+ anchor([px,1,pz+1.1],'Board the Minato Maru ferry',()=>onAction('airport-ferry'));
  anchor([-4.5,1,-47.1],'Look out for the ferry',()=>onAction('inspect','Minato ferry','The shared ferry runs between Minato and Kitano-jima. Passengers use it every day; some crossings also carry island cars and service trucks. Return passenger tickets are sold at this terminal.'));
  const [hx,,hz]=PORT_BUILDING.hallDoor,outside=[hx-.7,0,hz];
- const place={id:T.id,title:'Minato Port Terminal',jp:'Minato Port Terminal',sub:'TICKETS · WAITING HALL',x:T.x,z:T.z,line:'The shared passenger and vehicle ferry to Kitano-jima, and the evening boat to Naha.',
+ const place={id:T.id,title:'Minato Port Terminal',jp:'Minato Port Terminal',sub:'TICKETS · WAITING HALL',x:T.x,z:T.z,line:'The shared passenger and vehicle ferry to Kitano-jima and Shiosaki, and the evening boat to Naha.',
   door:outside,exitPosition:outside,entryFacing:-Math.PI/2};
  anchor([hx-.45,1.3,hz],'Enter '+place.title,()=>enter(place));
 
