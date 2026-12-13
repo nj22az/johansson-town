@@ -119,7 +119,7 @@ export function buildAirportDistrict({world,register,onAction}){
  anchor(bx,bz-1.8,'Read the Coral Bay notice','read','Coral Bay','Swimming between the palms only. The reef beyond the turquoise is for looking at, not standing on. For the last ferry, check the board at the landing.');
  world.lastLantern=buildLastLantern({world,register,onAction});
  const [tx,tz]=TROPIC_PLACES.turtleCove;
- trailBench('cove','kitano-turtle-cove',tx-3,tz+1.5,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.');
+ trailBench('cove','kitano-turtle-cove',tx-2.5,tz+4,'Turtle Cove','A quiet seat above the inlet, out of the way of the beach path.');
  anchor(tx,tz,'Look into Turtle Cove','read','Turtle Cove','This sheltered inlet is a quiet spot at the east end of the trail. Please leave the shoreline undisturbed.',tropicHeight(tx,tz)+1);
  // Tree trunks are solid where people walk.
  const {palms,trees,pandanus,bananas,rocks}=tropicalPlantings();

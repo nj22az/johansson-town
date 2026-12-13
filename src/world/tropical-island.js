@@ -1,4 +1,4 @@
-import {buildKitanoWildlife} from './kitano-wildlife.js';
+import {buildKitanoWildlife,KITANO_WILDLIFE} from './kitano-wildlife.js';
 import {kitanoPaint} from './kitano-painted-look.js';
 import {LAST_LANTERN,LANTERN_TRAIL,clearLanternPlant} from './last-lantern-plan.js';
 import * as THREE from '../../vendor/three.module.js';
@@ -13,9 +13,11 @@ import {TREE_REBUILD,treeDesignGeometry,PALM_VARIANTS,FOREST_VARIANTS} from './t
  */
 /** Waterline, island frame. The quay at u = -53 is kept straight for the ferry. */
 const OUTLINE_POINTS=[
- [-53,37],[-53,31],[-53,25],[-53,19],[-57,12],[-60,2],[-58,-10],[-48,-18],[-30,-21],[-5,-22],[20,-21.5],[42,-20],[58,-16],
- [72,-9],[86,0],[98,10],[108,22],[112,34],[109,45],[100,52],[95,59],[101,67],[106,76],[100,87],[86,96],[68,102],[50,106],
- [34,104],[22,98],[12,90],[0,86],[-12,88],[-24,92],[-36,90],[-46,82],[-52,70],[-54,56],[-53,46],
+ [-53,37],[-53,31],[-53,25],[-53,19],[-57,12],[-59,2],[-55,-9],[-46,-16],[-26,-19],[-5,-18],
+ [14,-18],[29,-19],[41,-20],[52,-15],[62,-7],[69,4],[73,17],[72,31],[69,42],
+ // Two limestone shoulders shelter Turtle Cove without hiding the inlet from the trail.
+ [72,47],[71,52],[64,53],[60,56],[62,60],[69,62],[72,67],[67,74],[57,82],[44,88],[30,90],
+ [12,87],[0,86],[-12,88],[-24,92],[-36,90],[-46,82],[-52,70],[-54,56],[-53,46],
 ];
 function closedSpline(points,per=6){
  const out=[],n=points.length;
@@ -37,8 +39,8 @@ export const TROPIC_PLACES=Object.freeze({
  coralBay:Object.freeze([-14,80]),
  /** The beach bar at the top of Coral Bay's sand, where the trail comes out of the palms. */
  beachBar:Object.freeze([LAST_LANTERN.u,LAST_LANTERN.v]),
- lookout:Object.freeze([54,68]),
- turtleCove:Object.freeze([92,64]),
+ lookout:Object.freeze([30,60]),
+ turtleCove:Object.freeze([56,56]),
  quayU:-53,
 });
 /** The trail: plaza → Coral Bay, and from the fork up the hill to the lookout and down to Turtle Cove. */
@@ -46,13 +48,13 @@ export const KITANO_NORTH_TRAIL=Object.freeze([[1,21],[.5,13],[9,7],[20,5],[29,-
 export const TROPIC_TRAILS=Object.freeze([
  [[-4,34],[-6,44],[-9,56],[-12,68],[-13,76]],
  LANTERN_TRAIL,
- [[-6,44],[6,49],[20,54],[32,60],[44,66],[54,68]],
- [[54,68],[64,70],[76,68],[86,64],[92,64]],
+ [[-6,44],[4,50],[15,55],[23,60],TROPIC_PLACES.lookout],
+ [TROPIC_PLACES.lookout,[37,60],[46,61],[51,58],TROPIC_PLACES.turtleCove],
  KITANO_NORTH_TRAIL,
 ].map(t=>Object.freeze(t.map(Object.freeze))));
 
-const HILLS=[[54,68,14,21],[86,36,7,12],[20,74,3.5,12],[78,84,4,13]];
-const PLATEAU=Object.freeze({minX:-58,maxX:64,minZ:-12,maxZ:40,y:1.1,feather:10});
+const HILLS=[[30,60,6.6,17],[56,36,4,11],[12,73,3.2,12],[50,74,4,11]];
+const PLATEAU=Object.freeze({minX:-58,maxX:47,minZ:-12,maxZ:39,y:1.1,feather:10});
 export const TROPIC_PLATEAU_Y=PLATEAU.y;
 
 function segDist(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(px-a[0]-dx*t,pz-a[1]-dz*t);}
@@ -82,10 +84,27 @@ function plateauWeight(u,v){const P=PLATEAU,ex=Math.max(P.minX-u,0,u-P.maxX),ez=
 function hills(u,v){let h=0;for(const [x,z,a,r] of HILLS)h+=a*Math.exp(-((u-x)**2+(v-z)**2)/(r*r));return h+.6*Math.sin(u*.11+v*.07)*Math.cos(v*.09-u*.05);}
 
 /** The analytic shape the grid samples: beach profile, the hills, and the settled plateau. */
+// Grade the old lookout-to-cove shortcut as a real walking trail. The same
+// surface drives scenery, foot placement and collision, not a path sticker.
+function coveGrade(u,v,top,bottom){
+ const line=TROPIC_TRAILS[3];let dist=Infinity,at=0,total=0;
+ for(let i=1;i<line.length;i++){
+  const [a,b]=line[i-1],[x,z]=line[i],dx=x-a,dz=z-b,len=Math.hypot(dx,dz);
+  const t=Math.max(0,Math.min(1,((u-a)*dx+(v-b)*dz)/(len*len)));
+  const d=Math.hypot(u-a-t*dx,v-b-t*dz);
+  if(d<dist){dist=d;at=total+t*len;} total+=len;
+ }
+ const f=smooth(3,total,at);
+ return [top+(bottom-top)*f,1-smooth(1.25,4.6,dist)];
+}
 function shapeHeight(u,v,d=shoreSigned(u,v)){
  // The hilltop is levelled into a pad for the lookout deck, which stands one step above it.
  const [lu,lv]=TROPIC_PLACES.lookout,pad=1-smooth(4.5,9,Math.hypot(u-lu,v-lv));
- const h=naturalHeight(u,v,d);return pad>0?h+(naturalHeight(lu,lv,shoreSigned(lu,lv))-h)*pad:h;
+ const top=naturalHeight(lu,lv,shoreSigned(lu,lv)),h=naturalHeight(u,v,d);
+ const [cu,cv]=TROPIC_PLACES.turtleCove;
+ const [grade,blend]=u>lu?coveGrade(u,v,top,naturalHeight(cu,cv,shoreSigned(cu,cv))):[0,0];
+ const terrain=h+(grade-h)*blend*smooth(0,2,d);
+ return terrain+(top-terrain)*pad;
 }
 function naturalHeight(u,v,d){
  if(d<0)return Math.max(-3,d*.32);
@@ -99,7 +118,7 @@ function naturalHeight(u,v,d){
 }
 
 /** The terrain grid. Square cells, each split along the same diagonal as the mesh. */
-export const TROPIC_GRID=Object.freeze({minX:-66,maxX:120,minZ:-28,maxZ:110,step:1.5});
+export const TROPIC_GRID=Object.freeze({minX:-66,maxX:81,minZ:-28,maxZ:101,step:1.5});
 const NX=Math.round((TROPIC_GRID.maxX-TROPIC_GRID.minX)/TROPIC_GRID.step),NZ=Math.round((TROPIC_GRID.maxZ-TROPIC_GRID.minZ)/TROPIC_GRID.step);
 let heights=null,shoreField=null;
 function grid(){
@@ -153,14 +172,14 @@ export function tropicalPlantings(){
   if(inHamlet(u,v,r))return false;
   // The lookout keeps its view: no rainforest trees within fourteen metres of the deck,
   // and none on the west slope below it, where the view runs across the strait to Minato.
-  if(Math.hypot(u-P.lookout[0],v-P.lookout[1])<(r>1?(u<P.lookout[0]+6?26:14):5)+r)return false;
+  if(Math.hypot(u-P.lookout[0],v-P.lookout[1])<(r>1?(u<P.lookout[0]+4?13:9):5)+r)return false;
   if(Math.hypot(u-P.coralBay[0],v-P.coralBay[1])<5+r)return false;
   if(Math.hypot(u-P.beachBar[0],v-P.beachBar[1])<6+r)return false;
   return plantingTrailDistance(u,v)>1.6+r;
  };
  // Freeze the original south-coast planting sequence (existing wildlife hosts and shelter).
  const oldNorth=(u,v)=>v<18.25&&v>-16;
- const pick=()=>[TROPIC_GRID.minX+rand()*(TROPIC_GRID.maxX-TROPIC_GRID.minX),TROPIC_GRID.minZ+rand()*(TROPIC_GRID.maxZ-TROPIC_GRID.minZ)];
+ const pick=()=>[-66+rand()*186,-28+rand()*138];
  const apart=(list,u,v,r)=>!list.some(p=>Math.hypot(p.u-u,p.v-v)<r);
  const seaward=(u,v)=>{const e=.7,gx=shoreAt(u+e,v)-shoreAt(u-e,v),gz=shoreAt(u,v+e)-shoreAt(u,v-e);return Math.atan2(-gz,-gx);};
  // Coconut palms on the sand above the tide line, leaning out to sea as beach palms do.
@@ -228,6 +247,10 @@ export function tropicalPlantings(){
  // Only clear plants that could touch the pub or its landing. Do this after
  // placement so the fixed seed elsewhere on the island does not change.
  const clear=(list,r)=>list.filter(p=>clearLanternPlant(p.u,p.v,r*p.scale)&&distanceToTrails(p.u,p.v,[LANTERN_TRAIL])>1.0+Math.min(r*p.scale,.8));
+ const clearHabitats=(list,r)=>list.filter(p=>
+   KITANO_WILDLIFE.hermits.every(h=>Math.hypot(h.u-p.u,h.v-p.v)>1.65+r*p.scale)&&
+   KITANO_WILDLIFE.butterflies.every(b=>Math.hypot(b.u-p.u,b.v-p.v)>b.radius+.35+r*p.scale));
+ const hostBushes=KITANO_WILDLIFE.butterflies.map(({u,v})=>({u,v,y:tropicHeight(u,v),scale:.85,turn:.79,flower:true,kind:1}));
  // Fill the former paved north ground separately; all southern random positions (including
  // both paper-kite host bushes) stay where the island's residents and wildlife expect them.
  const north=mulberry(19970601);
@@ -245,16 +268,16 @@ export function tropicalPlantings(){
  seedNorth(bushes,22,.95,(u,v,d)=>d>4,()=>({kind:Math.floor(north()*3)}));
  seedNorth(ferns,34,.5,(u,v,d)=>d>8&&!apart(trees,u,v,4),()=>({}));
  seedNorth(grass,36,.4,(u,v,d)=>d>3,()=>({}));
- plantings={palms:clear(palms,4.8),trees:clear(trees,4.4),bushes:clear(bushes,.48),
-  pandanus:clear(pandanus,1.8),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2).filter(p=>Math.abs(p.u-P.lookout[0])>3.18||Math.abs(p.v-P.lookout[1])>3.18),
-  rocks:clear(rocks,.75),driftwood:clear(driftwood,.65),shells};
+ plantings={palms:clearHabitats(clear(palms,4.8),.34),trees:clear(trees,4.4),bushes:[...clear(bushes,.48),...hostBushes],
+  pandanus:clearHabitats(clear(pandanus,1.8),1.6),bananas:clear(bananas,1.7),ferns:clear(ferns,.38),grass:clear(grass,.2).filter(p=>Math.abs(p.u-P.lookout[0])>3.18||Math.abs(p.v-P.lookout[1])>3.18),
+  rocks:clearHabitats(clear(rocks,.75),.6),driftwood:clear(driftwood,.65),shells};
  return plantings;
 }
 
 const SAND=new THREE.Color(0xf1e3c9),WET=new THREE.Color(0xdac6a0),LAWN=new THREE.Color(0x87a76a),JUNGLE=new THREE.Color(0x567c50),HIGH=new THREE.Color(0x3e6958),TRAIL=new THREE.Color(0xe0c797),QUAY=new THREE.Color(0xb9b4a6);
 const SHRUB_SHADE=new THREE.Color(0x718c64),SUN_GRASS=new THREE.Color(0xabaf7c);
 
-function terrainGeometry(){
+export function kitanoTerrainGeometry(){
  const H=grid(),G=TROPIC_GRID,pos=new Float32Array((NX+1)*(NZ+1)*3),col=new Float32Array((NX+1)*(NZ+1)*3),idx=[],c=new THREE.Color();
  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){
   const k=j*(NX+1)+i,u=G.minX+i*G.step,v=G.minZ+j*G.step,h=H[k],d=shoreField[k],w=plateauWeight(u,v);
@@ -294,7 +317,7 @@ function terrainGeometry(){
  */
 export function buildTropicalIsland(group,{plants=true}={}){
  const mat=(color,extra={})=>new THREE.MeshStandardMaterial({color,roughness:.95,...extra});
- const terrainG=terrainGeometry(),paper=kitanoPaint('sand'),terrainMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
+ const terrainG=kitanoTerrainGeometry(),paper=kitanoPaint('sand'),terrainMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
  if(paper){
   const p=terrainG.attributes.position,uv=new Float32Array(p.count*2);
   for(let i=0;i<p.count;i++){uv[i*2]=p.getX(i)/paper.metres;uv[i*2+1]=p.getZ(i)/paper.metres;}

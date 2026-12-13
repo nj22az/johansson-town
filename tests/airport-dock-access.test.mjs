@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
-import {TROPIC_TRAILS} from '../src/world/tropical-island.js';
+import {TROPIC_PLACES,TROPIC_TRAILS} from '../src/world/tropical-island.js';
 import {installDOM} from './fixtures.mjs';
 import {COAST_BOUNDS} from '../src/world/island-coast.js';
 import {AIRPORT_LANDING,AIRPORT_COUNTER,airportWorld} from '../src/world/airport-ground.js';
@@ -67,10 +67,11 @@ test('both ferry landings have real, unobstructed walking routes to their passen
   walk([AIRPORT_COUNTER,plaza,airportWorld(...TROPIC_TRAILS[0][0])],'Check-in to the trail',true);
   walk([AIRPORT_LANDING,airportWorld(-47,31.5),airportWorld(-45,33.3)],'Landing to welcome board',true);
   walk([airportWorld(-6,44),airportWorld(-7.7,45.4)],'Trail to fork sign',true);
-  assert.equal(blocked(...airportWorld(54,70.85)),true,'The lookout guard stops a walk off the deck');
-  assert.equal(blocked(...airportWorld(56.95,68.6)),false,'The east opening connects to Turtle Cove');
+  const [lu,lv]=TROPIC_PLACES.lookout;
+  assert.equal(blocked(...airportWorld(lu,lv+2.85)),true,'The lookout guard stops a walk off the deck');
+  assert.equal(blocked(...airportWorld(lu+2.95,lv+.6)),false,'The east opening connects to Turtle Cove');
   // All public slab levels, their intersections, the beach, the hillside and the lookout deck.
-  for(const [u,v] of [[-40,37],[-40,22],[-54.5,32],[-10,18.7],[-40,20.1],[-40,20.9],[0,30],[30,25],[-13,76],[30,56],[54,68],[88,64],[-30,60],[60,95]]){
+  for(const [u,v] of [[-40,37],[-40,22],[-54.5,32],[-10,18.7],[-40,20.1],[-40,20.9],[0,30],[30,25],[-13,76],[30,56],TROPIC_PLACES.lookout,TROPIC_PLACES.turtleCove,[-30,60],[55,76]]){
    const p=airportWorld(u,v),y=groundHeight(...p);ray.set(new THREE.Vector3(p[0],y+.24,p[1]),new THREE.Vector3(0,-1,0));
    const candidates=floors.filter(({bounds:b})=>p[0]>=b.min.x&&p[0]<=b.max.x&&p[1]>=b.min.z&&p[1]<=b.max.z&&b.min.y<=y+.2&&b.max.y>=y-.06).map(o=>o.mesh);
    const top=ray.intersectObjects(candidates,false).find(hit=>hit.point.y>=y-.06&&hit.point.y<=y+.2);
