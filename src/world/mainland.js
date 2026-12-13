@@ -25,7 +25,7 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  const shifted=[];
  const port=buildMainlandPort({parent:group,colliders:shifted,register:onRead,shadows});
  const town=buildMainlandFishingTown({parent:group,colliders:shifted,register:onRead,shadows});
- buildShiosakiTerrain(group);
+ const terrain=buildShiosakiTerrain(group,{shadows});
  buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});
  const airport=buildMainlandAirport({parent:group,colliders:shifted,register:onRead,shadows});
  worldSolids.push(...shifted);
@@ -35,5 +35,5 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  // The station gate, coach and school clock have their own dynamic transforms.
  for(const staticGroup of [group,lane.group])batchStaticProps(staticGroup);
  function update(dt,minutes,{suppressAirport=false}={}){port.update(minutes);airport.update(dt,minutes,{suppress:suppressAirport});station.update(dt,{minutes});town.update(minutes);school.update(dt,{minutes});}
- return {group,station,school,lane,port,town,airport,update};
+ return {group,station,school,lane,port,town,terrain,airport,update};
 }

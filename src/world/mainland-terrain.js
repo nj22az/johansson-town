@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three.module.js';
 import {SHIOSAKI_STREETS,ridgeX,ridgeZ,shoreZ} from './mainland-plan.js';
+import {buildShiosakiBreakwater} from './mainland-breakwater.js';
 import {applyWorldUV} from '../render/world-uv.js';
 
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
@@ -34,10 +35,10 @@ function terracePigment(){
  return t;
 }
 
-export function buildShiosakiTerrain(parent){
+export function buildShiosakiTerrain(parent,opts={}){
  const g=new THREE.Group();g.name='Shiosaki · limestone headland';parent.add(g);
  let P=[],C=[],I=[];
- const cols=64,rows=62;
+ const cols=100,rows=72;
  const flat=new THREE.Color('#89916d'),sand=new THREE.Color('#b6a78b'),grass=new THREE.Color('#506959'),face=new THREE.Color('#969182'),shade=new THREE.Color('#5e6d5f'),
   worn=new THREE.Color('#a8a496');
  const color=new THREE.Color();
@@ -53,11 +54,16 @@ export function buildShiosakiTerrain(parent){
   // Exposed strata contour the headland. Vegetation remains on the higher,
   // sheltered bands and the sandstone streaks carry across the same contour.
   if(y>.2&&y<6.4){
-   const seam=Math.sin(y*4.4+x*.095+z*.098);
-   color.lerp(face,.20*ease((seam-.36)/.64)*ease(y/1.1));
+   const bedding=y+.11*Math.sin(z*.11+x*.095);
+   const seam=Math.sin(bedding*7.1);
+   color.lerp(face,.30*ease((seam-.48)/.52)*ease(y/1.1));
+   color.lerp(shade,.21*ease((-seam-.55)/.45));
+   color.lerp(worn,.16*ease((Math.sin(x*.31+Math.sin(z*.8))-.35)/.65));
   }
   // The graded road bed sits 20 mm below finished grade.
-  P.push(x,y-.02,z);C.push(color.r,color.g,color.b);
+  // Soften the joint into the playable terrace without changing its surface.
+  const rockVariation=ease((y-.18)/1.8)*.21*(noise(x*1.3,z*1.3)+.58*Math.sin(z*1.7+x*.73));
+  P.push(x,y+rockVariation-.02,z);C.push(color.r,color.g,color.b);
   if(i<cols&&j<rows){const k=j*(cols+1)+i,a=k+cols+1;I.push(k,a,k+1,k+1,a,a+1);}
  }
  // The tide reveals a continuous limestone face rather than a floating edge.
@@ -69,30 +75,35 @@ export function buildShiosakiTerrain(parent){
  const geo=new THREE.BufferGeometry();geo.setIndex(I);geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));geo.computeVertexNormals();
  const land=new THREE.Mesh(geo,applyWorldUV(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,map:terracePigment()}),2.85));
  land.name='Raised coral terrace behind seawall';land.receiveShadow=true;g.add(land);
- const limestone=new THREE.MeshStandardMaterial({color:'#aaa18c',roughness:1});
- const rock=new THREE.IcosahedronGeometry(1,1);
- const stone=new THREE.InstancedMesh(rock,limestone,102);stone.name='Salt-streaked angular rock at both shoulders';g.add(stone);
+ const breakwater=buildShiosakiBreakwater(g,opts);
  const matrix=new THREE.Object3D();
- for(let i=0;i<102;i++){
-  const row=i%51,side=i<51?-1:1;
-  let z=-9+row*1.35,x=side*(ridgeX(z)+1.85+1.1*Math.sin(i*1.7)),y=yAt(x,z);
-  matrix.position.set(x,y+.10,z);matrix.rotation.set(.16*Math.sin(i),i*2.39,.14*Math.cos(i));
-  matrix.scale.set(1.7+Math.sin(i*1.2)*.7,.8+Math.sin(i*.77)**2,1.3+Math.sin(i*.45)**2*.7);
-  matrix.updateMatrix();stone.setMatrixAt(i,matrix.matrix);
-  stone.setColorAt(i,new THREE.Color().setRGB(.83+.12*Math.sin(i),.89+.10*Math.sin(i),.85+.09*Math.sin(i)));
- }
- stone.computeBoundingSphere();stone.receiveShadow=true;
  const leaves=new THREE.MeshStandardMaterial({color:'#577656',roughness:1});
- const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),leaves,165);
+ // The upper belt follows the continuous headland. Model a flattened,
+ // asymmetric shelf rather than one spherical placeholder per trunk.
+ const crown=new THREE.IcosahedronGeometry(1,1),vert=crown.attributes.position;
+ for(let i=0;i<vert.count;i++){
+  const x=vert.getX(i),y=vert.getY(i),z=vert.getZ(i);
+  vert.setXYZ(i,x*(1+.12*Math.sin(z*8+y*5))+.17*y,Math.max(-.52,y)+.12*Math.sin(x*11+z*6),z*(1+.13*Math.cos(x*7)));
+ }
+ crown.computeVertexNormals();
+ const trees=new THREE.InstancedMesh(crown,leaves,165);
  trees.name='Continuous wind-shaped fukugi canopy above the ridge';g.add(trees);
+ const stems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.055,.105,1.4,6),new THREE.MeshStandardMaterial({color:'#695f46',roughness:1}),165);
+ stems.name='Fukugi trunks rooted into the ridge soil';stems.receiveShadow=true;g.add(stems);
+
  for(let i=0;i<165;i++){
   const rank=Math.floor(i/55),x=-56+(i%55)*2.12+Math.sin(i*2.4)*.7,
    z=64+rank*6+Math.sin(i*.91)*2.4,y=yAt(x,z);
-  matrix.position.set(x,y+.98,z);matrix.rotation.set(.25*Math.sin(i*.35),i*2.399,.12);
-  matrix.scale.set(1.65+Math.sin(i*.88)*.5,2.1+Math.sin(i*.32)*.65,1.70+Math.sin(i*.22)*.42);
+  matrix.position.set(x,y+.99,z);matrix.rotation.set(.25*Math.sin(i*.35),i*2.399,.12);
+  matrix.scale.set(1.65+Math.sin(i*.88)*.5,1.05+Math.sin(i*.32)*.28,1.70+Math.sin(i*.22)*.42);
   matrix.updateMatrix();trees.setMatrixAt(i,matrix.matrix);trees.setColorAt(i,new THREE.Color().setRGB(.79+.20*Math.sin(i),.87+.09*Math.sin(i),.80+.19*Math.sin(i)));
+  matrix.position.set(x-.035,y+.47,z);
+  matrix.rotation.set(.08*Math.sin(i*.71),i*.62,-.09);
+  matrix.scale.set(1+.22*Math.sin(i*.23),1+.12*Math.sin(i*.46),1);
+  matrix.updateMatrix();stems.setMatrixAt(i,matrix.matrix);
+
  }
- trees.computeBoundingSphere();trees.receiveShadow=true;
+ trees.computeBoundingSphere();trees.receiveShadow=true;stems.computeBoundingSphere();
  // Partition the road union by shared kerb lines. Each cell has one owner,
  // so intersections have no extra top face (including in the ink pass).
  const runs=SHIOSAKI_STREETS.filter(r=>r.pave);
@@ -124,5 +135,6 @@ export function buildShiosakiTerrain(parent){
  paving.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));paving.computeVertexNormals();
  const roads=new THREE.Mesh(paving,applyWorldUV(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,map:land.material.map}),1.9));
  roads.name='Shiosaki · coastal street grid';roads.receiveShadow=true;g.add(roads);
+ g.breakwater=breakwater;
  return g;
 }

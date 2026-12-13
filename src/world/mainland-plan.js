@@ -12,11 +12,26 @@ export const MAINLAND=Object.freeze({
 export const mainlandWorld=(x,z)=>[x+MAINLAND.origin[0],z+MAINLAND.origin[2]];
 export const mainlandLocal=(x,z)=>[x-MAINLAND.origin[0],z-MAINLAND.origin[2]];
 export const shoreZ=x=>-12+.055*Math.max(0,Math.abs(x)-13)+.0045*Math.max(0,Math.abs(x)-25)**2;
+// East rubble arm starts on the headland and bends away from the loading apron.
+export const SHIOSAKI_BREAKWATER=Object.freeze({
+ spine:Object.freeze([[46,shoreZ(46)+1.2],[43,-10.9],[36,-14.5],[30,-16.3],[23.8,-17.35]].map(Object.freeze)),
+ navigationRadius:3.3,
+});
+export function distanceToShiosakiBreakwater(x,z){
+ let distance=Infinity;
+ const a=SHIOSAKI_BREAKWATER.spine;
+ for(let i=1;i<a.length;i++){
+  const [u,v]=a[i-1],[w,q]=a[i],dx=w-u,dz=q-v;
+  const t=Math.max(0,Math.min(1,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz)));
+  distance=Math.min(distance,Math.hypot(x-u-t*dx,z-v-t*dz));
+ }
+ return distance;
+}
 export const ridgeZ=x=>56.9+.9*Math.cos(x*.17)+.7*Math.sin(x*.31);
 export const ridgeX=z=>49.1+.65*Math.sin(z*.26)+.65*Math.cos(z*.13);
 export const onMainlandGround=(x,z)=> (Math.abs(x)<=ridgeX(z)&&z>=shoreZ(x)&&z<=ridgeZ(x))
  || (Math.abs(x)<=MAINLAND.pier.half&&z>=MAINLAND.pier.front&&z<=-11.9);
-export function mainlandLandMass(x,z,r=0){const [u,v]=mainlandLocal(x,z);return onMainlandGround(u,v)||airportLandAt(u,v,r);}
+export function mainlandLandMass(x,z,r=0){const [u,v]=mainlandLocal(x,z);return onMainlandGround(u,v)||airportLandAt(u,v,r)||distanceToShiosakiBreakwater(u,v)<=SHIOSAKI_BREAKWATER.navigationRadius+Math.max(0,r);}
 export function mainlandSurface(x,z,r=0){
  const [u,v]=mainlandLocal(x,z),air=airportWalkSurface(u,v,r);
  if(air)return air;
