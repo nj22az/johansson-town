@@ -1,7 +1,10 @@
 import * as THREE from '../../vendor/three.module.js';
 import {SHIOSAKI_STREETS,ridgeX,ridgeZ,shoreZ} from './mainland-plan.js';
 import {buildShiosakiBreakwater} from './mainland-breakwater.js';
+import {buildShiosakiStreetSurface} from './mainland-streets.js';
 import {applyWorldUV} from '../render/world-uv.js';
+
+import {buildHeadland} from './mainland-headland.js';
 
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
 const noise=(x,z)=>Math.sin(x*.327+z*.208)*Math.sin(z*.547-x*.109);
@@ -14,7 +17,13 @@ const yAt=(x,z)=>{
  const flank=ease((side+1.9)/6.7)*(4.2+1.2*noise(x,z))*(1-quarryRoad);
  const crest=ease((back+2.4)/6.8)*(8.3+2.1*noise(x,z)+3*Math.sin(x*.083)**2);
  const inland=ease((z-60)/17)*(13+5*Math.sin(x*.064+.8)**2);
- return Math.max(flank,crest,inland);
+ // Erode the shoulders down to the tide rather than end the plateau in
+ // a vertical cut. Keep the surveyed inner slopes and airfield cut intact.
+ const apron=ease((side-.9)/2.8);
+ const salt=1-apron*(1-ease((z-shoreZ(x))/9));
+ const divide=ease((z-60)/10)*(1.3*Math.sin(x*.15+z*.13)+.84*noise(x*.58,z*.55));
+ const relief=Math.max(flank*salt,crest,inland)+divide;
+ return relief*(1-ease((Math.abs(x)-56)/6))*(1-ease((z-79)/10));
 };
 
 // A neutral pigment swatch under the painted vertex colours: short marks and
@@ -47,7 +56,13 @@ export function buildShiosakiTerrain(parent,opts={}){
   const front=shoreZ(x),z=front+(89-front)*j/rows;
   const y=yAt(x,z),n=noise(x,z);
   color.copy(flat).lerp(sand,.65*(1-ease((z-front)/9)));
-  if(y>.05)color.lerp(y>3.1?grass:face,ease(y/2.1));
+  // Dry ground near the quay gives way to moist pockets under the bluffs.
+  const wash=.5+.5*noise(x*.56,z*.58);
+  color.lerp(sand,.23*wash).lerp(grass,.41*(1-wash)*ease((z-front)/12));
+  if(y>.05){
+   const steep=Math.max(Math.abs(yAt(x-.5,z)-yAt(x+.5,z)),Math.abs(yAt(x,z-.5)-yAt(x,z+.5)));
+   color.lerp(grass,ease(y/1.3)).lerp(face,ease((steep-.32)/.88)*.88);
+  }
   const verge=(1-ease((Math.abs(x)-3.0)/5.5))*ease((z+11)/8)*(1-ease((z-26)/7));
   color.lerp(worn,verge*.64);
   color.lerp(shade,Math.max(0,n)*.19);
@@ -76,65 +91,10 @@ export function buildShiosakiTerrain(parent,opts={}){
  const land=new THREE.Mesh(geo,applyWorldUV(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,map:terracePigment()}),2.85));
  land.name='Raised coral terrace behind seawall';land.receiveShadow=true;g.add(land);
  const breakwater=buildShiosakiBreakwater(g,opts);
- const matrix=new THREE.Object3D();
- const leaves=new THREE.MeshStandardMaterial({color:'#577656',roughness:1});
- // The upper belt follows the continuous headland. Model a flattened,
- // asymmetric shelf rather than one spherical placeholder per trunk.
- const crown=new THREE.IcosahedronGeometry(1,1),vert=crown.attributes.position;
- for(let i=0;i<vert.count;i++){
-  const x=vert.getX(i),y=vert.getY(i),z=vert.getZ(i);
-  vert.setXYZ(i,x*(1+.12*Math.sin(z*8+y*5))+.17*y,Math.max(-.52,y)+.12*Math.sin(x*11+z*6),z*(1+.13*Math.cos(x*7)));
- }
- crown.computeVertexNormals();
- const trees=new THREE.InstancedMesh(crown,leaves,165);
- trees.name='Continuous wind-shaped fukugi canopy above the ridge';g.add(trees);
- const stems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.055,.105,1.4,6),new THREE.MeshStandardMaterial({color:'#695f46',roughness:1}),165);
- stems.name='Fukugi trunks rooted into the ridge soil';stems.receiveShadow=true;g.add(stems);
-
- for(let i=0;i<165;i++){
-  const rank=Math.floor(i/55),x=-56+(i%55)*2.12+Math.sin(i*2.4)*.7,
-   z=64+rank*6+Math.sin(i*.91)*2.4,y=yAt(x,z);
-  matrix.position.set(x,y+.99,z);matrix.rotation.set(.25*Math.sin(i*.35),i*2.399,.12);
-  matrix.scale.set(1.65+Math.sin(i*.88)*.5,1.05+Math.sin(i*.32)*.28,1.70+Math.sin(i*.22)*.42);
-  matrix.updateMatrix();trees.setMatrixAt(i,matrix.matrix);trees.setColorAt(i,new THREE.Color().setRGB(.79+.20*Math.sin(i),.87+.09*Math.sin(i),.80+.19*Math.sin(i)));
-  matrix.position.set(x-.035,y+.47,z);
-  matrix.rotation.set(.08*Math.sin(i*.71),i*.62,-.09);
-  matrix.scale.set(1+.22*Math.sin(i*.23),1+.12*Math.sin(i*.46),1);
-  matrix.updateMatrix();stems.setMatrixAt(i,matrix.matrix);
-
- }
- trees.computeBoundingSphere();trees.receiveShadow=true;stems.computeBoundingSphere();
- // Partition the road union by shared kerb lines. Each cell has one owner,
- // so intersections have no extra top face (including in the ink pass).
- const runs=SHIOSAKI_STREETS.filter(r=>r.pave);
- const cuts=i=>[...new Set(runs.flatMap(r=>r.bounds.slice(i,i+2)))].sort((a,b)=>a-b);
- const xs=cuts(0),zs=cuts(2),positions=[],colours=[];
- const basalt=new THREE.Color('#767d79'),coral=new THREE.Color('#c7bba3');
- const edges=new Map();
- function edge(a,b){
-  // Paired edges are internal to the union and need no fascia.
-  if(!edges.delete(b+'|'+a))edges.set(a+'|'+b,[a,b]);
- }
- for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
-  const l=xs[i-1],r=xs[i],s=zs[j-1],n=zs[j];
-  const owner=runs.find(({bounds:b})=>b[0]<=l&&b[1]>=r&&b[2]<=s&&b[3]>=n);
-  if(!owner)continue;
-  const pigment=owner.surface==='asphalt'?basalt:coral;
-  edge([l,s],[l,n]);edge([l,n],[r,n]);edge([r,n],[r,s]);edge([r,s],[l,s]);
-  for(const [x,z] of [[l,s],[l,n],[r,n],[r,n],[r,s],[l,s]]){
-   positions.push(x,.006,z);colours.push(pigment.r,pigment.g,pigment.b);
-  }
- }
- // Close only exposed sides, down through the 20 mm recessed ground.
- for(const [[a,b],[c,d]] of edges.values()){
-  positions.push(c,.006,d,a,.006,b,a,-.024,b,a,-.024,b,c,-.024,d,c,.006,d);
-  for(let i=0;i<6;i++)colours.push(basalt.r,basalt.g,basalt.b);
- }
- const paving=new THREE.BufferGeometry();
- paving.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
- paving.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));paving.computeVertexNormals();
- const roads=new THREE.Mesh(paving,applyWorldUV(new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,map:land.material.map}),1.9));
- roads.name='Shiosaki · coastal street grid';roads.receiveShadow=true;g.add(roads);
+ buildHeadland(g,P,cols,rows,land.material);
+ // The road mesh lays wear, paving joints and flush inlets into the
+ // same owner cells. Pedestrian surfaces and routing stay as surveyed.
+ g.add(buildShiosakiStreetSurface(SHIOSAKI_STREETS.filter(r=>r.pave)));
  g.breakwater=breakwater;
  return g;
 }

@@ -80,17 +80,31 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  const O=0xeee9d9,T=0xc0cdb6,B=0x406d60,AL=0x566458,F=0xd6c6a9,W=0xb88a59,WD=0x735640;
  function print([x,y,z],width,height,kind,yaw=0){
   const palette={entry:['#ebe0c2','#334e44','#a85238'],notice:['#e4d8ac','#334638','#9c5039'],chalk:['#284539','#e7e2bb','#e0b985']};
-  const [bg,ink,accent]=palette[kind];
-  const tex=paperTexture(doc,512,256,'School '+kind,(c,w,h)=>{
+  const [bg,ink,accent]=palette[kind==='crest'?'entry':kind];
+  const tex=paperTexture(doc,Math.round(192*width/height),192,'School '+kind,(c,w,h)=>{
    c.fillStyle=bg;c.fillRect(0,0,w,h);const rand=rng(kind.length*281);
    for(let i=0;i<580;i++){c.fillStyle=i%3?'rgba(75,58,27,.05)':'rgba(255,255,255,.09)';c.fillRect(rand()*w,rand()*h,2+rand()*12,1+rand()*3);}
-   c.lineWidth=3;c.strokeStyle=accent;c.strokeRect(12,12,488,232);
+   c.lineWidth=3;c.strokeStyle=accent;c.strokeRect(9,9,w-18,h-18);
    c.textAlign='center';c.fillStyle=ink;
+   // Paint for the actual panel aspect, not one stretched label shared by the pier and lintel.
    if(kind==='entry'){
-    c.font='bold 59px "Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif';c.fillText('小学校',256,108);
-    c.font='bold 30px Georgia,serif';c.fillText('MAINLAND PRIMARY SCHOOL',256,175,450);
-    c.font='20px sans-serif';c.fillText('SCHOOL GATE',256,215);
-   }else if(kind==='notice'){
+    c.font='bold 75px "Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif';c.fillText('潮崎小学校',w/2,93);
+    c.font='bold 39px Georgia,serif';c.fillText('SHIOSAKI ELEMENTARY SCHOOL',w/2,152);
+    return;
+   }
+   if(kind==='crest'){
+    // An open book above two waves, matching the class waterline exercise.
+    c.translate(w/2,h/2);c.strokeStyle=ink;c.lineWidth=7;
+    for(const d of [-1,1]){
+     c.beginPath();c.moveTo(0,-29);c.quadraticCurveTo(d*26,-46,d*53,-41);
+     c.lineTo(d*53,4);c.quadraticCurveTo(d*26,-1,0,16);c.closePath();c.stroke();
+    }
+    c.strokeStyle=accent;
+    for(const y of [32,48]){c.beginPath();c.moveTo(-57,y);c.bezierCurveTo(-15,y-20,15,y+20,57,y);c.stroke();}
+    return;
+   }
+   c.translate(w/2,h/2);const scale=Math.min(w/512,h/256);c.scale(scale,scale);c.translate(-256,-128);
+   if(kind==='notice'){
     c.font='bold 41px sans-serif';c.fillText('SCHOOL DAY',256,62);
     c.font='31px monospace';for(const [i,t] of ['08:15   ASSEMBLY','12:20   LUNCH','15:30   DISMISSAL'].entries())c.fillText(t,256,110+i*45);
    }else{
@@ -132,8 +146,8 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   box('School gate pier plinths',[.71,.19,.63],[22.25,.095,z],0x999780);
   box('Stone pier cap',[.72,.13,.65],[22.25,1.525,z],0xbdb9a2);
  }
- box('School nameplate',[.06,.53,.53],[21.9,1.13,22.42],WD);
- print([21.852,1.13,22.42],.50,.48,'entry',-Math.PI/2);
+ box('School nameplate',[.06,.53,.53],[21.906,1.13,22.42],WD);
+ print([21.852,1.13,22.42],.50,.48,'crest',-Math.PI/2);
  box('School entrance lintel',[.32,.22,3.57],[22.25,2.47,21],B);
  for(const z of [19.58,22.42])box('Ventilated gate uprights',[.16,.83,.16],[22.25,1.98,z],B);
  box('Gate directional plaque',[.06,.42,2.1],[22.068,2.45,21],B);
@@ -187,7 +201,7 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   }
  }
  winds(29.4,31.31,37.43);winds(37.65,28.12,40.88);
- // Low hipped brown terrazzo cap with a shaded green eave. Flat centre houses a lined gutter and service access.
+ // Flat roof with a shaded green eave. The veranda has its own rain collector.
  box('Typhoon concrete roof slab',[13.72,.24,8.92],[34.5,2.92,33.51],O);
  box('Weathered roof waterproofing',[13.75,.09,8.95],[34.5,3.07,33.51],roofFinish);
  for(let i=0;i<7;i++)box('Roof waterproofing lap seams',[.027,.007,8.48],[28.51+i*1.98,3.116,33.55],0x895f43,false);
@@ -197,8 +211,24 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   box('Reinforced veranda columns',[.24,2.77,.24],[x,1.385,26.83],O);
   box('Veranda column foot',[.31,.24,.31],[x,.12,26.83],T);
  }
- for(const x of [27.02,41.34]){
-  cyl('Veranda rain downpipe',.043,2.62,[x,1.36,26.54],0x657766);box('Downpipe curb outlet',[.15,.07,.32],[x,.07,26.45],0x918a75);
+ // A folded gutter uses the fascia as its rear wall. Each leader is fixed to a column
+ // and discharges into a splash shoe outside the classroom walking line.
+ const zinc=0x657766;
+ box('Veranda gutter invert',[13.88,.036,.196],[34.5,2.77,26.296],zinc);
+ box('Veranda gutter rolled lip',[13.88,.105,.032],[34.5,2.830,26.21],B);
+ for(const x of [27.56,41.44])box('Gutter stop end',[.038,.14,.204],[x,2.817,26.3],zinc);
+ for(const x of [28.15,40.86]){
+  cyl('Gutter outlet hopper',.055,.128,[x,2.697,26.294],zinc,.074);
+  const run=.335,drop=.285;
+  layer('Swan neck offset',new THREE.CylinderGeometry(.047,.047,Math.hypot(run,drop)+.05,10),mat(zinc),
+   {pos:[x,2.636-drop/2,26.294+run/2],rot:-Math.atan2(run,drop)});
+  cyl('Veranda rain downpipe',.043,2.25,[x,1.238,26.629],zinc);
+  for(const y of [.52,2.13]){
+   cyl('Leader strap',.056,.044,[x,y,26.629],AL);
+   box('Leader fixing cleat',[.061,.031,.096],[x,y,26.693],AL);
+  }
+  box('Downpipe curb outlet',[.178,.135,.39],[x,.078,26.506],0x918a75);
+  box('Splash shoe mouth',[.115,.067,.034],[x,.087,26.302],AL);
  }
  for(const x of [29.76,34.5,39.45]){
   box('Veranda ceiling light',[.79,.08,.17],[x,2.692,27.45],AL);

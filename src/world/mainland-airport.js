@@ -111,13 +111,42 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  for(let i=0;i<18;i++)for(let j=0;j<10;j++)joint(73.5+i*3,13.21+j*1.8,2.984,.013);
  joints.computeBoundingSphere();g.add(joints);
  for(const q of [-8.7,8.7]){
-  fixed('Terminal waiting bench',x+q,.238,z+3.72,2.35,.46,.53,'wood');
-  for(let i=0;i<4;i++)box('Backrest timber slat',x+q,.49+i*.106,z+3.99,2.37,.075,.075,'wood');
-  for(const side of [-.97,.97]){box('Bench foot',x+q+side,.23,z+3.66,.102,.40,.48,'enamel');
-   box('Bench bracket',x+q+side,.68,z+4.055,.084,.587,.07,'enamel');}
+  // Slatted timber on two steel trestles, with toe room and no fake
+  // wooden box under the seat. The original physical footprint stays.
+  colliders.push({id:'Terminal waiting bench',x:x+q,z:z+3.765,w:2.35,d:.62,height:.90,minY:.008});
+  for(let i=0;i<4;i++)box('Waiting bench seat slat',x+q,.459,z+3.51+i*.106,2.35,.054,.084,'wood',true);
+  for(let i=0;i<4;i++)box('Backrest timber slat',x+q,.54+i*.106,z+3.985,2.37,.066,.071,'wood');
+  for(const side of [-.96,.96]){
+   box('Bench trestle seat bearer',x+q+side,.407,z+3.665,.079,.049,.46,'enamel');
+   for(const dz of [3.499,3.825]){
+    box('Trestle leg',x+q+side,.218,z+dz,.052,.364,.051,'enamel');
+    box('Masonry-mounted foot plate',x+q+side,.053,z+dz,.088,.036,.096,'dark');
+   }
+   box('Bench bracket',x+q+side,.684,z+4.042,.059,.552,.060,'enamel');
+  }
  }
  const walk=path('Tactile boarding information approach',x,21.77,.38,5.24,'yellow',.040);
  walk.name='Public guide path terminates at check-in';
+ // Direction bars and terminal warning studs are drawn into the tile face.
+ // One surface defines the route: nothing is painted as a second plane.
+ const tactileSize=128,tactileRows=256,tactilePixels=new Uint8Array(tactileSize*tactileRows*4);
+ for(let row=0;row<tactileRows;row++)for(let col=0;col<tactileSize;col++){
+  const u=(col+.5)/tactileSize,v=(row+.5)/tactileRows;
+  const grain=((col*19+row*41+col*row*11)%23)/23-.5;
+  const head=v<.111;
+  const xx=head?((u*5)%1)-.5:Math.abs(((u*4)%1)-.5);
+  const yy=head?((v*40)%1)-.5:Math.abs(((v*14)%1)-.5);
+  const ridge=head?1-THREE.MathUtils.smoothstep(Math.hypot(xx,yy),.19,.25):
+   (1-THREE.MathUtils.smoothstep(xx,.192,.25))*(1-THREE.MathUtils.smoothstep(yy,.415,.475));
+  const strength=.81+ridge*.16+grain*.052,i=(row*tactileSize+col)*4;
+  tactilePixels[i]=Math.round(222*strength);tactilePixels[i+1]=Math.round(183*strength);tactilePixels[i+2]=Math.round(86*strength);tactilePixels[i+3]=255;
+ }
+ const tileMap=new THREE.DataTexture(tactilePixels,tactileSize,tactileRows);
+ tileMap.colorSpace=THREE.SRGBColorSpace;tileMap.needsUpdate=true;tileMap.generateMipmaps=true;
+ tileMap.magFilter=THREE.LinearFilter;tileMap.minFilter=THREE.LinearMipmapLinearFilter;tileMap.anisotropy=4;
+ const tactile=new THREE.MeshStandardMaterial({map:tileMap,roughness:.89});
+ tactile.userData.keepPhysicalStrict=true;
+ walk.material=tactile;
  function sign(name,jp,en,[xx,yy,zz],w,h){
   const panel=box(name+' panel back',xx,yy,zz,w+.08,h+.07,.085,'enamel');
   if(!doc?.createElement)return;
