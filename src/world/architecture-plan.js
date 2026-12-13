@@ -26,8 +26,7 @@ const SOUTH_RETURN='The east lawn\u2019s south return wall along the auction apr
 const plot=(id,minX,maxX,minZ,maxZ)=>({id,minX,maxX,minZ,maxZ});
 const EAST_ROW_WALKS=Object.freeze({
  'higa-saketen':{walkBounds:[EAST_ROW.minX-2.9,EAST_ROW.maxX+1.5,5.9-1.5,10.9+1.5]},
- nakamura:{walkBounds:[EAST_ROW.minX-1.5,EAST_ROW.maxX+1.5,-15.285,-9.2+1.5],narrow:Object.freeze({
-  south:narrow(.6,null,['nakamura-planter','nakamura-bench-table'],'1.37 m between the planter under Nakamura\u2019s south wall and the table at the shop end of its dessert bench (okinawa/quarters.js: "A usable park-side eating bench"; okinawa/nakamura-dressing.js), kept with the vacant counter by the owner\u2019s decision of 31 October 2026.')})},
+
 });
 export const TOWN_WALK_PLOTS=Object.freeze([
  {...plot('port-building',3.7,17,-46.9,-38.4),walkBounds:[2.2,18.5,-48,-36.9]},

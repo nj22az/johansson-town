@@ -16,6 +16,7 @@ import {SHIOSAKI_BANKS as B} from '../../src/world/mainland-landform.js';
 import {buildShiosakiTerrain} from '../../src/world/mainland-terrain.js';
 import {MAINLAND_RIM} from '../../src/world/mainland-hinterland-plan.js';
 import {TUNNEL} from '../../src/world/shiosaki-tunnels.js';
+import {SHIOSAKI_RETURNS_YARD as Y,SHIOSAKI_FREIGHT_DESK as F} from '../../src/world/shiosaki-distribution-plan.js';
 import {SEA_LEVEL} from '../../src/world/ocean.js';
 const stages=[...process.argv.slice(2)]; if(!stages.length)throw Error('Provide output JSON path.');
 const extra=stages[1]?JSON.parse(fs.readFileSync(stages[1],'utf8')):{};
@@ -49,6 +50,7 @@ const buildings=[
  ['Market lane west house',F.houses[0].x,F.houses[0].z,F.houses[0].w,F.houses[0].d,'home'],
  ['Market lane east house',F.houses[1].x,F.houses[1].z,F.houses[1].w,F.houses[1].d,'home'],
  ['Fish co-op cold store',-30,13.7,8.75,9.02,'market'],
+ ['Shiosaki freight desk',F.x,F.z,F.depth,F.width,'market'],
  ...H.map(h=>[h.address,h.x,h.z,h.w,h.d,'home']),
  ['Station passenger hall',0,32.48,7.86,14.4,'transport'],
  ['Station west wing',-9.15,32.45,11.3,12.3,'transport'],
@@ -61,6 +63,7 @@ const fields={
  'Passenger pier':rect(P.pier.x,P.pier.z,P.pier.width,P.pier.length),
  'School grounds':bounds([S.bounds.minX,S.bounds.maxX,S.bounds.minZ,S.bounds.maxZ]),
  'Co-op service yard':bounds(C.yard),
+ 'Sakura wholesale bottle returns':bounds([Y.rect.minX,Y.rect.maxX,Y.rect.minZ,Y.rect.maxZ]),
  'Plant service court':bounds([31.1,46.9,-5.5,12.5]),
  'Platform':bounds([-22,22,38.8,R.platformEdge]),
  'Public terminal apron':bounds([A.publicApron.minX,A.publicApron.maxX,A.publicApron.minZ,A.publicApron.maxZ]),

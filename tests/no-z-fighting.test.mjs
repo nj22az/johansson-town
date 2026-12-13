@@ -48,11 +48,11 @@ for(const [name,box] of Object.entries(OWNER))test(`${name}: nothing over 0.01 m
  assert.deepEqual(found.filter(f=>inside(f,box)).map(where),[]);
 });
 
-test('Nakamura Zenzai after hours: the shutter down over the counter shares no plane with the opening or the box',()=>{
+test('Former Nakamura lot: the relocated shop leaves no shutter or depth overlaps',()=>{
  town.blueCoral.update(20*60+30);scene.updateMatrixWorld(true);
  const shut=coplanarOverlaps(scene,{regions:[OWNER['Nakamura Zenzai']],tolerance:TOLERANCE,minArea:OWNER_AREA,skip:moving});
  town.blueCoral.update(12*60);
- assert.ok(scene.getObjectByName('Nakamura shutter'),'the shutter is in the town');
+ assert.ok(!scene.getObjectByName('Nakamura shutter'),'the shutter was cleared from Minato');
  assert.deepEqual(shut.map(where),[]);
 });
 

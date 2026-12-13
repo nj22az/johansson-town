@@ -18,12 +18,10 @@ export const lotRect=(minX,maxX,minZ,maxZ)=>Object.freeze({minX,maxX,minZ,maxZ})
 const rect=lotRect;
 export const STREET_LOTS=Object.freeze([
  Object.freeze({
-  id:'higa-crate-yard',formerly:'yonamine',use:'crate-yard',name:'Higa Liquor’s crate yard',
-  rect:rect(-15.9,-8.25,9.35,15.25),walls:Object.freeze({north:'block',south:'block',east:'block',west:'block'}),gates:Object.freeze({east:Object.freeze([[10.8,13.2]])}),
-  owner:'Christina (her old liquor shop across Main Street is Kissa Higa in the mornings)',users:'Sakura Trading, which rents it since Higa Liquor closed (22 October 2026)',
-  why:'The drink trade is Sakura Trading’s now, and its depot on the quay has no room for empties. The round’s empties come back in crates and wait here, stacked, for the brewery’s boat, as they did for the Higas.',
-  hours:'The round’s empties stacked at half past eleven on Tuesdays and Fridays (commerce/trade-round.js).',
-  stories:['children counting bottles','the clink at half past eleven on a round day','a crate tower after a festival'],
+  id:'higa-crate-yard',formerly:'yonamine',use:'garden-passage',name:'Minato bottle-yard passage',
+  rect:rect(-15.9,-8.25,9.35,15.25),walls:Object.freeze({}),gates:Object.freeze({}),
+  why:'The bulk bottle yard moved to Shiosaki. The Minato round hands its crates over at the Quay Warehouse; the old yard is a pedestrian gap beside Main Street.',
+  hours:null,
  }),
 ]);
 export const streetLot=id=>STREET_LOTS.find(l=>l.id===id);
@@ -318,11 +316,17 @@ export const lotRead=(anchor,onAction,x,z,label,lot,extra='')=>anchor(x,1.1,z,la
 
 /** Builds the lots into the quarter's kit (one draw call per finish and cell). */
 export function buildStreetLots(kit,solid,{anchor,onAction}){
- crateYard(kit,solid,streetLot('higa-crate-yard'),{anchor,onAction});
+ const lot=streetLot('higa-crate-yard');
+ // No warehouse wall or pallet stack remains across the old lot.
+ lotRead(anchor,onAction,-7.35,12.35,'Read the old bottle-yard notice',lot);
+ const p=globalThis.document?.createElement?poster({title:'旧空瓶置場',lines:['さくら商店','瓶は港の倉庫へ'],bg:'#ece4ce',band:'#587262'}):null;
+ kit.box(.10,1.58,.11,-8.45,.79,10.48,0x645747);
+ solid(kit.rect(-8.51,-8.39,10.42,10.54,1.58,'returns-notice-post'));
+ if(p)kit.sign(p,.55,.44,-8.377,1.19,10.48,{ry:Math.PI/2,name:'Minato returns handover notice'});
 }
 
-/* Higa Liquor's yard: crates of empties on pallets under a roof, the hand truck, the painted name on the wall. */
-function crateYard(kit,solid,lot,{anchor,onAction}){
+/* The original crates, pallets and roof frames are reused at Shiosaki. */
+export function crateYard(kit,solid,lot,{anchor,onAction}){
  const R=lot.rect;
  // (Its concrete is the ground's: ground-plan-quarters.js lays it inside the walls.)
  lotWalls(kit,solid,lot);
@@ -342,7 +346,11 @@ function crateYard(kit,solid,lot,{anchor,onAction}){
  for(const dx of [0,.4])kit.cyl(.1,.1,.06,hx+dx,.1,hz-.08,0x222326,{segments:10,rz:Math.PI/2});
  kit.box(.44,.28,.58,hx+.2,.33,hz+.15,0xd8b13c);
  solid(kit.rect(hx-.2,hx+.6,hz-.25,hz+.5,1.2,'hand-truck'));
- kit.sign(poster({title:'Higa empty-bottle yard',lines:['HIGA LIQUOR','EMPTIES','STAFF ONLY'],bg:'#f2ede0',band:'#8a3b2e'}),.6,.8,R.maxX+.14,1.25,lot.gates.east[0][0]-.9,{ry:Math.PI/2,name:'crate yard sign'});
- const at=kit.point(R.maxX+.9,0,(lot.gates.east[0][0]+lot.gates.east[0][1])/2);lotRead(anchor,onAction,at.x,at.z,'Look into Higa Liquor’s crate yard',lot);
+ const notice=globalThis.document?.createElement?poster({title:'空瓶集積所',lines:['さくら商店','空瓶集積所','SAKURA RETURNS'],bg:'#f2ede0',band:'#356056'}):null;
+ const zSign=lot.gates.east[0][0]+2.7;
+ kit.box(.17,1.63,.085,R.maxX-.073,.815,zSign,0x4f6160);
+ solid(kit.rect(R.maxX-.17,R.maxX+.014,zSign-.047,zSign+.047,1.62,'returns-yard-sign-post'));
+ if(notice)kit.sign(notice,.56,.63,R.maxX+.019,1.20,zSign,{ry:Math.PI/2,name:'crate yard sign'});
+ const at=kit.point(R.maxX+.9,0,(lot.gates.east[0][0]+lot.gates.east[0][1])/2);lotRead(anchor,onAction,at.x,at.z,'Read the Sakura returns yard board',lot);
 }
 

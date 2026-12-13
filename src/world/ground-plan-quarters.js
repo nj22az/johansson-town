@@ -216,8 +216,8 @@ function westYardBase(){
  for(const [x0,x1,z0,z1] of SAKURA_BACK.strip.rects)push(rect(x0,x1,z0,z1),'Sakura service apron',SAKURA_BACK.strip.why);
  // The passage between the bookshop and Minato (west-shops.js), over their aprons to Main Street's back strip.
  {const P=BOOKSHOP_WORKSHOP_PLOT;push(rect(-16.92,MS.backWest,-5.8,-3.4),'Bookshop–Minato passage','The passage between the bookshop and Minato, from the yard to Main Street.');void P;}
- // Higa Liquor's crate yard (lots.js STREET_LOTS): poured concrete inside its walls, to Main Street's back strip.
- {const r=STREET_LOTS.find(l=>l.id==='higa-crate-yard').rect;push(rect(r.minX,MS.backWest,r.minZ,r.maxZ),'Higa crate yard','Empties come back in crates and wait here on concrete, stacked, for the brewery\'s boat.');}
+ // The former wholesale yard is now a narrow walking passage, not a full slab.
+ {const r=STREET_LOTS.find(l=>l.id==='higa-crate-yard').rect;push(rect(r.minX,MS.backWest,11.38,13.42),'Bottle-yard passage','The old bottle yard opened into a pedestrian way after storage moved to Shiosaki.');}
  // The bicycle shed at the top of the yard stands on a slab (quarters.js buildYardLife).
  push(rect(-24.2,-19.2,15.6,19.8),'Yard bicycle shed slab','The yard\'s bicycle shed stands on a concrete slab, off the lawn.');
  // The coastal walk's stretch down the yard's west edge, from the Nishi lane at z −27.5 to the quay (island-plan.js):

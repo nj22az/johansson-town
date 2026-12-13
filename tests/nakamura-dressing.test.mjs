@@ -102,24 +102,12 @@ test('nothing new stands in a route, a prompt, the family’s way home or a park
  const {createTown}=await import('../src/world/town.js');
  const {createIslandBusinesses}=await import('../src/world/businesses.js');
  const prompts=[],actions=[],world=createTown({scene:new THREE.Scene(),sites:createIslandBusinesses(),mobile:true,shadows:false,kitano:'distant',register:(o,label,fn)=>prompts.push({o,label,fn}),enter(){},onAction:(...a)=>actions.push(a),getPlayerPosition:()=>new THREE.Vector3()});
- const mine=world.colliders.filter(c=>/^nakamura-(planter|crates|hibiscus|back-step|gas|bench-table)$/.test(c.id));
- assert.equal(mine.length,6);
- for(const v of NAKAMURA_GO_HOME)assert.equal(mine.some(c=>standingHitsRect(v[0],v[2],.30,v[1],c)),false,'way home '+v);
- for(const p of prompts){const v=p.o.getWorldPosition(new THREE.Vector3());if(Math.hypot(v.x-9.5,v.z+12)>14)continue;
-  assert.equal(mine.some(c=>standingHitsRect(v.x,v.z,.30,0,c)),false,p.label);}
- // The bench's own stand point (quarters.js) and the park's paths.
- assert.equal(mine.some(c=>standingHitsRect(6.5,-17.6,.30,0,c)),false,'the bench stand point');
- for(const c of mine)for(const [dx,dz] of [[0,0],[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]]){
-  const x=c.x+dx*c.w,z=c.z+dz*c.d;assert.equal(parkPathAt(x,z),null,`${c.id} on ${parkPathAt(x,z)?.id}`);
- }
+ const mine=world.colliders.filter(c=>/^nakamura-(planter|crates|hibiscus|back-step|gas|bench-table|parasol-canopy|shutter)$/.test(c.id));
+ assert.deepEqual(mine,[],'the obsolete shop furnishings, shutter and camera blocker all leave Minato');
  assert.ok(HARBOUR_PARK_PATHS.length>0);
- // The street's own: the pavement in front of the counter stays clear (tests/nakamura-display.test.mjs's sweep line).
- for(let z=-12;z<=-8.5;z+=.1)assert.equal(mine.some(c=>circleHitsRect(4.5,z,.28,c)),false,'pavement '+z.toFixed(1));
- // The canopy is a camera-only collider while the parasol is up.
- assert.ok(world.colliders.some(c=>c.id==='nakamura-parasol-canopy'));
- // Vacant: the shutter blocks the closed counter at noon as well as at night.
- assert.equal(world.colliders.find(c=>c.id==='nakamura-shutter').minY,0);
- // After hours the bench is still a seat, and the shutter does not stand in its way.
- world.blueCoral.update(20*60+30);prompts.find(p=>p.label==='Sit beside Nakamura with your dessert').fn();assert.equal(actions.at(-1)[0],'seat');
- assert.equal(standingHitsRect(6.5,-17.6,.30,0,world.colliders.find(c=>c.id==='nakamura-shutter')),false);
+ assert.equal(world.blueCoral.isOpen(),false);
+ prompts.find(p=>p.label==='Sit on the Harbour Park street bench').fn();assert.equal(actions.at(-1)[0],'seat');
+ prompts.find(p=>p.label==='Read the former dessert shop notice').fn();
+ assert.match(actions.at(-1)[2],/Shiosaki freight desk/);
+ assert.equal(world.group.getObjectsByProperty('name','Grounded poster mounting post').length,2);
 });

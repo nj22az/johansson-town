@@ -436,7 +436,7 @@ function buildEastRow(kit,solid,{anchor,inspect,onAction,vending,getMinutes,getH
  kit.box(.44,.08,1.4,bx,.45,bz,0x3a6e8f);
  for(const dz of [-.55,.55])kit.box(.36,.42,.06,bx,.21,bz+dz,0x5d6468);
  solid({id:'zenzai-bench',x:bx,z:bz,w:.44,d:1.4,height:.5});
- const seat=anchor(bx-.65,1,bz,'Sit beside Nakamura with your dessert',()=>onAction?.('seat','Nakamura dessert bench','A place in the park breeze for zenzai, warm andagi or an ice-cream cone.'));
+ const seat=anchor(bx-.65,1,bz,'Sit on the Harbour Park street bench',()=>onAction?.('seat','Harbour Park street bench','A place in the park breeze, on the edge of the former dessert-shop lot.'));
  if(seat)seat.userData.seat=benchSeat({id:'nakamura-dessert-bench',position:[bx,0,bz],stand:[bx-.8,0,bz],surfaceY:.49,eyeY:1.12,yaw:-Math.PI/2,pitch:-.03},{length:1.4,front:.22});
  // The old lane up to the sea bath between the shop-houses is Kitano Road now (kitano-link.js):
  // its stepping stones, lanterns, pot plants and the vending machine made way for the carriageway.

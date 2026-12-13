@@ -116,7 +116,7 @@ export const SMALL_OFFICE_NOTES=Object.freeze([
  Object.freeze({id:'boat',text:'8:30 boat: Coral Bay crate on the cart (mandarin juice, water)',by:'Thuan',colour:'#ffe28a',
   source:'merchandising.js ACCOUNTS.sakura["coral-bay-bar"]: lines orange and water, on the morning car ferry; commuter-schedule.js HARBOUR_LINE 08:30'}),
  Object.freeze({id:'round',text:'Tue · Fri 10:30: Kōji’s round at the depot. Count the crates out, empties back!',by:'Thuan',colour:'#ff9dc6',
-  source:'trade-round.js TRADE_ROUND: Kōji loads at the Quay Warehouse depot at 10:30 on Tuesdays and Fridays; the empties back to the crate yard (Higa Liquor’s round until it closed, 22 October 2026)'}),
+  source:'trade-round.js TRADE_ROUND: Kōji loads at the Quay Warehouse depot at 10:30 on Tuesdays and Fridays; the empties back to the Quay Warehouse handover for Shiosaki (Higa Liquor’s round until it closed, 22 October 2026)'}),
  Object.freeze({id:'eisa',text:'Eisa poster: back to the youth association (Kitahama)',by:'Thuan',colour:'#a6e57c',
   source:'sakura-dressing.js: the Eisa poster on the back wall, August’s Obon; lots.js: the youth association’s store on the eisa ground'}),
  Object.freeze({id:'riku',text:'Riku: homework FIRST, then games!',by:'Nhung',colour:'#9fd6f0',

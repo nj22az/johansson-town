@@ -8,6 +8,7 @@ import {buildMainlandStation} from './mainland-station.js';
 import {buildMainlandSchool} from './mainland-school.js';
 import {buildMainlandResidentialLane} from './mainland-residential-lane.js';
 import {buildShiosakiPlant} from './mainland-power.js';
+import {buildMainlandDistribution} from './mainland-distribution.js';
 import {buildMainlandCivic} from './mainland-civic.js';
 import {buildMainlandAirport} from './mainland-airport.js';
 import {batchStaticProps} from '../render/static-props.js';
@@ -28,6 +29,7 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  const port=buildMainlandPort({parent:group,colliders:shifted,register:onRead,shadows});
  const town=buildMainlandFishingTown({parent:group,colliders:shifted,register:onRead,shadows});
  const coop=buildShiosakiCoop({parent:group,colliders:shifted,register:onRead,shadows});
+ const distribution=buildMainlandDistribution({parent:group,colliders:shifted,register:onRead,shadows});
  const terrain=buildShiosakiTerrain(group,{shadows,colliders:shifted});
  buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});
  const civic=buildMainlandCivic({parent:group,colliders:shifted,register:onRead,shadows});
@@ -39,5 +41,5 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  // The station gate, coach and school clock have their own dynamic transforms.
  for(const staticGroup of [group,lane.group])batchStaticProps(staticGroup);
  function update(dt,minutes,{suppressAirport=false}={}){port.update(minutes);airport.update(dt,minutes,{suppress:suppressAirport});civic.update(minutes);station.update(dt,{minutes});town.update(minutes);school.update(dt,{minutes});}
- return {group,station,school,lane,port,town,coop,terrain,airport,civic,update};
+ return {group,station,school,lane,port,town,coop,terrain,airport,civic,distribution,update};
 }
