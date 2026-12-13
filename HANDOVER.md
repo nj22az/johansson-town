@@ -1,3 +1,16 @@
+# Barefoot heights · 13 December 2026
+
+Use the distance from the bare sole to the top of the skull in the standing rest pose. Hair and shoes are excluded. Scale the skeleton, hands and garments together. Keep human leg and torso proportions.
+
+| Character | Height | Review |
+| --- | --- | --- |
+| Thao | 150 cm | Approved. Height applied to the island rig and the conversation profile. |
+| Johansson | 180 cm | Revision 02 for inspection. Shorter legs, lower knees and longer shorts. |
+| Vy | 140 cm | After Johansson. Retain the school satchel attachment when fitting the new rig. |
+| Thuan | 146 cm | After Vy. Side parting, twin braids and yellow top. |
+
+Only Thao has been approved for replacement. Keep the others' live models unchanged until each review is approved.
+
 # Thao · Approved 13 December 2026
 
 The owner approved Thao's first model review. Only Thao is being replaced in this change, based on main at 687dd4a. Johansson and the rest of the cast still await their own reviews. Keep their game models unchanged until each is approved.

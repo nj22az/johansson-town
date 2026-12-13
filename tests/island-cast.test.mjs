@@ -52,7 +52,17 @@ test('Thao wears the approved mesh and follows the game rig, expressions and war
    return box;
   };
   const b=bounds();
-  assert.ok(Math.abs(b.min.y)<.01&&Math.abs(b.max.y-avatar.height)<.016);
+  assert.ok(Math.abs(avatar.height-1.50)<1e-6);
+  assert.ok(Math.abs(b.min.y)<.01);
+  assert.ok(b.max.y>avatar.height&&b.max.y<avatar.height+.03); // hair
+  for(const outfit of ['swim','bath','afterbath']){
+   avatar.wear(outfit);
+   const barefoot=bounds();
+   const scalp=group.children.find(p=>p.name.startsWith('01_')).boundingBox.max.y;
+   assert.ok(Math.abs(barefoot.min.y)<.0001,outfit+' bare soles on the floor');
+   assert.ok(Math.abs(scalp-barefoot.min.y-1.50)<.0001,outfit+' barefoot stature');
+  }
+  avatar.wear('clothes');
   const finger=skin.bones.find(b=>b.name==='Index02L'),before=finger.rotation.z;
   avatar.grip('L',1);assert.notEqual(finger.rotation.z,before);
   const shape=(g,k)=>{const part=g.children.find(p=>p.morphTargetDictionary?.[k]!==undefined);return part.morphTargetInfluences[part.morphTargetDictionary[k]];};

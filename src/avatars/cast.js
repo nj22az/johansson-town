@@ -109,7 +109,8 @@ export const CAST_RECIPES=castSet({
  // on the graceful frame. Long narrow dark eyes set higher than her sister Thuan's, thin arched brows on the clear
  // forehead, a small straight nose, a closed smile. The yellow tee of the photograph, and short pants in the cream of
  // its trousers, with pale sneakers.
- Thao:R({name:'Thao',body:{height:.5,build:.3,silhouette:'feminine',frame:'graceful',skin:'#f0cfae'},head:{size:.4,scale:.9,shape:.5,form:'serene'},
+ // Barefoot height 1.50 m on the adult slider (1.36 + 0.44 × height).
+ Thao:R({name:'Thao',body:{height:7/22,build:.3,silhouette:'feminine',frame:'graceful',skin:'#f0cfae'},head:{size:.4,scale:.9,shape:.5,form:'serene'},
   hair:{style:'tiedback',colour:'#2a1f1a'},eyes:{style:'drawn',colour:'#33211a',size:.5,width:.6,spacing:.54,height:.44,tilt:.5},
   brows:{style:'tapered',colour:'#2a1f1a',size:.5,height:.4,tilt:.5},nose:{style:'button',size:.3,height:.46},mouth:{style:'smile',colour:'#c4686a',size:.46,height:.42},blush:.28,
   accessories:{earrings:'none',colour:'#e0b93a'},

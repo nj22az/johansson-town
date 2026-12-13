@@ -54,13 +54,16 @@ export function islandModel(recipe){
  return Object.keys(original).every(k=>k==='profile'||k==='swim'||k==='outfit'||JSON.stringify(original[k])===JSON.stringify(recipe[k]))?model:null;
 }
 
-// Keep the resident's height, stride targets and world scale. The new legs are longer and the heads smaller.
-// All seat, reach and prop solvers use these same landmarks.
+// Thao's approved town bind measured 1.557391 m from ground to scalp.
+// Apply her barefoot height to every segment, including seat and reach targets.
+// The hair sits above the scalp. It does not determine the size of the face.
+const THAO_REFERENCE=1.557391;
+const THAO_SOLE=.002066628; // bare sole above the Blender origin, metres
 export function islandMeasure(m){
- const hipY=.704,neckY=1.168,headY=1.239;
- const foot=.086,thigh=(hipY-foot)/2,torso=neckY-hipY,Rh=(m.H-headY)/(2*m.headSY);
+ const k=m.H/THAO_REFERENCE,hipY=.704*k,neckY=1.168*k,headY=1.239*k;
+ const foot=.086*k,thigh=(hipY-foot)/2,torso=neckY-hipY,Rh=(m.H-headY)/(2*m.headSY);
  return {...m,leg:hipY,foot,hipY,thigh,shin:thigh,torso,chestY:hipY+torso*.54,neckY,neck:headY-neckY,headY,
-  Rh,headCentre:headY+Rh*m.headSY*.94,shoulderX:.163,shoulderY:neckY-.07,hipX:.084};
+  Rh,headCentre:headY+Rh*m.headSY*.94,shoulderX:.163*k,shoulderY:neckY-.07*k,hipX:.084*k};
 }
 
 const V=THREE.Vector3,M=THREE.Matrix4;
@@ -77,12 +80,14 @@ function bindToTown(model,avatar){
  const anchor=b=>new V().setFromMatrixPosition(inverse(b).clone().invert());
  const matrices={},targets={},digits=[];
  function attach(key,bone,matrix){targets[key]=bone;matrices[key]=matrix;}
- const torso=shift(anchor(bones.hips)).multiply(scale(m.shoulderX/r.UpperArmL.x,m.torso/(r.Neck.y-r.Hips.y),1)).multiply(at(r.Hips));
+ const k=m.H/THAO_REFERENCE;
+ const torso=shift(anchor(bones.hips)).multiply(scale(m.shoulderX/r.UpperArmL.x,m.torso/(r.Neck.y-r.Hips.y),k)).multiply(at(r.Hips));
  for(const key of ['Root','Hips','Spine','Chest','Neck','ClavicleL','ClavicleR']){
   const b=bones[key.startsWith('Clavicle')?'chest':key.toLowerCase()];
   attach(key,b,inverse(b).clone().multiply(torso));
  }
- const crown=Math.max(...model.parts.map(p=>{const g=p.geometry;if(!g.boundingBox)g.computeBoundingBox();return g.boundingBox.max.y;}));
+ const scalp=model.parts.find(p=>p.name.startsWith('01_')).geometry.attributes.position;
+ const crown=new THREE.Box3().setFromBufferAttribute(scalp).max.y;
  const head=scale((m.H-m.headY)/(crown-r.Head.y)).multiply(at(r.Head));
  for(const key of ['Head','Bun'])attach(key,bones.head,head);
  for(const side of ['L','R']){
@@ -92,14 +97,14 @@ function bindToTown(model,avatar){
    const size=target.length()/src.length();
    const q=new THREE.Quaternion().setFromUnitVectors(src.normalize(),target.normalize());
    const turn=new M().makeRotationFromQuaternion(q);
-   attach(a+side,bones[from+side],turn.clone().premultiply(scale(1,size,1)).multiply(at(r[a+side])));
+   attach(a+side,bones[from+side],turn.clone().premultiply(scale(k,size,k)).multiply(at(r[a+side])));
    return turn;
   }
   segment('Thigh','Shin','thigh','knee');segment('Shin','Foot','knee','foot');
-  const foot=scale(m.foot/r['Foot'+side].y).multiply(at(r['Foot'+side]));
+  const foot=scale(m.foot/(r['Foot'+side].y-THAO_SOLE)).multiply(at(r['Foot'+side]));
   for(const key of ['Foot','Toe'])attach(key+side,bones['foot'+side],foot);
   segment('UpperArm','Forearm','shoulder','elbow');
-  const hand=segment('Forearm','Hand','elbow','hand').multiply(at(r['Hand'+side]));
+  const hand=segment('Forearm','Hand','elbow','hand').multiply(scale(k)).multiply(at(r['Hand'+side]));
   attach('Hand'+side,bones['hand'+side],hand);
   for(const digit of ['Index','Middle','Ring','Little','Thumb']){
    let parent=bones['hand'+side],prior=new V();
