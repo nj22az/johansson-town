@@ -1,3 +1,5 @@
+import {buildHinterland} from './mainland-hinterland.js';
+import {portalCell,tunnelGrade} from './shiosaki-tunnels.js';
 import * as THREE from '../../vendor/three.module.js';
 import {SHIOSAKI_STREETS,ridgeX,ridgeZ,shoreZ} from './mainland-plan.js';
 import {buildShiosakiBreakwater} from './mainland-breakwater.js';
@@ -15,7 +17,7 @@ const yAt=(x,z)=>{
  // The walkable edge sits in the solid-looking rock face, not on a line in grass.
  // The airport approach passes through a cut in the eastern side of the
  // old headland. A graded shoulder leaves the rest of the ridge intact.
- const quarryRoad=x>=41?1-ease((Math.abs(z-16.5)-3.4)/6):0;
+ const quarryRoad=x>=41?1-ease((z-37)/7):0;
  const flank=ease((side+1.9)/6.7)*(4.2+1.2*noise(x,z))*(1-quarryRoad);
  const crest=ease((back+2.4)/6.8)*(8.3+2.1*noise(x,z)+3*Math.sin(x*.083)**2);
  const inland=ease((z-60)/17)*(13+5*Math.sin(x*.064+.8)**2);
@@ -88,8 +90,10 @@ export function buildShiosakiTerrain(parent,opts={}){
   // The graded road bed sits 20 mm below finished grade.
   // Soften the joint into the playable terrace without changing its surface.
   const rockVariation=ease((y-.18)/1.8)*.21*(noise(x*1.3,z*1.3)+.58*Math.sin(z*1.7+x*.73));
-  P.push(x,y+rockVariation-.02,z);C.push(color.r,color.g,color.b);
-  if(i<cols&&j<rows){const k=j*(cols+1)+i,a=k+cols+1;I.push(k,a,k+1,k+1,a,a+1);}
+  const [bed,stationZ]=tunnelGrade(x,y+rockVariation-.02,z,j);
+  if(bed>y+.8)color.lerp(grass,.48+.21*n).lerp(face,j===43?.5:.08);
+  P.push(x,bed,stationZ);C.push(color.r,color.g,color.b);
+  if(i<cols&&j<rows&&!portalCell(i,j)){const k=j*(cols+1)+i,a=k+cols+1;I.push(k,a,k+1,k+1,a,a+1);}
  }
  // The tide reveals a continuous limestone face rather than a floating edge.
  {const n=P.length/3,low=new THREE.Color('#717966');
@@ -106,6 +110,7 @@ export function buildShiosakiTerrain(parent,opts={}){
  // The road mesh lays wear, paving joints and flush inlets into the
  // same owner cells. Pedestrian surfaces and routing stay as surveyed.
  g.add(buildShiosakiStreetSurface(SHIOSAKI_STREETS.filter(r=>r.pave)));
+ buildHinterland(g);
  g.breakwater=breakwater;
  return g;
 }

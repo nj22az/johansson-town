@@ -124,7 +124,7 @@ function plate(group,text,{w,h,at,rotY=0,bg='#f1ead6',fg='#1f2a26',font=SERIF,ve
 // okinawa/signs.js SIGN_JAPANESE: the English sweep had put English on them, and the owner's phone showed it,
 // 21 October 2026). The east bay is the doctor's flat now that Johansson lives on Kitano-jima, and the mayor's office is
 // the Community Hall's meeting room since it went to his study there (briefs/town-hall-zone.md, phase M).
-const ROOMS=[["Warehouse"],["Entrance"],["Classroom"],["Community Kitchen"],["Meeting room"],["Clinic"],["Doctor’s residence"]];
+const ROOMS=[["Warehouse"],["Entrance"],["Classroom"],["Community Kitchen"],["Meeting room"],["救急処置室"],["器材庫"]];
 
 /** The noticeboard in the entrance: harbour safety, the typhoon shelter map, the co-op. */
 function noticeboard(group){
@@ -258,7 +258,18 @@ function buildTownHall(group,options){
    kit.box(2.2,.08,.08,SCHOOL.genkan.x,2.47,zf-.06,alu,{finish:'metal'});kit.box(.06,2.3,.08,SCHOOL.genkan.x,1.3,zf-.07,alu,{finish:'metal'});
    window(18.6,.8,1.5,1.9);window(22.35,.9);window(23.35,.6);},
   'community-hall':()=>{door(27.0,.95);window(25.95,.6);window(28.1,.7);door(30.6,.95);window(29.5,.7);},
-  clinic:()=>{door(34.1,.95,0xf2f0ea);window(35.2,.7);door(37.7,.95,0x8a5a36);window(36.6,.7);window(38.8,.7);},
+  clinic:()=>{
+   // A clear stretcher-width entrance. The former second door is a shuttered
+   // store hatch, not a second dwelling or another public treatment room.
+   door(34.1,1.1,0xe7eeeb);window(35.26,.68);window(36.78,.6);window(38.8,.7);
+   kit.box(1.05,1.0,.085,37.77,1.49,zf-.046,alu);
+   for(let i=0;i<10;i++)kit.box(.97,.071,.04,37.77,1.08+i*.092,zf-.1,trim,{rx:.17});
+   kit.box(.64,.56,.035,34.1,1.67,zf-.1,glass,{finish:'window'});
+   kit.box(.038,.42,.045,34.53,1.18,zf-.1,steel,{finish:'metal'});
+   kit.box(.13,.21,.067,33.38,1.29,zf-.047,trim);
+   kit.cyl(.035,.035,.024,33.38,1.29,zf-.09,0xffac54,{rx:Math.PI/2,segments:12});
+   kit.box(.018,1.48,.022,33.38,2.13,zf-.018,steel);
+  },
  };
  for(const b of TOWN_HALL_BUILDINGS){
   const x0=b.minX,x1=b.maxX,wall=b.wall;
@@ -364,11 +375,11 @@ export function buildSchool(world,options){
  const anchor=(at,label,fn)=>{const o=new THREE.Object3D();o.position.set(...at);group.add(o);options.register?.(o,label,fn);return o;};
  const say=(title,text)=>()=>options.onAction?.('inspect',title,text);
  options.register?.(board,'Read the noticeboard',()=>options.onAction?.('read',options.relocated?'Community Hall noticeboard':'School noticeboard',
-  options.relocated?"Minato Community Hall and clinic stay open. Children attend school in Shiosaki. Read ferry departures at the outer pier. The old classroom is now a community study room and the hall is the local shelter.":"Pinned in the entrance of the town hall, one over another: Typhoon shelter -- in a typhoon, the school gym and the community hall are the shelters, check your emergency bag. Port Safety -- do not play on the quay or the tetrapods. From the fishing co-op, the youth section is taking crews for the harbour boat race (Harbour Boat Race) on the fourth day of the fifth month. A felt-pen map of the town with the shelters in red. This month's kyūshoku: goya champuru, sōki-jiru, fried aji. Lost: one blue sandal, left foot."));
+  options.relocated?"The emergency room is at the east end of Minato Community Hall. The hospital is in Shiosaki. Children attend school in Shiosaki. Read ferry departures at the outer pier. The old classroom is now a community study room and the hall is the local shelter.":"Pinned in the entrance of the town hall, one over another: Typhoon shelter -- in a typhoon, the school gym and the community hall are the shelters, check your emergency bag. Port Safety -- do not play on the quay or the tetrapods. From the fishing co-op, the youth section is taking crews for the harbour boat race (Harbour Boat Race) on the fourth day of the fifth month. A felt-pen map of the town with the shelters in red. This month's kyūshoku: goya champuru, sōki-jiru, fried aji. Lost: one blue sandal, left foot."));
  anchor([SCHOOL.gate.x-SCHOOL.gate.half,1.9,SCHOOL.gate.z-.9],'Greet the shisa',say('Shisa on the gateposts',
   'A pair of glazed shisa, one on each post: the one on the right with its mouth open to take in good fortune, the one on the left with its mouth shut to keep it. Somebody has put a hibiscus flower behind the left one\'s ear.'));
  anchor([SCHOOL.gate.x-SCHOOL.gate.half,1,SCHOOL.gate.z-.7],'Read the gate plates',say(options.relocated?'Minato Community Hall':"Minato Elementary School · Minato Community Hall",
-  options.relocated?'The old classroom serves as a study room. The school, its pupils and teachers have moved to Shiosaki. The kitchen, meeting room and clinic still use their own doors.':'One gate for three buildings in a row on the old school\'s footprint: the island school with its clock (the 5th and 6th years together), the Community Hall with its kitchen, the town\'s register and the meeting room, and the clinic with the doctor\'s flat at the east end. Narrow passages run between them to the lane behind.'));
+  options.relocated?'The old classroom serves as a study room. The school, its pupils and teachers have moved to Shiosaki. The kitchen, meeting room and emergency room still use their own doors.':'One gate for three buildings in a row on the old school\'s footprint: the island school with its clock (the 5th and 6th years together), the Community Hall with its kitchen, the town\'s register and the meeting room, and the emergency room and its equipment store at the east end. Narrow passages run between them to the lane behind.'));
  anchor([SCHOOL.wash.x,1,SCHOOL.wash.z-.8],'Rinse your feet at the taps',()=>options.onAction?.('school-taps'));
  anchor([(SCHOOL.bikeShed.minX+SCHOOL.bikeShed.maxX)/2,1,SCHOOL.bikeShed.minZ+.4],'Look at the bicycles',say('Bike shed',
   options.relocated?'The town office keeps errand bicycles and a rack for visitors.':'Bicycles under a zinc roof rusted through at the ribs: the town office\'s errand bicycle, Miss Higa\'s, and two pupils\' with their names in marker on the mudguards.'));
@@ -397,12 +408,13 @@ export function buildSchool(world,options){
   // The Community Hall's door is the kitchen's: the register (sign it yourself; nobody keeps the counter) and the request
   // box are inside it (interiors/town-hall.js), as is the way through to the meeting room.
   ['community-kitchen','Community Hall',"Community Hall · Kitchen",'KITCHEN · REGISTER · MEETING ROOM',27.0,'Go into the Community Hall','Open to every household · the register is self-service · the women’s association on Saturdays'],
-  ['clinic','Minato Clinic',"Clinic",'DR NHUNG',34.1,'Go into the clinic','Mon–Fri 9–12, 14–17 · Sat 9–12 · ring the bell after hours'],
+  ['clinic','Minato Emergency Room','救急処置室','DR NHUNG · ONE BED',34.1,'Go into the emergency room','First aid · Hospital transfers to Shiosaki · Ring after hours'],
  ]){
   const at=[x,0,B.minZ-.7],s={id,title,jp,sub,x,z:B.minZ-.7,color:0x587a6a,accent:'#2d5a4c',line,door:at,exitPosition:[x,0,B.minZ-1.4],approachPosition:[x,0,B.minZ-1.4],entryFacing:Math.PI,opens:'00:00'};
   options.sites.push(s);
   plate(onBuilding,jp,{w:.9,h:.26,at:[x,2.45,B.minZ-.13],rotY:Math.PI,bg:'#e4e1d3',fg:'#2b2b2b',font:GOTHIC,size:.72,name:'Door plate '+jp});
   anchor([x,1.2,B.minZ-.5],label,()=>options.enter(s));
+  if(id==='clinic')anchor([33.38,1.29,B.minZ-.18],'Ring the emergency room bell',()=>options.onAction?.('read','Emergency room bell','The bell rings inside. The plate reads: After hours, contact Dr Nhung at 3 Kitahama. Hospital transfers go to Shiosaki.'));
  }
 
  group.add(onBuilding);

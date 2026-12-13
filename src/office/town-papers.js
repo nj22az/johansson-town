@@ -192,6 +192,13 @@ export const TOWN_PAPERS=[
   },
   {
     "type": "Notice",
+    "title": "Minato emergency room",
+    "organisation": "Minato Emergency Room",
+    "text": "One treatment bed for immediate care. For admission, the receiving hospital is in Shiosaki. The handover slip travels with the patient.",
+    "source": "notice:Minato emergency room"
+  },
+  {
+    "type": "Notice",
     "title": "Medicine cabinet",
     "organisation": "Community Hall",
     "text": "Brown bottles and white boxes behind glass, every shelf labelled in the doctor's neat katakana: Antipyretic for fevers, Stomach medicine for stomachs, the habu antivenom in the fridge underneath (two vials, checked monthly, the date on the door), seasickness tablets for the ferry, sting cream for jellyfish season, and one shelf that just says Children · children.",
@@ -269,6 +276,13 @@ export const TOWN_PAPERS=[
   },
   {
     "type": "Notice",
+    "title": "Emergency room bell",
+    "organisation": "Minato Emergency Room",
+    "text": "The bell rings inside. The plate reads: After hours, contact Dr Nhung at 3 Kitahama. Hospital transfers go to Shiosaki.",
+    "source": "notice:Emergency room bell"
+  },
+  {
+    "type": "Notice",
     "title": "The west-shore bank",
     "organisation": "Town Services",
     "text": "North of the seawall the shore is pitched in coral stone, down to a strip of sand the waves wash over, with a chain along the top. Over the reef the water goes green, then blue; on a winter day the spray comes over the stones.",
@@ -289,11 +303,11 @@ export const TOWN_PAPERS=[
     "source": "notice:Community kitchen bookings"
   },
   {
-    "title": "Minato Clinic opening hours",
+    "title": "Minato Emergency Room opening hours",
     "type": "Schedule",
-    "organisation": "Minato Clinic",
-    "text": "Mon–Fri 9:00–12:00, 14:00–17:00\n\nSat 9:00–12:00\n\nAfter hours: ring the bell; the doctor’s telephone is answered at 3 Kitahama\n\nEmergencies to Naha by the ferry, or the prefecture helicopter from Kitano-jima",
-    "source": "notice:Minato Clinic opening hours"
+    "organisation": "Minato Emergency Room",
+    "text": "Mon–Fri 9:00–12:00, 14:00–17:00\n\nSat 9:00–12:00\n\nAfter hours: ring the bell; the doctor’s telephone is answered at 3 Kitahama\n\nOne treatment bed. Hospital transfers go to Shiosaki on the mainland.",
+    "source": "notice:Minato Emergency Room opening hours"
   },
   {
     "type": "Message",

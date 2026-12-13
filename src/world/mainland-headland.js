@@ -44,7 +44,7 @@ function outcrops(parent,ground,material,rand){
     const colour=rock.clone().lerp(lichen,rand()*.5);
     const count=Math.ceil(len/.76);
     const start=left;left+=len+.74+rand()*3.0;
-    if(side===1&&start<25&&start+len>8)continue;
+    if(side===1&&start<40)continue;
     let prev;
     for(let i=0;i<=count;i++){
      const along=start+len*i/count;
@@ -115,7 +115,7 @@ export function buildHeadland(parent,p,cols,rows,material){
    const cz=side?1+j*5:62+rand()*14;
    for(let k=0;k<4;k++){
     const x=cx+Math.cos(k*2+j)*1.8,z=cz+Math.sin(k*2+j)*2.1;
-    if(x>41&&Math.abs(z-16.5)<9||z<shoreZ(x)+2)continue;
+    if(x>41&&z<40||z<shoreZ(x)+2)continue;
     const y=ground(x,z);
     if(y<.65)continue;
     const h=(.6+rand()*.68)*(side ? .88:1.55)*(k===3 ? .61:1);

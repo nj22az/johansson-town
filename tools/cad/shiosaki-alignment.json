@@ -1,0 +1,6 @@
+{
+  "civic": [
+    {"id":"hospital","kind":"civic","x":59.99,"z":28.04,"w":15.08,"d":8.08,"name":"Shiosaki General Hospital"},
+    {"id":"police","kind":"civic","x":59.60,"z":6.635,"w":14.26,"d":6.73,"name":"Shiosaki Police Station"}
+  ]
+}

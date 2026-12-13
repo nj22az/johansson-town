@@ -1,3 +1,4 @@
+import {TUNNEL,coachPose,buildRailBores} from './shiosaki-tunnels.js';
 import {stationEaves} from './shiosaki-eaves.js';
 import * as THREE from '../../vendor/three.module.js';
 import {applyWorldUV} from '../render/world-uv.js';
@@ -8,7 +9,7 @@ import {realityPowered} from './reality-audit.js';
 // A fictional coastal terminal, not a reconstruction of a real 1990s Okinawan railway.
 export const MAINLAND_STATION_NAME='Shiosaki Station';
 export const STATION_PLAN=Object.freeze({
- entrance:[0,27], gate:[0,38.8], track:51.1, platformEdge:48.2,
+ entrance:[0,27], gate:[0,38.8], track:TUNNEL.axis, platformEdge:48.2,
  destinations:['Inlet Mouth','North Cape'], fare:180, first:440, last:1220, headway:60,
 });
 const clamp=(v)=>Math.max(0,Math.min(1,v));
@@ -21,10 +22,10 @@ export function mainlandTrainAt(minutes){
  const t=tod(minutes);
  const departure=STATION_DEPARTURES.find(v=>t<=v+4&&t>=v-12)??null;
  const next=STATION_DEPARTURES.find(v=>v>=t)??null;
- if(departure===null)return {phase:'between trains',x:-39,doors:0,visible:false,departure:next,destination:next===null?null:destination(next)};
+ if(departure===null)return {phase:'between trains',...coachPose(-TUNNEL.handoff),doors:0,visible:false,departure:next,destination:next===null?null:destination(next)};
  const n=t-departure;
  return {phase:n<-7?'approaching':n<=0?'alongside':'departing',
-  visible:true,x:n<-7?-43+43*ease((n+12)/5):n<=0?0:43*ease(n/4),
+  visible:true,...coachPose(TUNNEL.handoff*(n<-7?ease((n+12)/5)-1:n<=0?0:ease(n/4))),
   doors:n<-7||n>0?0:ease(n+7)*ease(-n/2),
   departure,destination:destination(departure)};
 }
@@ -583,18 +584,14 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
  for(const x of [-18,18])for(const z of [48.84,53.35]){
   box('rail',[x,.51,z],[.1,1,1.06]);collider('track approach guard',x,z,.24,1.06,-.3,1.55);
  }
- // The motor coach comes through open railway corridors, not through an end fence.
- for(const x of [-27,27]){
-  box('soil',[x,-.53,51.25],[18,.5,4.7]);
-  for(const z of [50.34,51.76]){box('rail',[x,-.077,z],[18,.13,.082]);box(0x929998,[x,.004,z],[18,.036,.091]);}
- }
+ buildRailBores({group,box,rail,collider,shadows});
  box('rail',[0,.51,53.79],[36,.25,.13]);collider('far track fence',0,53.79,36,.22,-.3,1.55);
  for(let i=0;i<56;i++){
-  const x=-17.8+i*.642;box(i%4?'beam':'shadow',[x,-.219,51.05],[.22,.13,2.38]);
-  for(const z of [50.34,51.76])box('rail',[x,-.13,z],[.25,.04,.22]);
+  const x=-17.8+i*.642;box(i%4?'beam':'shadow',[x,-.219,51.1],[.22,.13,2.38]);
+  for(const z of [50.39,51.81])box('rail',[x,-.13,z],[.25,.04,.22]);
  }
- for(const z of [50.34,51.76]){box('rail',[0,-.077,z],[36,.13,.082]);box(0x929998,[0,.004,z],[36,.036,.091]);}
- const run=new THREE.Group();run.name='Coastal Line motor coach';run.position.set(-43,0,51.1);group.add(run);
+ for(const z of [50.39,51.81]){box('rail',[0,-.077,z],[36,.13,.082]);box(0x929998,[0,.004,z],[36,.036,.091]);}
+ const run=new THREE.Group();run.name='Coastal Line motor coach';group.add(run);
  const doors=[];
  function carPart(name,tone,p,s,dest=run){const m=new THREE.Mesh(cube,mk(palette[tone]??tone));m.name=name;m.position.set(...p);m.scale.set(...s);dest.add(m);return m;}
  carPart('Underframe','rail',[0,.46,0],[13.2,.36,2.35]);carPart('Passenger floor','shadow',[0,.85,0],[13.1,.13,2.28]);
@@ -680,6 +677,15 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const m=new THREE.InstancedMesh(geometry,mat,matrices.length);m.name='Coastal station architecture';m.userData.staticProp=true;m.castShadow=casts;m.receiveShadow=receives;
   matrices.forEach((v,i)=>m.setMatrixAt(i,v));m.instanceMatrix.needsUpdate=true;group.add(m);
  }
+ // During entry the coach loses skylight progressively. Do not recolour
+ // the station's shared palette or attenuate the independent running lamps.
+ const coachFinishes=new Map();
+ run.traverse(o=>{
+  if(!o.material||o.userData.powerLoad)return;
+  const original=o.material;
+  if(!coachFinishes.has(original))coachFinishes.set(original,original.clone());
+  o.material=coachFinishes.get(original);
+ });
  let purchased=state.purchased===true,validated=purchased&&state.validated===true,openness=validated?1:0,train=mainlandTrainAt(0),lastSign='',lastMinute=0;
  function update(dt=0,{minutes=lastMinute}={}){
   lastMinute=Number.isFinite(minutes)?minutes:lastMinute;const time=((lastMinute%1440)+1440)%1440;
@@ -687,8 +693,12 @@ export function buildMainlandStation({parent,colliders=[],register=()=>{},origin
   const target=validated?1:0;openness=target===1?Math.min(1,openness+dt*1.35):Math.max(0,openness-dt*1.35);
   for(const [p,s] of gates)p.rotation.y=s*ease(openness)*Math.PI*.48;
   gateSolid.w=openness>.93 ? .005 : 2.74;gateSolid.x=ox+(openness>.93?1.57:0);
-  train=mainlandTrainAt(lastMinute);run.visible=train.visible;run.position.x=train.x;
+  train=mainlandTrainAt(lastMinute);run.visible=train.visible;run.position.set(train.x,0,train.z);run.rotation.y=train.yaw;
   for(const [p,closed,s] of doors)p.position.x=closed+s*.78*train.doors;
+  if(train.visible){
+   const sky=1-.965*ease((Math.abs(train.x)-TUNNEL.mouth+2)/12);
+   for(const [original,finish] of coachFinishes)finish.color.copy(original.color).multiplyScalar(sky);
+  }
   const sign=train.departure===null?'Last train has left':clock(train.departure)+'  '+train.destination;
   if(sign!==lastSign){redrawTrain?.('Platform 1',sign);lastSign=sign;}
  }

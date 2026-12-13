@@ -15,6 +15,7 @@ const A=SHIOSAKI_AIRPORT;
 export function isAirportConnector(x,z,r=0){return x>=42+r&&x<=76-r&&z>=13.3+r&&z<=19.7-r;}
 export function airportWalkSurface(x,z,r=0){
  const p=A.publicApron;
+ if(x>=51+r&&x<=69-r&&z>=1+r&&z<=34-r)return {id:"shiosaki-civic",surface:"stone",y:0};
  if(isAirportConnector(x,z,r)||x>=p.minX+r&&x<=p.maxX-r&&z>=p.minZ+r&&z<=p.maxZ-r)
   return {id:x<70?'shiosaki-airport-road':'shiosaki-airport-terminal',surface:'stone',y:0};
  return null;

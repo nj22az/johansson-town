@@ -1,3 +1,4 @@
+import {townShore,MAINLAND_RIM,hinterlandAt} from './mainland-hinterland-plan.js';
 import {airportWalkSurface,airportLandAt,SHIOSAKI_AIRPORT_COAST,SHIOSAKI_AIRPORT as A} from './shiosaki-airport-plan.js';
 /** Measured placement of the fictional Shiosaki coastal district, off Minato's
  * west coast. Local x is east; +z goes inland. All distances are metres. */
@@ -11,7 +12,7 @@ export const MAINLAND=Object.freeze({
 });
 export const mainlandWorld=(x,z)=>[x+MAINLAND.origin[0],z+MAINLAND.origin[2]];
 export const mainlandLocal=(x,z)=>[x-MAINLAND.origin[0],z-MAINLAND.origin[2]];
-export const shoreZ=x=>-12+.055*Math.max(0,Math.abs(x)-13)+.0045*Math.max(0,Math.abs(x)-25)**2;
+export const shoreZ=townShore;
 // East rubble arm starts on the headland and bends away from the loading apron.
 export const SHIOSAKI_BREAKWATER=Object.freeze({
  spine:Object.freeze([[46,shoreZ(46)+1.2],[43,-10.9],[36,-14.5],[30,-16.3],[23.8,-17.35]].map(Object.freeze)),
@@ -31,7 +32,7 @@ export const ridgeZ=x=>56.9+.9*Math.cos(x*.17)+.7*Math.sin(x*.31);
 export const ridgeX=z=>49.1+.65*Math.sin(z*.26)+.65*Math.cos(z*.13);
 export const onMainlandGround=(x,z)=> (Math.abs(x)<=ridgeX(z)&&z>=shoreZ(x)&&z<=ridgeZ(x))
  || (Math.abs(x)<=MAINLAND.pier.half&&z>=MAINLAND.pier.front&&z<=-11.9);
-export function mainlandLandMass(x,z,r=0){const [u,v]=mainlandLocal(x,z);return onMainlandGround(u,v)||airportLandAt(u,v,r)||distanceToShiosakiBreakwater(u,v)<=SHIOSAKI_BREAKWATER.navigationRadius+Math.max(0,r);}
+export function mainlandLandMass(x,z,r=0){const [u,v]=mainlandLocal(x,z);return onMainlandGround(u,v)||hinterlandAt(u,v,r)||airportLandAt(u,v,r)||distanceToShiosakiBreakwater(u,v)<=SHIOSAKI_BREAKWATER.navigationRadius+Math.max(0,r);}
 export function mainlandSurface(x,z,r=0){
  const [u,v]=mainlandLocal(x,z),air=airportWalkSurface(u,v,r);
  if(air)return air;
@@ -52,7 +53,12 @@ export function mainlandSailing(location,minute){
 // INSIDE the basin before turning out; neither bow nor stern cuts the east head.
 export const SHIOSAKI_LAUNCH_PATH=Object.freeze([[8.9,-79.3],[8.9,-82],[9.7,-86],[10.9,-89.3],[13.2,-91.7],[16,-92.7],
  [21,-93],[34,-93],[40,-93.5],[45,-97.5],[48,-104],[48,-113],[45.5,-123],
- [41,-131],[4,-169],[-104,-206],[-250,-312],[-308,-325],[-313,-310.6],[-313,-299.8]].map(Object.freeze));
+ // The course goes outside both the airfield and Kitano, then approaches the
+ // working basin from the open sea. A diagonal here used to cross the runway.
+ [64,-124],[104,-137],[152,-151],[219,-150],[282,-152],[346,-158],
+ [394,-177],[416,-214],[424,-257],[418,-301],[400,-339],[361,-359],[308,-367],
+ [230,-367],[100,-367],[-50,-367],[-170,-364],[-230,-350],[-279,-333],
+ [-308,-325],[-313,-310.6],[-313,-299.8]].map(Object.freeze));
 const cumulative=[0];
 for(let i=1;i<SHIOSAKI_LAUNCH_PATH.length;i++){
  const a=SHIOSAKI_LAUNCH_PATH[i-1],b=SHIOSAKI_LAUNCH_PATH[i];cumulative.push(cumulative[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]));
@@ -76,9 +82,7 @@ export function shiosakiLaunchOnClock(minutes){
  return null;
 }
 
-export const SHIOSAKI_OUTLINE=Object.freeze(Array.from({length:25},(_,i)=>-55+i*110/24).flatMap((x,i,a)=>
- i===a.length-1?[mainlandWorld(x,shoreZ(x)),mainlandWorld(x,64)]:[mainlandWorld(x,shoreZ(x))])
- .concat(Array.from({length:15},(_,i)=>{const x=55-(i+1)*110/15;return mainlandWorld(x,64+4*Math.sin((x+55)*.028));})));
+export const SHIOSAKI_OUTLINE=Object.freeze(MAINLAND_RIM.map(([x,z])=>mainlandWorld(x,z)));
 export const SHIOSAKI_AIRFIELD_OUTLINE=Object.freeze(SHIOSAKI_AIRPORT_COAST.map(([x,z])=>mainlandWorld(x,z)));
 // Axis-aligned street centrelines in local metres. The map follows the full
 // pedestrian connection. Paving limits trim to the existing market drains,

@@ -12,11 +12,11 @@ import {stationNoticeText} from '../feed/police-notices.js';
 import {STATION_HOME_LAYOUT} from './interiors/police-station.js';
 
 /**
- * Minato Police Station from the street (police-station-layout.js has the why of every measurement).
+ * Minato Police Office from the street (police-station-layout.js has the why of every measurement).
  *
  * Two storeys of painted concrete with a navy plinth band, a flat roof behind a parapet with the water tank and the
  * radio mast on it: the small-town station of the seventies. On the street face: the glazed sliding doors under a
- * concrete canopy, the red lamp, the counter window under its 交番 sign, the notice board, the name board and the
+ * concrete canopy, the red lamp, the service window with duty hours, the notice board and the
  * station's vertical plate. In the yard on the bus plaza, where the police box stood: the patrol car, the bicycle rack
  * with Mori's white bicycle and a lost child's bicycle waiting for its owner, the flagpole, and a bench by the wall.
  *
@@ -37,17 +37,10 @@ function emblem(ctx,cx,cy,r){
  ctx.strokeStyle='#d9a441';ctx.lineWidth=r*.12;ctx.beginPath();ctx.arc(0,0,r*1.18,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle='#f4f2ea';ctx.beginPath();ctx.arc(0,0,r*.2,0,Math.PI*2);ctx.fill();ctx.restore();
 }
-/** The name board: emblem, 港警察署 and the English line under it, navy on enamel white. */
-const nameBoard=()=>paint(1280,128,(ctx,w,h)=>{
- ctx.fillStyle='#f4f2ea';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#27304d';ctx.lineWidth=8;ctx.strokeRect(4,4,w-8,h-8);
- emblem(ctx,80,h/2,40);ctx.fillStyle='#1f2c4a';ctx.textBaseline='middle';ctx.textAlign='left';
- ctx.font=`bold 84px ${SERIF}`;ctx.fillText(japaneseSign('Minato Police Station'),150,h/2+4);
- ctx.font=`bold 30px ${SANS}`;ctx.textAlign='right';ctx.fillText('MINATO',w-40,h*.3);ctx.fillText('POLICE STATION',w-40,h*.72);
-});
 /** Four evenly spaced characters on a four-character plate: no obsolete seven-character blank tail. */
 const doorPlate=()=>paint(128,512,(ctx,w,h)=>{
  ctx.fillStyle='#f3efe4';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#6b5a40';ctx.lineWidth=10;ctx.strokeRect(5,5,w-10,h-10);
- const chars=[...japaneseSign('Minato Police Station')],pitch=(h-48)/chars.length,size=Math.min(96,pitch*.84);
+ const chars=[...'港駐在所'],pitch=(h-48)/chars.length,size=Math.min(96,pitch*.84);
  ctx.fillStyle='#16181c';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold ${size}px ${SERIF}`;
  chars.forEach((c,i)=>ctx.fillText(c,w/2,24+(i+.5)*pitch));
 });
@@ -55,13 +48,14 @@ const doorPlate=()=>paint(128,512,(ctx,w,h)=>{
 const entranceSign=()=>paint(1024,128,(ctx,w,h)=>{
  ctx.fillStyle='#27304d';ctx.fillRect(0,0,w,h);emblem(ctx,92,h/2,39);
  ctx.fillStyle='#f4f3ee';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold 84px ${SERIF}`;
- ctx.fillText(japaneseSign('Minato Police Station'),620,h/2+3,650);
+ ctx.fillText('港駐在所',390,h/2+3);
+ ctx.font=`bold 37px ${SANS}`;ctx.fillText('MINATO',800,43);ctx.fillText('POLICE OFFICE',800,89);
 });
-/** Over the counter window: the police box's own sign, 交番 and KOBAN, kept when the box came down. */
+/** Window marked 受付; this is one officer's reception desk. */
 const kobanSign=()=>paint(512,176,(ctx,w,h)=>{
  ctx.fillStyle='#f6f5ef';ctx.fillRect(0,0,w,h);ctx.fillStyle='#27304d';ctx.fillRect(0,h-26,w,26);
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold 96px ${SANS}`;ctx.fillText(japaneseSign('Police box'),w/2,h*.4);
- ctx.fillStyle='#c8302a';ctx.font=`bold 26px ${SANS}`;ctx.fillText('KOBAN',w/2,h-13);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold 96px ${SANS}`;ctx.fillText('受付',w/2,h*.4);
+ ctx.fillStyle='#fff9ea';ctx.font=`bold 21px ${SANS}`;ctx.fillText('DESK  16–21',w/2,h-13);
 });
 /** The car's door panels: 沖縄県警察 in black on the white. */
 const carDoor=()=>paint(256,64,(ctx,w,h)=>{ctx.fillStyle='#f4f3ee';ctx.fillRect(0,0,w,h);ctx.fillStyle='#16181c';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold 40px ${SANS}`;ctx.fillText(japaneseSign('Okinawa Prefectural Police'),w/2,h/2+2);});
@@ -78,7 +72,7 @@ const bayMark=()=>paint(512,96,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);ctx.fillStyle=
 const hinomaru=()=>paint(192,128,(ctx,w,h)=>{ctx.fillStyle='#f6f5f0';ctx.fillRect(0,0,w,h);ctx.fillStyle='#bc002d';ctx.beginPath();ctx.arc(w/2,h/2,h*.3,0,Math.PI*2);ctx.fill();});
 
 export function buildPoliceStation(world,options){
- const group=new THREE.Group();group.name='Minato Police Station';world.group.add(group);
+ const group=new THREE.Group();group.name='Minato Police Office';world.group.add(group);
  const kit=createKit({shadows:!!options.shadows});
  const {minX,maxX,minZ,maxZ,plinth:P,storey:H,roof:R,parapet:T,face}=S,cx=(minX+maxX)/2,cz=(minZ+maxZ)/2,W=maxX-minX,D=maxZ-minZ;
  const doorZ=S.entrance.z,winZ=S.window.z,west=face-.02;
@@ -98,7 +92,7 @@ export function buildPoliceStation(world,options){
  // Rain from the flat roof comes down four downpipes, one at each corner, into the gutter at the plinth.
  for(const [x,z] of [[minX+.12,minZ-.06],[maxX-.12,minZ-.06],[maxX+.06,maxZ-.25],[minX+.12,maxZ+.06]])kit.rod([x,R+.1,z],[x,.06,z],.045,C.alu);
  // On the roof: the water tank every Okinawan building keeps against the dry season's cuts, and the radio mast
- // that carries the duty desk's set to the prefectural network in Naha (the desk radio, interiors/police-station.js).
+ // that carries the duty desk's set to the district office in Shiosaki (the desk radio, interiors/police-station.js).
  kit.cyl(.5,.5,1.0,maxX-1.4,R+1.08,minZ+1.4,C.tank,{segments:16});kit.block(maxX-2.0,maxX-.8,R+.57,R+.65,minZ+.8,minZ+2.0,C.steel);
  kit.rod([maxX-1.4,R+1.58,minZ+1.4],[maxX-1.4,R+1.68,minZ+1.4],.12,C.tank);
  kit.rod([maxX-.9,R+.17,maxZ-1.0],[maxX-.9,R+4.2,maxZ-1.0],.05,C.alu);
@@ -122,7 +116,7 @@ export function buildPoliceStation(world,options){
  kit.block(face-.72,face,2.62,2.78,doorZ-.91,doorZ+.91,C.slab);
  kit.sign(entranceSign(),1.76,.18,face-.75,2.65,doorZ,{ry:-Math.PI/2,depth:.03,name:'Station entrance canopy sign',edge:C.navy});
  // The counter window: a sliding pane with a ledge outside, where you ask the way or hand in a wallet without
- // coming in. It is the police box's job, and the 交番 sign over it is the police box's sign.
+ // coming in. Mori posts his desk hours here, near the patrol card.
  const w0=winZ-S.window.half,w1=winZ+S.window.half;
  kit.block(west-.02,west-.005,P+.95,P+2.05,w0,w1,C.glass,'glow');
  for(const z of [w0,winZ,w1])kit.block(west-.05,west+.01,P+.92,P+2.08,z-.035,z+.035,C.alu,'metal');
@@ -137,10 +131,14 @@ export function buildPoliceStation(world,options){
  kit.sign(doorPlate(),.3,1.18,face-.045,1.68,doorZ+1.08,{ry:-Math.PI/2,name:'Station door plate',edge:0x6b5a40});
  // Upstairs, Officer Mori's two windows over the street (window-interior.js paints a room behind them).
  for(const z of [16.5,19.7]){kit.block(west-.02,west-.012,4.0,5.2,z-.9,z+.9,C.glass,'window');kit.block(face-.18,face,3.92,3.98,z-.98,z+.98,C.slab);for(const zz of [z-.92,z,z+.92])kit.block(west-.05,west,3.98,5.22,zz-.03,zz+.03,C.alu,'metal');}
- // The name board, high on the street face where it reads from the bus stop and from halfway up Main Street.
- const board=nameBoard();
- kit.sign(board,6,.6,face-.04,5.62,cz,{ry:-Math.PI/2,name:'Station name board',edge:C.navy});
-
+ // The upper floor is private. Slatted sun screens shade Mori’s two west windows
+ // while he sleeps after patrol. No station-wide billboard across the flat.
+ for(const z of [16.5,19.7]){
+  for(const dz of [-.85,.85])kit.box(.18,.05,.04,face-.089,5.38,z+dz,C.alu);
+  kit.box(.10,.10,1.98,face-.17,5.38,z,C.timber);
+  for(let i=0;i<8;i++)kit.box(.032,.054,1.9,face-.18,5.295-i*.075,z,0xab8453,{rz:.26});
+  for(const dz of [-.81,.81])kit.box(.026,.65,.025,face-.15,5.06,z+dz,C.timber);
+ }
  // ── The plaza face (south) ──
  const south=maxZ+.02;
  // The lobby's side window, over the waiting bench inside; and the tea corner's small one.
@@ -154,7 +152,6 @@ export function buildPoliceStation(world,options){
  kit.box(.8,.55,.28,Y.aircon.x,.42,Y.aircon.z,C.white);kit.cyl(.19,.19,.02,Y.aircon.x-.12,.42,Y.aircon.z+.15,C.steel,{rx:Math.PI/2,segments:14});
  // Upstairs south: his room's side window and the kitchenette's.
  for(const [x0,x1] of [[6.75,8.35],[9.55,10.75]]){kit.block(x0,x1,4.0,5.2,south-.01,south+.01,C.glass,'window');kit.block(x0-.05,x1+.05,3.92,3.98,maxZ,maxZ+.16,C.slab);}
- kit.sign(board,4.2,.42,cx-.6,5.62,maxZ+.04,{name:'Station plaza name board',edge:C.navy});
  // The red lamp (赤色灯) on its bracket at the plaza corner, over the doors: seen up Main Street and across the plaza.
  const lampAt=new THREE.Vector3(face-.45,3.05,maxZ-.35);
  kit.rod([face,3.05,maxZ-.35],[lampAt.x+.12,3.05,lampAt.z],.03,C.steel);kit.cyl(.09,.12,.1,lampAt.x,2.86,lampAt.z,C.steel);
@@ -199,7 +196,7 @@ export function buildPoliceStation(world,options){
  const bn=Y.bench;for(const dx of [-.65,.65])kit.block(bn.x+dx-.06,bn.x+dx+.06,0,.42,bn.z-.18,bn.z+.18,C.slab);
  for(const dz of [-.13,0,.13])kit.block(bn.x-bn.length/2,bn.x+bn.length/2,.42,.46,bn.z+dz-.055,bn.z+dz+.055,C.timber);
  const dressing=buildStationDressing(kit,group,world,options);
- kit.finish(group,'Minato Police Station');
+ kit.finish(group,'Minato Police Office');
  // The 交番 sign is a light box, lit after dark like every police box's.
  const lightBox=group.getObjectByName('Station counter window sign')?.material?.[4];
  if(lightBox){lightBox.emissive=new THREE.Color(0xffffff);lightBox.emissiveMap=lightBox.map;lightBox.emissiveIntensity=0;}
@@ -219,7 +216,7 @@ export function buildPoliceStation(world,options){
  // What you can look at from the street, in English (the signs stay Japanese).
  const inspect=(pos,label,title,text,kind='inspect')=>{const a=new THREE.Object3D();a.position.set(...pos);a.name=label;group.add(a);options.register?.(a,label,()=>options.onAction?.(kind,title,typeof text==='function'?text():text));return a;};
  inspect([face-.35,1.45,(N.z0+N.z1)/2],'Read the station notice board','Station notice board',stationNoticeText(),'read');
- inspect([face-.45,1.5,winZ],'Look in at the counter window','The counter window','The police box’s old window, moved into the station’s wall under the police box’s own sign. The officer on the desk slides it open to give directions, take in a lost wallet or lend an umbrella, without anybody having to come in.');
+ inspect([face-.45,1.5,winZ],'Look in at the counter window','The counter window','Mori takes lost property and gives directions from this window. The island has one duty office and a single holding cell. District police work goes to Shiosaki, across the water.');
  inspect([5.48,1.1,16.65],'Ring the counter bell','The counter bell',()=>dressing.card.visible?'The bell rings clearly. Mori is on his night patrol; the card asks visitors to ring here. In an emergency, dial 110.':'The bell gives a clear ring at the service window.');
  inspect([car.x-car.length/2-.4,1.0,car.z],'Inspect the patrol car','Patrol car','The station’s kei patrol car, white over black, the light bar on the roof. It is small enough for Kitahama’s lanes and the lane up to the sea cave. Officer Mori washes it on Sunday mornings and has never once needed the siren.');
  inspect([rack.x0,1.0,slot-.7],'Inspect the police bicycle','Police bicycle','Officer Mori’s white bicycle, with a lamp, a basket and the lockable box on the carrier for the forms. He walks the current night patrol; the bicycle stays locked in its rack.');
@@ -232,7 +229,7 @@ export function buildPoliceStation(world,options){
  // The site: the station is Officer Mori's home (id `koban`, as the roster and the save migration have it) and a
  // public building you walk into at any hour.
  let site=options.sites.find(s=>s.id===KOBAN.id);
- if(!site){site={id:KOBAN.id,jp:KOBAN.jp,sub:'MINATO POLICE',color:C.wall,accent:'#27304d'};options.sites.push(site);}
+ if(!site){site={id:KOBAN.id,jp:KOBAN.jp,sub:'MINATO KŌBAN',color:C.wall,accent:'#27304d'};options.sites.push(site);}
  Object.assign(site,{title:KOBAN.title,jp:KOBAN.jp,line:KOBAN.address,homeOwner:KOBAN.resident,homeOwners:[KOBAN.resident],ownRoom:true,
   homeLayouts:{[KOBAN.resident]:STATION_HOME_LAYOUT},door:[KOBAN.door[0],.02,KOBAN.door[1]],entryFacing:KOBAN.inward,x:KOBAN.door[0],z:KOBAN.door[1]});
  site.exitPosition=[...site.door];

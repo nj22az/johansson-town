@@ -35,7 +35,7 @@ export const ISLAND_HOMES=Object.freeze([
  home('ferry-officer-cabin','Chief officer’s cabin, Minato Maru','Harbour','ferry-officer-cabin',{aboard:true,quarters:true}),
  home('ferry-crew-cabin','Crew accommodation, Minato Maru','Harbour','ferry-crew-cabin',{aboard:true,quarters:true}),
  home('ferry','Former chief engineer home identity','Harbour','ferry-terminal',{retired:true}),
- home('koban','Officer Mori’s quarters, Minato Police Station','Main Street','koban'),
+ home('koban','Officer Mori’s quarters, Minato Police Office','Main Street','koban'),
  // Barfly's registration retired in phase 4 (brief §6, §8): the izakaya is a business only; the room is Thao's store.
  home('izakaya','Minato Izakaya · former private room','Main Street','home-izakaya',{retired:true}),
  home('fujita-houseboat','Shiosai houseboat, west pier','Harbour','fujita-houseboat'),

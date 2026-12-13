@@ -161,7 +161,7 @@ export const DOCTOR='Nhung',DOCTOR_TITLE='Dr Nhung';
  * the player watches. Without it (the room tests, the comic backdrops) she is at her desk.
  */
 export function buildClinic({room,reg,action,collider=()=>{},doctorIn=()=>true}){
- const group=new THREE.Group();group.name='Clinic';room.add(group);
+ const group=new THREE.Group();group.name='Minato Emergency Room';room.add(group);
  const box=shell(group,{floor:0xf0b8b0,wall:0xf6e2d2,dado:0xeab4b4,ceiling:0xf7f3ea});
  const {w,d,h}=SHELL,hw=w/2,hd=d/2,white=0xf4f3ee,steel=0xc4c9c6;
  const anchor=(pos,label,fn)=>{const o=new THREE.Object3D();o.position.set(...pos);o.userData.npcInteraction=false;group.add(o);reg(o,label,fn,true);return o;};
@@ -171,22 +171,53 @@ export function buildClinic({room,reg,action,collider=()=>{},doctorIn=()=>true})
   tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;tiles.repeat.set(w/.6,d/.6);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({map:tiles,roughness:.55}));floor.rotation.x=-Math.PI/2;floor.position.y=.002;floor.name='Clinic tiles';floor.receiveShadow=true;group.add(floor);
  }
- // The examination couch along the west wall, a paper sheet down it, and its curtain.
+ // One wheeled treatment cot. The side beside the trolley folds down for transfer.
  const cx=-hw+.45;
- box([.7,.55,1.9],[cx,.3,-1.35],0xe3ddd2,'Examination couch');box([.66,.08,1.86],[cx,.62,-1.35],0x8fb8b0,'Couch pad');
- box([.5,.012,1.7],[cx,.67,-1.3],white,'Paper sheet');box([.5,.1,.32],[cx,.71,-2.1],white,'Couch pillow');
- collider(cx,-1.35,.75,1.95,.7);
+ const cylinder=(r,length,at,tint,axis,name)=>{
+  const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,length,12),mat(tint));
+  if(axis==='x')o.rotation.z=Math.PI/2;if(axis==='z')o.rotation.x=Math.PI/2;
+  o.position.set(...at);o.name=name;o.receiveShadow=true;group.add(o);return o;
+ };
+ const frame=0x6a8583;
+ // Twin rails and spreaders tie the four swivel legs together above the wheels.
+ for(const x of [cx-.269,cx+.269]){
+  cylinder(.023,1.76,[x,.235,-1.35],frame,'z','Stretcher frame');
+  for(const z of [-2.13,-.57]){
+   cylinder(.055,.042,[x,.058,z],0x384343,'x','Cot castor');
+   cylinder(.022,.065,[x,.058,z],steel,'x','Castor hub');
+   cylinder(.024,.432,[x,.299,z],steel,'y','Cot leg');
+   if(x<cx)cylinder(.019,.538,[cx,.22,z],frame,'x','End brace');
+  }
+ }
+ box([.71,.05,1.9],[cx,.54,-1.35],white,'Examination couch');
+ box([.68,.095,1.86],[cx,.6125,-1.35],0x79a8a3,'Couch pad');
+ box([.54,.012,1.7],[cx,.666,-1.3],white,'Paper sheet');box([.5,.1,.32],[cx,.722,-2.1],white,'Couch pillow');
+ for(const side of [-1,1]){
+  const x=cx+side*.363,high=side<0?.90:.39;
+  cylinder(.019,1.32,[x,high,-1.35],steel,'z','Safety rail');
+  for(const z of [-1.96,-1.35,-.74])cylinder(.013,Math.abs(high-.54),[x,(high+.54)/2,z],steel,'y','Safety rail strut');
+ }
+ collider(cx,-1.35,.78,1.95,.92);
  const rail=-hw+1.25;
- box([.03,.03,2.9],[rail,h-.12,-1.35],steel,'Curtain rail');box([1.25,.03,.03],[-hw+.62,h-.12,-2.8],steel);
- // Drawn half across: a pleated pink curtain on its hooks.
- for(let i=0;i<9;i++)box([.06,1.95,.2],[rail+(i%2?.05:-.03),h-1.16,-.95+i*.13],0xe7a6c4,'Privacy curtain');
- box([.04,.16,.04],[cx+.32,.8,-.4],steel,'Couch step rail');box([.5,.18,.35],[cx+.6,.09,-1.2],0xd8d2c4,'Step');
+ // A single continuous folded surface; its rings connect to the suspended track.
+ cylinder(.014,2.90,[rail,h-.12,-1.35],steel,'z','Curtain rail');
+ for(const z of [-2.54,-.06])cylinder(.012,.12,[rail,h-.06,z],steel,'y','Track hanger');
+ const curtain=new THREE.PlaneGeometry(1.05,1.93,64,1),coords=curtain.attributes.position;
+ for(let i=0;i<coords.count;i++){
+  const u=coords.getX(i)+.525;
+  coords.setXYZ(i,rail+.042*Math.sin(u/1.05*16*Math.PI),coords.getY(i)+1.695,u-.97);
+ }
+ curtain.computeVertexNormals();
+ const cloth=new THREE.Mesh(curtain,mat(0xb9d7cd,{side:THREE.DoubleSide}));
+ cloth.name='Privacy curtain';cloth.receiveShadow=true;group.add(cloth);
+ for(let i=0;i<=8;i++)cylinder(.006,.078,[rail,2.695,-.97+i*1.05/8],steel,'y','Curtain hook');
+ collider(rail,-.445,.1,1.05,2.66);
  // The drip stand at the head of the couch.
- box([.4,.03,.4],[-hw+1.55,.05,-2.45],steel);box([.025,1.85,.025],[-hw+1.55,.95,-2.45],steel,'Drip stand');
- box([.3,.02,.02],[-hw+1.55,1.86,-2.45],steel);box([.1,.18,.04],[-hw+1.66,1.72,-2.45],0xeaf0d8,'Drip bag');
+ cylinder(.18,.04,[-hw+1.55,.022,-2.45],frame,'y','Drip stand foot');cylinder(.014,1.82,[-hw+1.55,.95,-2.45],steel,'y','Drip stand');collider(-hw+1.55,-2.45,.36,.36,1.89);
+ box([.3,.02,.02],[-hw+1.55,1.86,-2.45],steel);box([.1,.18,.04],[-hw+1.66,1.72,-2.45],0xeaf0d8,'Drip bag');cylinder(.005,.05,[-hw+1.66,1.835,-2.45],steel,'y','Bag hook');
  // The doctor's desk on the north wall: the beige monitor, the keyboard, the chart rack.
  box([2.0,.05,.7],[1.45,.74,-hd+.4],0xe9e4d8,'Doctor’s desk');for(const x of [.5,2.4])box([.06,.72,.66],[x,.37,-hd+.4],0xcfc9bc);
- box([.6,.7,.66],[2.1,.36,-hd+.4],0xd8d2c4,'Desk drawers');collider(1.45,-hd+.4,2.05,.72,.78);
+ box([.54,.70,.64],[2.08,.365,-hd+.4],0xd8d2c4,'Desk drawers');collider(1.45,-hd+.4,2.05,.72,.78);
  box([.42,.36,.4],[1.7,.98,-hd+.35],0xe2dccb,'Monitor');box([.34,.26,.02],[1.7,1.0,-hd+.56],0x2c4a46,'Monitor screen');box([.24,.08,.26],[1.7,.8,-hd+.36],0xe2dccb);
  box([.46,.03,.16],[1.6,.78,-hd+.72],0xd8d2c4,'Keyboard');box([.06,.03,.1],[1.98,.78,-hd+.72],0x2b2b2b,'Mouse');
  for(let i=0;i<5;i++)box([.04,.3,.24],[.75+i*.06,.92,-hd+.3],[0xe98aa6,0x7fb0d8,0xf4d23c,0x8fc88a,0xe98aa6][i],'Patient charts');
@@ -201,7 +232,7 @@ export function buildClinic({room,reg,action,collider=()=>{},doctorIn=()=>true})
  const chair=[1.55,-1.55];
  box([.48,.08,.48],[chair[0],.47,chair[1]],0x2a2a2a,'Doctor’s chair');box([.08,.42,.08],[chair[0],.24,chair[1]],0x5a5a5a);box([.48,.55,.08],[chair[0]+.22,.82,chair[1]],0x2a2a2a);box([.6,.04,.6],[chair[0],.04,chair[1]],0x3a3a3a);
  const stool=[.5,-1.45];
- box([.38,.07,.38],[stool[0],.46,stool[1]],0x3f9a4a,'Patient stool');box([.05,.42,.05],[stool[0],.22,stool[1]],steel);box([.36,.03,.36],[stool[0],.03,stool[1]],steel);
+ cylinder(.19,.07,[stool[0],.46,stool[1]],0x3c8474,'y','Patient stool');cylinder(.03,.38,[stool[0],.235,stool[1]],steel,'y','Stool post');box([.36,.03,.36],[stool[0],.03,stool[1]],steel);
  // The eye chart: Landolt rings shrinking down the card.
  const eye=canvasTexture(160,320,(c,W,H)=>{c.fillStyle='#fbfaf4';c.fillRect(0,0,W,H);c.fillStyle='#111';let y=26,size=20;const gaps=[0,1.5,3,.5,2,2.5,1,3.5];
   for(let row=0;row<8;row++){const n=Math.min(5,1+row);for(let i=0;i<n;i++){const x=W/2+(i-(n-1)/2)*(size*2.6);c.lineWidth=size*.4;c.beginPath();const g=gaps[(row+i)%8]*Math.PI/2;c.arc(x,y,size*.8,g+.35,g+Math.PI*2-.35);c.strokeStyle='#111';c.stroke();}y+=size*2.3+4;size*=.72;}
@@ -211,16 +242,28 @@ export function buildClinic({room,reg,action,collider=()=>{},doctorIn=()=>true})
  // The medicine cabinet by the door: white steel, glass front, rows of bottles.
  const mx=-hw+.28,mz=1.35;
  // Hollow, so the bottles show through the glass: back, sides, top and a plinth of drawers.
- box([.04,1.85,1.1],[mx-.23,.93,mz],0xecebe4,'Medicine cabinet');box([.5,.05,1.1],[mx,1.83,mz],0xecebe4);
- for(const dz of [-.53,.53])box([.5,1.85,.04],[mx,.93,mz+dz],0xecebe4);
+ box([.04,1.8,1.02],[mx-.23,.905,mz],0xecebe4,'Medicine cabinet');box([.515,.05,1.116],[mx,1.83,mz],0xecebe4);
+ for(const dz of [-.53,.53])box([.5,1.8,.04],[mx,.905,mz+dz],0xecebe4);
  collider(mx,mz,.55,1.15,1.9);
- for(let s=0;s<3;s++){box([.44,.02,1.02],[mx,.95+s*.3,mz],0xd6d4cc);for(let i=0;i<6;i++)box([.08,.14+(i%2)*.05,.08],[mx-.02,1.03+s*.3+(i%2)*.025,mz-.4+i*.16],[0xf4f3ee,0xc9864a,0x7fb0d8,0xf4f3ee,0xe98aa6,0xf4f3ee][(i+s)%6]);}
+ for(let s=0;s<3;s++){box([.44,.02,1.02],[mx+.01,.95+s*.3,mz],0xd6d4cc);for(let i=0;i<6;i++){
+  const x=mx-.02,z=mz-.4+i*.16,bottom=.96+s*.3,height=.125+(i%2)*.05;
+  cylinder(.039,height,[x,bottom+height/2,z],i%3?0x92623a:0xc2ded9,'y','Glass bottle');
+  cylinder(.042,.062,[x,bottom+.066,z],white,'y','Paper label');
+  cylinder(.025,.024,[x,bottom+height+.012,z],i%2?frame:white,'y','Bottle stopper');
+ }}
  box([.03,1.05,.03],[mx+.25,1.32,mz],0xbfc4c2,'Cabinet door stile');
- const pane=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.05),new THREE.MeshPhysicalMaterial({color:0xddeef0,transparent:true,opacity:.18,roughness:.05}));pane.rotation.y=Math.PI/2;pane.position.set(mx+.25,1.32,mz);pane.name='Cabinet glass';group.add(pane);
- box([.48,.5,1.06],[mx,.27,mz],0xdcdad2,'Cabinet drawers');
+ const pane=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.05),new THREE.MeshPhysicalMaterial({color:0xddeef0,transparent:true,opacity:.18,roughness:.05}));pane.rotation.y=Math.PI/2;pane.position.set(mx+.255,1.32,mz);pane.name='Cabinet glass';group.add(pane);
+ box([.46,.5,1.02],[mx+.02,.27,mz],0xdcdad2,'Cabinet drawers');
  // Instrument trolley, scales and height rod, the waiting bench under the window.
  box([.5,.03,.38],[-.55,.82,-2.3],steel,'Instrument trolley');box([.5,.03,.38],[-.55,.35,-2.3],steel);for(const [dx,dz] of [[-.22,-.16],[.22,-.16],[.22,.16],[-.22,.16]])box([.02,.82,.02],[-.55+dx,.41,-2.3+dz],steel);
- box([.3,.02,.14],[-.6,.85,-2.3],0xd8dcdc,'Kidney dish');box([.18,.12,.12],[-.4,.9,-2.25],0xe8ebe6,'Steriliser');
+ box([.24,.02,.14],[-.659,.845,-2.3],0xd8dcdc,'Kidney dish');box([.18,.12,.12],[-.412,.895,-2.25],0xe8ebe6,'Steriliser');
+ collider(-.55,-2.3,.51,.39,1);collider(chair[0],chair[1],.58,.58,1.10);collider(stool[0],stool[1],.38,.38,.50);
+ // A wall-mounted transfer board faces the staff as they leave the treatment bay.
+ // It records the referral route; it does not summon a boat or advance a quest.
+ box([1.17,.73,.038],[1.24,1.65,.428],frame,'Transfer board frame');
+ plate(group,'搬送先  潮崎',{w:1.13,h:.28,at:[1.24,1.845,.405],ry:Math.PI,bg:'#226965',fg:'#ffffff',size:.55});
+ plate(group,'港 → 潮崎病院',{w:1.13,h:.35,at:[1.24,1.53,.405],ry:Math.PI,bg:'#f5efdf',fg:'#203d40',size:.4,sub:'MINATO  /  SHIOSAKI HOSPITAL'});
+ anchor([1.24,1.6,.24],'Read the transfer board',()=>action('read','Minato emergency room','One treatment bed for immediate care. For admission, the receiving hospital is in Shiosaki. The handover slip travels with the patient.'));
  // The waiting room at the front, through a sliding door from the consulting room: the
  // dispensary cabinet by the street door, a bench along the partition, the scales, and
  // the patients' WC with its sample hatch (docs/BUILDING-AUDIT.md).
@@ -228,14 +271,14 @@ export function buildClinic({room,reg,action,collider=()=>{},doctorIn=()=>true})
   kit.partition(-hw,.5,hw,.5,[[-.45,.45]],{name:'Waiting room partition'});
   kit.partition(2.2,1.45,hw,1.45);kit.partition(2.2,1.45,2.2,hd,[[1.6,2.4]]);
   kit.wetRoom(2.24,hw-.04,1.49,hd-.04,'Toilet',true,'x0');
-  box([.3,.3,.04],[2.75,1.25,1.43],0xdedcd4,'Sample hatch');
-  plate(group,'WC',{w:.3,h:.18,at:[2.16,2.15,2.0],ry:-Math.PI/2,bg:'#c0392b',fg:'#f8f4ea',size:.7});}
- box([.36,.06,.36],[1.5,.03,2.4],0xe8ebe6,'Scales');box([.04,1.9,.04],[1.8,.95,hd-.08],0xd8d2c4,'Height rod');box([.2,.03,.12],[1.72,1.62,hd-.1],0xd8d2c4);
+  box([.3,.3,.04],[2.75,1.25,1.39],0xdedcd4,'Sample hatch');
+  plate(group,'WC',{w:.3,h:.18,at:[2.15,2.15,2.0],ry:-Math.PI/2,bg:'#c0392b',fg:'#f8f4ea',size:.7});}
+ box([.36,.06,.36],[1.5,.03,2.4],0xe8ebe6,'Scales');box([.04,1.9,.04],[1.8,.95,hd-.08],0xd8d2c4,'Height rod');box([.2,.03,.12],[1.709,1.62,hd-.1],0xd8d2c4);
  box([1.3,.42,.4],[1.0,.21,.75],0x7fa7b8,'Waiting bench');collider(1.0,.75,1.3,.42,.45);
  const waitingSeat=new THREE.Object3D();waitingSeat.position.set(1,1,.75);waitingSeat.userData.npcInteraction=false;// (its back to the partition, z .5: the sitter faces the waiting room and the street door, +z, and stands up into it)
  waitingSeat.userData.seat=benchSeat({id:'clinic-waiting-bench',position:[1,0,.75],stand:[1,0,1.5],surfaceY:.42,eyeY:1.14,yaw:Math.PI,pitch:0},{length:1.3,front:.2});group.add(waitingSeat);reg(waitingSeat,'Sit in the clinic waiting room',()=>action('seat','Clinic waiting bench','A place to rest until the doctor is ready.'),true);
  // The hours board inside the door, and a calendar from the pharmacy in Naha.
- const hours=plate(group,"Clinic",{w:.7,h:.36,at:[1.2,1.75,hd-.03],ry:Math.PI,bg:'#f8f4ea',fg:'#c0392b',sub:"Mon–Fri 9–12 · 14–17 · Sat 9–12"});hours.name='Clinic hours';
+ const hours=plate(group,"救急処置室",{w:1.02,h:.36,size:.43,at:[1.2,1.75,hd-.03],ry:Math.PI,bg:'#f8f4ea',fg:'#c0392b',sub:"Mon–Fri 9–12 · 14–17 · Sat 9–12"});hours.name='Clinic hours';
  box([.36,.5,.02],[-1.85,1.6,-hd+.03],0xf8f4ea,'Pharmacy calendar');box([.32,.18,.02],[-1.85,1.73,-hd+.04],0x7fb0d8);
  // The doctor at her desk, turned to the patient's stool: Nhung, drawn as the cast draws her (avatars/cast.js), only
  // while her day has her here; then she is herself to talk to (the favours that ask the player to call in at the clinic).
@@ -254,8 +297,8 @@ export function buildClinic({room,reg,action,collider=()=>{},doctorIn=()=>true})
  anchor([1.45,1.6,-hd+.5],'Look at the X-ray',()=>action('inspect','Chest film',"Somebody's ribs on the lightbox, a name in marker on the corner tape: Fujita. The doctor has drawn a small circle on the left lung and written old · old, nothing to worry about, with a smiling face."));
  anchor([mx+.5,1.3,mz],'Look in the medicine cabinet',()=>action('read','Medicine cabinet',"Brown bottles and white boxes behind glass, every shelf labelled in the doctor's neat katakana: Antipyretic for fevers, Stomach medicine for stomachs, the habu antivenom in the fridge underneath (two vials, checked monthly, the date on the door), seasickness tablets for the ferry, sting cream for jellyfish season, and one shelf that just says Children · children."));
  anchor([1.5,1,2.0],'Weigh yourself',()=>action('inspect','Scales','The needle swings and settles at 84 kilograms.'+(here?' The doctor, without turning round: "Shoes on, Mayor. Call it eighty-three."':' Shoes on, so call it eighty-three.')));
- anchor([cx+.3,.9,-1.2],'Look at the couch',()=>action('inspect','Examination couch','Green vinyl under a roll of paper sheet, the curtain on its rail half drawn. Vy and Riku have each had a splinter out here, and Kōji, the island’s one fisherman, a fish hook, twice.'));
- anchor([1.2,1.6,hd-.4],'Read the clinic hours',()=>action('read',"Minato Clinic · Minato Clinic",CLINIC_HOURS.join('\n')));
+ anchor([cx+.3,.9,-1.2],'Look at the couch',()=>action('inspect','Examination couch','One green cot on four castors. The near rail folds down for a transfer, and a curtain draws round the foot. Vy and Riku have each had a splinter out here, and Kōji, the island’s one fisherman, a fish hook, twice.'));
+ anchor([1.2,1.6,hd-.4],'Read the clinic hours',()=>action('read',"Minato Emergency Room · Dr Nhung",CLINIC_HOURS.join('\n')));
  const layout={...layoutFor(),clinic:true};
  if(doctor){const animator=doctor.animator;layout.tick=(dt)=>animator.update(Math.min(.1,dt||0),{speed:0,seated:true,seatHeight:.47,expression:'smile'});layout.tick(0);}
  return layout;

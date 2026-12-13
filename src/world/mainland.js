@@ -8,6 +8,7 @@ import {buildMainlandStation} from './mainland-station.js';
 import {buildMainlandSchool} from './mainland-school.js';
 import {buildMainlandResidentialLane} from './mainland-residential-lane.js';
 import {buildShiosakiPlant} from './mainland-power.js';
+import {buildMainlandCivic} from './mainland-civic.js';
 import {buildMainlandAirport} from './mainland-airport.js';
 import {batchStaticProps} from '../render/static-props.js';
 
@@ -29,6 +30,7 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  const coop=buildShiosakiCoop({parent:group,colliders:shifted,register:onRead,shadows});
  const terrain=buildShiosakiTerrain(group,{shadows,colliders:shifted});
  buildShiosakiPlant({parent:group,colliders:shifted,register:onRead});
+ const civic=buildMainlandCivic({parent:group,colliders:shifted,register:onRead,shadows});
  const airport=buildMainlandAirport({parent:group,colliders:shifted,register:onRead,shadows});
  worldSolids.push(...shifted);
  const station=buildMainlandStation({parent,colliders,register:onRead,origin:MAINLAND.origin,state:stationState,shadows});
@@ -36,6 +38,6 @@ export function buildMainland({parent,colliders,register,sites,enter,stationStat
  const lane=buildMainlandResidentialLane({parent,colliders,origin:MAINLAND.origin,register:onRead,registerStory:onRead,sites,enter,shadows});
  // The station gate, coach and school clock have their own dynamic transforms.
  for(const staticGroup of [group,lane.group])batchStaticProps(staticGroup);
- function update(dt,minutes,{suppressAirport=false}={}){port.update(minutes);airport.update(dt,minutes,{suppress:suppressAirport});station.update(dt,{minutes});town.update(minutes);school.update(dt,{minutes});}
- return {group,station,school,lane,port,town,coop,terrain,airport,update};
+ function update(dt,minutes,{suppressAirport=false}={}){port.update(minutes);airport.update(dt,minutes,{suppress:suppressAirport});civic.update(minutes);station.update(dt,{minutes});town.update(minutes);school.update(dt,{minutes});}
+ return {group,station,school,lane,port,town,coop,terrain,airport,civic,update};
 }

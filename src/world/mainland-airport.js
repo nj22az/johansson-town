@@ -50,7 +50,9 @@ export function buildMainlandAirport({parent,colliders,register,shadows=false,do
  mesh('Shiosaki airfield seawall and rock edge',shore,'concrete',0,0,0);
  // Butt the approach and kerbs against the forecourt at x=72.
  path('Eastern access road from Shiosaki',56.625,A.accessZ,30.75,5.6,'asphalt',.018);
- for(const z of [13.52,19.48])path('Access road kerb',56.95,z,30.1,.17,'concrete',.042);
+ // Gaps align with the hospital forecourt and police station service entrance.
+ for(const z of [13.52,19.48])for(const [a,b] of [[41.9,52],[68,72]])
+  path('Access road kerb',(a+b)/2,z,b-a,.17,'concrete',.042);
  path('Terminal public forecourt',99,21.2,54,17.4,'concrete',.016);
  path('Service apron behind fence',104,37.4,55,14.4,'asphalt',.012);
  const R=A.runway;
