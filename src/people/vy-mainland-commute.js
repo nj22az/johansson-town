@@ -1,4 +1,4 @@
-import {MAINLAND,mainlandWorld,shiosakiLaunchPose} from '../world/mainland-plan.js';
+import {MAINLAND,mainlandWorld,shiosakiLaunchPose,launchAisle,launchRail,launchGangwayPlan} from '../world/mainland-plan.js';
 import {MAINLAND_SCHOOL as S} from '../world/mainland-school.js';
 import {townCalendarAt} from '../town-clock.js';
 import {MAINLAND_SCHOOL_DAY as DAY,schoolWeekday,mainlandSchoolPhase,MAINLAND_SCHOOL_PHASES} from './mainland-school-day.js';
@@ -125,11 +125,8 @@ export function createVyMainlandCommute({person=()=>null,minatoHome=()=>null,min
   return [from,...path];
  }
  function boardLine(shore,centre,elapsed,window,reverse=false,port='town'){
-  const seat=vyLaunchSeat(centre),aisle=passengerAt(centre,.62,-2.14);
-  const a=passengerAt(centre,1.35,-2.14),b=passengerAt(centre,-1.35,-2.14);
-  const square=(x,y)=>(x.x-y.x)**2+(x.z-y.z)**2;
-  const rail=square(a,shore)<square(b,shore)?a:b;
-  const shoreLink=gangwayRoute?.(port,shore,centre,rail)||[shore,rail];
+  const seat=vyLaunchSeat(centre),aisle=launchAisle(centre,.62),rail=launchRail(centre);
+  const shoreLink=gangwayRoute?.(port,shore,centre,rail)??launchGangwayPlan(port,shore,centre,rail);
   const approach=[...shoreLink,aisle,seat],route=reverse?approach.reverse():approach,{total}=routeMeasure(route);
   const transition=1.1,duration=total/.82,begin=reverse?transition:Math.max(0,window-duration-transition);
   if(reverse&&elapsed<transition)return {...seat,yaw:centre.yaw+Math.PI,blend:1-ease(elapsed/transition),walking:false,seatKind:'launch'};

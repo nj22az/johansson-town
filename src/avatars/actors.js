@@ -1,3 +1,4 @@
+import {vySatchel} from './vy-satchel.js';
 import {createToolProp,fitToolProp} from './tools.js';
 import {buildUmbrella,fitUmbrella} from './umbrella.js';
 import {wearEarDefenders} from './ear-defenders.js';
@@ -61,10 +62,12 @@ export function savePlayerRecipe(recipe,storage=globalThis.localStorage){
 export function createAvatarActor(entity,name,{shadows=false}={}){
  const recipe=recipeFor(name);
  const avatar=buildAvatar(recipe,{shadows,faceSize:name==='Thuan'?512:256});
+ const satchel=name==='Vy'?vySatchel():null;
+ if(satchel){satchel.visible=false;avatar.bones.chest.add(satchel);}
  for(const child of entity.children)child.visible=false;
  entity.add(avatar.root);
  entity.userData.visualReady=true;entity.userData.visualSource='Shimanchu · '+(recipe.name||name);
- return {isAvatar:true,avatar,animator:createAvatarAnimator(avatar,{lively:true}),entity,model:avatar.root,mixer:null,actions:new Map(),
+ return {isAvatar:true,avatar,satchel,animator:createAvatarAnimator(avatar,{lively:true}),entity,model:avatar.root,mixer:null,actions:new Map(),
   current:null,last:entity.position.clone(),gestureTime:0,speed:0,moving:false,wasVisible:true,height:avatar.height,
   isThuan:name==='Thuan',outfit:'clothes',requested:'clothes'};
 }
@@ -72,6 +75,7 @@ export function createAvatarActor(entity,name,{shadows=false}={}){
 /** Once a frame: what the flags say, into the body. */
 export function updateAvatarActor(actor,dt,now=performance.now()){
  const {entity,avatar}=actor,u=entity.userData;
+ if(actor.satchel)actor.satchel.visible=!!u.commutingVy&&u.commutingVy!=='in-school';
  let visible=true;for(let p=entity;p;p=p.parent)if(!p.visible){visible=false;break;}
  if(!visible){actor.last.copy(entity.position);actor.speed=0;actor.moving=false;actor.wasVisible=false;return;}
  const distance=Math.hypot(entity.position.x-actor.last.x,entity.position.z-actor.last.z);actor.last.copy(entity.position);
@@ -125,6 +129,13 @@ export function updateAvatarActor(actor,dt,now=performance.now()){
   expression:u.thuanExpression||feeling||(engaged?'smile':'neutral'),
   sleeping,conversing:!!(u.playerConversation||u.chat||u.playing),gaze:Array.isArray(u.lookTarget)?u.lookTarget:null,consumeElapsed:u.consumeElapsed,drinkRest:u.drinkRest,drinkFirst:!!u.drinkFirst,tipsy:u.tipsy||0,
  });
+ // Her hands would otherwise fold through the satchel on the launch.
+ if(actor.satchel?.visible&&seated)for(const side of ['L','R']){
+  const blend=u.chairBlend??1;
+  avatar.bones['shoulder'+side].rotation.x-=.30*blend;
+  avatar.bones['shoulder'+side].rotation.z+=(side==='L'?1:-1)*.14*blend;
+  avatar.bones['elbow'+side].rotation.x+=.30*blend;
+ }
  // A driver's hands are on the wheel, not hovering in front of it.
  const wheel=u.inVehicle&&entity.parent?.userData?.steeringWheel;
  if(wheel)gripWheel(avatar,entity.parent,wheel,now/1000);

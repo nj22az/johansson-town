@@ -33,8 +33,11 @@ export function mainlandSailing(location,minute){
 
 /** Points from the small passenger launch's Minato berth, clear of the main
  * ferry's berth on the west face, via the outer approach to Shiosaki. */
-export const SHIOSAKI_LAUNCH_PATH=Object.freeze([[8.9,-76.4],[10,-85],[18,-95],[37,-109],
- [41,-131],[4,-169],[-104,-206],[-250,-312],[-308,-325],[-313.2,-310.6],[-313.2,-299.8]].map(Object.freeze));
+// Start parallel to the pier, beyond the cargo ship's stern. Make easting
+// INSIDE the basin before turning out; neither bow nor stern cuts the east head.
+export const SHIOSAKI_LAUNCH_PATH=Object.freeze([[8.9,-79.3],[8.9,-82],[9.7,-86],[10.9,-89.3],[13.2,-91.7],[16,-92.7],
+ [21,-93],[34,-93],[40,-93.5],[45,-97.5],[48,-104],[48,-113],[45.5,-123],
+ [41,-131],[4,-169],[-104,-206],[-250,-312],[-308,-325],[-313,-310.6],[-313,-299.8]].map(Object.freeze));
 const cumulative=[0];
 for(let i=1;i<SHIOSAKI_LAUNCH_PATH.length;i++){
  const a=SHIOSAKI_LAUNCH_PATH[i-1],b=SHIOSAKI_LAUNCH_PATH[i];cumulative.push(cumulative[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]));
@@ -70,10 +73,22 @@ export const SHIOSAKI_STREETS=Object.freeze([
  {width:2.45,points:[mainlandWorld(0,25.6),mainlandWorld(-20.7,25.6),mainlandWorld(-20.7,30.5)]},
 ]);
 
+// Both berths are on the west side of the moored hull. Returning reverses
+// the heading, so the same aft opening uses a different set of pier posts.
+export function launchAisle(centre,dx){
+ const c=Math.cos(centre.yaw),s=Math.sin(centre.yaw);
+ return {x:centre.x+c*dx-2.14*s,y:centre.y??.35,z:centre.z-s*dx-2.14*c};
+}
+export function launchRail(centre){
+ return launchAisle(centre,Math.cos(centre.yaw)>0?-1.35:1.35);
+}
+export const SHIOSAKI_GATES=Object.freeze([shiosakiLaunchPose(1,'town'),shiosakiLaunchPose(0,'mainland')]
+ .map(centre=>launchRail(centre).z-MAINLAND.origin[2]));
+
 /** One shared chain of surveyed game points between the shoreline and the
  * launch's open after rail. Steps uphill from quay to deck along the brow. */
 export function launchGangwayPlan(port,shore,centre,rail){
- const mainland=port==='mainland',deckZ=rail.z, edge=mainland?MAINLAND.origin[0]+3.0:3.88;
+ const mainland=port==='mainland',deckZ=rail.z, edge=mainland?MAINLAND.origin[0]+2.1:3.88;
  const ask=mainland?MAINLAND.origin[0]+.65:2.55,y=mainland?0:.098;
  return [shore,{x:ask,y,z:deckZ},{x:edge,y,z:deckZ},rail];
 }

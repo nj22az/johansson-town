@@ -1,3 +1,5 @@
+import {vySatchel} from '../../avatars/vy-satchel.js';
+import {vyCommutePhase} from '../../people/vy-mainland-commute.js';
 import * as THREE from '../../../vendor/three.module.js';
 import {createPlanKit,materialCache,addHatPeg} from './house-plan.js';
 import {householdAtHome} from '../../people/island-households.js';
@@ -77,8 +79,10 @@ export function buildVyFamilyHome({room,reg,action,collider=()=>{},exit=()=>{}})
  const radio=box([.32,.18,.16],[2.25,.71,-2.4],0xd78faa,'Pink cassette player');
  for(const dx of [-.1,.1])box([.07,.075,.01],[2.25+dx,.72,-2.312],0x3a3a4a,'Cassette speaker');
  reg(radio,'Inspect Vy’s cassette player',()=>action('inspect','Pink cassette player','Chin repaired this cassette player for Vy. Her favourite tape is labelled in her own handwriting.'),true);
- box([.23,.3,.1],[.22,1.1,-.35],0x835545,'Vy school satchel');
- anchor([.65,.85,-.35],'Look at Vy’s school bag',()=>action('inspect','Vy’s school satchel','Her notebook, pencil case and tomorrow’s school books. Ten kanji still need practising.'));
+ // The peg projects from the west partition's 40 mm face, behind the door return.
+ box([.045,.012,.014],[.0625,1.238,-.35],0x835545,'School bag peg');
+ const bag=vySatchel(false);bag.rotation.y=Math.PI/2;bag.position.set(-.018,1.1,-.35);group.add(bag);
+ anchor([.65,.85,-.35],'Look at Vy’s school bag',()=>action('inspect','Vy’s school satchel',!bag.visible?'The peg is empty. Vy took her bag to school.':'Her notebook, pencil case and tomorrow’s school books. Ten kanji still need practising.'));
  anchor([2.25,.95,-.65],'Read Vy’s homework',()=>action('read','Vy’s homework','Miss Higa has set ten kanji and a page of fractions. A bookmark marks the next page to practise.'));
  // Window and folded pink curtains. No balcony or kitchen invented inside her room.
  for(const x of [.2,1.35,2.5])box([.035,1.35,.05],[x,1.475,-2.75],0xaaaeb0,'Window sash');
@@ -93,5 +97,5 @@ export function buildVyFamilyHome({room,reg,action,collider=()=>{},exit=()=>{}})
  registerHomeSeats({parent:group,reg,action,layouts:homeLayouts});
  group.add(new THREE.HemisphereLight(0xffefdc,0x887768,1.25));
  anchor(VY_HOME_LAYOUT.exit,'Leave the family home',exit);
- return {...VY_HOME_LAYOUT,home:true,homeLayouts};
+ return {...VY_HOME_LAYOUT,home:true,homeLayouts,tick(_dt,minutes){bag.visible=!vyCommutePhase(minutes);}};
 }

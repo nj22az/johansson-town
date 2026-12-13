@@ -1,6 +1,8 @@
+import {vySatchel} from '../avatars/vy-satchel.js';
+import {townCalendarAt} from '../town-clock.js';
 import * as THREE from '../../vendor/three.module.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
-import {mainlandSchoolNotice,schoolClock} from '../people/mainland-school-day.js';
+import {MAINLAND_SCHOOL_DAY as day,mainlandSchoolNotice,schoolClock,schoolWeekday} from '../people/mainland-school-day.js';
 
 const xyz=(x,z)=>Object.freeze([x,0,z]);
 export const MAINLAND_SCHOOL=Object.freeze({
@@ -284,6 +286,9 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  }
  for(const z of [21.21,24.29])box('Exercise yard running marks',[2.05,.004,.046],[36.35,.015,z],0xddd3b1,false);
 
+ // The rear of Vy’s chair is x=31.379. Keep the strap on the peg, clear of the seat.
+ box('Vy’s chair peg',[.042,.012,.014],[31.358,.706,33.23],AL);
+ const bag=vySatchel(false);bag.rotation.y=-Math.PI/2;bag.position.set(31.436,.568,33.23);group.add(bag);
  // Conventional same-finish static batches keep the campus economical on phones.
  for(const v of layers.values()){
   const g=mergeGeometries(v.parts);for(const p of v.parts)p.dispose();
@@ -294,7 +299,10 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
  anchor(noticeId,'Read the school notice','School day',schoolText,23.75,22.30);
  anchor(workId,'Read the class blackboard','Reading the harbour','Vy’s class charts the waterline on the quay and follows the painted height marks in the afternoon. The chalk line is the class’s sketch, not a navigation chart.',39.78,33.43);
  function update(_dt,{minutes=8*60+15}={}){
-  const m=schoolClock(minutes);if(Number.isFinite(m)){short.rotation.z=-m/720*Math.PI*2;long.rotation.z=-(m%60)/60*Math.PI*2;}
+  const m=schoolClock(minutes);
+  const atDesk=m>=day.lesson&&m<day.dismissal;
+  bag.visible=atDesk&&schoolWeekday(townCalendarAt(minutes).weekday);
+  if(Number.isFinite(m)){short.rotation.z=-m/720*Math.PI*2;long.rotation.z=-(m%60)/60*Math.PI*2;}
  }
  update();
  return {group,update,interact(id,{minutes=495,weekday=1}={}){
@@ -302,7 +310,8 @@ export function buildMainlandSchool({parent,colliders=[],register=()=>{},origin=
   if(id===workId)return {title:'Reading the harbour',text:'Vy’s class charts the waterline on the quay and follows the painted height marks in the afternoon. The chalk line is the class’s sketch, not a navigation chart.',actions:[]};
   return null;
  },dispose(){
-  const used=new Set();group.traverse(o=>{o.geometry?.dispose();if(o.material)used.add(o.material);});for(const mat of used)mat.dispose();for(const t of mapTextures)t.dispose();
+  const used=new Set();group.traverse(o=>{if(o===bag)return; // Shared with Vy’s bedroom.
+   o.geometry?.dispose();if(o.material)used.add(o.material);});for(const mat of used)mat.dispose();for(const t of mapTextures)t.dispose();
   for(const c of cs){const at=colliders.indexOf(c);if(at>=0)colliders.splice(at,1);}
   group.removeFromParent();
  }};

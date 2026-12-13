@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.js';
+import {SHIOSAKI_GATES} from './mainland-plan.js';
 import {signRaster,signLine} from '../render/sign-layout.js';
 import {mergeGeometries} from '../../vendor/BufferGeometryUtils.js';
 
@@ -78,8 +79,8 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   const o=new THREE.Object3D();o.name=label;o.position.set(x,y,z);o.userData.reach=1.85;o.userData.sameLevel=true;
   group.add(o);anchors.push(o);register(o,label,data);return o;
  }
- function sign({name,x,y,z,w,h,fill='#143b46',headline,sub='',stripe='#d4a961',normalZ=-1}){
-  box('timber',x,y,z,w+.14,h+.12,.095,0x513b2b);
+ function sign({name,x,y,z,w,h,fill='#143b46',headline,sub='',stripe='#d4a961',normalZ=-1,reverseFace=false}){
+  if(!reverseFace)box('timber',x,y,z,w+.14,h+.12,.095,0x513b2b);
   const {width,height}=signRaster(w,h);
   const t=texture(doc,name,width,height,(c,W,H)=>{
    c.fillStyle=fill;c.fillRect(0,0,W,H);c.strokeStyle=stripe;c.lineWidth=4;c.strokeRect(10,11,W-20,H-22);
@@ -128,18 +129,47 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   box('timber',0,-.073,z,6.4,.146,.299,colour(0x877b65,0xaf9e80,(i*17%29)/28));
  }
  for(const x of [-2.7,0,2.7])box('timber',x,-.206,-18.48,.21,.23,13.07,0x6c5a43);
- for(const x of [-2.84,2.84])for(const z of [-24.5,-21.5,-18.5,-15.5,-12.52]){
-  post('timber',x,z,-.96,-.01,.26,0x5c4a36);post('timber',x,z,-.015,1.03,.185,0x675a42);
-  box('iron',x,.942,z,.23,.075,.23,0x4c4940);
+ // The two directions use opposite sides of the launch. One sliding leaf
+ // per call position; the other remains latched even while loading.
+ const gates=[],jamb=.80,gateMetal=material({color:0xe4ac4b,roughness:.65});
+ function rail(x,a,b,id){
+  for(const y of [.48,.93])box('timber',x,y,(a+b)/2,.085,.12,b-a,0x8e7a5d);
+  solid(id,x,(a+b)/2,.23,b-a+.23,1.04);
  }
- // The sheltered deck is bounded by rails. The end gap is at the landside threshold.
+ const [inZ,outZ]=SHIOSAKI_GATES;
  for(const x of [-2.84,2.84]){
-  for(const y of [.48,.93])box('timber',x,y,-18.55,.085,.12,12.15,0x8e7a5d);
-  solid(x<0?'Pier west rail':'Pier east rail',x,-18.55,.19,12.17,1.04);
+  const posts=x<0?[-24.5,-21.5,-18.5,-15.5,-12.52]:
+   [-24.5,inZ-jamb,inZ+jamb,outZ-jamb,outZ+jamb,-15.5,-12.52];
+  for(const z of posts){
+   post('timber',x,z,-.96,-.01,.26,0x5c4a36);post('timber',x,z,-.015,1.03,.185,0x675a42);
+   box('iron',x,.942,z,.23,.075,.23,0x4c4940);
+  }
+ }
+ rail(-2.84,-24.5,-12.52,'Pier west rail');
+ for(const [a,b] of [[-24.5,inZ-jamb],[inZ+jamb,outZ-jamb],[outZ+jamb,-12.52]])rail(2.84,a,b,'Pier east rail');
+ for(const z of SHIOSAKI_GATES){
+  const leaf=new THREE.Group();leaf.name='Sliding brow gate · '+(z===inZ?'arrivals':'departures');
+  leaf.userData.dynamicProp=true;leaf.position.set(2.65,0,z);group.add(leaf);
+  const bars=[];
+  for(const y of [.48,.93])bars.push(B(.056,.06,1.66).translate(0,y,0));
+  for(const d of [-.80,-.4,0,.4,.80])bars.push(B(.048,.45,.048).translate(0,.705,d));
+  leaf.add(new THREE.Mesh(mergeGeometries(bars),gateMetal));bars.forEach(b=>b.dispose());
+  for(const d of [-jamb,jamb])for(const y of [.48,.93])box('iron',2.73,y,z+d,.095,.102,.13,0x45473c);
+  const barrier=solid(leaf.name,leaf.position.x,z,.072,1.66,1.02);barrier.moving=true;
+  gates.push({z,leaf,barrier});
+  // Anti-slip amber margins leading from the painted stop line to the opening.
+  for(const side of [-1,1])box('iron',2.09,.004,z+side*.573,1.82,.008,.055,0xe3b44b);
+  box('iron',1.18,.004,z,.065,.008,1.19,0xe3b44b);
+ }
+ function setBrow(localZ=null){
+  for(const g of gates){
+   const open=Number.isFinite(localZ)&&Math.abs(localZ-g.z)<.03;
+   g.barrier.z=g.leaf.position.z=g.z-(open?1.65:0);
+  }
  }
  for(const y of [.48,.93])box('timber',0,y,-24.76,5.75,.12,.085,0x8e7a5d);
  solid('Pier end rail',0,-24.76,5.86,.19,1.04);
- for(const x of [-3.02,3.02])for(const z of [-22.8,-17.35]){
+ for(const x of [-3.02,3.02])for(const z of (x>0?[-23.44,-16.24]:[-22.8,-17.35])){
   part('iron',C(.13,.16,.28,10),x,.106,z,0x414c48);
   part('iron',C(.22,.15,.085,10),x,.246,z,0x414c48);
   part('iron',Q(.31,.097,12),x,-.135,z,0x3e4543,0,Math.PI/2); // hung alongside, below the walking surface
@@ -176,9 +206,10 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
  sign({name:'Passenger Landing',x,y:2.33,z:z+2.11,w:3.58,h:.58,headline:'フェリーのりば',sub:'PASSENGER LANDING',normalZ:1});
  sign({name:'Pier-facing shelter sign',x,y:1.75,z:z-2.20,w:2.86,h:.53,headline:'待合所',sub:'WAITING SHELTER'});
  lamp(x-2.8,2.6,z+2.21);lamp(x+2.8,2.6,z+2.21);
- sign({name:'Board · Harbour wayfinding',x:-3.67,y:1.55,z:-7.1,w:.88,h:.83,headline:'みなと案内',sub:'HARBOUR GUIDE'});
- for(const q of [-3.97,-3.37])post('timber',q,-7.10,0,1.77,.105,0x70553e);
- solid('Harbour guide posts',-3.67,-7.10,.75,.22,1.93);
+ sign({name:'Board · Harbour wayfinding',x:-3.52,y:1.55,z:-7.1,w:1.88,h:.77,headline:'↑ 駅　待合所 →',sub:'↑ STATION    SHELTER →'});
+ sign({name:'Board · Minato boarding',x:-3.52,y:1.55,z:-7.1,w:1.88,h:.77,headline:'↗ 港行き',sub:'↗ MINATO  •  BOARD AT PIER',normalZ:1,reverseFace:true});
+ for(const q of [-4.18,-2.86])post('timber',q,-7.10,0,1.13,.105,0x70553e);
+ solid('Harbour guide posts',-3.52,-7.10,2.02,.22,1.93);
  action(-3.67,1.05,-8.04,'Read the harbour guide',TOUR.board);
  action(0,1.05,-10.31,'Check mainland ferry departures',TOUR.crossing);
  // A roofed workhouse beside the water. Three working bays: rinse, weigh and stack.
@@ -291,10 +322,10 @@ export function buildMainlandPort({parent,colliders=[],register=()=>{},doc=globa
   for(const o of signs)o.material.emissiveIntensity=light*.12;
  };
  const dispose=()=>{
-  group.removeFromParent();for(const n of group.children)if(n.isMesh)n.geometry.dispose();
+  group.removeFromParent();group.traverse(n=>{if(n.isMesh)n.geometry.dispose();});
   for(const m of materials)m.dispose();for(const t of textures)t.dispose();
   for(const s of ownedSolids){const i=colliders.indexOf(s);if(i>=0)colliders.splice(i,1);}
  };
- return {group,update,dispose,anchors,solids:ownedSolids,
+ return {group,update,setBrow,dispose,anchors,solids:ownedSolids,
   surfaceAt:(x,z)=>Math.abs(x-p.x)<=p.width/2&&Math.abs(z-p.z)<=p.length/2?p.top:null};
 }

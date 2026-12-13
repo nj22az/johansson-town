@@ -1,5 +1,6 @@
+import {buildShiosakiLaunch,LAUNCH_ORIGIN_Y,setLaunchSpeed,fitBlenderLaunch} from '../world/shiosaki-launch.js';
 import * as THREE from '../../vendor/three.module.js';
-import {MAINLAND,mainlandWorld,mainlandSailing,shiosakiLaunchPose,shiosakiLaunchOnClock,launchGangwayPlan} from '../world/mainland-plan.js';
+import {MAINLAND,mainlandWorld,mainlandSailing,shiosakiLaunchPose,shiosakiLaunchOnClock,launchGangwayPlan,launchRail,launchAisle} from '../world/mainland-plan.js';
 import {stamp,flightTimes} from './services.js';
 import {SHIOSAKI_AIRPORT as A} from '../world/shiosaki-airport-plan.js';
 
@@ -32,48 +33,31 @@ export function createMainlandCrossing({world,register,activities,getMinutes,pas
   world.colliders.push({id:'shiosaki-ferry-post',x:minatoSign[0],z:minatoSign[1],w:.09,d:.09,height:2.45,minY:PIER_Y});
  }
  function buildBoat(){
-  const g=new THREE.Group();g.name='Shiosaki Minato passenger launch';g.userData.dynamicProp=true;world.group.add(g);
-  const hull=new THREE.MeshStandardMaterial({color:'#43666a',roughness:.7}),cream=new THREE.MeshStandardMaterial({color:'#e4ddc6',roughness:.8}),
-   cabin=new THREE.MeshStandardMaterial({color:'#889f9b',roughness:.65}),window=new THREE.MeshStandardMaterial({color:'#243f4b',roughness:.55}),
-   trim=new THREE.MeshStandardMaterial({color:'#533e31',roughness:.9});
-  const box=(w,h,d,x,y,z,mat)=>{
-   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);g.add(m);return m;
-  };
-  const path=new THREE.Shape();path.moveTo(0,4.6);path.bezierCurveTo(1.34,3.8,1.76,1.45,1.62,-3.65);
-  path.lineTo(-1.62,-3.65);path.bezierCurveTo(-1.76,1.45,-1.34,3.8,0,4.6);
-  const body=new THREE.Mesh(new THREE.ExtrudeGeometry(path,{depth:.88,bevelEnabled:true,bevelSize:.12,bevelThickness:.14,bevelSegments:1,curveSegments:9}),hull);
-  // Shape uses y for fore/aft; rotation lays it flat with the bow on +z.
-  body.rotation.x=Math.PI/2;body.position.y=.79;g.add(body);
-  const deck=new THREE.Mesh(new THREE.ShapeGeometry(path,9),cream);deck.rotation.x=Math.PI/2;deck.material.side=THREE.DoubleSide;deck.position.y=.804;g.add(deck);
-  box(2.46,1.3,2.6,0,1.45,1,cabin);box(2.68,.14,2.82,0,2.15,1,cream);
-  box(1.97,.45,.04,0,1.79,2.32,window);
-  for(const x of [-1.245,1.245]){
-   for(const z of [.2,1.38])box(.04,.40,.73,x,1.76,z,window);
-   for(const z of [-2.99,-1.34])box(.06,.05,.79,x*1.17,1.55,z,cream);
-   for(const z of [-3.38,-2.6,-1.74,-.94])box(.04,.75,.04,x*1.17,1.18,z,cream);
-  }
-  for(const z of [-2.84,-1.58])box(2.22,.10,.46,0,1.10,z,trim);
-  box(.04,1.25,.04,0,2.72,.35,cream);
-  box(.95,.04,.04,0,3.05,.35,cream);
+  const g=buildShiosakiLaunch();world.group.add(g);
+  if(globalThis.document?.baseURI)void fitBlenderLaunch(g);
+  const cream=new THREE.MeshStandardMaterial({color:'#e4ddc6',roughness:.8}),
+    cabin=new THREE.MeshStandardMaterial({color:'#889f9b',roughness:.65});
   brow=new THREE.Group();brow.name='Aluminium passenger brow';brow.userData.dynamicProp=true;world.group.add(brow);
-  for(const [w,h,d,x,y,z,paint] of [[1,.09,1,0,0,0,cabin],[.046,.05,1,-.46,.70,0,cream],[.046,.05,1,.46,.70,0,cream],
+  for(const [w,h,d,x,y,z,paint] of [[1,.09,1,0,-.045,0,cabin],[.046,.05,1,-.46,.70,0,cream],[.046,.05,1,.46,.70,0,cream],
    [.044,.70,.035,-.46,.35,-.4,cream],[.044,.70,.035,.46,.35,-.4,cream],[.044,.70,.035,-.46,.35,.4,cream],[.044,.70,.035,.46,.35,.4,cream]]){
    const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),paint);b.position.set(x,y,z);brow.add(b);
   }brow.visible=false;
   g.visible=false;return g;
  }
  function positionBrow(p,port){
-  const m=port==='mainland',z=p.z-2.14*Math.cos(p.yaw),shipSide={x:p.x-1.35*Math.abs(Math.cos(p.yaw)),y:DECK_Y,z};
-  const ashore={x:m?MAINLAND.origin[0]+.65:2.55,y:m?0:PIER_Y,z};
-  const [, , pier]=launchGangwayPlan(port,ashore,p,shipSide);
+  const shipSide=launchRail(p);
+  const [, , pier]=launchGangwayPlan(port,null,p,shipSide);
   const a=new THREE.Vector3(pier.x,pier.y,pier.z),b=new THREE.Vector3(shipSide.x,shipSide.y,shipSide.z);
   const arm=new THREE.Vector3().subVectors(b,a);if(arm.length()<.1)return;
-  brow.position.copy(a).lerp(b,.5);brow.scale.z=arm.length();brow.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),arm.normalize());
+  brow.position.copy(a).lerp(b,.5);brow.scale.z=arm.length();// Yaw then pitch; keep both handrails level across the slope.
+  brow.rotation.set(-Math.atan2(arm.y,Math.hypot(arm.x,arm.z)),Math.atan2(arm.x,arm.z),0,'YXZ');
+  if(port==='mainland')model?.port.setBrow(pier.z-MAINLAND.origin[2]);
   brow.visible=true;
  }
- function positionVessel(from,progress,alongside=false){
+ function positionVessel(from,progress,alongside=false,speed=.65){
   boat??=buildBoat();
-  const p=shiosakiLaunchPose(progress,from);boat.position.set(p.x,-.455,p.z);boat.rotation.y=p.yaw;boat.visible=true;brow.visible=false;
+  const p=shiosakiLaunchPose(progress,from);boat.position.set(p.x,LAUNCH_ORIGIN_Y,p.z);boat.rotation.y=p.yaw;boat.visible=true;brow.visible=false;
+  setLaunchSpeed(boat,alongside?0:speed,progress);
   if(alongside)positionBrow(p,progress>=.99?(from==='town'?'mainland':'town'):from);
   return {x:p.x,z:p.z,yaw:p.yaw};
  }
@@ -121,6 +105,7 @@ export function createMainlandCrossing({world,register,activities,getMinutes,pas
   }else start();
  }
  function tick(dt){
+  model?.port.setBrow(null);
   model?.airport?.setDepartures(flightTimes(state));
   model?.update(dt,getMinutes(),{suppressAirport:flightInProgress()});
   if(!crossing){
@@ -134,10 +119,27 @@ export function createMainlandCrossing({world,register,activities,getMinutes,pas
    return;
   }
   const r=crossing;r.elapsed+=Math.max(0,dt);
-  const u=Math.min(1,r.elapsed/RIDE_SECONDS),p=positionVessel(r.from,smooth(u));r.pose={...p,y:DECK_Y};
-  player.position.set(p.x-1.7*Math.sin(p.yaw)-.65*Math.cos(p.yaw),DECK_Y,p.z-1.7*Math.cos(p.yaw)+.65*Math.sin(p.yaw));
+  // Keep the twelve-second crossing, including a short walk over the actual
+  // brow at each end. Never project a gangway while the launch is moving.
+  const u=Math.min(1,r.elapsed/RIDE_SECONDS),walk=.18;
+  const voyage=Math.max(0,Math.min(1,(u-walk)/(1-2*walk))),docked=voyage===0||voyage===1;
+  const p=positionVessel(r.from,smooth(voyage),docked,4*voyage*(1-voyage));r.pose={...p,y:DECK_Y};
+  const aisle=launchAisle(p,-.65);
+  if(docked){
+   const port=voyage===0?r.from:r.next.destination;
+   const [,approach,foot,rail]=launchGangwayPlan(port,null,p,launchRail(p));
+   const span=[approach,foot,rail,aisle],distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);
+   let left=smooth(Math.min(1,Math.min(u,1-u)/walk))*(distance(approach,foot)+distance(foot,rail)+distance(rail,aisle));
+   for(let i=1;i<span.length;i++){
+    const a=span[i-1],b=span[i],length=distance(a,b);
+    if(left<=length||i===span.length-1){player.position.copy(a).lerp(b,Math.min(1,left/length));break;}
+    left-=length;
+   }
+  }else player.position.copy(aisle);
   camera.position.set(p.x+5*Math.cos(p.yaw)-7*Math.sin(p.yaw),4.3,p.z-5*Math.sin(p.yaw)-7*Math.cos(p.yaw));
-  camera.lookAt(p.x+5*Math.sin(p.yaw),1.2,p.z+5*Math.cos(p.yaw));
+  const focus=1-smooth(Math.min(1,Math.min(u,1-u)/(walk+.08)));
+  camera.lookAt(THREE.MathUtils.lerp(p.x+5*Math.sin(p.yaw),player.position.x,focus),1.2,
+   THREE.MathUtils.lerp(p.z+5*Math.cos(p.yaw),player.position.z,focus));
   if(u===1){
    crossing=null;
    const difference=r.next.arrives-getMinutes();if(difference>0)passTime(difference);

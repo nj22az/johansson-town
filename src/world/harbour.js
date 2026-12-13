@@ -66,13 +66,13 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
     }
     return materials.get(key);
   }
-  function shape(type,args,p,c,rotation=[0,0,0],map=null){
+  function shape(type,args,p,c,rotation=[0,0,0],map=null,target=batches){
     const scalable=type==='box'||type==='cylinder'&&args[0]===args[1];
     const key=scalable?(type==='box'?'box:unit':'cylinder:unit/'+args[3]):type+args.join(',');
     if(!geometries.has(key))geometries.set(key,type==='box'?new THREE.BoxGeometry(1,1,1):type==='cylinder'?new THREE.CylinderGeometry(...(scalable?[1,1,1,args[3]]:args)):new THREE.SphereGeometry(...args));
     const mat=material(c,map),bk=key+mat.uuid;
-    if(!batches.has(bk))batches.set(bk,{geo:geometries.get(key),mat,mutable:map==='road',matrices:[]});
-    const obj=new THREE.Object3D();obj.position.set(...p);obj.rotation.set(...rotation);if(scalable)obj.scale.set(...(type==='box'?args:[args[0],args[2],args[0]]));obj.updateMatrix();batches.get(bk).matrices.push(obj.matrix.clone());
+    if(!target.has(bk))target.set(bk,{geo:geometries.get(key),mat,mutable:map==='road',matrices:[]});
+    const obj=new THREE.Object3D();obj.position.set(...p);obj.rotation.set(...rotation);if(scalable)obj.scale.set(...(type==='box'?args:[args[0],args[2],args[0]]));obj.updateMatrix();target.get(bk).matrices.push(obj.matrix.clone());
   }
   const box=(s,p,c=0xffffff,r=[0,0,0],map=null)=>shape('box',s,p,c,r,map);
   const cyl=(r,h,p,c=0x444b4b)=>shape('cylinder',[r,r,h,10],p,c);
@@ -337,7 +337,20 @@ export function createTown({scene,sites,mobile,shadows=!mobile,maxAnisotropy=4,r
 
   // The breakwater and its beacons, 23 m further out since 2026-10 (it stood at z -83), so the basin
   // inside is 54 m deep: room for the bigger Minato Maru to swing (docs/FERRY-AUDIT.md §6, batch 3).
-  box([68,2.1,4],[0,.18,BREAKWATER.z],0x727f7e);for(const x of [-27,27]){cyl(1,7,[x,3.5,BREAKWATER.z],0xc2c1b2);box([2.3,.7,2.3],[x,7,BREAKWATER.z],x<0?0xa0493f:0xd1cdbb);}
+  // Keep the five navigation landmarks together through the whole approach.
+  // Street batches are trimmed around the player, not the camera: mixing the
+  // towers into those batches would lose one beacon before its supporting wall.
+  const marks=new Map(),{minX,maxX,z:wallZ,thickness}=BREAKWATER;
+  const mark=(type,size,p,c)=>shape(type,size,p,c,undefined,null,marks);
+  mark('box',[maxX-minX,2.1,thickness],[(minX+maxX)/2,.18,wallZ],0x727f7e);
+  for(const x of [-27,27]){
+    mark('cylinder',[1,1,7,10],[x,3.5,wallZ],0xc2c1b2);
+    mark('box',[2.3,.7,2.3],[x,7,wallZ],x<0?0xa0493f:0xd1cdbb);
+  }
+  for(const mesh of createHarbourInstances(marks.values(),{shadows,cellSize:harbourCellSize,consolidate:harbourBatching})){
+    mesh.name='harbour-instances:breakwater:'+mesh.name.split(':').pop();
+    mesh.userData.horizon=true;group.add(mesh);
+  }
 
   // The harbour used to stand four placeholder residents here. The town replaces its
   // people with the street cast, so they are no longer built at all: removed from the

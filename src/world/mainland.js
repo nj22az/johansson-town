@@ -13,8 +13,13 @@ import {batchStaticProps} from '../render/static-props.js';
 export function buildMainland({parent,colliders,register,sites,enter,stationState,shadows=false}){
  const group=new THREE.Group(),onRead=(a,b,c)=>register(a,b,c);
  group.name='Shiosaki mainland district';group.position.set(...MAINLAND.origin);parent.add(group);
- const worldSolids={push(...rs){for(const c of rs)colliders.push({...c,
-  x:c.x+MAINLAND.origin[0],z:c.z+MAINLAND.origin[2]});}};
+ // The sliding berth leaves move along z. Do not freeze them when copying
+ // district-local colliders into the world grid.
+ const worldSolids={push(...rs){for(const c of rs){
+  const copy={...c,x:c.x+MAINLAND.origin[0],z:c.z+MAINLAND.origin[2]};
+  if(c.moving)Object.defineProperty(copy,'z',{enumerable:true,get:()=>c.z+MAINLAND.origin[2]});
+  colliders.push(copy);
+ }}};
  // Builders emit local colliders. Mutable station gate stays linked to the
  // walking grid by using the world-origin native constructor for that builder.
  const shifted=[];

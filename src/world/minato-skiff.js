@@ -5,7 +5,8 @@ import {BREAKWATER,OUTER_PIER} from './layout.js';
 import {CARGO_BERTH,QUAY_FISHING_BOAT} from './minato-berth.js';
 
 export const MINATO_SKIFF=Object.freeze({
- board:Object.freeze([2.6,.098,-81.55]),mooring:Object.freeze([5.48,SEA_LEVEL,-81.55]),yaw:0,
+ // Outboard end of the pier, beyond the launch's inbound passenger brow.
+ board:Object.freeze([2.6,.098,-85.75]),mooring:Object.freeze([5.15,SEA_LEVEL,-84.9]),yaw:0,
  length:4.19,beam:1.55,forward:4.8,astern:1.35,sole:.268,
  // Circle sweeps at each of these longitudinal stations approximate the projected hull.
  sweep:Object.freeze([[-1.59,.48],[-.83,.75],[.08,.82],[.90,.69],[1.56,.60]].map(Object.freeze)),
@@ -191,12 +192,13 @@ export function createMinatoSkiff({parent,register=()=>{},ocean=null,blocked=()=
  const tie=new THREE.Group();tie.name='Skiff’s east pier cleat and mooring line';tie.userData.dynamicProp=true;parent?.add(tie);
  const iron=new THREE.MeshStandardMaterial({color:0x454943,roughness:.79}),ropeMat=new THREE.MeshStandardMaterial({color:0x9b8a65,roughness:.94});
  function cleatPart(geo,x,y,z){const o=new THREE.Mesh(geo,iron);o.position.set(x,y,z);o.castShadow=true;tie.add(o);return o;}
- cleatPart(new THREE.BoxGeometry(.115,.023,.24),3.913,.108,-80.9);
- for(const z of [-81,-80.8])cleatPart(new THREE.CylinderGeometry(.032,.039,.096,9),3.913,.149,z);
- cleatPart(new THREE.CylinderGeometry(.025,.025,.27,9),3.913,.20,-80.9).rotation.x=Math.PI/2;
+ const [mx,,mz]=S.mooring,cleatZ=mz+.65;
+ cleatPart(new THREE.BoxGeometry(.115,.023,.24),3.913,.108,cleatZ);
+ for(const z of [cleatZ-.1,cleatZ+.1])cleatPart(new THREE.CylinderGeometry(.032,.039,.096,9),3.913,.149,z);
+ cleatPart(new THREE.CylinderGeometry(.025,.025,.27,9),3.913,.20,cleatZ).rotation.x=Math.PI/2;
  const linePath=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(3.91,.197,-80.9),new THREE.Vector3(4.14,.11,-80.72),new THREE.Vector3(4.44,-.06,-80.46),
-  new THREE.Vector3(4.82,-.052,-80.24)]);
+  new THREE.Vector3(3.91,.197,cleatZ),new THREE.Vector3(4.14,.14,mz+.83),new THREE.Vector3(mx-.76,-.06,mz+1.09),
+  new THREE.Vector3(mx-.66,-.052,mz+1.31)]);
  const towline=new THREE.Mesh(new THREE.TubeGeometry(linePath,13,.017,5,false),ropeMat);towline.name='Short secured mooring';tie.add(towline);
  const dock=new THREE.Object3D();dock.name='Minato pier · Board the skiff';dock.position.set(S.board[0],S.board[1]+1,S.board[2]);
  dock.userData.sameLevel=true;dock.userData.reach=1.84;parent?.add(dock);
