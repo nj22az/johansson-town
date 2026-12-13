@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {Element} from './fixtures.mjs';
 import {residentCards} from '../src/people/home-directory.js';
 import {renderTownDirectory} from '../src/ui/town-directory.js';
+import {addThaoWardrobe} from '../src/ui/thao-wardrobe.js';
 
 function container(){
  class Node extends Element{constructor(tag){super();this.tagName=tag;this.attributes={};}prepend(...items){this.children.unshift(...items);}setAttribute(name,value){this.attributes[name]=value;}}
@@ -86,4 +87,52 @@ test('Play as appears for playable residents, marks who you are, and is never a 
  assert.equal(find(root,n=>n.dataset.playAs==='Thuan').textContent,'Playing now');
  assert.equal(find(root,n=>n.dataset.playAs==='Johansson').textContent,'Play as Johansson');
  api.destroy();
+});
+
+test('only Thao has a wardrobe, reachable from the People card',()=>{
+ const root=container(),api=renderTownDirectory(root,{cards:residentCards()});
+ tab(root,'people').onclick();
+ assert.deepEqual(all(root,n=>n.dataset.wardrobe).map(n=>n.dataset.wardrobe),['Thao']);
+ const card=find(root,n=>n.dataset.personId==='Thao');
+ assert.equal(find(card,n=>n.dataset.wardrobe).attributes['aria-expanded'],'false');
+ assert.equal(find(card,n=>n.className==='town-wardrobe').hidden,true);
+ api.destroy();
+});
+
+test('Thao’s controls reach all 84 dressed looks and retain the saved choice if loading fails',async()=>{
+ const root=container(),actions=container();
+ let saved='T1-B2-S1',offline=false;
+ addThaoWardrobe(root,actions,{read:()=>saved,wear:async code=>{if(offline)throw Error('offline');return saved=code;}});
+ const toggle=find(actions,n=>n.dataset.wardrobe),panel=find(root,n=>n.className==='town-wardrobe');
+ toggle.onclick();
+ assert.equal(panel.dataset.outfit,saved);
+ const options=key=>find(root,n=>n.dataset.piece===key);
+ const choose=async item=>{
+  const field=options(item[0]);field.value=item;
+  const change=field.onchange();
+  assert.ok(field.disabled);await change;assert.equal(field.disabled,false);
+ };
+ const positions=new Set();
+ const preview=find(root,n=>n.className==='town-wardrobe-preview');
+ for(const dress of ['D1','D2','D3','D0']){
+  await choose(dress);
+  assert.equal(find(root,n=>n.tagName==='label'&&n.textContent==='Top').hidden,dress!=='D0');
+  if(dress==='D0')assert.equal(saved,'T1-B2-S3');
+  const looks=dress==='D0'?options('T').children.flatMap(t=>options('B').children.map(b=>[t.value,b.value])):[[dress]];
+  for(const look of looks){
+   for(const item of look)await choose(item);
+   for(const shoes of ['S1','S2','S3']){
+    await choose(shoes);
+    assert.equal(saved,[...look,shoes].join('-'));
+    assert.equal(panel.dataset.outfit,saved);
+    positions.add(preview.style.backgroundPosition);
+   }
+  }
+ }
+ assert.equal(positions.size,84);assert.ok(positions.has('0% 0%')&&positions.has('100% 100%'));
+ toggle.onclick();assert.ok(panel.hidden);toggle.onclick();
+ assert.equal(panel.dataset.outfit,'T5-B5-S3');
+ offline=true;await choose('D2');
+ assert.equal(panel.dataset.outfit,'T5-B5-S3');assert.equal(options('D').value,'D0');
+ assert.match(find(panel,n=>n.attributes.role==='status').textContent,/try again/);
 });

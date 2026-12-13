@@ -1,3 +1,4 @@
+import {loadIslandCast} from './pixar.js';
 import * as THREE from '../../vendor/three.module.js';
 import {buildAvatar} from './build.js';
 import {recipeFor} from './cast.js';
@@ -17,7 +18,7 @@ export function mountResidentPortraits(){
  async function draw(){
   if(running)return;running=true;
   // The hats from World's catalogue (Johansson's trucker cap), so a resident's portrait shows theirs and not the stand-in.
-  await loadHatModels();
+  await Promise.all([loadHatModels(),loadIslandCast()]);
   try{while(pending.size&&active()){
    const img=pending.values().next().value;pending.delete(img);
    if(!img.isConnected)continue;

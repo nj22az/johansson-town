@@ -18,8 +18,9 @@
     "src/avatars/head-profile.js",
     "src/avatars/garment.js",
     "src/people/resident-personalities.js",
-    "src/render/cel.js"
+    "src/render/cel.js",
+    "src/avatars/island-cast.js"
   ],
-  "sha256": "6187c58ed247494613f664ff7895b56a119afb45d9a7ae2aa0826d8780380071",
+  "sha256": "3c15b36986ba326be17602f50aec69ee6822176f7f2271e539b7594a471961a2",
   "count": 23
 }

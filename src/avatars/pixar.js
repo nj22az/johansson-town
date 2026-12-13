@@ -419,3 +419,4 @@ export function dressPixar(body,{root,bones,order,shadows=true,recipe=null}){
  };
  return api;
 }
+export {loadIslandCast} from './island-cast.js';

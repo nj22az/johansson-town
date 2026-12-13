@@ -1,3 +1,4 @@
+import {islandModel,islandMeasure,wearIslandModel} from './island-cast.js';
 import {residentContour} from './resident-portraits.js';
 import {authoredSkirtGeometry,authoredSkirtMaterial} from './authored-skirt.js';
 import {skirtSpec,skirtRadiusAt,tailoredSkirtGeometry} from './skirt-shape.js';
@@ -2288,7 +2289,8 @@ function fitFlags(parts){const flags=new Float32Array(vertexCount(parts));let at
  * with `?eyes3d=0`; pixar: a Pixar body to wear (pixar.js, `?pixar`), its joints and measures in place of the cartoon's
  */
 export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),pixar=pixarBody(input)}={}){
- const recipe=normalizeRecipe(input),m=pixar?{...measure(recipe),...pixar.measure}:measure(recipe);
+ const recipe=normalizeRecipe(input),island=!pixar&&islandModel(recipe),base=measure(recipe);
+ const m=pixar?{...base,...pixar.measure}:island?islandMeasure(base):base;
  const swing=springRest(recipe,m),rest={...restPositions(m),...swing.rest,...pixar?.rest},bones={},list=BONES.map(name=>{const b=new THREE.Bone();b.name=name;bones[name]=b;return b;});
  for(const name of BONES){
   const b=bones[name],p=rest[name],parent=PARENT[name];
@@ -2483,7 +2485,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    * the forefinger hooked (the kit's hook), to lift a can's ring. Written into the hand's points of every body the avatar
    * wears, as a shoe is (in sixty-fourths, so a hand closing over a move is written a few times, not every frame).
    */
-  grip(side,amount,shape='close'){const t=Math.round(THREE.MathUtils.clamp(+amount||0,0,1)*64)/64;if(!handShapes||t===gripNow[side]&&shape===gripShape[side])return;gripNow[side]=t;gripShape[side]=shape;writeGrip(side,t);},
+  grip(side,amount,shape='close'){const t=Math.round(THREE.MathUtils.clamp(+amount||0,0,1)*64)/64;if(!handShapes||t===gripNow[side]&&shape===gripShape[side])return;gripNow[side]=t;gripShape[side]=shape;avatar.island?.grip(side,t,shape);writeGrip(side,t);},
   /** How far each hand is closed (grip), and which way ('close': round a can, then a fist; 'hook': the forefinger). */
   gripOf(side){return gripNow[side];},
   gripShapeOf(side){return gripShape[side];},
@@ -2526,6 +2528,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
   paintFace(state){
    const s=avatar.faceState,n={...s,...state};
    // A Pixar body has no painted face: its rigged eyes and jaw follow every call.
+   if(avatar.island?.group.visible){Object.assign(s,n);avatar.island.update(n);return false;}
    if(pixarSkin){Object.assign(s,n);pixarSkin.update(n);return false;}
    // Rigged eyes follow every call (a gaze, a blink: no repaint); the canvas leaves out the eyes they draw.
    const skipEyes=!!eyes?.update(n);
@@ -2576,6 +2579,10 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    if(outfit==='towel'&&!wearsBathTowel(recipe))outfit='swim';
    if(outfit==='afterbath'&&!wearsBathTowel(recipe))outfit='clothes';
    avatar.outfit=outfit;
+   if(avatar.island?.wear(outfit)){
+    hideCartoon();
+    return outfit;
+   }
    if(outfit==='towel'&&!towelBody){
     const parts=[];addBody(parts,recipe,m,'towel');addNose(parts,recipe,m);ears(parts);
     const hairStart=parts.length;addHair(parts,{...recipe,outfit:{...recipe.outfit,hat:'none'}},m);
@@ -2645,6 +2652,7 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
    return outfit;
   },
   dispose(){
+   avatar.island?.dispose();
    pixarSkin?.dispose();
    seeThrough?.userData.dispose();
    if(panelBody){panelBody.geometry.dispose();panelBody.material.map?.dispose();panelBody.material.dispose();panelBody.customDepthMaterial?.dispose();panelOutline.material.dispose();}
@@ -2664,10 +2672,22 @@ export function buildAvatar(input,{shadows=true,faceSize=256,eyes3d=eyes3dOn(),p
  }
  /** Under a Pixar body, every cartoon mesh stays hidden, whatever is worn (the Pixar body has its own clothes only). */
  function hideCartoon(){
+  if(avatar.island){
+   const active=avatar.island.wear(avatar.outfit);
+   avatar.island.group.visible=active;
+   for(const node of [face.head,faceObjects,eyes?.mesh])if(node)node.visible=!active;
+   if(active){
+    for(const node of [body,outline,panelBody,panelOutline,alternativeBody,alternativeOutline,swimBody,swimOutline,towelBody,towelOutline,afterbathBody,afterbathOutline,seeThrough])if(node)node.visible=false;
+    avatar.island.update(avatar.faceState);
+   }
+   else avatar.faceKey=null;
+  }
   if(!pixarSkin)return;
   for(const o of [body,outline,panelBody,panelOutline,alternativeBody,alternativeOutline,swimBody,swimOutline,towelBody,towelOutline,afterbathBody,afterbathOutline,face.head,faceObjects])if(o)o.visible=false;
  }
- avatar.pixar=pixarSkin;hideCartoon();
+ avatar.pixar=pixarSkin;
+ if(island)avatar.island=wearIslandModel(island,avatar,shadows);
+ hideCartoon();
  // One light for the whole figure: the face's floor on dim light on every material it is built with (figure-light.js).
  lightFigure(root);
  avatar.springs=createSprings(avatar);

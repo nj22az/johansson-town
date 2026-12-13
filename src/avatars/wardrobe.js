@@ -8,7 +8,7 @@ export const APPEARANCE_REVISION_KEY='johansson-town-resident-appearance-revisio
  * Tetsuo, Vy and Thao were redrawn in Blender, and the owner's phone went on showing the Johansson it had saved before
  * ("Johansson's face??").
  */
-export const APPEARANCE_REVISIONS=Object.freeze({Vy:3,Johansson:1,Thuan:1,Tetsuo:1,Thao:1,'Mr Fujita':1});
+export const APPEARANCE_REVISIONS=Object.freeze({Vy:3,Johansson:1,Thuan:1,Tetsuo:1,Thao:2,'Mr Fujita':1});
 const REVISIONS=APPEARANCE_REVISIONS;
 // Fujita's only change in revision 1 is his default complexion. Preserve
 // clothing and any custom skin tone in both player and resident saves.

@@ -1,3 +1,24 @@
+# Thao · Approved 13 December 2026
+
+The owner approved Thao's first model review. Only Thao is being replaced in this change, based on main at 687dd4a. Johansson and the rest of the cast still await their own reviews. Keep their game models unchanged until each is approved.
+
+## Character workflow
+
+1. Build the complete stylised, barefoot fitting body and test the skeleton, fingers and facial controls. Keep the unclothed source private.
+2. Fit separate tops, bottoms, shoes and full outfits to the same skeleton. Check that the underlying body is complete when masks are off. Keep outfits editable in Blender.
+3. Review the model from all sides, at portrait distance and in motion. Provide wardrobe changes, a base view, skeleton and an export for inspection. Keep track of the exact revision and outfit.
+4. Test the chosen clothed model locally with the town's movement, dialogue, item grips, seating and clothing changes. Obtain the owner's individual approval before release. Leave all other residents in place.
+
+## Thao in the game
+
+Town Book → People → Thao → Wardrobe. Her everyday look is T1-B2-S1, the camisole, denim shorts and trainers. The previous wardrobe revision is refreshed once. The new choice is saved locally under johansson-town-thao-outfit. The automatic swim, bath and after-bath clothes temporarily override that choice. The game keeps the same actor and skeleton throughout. Custom faces from Studio and the optional comparison mode retain their own renderers.
+
+The wardrobe pack contains the 84 dressed exports from review 01 and three barefoot activity adaptations. No full fitting body or source photos are shipped. tools/pack-thao-outfits.py rebuilds the binary from two private export directories. After a rebuild, update THAO_PACK_VERSION with the first ten SHA-256 digits, regenerate portraits and run npm run build:runtime. The standalone everyday GLB is the fallback without gzip stream support. Use ?islandCast=0 for a comparison.
+
+The local Chromium phone viewport showed Thao at the izakaya, with costume changes and the wardrobe preview. The wardrobe and runtime tests passed. Physical iOS verification remains outstanding. The preceding main commit had 26 failures in its general guard check, independent of this work.
+
+---
+
 # Minato street life and character studies
 
 Johansson Town · 12 December 2026

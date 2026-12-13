@@ -112,7 +112,7 @@ export const CAST_RECIPES=castSet({
  Thao:R({name:'Thao',body:{height:.5,build:.3,silhouette:'feminine',frame:'graceful',skin:'#f0cfae'},head:{size:.4,scale:.9,shape:.5,form:'serene'},
   hair:{style:'tiedback',colour:'#2a1f1a'},eyes:{style:'drawn',colour:'#33211a',size:.5,width:.6,spacing:.54,height:.44,tilt:.5},
   brows:{style:'tapered',colour:'#2a1f1a',size:.5,height:.4,tilt:.5},nose:{style:'button',size:.3,height:.46},mouth:{style:'smile',colour:'#c4686a',size:.46,height:.42},blush:.28,
-  accessories:{earrings:'studs',colour:'#e0b93a'},
+  accessories:{earrings:'none',colour:'#e0b93a'},
   outfit:{top:'tee',topColour:'#efcd5e',bottom:'shorts',bottomColour:'#efe6d0',footwear:'sneakers',shoes:'#f1ead9',accent:'#7fb0d8'}}),
  // Nhung, the eldest of the three sisters (Nhung, Thao, Thuan), is the island doctor since 22 October 2026 (the owner:
  // "Have this female doctor replace Nhung"): the look the clinic's doctor had at her desk (world/interiors/town-hall.js,

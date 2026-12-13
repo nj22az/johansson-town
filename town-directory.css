@@ -40,3 +40,14 @@
  
  .town-book-tools{display:grid;grid-template-columns:1fr}
 }
+
+/* Only load the preview sheet when the wardrobe is opened. */
+.town-wardrobe:not([hidden]){display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;gap:12px;padding-top:12px;border-top:1px solid #d5dfd8;scroll-margin-block:72px 16px}
+.town-wardrobe:not([hidden]) .town-wardrobe-preview{width:100%;aspect-ratio:188/341;border-radius:10px;background:#edf0e8 url("./assets/images/residents/thao-outfits.webp") no-repeat;background-size:1200% 700%}
+.town-wardrobe-fields{display:grid;gap:8px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.town-wardrobe-fields label{font:600 13px/1.35 system-ui,sans-serif;color:#52645b}
+#directory #directoryGrid .town-wardrobe-fields select{display:block;width:100%;margin-top:3px;padding:8px;min-height:44px;font:400 16px/1.2 system-ui,sans-serif}
+.town-wardrobe p{grid-column:1/-1;margin:0;font:500 13px/1.4 system-ui,sans-serif;color:#52645b}
+@media(max-width:370px){
+ .town-wardrobe:not([hidden]){grid-template-columns:32% minmax(0,1fr);gap:8px}
+}

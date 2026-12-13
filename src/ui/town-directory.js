@@ -1,3 +1,4 @@
+import {addThaoWardrobe} from './thao-wardrobe.js';
 /** The Town Book keeps a home's address separate from a person's current whereabouts. */
 const mounted=new WeakMap();
 const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
@@ -71,7 +72,9 @@ export function renderTownDirectory(container,{cards=[],places=[],progress={},on
    const now=!!playing?.(card.name),play=button(now?'Playing now':'Play as '+card.name,'town-action',()=>onPlayAs(card.name,card));
    play.disabled=now;play.dataset.playAs=card.name;play.setAttribute('aria-label',now?'You are playing as '+card.name:'Play as '+card.name);actions.append(play);
   }
-  article.append(actions);return article;
+  article.append(actions);
+  if(card.name==='Thao')addThaoWardrobe(article,actions);
+  return article;
  }
  function homeCard({home,card}){
   const title=home.residents.length?home.residents.join(' · '):'Vacant home';

@@ -10,7 +10,7 @@ const root=resolve(new URL('..',import.meta.url).pathname),require=createRequire
 let playwright;
 try{playwright=require('playwright');}catch(error){playwright=require('/opt/node22/lib/node_modules/playwright');}
 const only=new Set(process.argv.slice(2));
-const catalogue=JSON.parse(await readFile(resolve(root,'guide/residents.json'),'utf8')).filter(r=>!only.size||only.has(r.name));
+const catalogue=JSON.parse(await readFile(resolve(root,'guide/residents.json'),'utf8'));
 const server=createServer(async(req,res)=>{
  try{const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!path.startsWith(root+'/')){res.writeHead(403).end();return;}
   res.setHeader('Content-Type',({'.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.html':'text/html'})[extname(path)]||'application/octet-stream');res.end(await readFile(path));}
@@ -23,8 +23,19 @@ try{
  const page=await browser.newPage({viewport:{width:900,height:1200}});
  page.on('pageerror',e=>console.warn('page:',e.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/guide/residents.json');
+ await page.evaluate(async()=>{
+  const base=document.createElement('base');base.href='/';document.head.append(base);
+  const {loadIslandCast,ISLAND_CAST}=await import('/src/avatars/island-cast.js');
+  const ready=await loadIslandCast();
+  for(const name of Object.keys(ISLAND_CAST))if(!ready.includes(name))throw Error('Missing photo model for '+name);
+ });
  let count=0;
  for(const resident of catalogue){
+  // A changed resident can also appear in somebody else's article.
+  if(only.size&&!only.has(resident.name)){
+   resident.article.photos=resident.article.photos.filter(photo=>only.has(photo.with));
+   if(!resident.article.photos.length)continue;
+  }
   const shots=await page.evaluate(async resident=>{
    const THREE=await import('/vendor/three.module.js');
    const {buildAvatar}=await import('/src/avatars/build.js');

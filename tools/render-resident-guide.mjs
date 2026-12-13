@@ -54,6 +54,11 @@ try {
  const page=await browser.newPage({viewport:{width:480,height:480}});
  await page.goto('http://127.0.0.1:'+server.address().port+'/guide/residents.json');
  const portraits=await page.evaluate(async catalogue=>{
+  // Game assets resolve against the town root, not the catalogue's /guide/ directory.
+  const base=document.createElement('base');base.href='/';document.head.append(base);
+  const {loadIslandCast,ISLAND_CAST}=await import('/src/avatars/island-cast.js');
+  const ready=await loadIslandCast();
+  for(const {name} of catalogue)if(ISLAND_CAST[name]&&!ready.includes(name))throw Error('Missing portrait model for '+name);
   const THREE=await import('/vendor/three.module.js');
   const {buildAvatar}=await import('/src/avatars/build.js');
   const {recipeFor}=await import('/src/avatars/cast.js');
@@ -80,6 +85,7 @@ try {
  // outfit-constants.js: the outfits residents' own looks are built from (the harbour polo, Thuan's sailor set, the after-bath
  // clothes). The wardrobe sets in outfits.js change with every new set and are not hashed.
  const sourceFiles=['guide/residents.json','src/avatars/build.js','src/avatars/fitted-hats.js','src/avatars/springs.js','src/avatars/authored-skirt.js','src/avatars/authored-skirt-data.js','src/avatars/cast.js','src/avatars/looks.js','src/avatars/looks-data.js','src/avatars/recipe.js','src/avatars/outfit-constants.js','src/avatars/face.js','src/avatars/eyes3d.js','src/avatars/minato-faces.js','src/avatars/resident-portraits.js','src/avatars/head-profile.js','src/avatars/garment.js','src/people/resident-personalities.js','src/render/cel.js'];
+ sourceFiles.push('src/avatars/island-cast.js');
  const hash=createHash('sha256');for(const path of sourceFiles)hash.update(path+'\0').update(await readFile(resolve(root,path))).update('\0');
  await writeFile(resolve(root,'guide/portraits.json'),JSON.stringify({sourceFiles,sha256:hash.digest('hex'),count:catalogue.length},null,2)+'\n');
  console.log('Rendered',portraits.length,'resident portraits from the live avatar pipeline.');
