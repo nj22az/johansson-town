@@ -1,9 +1,9 @@
 // Minato back lane. Local +Z faces the street; measurements are metres.
 // Each repeated piece goes into one instance buffer per finish/geometry.
-export function buildArchitecture({THREE:T,scene,center,rand}) {
+export function buildArchitecture({THREE:T,scene,center,rand,plots=null,frontOffset=2.55,depthScale=1,background=true,shadows=true}) {
   let seed=791013;
   const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  const lights=[], group=new T.Group(), sets=new Map(), cube=new T.BoxGeometry(), pipe=new T.CylinderGeometry(.5,.5,1,8);
+  const lights=[], solids=[], group=new T.Group(), sets=new Map(), cube=new T.BoxGeometry(), pipe=new T.CylinderGeometry(.5,.5,1,8);
   group.name='Minato • residential row'; scene.add(group);
   function canvas(w,h) {
     const c=document.createElement('canvas'); c.width=w;c.height=h;
@@ -90,14 +90,16 @@ export function buildArchitecture({THREE:T,scene,center,rand}) {
       for(const s of [-1,1]) b(metal,dark,x+s*(w+.3)/2,y0+.93,z+.425,.048,.052,.8);
     }
   }
-  for(const side of [-1,1])for(let i=0;i<11;i++){
-    const z=6-8*i, xc=center(z), slope=(center(z+4)-center(z-4))/8;
-    base.position.set(xc+side*2.55,0,z);base.rotation.y=-side*pi/2+Math.atan(slope);base.updateMatrix();
+  for(const {side,i,z} of plots??[-1,1].flatMap(side=>Array.from({length:11},(_,i)=>({side,i,z:6-8*i})))){
+    const xc=center(z), slope=(center(z+4)-center(z-4))/8;
+    base.position.set(xc+side*frontOffset,0,z);base.rotation.y=-side*pi/2+Math.atan(slope);base.scale.z=depthScale;base.updateMatrix();
     const k=i*2+(side===1?1:0), concrete=[0xaaa99e,0x8d9085,0xb6b4a7][k%3],
       wall=[0xe7dbc5,0xaba798,0xd7d1bd,0x949d92,0xc2ada0,0xdad4c5,0xbcb29c][k%7],
       wood=[0x76533c,0x553f36,0x966e4c,0x423833][Math.floor(r()*4)],
       roof=[0x464954,0x524a46,0x374651,0x3d4046,0x744d40][k%5];
     const f=-1.44-r()*1.49, W=5.62+r()*.58,D=5.6+r()*.95,H=5.36+r()*.72, eave=H+.12;
+    const solid=(x,y,z,w,h,d)=>{const p=new T.Vector3(x,y,z).applyMatrix4(base.matrix);solids.push({x:p.x,y:p.y,z:p.z,w,h,d:d*depthScale,yaw:base.rotation.y});};
+    solid(0,H/2,f-D*.5,W,H,D);
     b(plaster,concrete,0,.19,f-D*.5,W+.13,.38,D+.13);
     b(plaster,wall,0,(H+.36)/2,f-D*.5,W,H-.36,D);
     if(k%3!==1) {
@@ -165,6 +167,7 @@ export function buildArchitecture({THREE:T,scene,center,rand}) {
       b(plaster,concrete,s*.901,.72,-.06,.258,1.44,.274);
       b(plaster,0xd2cac0,s*.901,1.46,-.06,.324,.085,.34);
     }
+    for(const s of [-1,1])solid(s*2,0.65,-.07,2.45,1.3,.22);
     b(metal,dark,.9,1.54,-.06,.19,.082,.18);
     b(bulb,white,.9,1.685,-.06,.143,.218,.14);
     b(metal,dark,.9,1.813,-.06,.224,.05,.207);
@@ -181,8 +184,8 @@ export function buildArchitecture({THREE:T,scene,center,rand}) {
     face.dispose();
     // The next street rises behind the front row.
     const h2=5.6+r()*3.6,z2=f-D-5;
-    b(plaster,wall,1,h2/2,z2,6.81,h2,6);
-    b(slate,roof,1,h2+.4,z2,7.47,.15,7.3,.13);
+    if(background){b(plaster,wall,1,h2/2,z2,6.81,h2,6);
+    b(slate,roof,1,h2+.4,z2,7.47,.15,7.3,.13);}
   }
   const labels=new T.BufferGeometry();
   labels.setAttribute('position',new T.Float32BufferAttribute(platePositions,3));
@@ -191,7 +194,7 @@ export function buildArchitecture({THREE:T,scene,center,rand}) {
   for(const {m,geo,instances} of sets.values()){
     const mesh=new T.InstancedMesh(geo,m,instances.length);
     instances.forEach(([transform,col],j)=>{mesh.setMatrixAt(j,transform);mesh.setColorAt(j,col);});
-    mesh.castShadow=mesh.receiveShadow=m!==glow&&m!==bulb; group.add(mesh);
+    mesh.castShadow=shadows&&m!==glow&&m!==bulb;mesh.receiveShadow=m!==glow&&m!==bulb; group.add(mesh);
   }
-  return {group,lights};
+  return {group,lights,solids,setSun(day){glow.color.setRGB(.60+1.25*(1-day),.58+.76*(1-day),.56+.31*(1-day));bulb.color.setRGB(.71+2.25*(1-day),.69+1.39*(1-day),.62+.60*(1-day));}};
 }

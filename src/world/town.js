@@ -1,3 +1,4 @@
+import {buildKitahamaRainAlley} from './kitahama-rain-alley.js';
 import {buildNeighbourhoodGround} from './neighbourhood-ground.js';
 import {benchSeat} from './seat-slots.js';
 import {buildGround,groundMaterial} from './ground-build.js';
@@ -351,6 +352,7 @@ export function createTown(options){
   world.staffBench=buildStaffBench({parent:world.group,factory,colliders:world.colliders,
    shadows:options.shadows,register:options.register,onAction:options.onAction});
   const originalSites=[...options.sites],districts=buildDistricts(world,options);
+  world.kitahamaRainAlley=buildKitahamaRainAlley(world,options);
   world.islandLandscape=buildIslandLandscape({world,register:options.register,onAction:options.onAction,mobile:options.mobile});addCoastalRoadPaint(world);world.powerNetwork=buildTownPower(world,{mainland:!!options.mainland,fast:options.desktop,register:options.register,onAction:options.onAction,shadows:options.shadows});world.quietLife=buildQuietLife(world);world.tama=buildTama(world,{register:options.register,onAction:options.onAction});
   const isOpen=(site,minutes)=>{if(!site)return false;if(['office','warehouse','bus-station','ferry-terminal'].includes(site.id))return true;const h=((minutes%1440)+1440)%1440;if(site.id==='izakaya')return izakayaOpen(h);if(site.industrialWorkshop)return h>=540&&h<1140;if(site.id==='market')return sakuraOpenAt(minutes);if(site.id==='kitahama-shop')return kitahamaShopOpen(minutes);if(site.id==='frontrow'&&isWeekend(minutes))return false;const close=site.id==='frontrow'?1110:site.id==='sento'||site.id==='ramen'?1260:1140;return h>=540&&h<close;};
   for(const profile of WORLD_CAST){
@@ -433,7 +435,7 @@ export function createTown(options){
   };
   world.update=(dt,time,day,minutes=1002)=>{
     world.updateLife(dt,time,day,minutes);
-    world.updateHours(minutes);world.updateDiningStreet?.(day);
+    world.updateHours(minutes);world.updateDiningStreet?.(day);world.kitahamaRainAlley.update(day,world.wet);
     swayCloth(cloth,time);
     world.airportIsland?.tropic.wildlife?.tick(dt,minutes,options.getPlayerPosition?.(),world.wet);
     world.quietLife?.update(time);world.tama?.tick(dt,time,minutes);world.eastLawn?.tick?.(time,minutes);world.beachLife?.tick(dt,options.getPlayerPosition?.(),time);world.beachCorner?.tick(dt,options.getPlayerPosition?.());world.portShed?.tick(dt,minutes,{advanceLife:false});world.homeLights?.update(minutes);world.onsen?.tick(time);world.school?.tick(time,minutes,options.getPlayerPosition?.());
