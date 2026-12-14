@@ -1,3 +1,7 @@
+# Minato seasonal life · 14 December 2026
+
+The original Harbour Park cicada and Sakura Shōten indigo carp streamer are integrated in the web runtime. The [seasonal asset notes](docs/MINATO-SEASONAL-LIFE.md) record placement and provenance. The existing soundscape and shop calendar are unchanged. The production runtime rebuilt successfully; the local focused browser fixture verified both models, dry/rain visibility and May refresh. Physical iPad/Safari testing was not performed.
+
 # Barefoot heights · 13 December 2026
 
 Use the distance from the bare sole to the top of the skull in the standing rest pose. Hair and shoes are excluded. Scale the skeleton, hands and garments together. Keep human leg and torso proportions.

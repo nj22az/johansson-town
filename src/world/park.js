@@ -18,6 +18,7 @@ import {createKit,paint,rng} from './okinawa/kit.js';
 import {buildCherryTree,cherrySeason} from './cherry-tree.js';
 import {TREE_REBUILD} from './tree-designs.js';
 import {identityOf} from '../people/roster.js';
+import {mountGajumaruCicada} from './minato-seasonal-assets.js';
 import {GROUND_LAYER} from './ground-layers.js';
 export const PARK_TREE=Object.freeze([(HARBOUR_CHERRY[0]-PARK.x)/PARK.scale,(HARBOUR_CHERRY[1]-PARK.z)/PARK.scale]);
 // The globe lamps: the gate walk, the quay walk, the shore walk's corner and the gajumaru's bench.
@@ -128,6 +129,7 @@ export function buildPark(world,options={}){
  // The pond's edge is the pond's (its stones, reeds and lily pads, at the water): a kit of its own, never read as ground.
  const pondKit=createKit({shadows});pondEdge(pondKit,HARBOUR_POND);pondKit.finish(group,'Harbour Park pond edge');
  const {materials}=kit.finish(group,'Harbour Park furnishings');
+ const tickCicada=mountGajumaruCicada(group,shade);
  const p=HARBOUR_POND,water=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0x587f76,roughness:.25,transparent:true,opacity:.88,depthWrite:false}));water.rotation.x=-Math.PI/2;water.scale.set(p.rx,p.rz,1);water.position.set(p.x,p.waterY,p.z);water.name='Harbour Park koi pond';group.add(water);
  const basin=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0x586455,roughness:1}));basin.rotation.x=-Math.PI/2;basin.scale.set(p.rx,p.rz,1);basin.position.set(p.x,p.bedY+.012,p.z);basin.name='Harbour pond bed';group.add(basin);
  const pondView=anchor(30.3,-31,'Look into the koi pond','inspect','Garden pond','Koi turn under the lily pads: red and white, gold and black, and one old orange one that comes up for anyone. Christina keeps them; the bathhouse is across the lawn.');pondView.name='harbour-pond-view';
@@ -146,6 +148,7 @@ export function buildPark(world,options={}){
   get feeding(){return feedAsked||feedStart>-1e9;},
   update(time=0){
    if(feedAsked){feedAsked=false;feedStart=time;}
+   tickCicada(world.minutes??now(),world.wet);
    koi.update(time,feedStart);if(petals.mesh.visible)petals.update(time);
   }};
  world.park.update();return world.park;
