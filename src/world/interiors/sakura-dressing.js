@@ -1,3 +1,4 @@
+import {hangSakuraWindsock} from '../minato-seasonal-assets.js';
 import {heldModel} from './sakura-pickup.js';
 import {illustrate} from './sakura-illustrations.js';
 import * as THREE from '../../../vendor/three.module.js';
@@ -379,7 +380,17 @@ export function createWindowDecorations(room){
  const group=new THREE.Group();group.name='Sakura window decorations';group.userData.sharedAsset=true;room.add(group);
  let current=null,pendants=[];
  function build(season){
-  for(const child of [...group.children]){child.traverse(o=>{o.geometry?.dispose?.();if(o.material?.map)o.material.map.dispose();o.material?.dispose?.();});group.remove(child);}
+  const geometries=new Set(),materials=new Set(),images=new Set();
+  for(const child of [...group.children]){
+   const visit=o=>{
+    if(o.name==='Sakura Indigo Koinobori')return; // loaded geometry and materials are shared across May refreshes
+    if(o.geometry)geometries.add(o.geometry);
+    if(o.material){materials.add(o.material);if(o.material.map)images.add(o.material.map);}
+    for(const c of o.children)visit(c);
+   };
+   visit(child);group.remove(child);
+  }
+  for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const image of images)image.dispose();
   pendants=[];
   const textures=new Map();
   for(const id of new Set(season.shapes))textures.set(id,paperCutout(id));
@@ -397,7 +408,9 @@ export function createWindowDecorations(room){
     const paper=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshStandardMaterial({map:textures.get(id),transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.8}));
     paper.name='Window '+id;
     paper.position.y=-drop-size/2;pivot.add(paper);
-    pendants.push({pivot,phase:k*1.3+n*.7});
+    const wave=season.id==='koinobori'&&n===4&&k===1&&id==='koi'
+      ?hangSakuraWindsock(pivot,drop,paper,()=>pivot.parent===group):null;
+    pendants.push({pivot,wave,phase:k*1.3+n*.7});
    }
    n++;
   }
@@ -405,5 +418,5 @@ export function createWindowDecorations(room){
  }
  const refresh=(date=new Date())=>{const season=seasonFor(date);if(season.id!==current)build(season);return season;};
  refresh();
- return {group,refresh,get season(){return current;},tick(time){for(const {pivot,phase} of pendants){pivot.rotation.z=Math.sin(time*.9+phase)*.06;pivot.rotation.y=Math.sin(time*.5+phase*1.7)*.35;}}};
+ return {group,refresh,get season(){return current;},tick(time){for(const {pivot,phase,wave} of pendants){pivot.rotation.z=Math.sin(time*.9+phase)*.06;pivot.rotation.y=Math.sin(time*.5+phase*1.7)*.35;wave?.(time,phase);}}};
 }
