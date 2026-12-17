@@ -8,7 +8,7 @@ import {fascia} from './signs.js';
 
 // Existing west Main Street shop. Imported R12b stays at its authored metre
 // scale; its entrance lines up with the old Main Street doorway.
-export const ROSIES_ASSET='models/laundry/rosies-laundry-r12b.glb';
+export const ROSIES_ASSET='models/laundry/rosies-laundry-r12b-johansson.glb';
 export const ROSIES_DETAIL='rosies-laundry-r12b';
 export const ROSIES_SITE=Object.freeze({x:-8.4,y:.08,z:19.95,doorX:-.65,depth:8.05});
 const S=ROSIES_SITE;

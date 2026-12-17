@@ -9,7 +9,8 @@ building’s open doorway. The service door and glazed wall are solid.
 - Source: `/Volumes/Development/Builds/Animation/Rosies-Late-Night-Laundry/Rosies-Laundry-12b-After-Hours.blend`.
 - Game-asset handoff: same build folder → `R12b-Game-Asset/`. The runtime GLB is
   105,704 triangles with 55 mesh/material groups and only embedded textures.
-- Packaged copy: `assets/models/laundry/rosies-laundry-r12b.glb`.
+- Packaged copy: `assets/models/laundry/rosies-laundry-r12b-johansson.glb`.
+- Johansson cabinet atlas is baked into the existing print material, without new geometry. Use **Do a wash at Rosie’s Laundry → Johansson Equipment manual** to see canon model numbers, dimensions and nominal ratings. The manual's posted showroom data does not alter playable prices, timers or saves. The iron is catalogued as a separate prop.
 - Integration: `src/world/okinawa/rosies-laundry.js` and the existing Okinawan
   quarter. The old building remains the fallback if the model fails to load.
   Visual and collision sets switch together when the player is clear of the old
