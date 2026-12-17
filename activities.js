@@ -64,6 +64,7 @@ import {MEDICINES,STAMINA_DRINK} from './src/world/interiors/sakura-dressing.js'
 import {STORE_ITEMS} from './src/commerce/catalogue.js';
 import {roundDeliveryBook} from './src/commerce/trade-round.js';
 import {LAUNDRY_MACHINES,LAUNDRY_POWDER,playerWashStage,freeMachine} from './src/commerce/coin-laundry.js';
+import {ROSIES_EQUIPMENT,rosiesEquipmentText} from './src/commerce/rosies-equipment.js';
 import {SHOPIFY_CONFIG} from './src/commerce/shopify-config.js';
 import {createShopify} from './src/commerce/shopify.js';
 import {townAudio} from './src/audio/town-audio.js?snappy=1';
@@ -1475,29 +1476,36 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
    * A wash at the coin laundry (commerce/coin-laundry.js): load a free washer, it runs on the town clock, then a dryer,
    * then fold. The save keeps it (state.coinLaundry), and the machine turns in the world while it runs.
    */
+  function rosiesEquipmentManual(){
+    show('Johansson Equipment · Rosie’s Laundry','Model numbers identify equipment. The digits on the front mark its station. Choose a model to see its specifications.',
+      [...ROSIES_EQUIPMENT.map(spec=>[spec.sku+' · '+spec.name,()=>show('Johansson '+spec.sku,rosiesEquipmentText(spec),
+        [['Back to equipment',rosiesEquipmentManual],['Back to the wash menu',coinLaundry]])]),
+       ['Back to the wash menu',coinLaundry],['Close',close]]);
+  }
   function coinLaundry(){
     const now=getMinutes(),wash=state.coinLaundry||null,run=playerWashStage(wash,now),spec=id=>LAUNDRY_MACHINES.find(m=>m.id===id);
     const label=id=>spec(id).kind==='washer'?'washer '+id.slice(1):'dryer '+id.slice(1),Label=id=>label(id)[0].toUpperCase()+label(id).slice(1);
     const keep=next=>{if(next)state.coinLaundry=next;else delete state.coinLaundry;save();onLaundry(state.coinLaundry||null);};
+    const manual=['Johansson Equipment manual',rosiesEquipmentManual];
     const wait=left=>['Wait on the bench with a manga',()=>{onTime(Math.max(1,Math.ceil(left)));coinLaundry();}];
     if(run.stage==='none'){
       const id=freeMachine('washer',now);
-      if(!id){show('Coin laundry','Every washer is going round or has somebody’s basket on it. Try again in a while.',[['Leave',close]]);return;}
+      if(!id){show('Coin laundry','Every washer is going round or has somebody’s basket on it. Try again in a while.',[manual,['Leave',close]]);return;}
       const m=spec(id),cost=m.cost+LAUNDRY_POWDER.cost;
       show('Coin laundry',`${Label(id)} is free (${m.load}): ¥${m.cost} for ${m.minutes} minutes, and ${LAUNDRY_POWDER.what} for ¥${LAUNDRY_POWDER.cost}.`,
-        [[`Load ${label(id)} · ¥${cost}`,()=>{if(!spend(cost,'Coin laundry · wash'))return;keep({machine:id,start:getMinutes()});tone(480,.15);receipt('Coin laundry',`The coins drop, the door clunks shut and ${label(id)} starts to fill. ${m.minutes} minutes on the town clock.`);}],['Leave',close]]);
+        [[`Load ${label(id)} · ¥${cost}`,()=>{if(!spend(cost,'Coin laundry · wash'))return;keep({machine:id,start:getMinutes()});tone(480,.15);receipt('Coin laundry',`The coins drop, the door clunks shut and ${label(id)} starts to fill. ${m.minutes} minutes on the town clock.`);}],manual,['Leave',close]]);
       return;
     }
-    if(run.stage==='washing'||run.stage==='drying'){const id=run.stage==='washing'?wash.machine:wash.dryer;show('Coin laundry',`Your washing is going round in ${label(id)}: ${Math.ceil(run.left)} minutes to go.`,[wait(run.left),['Leave it going',close]]);return;}
+    if(run.stage==='washing'||run.stage==='drying'){const id=run.stage==='washing'?wash.machine:wash.dryer;show('Coin laundry',`Your washing is going round in ${label(id)}: ${Math.ceil(run.left)} minutes to go.`,[wait(run.left),manual,['Leave it going',close]]);return;}
     if(run.stage==='washed'){
       const id=freeMachine('dryer',now,wash);
-      if(!id){show('Coin laundry','Your washing is done, wet in the drum. Both dryers are busy.',[['Leave',close]]);return;}
+      if(!id){show('Coin laundry','Your washing is done, wet in the drum. Both dryers are busy.',[manual,['Leave',close]]);return;}
       const m=spec(id);
       show('Coin laundry',`Your washing is done, wet in ${label(wash.machine)}. ${Label(id)} is free: ${m.per}.`,
-        [[`Move it to ${label(id)} · ¥${m.cost*3} for 30 minutes`,()=>{if(!spend(m.cost*3,'Coin laundry · dryer'))return;keep({...wash,dryer:id,dryStart:getMinutes()});tone(520,.15);receipt('Coin laundry',`Three coins, and ${label(id)} starts to turn: warm air and the smell of gas.`);}],['Leave',close]]);
+        [[`Move it to ${label(id)} · ¥${m.cost*3} for 30 minutes`,()=>{if(!spend(m.cost*3,'Coin laundry · dryer'))return;keep({...wash,dryer:id,dryStart:getMinutes()});tone(520,.15);receipt('Coin laundry',`Three coins, and ${label(id)} starts to turn: warm air and the smell of gas.`);}],manual,['Leave',close]]);
       return;
     }
-    show('Coin laundry',`Your washing is dry and warm in ${label(wash.dryer)}.`,[['Fold it at the window counter',()=>{onTime(5);keep(null);tone(700,.12);receipt('Coin laundry','You fold it on the counter by the window while it is still warm, shirts on top, and carry it out under your arm.');}],['Leave',close]]);
+    show('Coin laundry',`Your washing is dry and warm in ${label(wash.dryer)}.`,[['Fold it at the window counter',()=>{onTime(5);keep(null);tone(700,.12);receipt('Coin laundry','You fold it on the counter by the window while it is still warm, shirts on top, and carry it out under your arm.');}],manual,['Leave',close]]);
   }
   function action(kind,name,detail){
     body.classList.remove('signal');

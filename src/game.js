@@ -2016,7 +2016,8 @@ function setTime({updateHours=true}={}){
  if(updateHours)world.updateHours?.(minutes);
  // A way in opened or shut (Kissa Higa's doors on its clock, okinawa/quarters.js): the neighbours search their routes again.
  if(world.passagesChanged){world.passagesChanged=false;
-  const door=world.quarters?.higa?.shutterSolid,region=door?{at:[door.x,door.z],radius:12}:{};
+  const door=world.quarters?.higa?.shutterSolid,region=world.passagesChangedAt||(door?{at:[door.x,door.z],radius:12}:{});
+  world.passagesChangedAt=null;
   neighbours?.replan?.(region);castAI?.replan?.(region);
  }
  const c=duskClock(minutes,{rain:weather,inside:!!current});
@@ -2832,6 +2833,8 @@ if(new URLSearchParams(location.search).has('audit'))window.__JOHANSSON_AUDIT__=
  face(facing,tilt){if(Number.isFinite(facing))yaw=facing;if(Number.isFinite(tilt))pitch=tilt;},
  /** Where he stands and which way he faces (a room's own frame indoors). */
  get player(){return {position:player.position.toArray(),yaw,room:current?.id??null};},
+ get rosiesLaundry(){const r=world.quarters?.rosies;return r&&{loaded:r.loaded,active:r.active,name:r.host.name,position:r.host.position.toArray()};},
+
  /** Stand him at a point with its height (on a deck aboard the ferry, where the town's ground is the sea). */
  stand(x,y,z,facing){spawnScene?.cancel('placement');ensureKitanoAt(x,z);if(seated){seated=false;parkSeat=null;johansson?.seat?.(null);}player.position.set(x,y,z);if(Number.isFinite(facing))yaw=facing;},
  /** For the audit of his drinking (the owner, 27 October 2026: "test that he can drink beer in the izakaya"): a drink

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "brand": "Johansson",
+  "family": "Johansson Equipment",
+  "site": "Rosie’s Laundry, West Main Street",
+  "fictional": true,
+  "units": "mm unless noted",
+  "equipment": [
+    {
+      "sku": "JH-120",
+      "name": "Steam iron",
+      "stations": [],
+      "placement": "Pressing station",
+      "facts": [
+        "1,200 W · 100 V · 50/60 Hz (fictional rating)",
+        "Brushed stainless soleplate and steam ports",
+        "Water-level window and fill cap"
+      ],
+      "notes": "Measured standalone prop envelope; rounded to 161 mm high on the sheet.",
+      "size_mm_wdh": [
+        118,
+        227,
+        160.5
+      ],
+      "assets": {
+        "runtime": "JH-120/Johansson-JH-120-Steam-Iron.glb",
+        "editable": "JH-120/Johansson-JH-120-Steam-Iron.blend",
+        "manifest": "JH-120/JH-120-asset.json"
+      }
+    },
+    {
+      "sku": "JH-T075",
+      "name": "Folding and pressing table",
+      "stations": [],
+      "size_mm_wdh": [
+        1050,
+        1125,
+        750
+      ],
+      "facts": [
+        "Laminate top · powder-coated steel · rubber feet",
+        "Removable heat-resistant mat"
+      ],
+      "notes": "R12b nominal fixture envelope; no load rating."
+    },
+    {
+      "sku": "JH-W120",
+      "name": "Commercial front-load washer",
+      "stations": [
+        "01",
+        "02",
+        "03"
+      ],
+      "size_mm_wdh": [
+        814,
+        900,
+        980
+      ],
+      "facts": [
+        "12 kg posted dry load",
+        "100-yen coins · ¥400 posted wash price",
+        "Remaining-time display"
+      ],
+      "notes": "R12b nominal fixture envelope; supply is not modeled."
+    },
+    {
+      "sku": "JH-D140",
+      "name": "Commercial stack dryer",
+      "stations": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "stationPairs_lower_upper": [
+        [
+          "04",
+          "05"
+        ],
+        [
+          "06",
+          "07"
+        ],
+        [
+          "08",
+          "09"
+        ]
+      ],
+      "size_mm_wdh": [
+        866,
+        900,
+        2050
+      ],
+      "facts": [
+        "14 kg per drum · 2 drums per stack",
+        "100-yen coins · ¥100 posted dryer price step",
+        "Remaining-time display per drum"
+      ],
+      "notes": "Envelope per stack; no cycle length or energy rating stated."
+    }
+  ],
+  "runtime": {
+    "stationNumberSeparateFromModel": true,
+    "brandArt": "Johansson-Machine-Plate-Atlas.png",
+    "mount": "Bake into cabinet UV or existing print material; no overlapping dedicated plane in Unreal."
+  }
+}
