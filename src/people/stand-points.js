@@ -1,5 +1,6 @@
 import {CAST,castMember} from './cast.js';
 import {STAND_SEQUENCES} from './stand-sequences.js';
+import {rosiesLayoutActive,rosiesPoint} from '../world/okinawa/rosies-laundry.js';
 import {fullLife,standsFor} from './full-life.js';
 
 /**
@@ -87,7 +88,8 @@ export function standNow(name,minutes,frame=null,sequenceId=null){
 function standFresh(name,minutes,frame,sequenceId){
  const phase=dayPhase(name,minutes);if(!phase)return null;
  const id=sequenceId||phase.stand;if(!id)return null;
- const sequence=STAND_SEQUENCES[id];if(!sequence||(frame&&sequence.frame!==frame))return null;
+ const old=STAND_SEQUENCES[id];if(!old||(frame&&old.frame!==frame))return null;
+ const sequence=id==='laundry-round'&&rosiesLayoutActive()?{...old,points:old.points.map((p,i)=>{const [x,z]=rosiesPoint(...[[0,-2.0],[.45,-2.62],[.57,-4.73],[-.99,-7.53]][i]);return {...p,x,z,facing:i===1||i===2?[0,-1]:[-1,0]};})}:old;
  const at=standAt(sequence,phase.start,minutes,phase.name);
  return {...at,sequence,phase,yaw:yawFacing(at.point.facing)};
 }

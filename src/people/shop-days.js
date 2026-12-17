@@ -1,6 +1,7 @@
 import {yuntakuSeatAt} from '../commerce/higa-liquor.js';
 import {roundAt} from '../commerce/trade-round.js';
 import {laundryVisitAt} from '../commerce/coin-laundry.js';
+import {rosiesLayoutActive,ROSIES_SEATS,ROSIES_STANDS} from '../world/okinawa/rosies-laundry.js';
 import {KISSA,KISSA_KEEPER,KISSA_MENU,kissaDay,kissaOnDuty,kissaVisitAt} from '../commerce/kissa-higa.js';
 
 /**
@@ -70,10 +71,10 @@ export function shopDayPlan(name,minutes,{pointFor=()=>null,kissaClosingHeld=fal
  // Washing day at the coin laundry.
  const visit=laundryVisitAt(name,minutes);
  if(visit){
-  if(visit.stage==='waiting'){const s=LAUNDRY_SEATS[SEAT_OF[name]??0];
+  if(visit.stage==='waiting'){const s=(rosiesLayoutActive()?ROSIES_SEATS:LAUNDRY_SEATS)[SEAT_OF[name]??0];
    return {place:'coin-laundry',target:[...s.stand],activity:'waiting for the washing on the coin laundry bench, a manga open',
     stand:Object.freeze({yaw:s.yaw,pose:'Read',held:'paper',seat:Object.freeze({key:s.key,at:s.at,height:s.height,front:s.front}),why:visit.why})};}
-  const t=visit.timeline,stage=visit.stage==='folding'?'table':m<t.wash[0]?visit.washers[0]:visit.dryer,S=LAUNDRY_STANDS[stage];
+  const t=visit.timeline,stage=visit.stage==='folding'?'table':m<t.wash[0]?visit.washers[0]:visit.dryer,S=(rosiesLayoutActive()?ROSIES_STANDS:LAUNDRY_STANDS)[stage];
   return {place:'coin-laundry',target:[...S.at],activity:visit.stage==='folding'?'folding the washing at the coin laundry':'loading the machines at the coin laundry',
    stand:Object.freeze({yaw:S.yaw,pose:'Interact',why:visit.why})};
  }

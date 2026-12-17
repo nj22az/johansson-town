@@ -42,6 +42,7 @@ import {dessertShopOpen,BLUE_CORAL} from '../blue-coral-shop.js';
 import {higaFrontage,higaPoint} from './higa-liquor-dressing.js';
 import {buildKissaProps} from './kissa-higa-props.js';
 import {laundryFrontage,LAUNDRY_BENCH,laundryPoint} from './coin-laundry-dressing.js';
+import {createRosiesVenue,rosiesPoint,ROSIES_SEATS} from './rosies-laundry.js';
 import {HIGA_KUSU,YUNTAKU,yuntakuSeatAt} from '../../commerce/higa-liquor.js';
 import {KISSA,KISSA_NOTICE,KISSA_MENU,KISSA_RECORDS,KISSA_SEATS,kissaOpen,kissaPassable,kissaShutterDown,inKissaHiga} from '../../commerce/kissa-higa.js';
 import {laundryNotices,laundryMachinesAt,LAUNDRY_MANGA} from '../../commerce/coin-laundry.js';
@@ -82,7 +83,12 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
  buildPromenade(kit,solid,{anchor,onAction});
  // North of the seawall the shore is the west-shore bank, in the same coral stone. See west-shore.js.
  buildWestShore(kit,solid,{anchor,onAction,group});
- buildYardRow(kit,solid,{anchor,inspect,onAction,getMinutes:()=>world.minutes??720});
+ const legacyLaundry=new THREE.Group(),legacyLaundryKit=createKit({shadows}),legacyLaundryColliders=[],laundryTargets=[];
+ legacyLaundry.name="Coin laundry fallback building";group.add(legacyLaundry);
+ legacyLaundryKit.surface('plaster',{map:plaster.map,normalMap:plaster.normalMap,normalScale:plaster.normalScale,roughnessMap:plaster.roughnessMap,aoMap:plaster.aoMap,metres:2});
+ buildYardRow(kit,solid,{anchor,inspect,onAction,getMinutes:()=>world.minutes??720,laundryTargets,legacyLaundryKit,legacyLaundryColliders});
+ const laundryFallback=legacyLaundryKit.finish(legacyLaundry,'Coin laundry fallback');
+ solid(legacyLaundryColliders);
  buildEastRow(kit,solid,{anchor,inspect,onAction,vending,getMinutes:()=>world.minutes??720,kissaPrompts,
   getHiga:()=>world.quarters?.higa,getPeople:()=>[...(world.people||[]).map(p=>p.g),...(world.neighbours||[])]});
  buildEastBack(kit,solid,{anchor,inspect,onAction});
@@ -115,6 +121,7 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
  const higa=higaFrontage({shadows,getOccupants:()=>[getPlayerPosition(),...(world.people||[]).map(p=>p.g),...(world.neighbours||[])]
   .filter(g=>g&&(!g.isObject3D||g.visible&&!g.userData.indoors&&!g.userData.inHome&&!g.userData.aboardFerry))
   .map(g=>g.position||g)}),coinLaundry=laundryFrontage({shadows});group.add(higa.group,coinLaundry.group);
+ const rosies=createRosiesVenue({world,legacyBuilding:legacyLaundry,legacyColliders:legacyLaundryColliders,frontage:coinLaundry,shadows,getPlayerPosition,onActivate:()=>{for(const remap of laundryTargets)remap();}});
  buildKissaProps({world,frontage:higa,shadows});
  higa.update(world.minutes??720);
  for(const p of kissaPrompts)p.visible=higa.shutterSolid.minY>100;
@@ -124,6 +131,7 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
  (world.hourly??=[]).push(minutes=>{
   const glow=windowGlow(minutes);
   if(materials.glow)materials.glow.emissiveIntensity=glow*.75;
+  if(laundryFallback.materials.glow)laundryFallback.materials.glow.emissiveIntensity=glow*.75;
   if(materials.lamp)materials.lamp.emissiveIntensity=.1+glow*1.6;
   for(const machine of vendings)machine.userData.night?.(glow);   // the drinks machines' light on the pavement
   // their beer buttons dark from eleven at night to five in the morning (販売中止), the soft drinks still selling
@@ -133,9 +141,10 @@ export function buildOkinawaQuarters(world,{register,onAction,shadows=false,getP
   if(higa.update(minutes))world.passagesChanged=true;
   for(const p of kissaPrompts)p.visible=higa.shutterSolid.minY>100;
   coinLaundry.update(minutes,world.laundryWash||null);
+  rosies.update(minutes,world.laundryWash||null);
  });
  if(!vendingReady())for(const machine of vendings)(world.details??=[]).push({id:'okinawa-vending-'+machine.id,x:machine.position.x,z:machine.position.z,radius:44,load:()=>hydrateVending(machine,{shadows})});
- return {group,meshes,colliders,materials,shutter:old.shutter,laneEdges,higa,coinLaundry};
+ return {group,meshes,colliders,materials,shutter:old.shutter,laneEdges,higa,coinLaundry,rosies};
 }
 
 /* ------------------------------ Nishi-machi ------------------------------ */
@@ -347,11 +356,11 @@ const SHOPS=Object.freeze({
  // Yonamine Fresh Fish, closed (cast.js PLACES): nobody keeps it; the morning catch is sold at the auction.
  yonamine:{interior:'fish',anchorDz:2.3,jp:"Yonamine Fresh Fish Store",en:'Yonamine fish',bg:'#eef4f2',accent:'#9a4a2a',mark:"Fish",upright:"Fresh fish",uprightBg:'#9a4a2a',
   inspect:{label:'Look at the old fish shop',title:"Yonamine Fresh Fish · closed",text:'The shop is shut, and nobody keeps it now. The morning catch goes to the fish auction on the east quay instead: irabuchā, the blue parrotfish; gurukun, red on the ice though they are blue in the sea; and a taman from the night anglers.'}},
- 'coin-laundry':{interior:'laundry',jp:"Coin laundry",en:'Coin laundry · open 24 hours',bg:'#e9f0f6',accent:'#3a6a9a',upright:"Laundry",uprightBg:'#3a6a9a',
+ 'coin-laundry':{interior:'laundry',jp:"ロージーズ　コインランドリー",en:"Rosie's Laundry · open 24 hours",bg:'#e9f0f6',accent:'#3a6a9a',upright:"Laundry",uprightBg:'#3a6a9a',
   inspect:{label:'Look into the coin laundry',title:'Coin laundry',text:'Four washers, two dryers and a bench under the noticeboard, with a shelf of old manga and a sign about not leaving washing overnight that everybody ignores. It smells of warm cotton.'}},
 });
 
-function shopFront(kit,solid,plot,frame,{anchor,inspect,onAction,getMinutes=()=>720,getHiga=()=>null,getPeople=()=>[],kissaPrompts=[]}){
+function shopFront(kit,solid,plot,frame,{anchor,inspect,onAction,getMinutes=()=>720,getHiga=()=>null,getPeople=()=>[],kissaPrompts=[],laundryTargets=[]}){
  const spec=SHOPS[plot.id],w=plot.maxZ-plot.minZ-.1,d=frame.depth;
  const sign=fascia({jp:spec.jp,en:spec.en,bg:spec.bg,accent:spec.accent,mark:spec.mark||''});
  const upright=vertical({jp:spec.upright,bg:spec.uprightBg});
@@ -364,7 +373,7 @@ function shopFront(kit,solid,plot,frame,{anchor,inspect,onAction,getMinutes=()=>
  anchor(front+out*.9,1.1,z+(spec.anchorDz||0),(spec.buy||spec.inspect).label,act);
  for(const m of spec.more||[])anchor(front+out*.9,1.1,z+m.dz,m.label,buy(m));
  if(plot.id==='higa-saketen')higaPrompts({anchor,onAction,getMinutes,getHiga,kissaPrompts});
- if(plot.id==='coin-laundry')laundryPrompts({anchor,onAction,getMinutes});
+ if(plot.id==='coin-laundry')laundryPrompts({anchor,onAction,getMinutes,laundryTargets});
 }
 
 /** A prompt only the player uses: residents never pick it as something to do in their free time (town-activities.js). */
@@ -413,12 +422,15 @@ function laundryLook(minutes){
   :'Four washers and two gas dryers, all still. A bench under the noticeboard, a shelf of old manga, the change machine humming. It smells of warm cotton.';
 }
 /** The coin laundry's prompts inside: a wash of your own, the noticeboard, the manga, the bench. */
-function laundryPrompts({anchor,onAction,getMinutes}){
- const at=(x,z,y,label,fn)=>{const [wx,wz]=laundryPoint(x,z);return private_(anchor(wx,y,wz,label,fn));};
- at(-1.2,.65,1.1,'Do a wash at the coin laundry',()=>onAction?.('coin-laundry'));
- at(-.3,-.75,1.6,'Read the coin laundry noticeboard',()=>onAction?.('read','Coin laundry noticeboard',laundryNotices(getMinutes()).map(n=>`${n.title}\n${n.text}`).join('\n\n')));
- at(1.07,-.75,1.0,'Read the manga by the bench',()=>{const m=LAUNDRY_MANGA[Math.floor(getMinutes()/1440)%LAUNDRY_MANGA.length];onAction?.('read',m.title,m.text);});
- const B=LAUNDRY_BENCH.seats[0],seat=at(-.8,-.4,1,'Sit on the coin laundry bench',()=>onAction?.('seat','Coin laundry bench','A blue vinyl bench under the noticeboard, facing the machines. Somebody has left a manga open on it, face down.'));
+function laundryPrompts({anchor,onAction,getMinutes,laundryTargets}){
+ const at=(x,z,y,label,fn,nextX,nextZ)=>{const [wx,wz]=laundryPoint(x,z),point=private_(anchor(wx,y,wz,label,fn));
+  if(point&&Number.isFinite(nextX))laundryTargets.push(()=>{const [a,b]=rosiesPoint(nextX,nextZ);point.position.set(a,y,b);});return point;};
+ at(-1.2,.65,1.1,"Do a wash at Rosie’s Laundry",()=>onAction?.('coin-laundry'),.48,-2.62);
+ at(-.3,-.75,1.6,"Read Rosie’s notices",()=>onAction?.('read','Coin laundry noticeboard',laundryNotices(getMinutes()).map(n=>`${n.title}\n${n.text}`).join('\n\n')),-.94,-7.65);
+ at(1.07,-.75,1.0,'Read the manga by the bench',()=>{const m=LAUNDRY_MANGA[Math.floor(getMinutes()/1440)%LAUNDRY_MANGA.length];onAction?.('read',m.title,m.text);},-1.11,-2.61);
+ const B=LAUNDRY_BENCH.seats[0],seat=at(-.8,-.4,1,'Sit on the coin laundry bench',()=>onAction?.('seat','Coin laundry bench','A bench by the window, facing the machines. Somebody has left a manga open on it, face down.'),-.93,-1.72);
+ if(seat)laundryTargets.push(()=>{const b=ROSIES_SEATS[0];seat.userData.seat=benchSeat({id:'coin-laundry-bench',position:[b.at[0],0,b.at[1]],stand:[b.stand[0],0,b.stand[1]],surfaceY:b.height+.08,eyeY:1.1,yaw:b.yaw,pitch:-.03},
+  {length:1.595,front:b.front,places:ROSIES_SEATS.map(s=>({position:[s.at[0],0,s.at[1]],stand:[s.stand[0],0,s.stand[1]]}))});});
  // Its two places are the bench's own (LAUNDRY_BENCH.seats), facing the machines (B.yaw): it faced the noticeboard's wall.
  if(seat)seat.userData.seat=benchSeat({id:'coin-laundry-bench',position:[B.at[0],0,B.at[1]],stand:[B.stand[0],0,B.stand[1]],surfaceY:B.height+.08,eyeY:1.1,yaw:B.yaw,pitch:-.03},
   {length:LAUNDRY_BENCH.x1-LAUNDRY_BENCH.x0,front:LAUNDRY_BENCH.z1-(LAUNDRY_BENCH.seats[0].at[0]-laundryPoint(0,0)[0]),places:LAUNDRY_BENCH.seats.map(s=>({position:[s.at[0],0,s.at[1]],stand:[s.stand[0],0,s.stand[1]]}))});
@@ -449,16 +461,17 @@ function buildEastRow(kit,solid,{anchor,inspect,onAction,vending,getMinutes,getH
   why:'The shop’s old black delivery bicycle with the big carrier, from the days her husband did the rounds. Nobody has ridden it since the shop shut, and Christina will not sell it: it leans against its own shopfront, clear of the shutter and the footway, and the bench’s regulars lean their bags on it.'}));
 }
 
-function buildYardRow(kit,solid,{anchor,inspect,onAction,getMinutes}){
+function buildYardRow(kit,solid,{anchor,inspect,onAction,getMinutes,laundryTargets,legacyLaundryKit,legacyLaundryColliders}){
  const depth=YARD_ROW.maxX-YARD_ROW.minX,x=(YARD_ROW.minX+YARD_ROW.maxX)/2;
- for(const plot of YARD_ROW.plots)shopFront(kit,solid,plot,{x,ry:Math.PI/2,depth,front:YARD_ROW.maxX,out:1},{anchor,inspect,onAction,getMinutes});
+ const laundrySolid=list=>{for(const c of [].concat(list))if(c)legacyLaundryColliders.push(c);};
+ for(const plot of YARD_ROW.plots)shopFront(legacyLaundryKit,laundrySolid,plot,{x,ry:Math.PI/2,depth,front:YARD_ROW.maxX,out:1},{anchor,inspect,onAction,getMinutes,laundryTargets});
  // The yard behind them: fish crates and a garden of greens in fish boxes.
 
 
  // Moved west, beside the second yard house (yard-homes-layout.js), clear of the lane.
 
  buildYardLife(kit,solid,{anchor,inspect,onAction});
- laundrySideWall(kit,solid,YARD_ROW.plots.find(p=>p.id==='coin-laundry'));
+ laundrySideWall(legacyLaundryKit,laundrySolid,YARD_ROW.plots.find(p=>p.id==='coin-laundry'));
  gasBottles(kit,-15.4,17.8,{ry:Math.PI/2});
  hibiscus(kit,-23.6,18.6,{seed:23});banana(kit,-23.4,-16.6,{seed:24});
  for(const [i,z] of YARD_WINDBREAK.z.entries())solid(fukugi(kit,YARD_WINDBREAK.x,z,{h:5.4+(i%3)*.5,seed:500+i}));
