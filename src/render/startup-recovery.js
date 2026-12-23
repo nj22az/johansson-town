@@ -2,7 +2,7 @@
  * A killed browser process cannot deliver pagehide; ordinary exits/reloads can. One interrupted launch is
  * often a moment (an evicted background tab, a dropped connection), so reduced graphics waits for a second
  * interruption in a row, and the game says so and offers the full look back (`recovering`). */
-const KEY='johansson-startup-attempt-v1',SAFE='johansson-safe-graphics-v1',STRIKES=2;
+const KEY='johansson-startup-attempt-v1',SAFE='johansson-safe-graphics-v1',STRIKES=1;
 export function createStartupRecovery({storage,now=()=>Date.now(),search='',events, schedule=setTimeout,cancel=clearTimeout}={}){
  const read=key=>{try{return storage?.getItem(key);}catch{return null;}};
  const write=(key,value)=>{try{storage?.setItem(key,value);}catch{}};
@@ -35,18 +35,26 @@ export function createStartupRecovery({storage,now=()=>Date.now(),search='',even
  * Reduced graphics is a recovery mode or the player's own choice, never a device class. */
 export function graphicsProfile({mobile=false,tablet=false,ios=false,safe=false,reduced=safe}={}){
  const phone=mobile&&!tablet;
- // Safari doesn't report the chip. Allow native 1206×2622 or 1488×2266
- // only after measuring sustained headroom. Cap larger iPads before scaling.
- const retina=mobile&&ios&&!safe;
- const canvasPixels=safe?650000:retina?3400000:null;
- return Object.freeze({dpr:safe?1:retina?3:phone?1.5:mobile?1.85:2,shadows:!safe&&(!phone||retina),
-  shadowSize:safe?0:retina?1536:phone?0:mobile?1024:2048,shadowRadius:26,
-  // The cartoon pipeline draws offscreen and reaches the canvas as one FXAA quad, so a
-  // multisampled canvas would only hold memory (a 4x canvas on an iPad was about 150 MB).
+ // iPhone Safari enforces a strict per-tab WebKit Jetsam RAM ceiling (~350-450 MB).
+ // Allocating 3x DPR + 4x MSAA HalfFloat render targets (~240 MB VRAM) triggers "A problem repeatedly occurred".
+ // Keep phones lean (1.5x DPR, 1.2M px cap, 0 MSAA, no shadow map, lazy shader compile), iPads balanced (1.75x, 2x MSAA),
+ // and desktops full quality.
+ const retina=tablet&&ios&&!safe;
+ const canvasPixels=safe?650000:phone?1200000:retina?1900000:mobile?2000000:null;
+ return Object.freeze({
+  dpr:safe?1:phone?1.5:retina?1.75:mobile?1.75:2,
+  shadows:!safe&&!phone,
+  shadowSize:safe||phone?0:mobile?1024:2048,shadowRadius:26,
   antialias:false,
-  samples:safe?0:4,pixelBudget:canvasPixels??(mobile?2.4e6:4.6e6),superScale:safe||mobile?1:1.25,
-  precompile:!safe,preferHalfFloat:true,postprocess:!reduced,
-  streamDetails:!safe,cinematic:!safe,quietOpening:safe,
+  samples:safe||phone?0:mobile?2:4,
+  pixelBudget:canvasPixels??(mobile?2.0e6:4.6e6),
+  superScale:safe||mobile?1:1.25,
+  precompile:!safe&&!phone,
+  preferHalfFloat:true,
+  postprocess:!reduced,
+  streamDetails:!safe,
+  cinematic:!safe,
+  quietOpening:safe,
   canvasPixels,retina});
 }
 /** Bound the screen buffer too; an offscreen cap alone leaves the native canvas large. */

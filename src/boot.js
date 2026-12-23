@@ -3,7 +3,9 @@ import {createStartupRecovery} from './render/startup-recovery.js';
 // Count interruptions during model download/decoding too, before game.js exists.
 window.__JOHANSSON_STARTUP_RECOVERY__??=createStartupRecovery({storage:(()=>{try{return globalThis.sessionStorage;}catch{return null;}})(),search:location.search,events:globalThis});
 // The island models use the regular game animator. Keep the optional film comparison separate.
-const islandCast=import('./avatars/pixar.js').then(p=>p.loadIslandCast()).catch(error=>console.warn('Island cast unavailable:',error));
+const isPhone=/iPhone|iPod/.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<700);
+// On iPhone Safari, avoid decoding islandCast GLBs concurrently with town creation to stay well below WebKit's Jetsam RAM ceiling.
+const islandCast=isPhone?Promise.resolve():import('./avatars/pixar.js').then(p=>p.loadIslandCast()).catch(error=>console.warn('Island cast unavailable:',error));
 const pixarAsked=(()=>{const q=new URLSearchParams(location.search).get('pixar');return q!==null&&q!==''&&q!=='0';})();
 const pixarBodies=pixarAsked
  ?import('./avatars/pixar.js').then(p=>p.loadPixarBodies()).catch(error=>console.warn('Pixar bodies unavailable:',error)):null;

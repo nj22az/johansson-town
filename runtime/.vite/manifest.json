@@ -65,8 +65,8 @@
       "_resident-personalities-C4diZzOF.js"
     ]
   },
-  "_game-DZkZJDei.js": {
-    "file": "game-DZkZJDei.js",
+  "_game-BPkzgbM_.js": {
+    "file": "game-BPkzgbM_.js",
     "name": "game",
     "isDynamicEntry": true,
     "imports": [
@@ -76,7 +76,7 @@
       "_fish-DcAzDnlu.js",
       "_ferry-ship-DRFqjhtp.js",
       "_resident-personalities-C4diZzOF.js",
-      "_startup-recovery-B8lmxPhR.js",
+      "_startup-recovery-DQ-5ygEO.js",
       "_pixar-BVu3wZAE.js",
       "_staff-bench-BIhCts_A.js",
       "_animate-XKn3Nft9.js",
@@ -182,8 +182,8 @@
       "_resident-personalities-C4diZzOF.js"
     ]
   },
-  "_startup-recovery-B8lmxPhR.js": {
-    "file": "startup-recovery-B8lmxPhR.js",
+  "_startup-recovery-DQ-5ygEO.js": {
+    "file": "startup-recovery-DQ-5ygEO.js",
     "name": "startup-recovery"
   },
   "_storyteller-BapfYjAy.js": {
@@ -232,19 +232,19 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-y-4vjNB7.js",
+    "file": "boot-BYiyiLrH.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
     "imports": [
       "_compact-shops-DVrvT0Qj.js",
-      "_startup-recovery-B8lmxPhR.js"
+      "_startup-recovery-DQ-5ygEO.js"
     ],
     "dynamicImports": [
       "_pixar-BVu3wZAE.js",
       "_pixar-BVu3wZAE.js",
       "touch-ui.js?ui=controls-3",
-      "_game-DZkZJDei.js",
+      "_game-BPkzgbM_.js",
       "webmcp.js",
       "webmcp-characters.js"
     ]
@@ -360,13 +360,13 @@
     ]
   },
   "src/world/mainland.js": {
-    "file": "mainland-DFDOL0Iv.js",
+    "file": "mainland-CabQwT_Z.js",
     "name": "mainland",
     "src": "src/world/mainland.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-DVrvT0Qj.js",
-      "_game-DZkZJDei.js",
+      "_game-BPkzgbM_.js",
       "_halloween-DTVCLifo.js",
       "_fish-DcAzDnlu.js",
       "_actors-C0elLtJ5.js",
@@ -375,7 +375,7 @@
       "_animate-XKn3Nft9.js",
       "_staff-bench-BIhCts_A.js",
       "_ferry-ship-DRFqjhtp.js",
-      "_startup-recovery-B8lmxPhR.js",
+      "_startup-recovery-DQ-5ygEO.js",
       "_onsen-CC3xLXDq.js",
       "_sakura-interior-DmZUDpDM.js",
       "_hat-models-CHjsJZ37.js",
