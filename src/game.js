@@ -626,7 +626,7 @@ function controlsAllowed(){return !play?.journalOpen&&document.documentElement.d
 // Swipes scale to the screen and barely tip the view when they are mostly sideways (input/touch-feel.js).
 function dragLook(dx,dy){if(ferryExploreActive()&&ferryExplorer.mode==='inspect'){const turn=swipeLook(dx,dy,innerWidth,cameraControls.settings);ferryExplorer.orbit(-turn.yaw,-turn.pitch);return;}if(ferryCameraLocked())return;spawnScene?.cancel();const turn=swipeLook(dx,dy,innerWidth,cameraControls.settings);yaw+=turn.yaw;pitch=THREE.MathUtils.clamp(pitch+turn.pitch,-1.25,1.15);}
 const walkMotion=createMotion(),touchAutoRun=createAutoRun();
-const touchSticks=createTouchSticks({canvas,movePad:$('#stick'),stickBase:$('#stickBase'),stickKnob:$('#knob'),enabled:controlsAllowed,onDrag:dragLook});
+const touchSticks=createTouchSticks({canvas,movePad:$('#stick'),stickBase:$('#stickBase'),stickKnob:$('#knob'),enabled:controlsAllowed,onDrag:dragLook,onStart:()=>spawnScene?.cancel()});
 async function openPhotoStudio(){if(concert?.active||concertLoading)return;spawnScene?.cancel('photo');
  if(photoLoading||photoStudio?.active||!started||roomLoading||catchingUp||inspector?.active||activities?.paused)return;
  toggleDir(false);cameraControls.close();resetInput();photoLoading=true;photoOrigin={site:current,position:player.position.clone(),yaw,pitch,seated,parkSeat};
@@ -2358,22 +2358,34 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 },{capture:true});
 canvas.addEventListener('wheel',e=>{if(inspectingFerry()&&controlsAllowed()){e.preventDefault();e.stopImmediatePropagation();ferryExplorer.zoom(Math.exp(THREE.MathUtils.clamp(e.deltaY,-80,80)*.0015));}},{capture:true,passive:false});
 addEventListener('blur',()=>ferryInspectPointers.clear());
-let mouseLooking=false,mouseLast=null;
+let mouseLooking=false,mouseLast=null,mouseDragDist=0,suppressMouseClickUntil=0;
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('dblclick',e=>{
+ if(e.button!==0||!controlsAllowed()||ferryCameraLocked())return;
+ spawnScene?.cancel();
+ canvas.requestPointerLock?.();
+});
 canvas.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse'&&e.button===2&&controlsAllowed()&&!ferryCameraLocked()){
-  e.preventDefault();spawnScene?.cancel();mouseLooking=true;mouseLast=[e.clientX,e.clientY];pointWalk.cancel();canvas.setPointerCapture?.(e.pointerId);
+ if(e.pointerType==='mouse'&&(e.button===0||e.button===2)&&!ferryCameraLocked()){
+  spawnScene?.cancel();
+  if(!controlsAllowed())return;
+  if(e.button===2)e.preventDefault();
+  mouseLooking=true;mouseLast=[e.clientX,e.clientY];mouseDragDist=0;
+  if(e.button===2)pointWalk.cancel();
+  canvas.setPointerCapture?.(e.pointerId);
  }
 });
 canvas.addEventListener('pointermove',e=>{
  if(!mouseLooking||!controlsAllowed()||ferryCameraLocked())return;
  const c=cameraControls.settings,dx=e.clientX-mouseLast[0],dy=e.clientY-mouseLast[1];mouseLast=[e.clientX,e.clientY];
+ mouseDragDist+=Math.hypot(dx,dy);
+ if(mouseDragDist>6){pointWalk.cancel();suppressMouseClickUntil=performance.now()+280;}
  yaw-=dx*.0023*c.sensitivity;pitch=THREE.MathUtils.clamp(pitch-dy*.0018*c.sensitivity*(c.invertY?-1:1),-1.25,1.15);
 });
-const releaseMouse=()=>{mouseLooking=false;mouseLast=null;};
+const releaseMouse=()=>{mouseLooking=false;mouseLast=null;mouseDragDist=0;};
 canvas.addEventListener('pointerup',releaseMouse);canvas.addEventListener('pointercancel',releaseMouse);addEventListener('blur',releaseMouse);
 canvas.addEventListener('click',event=>{
- if(event.button!==0||!controlsAllowed()||touchSticks.suppressClick()||pocket?.raised)return;
+ if(event.button!==0||!controlsAllowed()||touchSticks.suppressClick()||performance.now()<suppressMouseClickUntil||pocket?.raised)return;
  spawnScene?.cancel();
  if(seated){standUp();}
  const rect=canvas.getBoundingClientRect(),ray=new THREE.Raycaster();

@@ -18,7 +18,11 @@ window.__JOHANSSON_LOADING__?.start('controls');
 await import('../touch-ui.js?ui=controls-3');
 window.__JOHANSSON_LOADING__?.complete('controls');
 window.__JOHANSSON_LOADING__?.start('code');
-await Promise.all([islandCast,pixarBodies]);
+// Never let a slow cast GLB download stall the web title screen indefinitely (max 4.5s wait, continues hydrating in background).
+await Promise.race([
+ Promise.all([islandCast,pixarBodies]),
+ new Promise(resolve=>setTimeout(resolve,4500))
+]);
 await import('./game.js?snappy=1');
 void import('../webmcp.js').then(()=>import('../webmcp-characters.js')).catch(error=>console.warn('Town browser tools unavailable:',error));
 

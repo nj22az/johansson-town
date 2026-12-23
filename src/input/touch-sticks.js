@@ -14,7 +14,7 @@ import {createVirtualJoystick,JOYSTICK_MODE,VISIBILITY} from './virtual-joystick
  * those drags: left is walking, the rest of the screen is looking. A gamepad's right
  * stick is unaffected — that arrives through analogue.js.
  */
-export function createTouchSticks({canvas,movePad,stickBase,stickKnob,enabled,onDrag}){
+export function createTouchSticks({canvas,movePad,stickBase,stickKnob,enabled,onDrag,onStart}){
  const axes={x:0,y:0};
  let drag=null,suppressClickUntil=0;
 
@@ -22,15 +22,18 @@ export function createTouchSticks({canvas,movePad,stickBase,stickKnob,enabled,on
   area:movePad,base:stickBase,knob:stickKnob,enabled,
   // Following, so a long swipe never runs out of stick mid-walk.
   mode:JOYSTICK_MODE.FOLLOWING,
-  visibility:VISIBILITY.WHEN_TOUCHED,
+  // Always visible on touch devices (matching After the Rain & Limehouse Street frosted thumbstick).
+  visibility:VISIBILITY.ALWAYS,
   // clampzone is left to the ring's own radius, so the tip rides its rim.
   deadzone:9,
-  onChange:({output})=>{axes.x=output.x;axes.y=output.y;}
+  onChange:({output,pressed})=>{if(pressed)onStart?.();axes.x=output.x;axes.y=output.y;}
  }):null;
 
  // A swipe on the unobstructed view remains available for precise aiming.
  canvas.addEventListener('pointerdown',e=>{
-  if(!enabled()||e.pointerType!=='touch'||drag)return;
+  if(e.pointerType!=='touch'||drag)return;
+  onStart?.();
+  if(!enabled())return;
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0};
   canvas.setPointerCapture(e.pointerId);
  });

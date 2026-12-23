@@ -85,8 +85,12 @@ body.conversation-open #hud .topbar{opacity:0}
  background:var(--hud-surface);color:var(--hud-ink);box-shadow:none;-webkit-backdrop-filter:var(--hud-blur);backdrop-filter:var(--hud-blur)}
 .touch-controls #mobile #movementActions #jump .jump-glyph .ui-icon{width:20px;height:20px;margin:0}
 .touch-controls #mobile #movementActions #jump .jump-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.touch-controls #mobile .stick-base{border:1px solid var(--hud-edge);background:rgb(255 250 238 / .28);box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.touch-controls #mobile .stick-knob{border:1px solid var(--hud-edge);background:var(--hud-surface-strong);box-shadow:none}
+.touch-controls #mobile .touch-stick{opacity:1!important}
+.touch-controls #mobile .stick-base{border:1px solid rgba(255,255,255,.34);background:rgba(20,28,34,.38);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:.9}
+.touch-controls #mobile .stick-knob{border:1px solid rgba(255,255,255,.55);background:rgba(248,242,228,.88);box-shadow:0 3px 10px rgba(0,0,0,.32)}
+@media(max-width:640px) and (pointer:coarse){
+ .touch-controls #hud #contextActions{left:calc(env(safe-area-inset-left) + 134px);right:calc(env(safe-area-inset-right) + 76px);transform:none;width:auto;max-width:none;justify-content:center}
+}
 
 /* Idle: fade slowly, come back quickly (the shorter transition applies once the class is gone). */
 html.hud-idle :is(#hud .topbar,#hud #directoryButton,#hud #waypoint,#hud #contextActions>button,#hud #contextActionStatus,.touch-controls #mobile #movementActions){transition-duration:.9s}
