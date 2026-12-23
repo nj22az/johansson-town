@@ -621,6 +621,10 @@ let controllerFrame=gamepadInput.sample([]),controllerConnected=false;
 const cameraControls=createCameraControls({onChange:()=>syncView(),onCentre:centreCamera,onOpen:()=>resetInput(),onClose:()=>resetInput()});
 camera.fov=cameraControls.settings.fov;camera.updateProjectionMatrix();
 document.documentElement.classList.toggle('touch-controls',touch);
+const syncFullscreenClass=()=>document.documentElement.classList.toggle('is-fullscreen',!!(document.fullscreenElement||document.webkitFullscreenElement));
+document.addEventListener('fullscreenchange',syncFullscreenClass);
+document.addEventListener('webkitfullscreenchange',syncFullscreenClass);
+syncFullscreenClass();
 function centreCamera(){spawnScene?.cancel();pitch=0;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
 function controlsAllowed(){return !play?.journalOpen&&document.documentElement.dataset.desktopMenu!=='open'&&!concert?.active&&!concertLoading&&!islandPlay?.cinematic&&!spawnScene?.holding&&!photoStudio?.active&&!photoLoading&&!photoReturning&&started&&!document.hidden&&!roomLoading&&!activities?.paused&&!inspector?.active&&!itemViewer?.active&&!cameraControls.active&&$('#directory').classList.contains('hidden')&&$('#qte').classList.contains('hidden');}
 // Swipes scale to the screen and barely tip the view when they are mostly sideways (input/touch-feel.js).

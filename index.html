@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="./quiet-ui.css?h=4a35d3c8">
 <link rel="stylesheet" href="./context-rail.css?h=a4e11923">
 <link rel="stylesheet" href="./line-ui.css?h=0d0e4612">
-<link rel="stylesheet" href="./quiet-hud.css?h=ebcbe017">
+<link rel="stylesheet" href="./quiet-hud.css?h=7163205c">
 <link rel="stylesheet" href="./play-hud.css?h=b0167c4f">
 <link rel="stylesheet" href="./title-screen.css?h=9d6d3c34">
 <link rel="stylesheet" href="./town-directory.css?h=ef4ff9b8">
@@ -44,10 +44,10 @@
 <link rel="modulepreload" data-town-runtime href="./runtime/resident-personalities-C4diZzOF.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/fish-DcAzDnlu.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-DF-FSDAj.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-y-4vjNB7.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-B8lmxPhR.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/game-rcc9bKEy.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/game-DZkZJDei.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/halloween-DTVCLifo.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/actors-C0elLtJ5.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/pixar-BVu3wZAE.js">
@@ -707,7 +707,7 @@ import {unlockTownAudio} from './runtime/audio-ikjR7rVA.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-DF-FSDAj.js'); } catch (error) {
+    try { await import('./runtime/boot-y-4vjNB7.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;

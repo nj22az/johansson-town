@@ -65,8 +65,8 @@
       "_resident-personalities-C4diZzOF.js"
     ]
   },
-  "_game-rcc9bKEy.js": {
-    "file": "game-rcc9bKEy.js",
+  "_game-DZkZJDei.js": {
+    "file": "game-DZkZJDei.js",
     "name": "game",
     "isDynamicEntry": true,
     "imports": [
@@ -232,7 +232,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-DF-FSDAj.js",
+    "file": "boot-y-4vjNB7.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -244,7 +244,7 @@
       "_pixar-BVu3wZAE.js",
       "_pixar-BVu3wZAE.js",
       "touch-ui.js?ui=controls-3",
-      "_game-rcc9bKEy.js",
+      "_game-DZkZJDei.js",
       "webmcp.js",
       "webmcp-characters.js"
     ]
@@ -360,13 +360,13 @@
     ]
   },
   "src/world/mainland.js": {
-    "file": "mainland-DwXH_PIx.js",
+    "file": "mainland-DFDOL0Iv.js",
     "name": "mainland",
     "src": "src/world/mainland.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-DVrvT0Qj.js",
-      "_game-rcc9bKEy.js",
+      "_game-DZkZJDei.js",
       "_halloween-DTVCLifo.js",
       "_fish-DcAzDnlu.js",
       "_actors-C0elLtJ5.js",

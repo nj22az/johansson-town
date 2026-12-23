@@ -33,10 +33,22 @@ html.hud-idle{--hud-dim:var(--hud-idle)}
 html.hud-photo{--hud-dim:0}
 
 /* The chip: place and time together. */
-#hud .topbar{display:inline-flex;align-items:center;gap:0;height:32px;max-width:calc(100vw - 104px - env(safe-area-inset-left) - env(safe-area-inset-right));
- padding:0 12px;border:1px solid var(--hud-edge);border-radius:16px;background:var(--hud-surface);color:var(--hud-ink);
- -webkit-backdrop-filter:var(--hud-blur);backdrop-filter:var(--hud-blur);box-shadow:none;
- opacity:var(--hud-dim);transition:opacity var(--hud-fade) ease}
+#hud .topbar{display:inline-flex;align-items:center;gap:0;height:36px;max-width:calc(100vw - 104px - env(safe-area-inset-left) - env(safe-area-inset-right));
+ padding:0 14px;border:1px solid var(--hud-edge);border-radius:18px;background:var(--hud-surface);color:var(--hud-ink);
+ -webkit-backdrop-filter:var(--hud-blur);backdrop-filter:var(--hud-blur);box-shadow:0 6px 20px rgba(0,0,0,.16);
+ opacity:var(--hud-dim);transition:opacity var(--hud-fade) ease,margin-left .22s ease}
+/* Clear iPadOS / iOS Safari native top-left exit-fullscreen (X) button & status bar */
+@media(pointer:coarse){
+ :root{--hud-top:max(28px,calc(env(safe-area-inset-top) + 10px))}
+ #hud{padding-top:var(--hud-top)}
+}
+:is(:fullscreen,:-webkit-full-screen,html.is-fullscreen) #hud .topbar{
+ margin-left:76px;
+ max-width:calc(100vw - 180px - env(safe-area-inset-left) - env(safe-area-inset-right));
+}
+@media(pointer:coarse){
+ :is(:fullscreen,:-webkit-full-screen,html.is-fullscreen) #hud{padding-top:max(26px,calc(env(safe-area-inset-top) + 8px))}
+}
 #hud .topbar :is(.placard,.status-stack,#clock){display:flex;align-items:center;min-width:0;margin:0;padding:0!important;border:0!important;border-radius:0!important;
  background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-width:none!important;color:var(--hud-ink)}
 #hud .topbar .placard{flex:0 1 auto;overflow:hidden}
