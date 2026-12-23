@@ -228,7 +228,8 @@ const mobile=!window.johanssonDesktop&&(isIOS||touch);
 // Drawing detail follows the screen, not the input: a touchscreen laptop whose main pointer is a mouse or
 // trackpad draws like a desktop.
 const handheld=!window.johanssonDesktop&&(isIOS||matchMedia('(pointer:coarse)').matches);
-const graphics=graphicsProfile({mobile:handheld,ios:isIOS,tablet:handheld&&Math.min(innerWidth,innerHeight)>=700,safe:startupRecovery.safe,reduced:startupRecovery.reduced});
+const isPhone=handheld&&Math.min(innerWidth,innerHeight)<700;
+const graphics=graphicsProfile({mobile:handheld,ios:isIOS,tablet:handheld&&!isPhone,safe:startupRecovery.safe,reduced:startupRecovery.reduced});
 const highTier=graphics.shadows,shadows=graphics.shadows,canvas=$('#game');
 const dprGovernor=createResolutionGovernor(graphics);
 const renderDpr=(width=innerWidth,height=innerHeight)=>drawingDpr({width,height,deviceDpr:window.johanssonDesktop?1:window.devicePixelRatio||1,profile:graphics,scale:dprGovernor.scale});
@@ -814,7 +815,7 @@ function advanceWeather(){
  loadingProgress?.start('town');
  await paintLoading();
  launchReport.stage('Building town');
- const world=createTown({scene:town,desktop:!!window.johanssonDesktop,sites:SITES,mobile,shadows,kitano:'distant',mainland:true,maxAnisotropy:renderer.capabilities.getMaxAnisotropy(),register:reg,enter:enterFromStreet,getPlayerPosition:()=>current?null:player.position,onAction:(...args)=>{if(args[0]==='homework'){activities.action('read','Vy’s homework',homeworkNote(activities.state));return;}
+ const world=createTown({scene:town,desktop:!!window.johanssonDesktop,sites:SITES,mobile,shadows,kitano:'distant',mainland:!isPhone,maxAnisotropy:renderer.capabilities.getMaxAnisotropy(),register:reg,enter:enterFromStreet,getPlayerPosition:()=>current?null:player.position,onAction:(...args)=>{if(args[0]==='homework'){activities.action('read','Vy’s homework',homeworkNote(activities.state));return;}
  if(islandPlay?.action(...args))return;if(args[0]==='dessert-menu'){const closed=()=>activities.action('read','Nakamura is closed',BLUE_CORAL.closedNotice),open=()=>BLUE_CORAL.staffed&&world.blueCoral?.isOpen();if(!open()){closed();return;}activities.menu(args[1],'The dessert counter is open.',[...args[2].map(p=>[p.title+' · ¥'+p.cost,()=>open()?activities.action('buy',p.title,p):closed()]),['Keep walking',activities.close]]);return;}if(args[0]==='ferry-ladder'){ferryLadder(args[1]);return;}if(args[0]==='plant'){plantStation(args[1]);return;}if(args[0]==='resident'){const person=world.people.find(p=>p.g.userData.name===args[1]);if(person?.g.userData.sleeping){say(args[1]+' is sleeping. You can stay and watch the morning routine.',4);return;}if(person?.g.userData.waking||person?.g.userData.roomTransition){say(args[1]+' is '+person.g.userData.activity+'.',3);return;}if(person){person.g.userData.facePlayerUntil=performance.now()+1600;characters?.gesture(person.g);}}if(args[1]==='Convex traffic mirror')world.beats?.mirror();activities.action(...args);}});
  // Colliders by where they are, for the camera, walking and residents (collider-grid.js).
  const colliderGrid=createColliderGrid(world.colliders);
@@ -1158,7 +1159,7 @@ characters=createCharacters({mobile,shadows,onJump:()=>johansson?.jump(),canJump
 // Christina on her verandah, a postman on his round. See people/neighbours.js.
 // Who is simulated in full this frame: everybody on Linux; on the web, whoever is near or in view (edition.js).
 const observerAt={x:0,z:0,inside:false},attention=createAttention({camera,getObserver:()=>{const at=current?doors.get(current.id):player.position;if(!at)return null;observerAt.x=at.x;observerAt.z=at.z;observerAt.inside=!!current;return observerAt;}});
-neighbours=createNeighbours({parent:town,register:reg,characters,getKissaClosing:()=>!!world.quarters?.higa?.closingHeld,attends:g=>attention.attends(g),getRain:()=>weather,getState:()=>activities.state,blocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c)),onAction:(kind,name)=>{
+neighbours=createNeighbours({parent:town,register:reg,characters,maxCount:isPhone?3:Infinity,getKissaClosing:()=>!!world.quarters?.higa?.closingHeld,attends:g=>attention.attends(g),getRain:()=>weather,getState:()=>activities.state,blocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>(!c.only||c.only==='resident')&&standingHitsRect(x,z,r,groundHeight(x,z),c)),onAction:(kind,name)=>{
  const who=neighbours.talkTo(name,player.position);if(who)characters.gesture(who);activities.action(kind,name);
 }});
 const schoolWalk=createNavigation((x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>!c.only&&standingHitsRect(x,z,r,groundHeight(x,z),c)),{step:.45});

@@ -120,8 +120,9 @@ const faceAlong=(g,dx,dz)=>{if(dx||dz)g.rotation.y=Math.atan2(dx,dz)+Math.PI;};
  * @param {(kind:string,name:string)=>void} options.onAction
  * @param {{attach:Function}} [options.characters]
  */
-export function createNeighbours({parent,register,onAction,characters,blocked=()=>false,getRain=()=>false,getState=()=>({}),attends=()=>true,getKissaClosing=()=>false}={}){
- const people=NEIGHBOURS.map((spec,i)=>{
+export function createNeighbours({parent,register,onAction,characters,blocked=()=>false,getRain=()=>false,getState=()=>({}),attends=()=>true,getKissaClosing=()=>false,maxCount=Infinity}={}){
+ const list=Number.isFinite(maxCount)?NEIGHBOURS.slice(0,maxCount):NEIGHBOURS;
+ const people=list.map((spec,i)=>{
   const g=new THREE.Group();g.name=spec.name;g.userData.name=spec.name;g.userData.neighbour=true;
   g.userData.activity=spec.role;g.userData.socialPose=spec.pose||null;
   const start=spec.walk?routePoint(spec.route,i*7):{x:spec.at[0],z:spec.at[1],dx:spec.face[0],dz:spec.face[1]};

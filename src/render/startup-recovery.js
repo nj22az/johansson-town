@@ -51,7 +51,7 @@ export function graphicsProfile({mobile=false,tablet=false,ios=false,safe=false,
   precompile:!safe&&!phone,
   preferHalfFloat:true,
   postprocess:!reduced&&!safe&&!phone,
-  streamDetails:!safe,
+  streamDetails:!safe&&!phone,
   cinematic:!safe&&!phone,
   quietOpening:safe||phone,
   canvasPixels,retina});
