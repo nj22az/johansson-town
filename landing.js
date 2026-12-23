@@ -217,7 +217,7 @@
   }
 
   const catalogueSearch=document.getElementById('residentSearch');
-  catalogueSearch?.addEventListener('input',()=>{const fold=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=fold(catalogueSearch.value.trim());let n=0;rollGrid.querySelectorAll('[data-resident]').forEach(card=>{const r=RESIDENTS.find(r=>r.name===card.dataset.resident);card.hidden=!fold([r.name,r.role,r.place,r.article?.headline||'',r.home?.address,...r.home?.residents||[],...(r.secondaryHomes||[]).map(h=>h.address)].join(' ')).includes(q);if(!card.hidden)n++;});document.getElementById('catalogueCount').textContent=`${n} residents`;});
+  catalogueSearch?.addEventListener('input',()=>{const fold=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=fold(catalogueSearch.value.trim());let n=0;rollGrid.querySelectorAll('[data-resident]').forEach(card=>{const r=RESIDENTS.find(r=>r.name===card.dataset.resident);card.hidden=!fold((window.JOHANSSON_PUBLIC_NAME||String)([r.name,r.role,r.place,r.article?.headline||'',r.home?.address,...r.home?.residents||[],...(r.secondaryHomes||[]).map(h=>h.address)].join(' '))).includes(q);if(!card.hidden)n++;});document.getElementById('catalogueCount').textContent=`${n} residents`;});
   function tick() {
     if (start.classList.contains("hidden")) return;
     const now = Date.now();
