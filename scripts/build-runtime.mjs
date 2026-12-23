@@ -44,7 +44,7 @@ html=html.replace(/<link rel="modulepreload" data-town-runtime[^>]*>\n?/g,'');
 // district shares meshes or helpers with it. Resolve the real Boot import in
 // either case, while leaving the optional district out of the title preload.
 const gameEntry=manifest['src/boot.js'].dynamicImports?.find(key=>manifest[key]?.name==='game')??'src/game.js?snappy=1';
-const preloadEntries=['title-menu.js','src/boot.js','touch-ui.js?ui=controls-3',gameEntry];
+const preloadEntries=['title-menu.js','src/boot.js','touch-ui.js?ui=controls-3'];
 const preloadFiles=[...new Set(preloadEntries.flatMap(name=>{
  const entry=manifest[name];
  return entry?[entry.file,...(entry.imports||[]).map(dep=>manifest[dep]?.file).filter(Boolean)]:[];

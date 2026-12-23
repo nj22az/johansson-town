@@ -1154,7 +1154,7 @@ function updateJohansson(dt){
 if(thirdPerson)setThirdPerson(true,false);
 loadingProgress?.start('residents');
 await paintLoading();
-characters=createCharacters({mobile,shadows,onJump:()=>johansson?.jump(),canJump:()=>!skiff?.active&&!ferryExplorer?.active&&!seated&&!pocket?.raised&&controlsAllowed(),isBlocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>circleHitsRect(x,z,r,c)),onError:(name,error)=>console.warn('Character construction failed:',name,error)});characters.attach(player,'player',1.82);world.people.forEach(p=>characters.attach(p.g,p.g.userData.name,p.profile?.height));
+characters=createCharacters({mobile,shadows,lazy:isPhone,maxActive:isPhone?5:Infinity,onJump:()=>johansson?.jump(),canJump:()=>!skiff?.active&&!ferryExplorer?.active&&!seated&&!pocket?.raised&&controlsAllowed(),isBlocked:(x,z,r)=>townBoundsBlocked(x,z,r)||colliderGrid.some(x,z,r,c=>circleHitsRect(x,z,r,c)),onError:(name,error)=>console.warn('Character construction failed:',name,error)});characters.attach(player,'player',1.82);world.people.forEach(p=>characters.attach(p.g,p.g.userData.name,p.profile?.height));
 // The people of the new streets: shopkeepers at their counters, the old men at gateball,
 // Christina on her verandah, a postman on his round. See people/neighbours.js.
 // Who is simulated in full this frame: everybody on Linux; on the web, whoever is near or in view (edition.js).

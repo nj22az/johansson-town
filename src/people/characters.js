@@ -15,8 +15,17 @@ const CAST=Object.freeze({
 
 
 export function createCharacters(options={}){
-  const models=createLocalCharacters(options),actors=[],conversations=new Map(),entities=new Map(),aiControls=new Map();
-  let playerEntity=null,groundY=0,jumpVelocity=0,jumping=false;
+  const models=createLocalCharacters(options),actors=[],deferred=[],conversations=new Map(),entities=new Map(),aiControls=new Map();
+  let playerEntity=null,groundY=0,jumpVelocity=0,jumping=false,hydrateTimer=0;
+  const maxActive=Number.isFinite(options.maxActive)?options.maxActive:Infinity;
+
+  function hydrateOne(item){
+    const idx=deferred.indexOf(item);
+    if(idx>=0)deferred.splice(idx,1);
+    const actor=models.attach(item.entity,item.file,item.targetHeight);
+    item.entity.userData.visualReady=true;item.entity.userData.character=actor;actors.push(actor);
+    return actor;
+  }
 
   function attach(entity,file,height){
     const isPlayer=file==='player'||!entity.userData.name;
@@ -30,6 +39,11 @@ export function createCharacters(options={}){
     }
     // Discard legacy world placeholders before the first rendered frame.
     for(const child of [...entity.children])child.removeFromParent();
+    if(options.lazy){
+      entity.userData.visualReady=false;
+      deferred.push({entity,file,targetHeight});
+      return null;
+    }
     const actor=models.attach(entity,file,targetHeight);
     entity.userData.visualReady=true;entity.userData.character=actor;actors.push(actor);
     return actor;
@@ -40,6 +54,8 @@ export function createCharacters(options={}){
 
   function stageConversation(entity){
     if(!playerEntity||!entity||entity===playerEntity)return;
+    const pending=deferred.find(d=>d.entity===entity);
+    if(pending)hydrateOne(pending);
     if(bodyBusy(entity))return;
     const dx=playerEntity.position.x-entity.position.x,dz=playerEntity.position.z-entity.position.z;
     let d=Math.hypot(dx,dz),nx=0,nz=1;if(d>.001){nx=dx/d;nz=dz/d;}
@@ -126,6 +142,20 @@ export function createCharacters(options={}){
   window.__JOHANSSON_CHARACTER_CONTROL__=Object.freeze({list:listCharacters,get:getCharacter,moveNPC,faceCharacter,gesture:commandGesture,release:releaseCharacter,setExpression,setSpeaking,feel});
 
   function update(dt){
+    if(deferred.length&&playerEntity&&actors.length<maxActive){
+      hydrateTimer-=dt;
+      if(hydrateTimer<=0){
+        hydrateTimer=0.4;
+        let best=null,bestD2=26*26;
+        for(const item of deferred){
+          if(!item.entity.parent||!item.entity.visible)continue;
+          const dx=item.entity.position.x-playerEntity.position.x,dz=item.entity.position.z-playerEntity.position.z;
+          const d2=dx*dx+dz*dz;
+          if(d2<bestD2){bestD2=d2;best=item;}
+        }
+        if(best)hydrateOne(best);
+      }
+    }
     updateAIControls(dt);
     const now=performance.now();
     for(const [entity,c] of conversations){if(c.until<=now||bodyBusy(entity)){conversations.delete(entity);continue;}entity.position.x=c.x;entity.position.z=c.z;if(playerEntity)entity.rotation.y=turnToward(entity.rotation.y,faceYaw(entity.position,playerEntity.position),dt,7);}
