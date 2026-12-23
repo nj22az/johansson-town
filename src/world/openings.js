@@ -43,6 +43,8 @@ export const OPENINGS=Object.freeze([
  // Behind the quay's coping, not on it: the 24 cm coping (ground step 2, 2026-10-21) is a full step up, and standing on its
  // 0.6 m top between a bollard and the fuel box he could step down only by its full height.
  {id:'fishing-boat',docks:true,weight:2,hours:[0,1440],stand:[16.8,-48.6],facing:0,caption:'The quay · a fishing boat alongside.'},
+ // Readable Milestone 1 route start: outside Sakura Shōten / Minato Market with sign & Main Street exit legible at phone height.
+ {id:'market',weight:2,hours:[0,1440],stand:[-2.2,-28.0],facing:Math.PI/2,caption:'Sakura Shōten · Main Street runs south to Rosie’s Laundry and north to the ferry quay.'},
  // Beside the ferry's landing sign (ferry-quick-crossing.js), looking out across the strait to Kitano-jima.
  {id:'landing-sign',docks:true,weight:2,hours:[0,1440],stand:[-2.6,-70.4],facing:-.89,caption:'The ferry landing · Kitano-jima across the strait.'},
 ]);
