@@ -2333,8 +2333,8 @@ else {
 // After two interrupted launches in a row this one runs reduced (render/startup-recovery.js). Say so, and give
 // the full look back with one press: the player's own request wins for the next launch.
 if(startupRecovery.recovering){
- const restore=document.createElement('button');restore.id='fullGraphics';restore.textContent='Reduced graphics after a restart · Restore full graphics';
- restore.style.cssText='position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10000;padding:12px 16px;background:#fff2d3;color:#294b60;border:2px solid #294b60;border-radius:14px;font:700 15px sans-serif';
+ const restore=document.createElement('button');restore.id='fullGraphics';restore.textContent='Lite graphics · Tap for full';
+ restore.style.cssText='position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10000;padding:6px 14px;background:rgba(255,250,238,.92);color:#1f2a25;border:1px solid rgba(31,42,37,.22);border-radius:999px;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)';
  restore.onclick=()=>activities.saveBeforeLeaving(()=>{const url=new URL(location.href);url.searchParams.set('graphics','full');location.href=url.href;});
  document.body.append(restore);
 }

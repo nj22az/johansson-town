@@ -36,25 +36,24 @@ export function createStartupRecovery({storage,now=()=>Date.now(),search='',even
 export function graphicsProfile({mobile=false,tablet=false,ios=false,safe=false,reduced=safe}={}){
  const phone=mobile&&!tablet;
  // iPhone Safari enforces a strict per-tab WebKit Jetsam RAM ceiling (~350-450 MB).
- // Allocating 3x DPR + 4x MSAA HalfFloat render targets (~240 MB VRAM) triggers "A problem repeatedly occurred".
- // Keep phones lean (1.5x DPR, 1.2M px cap, 0 MSAA, no shadow map, lazy shader compile), iPads balanced (1.75x, 2x MSAA),
- // and desktops full quality.
+ // Use single-pass rendering (postprocess:false, 0 MSAA, no shadow map, 1.25x DPR / 650k px cap) on phones
+ // so iPhone Safari never hits "A problem repeatedly occurred", while keeping iPads and Desktop on full pipeline.
  const retina=tablet&&ios&&!safe;
- const canvasPixels=safe?650000:phone?1200000:retina?1900000:mobile?2000000:null;
+ const canvasPixels=safe||phone?650000:retina?1900000:mobile?2000000:null;
  return Object.freeze({
-  dpr:safe?1:phone?1.5:retina?1.75:mobile?1.75:2,
+  dpr:safe?1:phone?1.25:retina?1.75:mobile?1.75:2,
   shadows:!safe&&!phone,
   shadowSize:safe||phone?0:mobile?1024:2048,shadowRadius:26,
-  antialias:false,
+  antialias:phone&&!safe,
   samples:safe||phone?0:mobile?2:4,
   pixelBudget:canvasPixels??(mobile?2.0e6:4.6e6),
   superScale:safe||mobile?1:1.25,
   precompile:!safe&&!phone,
   preferHalfFloat:true,
-  postprocess:!reduced,
+  postprocess:!reduced&&!safe&&!phone,
   streamDetails:!safe,
-  cinematic:!safe,
-  quietOpening:safe,
+  cinematic:!safe&&!phone,
+  quietOpening:safe||phone,
   canvasPixels,retina});
 }
 /** Bound the screen buffer too; an offscreen cap alone leaves the native canvas large. */
