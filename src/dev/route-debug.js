@@ -1,6 +1,7 @@
 // Dev-only route debug & verification hook for Milestone 1 (Minato Market -> Rosie's Laundry -> Ferry Quay).
 // Activated only when ?debug=1, ?audit=1, or localhost/127.0.0.1 is used.
 import * as THREE from '../../vendor/three.module.js';
+import { createCharacterTrace } from './character-trace.js';
 
 export const ROUTE_VIEWS = Object.freeze({
   marketThreshold: Object.freeze({ x: -2.2, z: -28.0, yaw: Math.PI / 2, pitch: -0.02, label: 'Minato Market (Sakura Shōten) threshold' }),
@@ -26,14 +27,16 @@ export function installRouteDebug({
   let firstPlayableAt = null;
   let overheadSpec = null;
   const assetErrors = [];
+  const trace = createCharacterTrace({ getPeople, getPlayer: () => player });
   const prevOnError = THREE.DefaultLoadingManager.onError;
   THREE.DefaultLoadingManager.onError = (url) => {
     assetErrors.push(String(url));
     prevOnError?.(url);
   };
 
-  function tick() {
+  function tick(dt = 1 / 60) {
     frames++;
+    trace.tick(dt);
     if (firstPlayableAt === null && getStarted?.()) {
       firstPlayableAt = Math.round(performance.now());
     }
@@ -126,6 +129,7 @@ export function installRouteDebug({
     cameraAt,
     framePortrait,
     clearOverhead,
+    trace,
     setTime: (m) => setTimeMinutes?.(m),
     setWeather: (k) => setWeatherKind?.(k),
     isOverhead: () => !!overheadSpec,
