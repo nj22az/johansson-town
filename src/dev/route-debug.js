@@ -99,6 +99,21 @@ export function installRouteDebug({
     return { name: 'Johansson', pos: camPos };
   }
 
+  function teleport(x, z, yaw = 0, pitch = 0) {
+    cancelSpawn?.();
+    overheadSpec = null;
+    setThirdPerson?.(false, false);
+    standUpAt(x, z, yaw);
+    setYawPitch(yaw, pitch);
+    return true;
+  }
+
+  function cameraAt(pos, at) {
+    cancelSpawn?.();
+    overheadSpec = { pos: [...pos], at: [...at] };
+    return true;
+  }
+
   function clearOverhead() {
     overheadSpec = null;
   }
@@ -107,6 +122,8 @@ export function installRouteDebug({
     views: ROUTE_VIEWS,
     metrics,
     go,
+    teleport,
+    cameraAt,
     framePortrait,
     clearOverhead,
     setTime: (m) => setTimeMinutes?.(m),
