@@ -54,7 +54,7 @@ test('actual Minato collision and drawn floors carry Sakura walks to the consoli
   ['Higa Liquor',[4.8,8.75]],['Sakura flowers',SAKURA_FLOWER_STAND],['Nakamura',NAKAMURA_DESSERTS.approach],
   // The houses that stand (phase 4 took 4, 5 and 6 Kitahama and the Kinjō and Ōshiro houses), and the lane through the
   // cleared Nishi ground to the Front-Row yard, which stays the way to Tetsuo's door.
-  ...['kitahama-1','kitahama-3','kitahama-8'].map(id=>[id,plotGate(KITAHAMA.plots.find(p=>p.id===id)).door]),
+  ...['kitahama-1','kitahama-3'].map(id=>[id,plotGate(KITAHAMA.plots.find(p=>p.id===id)).door]),
   ...['higa'].map(id=>['Nishi '+id,plotGate(NISHI.plots.find(p=>p.id===id)).door]),['Nishi lane to the yard',[-30.85,1.5]],['Nishi cleared ground',[-30.85,-5.7]]];
  for(const [label,p] of destinations){
   const goal={x:p[0],z:p[1]},route=createWalkingRoute({start,goal,sample,margin:18,maxVisited:40000});

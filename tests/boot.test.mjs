@@ -31,9 +31,9 @@ import {residentCards,canonicalHomeSites} from '../src/people/home-directory.js'
 // Explicit post-consolidation addresses: removing a working door still fails this smoke.
 // Keep the visit expectation tied to this independent inventory, not the runtime's SITES.
 // The doctor's flat (home-clinic) went with Dr Kakazu on 22 October 2026: Nhung, the doctor now, lives at 3 Kitahama.
-const EXPECTED_SITES=['clinic','community-kitchen','form3d','frontrow','home-higa','home-kitahama-3','home-kitahama-8','home-kitahama-flat-3','home-kitahama-flat-4','home-kitano-2','izakaya','kitahama-shop','koban','market','mayor-home','office','onsen','ramen','resident-home-kenji','resident-home-mrs-sato','resident-home-thuan','school'];
-// Twelve core households after the 31 October Nakamura retirement, plus supporting accommodation and duty berths (CAST-CONSOLIDATION-REPORT.md; roster.js HOUSEHOLDS).
-const EXPECTED_HOME_DESTINATIONS=['ferry-chief-cabin','ferry-crew-cabin','ferry-engineer-duty-berth','ferry-officer-cabin','fujita-houseboat','home-higa','home-kitahama-3','home-kitahama-8','home-kitahama-flat-3','home-kitahama-flat-4','home-kitano-2','koban','mayor-home','office','resident-home-kenji','resident-home-mrs-sato','resident-home-thuan'];
+const EXPECTED_SITES=['clinic','community-kitchen','form3d','frontrow','home-higa','home-kitahama-3','home-kitahama-flat-3','home-kitahama-flat-4','home-kitano-2','izakaya','kitahama-shop','koban','market','mayor-home','office','onsen','ramen','resident-home-kenji','resident-home-thuan','school'];
+// Core households plus supporting accommodation and duty berths (CAST-CONSOLIDATION-REPORT.md; roster.js HOUSEHOLDS).
+const EXPECTED_HOME_DESTINATIONS=['ferry-chief-cabin','ferry-crew-cabin','ferry-engineer-duty-berth','ferry-officer-cabin','fujita-houseboat','home-higa','home-kitahama-3','home-kitahama-flat-3','home-kitahama-flat-4','home-kitano-2','koban','mainland-home-sato','mainland-home-uezu','mayor-home','office','resident-home-kenji','resident-home-thuan'];
 const root=resolve(new URL('..',import.meta.url).pathname);
 const fixtures=await import(pathToFileURL(resolve(root,'tests/fixtures.mjs')).href);
 import {provideCatalog} from './catalog-fixture.mjs';
@@ -103,6 +103,9 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
         getDrawingBufferSize(target){target.set(this.width*this.dpr,this.height*this.dpr);return target;}
         getRenderTarget(){return this.target;}
         setRenderTarget(target){this.target=target;}
+        getClearColor(c){return c;}
+        getClearAlpha(){return 1;}
+        setClearColor(){}
         clear(){}
         clearDepth(){}
       }
@@ -219,8 +222,12 @@ test('Published island boots, shares the wooden bookshop/workshop and visits eve
       directory();section('homes');assert.equal(find(home.id).dataset.travel,'locked','Show home remains walking-only after unlock');
       const before=api.player.position.clone();find(home.id).onclick();assert.deepEqual(api.player.position.toArray(),before.toArray(),'Unlocked Show home still marks a route');
       directory();section('homes');assert.equal(shortcut(home.id)?.dataset.travel,'ready','Occupied home shortcut: '+home.id);shortcut(home.id).onclick();
-      assert.ok(Math.hypot(api.player.position.x-home.x,api.player.position.z-home.z)<1.25,'Home shortcut arrives at its actual entrance: '+home.id);
-      assert.equal(api.environmentBlocked(api.player.position.x,api.player.position.z),false,'Home shortcut has standing clearance: '+home.id);
+      if(home.island==='mainland'||home.id.startsWith('mainland-')){
+        assert.deepEqual(api.player.position.toArray(),before.toArray(),'Cross-district mainland shortcut marks a route instead of teleporting into an unloaded district: '+home.id);
+      }else{
+        assert.ok(Math.hypot(api.player.position.x-home.x,api.player.position.z-home.z)<1.25,'Home shortcut arrives at its actual entrance: '+home.id);
+        assert.equal(api.environmentBlocked(api.player.position.x,api.player.position.z),false,'Home shortcut has standing clearance: '+home.id);
+      }
     }
     directory();section('places');assert.equal(find('frontrow').dataset.travel,'locked');assert.equal(shortcut('frontrow').dataset.travel,'ready');shortcut('frontrow').onclick();
     assert.ok(Math.hypot(api.player.position.x-books.door[0],api.player.position.z-books.door[2])<1.2);

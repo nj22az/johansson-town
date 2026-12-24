@@ -65,8 +65,8 @@
       "_resident-personalities-CKz-2YMe.js"
     ]
   },
-  "_game-BMjZ9oS-.js": {
-    "file": "game-BMjZ9oS-.js",
+  "_game-BvuxMxc8.js": {
+    "file": "game-BvuxMxc8.js",
     "name": "game",
     "isDynamicEntry": true,
     "imports": [
@@ -95,7 +95,6 @@
       "src/world/mainland.js",
       "_compact-shops-Bb-spgb1.js",
       "_compact-shops-Bb-spgb1.js",
-      "_spector.bundle-_JPoFEkN.js",
       "src/music/concert.js"
     ]
   },
@@ -169,11 +168,6 @@
       "_hat-models-B5wNZzTm.js"
     ]
   },
-  "_spector.bundle-_JPoFEkN.js": {
-    "file": "spector.bundle-_JPoFEkN.js",
-    "name": "spector.bundle",
-    "isDynamicEntry": true
-  },
   "_staff-bench-DVv-ANpC.js": {
     "file": "staff-bench-DVv-ANpC.js",
     "name": "staff-bench",
@@ -232,7 +226,7 @@
     ]
   },
   "src/boot.js": {
-    "file": "boot-_ZQuYKP0.js",
+    "file": "boot-7GFFRoYq.js",
     "name": "boot",
     "src": "src/boot.js",
     "isEntry": true,
@@ -244,7 +238,7 @@
       "_pixar-zCZRGNav.js",
       "_pixar-zCZRGNav.js",
       "touch-ui.js?ui=controls-3",
-      "_game-BMjZ9oS-.js",
+      "_game-BvuxMxc8.js",
       "webmcp.js",
       "webmcp-characters.js"
     ]
@@ -360,13 +354,13 @@
     ]
   },
   "src/world/mainland.js": {
-    "file": "mainland-DTwH7Gxe.js",
+    "file": "mainland-BZgHfVzs.js",
     "name": "mainland",
     "src": "src/world/mainland.js",
     "isDynamicEntry": true,
     "imports": [
       "_compact-shops-Bb-spgb1.js",
-      "_game-BMjZ9oS-.js",
+      "_game-BvuxMxc8.js",
       "_halloween-CSWlStzl.js",
       "_fish-DWyazf3a.js",
       "_actors-CrqoO8Jd.js",
