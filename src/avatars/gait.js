@@ -53,7 +53,7 @@ export const PERSONAL_GAITS=Object.freeze({
  'Christina':{stride:.72,bounce:.45,lift:.55,lean:.16,carry:'behind',tics:['nod','sky'],ticEvery:[10,20]},
  'Officer Mori':{stride:1.15,bounce:.6,arms:1.2,elbow:.2,swagger:.5,lean:-.02,carry:'stiff',tics:['glance','glance','watch'],ticEvery:[6,12]},
  Vy:{bounce:1.5,lift:1.3,arms:1.1,headBob:.04,tics:['skip','hum','hair'],ticEvery:[5,10]},
- Thuan:{stride:1.05,bounce:1.1,arms:1,lean:.03,tics:['glance','hum','hair'],ticEvery:[8,15]},
+ Thuan:{stride:1.02,bounce:.68,lift:.86,arms:.88,lean:.025,swagger:.85,sway:.03,headBob:.01,tics:['glance','hum','hair'],ticEvery:[8,15]},
  Thao:{stride:1.08,bounce:.9,swagger:1.4,sway:.05,carry:'pockets',tics:['glance','hum'],ticEvery:[9,16]},
  Nhung:{stride:.9,bounce:.9,arms:.7,headBob:.02,tics:['sky','hair'],ticEvery:[9,18]},
  Johansson:{stride:1.04,bounce:.67,lift:.88,arms:.82,lean:.025,swagger:.85,sway:.028,headBob:.008,toe:.045,carry:'swing',stableLook:true,tics:['sky','watch','glance'],ticEvery:[13,23]},
