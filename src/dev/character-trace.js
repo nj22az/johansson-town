@@ -24,14 +24,14 @@ function findAvatarBones(entity) {
   return byName;
 }
 
-export function createCharacterTrace({ getPeople, getPlayer }) {
+export function createCharacterTrace({ getPeople, getPlayer, getJohanssonRoot }) {
   const v = new THREE.Vector3();
   let active = false;
   let elapsed = 0;
   let targets = [];
 
   function resolveEntity(name) {
-    if (name === 'Johansson') return getPlayer?.() || null;
+    if (name === 'Johansson') return getJohanssonRoot?.() || getPlayer?.() || null;
     const people = getPeople?.() || [];
     const hit = people.find((p) => p?.profile?.name === name || p?.name === name);
     return hit?.g || hit?.entity || null;
