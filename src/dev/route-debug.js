@@ -19,7 +19,7 @@ export function isDevDebugEnabled() {
 export function installRouteDebug({
   renderer, camera, player, groundHeight, standUpAt, setYawPitch,
   getYawPitch, getZone, getRoom, getJumping, setTimeMinutes, setWeatherKind,
-  setThirdPerson, getStartup, getStarted, cancelSpawn, getPeople,
+  setThirdPerson, getStartup, getStarted, cancelSpawn, getPeople, getJohanssonRoot,
 }) {
   if (!isDevDebugEnabled()) return { tick() {} };
 
@@ -27,7 +27,7 @@ export function installRouteDebug({
   let firstPlayableAt = null;
   let overheadSpec = null;
   const assetErrors = [];
-  const trace = createCharacterTrace({ getPeople, getPlayer: () => player });
+  const trace = createCharacterTrace({ getPeople, getPlayer: () => player, getJohanssonRoot });
   const prevOnError = THREE.DefaultLoadingManager.onError;
   THREE.DefaultLoadingManager.onError = (url) => {
     assetErrors.push(String(url));
