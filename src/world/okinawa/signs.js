@@ -83,7 +83,9 @@ export function poster({title,lines=[],bg='#f4e7c4',ink='#2b2b2b',band='#d0572f'
   ctx.fillStyle=band;ctx.fillRect(0,0,w,70);
   ctx.fillStyle='#fff';ctx.font=`bold 40px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';signText(ctx,japaneseSign(title),w/2,36,w-24,40);
   ctx.fillStyle=ink;ctx.font=`bold 24px ${SANS}`;
-  lines.forEach((line,i)=>signText(ctx,line,w/2,112+i*40,w-28,24));
+  const step=lines.length>1?Math.min(40,Math.floor((h-120)/(lines.length-1))):40;
+  const startY=lines.length>6?98:112;
+  lines.forEach((line,i)=>signText(ctx,line,w/2,startY+i*step,w-28,24));
  });
 }
 
