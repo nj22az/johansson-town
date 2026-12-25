@@ -197,7 +197,7 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
  panel('Punch card notice',.55,.4,[PS.x,PS.h+.42,hd-.012],Math.PI,(x,cw,ch)=>{x.fillStyle='#f6e7c4';x.fillRect(0,0,cw,ch);x.fillStyle='#c8392e';x.fillRect(0,0,cw,ch*.28);x.fillStyle='#fff';x.font=`700 ${ch*.18}px system-ui`;x.textAlign='center';x.fillText('SAKURA',cw/2,ch*.18);x.fillStyle='#2b2b2b';x.font=`600 ${ch*.12}px system-ui`;x.fillText('FERRY PUNCH CARDS',cw/2,ch*.48);x.fillText('sold at Sakura',cw/2,ch*.68);x.fillText('honour box',cw/2,ch*.86);},256);
  spot([PS.x,1,PS.z-.5],'Look at the punch card shelf',()=>action('read','Ferry punch cards','Ferry punch cards are sold at Sakura. Thuan keeps this shelf stocked with leaflets; the cards themselves are sold at Sakura, over the counter.'));
  // The stair up the east wall to the Harbour Office.
- panel('Harbour Office sign',.9,.24,[ST.x0-.05,1.75,-1.25],-Math.PI/2,(x,cw,ch)=>{x.fillStyle='#3e463f';x.fillRect(0,0,cw,ch);x.fillStyle='#f3ecd8';x.font=`700 ${ch*.5}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText('HARBOUR OFFICE ↑',cw/2,ch/2);},384);
+ panel('Harbour Office sign',.76,.20,[ST.x0-.05,2.08,-.85],-Math.PI/2,(x,cw,ch)=>{x.fillStyle='#3e463f';x.fillRect(0,0,cw,ch);x.strokeStyle='#c9be9e';x.lineWidth=4;x.strokeRect(4,4,cw-8,ch-8);x.fillStyle='#f3ecd8';x.font=`700 ${ch*.40}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText('HARBOUR OFFICE ↑',cw/2,ch/2,cw-28);},384);
  spot([ST.x0-.35,1.2,ST.footZ-.75],'Go up to the Harbour Office',upstairs);
  // indoors on the hall's floor, so no concrete pad; its collider is its own footprint (it faces -x: its depth along x)
  const V=PL.vending;
