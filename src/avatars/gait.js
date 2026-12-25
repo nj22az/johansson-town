@@ -61,7 +61,7 @@ export const PERSONAL_GAITS=Object.freeze({
  'Sverker':{stride:1.05,bounce:.7,arms:.8,toe:.12,carry:'behind',tics:['sky','watch']},
  // (awkward, the owner, 28 October 2026: "can you make Tetsuo look more awkward": a stooped, head-first, bouncy walk, the
  // arms held stiff and close, no swagger, the feet a little turned in, and nervous glances and a rub of his bald head)
- Tetsuo:{stride:.88,bounce:1.25,lift:1.2,arms:.42,elbow:.22,swagger:.25,lean:.08,headBob:.04,toe:-.06,carry:'swing',
+ Tetsuo:{stride:.88,bounce:.76,lift:.82,arms:.42,elbow:.22,swagger:.25,lean:.08,headBob:.025,toe:-.06,carry:'swing',
   tics:['glance','glance','hair','nod','watch'],ticEvery:[5,10]},
 });
 /**
