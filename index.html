@@ -44,7 +44,7 @@
 <link rel="modulepreload" data-town-runtime href="./runtime/resident-personalities-XuTgzXmT.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/fish-DtpAZ2kK.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-Cxm39w0b.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-BBfYoB8L.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-Dd67yQdw.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
 </head>
@@ -455,7 +455,7 @@
 <div id="iosFullscreen" class="modal hidden"><div class="modal-card"><h2>INSTALL JOHANSSON WORLD</h2><p>On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen, and turn on Open as Web App if offered. Open the town from its new icon. Your save stays on this device; installed apps and Safari may have separate saves. Reopen while online to get the latest town updates. Previously visited content can load offline.</p><button id="closeFullscreenHelp">CLOSE</button></div></div>
 <script src="./public-names.js?h=98df3e64"></script>
 <script src="./resident-guide.js?h=ef68a2da"></script>
-<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-Ctl_4jss.js";</script>
+<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-orSUdAgU.js";</script>
 <script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-MJfBu7lP.js";</script>
 <script src="./landing.js?h=cbd8631f"></script>
 <script>
@@ -694,7 +694,7 @@ import {unlockTownAudio} from './runtime/audio-B9QdFXM_.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-Cxm39w0b.js'); } catch (error) {
+    try { await import('./runtime/boot-BBfYoB8L.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;

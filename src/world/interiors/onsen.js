@@ -278,9 +278,26 @@ export function buildOnsenInterior({room,reg,action,exit,people=()=>[]}){
   refusal:()=>isPowered(CHAIR_LOAD)?null:isLive('main')?ONSEN_MASSAGE.circuitDown:ONSEN_MASSAGE.houseDark,
   start:()=>isPowered(CHAIR_LOAD)&&!power.isRunning(CHAIR_LOAD)&&power.switchOn(CHAIR_LOAD)};
  const clock=new THREE.Group();clock.position.set(0,2.45,R.hall.front+.08);room.add(clock);
- clock.add(new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.04,24).rotateX(Math.PI/2),mat(0xf6f1e6,.5)));
- const hands=[new THREE.Mesh(new THREE.BoxGeometry(.012,.13,.01),mat(0x222222)),new THREE.Mesh(new THREE.BoxGeometry(.008,.17,.01),mat(0x222222))];
+ clock.add(new THREE.Mesh(new THREE.CylinderGeometry(.215,.215,.038,28).rotateX(Math.PI/2),mat(0x4e3524,.65)));
+ const dialTex=(()=>{
+  if(typeof document==='undefined'||!document.createElement)return null;
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');if(!x)return null;
+  x.fillStyle='#f6f1e6';x.beginPath();x.arc(128,128,124,0,Math.PI*2);x.fill();
+  x.strokeStyle='#4e3524';x.lineWidth=6;x.beginPath();x.arc(128,128,120,0,Math.PI*2);x.stroke();
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6-Math.PI/2,major=i%3===0,r0=major?92:100,r1=112;
+   x.strokeStyle='#2b221a';x.lineWidth=major?5:3;
+   x.beginPath();x.moveTo(128+Math.cos(a)*r0,128+Math.sin(a)*r0);x.lineTo(128+Math.cos(a)*r1,128+Math.sin(a)*r1);x.stroke();
+  }
+  x.fillStyle='#2b221a';x.font='700 26px serif';x.textAlign='center';x.textBaseline='middle';
+  for(const [n,a] of [['12',-Math.PI/2],['3',0],['6',Math.PI/2],['9',Math.PI]])x.fillText(n,128+Math.cos(a)*74,128+Math.sin(a)*74);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+ })();
+ const dial=new THREE.Mesh(new THREE.CircleGeometry(.192,28),dialTex?new THREE.MeshStandardMaterial({map:dialTex,roughness:.55}):mat(0xf6f1e6,.5));
+ dial.position.z=.022;clock.add(dial);
+ const hands=[new THREE.Mesh(new THREE.BoxGeometry(.012,.11,.01),mat(0x222222)),new THREE.Mesh(new THREE.BoxGeometry(.008,.15,.01),mat(0x222222))];
  for(const h of hands){h.geometry.translate(0,h.geometry.parameters.height/2,0);h.position.z=.03;clock.add(h);}
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.014,12).rotateX(Math.PI/2),mat(0xb89648,.35,.6));pin.position.z=.033;clock.add(pin);
  // The noren into the changing room.
  // Noren, getabako, milk cooler, the tatami corner and the rest: onsen-lobby.js.
  const lobby=buildOnsenLobby({room,R,box,cyl,rect,mat,anchor,seat,action,seats:ONSEN_SEATS});

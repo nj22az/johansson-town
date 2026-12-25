@@ -147,7 +147,7 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  // Ground: the glass doors, the counter window, the lobby's side window over the stair foot, the stair's window, the
  // holding room's high window (barred outside), the WC's.
  pane(G,'+z',1.7,2.9,0,2.1);
- pane(G,'+z',-2.6,-1.0,.95,2.05);pane(G,'+x',1.0,2.6,1.0,2.0);pane(G,'+x',-1.06,-.4,1.25,1.95);pane(G,'-x',-1.1,-.5,1.9,2.3);pane(G,'-z',-3.25,-2.75,1.6,1.9);
+ pane(G,'+z',-2.6,-1.0,.95,2.05);pane(G,'+x',1.0,2.6,1.0,2.0);pane(G,'+x',-1.06,-.4,2.25,2.85);pane(G,'-x',-1.1,-.5,1.9,2.3);pane(G,'-z',-3.25,-2.75,1.6,1.9);
  // Upstairs: his two windows over Main Street, the plaza window by the desk, the back room's and the north ones.
  pane(U,'+z',-2.4,-.6,FLOOR2+.88,FLOOR2+2.08);pane(U,'+z',.8,2.6,FLOOR2+.88,FLOOR2+2.08);pane(U,'+x',.8,2.4,FLOOR2+.88,FLOOR2+2.08);
  pane(U,'+x',-1.6,-.4,FLOOR2+.88,FLOOR2+2.08);pane(U,'-x',1.2,2.6,FLOOR2+.88,FLOOR2+1.88);pane(U,'-x',-1.0,-.2,FLOOR2+.88,FLOOR2+1.88);
@@ -254,7 +254,7 @@ export function buildPoliceStationInterior({site,room,reg,collider=()=>{},action
  spot(ground,[2.55,1.0,-1.3],'Open the typhoon cupboard','inspect','The typhoon cupboard','Under the stairs: torches, spare batteries, a coil of rope, sandbags, a battery radio, a megaphone and a tin of hard biscuits. When a typhoon warning comes, the whole cupboard goes over to the town hall, where people wait out the storm.');
  // The sign on the newel post at the foot: upstairs is private.
  G.rod([st.x0+.02,0,st.z1-.02],[st.x0+.02,1.05,st.z1-.02],.03,C.timberDark);
- G.sign(plate('Staff only',{w:512,h:80}),.62,.1,st.x0+.36,1.12,st.z1+.02,{name:'Stair private sign',depth:.015});
+ G.sign(plate('Staff only',{w:512,h:96}),.48,.11,st.x0+.26,.96,st.z1+.02,{name:'Stair private sign',depth:.015});
  spot(ground,[2.7,1.4,2.1],'Read the sign at the stairs','read','Staff only','Private: the officer’s quarters. Officer Mori lives upstairs. He works the night patrol and sleeps in the morning, so please ring the bell at the counter rather than come up.');
  // The back door, under the head of the stairs, out to the yard and the patrol car.
  G.block(B.maxX-.06,B.maxX-.01,0,2.05,-3.12,-2.28,0x7d8f86);G.box(.04,.04,.12,B.maxX-.08,1.0,-2.4,C.grey);
