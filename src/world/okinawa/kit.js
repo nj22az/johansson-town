@@ -159,8 +159,8 @@ export function createKit({shadows=false}={}){
   g.setAttribute('position',new THREE.Float32BufferAttribute(tris.flat(),3));
   g.computeVertexNormals();
   add(g,trs(x,y,z,0,ry),hex,finish);
-  // The underside of the eaves, so the roof has a thickness from below.
-  box(w+overhang*2,.08,d+overhang*2,x,y-.02,z,0x6b4a3a,{ry});
+  // The underside of the eaves, seated cleanly below the roof tile plane so tiles never bleed through.
+  box(w+overhang*2-.02,.08,d+overhang*2-.02,x,y-.042,z,0x6b4a3a,{ry});
   g.dispose();
  }
  /** A gable roof, ridge along x. */

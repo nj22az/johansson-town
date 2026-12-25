@@ -344,7 +344,7 @@ export function blockWall(kit,x0,z0,x1,z1,{height=1.35,thickness=.2,gaps=[],colo
  for(const [s0,s1] of runs){
   const len=s1-s0,mid=(s0+s1)/2,[x,z]=alongX?[mid,fixed]:[fixed,mid],[w,d]=alongX?[len,thickness]:[thickness,len];
   kit.box(w,base,d,x,base/2,z,colour);
-  kit.box(w,band,d*.9,x,base+band/2,z,colour,{finish:'hana'});
+  kit.box(alongX?w:w*.9,band,alongX?d*.9:d,x,base+band/2,z,colour,{finish:'hana'});
   kit.box(alongX?w+.04:thickness+.08,.06,alongX?thickness+.08:d+.04,x,base+band+.03,z,0xcfc8b6);
   for(const u of [s0,s1]){const [px,pz]=alongX?[u,fixed]:[fixed,u];kit.box(thickness+.12,height+.12,thickness+.12,px,(height+.12)/2,pz,0xd8d1bf);}
   const [cw,cd]=alongX?[len+.1,thickness+.1]:[thickness+.1,len+.1];
