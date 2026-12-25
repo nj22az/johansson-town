@@ -67,8 +67,8 @@ export function buildWestShop({parent,site,register,enter,label,colliders,shadow
  for(const side of [-1,1]){
   const [z0,z1]=side<0?[z-half-.22,z-half]:[z+half,z+half+.22];
   kit.block(back-.22,WEST_FRONT,0,H,z0,z1,wall);
-  // The corner pier, flush with the shopfront, closes the frontage to the side wall.
-  kit.block(WEST_FRONT-.3,WEST_FRONT,0,H,side<0?z-half:z+half-.3,side<0?z-half+.3:z+half,wall);
+  // The corner pier, flush with the shopfront, closes the frontage to the side wall (stops below upper storey to prevent coplanar z-fighting).
+  kit.block(WEST_FRONT-.3,WEST_FRONT,0,SHOPFRONT+.12,side<0?z-half:z+half-.3,side<0?z-half+.3:z+half,wall);
  }
  // Upper storey front, the fascia band over the shop, and a concrete hood above it.
  kit.block(WEST_FRONT-.22,WEST_FRONT,SHOPFRONT+.12,H,z-half,z+half,wall);
@@ -85,7 +85,7 @@ export function buildWestShop({parent,site,register,enter,label,colliders,shadow
  kit.box(.26,.5,.72,WEST_FRONT+.14,G+1.0,z+half-.75,0xe2e0d8);
  kit.box(.02,1.4,.16,WEST_FRONT+.01,G+.2,z+half-.75,0xa9a397);
  // Roof: parapet ring and coping, the tank on its frame, an aerial, rebar stubs.
- for(const [x0,x1,z0,z1] of [[back-.22,WEST_FRONT,z-half-.22,z-half-.08],[back-.22,WEST_FRONT,z+half+.08,z+half+.22],[back-.22,back-.08,z-half-.22,z+half+.22],[WEST_FRONT-.14,WEST_FRONT,z-half-.22,z+half+.22]])
+ for(const [x0,x1,z0,z1] of [[back-.22,WEST_FRONT-.14,z-half-.22,z-half-.08],[back-.22,WEST_FRONT-.14,z+half+.08,z+half+.22],[back-.22,back-.08,z-half-.08,z+half+.08],[WEST_FRONT-.14,WEST_FRONT,z-half-.22,z+half+.22]])
   kit.block(x0,x1,H,H+GRID.parapet,z0,z1,wall);
  kit.block(WEST_FRONT-.18,WEST_FRONT+.04,H+GRID.parapet,H+GRID.parapet+.08,z-half-.22,z+half+.22,trim);
  kit.block(back,WEST_FRONT-.01,H-.05,H+.02,z-half,z+half,slab);

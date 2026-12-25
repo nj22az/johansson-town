@@ -161,9 +161,9 @@ export function buildMilestone1Route({ parent, groundHeight }) {
     root.add(g);
   }
 
-  // 1. Market junction signpost (outside Sakura Shōten / Minato Market)
+  // 1. Market junction signpost (outside Sakura Shōten / Minato Market, clear of the produce table)
   addSignpost({
-    x: -6.15, z: -24.4, yaw: Math.PI / 2,
+    x: -6.15, z: -22.2, yaw: Math.PI / 2,
     title: 'MINATO MAIN STREET · 港通り',
     accent: '#8a485e',
     name: 'Route Sign · Market Junction',
@@ -252,7 +252,7 @@ export function buildMilestone1Route({ parent, groundHeight }) {
   lampHeadMat.userData.keepPhysical = lampHeadMat.userData.keepPhysicalStrict = true;
   const bollardBodyGeo = new THREE.CylinderGeometry(0.055, 0.068, 0.72, 10);
   const bollardCapGeo = new THREE.CylinderGeometry(0.062, 0.062, 0.11, 10);
-  for (const bz of [-36.5, -24.4, -12.0, 0.6, 16.4]) {
+  for (const bz of [-36.5, -23.0, -12.0, 1.5, 17.3]) {
     const bx = -6.02;
     const by = groundHeight(bx, bz);
     const b = new THREE.Group();
