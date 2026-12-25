@@ -121,11 +121,39 @@ export const TOWN_PAPERS=[
     "source": "notice:Map of the strait"
   },
   {
+    "type": "Flyer",
+    "title": "Port Terminal notice board",
+    "organisation": "Town Services",
+    "text": "• Ferry horn: sounds two minutes before every Minato Maru departure.\n• Typhoon notice: crossings pause above 15 m/s sustained winds; shelter opens at Minato Town Hall.\n• Lost property: hand in or claim at Ms Ganaha’s window (12:00–22:15) or at the Police Box.\n• Evening boat to Naha: boards at the outer pier from 17:00.",
+    "source": "notice:Port Terminal notice board"
+  },
+  {
+    "type": "Notice",
+    "title": "Hall fire extinguisher",
+    "organisation": "Town Services",
+    "text": "A red ABC dry-powder cylinder bolted beside the entrance doors. Its inspection tag is stamped by Minato Port Authority — next check due in October.",
+    "source": "notice:Hall fire extinguisher"
+  },
+  {
+    "type": "Flyer",
+    "title": "Kitano-jima travel poster",
+    "organisation": "Town Services",
+    "text": "“北野島へ · KITANO-JIMA” — a screen-printed island tourism poster showing the ferry crossing the turquoise strait toward the airport headland.",
+    "source": "notice:Kitano-jima travel poster"
+  },
+  {
     "type": "Notice",
     "title": "Ferry punch cards",
     "organisation": "Town Services",
-    "text": "Ferry punch cards are sold at Sakura. Thuan keeps this shelf stocked with leaflets; the cards themselves are sold at Sakura, over the counter.",
+    "text": "Ferry punch cards are sold at Sakura. Sue keeps this shelf stocked with leaflets; the cards themselves are sold at Sakura, over the counter.",
     "source": "notice:Ferry punch cards"
+  },
+  {
+    "type": "Notice",
+    "title": "Under-stair storeroom",
+    "organisation": "Town Services",
+    "text": "Locked. Spare life-jackets, mop buckets and timetable chalk live inside. The stairs to the Harbour Office start to your right, past the olive benches.",
+    "source": "notice:Under-stair storeroom"
   },
   {
     "type": "Notice",
