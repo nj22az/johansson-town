@@ -103,17 +103,36 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
 
  // ---- what lives on the model: glass, the pier view, light
  const view=panel('View of the pier',PL.pier.bays[2][1]-PL.pier.bays[0][0],PL.pier.head-PL.pier.sill,[-hw-.17,(PL.pier.sill+PL.pier.head)/2,(PL.pier.bays[0][0]+PL.pier.bays[2][1])/2],Math.PI/2,(x,cw,ch)=>{
-  const sky=x.createLinearGradient(0,0,0,ch*.55);sky.addColorStop(0,'#7fc0e6');sky.addColorStop(1,'#d8eef3');x.fillStyle=sky;x.fillRect(0,0,cw,ch*.55);
-  x.fillStyle='#e9f3f1';for(const [cx,cy,r] of [[.2,.18,.06],[.26,.16,.05],[.7,.12,.07],[.77,.14,.05]]){x.beginPath();x.arc(cx*cw,cy*ch,r*cw,0,7);x.fill();}
-  x.fillStyle='#7d8fa0';x.beginPath();x.moveTo(cw*.55,ch*.55);x.quadraticCurveTo(cw*.72,ch*.38,cw*.92,ch*.55);x.fill();
-  const sea=x.createLinearGradient(0,ch*.55,0,ch);sea.addColorStop(0,'#2fb5b8');sea.addColorStop(1,'#46d1c4');x.fillStyle=sea;x.fillRect(0,ch*.55,cw,ch*.45);
-  x.fillStyle='#d9d4c6';x.fillRect(0,ch*.78,cw,ch*.22);x.fillStyle='#2b3436';for(let b=.08;b<1;b+=.18)x.fillRect(b*cw,ch*.74,cw*.025,ch*.06);
-  x.fillStyle='#f4f1ea';x.fillRect(cw*.18,ch*.5,cw*.42,ch*.12);x.fillStyle='#2f5f6a';x.fillRect(cw*.18,ch*.6,cw*.42,ch*.04);x.fillStyle='#f4f1ea';x.fillRect(cw*.32,ch*.42,cw*.16,ch*.09);x.fillStyle='#c8392e';x.fillRect(cw*.41,ch*.36,cw*.03,ch*.07);
+  // Sunlit Okinawan sky & horizon
+  const sky=x.createLinearGradient(0,0,0,ch*.54);sky.addColorStop(0,'#6cb4de');sky.addColorStop(.7,'#b5dfee');sky.addColorStop(1,'#e6f2f0');x.fillStyle=sky;x.fillRect(0,0,cw,ch*.54);
+  // Layered summer clouds
+  x.fillStyle='rgba(252,250,244,0.92)';
+  for(const [cx,cy,rx,ry] of [[.18,.2,.09,.045],[.25,.18,.07,.04],[.12,.22,.06,.032],[.68,.15,.11,.05],[.76,.17,.08,.04],[.6,.18,.065,.035]]){x.beginPath();x.ellipse(cx*cw,cy*ch,rx*cw,ry*ch,0,0,Math.PI*2);x.fill();}
+  // Distant Kitano-jima silhouette & green headland
+  x.fillStyle='#728d96';x.beginPath();x.moveTo(cw*.56,ch*.54);x.quadraticCurveTo(cw*.72,ch*.37,cw*.92,ch*.54);x.fill();
+  x.fillStyle='#5c7b78';x.beginPath();x.moveTo(cw*.62,ch*.54);x.quadraticCurveTo(cw*.75,ch*.43,cw*.88,ch*.54);x.fill();
+  // Turquoise strait with wave glints
+  const sea=x.createLinearGradient(0,ch*.54,0,ch*.80);sea.addColorStop(0,'#1f9aa6');sea.addColorStop(.55,'#2eb8ba');sea.addColorStop(1,'#47cec2');x.fillStyle=sea;x.fillRect(0,ch*.54,cw,ch*.26);
+  x.fillStyle='rgba(240,252,250,0.38)';
+  for(let i=0;i<18;i++){const sx=((i*73)%92)/100*cw,sy=ch*(.57+(i%5)*.045);x.fillRect(sx,sy,cw*(.025+(i%3)*.015),ch*.007);}
+  // Minato Maru moored at the outer pier: hull, boot-top, portholes, superstructure, bridge, funnel, mast
+  x.fillStyle='#2a5864';x.fillRect(cw*.16,ch*.60,cw*.44,ch*.045);
+  x.fillStyle='#f4f0e6';x.beginPath();x.moveTo(cw*.15,ch*.50);x.lineTo(cw*.61,ch*.50);x.lineTo(cw*.59,ch*.60);x.lineTo(cw*.17,ch*.60);x.closePath();x.fill();
+  x.fillStyle='#3b6672';for(let p=0;p<7;p++){x.beginPath();x.arc(cw*(.21+p*.055),ch*.545,ch*.013,0,Math.PI*2);x.fill();}
+  x.fillStyle='#f7f3ea';x.fillRect(cw*.28,ch*.40,cw*.20,ch*.10);
+  x.fillStyle='#2e4c58';x.fillRect(cw*.30,ch*.425,cw*.16,ch*.038);
+  x.fillStyle='#d8d2c4';x.fillRect(cw*.39,ch*.33,cw*.04,ch*.07);x.fillStyle='#c8392e';x.fillRect(cw*.39,ch*.345,cw*.04,ch*.022);
+  x.strokeStyle='#4a5458';x.lineWidth=3;x.beginPath();x.moveTo(cw*.34,ch*.40);x.lineTo(cw*.34,ch*.29);x.stroke();
+  // Concrete outer pier apron, yellow safety edge, and mooring bollards
+  x.fillStyle='#d5cfc0';x.fillRect(0,ch*.78,cw,ch*.22);
+  x.fillStyle='#b8b09e';x.fillRect(0,ch*.78,cw,ch*.02);
+  x.fillStyle='#d4ad42';x.fillRect(0,ch*.805,cw,ch*.014);
+  for(let b=.08;b<.96;b+=.19){x.fillStyle='#2b3436';x.fillRect(b*cw,ch*.735,cw*.022,ch*.065);x.fillStyle='#e8e3d5';x.fillRect(b*cw,ch*.745,cw*.022,ch*.014);}
  },1024,true);
  view.name='View of the pier';
  const glass=new THREE.MeshStandardMaterial({color:0xcfe4ea,roughness:.08,transparent:true,opacity:.12,depthWrite:false});
  for(const [z0,z1] of PL.pier.bays)box('Pier window glass',[.01,PL.pier.head-PL.pier.sill,z1-z0],[-hw-.09,(PL.pier.sill+PL.pier.head)/2,(z0+z1)/2],glass,{parent:group});
- box('Glass doors',[PL.doors.width-.1,PL.doors.height-.06,.02],[PL.doors.x,PL.doors.height/2,hd+.1],new THREE.MeshStandardMaterial({color:0xa9cfd8,roughness:.12,transparent:true,opacity:.5}),{parent:group});
+ box('Glass doors',[PL.doors.width-.1,PL.doors.height-.06,.02],[PL.doors.x,PL.doors.height/2,hd+.1],new THREE.MeshStandardMaterial({color:0xc8e1e8,roughness:.12,transparent:true,opacity:.24,depthWrite:false}),{parent:group});
  box('Counter screen',[C.x1-C.x0,C.screen.top-C.screen.bottom-.05,.012],[(C.x0+C.x1)/2,(C.screen.top+C.screen.bottom)/2,C.screen.z],new THREE.MeshStandardMaterial({color:0xd5e3da,roughness:.16,transparent:true,opacity:.2,depthWrite:false}),{parent:group});
  group.add(new THREE.HemisphereLight(0xf6f2e6,0x8a8478,1.65));
  const windowLight=new THREE.DirectionalLight(0xfff4df,1.25);windowLight.name='Soft light from the pier windows';windowLight.position.set(-4,2.6,1.5);group.add(windowLight);
@@ -127,7 +146,7 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
  const windows=[
   {x:C.windows[0],title:'Cargo crossing',sub:'CARS WITH DRIVERS · ISLAND ERRANDS',go:()=>action('read','Cargo crossing','The same ferry carries passengers and occasional island deliveries. Drivers reverse their cars up its lowered ramp, stay aboard for the crossing, and drive off onto the cargo court. Some sailings carry no cars.')},
   {x:C.windows[1],title:'Kitano-jima ferry',sub:'KITANO-JIMA · '+(FERRY_FARE?'¥'+FERRY_FARE:'NO FARE THIS SEASON'),go:()=>action('airport-ferry')},
-  {x:C.windows[2],title:'Evening boat to Naha',sub:'17:00–21:30 · WITH THUAN',go:()=>naha()},
+  {x:C.windows[2],title:'Evening boat to Naha',sub:'17:00–21:30 · WITH SUE',go:()=>naha()},
  ];
  for(const win of windows){
   panel('Counter window sign',1.9,.28,[win.x,signY,face],0,(x,cw,ch)=>{x.fillStyle='#e3d9c4';x.fillRect(0,0,cw,ch);x.fillStyle='#36463d';x.textAlign='center';x.textBaseline='middle';x.font=`700 ${ch*.38}px ${GOTHIC}`;x.fillText(japaneseSign(win.title)===win.title?win.title.toUpperCase():japaneseSign(win.title),cw/2,ch*.36);x.font=`600 ${ch*.18}px system-ui`;x.fillText(win.sub,cw/2,ch*.78);},512);
@@ -143,7 +162,8 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
   const fit=(text,weight,size,y)=>{let px=size;do{x.font=`${weight} ${px}px system-ui`;}while(x.measureText(text).width>cw*.9&&--px>8);x.fillText(text,cw/2,y);};
   fit('WINDOW OPENS AT 12:00','700',ch*.34,ch*.34);fit('Morning tickets from the oiler at the gangway','600',ch*.22,ch*.72);},512);
  const closedPlate=group.getObjectByName('Window closed plate');
- const clerk=new THREE.Group();clerk.name='Ms Ganaha at the ticket window';clerk.position.set(mid,0,chairZ);clerk.rotation.y=Math.PI;group.add(clerk);   // facing the window
+ // Offset slightly right of the glass speak grille so Ms Ganaha's face is unobstructed from the counter.
+ const clerk=new THREE.Group();clerk.name='Ms Ganaha at the ticket window';clerk.position.set(mid+.26,0,chairZ);clerk.rotation.y=Math.PI;group.add(clerk);   // facing the window
  // Her face is painted on a canvas, so without a page (the room tests) the chair is empty.
  const ganaha=typeof document!=='undefined'&&document.createElement?buildAvatar(recipeFor(GANAHA.name),{shadows:false,faceSize:256}):null,ganahaMotion=ganaha&&createAvatarAnimator(ganaha);
  if(ganaha)clerk.add(ganaha.root);
@@ -162,16 +182,17 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
  }
  tick(0);
 
- // The departures board on the bulkhead: the town's actual services, never the reference's routes.
+ // The departures board on the bulkhead: the town's actual services, cleanly spaced columns.
  const B=PL.departuresBoard;
  panel('Departures board',B.w,B.h,[B.x,B.y,C.bulkhead.z1+.014],0,(x,cw,ch)=>{
-  x.fillStyle='#26362f';x.fillRect(0,0,cw,ch);x.strokeStyle='#c6bca7';x.lineWidth=ch*.045;x.strokeRect(0,0,cw,ch);x.fillStyle='#f0e9d8';x.textBaseline='middle';
-  x.font=`700 ${ch*.15}px ${GOTHIC}`;x.textAlign='left';x.fillText(japaneseSign('Departures'),cw*.04,ch*.15);x.font=`600 ${ch*.1}px system-ui`;x.fillText('DEPARTURES',cw*.26,ch*.15);
+  x.fillStyle='#24342d';x.fillRect(0,0,cw,ch);x.strokeStyle='#c6bca7';x.lineWidth=ch*.045;x.strokeRect(0,0,cw,ch);x.fillStyle='#f0e9d8';x.textBaseline='middle';
+  x.font=`700 ${ch*.15}px ${GOTHIC}`;x.textAlign='left';x.fillText(japaneseSign('Departures'),cw*.04,ch*.15);x.font=`600 ${ch*.1}px system-ui`;x.fillText('DEPARTURES',cw*.37,ch*.15);x.fillText('BERTH',cw*.73,ch*.15);
+  x.strokeStyle='rgba(240,233,216,0.28)';x.lineWidth=2;x.beginPath();x.moveTo(cw*.03,ch*.23);x.lineTo(cw*.97,ch*.23);x.stroke();
   // The Minato Maru's sailings out of Minato (ferry-timetable.js), two to a row, then the Naha boat.
   const out=FERRY_TIMETABLE.filter(s=>s.from==='town'&&s.to==='airport').map(s=>serviceTime(s.departs));
   const shiosaki=FERRY_TIMETABLE.filter(s=>s.from==='town'&&s.to==='mainland').map(s=>serviceTime(s.departs)).join(' ');
-  const rows=[[out.slice(0,2).join(' '),'KITANO-JIMA','Outer pier'],[out.slice(2).join(' '),'KITANO-JIMA','Cars & foot'],[shiosaki,'SHIOSAKI','Cars & foot'],['17:00','NAHA (evening)','Outer pier']];
-  x.font=`600 ${ch*.1}px ui-monospace,monospace`;rows.forEach(([t,dest,where],i)=>{const y=ch*(.31+i*.144);x.fillText(t,cw*.04,y);x.fillText(dest,cw*.22,y);x.fillText(where,cw*.68,y);});
+  const rows=[[out.slice(0,2).join('  '),'KITANO-JIMA','Outer pier'],[out.slice(2).join('  '),'KITANO-JIMA','Cars & foot'],[shiosaki,'SHIOSAKI','Cars & foot'],['17:00','NAHA (evening)','Outer pier']];
+  x.font=`600 ${ch*.095}px ui-monospace,monospace`;rows.forEach(([t,dest,where],i)=>{const y=ch*(.33+i*.155);x.fillStyle='#f6e6b8';x.fillText(t,cw*.04,y,cw*.30);x.fillStyle='#f0e9d8';x.fillText(dest,cw*.37,y,cw*.33);x.fillStyle='#c9d8cf';x.fillText(where,cw*.73,y,cw*.24);});
  },1024,true);
  spot([B.x,1.4,C.front+.55],'Read the departures board',()=>action('read','Ferry departures','The Minato Maru, the shared car and passenger ferry, crosses to Kitano-jima to her timetable and does not wait: out of Minato at 07:30, 08:45, 14:45 and 22:15, back from Kitano-jima at 08:08, 14:08, 21:38 and 22:45; her horn goes two minutes before she sails. Her Shiosaki car sailing leaves Minato at 10:10 and returns from the west linkspan at 11:40. The positioning trips run from Kitano at 09:32 and from Minato at 13:10. Buy a return passenger ticket at the airport-ferry window (Ms Ganaha, noon to 22:15; in the morning from the oiler at the gangway) and board from the outer pier. The evening boat to Naha opens at 17:00. Post and parcels are handled at the same window.'));
 
@@ -184,20 +205,57 @@ export function buildPortHall({room,reg,collider=()=>{},action,naha=()=>{},upsta
  // The door wall: the map of the strait and Sakura's punch-card leaflets by the doors.
  const SM=PL.strait;
  panel('Map of the strait',SM.w,SM.h,[SM.x,SM.y,hd-.012],Math.PI,(x,cw,ch)=>{
-  x.fillStyle='#bfe0e4';x.fillRect(0,0,cw,ch);x.fillStyle='#e8dcb4';x.strokeStyle='#6b6450';x.lineWidth=3;
-  x.beginPath();x.ellipse(cw*.3,ch*.55,cw*.14,ch*.2,-.3,0,7);x.fill();x.stroke();
-  x.beginPath();x.ellipse(cw*.62,ch*.62,cw*.07,ch*.08,0,0,7);x.fill();x.stroke();
-  x.fillRect(cw*.84,0,cw*.16,ch);x.strokeRect(cw*.84,0,cw*.16,ch);
-  x.setLineDash([10,8]);x.strokeStyle='#c8392e';x.lineWidth=4;x.beginPath();x.moveTo(cw*.36,ch*.7);x.quadraticCurveTo(cw*.6,ch*.85,cw*.84,ch*.5);x.stroke();
-  x.strokeStyle='#2b5a78';x.beginPath();x.moveTo(cw*.38,ch*.62);x.lineTo(cw*.56,ch*.62);x.stroke();x.setLineDash([]);
-  x.fillStyle='#2b3436';x.font=`700 ${ch*.07}px system-ui`;x.textAlign='center';x.fillText('MINATO',cw*.3,ch*.56);x.fillText('KITANO-JIMA',cw*.62,ch*.78);x.fillText('MAINLAND',cw*.92,ch*.1);x.fillText('THE STRAIT',cw*.5,ch*.12);
+  x.fillStyle='#bfe0e4';x.fillRect(0,0,cw,ch);x.strokeStyle='#6d7e7f';x.lineWidth=4;x.strokeRect(4,4,cw-8,ch-8);
+  x.fillStyle='#e8dcb4';x.strokeStyle='#6b6450';x.lineWidth=3;
+  x.beginPath();x.ellipse(cw*.28,ch*.55,cw*.14,ch*.2,-.3,0,7);x.fill();x.stroke();
+  x.beginPath();x.ellipse(cw*.58,ch*.62,cw*.07,ch*.08,0,0,7);x.fill();x.stroke();
+  x.fillRect(cw*.80,4,cw*.20-4,ch-8);x.strokeRect(cw*.80,4,cw*.20-4,ch-8);
+  x.setLineDash([10,8]);x.strokeStyle='#c8392e';x.lineWidth=4;x.beginPath();x.moveTo(cw*.34,ch*.7);x.quadraticCurveTo(cw*.56,ch*.85,cw*.80,ch*.5);x.stroke();
+  x.strokeStyle='#2b5a78';x.beginPath();x.moveTo(cw*.36,ch*.62);x.lineTo(cw*.52,ch*.62);x.stroke();x.setLineDash([]);
+  // Compass rose (top-left)
+  x.strokeStyle='#35494a';x.lineWidth=2.5;x.beginPath();x.arc(cw*.09,ch*.17,ch*.07,0,Math.PI*2);x.stroke();
+  x.beginPath();x.moveTo(cw*.09,ch*.08);x.lineTo(cw*.09,ch*.26);x.stroke();
+  x.fillStyle='#2b3436';x.font=`700 ${ch*.065}px system-ui`;x.textAlign='center';
+  x.fillText('N',cw*.09,ch*.06);
+  x.fillText('MINATO',cw*.28,ch*.56);x.fillText('KITANO-JIMA',cw*.58,ch*.78);
+  x.fillText('MAINLAND',cw*.90,ch*.14,cw*.17);x.fillText('SHIOSAKI',cw*.90,ch*.52,cw*.17);
+  x.fillText('THE STRAIT',cw*.46,ch*.11);
  },768);
  spot([SM.x,1.4,hd-.8],'Read the map of the strait',()=>action('read','Map of the strait','The Minato Maru uses the outer pier for Kitano-jima and Shiosaki. Shiosaki’s west linkspan takes vehicles; its passenger launch uses the older timber pier. Walk aboard with a return passenger ticket; working vehicles use the lowered bow ramp with their drivers. In the evening a separate boat goes to Naha. There is no road bridge to the airport.'));
+ // Interactive pier window view: live countdown to the next ferry sailing
+ spot([-hw+.75,1.35,0],'Look out at the ferry pier',()=>{
+  const now=((minutes%1440)+1440)%1440;
+  const next=FERRY_TIMETABLE.filter(s=>s.from==='town').sort((a,b)=>a.departs-b.departs).find(s=>s.departs>now);
+  const msg=next
+   ?`The Minato Maru lies alongside the outer pier in clear water. Next departure: ${serviceTime(next.departs)} to ${next.to==='mainland'?'Shiosaki':'Kitano-jima'} (${next.departs-now} min from now). Her horn sounds two minutes before casting off.`
+   :'The outer pier is quiet for the night; the first morning Minato Maru crossing to Kitano-jima departs at 07:30.';
+  action('read','Outer pier · Minato Maru',msg);
+ });
+ // Notice board on the east door wall: real printed notices + interactivity
+ const NB=PL.noticeBoard;
+ panel('Terminal notice board sheet',NB.x1-NB.x0-.06,NB.y1-NB.y0-.06,[(NB.x0+NB.x1)/2,(NB.y0+NB.y1)/2,hd-.032],Math.PI,(x,cw,ch)=>{
+  x.fillStyle='#8c6b48';x.fillRect(0,0,cw,ch);
+  const card=(rx,ry,rw,rh,hdr,col,lines)=>{
+   x.fillStyle='#f6f0df';x.fillRect(rx*cw,ry*ch,rw*cw,rh*ch);
+   x.fillStyle=col;x.fillRect(rx*cw,ry*ch,rw*cw,rh*ch*.22);
+   x.fillStyle='#fff';x.font=`700 ${Math.round(ch*.055)}px system-ui`;x.textAlign='center';x.fillText(hdr,(rx+rw/2)*cw,(ry+rh*.15)*ch,rw*cw*.9);
+   x.fillStyle='#2b302d';x.font=`600 ${Math.round(ch*.044)}px system-ui`;
+   lines.forEach((l,i)=>x.fillText(l,(rx+rw/2)*cw,(ry+rh*(.38+i*.19))*ch,rw*cw*.88));
+  };
+  card(.05,.07,.42,.42,'FERRY HORN','#2b5a78',['2 min warning','before sailing','Board outer pier']);
+  card(.53,.07,.42,.42,'TYPHOON','#a32c24',['Check radio','if wind > 15 m/s','Shelter: Town Hall']);
+  card(.05,.54,.42,.40,'LOST ITEMS','#486652',['Ask Ms Ganaha','Noon – 22:15','or Police Box']);
+  card(.53,.54,.42,.40,'NAHA BOAT','#3b4a68',['Evening sailing','17:00 – 21:30','Outer pier berth']);
+ },512);
+ spot([(NB.x0+NB.x1)/2,1.45,hd-.65],'Read the terminal notice board',()=>action('read','Port Terminal notice board','• Ferry horn: sounds two minutes before every Minato Maru departure.\n• Typhoon notice: crossings pause above 15 m/s sustained winds; shelter opens at Minato Town Hall.\n• Lost property: hand in or claim at Ms Ganaha’s window (12:00–22:15) or at the Police Box.\n• Evening boat to Naha: boards at the outer pier from 17:00.'));
+ spot([PL.extinguisher.x,1.0,hd-.65],'Inspect the fire extinguisher',()=>action('read','Hall fire extinguisher','A red ABC dry-powder cylinder bolted beside the entrance doors. Its inspection tag is stamped by Minato Port Authority — next check due in October.'));
+ spot([hw-.7,1.45,PL.poster.z],'Inspect the Kitano-jima travel poster',()=>action('read','Kitano-jima travel poster','“北野島へ · KITANO-JIMA” — a screen-printed island tourism poster showing the ferry crossing the turquoise strait toward the airport headland.'));
  const PS=PL.punchShelf;
  panel('Punch card notice',.55,.4,[PS.x,PS.h+.42,hd-.012],Math.PI,(x,cw,ch)=>{x.fillStyle='#f6e7c4';x.fillRect(0,0,cw,ch);x.fillStyle='#c8392e';x.fillRect(0,0,cw,ch*.28);x.fillStyle='#fff';x.font=`700 ${ch*.18}px system-ui`;x.textAlign='center';x.fillText('SAKURA',cw/2,ch*.18);x.fillStyle='#2b2b2b';x.font=`600 ${ch*.12}px system-ui`;x.fillText('FERRY PUNCH CARDS',cw/2,ch*.48);x.fillText('sold at Sakura',cw/2,ch*.68);x.fillText('honour box',cw/2,ch*.86);},256);
- spot([PS.x,1,PS.z-.5],'Look at the punch card shelf',()=>action('read','Ferry punch cards','Ferry punch cards are sold at Sakura. Thuan keeps this shelf stocked with leaflets; the cards themselves are sold at Sakura, over the counter.'));
+ spot([PS.x,1,PS.z-.5],'Look at the punch card shelf',()=>action('read','Ferry punch cards','Ferry punch cards are sold at Sakura. Sue keeps this shelf stocked with leaflets; the cards themselves are sold at Sakura, over the counter.'));
  // The stair up the east wall to the Harbour Office.
  panel('Harbour Office sign',.76,.20,[ST.x0-.05,2.08,-.85],-Math.PI/2,(x,cw,ch)=>{x.fillStyle='#3e463f';x.fillRect(0,0,cw,ch);x.strokeStyle='#c9be9e';x.lineWidth=4;x.strokeRect(4,4,cw-8,ch-8);x.fillStyle='#f3ecd8';x.font=`700 ${ch*.40}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText('HARBOUR OFFICE ↑',cw/2,ch/2,cw-28);},384);
+ spot([ST.x0-.45,1.2,-.5],'Inspect the under-stair cupboard',()=>action('read','Under-stair storeroom','Locked. Spare life-jackets, mop buckets and timetable chalk live inside. The stairs to the Harbour Office start to your right, past the olive benches.'));
  spot([ST.x0-.35,1.2,ST.footZ-.75],'Go up to the Harbour Office',upstairs);
  // indoors on the hall's floor, so no concrete pad; its collider is its own footprint (it faces -x: its depth along x)
  const V=PL.vending;
