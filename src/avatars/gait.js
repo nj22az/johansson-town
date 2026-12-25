@@ -59,6 +59,7 @@ export const PERSONAL_GAITS=Object.freeze({
  Chin:{stride:1.02,bounce:.55,lift:.74,arms:.82,elbow:.06,swagger:.9,sway:.025,lean:.035,headBob:.008,carry:'swing',tics:['watch','glance'],ticEvery:[12,22]},
  Johansson:{stride:1.04,bounce:.67,lift:.88,arms:.82,lean:.025,swagger:.85,sway:.028,headBob:.008,toe:.045,carry:'swing',stableLook:true,tics:['sky','watch','glance'],ticEvery:[13,23]},
  'Sverker':{stride:1.05,bounce:.7,arms:.8,toe:.12,carry:'behind',tics:['sky','watch']},
+ 'Mr Fujita':{stride:.82,bounce:.38,lift:.56,arms:.55,swagger:.7,sway:.02,lean:.09,headBob:.01,toe:.08,carry:'behind',tics:['sky','glance','nod'],ticEvery:[10,20]},
  // (awkward, the owner, 28 October 2026: "can you make Tetsuo look more awkward": a stooped, head-first, bouncy walk, the
  // arms held stiff and close, no swagger, the feet a little turned in, and nervous glances and a rub of his bald head)
  Tetsuo:{stride:.88,bounce:.76,lift:.82,arms:.42,elbow:.22,swagger:.25,lean:.08,headBob:.025,toe:-.06,carry:'swing',

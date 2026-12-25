@@ -7,6 +7,7 @@ import {recipeFor} from '../src/avatars/cast.js';
 import {gaitOf,PERSONAL_GAITS} from '../src/avatars/gait.js';
 import {RESIDENTS} from '../src/people/residents.js';
 import {NEIGHBOURS} from '../src/people/neighbours.js';
+import {CAST_NAMES} from '../src/people/cast.js';
 
 installDOM();
 
@@ -32,5 +33,5 @@ test('residents can be told apart by how they walk',()=>{
  const names=[...RESIDENTS.map(r=>r.name),...NEIGHBOURS.map(n=>n.name)];
  const gaits=names.map(n=>gaitOf(recipeFor(n),()=>.5));
  assert.ok(new Set(gaits.map(g=>JSON.stringify([g.carry,g.stride.toFixed(2),g.bounce.toFixed(2),g.tics]))).size>=12,'At least a dozen different walks in town');
- for(const name of Object.keys(PERSONAL_GAITS))assert.ok(names.includes(name)||name==='Johansson','Personal gait for someone who lives here: '+name);
+ for(const name of Object.keys(PERSONAL_GAITS))assert.ok(names.includes(name)||CAST_NAMES.includes(name),'Personal gait for someone who lives here: '+name);
 });
