@@ -1,0 +1,1 @@
+const e=Object.freeze(["Tetsuo"]),r=Object.freeze({"resident-home-kenji":Object.freeze({x:-21.3,z:5.5,w:5.6,d:3.6,height:2.7,door:Object.freeze([-20.6,3.05]),doorFace:3.7,inward:Math.PI,number:"2",address:"2 Front-Row Yard",walls:15853263,trim:2789324,roof:"flat"})});export{r as Y,e as a};

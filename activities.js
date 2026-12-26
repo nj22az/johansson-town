@@ -43,6 +43,7 @@ import {restoreSakura,recordSakuraSale} from './src/commerce/sakura-economy.js';
 import {GANAHA,ganahaGreeting,nextBoatLine} from './src/people/ganaha.js';
 import {islandPlaces,placeSays} from './src/world/island-guide.js';
 import {fishAt,fishItem,pierFishOfItem,pierCatch,LEGACY_CATCH,aFish} from './src/world/okinawa/fish.js';
+import {createPierFishing,PIER_WATERS,awardPierLanding} from './src/world/minato-pier-fishing.js';
 import {printedModels} from './src/workshop/catalogue.js';
 import {restoreWorkshop,advancePrint} from './src/workshop/production.js';
 import {createWorkshopUI} from './src/workshop/interface.js';
@@ -97,7 +98,7 @@ import {GROCERY_ITEMS} from './src/commerce/catalogue.js';
 import {restoreKonbini,addToBasket,removeFromBasket,basketLines,basketTotal,warmableInBasket,
  checkoutQuote,checkout,receiptText,CARD_STAMPS,SAKURA_AWAY_MESSAGE,sakuraHoursOpen,HOT_SNACKS,buyHotSnack,thuanRecommends,SAKURA_BOTTLES} from './src/commerce/konbini.js';
 
-export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry=()=>{},onKaraoke=null,getResidentLocations=()=>null,onOpen=()=>{},onConversation=()=>{},onDialoguePhase=()=>{},onWeather,onTime,getMinutes=()=>1002,getSocialContext=()=>({}),onPhone=()=>false,onEscort=()=>{},onPurchase=()=>false,onSeat=()=>false,onEat=()=>false,onTreat=()=>{},onDrink=()=>false,onSnack=()=>false,onMap=()=>null,getTableService=()=>null,onStand=()=>{},onInspectModel=()=>{},onInspectShopGood=null,onMove=()=>{},getBeerTable=()=>null,onOrderDrink=()=>false,getTipsy=()=>0,onSip=()=>false,onOutfit=()=>{},getOutfit=()=>false,getMassageChair=()=>null}) {
+export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry=()=>{},onKaraoke=null,getResidentLocations=()=>null,onOpen=()=>{},onConversation=()=>{},onDialoguePhase=()=>{},onWeather,onTime,getMinutes=()=>1002,getSocialContext=()=>({}),onPhone=()=>false,onEscort=()=>{},onPurchase=()=>false,onSeat=()=>false,onEat=()=>false,onTreat=()=>{},onDrink=()=>false,onSnack=()=>false,onMap=()=>null,getTableService=()=>null,onStand=()=>{},onInspectModel=()=>{},onInspectShopGood=null,onMove=()=>{},onPierFishing=()=>{},getBeerTable=()=>null,onOrderDrink=()=>false,getTipsy=()=>0,onSip=()=>false,onOutfit=()=>{},getOutfit=()=>false,getMassageChair=()=>null}) {
   const $=s=>document.querySelector(s);
   const defaults={shirts:[],yen:1200,inventory:[],visited:[],quest:0,fish:0,best:0,weather:false,sound:true,operated:[],inspectedIds:[],notes:['14 September 1997. Harbour Line: check the terminal timetable for day and night services.'],shrineIntent:null,kenjiEscort:false,quickTravelNotified:false,townMode:'peninsula',homeDecor:restoreHomeDecor(),pocketAlbum:[]};
   const realShop=createShopify(SHOPIFY_CONFIG);let modalRevision=0;
@@ -186,9 +187,10 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     }
     proceed();return true;
   }
-  function close(){clothes.dispose();disposeWoodlandViewer();disposeYoutubeViewer();dialogueBox.close();modal.classList.remove('bag-view','flyer-view','letter-view','pocket-album-view','resident-record');ledgerView=null;magazineView?.dispose();magazineView=null;modal.classList.remove('magazine-view','print-view');modal.classList.remove('sakura-records');workshopUI.dispose();modalRevision++;townAudio.stopSpeech();clearInterval(timer);timer=null;modalOpen=false;modal.classList.add('hidden');modal.classList.remove('conversation');modal.classList.remove('office-records');document.body.classList.remove('conversation-open');onConversation(null);window.__JOHANSSON_CHARACTER_CONTROL__?.setExpression?.('Thuan',null);previousFocus?.focus?.();}
+  function close(){stopPierFishing();clothes.dispose();disposeWoodlandViewer();disposeYoutubeViewer();dialogueBox.close();modal.classList.remove('bag-view','flyer-view','letter-view','pocket-album-view','resident-record');ledgerView=null;magazineView?.dispose();magazineView=null;modal.classList.remove('magazine-view','print-view');modal.classList.remove('sakura-records');workshopUI.dispose();modalRevision++;townAudio.stopSpeech();clearInterval(timer);timer=null;modalOpen=false;modal.classList.add('hidden');modal.classList.remove('conversation');modal.classList.remove('office-records');document.body.classList.remove('conversation-open');onConversation(null);window.__JOHANSSON_CHARACTER_CONTROL__?.setExpression?.('Thuan',null);previousFocus?.focus?.();}
   // options.mood: how Thuan's face looks for this line (her lines only; others release it).
   function show(title,text,buttons=[],options={}){
+    if(pierSession&&!options.pierFishing)stopPierFishing();
     disposeWoodlandViewer();disposeYoutubeViewer();
     if(window.johanssonDesktop&&window.johanssonLinuxWorld)buttons=window.johanssonLinuxWorld.conversationActions(title,buttons,options);
     modal.classList.remove('bag-view','flyer-view','letter-view','pocket-album-view','resident-record');ledgerView=null;modal.classList.remove('sakura-records');workshopUI.dispose();modal.classList.remove('office-records');
@@ -1220,15 +1222,90 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
     ['That is all, thank you',()=>ask('Anything else?')]]);
    ask(ganahaGreeting(getMinutes()));
   }
+  // The cast, floating tackle and catch live in the existing town, not a second Game canvas.
+  let pierSession=null;
+  function stopPierFishing(){
+    if(!pierSession)return;
+    const session=pierSession;pierSession=null;
+    session.loop.cancel();session.events.abort();modal.classList.remove('pier-fishing');delete modal.dataset.pierPhase;
+    onPierFishing(null);
+  }
   function fishing(){
-    show('Harbour fishing','Cast a line. Wait for BITE, then reel in before the fish gets away.',[
-      // Waiting for a bite is the time the town gets on without you.
-      ['Cast line',()=>{onTime(8);onMove('Cast');let elapsed=0,biteAt=2+Math.random()*2.5,caught=false;show('Harbour fishing','Waiting for a bite…',[
-        ['Reel in',()=>{if(caught)return;caught=true;onMove('Reel');if(elapsed>=biteAt&&elapsed<biteAt+1.35){state.fish++;if(state.fish===2){addItem('Waterlogged page · Kings of Ben…');note('Recovered a Book Three fragment: Kings of Ben…');receipt('A waterlogged page','Only “Kings of Ben…” survives. Nhung will want this dried away from the stove.');return;}const fish=pierCatch(getMinutes(),Math.random()),name=fishItem(fish);addItem(name);tone(880,.2);receipt(`${aFish(fish).replace(/^a/,'A')}!`,`${aFish(fish).replace(/^a/,'A')}, ${withEnglish(fish)}, is in your bag.${fish.note?' '+fish.note:''} Keep it, give it to Tama, or sell it to the harbour master for ¥${fish.pierPrice}.`);}else receipt('The line is empty','You reeled in too soon. Watch for BITE.');}],
-        ['Put away the rod',close]
-      ]);timer=setInterval(()=>{elapsed+=.05;if(elapsed>=biteAt&&elapsed<biteAt+1.35){body.firstChild.textContent='BITE — REEL IN NOW';body.classList.add('signal');}if(elapsed>=biteAt+1.35){body.classList.remove('signal');receipt('The fish got away','Try again and reel in when BITE appears.');}},50);}],
-      ['Leave',close]
-    ]);
+    stopPierFishing();
+    const events=new AbortController(), opts={signal:events.signal};
+    const loop=createPierFishing({selectCatch:()=>pierCatch(getMinutes(),Math.random()),onLand:fish=>{
+      const award=awardPierLanding(state,fish,{addItem,note,fishItem});
+      if(award==='page')return {title:'A waterlogged page',text:'Only “Kings of Ben…” survives. Nhung will want this dried away from the stove.'};
+      if(award!=='fish')return null;
+      const label=aFish(fish).replace(/^a/,'A');
+      tone(880,.2);
+      return {title:label+'!',text:label+', '+withEnglish(fish)+', is in your bag.'+(fish.note?' '+fish.note:'')+' Keep it, give it to Tama, or sell it to the harbour master for ¥'+fish.pierPrice+'.'};
+    }});
+    show('Fish from the outer pier','Choose where to cast.',[
+      ['Cast line',()=>act()],['Put away the rod',close]
+    ],{pierFishing:true});
+    modal.classList.add('pier-fishing');
+    const text=body.firstChild; text.setAttribute('aria-live','polite');
+    const waters=document.createElement('div');waters.className='pier-waters';waters.setAttribute('aria-label','Casting water');waters.setAttribute('role','group');body.prepend(waters);
+    const spotButtons=PIER_WATERS.map((name,i)=>{
+      const b=document.createElement('button');b.type='button';b.textContent=name;
+      b.addEventListener('click',()=>{if(loop.select(i))paint(true);},opts);waters.append(b);return b;
+    });
+    const meters=document.createElement('div');meters.className='pier-meters';body.append(meters);
+    function meter(label){const row=document.createElement('label'),bar=document.createElement('progress');row.textContent=label;bar.max=1;bar.value=0;row.append(bar);meters.append(row);return bar;}
+    const tension=meter('Line tension'),progress=meter('Reeled in');
+    const actionButton=actions.firstChild;
+    let pointer=null, space=false, lastPointerRelease=-Infinity, last='';
+    function release(){pointer=null;space=false;loop.setHeld(false);}
+    function act(){
+      if(loop.cast()){
+        onTime(8);onMove('Cast');actionButton.blur();paint(true);
+      }else if(loop.hook()){paint(true);actionButton.focus();}
+      else if(loop.state.phase==='reeling'&&performance.now()-lastPointerRelease>220)loop.pulse();
+    }
+    function paint(force=false){
+      const s=loop.state,k=s.phase+s.spot;
+      if(force||k!==last){
+        const previous=last;last=k;
+        const phases={
+          ready:['Choose your water and cast.','Cast line'],
+          casting:['Line in the air…','Casting…'],
+          waiting:['Watch the float.','Waiting…'],
+          bite:['BITE! Set the hook now.','Set hook'],
+          reeling:['Hold to reel. Release before the line tension reaches red.','Hold to reel'],
+          missed:[s.message,'Cast again'],
+          landed:[s.result?s.result.title+' '+s.result.text:'Catch in the bag.','Cast again']
+        };
+        const phase=phases[s.phase];if(!phase)return;
+        text.textContent=phase[0];actionButton.textContent=phase[1];meters.hidden=s.phase!=='reeling';
+        actionButton.disabled=['casting','waiting'].includes(s.phase);
+        if(s.phase==='bite'&&!previous.startsWith('bite'))actionButton.focus({preventScroll:true});
+        modal.dataset.pierPhase=s.phase;
+        spotButtons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===s.spot));b.disabled=!['ready','landed','missed'].includes(s.phase);});
+      }
+      if(s.phase==='reeling'){
+        tension.value=s.tension;progress.value=s.progress;tension.classList.toggle('danger',s.tension>=.74);
+      }
+    }
+    actionButton.addEventListener('pointerdown',e=>{
+      if(loop.state.phase!=='reeling'||e.button!==0||pointer!==null)return;
+      e.preventDefault();pointer=e.pointerId;actionButton.setPointerCapture?.(pointer);loop.setHeld(true);
+    },opts);
+    const stopPointer=e=>{if(pointer===e.pointerId){pointer=null;lastPointerRelease=performance.now();loop.setHeld(space);}};
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])actionButton.addEventListener(name,stopPointer,opts);
+    actionButton.addEventListener('keydown',e=>{
+      if(e.code!=='Space'||loop.state.phase!=='reeling')return;
+      e.preventDefault();if(!e.repeat){space=true;loop.setHeld(true);}
+    },opts);
+    window.addEventListener('keyup',e=>{if(e.code==='Space'&&space){e.preventDefault();space=false;loop.setHeld(pointer!==null);}},opts);
+    window.addEventListener('blur',release,opts);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)release();},opts);
+    actionButton.addEventListener('blur',release,opts);
+    pierSession={events,loop,tick(dt){
+      if(document.hidden)return;
+      loop.step(dt);paint();onPierFishing(loop.state);
+    }};
+    paint(true);onPierFishing(loop.state);
   }
 
   function arcade(){
@@ -1609,5 +1686,5 @@ export function createActivities({say,onShirtChange=()=>{},onLook=null,onLaundry
 
   if(Number.isFinite(state.minutes))onTime({restore:state.minutes});townAudio.setEnabled(state.sound);
   $('#soundButton').textContent=state.sound?'On':'Off';radioStation=state.radioStation||0;save();{const label=onWeather?.('start');if(typeof label==='string')$('#weatherButton').textContent=label;}
-  return {action,rotateShirt:clothes.rotate,documentArchive,inventory,bag,residentRecord,residentRecords,canResidentRecord,close,save,saveBeforeLeaving,keepPhoto,letGoPhoto,pocketAlbum,get album(){return state.pocketAlbum||[];},post,deliverPost,favourCard,get unreadPost(){return unreadCount(ensurePost(state).box);},spend,players,menu:show,dialogue:dialogueBox,onsenPaid:()=>state.onsenPaidDay===Math.floor(getMinutes()/1440),thuanStory,konbiniCounter,konbiniBasket,takeAbsence(){const elapsed=pendingAbsence;pendingAbsence=0;return elapsed;},note,inspectItem,openURL,quietRead,footstep(material){townAudio.step(material);},get paused(){return modalOpen;},get viewerActive(){return !!(woodlandView||magazineView);},get state(){return state;},visit(id){if(!state.visited.includes(id)){state.visited.push(id);save();}},tick(dt){ledgerView?.update();if(advancePrint(state,dt)){save();say('Your Form 3D model is ready. Collect it at the workshop.',5);}}};
+  return {action,rotateShirt:clothes.rotate,documentArchive,inventory,bag,residentRecord,residentRecords,canResidentRecord,close,save,saveBeforeLeaving,keepPhoto,letGoPhoto,pocketAlbum,get album(){return state.pocketAlbum||[];},post,deliverPost,favourCard,get unreadPost(){return unreadCount(ensurePost(state).box);},spend,players,menu:show,dialogue:dialogueBox,onsenPaid:()=>state.onsenPaidDay===Math.floor(getMinutes()/1440),thuanStory,konbiniCounter,konbiniBasket,takeAbsence(){const elapsed=pendingAbsence;pendingAbsence=0;return elapsed;},note,inspectItem,openURL,quietRead,footstep(material){townAudio.step(material);},get paused(){return modalOpen;},get viewerActive(){return !!(woodlandView||magazineView);},get state(){return state;},visit(id){if(!state.visited.includes(id)){state.visited.push(id);save();}},tick(dt){pierSession?.tick(dt);ledgerView?.update();if(advancePrint(state,dt)){save();say('Your Form 3D model is ready. Collect it at the workshop.',5);}}};
 }

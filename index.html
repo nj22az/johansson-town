@@ -21,7 +21,7 @@
      from Figtree, which sits first in the font lists (line-ui.css, src/feed/comic.js). The face is line-ui.css's own,
      a file of the ten letters with a range of the ten (assets/fonts/figtree-macrons.woff2): Google's text= subset,
      linked here before, also took every plain vowel. -->
-<link rel="stylesheet" href="./base.css?h=71f517c5">
+<link rel="stylesheet" href="./base.css?h=66d28a2f">
 <link rel="stylesheet" href="./context-controls.css?h=f898462d">
 <title>Harbour Island (Minato Island) · Johansson World</title>
 <link rel="stylesheet" href="./landing.css?h=2fccf85a">
@@ -37,14 +37,22 @@
 <link rel="stylesheet" href="./town-directory.css?h=ef4ff9b8">
 <link rel="stylesheet" href="./ferry-operations.css?h=1625ed17">
 <link rel="stylesheet" href="./town-book.css?h=61d9ed28">
-<link rel="modulepreload" data-town-runtime href="./runtime/title-menu-CLIxrLrA.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/staff-bench-BeIiGfVW.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/friendship-CuP8xeyD.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/compact-shops-Bf2X8x9F.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/resident-personalities-XuTgzXmT.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/fish-DtpAZ2kK.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/title-menu-CGFm7UzS.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/save-D-yANqN6.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/friendship-DlfubOuj.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/staff-bench-Buebc8iX.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/compact-shops-BXuc7osT.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/yard-homes-layout-B_3geES6.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/resident-personalities-plDor81_.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/shop-stock-pkhjsoRG.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/fish-B-EtPpbt.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/residents-BlhXW-dY.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/town-grid-B_bbVtgM.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/ferry-ship-DRFqjhtp.js">
-<link rel="modulepreload" data-town-runtime href="./runtime/boot-BlZ_k4NT.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/seat-slots-nBzH9lgP.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/dusk-Bs6NEXc5.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/profiles-DFl0g8pw.js">
+<link rel="modulepreload" data-town-runtime href="./runtime/boot-ufT0ek4k.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/startup-recovery-Dd67yQdw.js">
 <link rel="modulepreload" data-town-runtime href="./runtime/touch-ui-D34cMzo7.js">
 </head>
@@ -455,8 +463,8 @@
 <div id="iosFullscreen" class="modal hidden"><div class="modal-card"><h2>INSTALL JOHANSSON WORLD</h2><p>On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen, and turn on Open as Web App if offered. Open the town from its new icon. Your save stays on this device; installed apps and Safari may have separate saves. Reopen while online to get the latest town updates. Previously visited content can load offline.</p><button id="closeFullscreenHelp">CLOSE</button></div></div>
 <script src="./public-names.js?h=98df3e64"></script>
 <script src="./resident-guide.js?h=ef68a2da"></script>
-<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-C3XB28eS.js";</script>
-<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-MJfBu7lP.js";</script>
+<script>window.JOHANSSON_FEED_MODULE="./runtime/feed-CYYEnSBp.js";</script>
+<script>window.JOHANSSON_PORTRAIT_MODULE="./runtime/portraits-CMxOaz7t.js";</script>
 <script src="./landing.js?h=cbd8631f"></script>
 <script>
 // Title screen: the Johansson Co. splash, the START menu, and the town guide page
@@ -587,8 +595,8 @@
 <script type="module">
 import {createLoadingFacts} from './loading-facts.js?h=2738098f';
 import {createLoadingProgress} from './loading-progress.js?h=282b5bd3';
-import {createTitleMenu} from './runtime/title-menu-CLIxrLrA.js';
-import {unlockTownAudio} from './runtime/audio-B9QdFXM_.js';
+import {createTitleMenu} from './runtime/title-menu-CGFm7UzS.js';
+import {unlockTownAudio} from './runtime/audio-JTt5Zyyx.js';
 (() => {
   const enter=document.getElementById('enter');
   const status=document.getElementById('bootStatus');
@@ -694,7 +702,7 @@ import {unlockTownAudio} from './runtime/audio-B9QdFXM_.js';
   if(window.johanssonDesktop)document.getElementById('installTown').hidden=true;
   window.__JOHANSSON_TITLE_PREVIEW__=true;
   async function loadPreview(){
-    try { await import('./runtime/boot-BlZ_k4NT.js'); } catch (error) {
+    try { await import('./runtime/boot-ufT0ek4k.js'); } catch (error) {
         if (!/fetch|module|import|404/i.test(error.message||'')) throw error;
         const response=await fetch('./index.html',{cache:'no-store'});
         if(!response.ok)throw error;
